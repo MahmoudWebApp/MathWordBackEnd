@@ -303,6 +303,28 @@ def verify_tracks(admin, student, uid, stage1, stage2):
         exported=expect("GET",export_route+"?language="+language,200,token=student)
         assert exported["Language"]==language and exported["Question"] and exported["Solution"]
         assert sum(o["IsCorrect"] for o in exported["Options"])==1
+    # Actual file bytes, not an HTML/JSON masquerading as a download.
+    import xml.etree.ElementTree as ET
+    for language in ("ar","en"):
+        for fmt in ("pdf","docx"):
+            request=urllib.request.Request(BASE+f"/api/problems/{pid}/export?language={language}&format={fmt}",headers={"Authorization":"Bearer "+student})
+            with urllib.request.urlopen(request,timeout=45) as response:
+                raw=response.read()
+                assert response.headers.get_content_type()==("application/pdf" if fmt=="pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                assert response.headers.get("Cache-Control","").find("no-store")>=0
+                assert len(raw)>1000
+            if fmt=="pdf":
+                assert raw.startswith(b"%PDF-") and b"%%EOF" in raw[-100:]
+            else:
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    assert z.testzip() is None
+                    assert "[Content_Types].xml" in z.namelist() and "word/_rels/document.xml.rels" in z.namelist()
+                    doc=ET.fromstring(z.read("word/document.xml"))
+                    ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+                    assert bool(doc.findall(".//w:pPr/w:bidi",ns))==(language=="ar")
+                    text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
+                    assert ("طريقة الحل" if language=="ar" else "Solution") in text
+                    assert len([n for n in z.namelist() if n.startswith("word/media/")])>=5
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]

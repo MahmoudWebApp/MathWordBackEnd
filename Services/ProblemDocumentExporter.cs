@@ -44,7 +44,7 @@ public static class ProblemDocumentExporter
         if(tex.Length>1500 || tex.Length==0) throw new InvalidDataException("Unsupported equation size");
         // Plain Arabic option text is shaped by the document text engine.
         if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
-        var painter=new MathPainter{LaTeX=tex,FontSize=36,BackgroundColor=SKColors.White,TextColor=SKColors.Black};
+        var painter=new MathPainter{LaTeX=tex,FontSize=36,TextColor=SKColors.Black};
         if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
         using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
         using var buffer=new MemoryStream();png.CopyTo(buffer);
@@ -197,8 +197,8 @@ public static class ProblemDocumentExporter
             foreach(var p in parts)
             {
                 var props=new XElement(w+"pPr",
-                    new XElement(w+"spacing",new XAttribute(w+"after","100")),
                     ar?new XElement(w+"bidi"):null,
+                    new XElement(w+"spacing",new XAttribute(w+"after","100")),
                     new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null?"center":ar?"right":"left")));
                 if(p.Heading)props.AddFirst(new XElement(w+"keepNext"));
                 var paragraph=new XElement(w+"p",props);
