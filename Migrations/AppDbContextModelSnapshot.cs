@@ -22,6 +22,16 @@ namespace MathWorldAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("MathWorldAPI.Models.PracticeCycleGeneration", b=>
+                {
+                    b.Property<int>("UserId").HasColumnType("integer");
+                    b.Property<int>("StageId").HasColumnType("integer");
+                    b.Property<int>("PracticeScopeId").HasColumnType("integer");
+                    b.Property<int>("CategoryId").HasColumnType("integer");
+                    b.Property<Guid>("Generation").HasColumnType("uuid");
+                    b.HasKey("UserId","StageId","PracticeScopeId","CategoryId");
+                    b.ToTable("PracticeCycleGenerations");
+                });
             modelBuilder.Entity("MathWorldAPI.Models.CustomExam", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid");
@@ -1761,6 +1771,10 @@ namespace MathWorldAPI.Migrations
                 {
                     b.HasOne("MathWorldAPI.Models.AppUser", null).WithMany()
                         .HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                });
+            modelBuilder.Entity("MathWorldAPI.Models.PracticeCycleGeneration", b=>
+                {
+                    b.HasOne("MathWorldAPI.Models.AppUser",null).WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                 });
             modelBuilder.Entity("MathWorldAPI.Models.PermanentProblemAchievement", b =>
                 {
