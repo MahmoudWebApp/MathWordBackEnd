@@ -418,6 +418,23 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
+    # Whole-grade reset must affect the selected grade, retain global favorites
+    # and permanent credit, and be safe when repeated before any new answer.
+    grade_reset=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":oid},student)
+    assert grade_reset["StageId"]==stage1 and grade_reset["TrackId"]==oid
+    assert grade_reset.get("CategoryId") is None and grade_reset["PracticeCycleReset"] is True
+    assert grade_reset["ResetSolved"]==1 and grade_reset["PreservedFavorites"]==1
+    assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==0
+    assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
+    repeated=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":oid},student)
+    assert repeated["ResetSolved"]==0 and repeated["ResetProblems"]==0
+    assert repeated["PreservedFavorites"]==1
+    assert expect("GET",f"/api/users/favorite/check/{pid}",200,token=student)["IsFavorite"]
+    assert sql(f'SELECT COUNT(*) FROM "PermanentProblemAchievements" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="1"
+    again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid},student)
+    assert again["IsCorrect"] and again["PointsEarned"]==0
+    assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
+    print("PASS: whole-grade restart, repeat reset and permanent rewards preserved")
     assert sql(f'SELECT COUNT(*) FROM "UserProgresses" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="3"
     assert sql(f'SELECT COUNT(DISTINCT "PracticeScopeId") FROM "ProblemAttempts" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="2"
     expect("PUT",f"{root}/{oid}/publication",200,{"Revision":2,"Publish":False},admin)
