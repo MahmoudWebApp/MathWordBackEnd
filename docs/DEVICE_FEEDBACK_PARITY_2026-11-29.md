@@ -9,3 +9,10 @@ Owner feedback 28–29 November 2026. Active acceptance checklist; no item is do
 - REP: existing authorized student PDF/XLSX and print parity; language from current UI, NO language dialog; scope/entitlement and busy state preserved. Check admin exports too where applicable.
 - QA: test Arabic/English, light/dark, web/mobile, actual physical signed APK, API security and latency; add every item to tester workbook. Existing open frontend PR 156 must be reconciled. Release one signed APK on latest main only after CI, merge and production checks.
 - Current candidate PRs: mobile #121 and web #157; certificate PR to follow. Not merged, not deployed, not physical-device verified. This checklist does not supersede other active delivery ledger tasks.
+
+## Additional device feedback — 29 November
+- FAVORITES-01: Arabic label is المفضلة (not المفضلات) everywhere. Heart red in empty state, navigation and favorite controls on both platforms.
+- HEADER-01: compact aligned problem header on mobile web and Flutter; wrap long localized category names, keep stage colors, bare gold points and red favorite action; no bottom system navigation overlap.
+- BADGES-01: adopt the existing web badge card design on Flutter (two columns on phones when space permits, rounded pale-gold icon tile, centered text, progress and locked/earned indicators); keep real badge data, permissions and pagination. Visual parity requires device acceptance.
+- BUTTONS-01: reduce excessive web gradients to solid brand-purple primary buttons like Flutter. Keep gradient headings and social interaction accents intact. Audit explicit gradient button classes separately.
+- Candidate commits: mobile a2cb95eb, web 5aa0619d; pending fresh CI and physical visual acceptance.
