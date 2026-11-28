@@ -112,7 +112,7 @@ public sealed class PremiumProblemExportController(
                 var bytes = ProblemDocumentExporter.Create(data,format,ct);
                 return File(bytes,format=="pdf" ? "application/pdf" :
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                    $"MathWorld-question-{problemId}-{language}.{format}");
+                    $"MathSuper-question-{problemId}-{language}.{format}");
             }
             catch (InvalidDataException)
             {

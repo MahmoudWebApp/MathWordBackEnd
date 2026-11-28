@@ -13,7 +13,7 @@ namespace MathWorldAPI.Services;
 public static class PremiumAnalyticsXlsxExporter
 {
     // Calm, conventional reporting colors: green = success, red = errors,
-    // amber = points/caution. Logo remains the exact official MathWorld mark.
+    // amber = points/caution. Logo remains the exact official MathSuper mark.
     private static readonly XLColor Navy = XLColor.FromHtml("#223047");
     private static readonly XLColor Green = XLColor.FromHtml("#15803D");
     private static readonly XLColor Red = XLColor.FromHtml("#B91C1C");
@@ -43,15 +43,15 @@ public static class PremiumAnalyticsXlsxExporter
 
         using var logoResource = typeof(PremiumAnalyticsXlsxExporter).Assembly
             .GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("Approved MathWorld report mark is missing.");
+            ?? throw new InvalidOperationException("Approved MathSuper report mark is missing.");
         using var logoMemory = new MemoryStream();
         logoResource.CopyTo(logoMemory);
         var logoBytes = logoMemory.ToArray();
 
         using var workbook = new XLWorkbook();
-        workbook.Properties.Title = ar ? "MathWorld | تقرير تقدمي" : "MathWorld | My progress";
+        workbook.Properties.Title = ar ? "MathSuper | تقرير تقدمي" : "MathSuper | My progress";
         workbook.Properties.Subject = ar ? "تقرير إحصائيات الطالب" : "Student progress statistics";
-        workbook.Properties.Author = "MathWorld";
+        workbook.Properties.Author = "MathSuper";
         var summary = workbook.Worksheets.Add(ar ? "تقدمي" : "My progress");
         var charts = workbook.Worksheets.Add(ar ? "إحصائياتي" : "Statistics");
 
@@ -115,7 +115,7 @@ public static class PremiumAnalyticsXlsxExporter
 
         // A small square icon, never a floating chart/drawing over report cells.
         using var stream = new MemoryStream(logo);
-        sheet.AddPicture(stream, XLPictureFormat.Png, "MathWorld")
+        sheet.AddPicture(stream, XLPictureFormat.Png, "MathSuper")
             .MoveTo(sheet.Cell("A1"))
             .WithSize(62, 62);
         sheet.Column(11).Width = 19;
@@ -151,8 +151,8 @@ public static class PremiumAnalyticsXlsxExporter
         sheet.Column(2).Width = 37;
         for (var i = 3; i <= 10; i++) sheet.Column(i).Width = 19;
 
-        Header(sheet, ar ? "MathWorld  |  تقرير التقدم في الرياضيات"
-            : "MathWorld  |  Mathematics progress report",
+        Header(sheet, ar ? "MathSuper  |  تقرير التقدم في الرياضيات"
+            : "MathSuper  |  Mathematics progress report",
             (ar ? "إحصائيات حقيقية  •  " : "Your real learning statistics  •  ") +
                 report.GeneratedAtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             logo, ar);
@@ -337,8 +337,8 @@ public static class PremiumAnalyticsXlsxExporter
         sheet.Column(8).Width = 17;
         sheet.Column(9).Width = 18;
         sheet.Column(10).Width = 8;
-        Header(sheet, ar ? "MathWorld  |  إحصائياتي"
-            : "MathWorld  |  My statistics",
+        Header(sheet, ar ? "MathSuper  |  إحصائياتي"
+            : "MathSuper  |  My statistics",
             ar ? "مخططات تقدم مدمجة بالخلايا — بدون رسومات تغطي البيانات"
                : "Compact in-cell progress charts — no overlapping drawings",
             logo, ar);

@@ -79,8 +79,8 @@ public static class ProblemDocumentExporter
             throw new InvalidDataException("Export exceeds document limits");
         var ar=data.Arabic;
         string T(string a,string e)=>ar?a:e;
-        var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathWorld",34,34,1),
-            new(T("MathWorld — السؤال والحل","MathWorld — Question and solution"),Purple,true),
+        var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathSuper",34,34,1),
+            new(T("MathSuper — السؤال والحل","MathSuper — Question and solution"),Purple,true),
             new(data.Stage+"  •  "+data.Category+"  •  "+T("النقاط: ","Points: ")+data.Points.ToString(CultureInfo.InvariantCulture)),
             new(T("السؤال","Question"),Purple,true)};
         void Rich(string value)
@@ -225,7 +225,7 @@ public static class ProblemDocumentExporter
                 }
             });
             page.Footer().BorderTop(1).BorderColor("#5C24FF").PaddingTop(5).Row(row=>{
-                row.RelativeItem().Text("MathWorld").FontColor("#5C24FF").Bold();
+                row.RelativeItem().Text("MathSuper").FontColor("#5C24FF").Bold();
                 row.RelativeItem().AlignRight().Text(t=>{t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
             });
         })).GeneratePdf();
