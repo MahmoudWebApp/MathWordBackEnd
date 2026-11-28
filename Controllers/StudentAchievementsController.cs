@@ -100,7 +100,16 @@ public sealed class StudentAchievementsController : ControllerBase
         var track=await tracks.ActiveAsync(student.CurrentStageId,student.CurrentTrackId,ct);
         if(student.CurrentStageId.HasValue&&(!tracks.Enabled||track is not null))
         {
-            var scope=track is null?_db.Problems.AsNoTracking().Where(p=>p.StageId==stageId):tracks.ValidProblems(track.Id);
+            // Resolve the exact published track membership once per request.
+            // Reusing its IDs avoids repeating the taxonomy join in every
+            // progress, attempt, and badge aggregate. Never cache membership
+            // across requests or include problems outside the active stage.
+            var scope=_db.Problems.AsNoTracking().Where(p=>p.StageId==stageId);
+            if(track is not null)
+            {
+                var validIds=await tracks.ValidProblems(track.Id).Select(p=>p.Id).ToArrayAsync(ct);
+                scope=scope.Where(p=>validIds.Contains(p.Id));
+            }
             var trackId=track?.Id;
             var practiceScope=trackId??0;
             var ordinary=_db.ProblemAttempts.AsNoTracking().Where(a=>a.UserId==userId&&a.PracticeScopeId==practiceScope&&
