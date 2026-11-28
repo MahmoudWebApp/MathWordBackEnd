@@ -773,6 +773,7 @@ namespace MathWorldAPI.Controllers
                     .Select(progress =>
                         new ErrorNotebookProblemDto
                         {
+                            NotebookTrackId = track == null ? 0 : track.Id,
                             Id =
                                 progress.Problem.Id,
 
@@ -868,7 +869,17 @@ namespace MathWorldAPI.Controllers
 
             await using var cycleTx=await _context.Database.BeginTransactionAsync(HttpContext.RequestAborted);
             await _context.Database.SqlQuery<int>($"SELECT 1 AS \"Value\" FROM pg_advisory_xact_lock({-987654320}, {userId})").SingleAsync(HttpContext.RequestAborted);
-            var practiceScope=await TrackPractice.CurrentAsync(_context,HttpContext,HttpContext.RequestAborted);
+            // Validate the selection from the original notebook row under the same
+            // learner lock as grade selection and answer submission.
+            var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
+            var selection=await tracks.ResolvePracticeAccessAsync(User,problemId,HttpContext.RequestAborted);
+            if(!selection.Allowed)return StatusCode(403,new{Message="CurrentTrackOnly"});
+            var config=HttpContext.RequestServices.GetRequiredService<IConfiguration>();
+            var notebookTrackId=selection.TrackId??0;
+            if(dto.NotebookTrackId.HasValue?dto.NotebookTrackId.Value!=notebookTrackId:
+                TrackPractice.Enabled(config)&&notebookTrackId!=0)
+                return Conflict(new{Message="PracticeScopeChanged"});
+            var practiceScope=TrackPractice.Scope(config,selection.TrackId);
             var progress =
                 await TrackPractice.For(_context,practiceScope).AsTracking()
                     .FirstOrDefaultAsync(progressItem =>

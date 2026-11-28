@@ -412,7 +412,17 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert changed["ResetSolved"]==1 and changed["PreservedFavorites"]==1
     assert expect("GET",practice,200,token=student)["Items"][0]["IsSolved"] is False
     expect("PUT","/api/users/learning-track",200,{"TrackId":oid},student)
+    notebook=expect("GET","/api/users/error-notebook",200,token=student)
+    assert len(notebook)==1 and notebook[0]["NotebookTrackId"]==oid
+    archive=f"/api/users/error-notebook/{pid}/archive"
+    expect("PUT",archive,409,{"IsArchived":True,"NotebookTrackId":tid},student)
+    expect("PUT",archive,409,{"IsArchived":True},student)
+    assert expect("GET","/api/users/error-notebook",200,token=student)==notebook
+    assert expect("PUT",archive,200,{"IsArchived":True,"NotebookTrackId":oid},student)["IsArchived"]
+    assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    assert not expect("PUT",archive,200,{"IsArchived":False,"NotebookTrackId":oid},student)["IsArchived"]
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
+    print("PASS: stale and missing notebook track rejected, correct scope archive/restore")
     again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid},student)
     assert again["IsCorrect"] and again["PointsEarned"]==0
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
