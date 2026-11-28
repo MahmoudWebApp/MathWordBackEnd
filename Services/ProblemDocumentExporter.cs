@@ -19,7 +19,7 @@ public sealed record ProblemDocument(string Title,string Question,string Solutio
 public static class ProblemDocumentExporter
 {
     private sealed record Part(string Text, string Color = "273345", bool Heading = false, byte[]? Png = null,
-        float Width = 0, float Height = 0);
+        float Width = 0, float Height = 0, string? OptionLabel = null, bool Correct = false);
     private const string Purple="5C24FF", Pink="FF2399";
     private static readonly Regex MathTokens = new(
         @"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\r\n])+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])",
@@ -48,7 +48,7 @@ public static class ProblemDocumentExporter
         if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
         using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
         using var buffer=new MemoryStream();png.CopyTo(buffer);
-        return Picture(buffer.ToArray(),tex);
+        return Picture(buffer.ToArray(),tex,420,150,0.36f);
     }
     private static string Unwrap(string token)
     {
@@ -63,9 +63,9 @@ public static class ProblemDocumentExporter
             throw new InvalidDataException("Export exceeds document limits");
         var ar=data.Arabic;
         string T(string a,string e)=>ar?a:e;
-        var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathWorld",52,52,1),
-            new("MathWorld",Purple,true),new(T("السؤال والحل","Question and solution"),Pink,true),
-            new(data.Stage+"  •  "+data.Category),new(T("النقاط: ","Points: ")+data.Points.ToString(CultureInfo.InvariantCulture)),
+        var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathWorld",34,34,1),
+            new(T("MathWorld — السؤال والحل","MathWorld — Question and solution"),Purple,true),
+            new(data.Stage+"  •  "+data.Category+"  •  "+T("النقاط: ","Points: ")+data.Points.ToString(CultureInfo.InvariantCulture)),
             new(T("السؤال","Question"),Purple,true)};
         void Rich(string value)
         {
@@ -76,7 +76,12 @@ public static class ProblemDocumentExporter
                 if(string.IsNullOrWhiteSpace(token))continue;
                 if(MathTokens.IsMatch(token))items.Add(Equation(Unwrap(token)));
                 else foreach(var line in token.Split('\n'))
-                    if(!string.IsNullOrWhiteSpace(line))items.Add(new Part(line.Trim()));
+                    if(!string.IsNullOrWhiteSpace(line)){
+                        var trimmed=line.Trim();
+                        // Standalone plain arithmetic must remain left-to-right in both locales.
+                        items.Add(Regex.IsMatch(trimmed,@"^[0-9\s+\-*/=().×÷−]+$")&&trimmed.Contains('=')
+                            ? Equation(trimmed.Replace("×",@"\times ").Replace("÷",@"\div ").Replace("−","-")):new Part(trimmed));
+                    }
             }
         }
         Rich(data.Title);Rich(data.Question);
@@ -88,11 +93,9 @@ public static class ProblemDocumentExporter
         items.Add(new(T("الخيارات","Options"),Purple,true));
         for(var i=0;i<data.Options.Length;i++)
         {
-            items.Add(new Part((i+1).ToString(CultureInfo.InvariantCulture)+"."));
-            items.Add(Equation(Unwrap(data.Options[i].Latex.Trim())));
+            var option=data.Options[i];
+            items.Add(Equation(Unwrap(option.Latex.Trim())) with { OptionLabel=(i+1).ToString(CultureInfo.InvariantCulture)+".", Correct=option.Correct, Color=option.Correct?"15803D":"273345" });
         }
-        items.Add(new(T("الإجابة الصحيحة","Correct answer"),"15803D",true));
-        items.Add(Equation(Unwrap(data.Options.Single(o=>o.Correct).Latex.Trim())));
         items.Add(new(T("طريقة الحل","Solution"),Purple,true));Rich(data.Solution);
         return items;
     }
@@ -160,15 +163,25 @@ public static class ProblemDocumentExporter
     {
         PremiumAnalyticsPdfExporter.EnsureFontsInitialized();
         return Document.Create(doc=>doc.Page(page=>{
-            page.Size(PageSizes.A4);page.Margin(36);
-            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(12).FontColor("#273345"));
+            page.Size(PageSizes.A4);page.Margin(32);
+            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(11).FontColor("#273345"));
             var root=ar?page.Content().ContentFromRightToLeft():page.Content().ContentFromLeftToRight();
             root.Column(col=>{
-                col.Spacing(7);
+                col.Spacing(3);
                 foreach(var p in parts)
                 {
-                    if(p.Png is not null)col.Item().AlignCenter().Width(p.Width).Height(p.Height).Image(p.Png).FitArea();
-                    else if(p.Heading)col.Item().PaddingTop(6).Text(p.Text).Bold().FontSize(15).FontColor("#"+p.Color);
+                    if(p.OptionLabel is not null)
+                    {
+                        col.Item().Background(p.Correct?"#ECFDF5":"#F8FAFC")
+                            .Border(1).BorderColor(p.Correct?"#86D9AB":"#E2E8F0").Padding(4).Row(row=>{
+                            row.ConstantItem(24).AlignMiddle().Text(p.OptionLabel).Bold().FontColor("#"+p.Color);
+                            if(p.Png is not null)row.RelativeItem().AlignMiddle().Width(Math.Min(p.Width,300)).Height(p.Height).Image(p.Png).FitArea();
+                            else row.RelativeItem().AlignMiddle().Text(p.Text).FontColor("#"+p.Color);
+                            if(p.Correct)row.AutoItem().AlignMiddle().Text(ar?"صحيحة":"Correct").FontSize(10).Bold().FontColor("#15803D");
+                        });
+                    }
+                    else if(p.Png is not null)col.Item().AlignCenter().Width(p.Width).Height(p.Height).Image(p.Png).FitArea();
+                    else if(p.Heading)col.Item().PaddingTop(4).Text(p.Text).Bold().FontSize(13).FontColor("#"+p.Color);
                     else col.Item().Text(p.Text).FontColor("#"+p.Color);
                 }
             });
@@ -197,14 +210,16 @@ public static class ProblemDocumentExporter
             foreach(var p in parts)
             {
                 var props=new XElement(w+"pPr",
+                    p.OptionLabel!=null?new XElement(w+"shd",new XAttribute(w+"fill",p.Correct?"ECFDF5":"F8FAFC")):null,
                     ar?new XElement(w+"bidi"):null,
-                    new XElement(w+"spacing",new XAttribute(w+"after","100")),
-                    new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null?"center":ar?"right":"left")));
+                    new XElement(w+"spacing",new XAttribute(w+"after","50")),
+                    new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null&&p.OptionLabel==null?"center":ar?"right":"left")));
                 if(p.Heading)props.AddFirst(new XElement(w+"keepNext"));
                 var paragraph=new XElement(w+"p",props);
+                if(p.OptionLabel!=null)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val",p.Color))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.OptionLabel+" ")));
                 if(p.Png is null)
                 {
-                    var sz=p.Heading?"30":"24";
+                    var sz=p.Heading?"26":"22";
                     paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",
                         new XElement(w+"rFonts",new XAttribute(w+"ascii","Arial"),new XAttribute(w+"hAnsi","Arial"),new XAttribute(w+"cs","Arial")),
                         p.Heading?new XElement(w+"b"):null,p.Heading?new XElement(w+"bCs"):null,
@@ -231,6 +246,7 @@ public static class ProblemDocumentExporter
                         Extent(wp,"extent"),new XElement(wp+"docPr",new XAttribute("id",n),new XAttribute("name",name),new XAttribute("descr",p.Text)),
                         new XElement(a+"graphic",new XElement(a+"graphicData",new XAttribute("uri",pic.NamespaceName),picture))))));
                 }
+                if(p.Correct)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val","15803D"))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),ar?"  صحيحة":"  Correct")));
                 body.Add(paragraph);
             }
             body.Add(new XElement(w+"sectPr",new XElement(w+"pgSz",new XAttribute(w+"w",11906),new XAttribute(w+"h",16838)),

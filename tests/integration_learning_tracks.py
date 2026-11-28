@@ -325,6 +325,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
                     assert ("طريقة الحل" if language=="ar" else "Solution") in text
                     assert len([n for n in z.namelist() if n.startswith("word/media/")])>=5
+                    assert len(doc.findall(".//w:shd[@w:fill='ECFDF5']",ns))==1
+                    assert ("الإجابة الصحيحة" if language=="ar" else "Correct answer") not in text
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]
