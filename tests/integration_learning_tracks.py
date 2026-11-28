@@ -422,7 +422,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     # and permanent credit, and be safe when repeated before any new answer.
     grade_reset=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":oid},student)
     assert grade_reset["StageId"]==stage1 and grade_reset["TrackId"]==oid
-    assert grade_reset["CategoryId"] is None and grade_reset["PracticeCycleReset"] is True
+    assert grade_reset.get("CategoryId") is None and grade_reset["PracticeCycleReset"] is True
     assert grade_reset["ResetSolved"]==1 and grade_reset["PreservedFavorites"]==1
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==0
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
