@@ -134,9 +134,9 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     # Test-only explicit content linkage, never a production inference.
     category=expect("GET",f"/api/stages/{stage1}/free-categories",200)["FreeCategoryIds"][0]
     problem=expect("POST","/api/admin/problems",201,{
-        "TitleAr":"اختبار الصف","TitleEn":"Grade fixture","QuestionTextAr":"ما نتيجة 1 + 1؟",
-        "QuestionTextEn":"What is 1 + 1?","DetailedSolutionAr":"الجمع: 1 + 1 = 2",
-        "DetailedSolutionEn":"Addition: 1 + 1 = 2","StageId":stage1,"CategoryId":category,"Points":10,
+        "TitleAr":"اختبار الصف","TitleEn":"Grade fixture","QuestionTextAr":"ما نتيجة $1+1$؟",
+        "QuestionTextEn":"What is $1+1$?","DetailedSolutionAr":"الجمع: $1+1=2$\n$\\frac{4}{2}=2$",
+        "DetailedSolutionEn":"Addition: $1+1=2$\n$\\frac{4}{2}=2$","StageId":stage1,"CategoryId":category,"Points":10,
         "Options":[{"LatexCode":str(i),"IsCorrect":i==2,"Order":i} for i in range(1,5)]},admin)
     pid=problem["Id"]
     domain=int(sql("""INSERT INTO "CurriculumDomains" ("StableKey","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished") VALUES ('ci-track-domain','اختبار','Test','','',0,true) RETURNING "Id" """).splitlines()[0])
@@ -341,11 +341,14 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     assert bool(doc.findall(".//w:pPr/w:bidi",ns))==(language=="ar")
                     text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
                     assert ("طريقة الحل" if language=="ar" else "Solution") in text
-                    # Logo remains embedded; the four numeric options are now
-                    # editable runs, not four raster images.
-                    assert len([n for n in z.namelist() if n.startswith("word/media/")])==1
-                    question = "ما نتيجة 1 + 1؟" if language=="ar" else "What is 1 + 1?"
-                    assert text.count(question)==1
+                    # Only the logo and complex fraction are images. Simple
+                    # inline math and the four numeric options stay editable.
+                    assert len([n for n in z.namelist() if n.startswith("word/media/")])==2
+                    question = "ما نتيجة 1+1؟" if language=="ar" else "What is 1+1?"
+                    normalized = text.replace("\u2066","").replace("\u2069","")
+                    assert normalized.count(question)==1
+                    assert "1+1=2" in normalized
+                    assert any(question in "".join(n.text or "" for n in p.findall(".//w:t",ns)).replace("\u2066","").replace("\u2069","") for p in doc.findall(".//w:p",ns))
                     options=[]
                     for paragraph in doc.findall(".//w:p",ns):
                         if paragraph.find("w:pPr/w:shd",ns) is not None:
