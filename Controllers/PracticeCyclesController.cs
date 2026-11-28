@@ -129,6 +129,7 @@ public sealed class PracticeCyclesController : ControllerBase
                     p => p.SolvedCount > 0 ? p.SolvedCount - 1 : 0), ct);
 
         var preservedFavorites=await _db.UserProgresses.CountAsync(p=>p.UserId==userId&&p.IsFavorite&&eligible.Any(q=>q.Id==p.ProblemId)&&(!request.CategoryId.HasValue||p.Problem.CategoryId==request.CategoryId),ct);
+        await PracticeCycleVersions.RotateAsync(_db,userId,request.StageId,practiceScope,request.CategoryId??0,ct);
         await transaction.CommitAsync(ct);
 
         return Ok(new
