@@ -56,19 +56,6 @@ def main():
     assert sorted(statuses)[0] == 200 and sorted(statuses)[1] in (401, 409), statuses
     expect("GET", protected, 401, token=token)
     expect("GET", protected, 401, token=legacy)
-    expect("POST", "/api/auth/login", 401, {"Email": email, "Password": old})
-    replacement = token_of(expect("POST", "/api/auth/login", 200, {"Email": email, "Password": new}))
-    assert expect("GET", protected, 200, token=replacement)["UnreadCount"] == 1
-    expect("GET", "/api/admin/learners", 403, token=replacement)
-    # Existing administrator uses exactly the same authenticated endpoint.
-    admin_new = "CI_NEW_ADMIN_PASSWORD_67890"
-    assert expect("POST", route, 200, body(ADMIN_PASSWORD, admin_new), admin)["RequiresSignIn"]
-    expect("GET", "/api/admin/learners", 401, token=admin)
-    new_admin = token_of(expect("POST", "/api/auth/login", 200,
-        {"Email": ADMIN_EMAIL, "Password": admin_new}))
-    expect("GET", "/api/admin/learners", 200, token=new_admin)
-    assert expect("GET", protected, 200, token=new_admin)["UnreadCount"] == 1
-
     # Authentication responses and authenticated API responses must never
     # be stored by intermediaries, even on rejected/expired sessions.
     def assert_no_store(method, path, expected, token=None, payload=None):
@@ -88,13 +75,26 @@ def main():
             assert response.status == expected, (path, response.status)
             value = response.headers.get("Cache-Control", "").lower()
             assert "no-store" in value and "private" in value, (path, value)
+            raw = response.read()
+            result = json.loads(raw) if raw else {}
+            return result.get("Data", result)
+
+    assert_no_store("POST", "/api/auth/login", 401, payload={"Email": email, "Password": old})
+    replacement = token_of(assert_no_store("POST", "/api/auth/login", 200, payload={"Email": email, "Password": new}))
+    assert expect("GET", protected, 200, token=replacement)["UnreadCount"] == 1
+    expect("GET", "/api/admin/learners", 403, token=replacement)
+    # Existing administrator uses exactly the same authenticated endpoint.
+    admin_new = "CI_NEW_ADMIN_PASSWORD_67890"
+    assert expect("POST", route, 200, body(ADMIN_PASSWORD, admin_new), admin)["RequiresSignIn"]
+    expect("GET", "/api/admin/learners", 401, token=admin)
+    new_admin = token_of(expect("POST", "/api/auth/login", 200,
+        {"Email": ADMIN_EMAIL, "Password": admin_new}))
+    expect("GET", "/api/admin/learners", 200, token=new_admin)
+    assert expect("GET", protected, 200, token=new_admin)["UnreadCount"] == 1
+
     assert_no_store("GET", "/api/users/profile", 200, replacement)
     assert_no_store("GET", "/api/admin/learners", 403, replacement)
     assert_no_store("GET", protected, 401, token)
-    assert_no_store("POST", "/api/auth/login", 200,
-                    payload={"Email": email, "Password": new})
-    assert_no_store("POST", "/api/auth/login", 401,
-                    payload={"Email": email, "Password": old})
     print("PASS: password changes, atomic concurrency, legacy and versioned JWT revocation, admin continuity.")
     public_route = "/api/platform/brand"
     admin_route = "/api/admin/platform/brand"
