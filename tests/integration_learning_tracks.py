@@ -267,6 +267,17 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==1
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==1
     assert expect("GET","/api/users/dashboard",200,token=student)["SolvedProblemsCount"]==1
+    def list_page(kind,page,total,expected_ids):
+        request=urllib.request.Request(BASE+f"/api/users/{kind}?page={page}&pageSize=5",headers={"Authorization":"Bearer "+student})
+        with urllib.request.urlopen(request,timeout=30) as response:
+            assert int(response.headers["X-Total-Count"])==total
+            rows=json.load(response)["Data"]
+        assert [row["Id"] for row in rows]==expected_ids
+        return rows
+    assert list_page("solved",1,1,[pid])[0]["IsSolved"]
+    list_page("solved",2,1,[])
+    list_page("favorites",1,0,[])
+
     other=next(x["Track"] for x in all_tracks if x["Track"]["StageId"]==stage1 and x["Track"]["Id"]!=tid)
     oid=other["Id"]
     expect("PUT",f"{root}/{oid}/mapping",200,{"Revision":0,"CategoryIds":[category],"SkillIds":[skill],"ProblemIds":[pid]},admin)
@@ -290,6 +301,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert not wrong["IsCorrect"]
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==0
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
+    list_page("solved",1,0,[])
+    current_favorite=list_page("favorites",1,1,[pid])[0]
+    assert not current_favorite["IsSolved"] and current_favorite["HasAttempted"]
+    list_page("favorites",2,1,[])
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
     expect("GET",export_route+"?language=en",403,token=student)
     # The same shared question has different practice histories per grade.
@@ -299,6 +314,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert not next(b for b in new_badges if b["Key"]==f"track_{oid}_grade_champion")["Earned"]
     assert not any(b["Key"]==f"track_{tid}_grade_champion" for b in new_badges)
     expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
+    assert list_page("favorites",1,1,[pid])[0]["IsSolved"]
+    assert list_page("solved",1,1,[pid])[0]["HasAttempted"]
     for language in ("ar","en"):
         exported=expect("GET",export_route+"?language="+language,200,token=student)
         assert exported["Language"]==language and exported["Question"] and exported["Solution"]
@@ -325,6 +342,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
                     assert ("طريقة الحل" if language=="ar" else "Solution") in text
                     assert len([n for n in z.namelist() if n.startswith("word/media/")])>=5
+                    assert len(doc.findall(".//w:shd[@w:fill='ECFDF5']",ns))==1
+                    assert ("الإجابة الصحيحة" if language=="ar" else "Correct answer") not in text
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]

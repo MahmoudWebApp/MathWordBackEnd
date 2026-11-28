@@ -449,38 +449,23 @@ namespace MathWorldAPI.Controllers
             StatusCodes.Status200OK)]
         public async Task<
             ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetFavorites([FromQuery] int page = 1, [FromQuery] int? pageSize = null)
+            => await RetryListReadAsync(() => GetFavoritesCore(page, pageSize));
+
+        private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetFavoritesCore(int page,int? pageSize)
         {
             if (page < 1 || page > 10000 || pageSize is < 1 or > 50) return BadRequest();
             var userId =
                 GetUserId();
 
-            var learner = await _context.Users.AsNoTracking()
-                .Where(user => user.Id == userId)
-                .Select(user => new { user.CurrentStageId, user.CreatedAt })
-                .FirstOrDefaultAsync();
-            if (learner == null)
-                return NotFound();
-            var activeStageId = await LegacyLearningStage.EffectiveIdForUserAsync(
-                _context, learner.CurrentStageId, learner.CreatedAt, HttpContext.RequestAborted);
-
-            var language =
-                LanguageHelper.GetLanguageFromRequest(Request);
-            if (!activeStageId.HasValue)
-            {
-                if (pageSize.HasValue) Response.Headers["X-Total-Count"] = "0";
-                return Ok(LanguageHelper.SuccessResponse(
-                    new List<ProblemPreviewDto>(), "Success", language));
-            }
-
-            var allowedCategories = await HttpContext.RequestServices
-                .GetRequiredService<ProblemCategoryAccessService>()
-                .GetAllowedCategoryIdsAsync(User, HttpContext.RequestAborted);
-
-            var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
-            var track=await tracks.ActiveForStudentAsync(User,HttpContext.RequestAborted);
-            var scopedProblems=track is null?_context.Problems.AsNoTracking():tracks.ValidProblems(track.Id);
-
-            var scopedProgress=TrackPractice.For(_context,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),track?.Id));
+            var language = LanguageHelper.GetLanguageFromRequest(Request);
+            var access = await ReadListAccessAsync(userId, legacyFallback: false);
+            if (access is null)
+                return EmptyProblemList(pageSize, language);
+            var activeStageId=access.StageId;
+            var allowedCategories=access.Categories;
+            var trackId=access.TrackId;
+            var validLinks=LearningTrackService.ValidLinksFor(_context);
+            var scopedProgress=TrackPractice.For(_context,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),trackId));
             var query =
                 _context.UserProgresses
                     .AsNoTracking()
@@ -489,8 +474,8 @@ namespace MathWorldAPI.Controllers
                          allowedCategories.Contains(progress.Problem.CategoryId)) &&
                         progress.Problem.Category.StageId == progress.Problem.StageId &&
                         progress.UserId == userId &&
-                        progress.Problem.StageId == activeStageId.Value &&
-                        scopedProblems.Any(p=>p.Id==progress.ProblemId) &&
+                        progress.Problem.StageId == activeStageId &&
+                        (!trackId.HasValue || validLinks.Any(p=>p.TrackId==trackId && p.ProblemId==progress.ProblemId)) &&
                         progress.IsFavorite)
                     .OrderByDescending(progress =>
                         progress.LastAttemptAt)
@@ -530,14 +515,7 @@ namespace MathWorldAPI.Controllers
                             HasAttempted = scopedProgress.Any(p=>p.UserId==userId&&p.ProblemId==progress.ProblemId&&p.Attempts>0)
                         })
                     ;
-            if (pageSize.HasValue)
-            {
-                var ct = HttpContext.RequestAborted;
-                var total = await query.CountAsync(ct);
-                Response.Headers["X-Total-Count"] = total.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                query = query.Skip((page - 1) * pageSize.Value).Take(pageSize.Value);
-            }
-            var favorites = await query.ToListAsync(HttpContext.RequestAborted);
+            var favorites = await ReadProblemPageAsync(query,page,pageSize);
 
             return Ok(
                 LanguageHelper.SuccessResponse(
@@ -556,48 +534,33 @@ namespace MathWorldAPI.Controllers
             StatusCodes.Status200OK)]
         public async Task<
             ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetSolvedProblems([FromQuery] int page = 1, [FromQuery] int? pageSize = null)
+            => await RetryListReadAsync(() => GetSolvedCore(page, pageSize));
+
+        private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetSolvedCore(int page,int? pageSize)
         {
             if (page < 1 || page > 10000 || pageSize is < 1 or > 50) return BadRequest();
             var userId =
                 GetUserId();
 
-            var selectedStageId = await _context.Users.AsNoTracking()
-                .Where(user => user.Id == userId)
-                .Select(user => user.CurrentStageId)
-                .FirstOrDefaultAsync();
-            var activeStageId = await LegacyLearningStage.EffectiveIdAsync(
-                _context, selectedStageId, HttpContext.RequestAborted);
-
-            var language =
-                LanguageHelper.GetLanguageFromRequest(Request);
-
-            // A new student may not have chosen a stage yet. Do not access
-            // the nullable effective stage or query unrelated solved problems.
-            if (!activeStageId.HasValue)
-            {
-                if (pageSize.HasValue) Response.Headers["X-Total-Count"] = "0";
-                return Ok(LanguageHelper.SuccessResponse(
-                    new List<ProblemPreviewDto>(), "Success", language));
-            }
-
-            var allowedCategories = await HttpContext.RequestServices
-                .GetRequiredService<ProblemCategoryAccessService>()
-                .GetAllowedCategoryIdsAsync(User, HttpContext.RequestAborted);
-
-            var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
-            var track=await tracks.ActiveForStudentAsync(User,HttpContext.RequestAborted);
-            var scopedProblems=track is null?_context.Problems.AsNoTracking():tracks.ValidProblems(track.Id);
+            var language = LanguageHelper.GetLanguageFromRequest(Request);
+            var access = await ReadListAccessAsync(userId, legacyFallback: true);
+            if (access is null)
+                return EmptyProblemList(pageSize, language);
+            var activeStageId=access.StageId;
+            var allowedCategories=access.Categories;
+            var trackId=access.TrackId;
+            var validLinks=LearningTrackService.ValidLinksFor(_context);
 
             var query =
-                TrackPractice.For(_context,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),track?.Id))
+                TrackPractice.For(_context,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),trackId))
                     .AsNoTracking()
                     .Where(progress =>
                         (allowedCategories == null ||
                          allowedCategories.Contains(progress.Problem.CategoryId)) &&
                         progress.Problem.Category.StageId == progress.Problem.StageId &&
                         progress.UserId == userId &&
-                        progress.Problem.StageId == activeStageId.Value &&
-                        scopedProblems.Any(p=>p.Id==progress.ProblemId) &&
+                        progress.Problem.StageId == activeStageId &&
+                        (!trackId.HasValue || validLinks.Any(p=>p.TrackId==trackId && p.ProblemId==progress.ProblemId)) &&
                         progress.IsSolved)
                     .OrderByDescending(progress =>
                         progress.SolvedAt)
@@ -637,20 +600,90 @@ namespace MathWorldAPI.Controllers
                             HasAttempted = progress.Attempts > 0
                         })
                     ;
-            if (pageSize.HasValue)
-            {
-                var ct = HttpContext.RequestAborted;
-                var total = await query.CountAsync(ct);
-                Response.Headers["X-Total-Count"] = total.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                query = query.Skip((page - 1) * pageSize.Value).Take(pageSize.Value);
-            }
-            var solved = await query.ToListAsync(HttpContext.RequestAborted);
+            var solved = await ReadProblemPageAsync(query,page,pageSize);
 
             return Ok(
                 LanguageHelper.SuccessResponse(
                     solved,
                     "Success",
                     language));
+        }
+
+        private sealed record ListAccess(int StageId,int? TrackId,int[]? Categories);
+
+        // One fresh account lookup. Premium requires no catalog-ID query:
+        // every list row already verifies the category belongs to its stage.
+        // Free access still resolves the exact editorial first two topics.
+        private async Task<ListAccess?> ReadListAccessAsync(int userId,bool legacyFallback)
+        {
+            var ct=HttpContext.RequestAborted;
+            var learner=await _context.Users.AsNoTracking().Where(u=>u.Id==userId)
+                .Select(u=>new {u.IsActive,u.Role,u.SubscriptionType,u.PremiumExpiresAtUtc,
+                    u.CurrentStageId,u.CurrentTrackId,u.CreatedAt}).SingleOrDefaultAsync(ct);
+            if(learner is null || !learner.IsActive || !string.Equals(learner.Role,"Student",StringComparison.OrdinalIgnoreCase))return null;
+            var stageId=legacyFallback
+                ? await LegacyLearningStage.EffectiveIdAsync(_context,learner.CurrentStageId,ct)
+                : await LegacyLearningStage.EffectiveIdForUserAsync(_context,learner.CurrentStageId,learner.CreatedAt,ct);
+            if(!stageId.HasValue)return null;
+            var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
+            int? trackId=null;
+            if(tracks.Enabled && learner.CurrentTrackId.HasValue)
+            {
+                var selected=await tracks.ActiveAsync(learner.CurrentStageId,learner.CurrentTrackId,ct);
+                if(selected is null)return null; // never fall back to a broader stage for an invalid selected track
+                trackId=selected.Id;
+            }
+            if(PremiumEntitlement.IsActive(learner.SubscriptionType,learner.PremiumExpiresAtUtc))
+                return new ListAccess(stageId.Value,trackId,null);
+            var categories=HttpContext.RequestServices.GetRequiredService<ProblemCategoryAccessService>();
+            var ids=trackId.HasValue
+                ? await categories.GetTrackFreeCategoryIdsAsync(trackId.Value,stageId.Value,ct:ct)
+                : await categories.GetFreeCategoryIdsAsync(stageId.Value,ct);
+            return new ListAccess(stageId.Value,trackId,ids.ToArray());
+        }
+
+        private ActionResult<ApiResponse<List<ProblemPreviewDto>>> EmptyProblemList(int? pageSize,string language)
+        {
+            if(pageSize.HasValue)Response.Headers["X-Total-Count"]="0";
+            return Ok(LanguageHelper.SuccessResponse(new List<ProblemPreviewDto>(),"Success",language));
+        }
+
+        private async Task<List<ProblemPreviewDto>> ReadProblemPageAsync(IQueryable<ProblemPreviewDto> query,int page,int? pageSize)
+        {
+            var ct=HttpContext.RequestAborted;
+            if(!pageSize.HasValue)return await query.ToListAsync(ct);
+            var offset=(page-1)*pageSize.Value;
+            // Most learners have a small list. Read one extra row, count only
+            // if there is another page (or the requested page is out of range).
+            var rows=await query.Skip(offset).Take(pageSize.Value+1).ToListAsync(ct);
+            var total=rows.Count>pageSize.Value || (offset>0 && rows.Count==0)
+                ? await query.CountAsync(ct) : offset+rows.Count;
+            Response.Headers["X-Total-Count"]=total.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return rows.Take(pageSize.Value).ToList();
+        }
+
+        // Aiven terminated an existing read connection (SQLSTATE 57P01).
+        // Retry only these read-only actions, once. No global write retry,
+        // transaction replay, or extra timeout retry.
+        private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> RetryListReadAsync(
+            Func<Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>>> read)
+        {
+            try { return await read(); }
+            catch(Exception ex) when (!HttpContext.RequestAborted.IsCancellationRequested &&
+                IsDatabaseRestart(ex))
+            {
+                _logger.LogWarning("Retrying read-only learner list after database connection termination.");
+                await Task.Delay(200,HttpContext.RequestAborted);
+                return await read();
+            }
+        }
+
+        private static bool IsDatabaseRestart(Exception ex)
+        {
+            for(Exception? current=ex;current!=null;current=current.InnerException)
+                if(current is Npgsql.PostgresException pg && pg.SqlState is "57P01" or "57P02" or "57P03")
+                    return true;
+            return false;
         }
 
         /// <summary>
