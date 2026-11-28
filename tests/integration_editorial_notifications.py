@@ -200,6 +200,30 @@ def main():
     assert ranking["Entries"][1]["DisplayName"] == "CI L.", ranking
     assert all("learner-ci-" not in row["DisplayName"] for row in ranking["Entries"])
 
+    # Verify privacy preferences cannot expose peer IDs/emails, and changes
+    # take effect on both ranking routes without shared response caching.
+    preference = "/api/users/leaderboard-preferences"
+    assert api("GET", preference)[0] == 401
+    assert api("PUT", preference, {"ShareLeaderboardFullName": True}, admin)[0] == 403
+    expect("PUT", preference, 200, {"ShareLeaderboardFullName": True}, learner2)
+    routes = ("/api/users/leaderboard?stageId=1",
+              "/api/legacy/users/leaderboard?stageId=1")
+    for route in routes:
+        response = expect("GET", route, 200, token=learner1)
+        peer = next(row for row in response["Entries"] if not row["IsCurrentUser"])
+        assert peer["DisplayName"] == "CI Learner 9102", peer
+        assert peer.get("UserId") is None and "Email" not in peer, peer
+        req = urllib.request.Request(BASE + route, headers={"Authorization": "Bearer " + learner1})
+        with urllib.request.urlopen(req, timeout=25) as res:
+            assert "no-store" in res.headers.get("Cache-Control", "").lower(), route
+    expect("PUT", preference, 200, {"ShareLeaderboardFullName": False}, learner2)
+    for route in routes:
+        response = expect("GET", route, 200, token=learner1)
+        peer = next(row for row in response["Entries"] if not row["IsCurrentUser"])
+        assert peer["DisplayName"] == "CI L.", peer
+        assert peer.get("UserId") is None and "Email" not in peer, peer
+
+
     # Daily challenge is Premium-only; Free solves do not unlock it.
     assert api("GET", "/api/users/daily-challenge?stageId=1", token=learner1)[0] == 403
 
