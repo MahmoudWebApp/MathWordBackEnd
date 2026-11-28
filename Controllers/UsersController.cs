@@ -449,7 +449,7 @@ namespace MathWorldAPI.Controllers
             StatusCodes.Status200OK)]
         public async Task<
             ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetFavorites([FromQuery] int page = 1, [FromQuery] int? pageSize = null)
-            => await RetryListReadAsync(() => GetFavoritesCore(page, pageSize));
+            => await RetryListReadAsync<ProblemPreviewDto>(() => GetFavoritesCore(page, pageSize));
 
         private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetFavoritesCore(int page,int? pageSize)
         {
@@ -534,7 +534,7 @@ namespace MathWorldAPI.Controllers
             StatusCodes.Status200OK)]
         public async Task<
             ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetSolvedProblems([FromQuery] int page = 1, [FromQuery] int? pageSize = null)
-            => await RetryListReadAsync(() => GetSolvedCore(page, pageSize));
+            => await RetryListReadAsync<ProblemPreviewDto>(() => GetSolvedCore(page, pageSize));
 
         private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> GetSolvedCore(int page,int? pageSize)
         {
@@ -665,8 +665,8 @@ namespace MathWorldAPI.Controllers
         // Aiven terminated an existing read connection (SQLSTATE 57P01).
         // Retry only these read-only actions, once. No global write retry,
         // transaction replay, or extra timeout retry.
-        private async Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>> RetryListReadAsync(
-            Func<Task<ActionResult<ApiResponse<List<ProblemPreviewDto>>>>> read)
+        private async Task<ActionResult<ApiResponse<List<T>>>> RetryListReadAsync<T>(
+            Func<Task<ActionResult<ApiResponse<List<T>>>>> read)
         {
             try { return await read(); }
             catch(Exception ex) when (!HttpContext.RequestAborted.IsCancellationRequested &&
@@ -701,6 +701,10 @@ namespace MathWorldAPI.Controllers
                 [FromQuery] bool includeArchived = false,
                 [FromQuery] int? pageSize = null, [FromQuery] int page = 1,
                 [FromQuery] int? stageId = null, [FromQuery] bool dueOnly = false)
+            => await RetryListReadAsync<ErrorNotebookProblemDto>(() => GetErrorNotebookCore(includeArchived,pageSize,page,stageId,dueOnly));
+
+        private async Task<ActionResult<ApiResponse<List<ErrorNotebookProblemDto>>>> GetErrorNotebookCore(
+            bool includeArchived,int? pageSize,int page,int? stageId,bool dueOnly)
         {
             if (page < 1 || page > 10000 || pageSize is < 1 or > 50) return BadRequest();
             var userId =
@@ -729,10 +733,13 @@ namespace MathWorldAPI.Controllers
                         progress.Problem.Category.StageId == progress.Problem.StageId &&
                         progress.UserId == userId &&
                         progress.IsInErrorNotebook);
-            var scopedProblems=track is null?_context.Problems.AsNoTracking():tracks.ValidProblems(track.Id);
-
+            // Same validated track relation, without a second outer Problems query.
             if(track is not null)
-                query=query.Where(p=>scopedProblems.Any(q=>q.Id==p.ProblemId));
+            {
+                var trackId=track.Id;
+                var validLinks=LearningTrackService.ValidLinksFor(_context);
+                query=query.Where(p=>validLinks.Any(q=>q.TrackId==trackId&&q.ProblemId==p.ProblemId));
+            }
 
             if (!includeArchived)
             {
