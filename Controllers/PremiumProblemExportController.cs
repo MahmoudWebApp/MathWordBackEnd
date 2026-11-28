@@ -17,11 +17,17 @@ public sealed class PremiumProblemExportController(
     AppDbContext db, IConfiguration configuration,
     ProblemCategoryAccessService access, LearningTrackService tracks) : ControllerBase
 {
+    // Expensive rendering is intentionally bounded on the free instance.
+    private static readonly SemaphoreSlim RenderSlot = new(1,1);
+
     [HttpGet("{problemId:int}/export-content")]
+    [HttpGet("{problemId:int}/export")]
     [EnableRateLimiting("solution-preview")]
-    public async Task<IActionResult> Get(int problemId, [FromQuery] string? language, CancellationToken ct)
+    public async Task<IActionResult> Get(int problemId, [FromQuery] string? language, [FromQuery] string? format, CancellationToken ct)
     {
-        if (problemId <= 0 || language is not ("ar" or "en"))
+        if (problemId <= 0 || language is not ("ar" or "en") ||
+            (format is not null && format is not ("pdf" or "docx")) ||
+            (Request.Path.Value?.EndsWith("/export", StringComparison.OrdinalIgnoreCase) == true && format is null))
             return BadRequest(new { Message = "InvalidExportRequest" });
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uid) || uid <= 0)
             return Unauthorized();
@@ -81,16 +87,38 @@ public sealed class PremiumProblemExportController(
             .Select(d => new { d.SchemaVersion, d.DiagramJson, d.AltTextAr, d.AltTextEn })
             .SingleOrDefaultAsync(ct);
         object? scene = null;
+        System.Text.Json.JsonElement? geometry = null;
         if (diagram != null)
         {
             if (diagram.SchemaVersion != 1 ||
                 !GeometrySceneValidator.TryParse(diagram.DiagramJson, out var parsed))
                 return Conflict(new { Message = "ExportDiagramUnavailable" });
+            geometry = parsed;
             scene = new {
                 schemaVersion = 1, viewport = parsed.GetProperty("viewport"),
                 objects = parsed.GetProperty("objects"),
                 altTextAr = diagram.AltTextAr, altTextEn = diagram.AltTextEn
             };
+        }
+        if (format is not null)
+        {
+            if (!await RenderSlot.WaitAsync(0, ct))
+                return StatusCode(429, new { Message = "ExportBusy" });
+            try
+            {
+                var data = new ProblemDocument(source.Title,source.Question,source.Solution,
+                    source.Stage,source.Category,source.Points,
+                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar);
+                var bytes = ProblemDocumentExporter.Create(data,format,ct);
+                return File(bytes,format=="pdf" ? "application/pdf" :
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    $"MathWorld-question-{problemId}-{language}.{format}");
+            }
+            catch (InvalidDataException)
+            {
+                return UnprocessableEntity(new { Message = "ExportRenderingUnavailable" });
+            }
+            finally { RenderSlot.Release(); }
         }
         return Ok(new { Language = language, source.Title, source.Question, source.Solution,
             source.Stage, source.Category, source.Points, source.Options, Diagram = scene });

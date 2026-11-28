@@ -36,6 +36,8 @@ public static class PremiumAnalyticsPdfExporter
         return true;
     }, LazyThreadSafetyMode.ExecutionAndPublication);
 
+    internal static void EnsureFontsInitialized() => _ = Initialized.Value;
+
     public static byte[] Create(
         StudentPremiumAnalyticsController.StudentAnalyticsReport report, bool ar)
     {
