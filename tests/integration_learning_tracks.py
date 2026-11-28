@@ -341,7 +341,19 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     assert bool(doc.findall(".//w:pPr/w:bidi",ns))==(language=="ar")
                     text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
                     assert ("طريقة الحل" if language=="ar" else "Solution") in text
-                    assert len([n for n in z.namelist() if n.startswith("word/media/")])>=5
+                    # Logo remains embedded; the four numeric options are now
+                    # editable runs, not four raster images.
+                    assert len([n for n in z.namelist() if n.startswith("word/media/")])==1
+                    question = "ما نتيجة 1 + 1؟" if language=="ar" else "What is 1 + 1?"
+                    assert text.count(question)==1
+                    options=[]
+                    for paragraph in doc.findall(".//w:p",ns):
+                        if paragraph.find("w:pPr/w:shd",ns) is not None:
+                            runs=[n.text or "" for n in paragraph.findall(".//w:t",ns)]
+                            options.append("".join(runs).replace("\u2066","").replace("\u2069",""))
+                    assert len(options)==4
+                    assert all(any(x.startswith(f"{i}. {i}") for x in options) for i in range(1,5))
+                    assert ("صحيحة" if language=="ar" else "Correct") in options[1]
                     assert len(doc.findall(".//w:shd[@w:fill='ECFDF5']",ns))==1
                     assert ("الإجابة الصحيحة" if language=="ar" else "Correct answer") not in text
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
