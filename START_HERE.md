@@ -41,6 +41,11 @@ Updated 2026-11-28. Central handoff for any new developer or AI account. Decisio
 - Profile API/DB/client separately; cold/warm p50/p95, query plans/compound indexes, N+1, projections, server pagination/filter/search, bounded user-safe cache, cancellation/backoff and duplicate requests. Verify actual authenticated web/mobile speed; no removing functionality or fake success.
 - Recent checkpoint reported in conversations, not freshly verified here: backend PR 227, web PR 151, mobile PR 118 merged; signed Android workflow 46162179247 and temporary artifact 15270561863. https://github.com/MahmoudWebApp/MathWordBackEnd/pull/227 ; https://github.com/MahmoudWebApp/MathWorldFrontend/pull/151 ; https://github.com/MahmoudWebApp/mathworld-mobile/pull/118 ; https://github.com/MahmoudWebApp/mathworld-mobile/actions/runs/46162179247 . Recheck latest main/CI/live deploy/real device; artifact links expire. Preserve signing continuity; encrypted secure signing-key backup outside Git.
 
+## Risk management and launch gates — owner approved 2026-11-28
+- Study and implement risk controls in parallel with development, then verify VPS/migration and formal launch gates before promotion. See [risk register](RISK_REGISTER.md), [legal readiness](LEGAL_COMPLIANCE.md), [security audit checklist](SECURITY_AUDIT.md), [disaster recovery plan](DISASTER_RECOVERY.md), [launch checklist](LAUNCH_CHECKLIST.md). These are plans, not completed controls.
+- Trademark registration may be deferred to 2028; prelaunch clearance and periodic risk reassessment remain necessary. Netherlands/Benelux and UAE are possible jurisdictions, not selected. No paid services, filing, or migration authorized here.
+- Business plan and brand guidelines remain separate deliverables; Canva connection and editable assets pending. Engineering checkpoint in launch checklist.
+
 ## Continuity rules
 1. Read this file, linked canonical docs, latest commits/PRs and actual code, deployment and DB status when authorized. Separate planned, code complete, CI verified, deployed and accepted; no false completion.
 2. Pick highest-value unfinished authorized task, don't redo completed work unless regression proven. For every batch update ledger/handoff with changed files, SHA/PR, tests, release proof or missing proof, blockers and next task.
