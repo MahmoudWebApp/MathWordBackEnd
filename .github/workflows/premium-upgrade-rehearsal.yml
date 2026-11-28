@@ -72,7 +72,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: |
+            9.0.x
+            10.0.x
       - name: Compile current main without deploying
         working-directory: baseline
         run: dotnet build MathWorldAPI.csproj --configuration Release
