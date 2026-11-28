@@ -152,13 +152,23 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             !await categoryProblems.AnyAsync(ct)))return NotFound();
         if(total==0 || (page-1)*pageSize>=total)
             return Ok(new{TrackId=id,CategoryId=categoryId,Total=total,Page=page,PageSize=pageSize,Items=Array.Empty<object>()});
-        var items=await valid.OrderBy(p=>scopedProgress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.IsSolved)).ThenBy(p=>p.Id).Skip((page-1)*pageSize).Take(pageSize)
-            .Select(p=>new{p.Id,p.CategoryId,p.TitleAr,p.TitleEn,p.Points,p.StageId,
-                CategoryNameAr=p.Category.NameAr,CategoryNameEn=p.Category.NameEn,
-                StageNameAr=p.Stage.NameAr,StageNameEn=p.Stage.NameEn,
-                IsSolved=scopedProgress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.IsSolved),
-                HasAttempted=scopedProgress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.Attempts>0),
-                IsFavorite=db.UserProgresses.AsNoTracking().Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.IsFavorite)})
+        // Unique (UserId, ProblemId, PracticeScopeId) guarantees at most one
+        // matching progress row. Reuse it for ordering and both status flags.
+        // Favorites remain global (legacy scope), independent of track progress.
+        var learnerProgress=scopedProgress.AsNoTracking().Where(x=>x.UserId==uid);
+        var withProgress=from p in valid
+            join state in learnerProgress on p.Id equals state.ProblemId into states
+            from state in states.DefaultIfEmpty()
+            select new {Problem=p,IsSolved=state!=null&&state.IsSolved,
+                HasAttempted=state!=null&&state.Attempts>0};
+        var items=await withProgress.OrderBy(x=>x.IsSolved).ThenBy(x=>x.Problem.Id)
+            .Skip((page-1)*pageSize).Take(pageSize)
+            .Select(x=>new{x.Problem.Id,x.Problem.CategoryId,x.Problem.TitleAr,x.Problem.TitleEn,
+                x.Problem.Points,x.Problem.StageId,
+                CategoryNameAr=x.Problem.Category.NameAr,CategoryNameEn=x.Problem.Category.NameEn,
+                StageNameAr=x.Problem.Stage.NameAr,StageNameEn=x.Problem.Stage.NameEn,
+                x.IsSolved,x.HasAttempted,
+                IsFavorite=db.UserProgresses.AsNoTracking().Any(f=>f.UserId==uid&&f.ProblemId==x.Problem.Id&&f.IsFavorite)})
             .ToListAsync(ct);
         return Ok(new{TrackId=id,CategoryId=categoryId,Total=total,Page=page,PageSize=pageSize,Items=items});
     }
