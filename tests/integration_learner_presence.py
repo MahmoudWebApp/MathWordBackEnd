@@ -190,7 +190,7 @@ def main():
     with urllib.request.urlopen(csv_request, timeout=10) as csv_response:
         exported = csv_response.read().decode("utf-8-sig")
         cache_directives = {item.strip().lower() for item in csv_response.headers.get("Cache-Control", "").split(",")}
-    assert {"no-store", "private"} <= cache_directives, cache_directives
+        assert {"no-store", "private"} <= cache_directives, cache_directives
         assert csv_response.headers.get("Content-Type", "").startswith("text/csv")
         assert exported.startswith("EventId,ActorUserId,ActorName,")
         assert "ExplicitSignOut" in exported, exported
