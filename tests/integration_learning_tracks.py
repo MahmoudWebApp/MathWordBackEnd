@@ -213,6 +213,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     # Disposable fixture only: verify Premium's scoped resume, challenge and
     # report do not return unrelated problems in the same stage.
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    export_route=f"/api/problems/{pid}/export-content"
+    expect("GET",export_route+"?language=en",401)
+    expect("GET",export_route+"?language=fr",400,token=student)
+    expect("GET",export_route+"?language=en",403,token=student)
     resume=expect("GET","/api/users/learning-tracks/continue",200,token=student)
     assert resume["TrackId"]==tid and resume["Problem"]["Id"]==pid
     expect("GET",f"/api/problems/{pid}/hints?practiceScopeId=0",409,token=student)
@@ -252,6 +256,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4},student)
     expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":tid},student)
     assert expect("GET",practice,200,token=student)["Items"][0]["IsSolved"]
+    expect("GET",export_route+"?language=en",403,token=student)
     filtered=expect("GET",practice+"?hideSolved=true",200,token=student)
     assert filtered["Total"]==0 and filtered["Items"]==[]
     assert expect("GET",practice+"?hideSolved=false",200,token=student)["Total"]==1
@@ -286,6 +291,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==0
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    expect("GET",export_route+"?language=en",403,token=student)
     # The same shared question has different practice histories per grade.
     expect("GET",f"/api/users/premium-analytics?trackId={tid}",400,token=student)
     new_report=expect("GET",f"/api/users/premium-analytics?trackId={oid}",200,token=student)
@@ -293,6 +299,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert not next(b for b in new_badges if b["Key"]==f"track_{oid}_grade_champion")["Earned"]
     assert not any(b["Key"]==f"track_{tid}_grade_champion" for b in new_badges)
     expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
+    for language in ("ar","en"):
+        exported=expect("GET",export_route+"?language="+language,200,token=student)
+        assert exported["Language"]==language and exported["Question"] and exported["Solution"]
+        assert sum(o["IsCorrect"] for o in exported["Options"])==1
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]

@@ -1,0 +1,98 @@
+using System.Security.Claims;
+using MathWorldAPI.Data;
+using MathWorldAPI.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
+
+namespace MathWorldAPI.Controllers;
+
+/// <summary>Read-only authorized source for a single-problem document.</summary>
+[ApiController]
+[Route("api/problems")]
+[Authorize(Roles = "Student")]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+public sealed class PremiumProblemExportController(
+    AppDbContext db, IConfiguration configuration,
+    ProblemCategoryAccessService access, LearningTrackService tracks) : ControllerBase
+{
+    [HttpGet("{problemId:int}/export-content")]
+    [EnableRateLimiting("solution-preview")]
+    public async Task<IActionResult> Get(int problemId, [FromQuery] string? language, CancellationToken ct)
+    {
+        if (problemId <= 0 || language is not ("ar" or "en"))
+            return BadRequest(new { Message = "InvalidExportRequest" });
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uid) || uid <= 0)
+            return Unauthorized();
+
+        var student = await db.Users.AsNoTracking()
+            .Where(u => u.Id == uid && u.IsActive && u.Role == "Student")
+            .Select(u => new { u.SubscriptionType, u.PremiumExpiresAtUtc })
+            .SingleOrDefaultAsync(ct);
+        if (student is null || !PremiumEntitlement.IsActive(student.SubscriptionType, student.PremiumExpiresAtUtc))
+            return StatusCode(403, new { Message = "PremiumRequired" });
+
+        var problem = await db.Problems.AsNoTracking().Where(p => p.Id == problemId)
+            .Select(p => new { p.StageId, p.CategoryId }).SingleOrDefaultAsync(ct);
+        if (problem is null) return NotFound(new { Message = "ProblemNotFound" });
+        if (!await access.CanReadProblemAsync(User, problem.StageId, problem.CategoryId, ct))
+            return StatusCode(403, new { Message = "CategoryLocked" });
+        var membership = await tracks.ResolvePracticeAccessAsync(User, problemId, ct);
+        if (!membership.Allowed)
+            return StatusCode(403, new { Message = "CurrentTrackOnly" });
+
+        var scope = TrackPractice.Scope(configuration, membership.TrackId);
+        var ar = language == "ar";
+        var progress = TrackPractice.For(db, scope).AsNoTracking();
+        // Read the solution only with a correct solve in the current scope.
+        // Recheck entitlement in the same query to reject revocation.
+        var now = DateTime.UtcNow;
+        var source = await db.Problems.AsNoTracking()
+            .Where(p => p.Id == problemId && p.StageId == problem.StageId &&
+                p.CategoryId == problem.CategoryId &&
+                db.Users.Any(u => u.Id == uid && u.IsActive && u.Role == "Student" &&
+                    u.SubscriptionType.ToLower() == "premium" &&
+                    (u.PremiumExpiresAtUtc == null || u.PremiumExpiresAtUtc > now) &&
+                    (membership.TrackId == null || u.CurrentTrackId == membership.TrackId)) &&
+                progress.Any(x => x.UserId == uid && x.ProblemId == p.Id &&
+                    x.IsSolved && x.IsCorrect && x.Attempts > 0))
+            .Select(p => new
+            {
+                Title = ar ? p.TitleAr : p.TitleEn,
+                Question = ar ? p.QuestionTextAr : p.QuestionTextEn,
+                Solution = ar ? p.DetailedSolutionAr : p.DetailedSolutionEn,
+                Stage = ar ? p.Stage.NameAr : p.Stage.NameEn,
+                Category = ar ? p.Category.NameAr : p.Category.NameEn,
+                p.Points,
+                Options = p.Options.OrderBy(o => o.Order).ThenBy(o => o.Id)
+                    .Select(o => new { o.LatexCode, o.IsCorrect }).ToList()
+            }).SingleOrDefaultAsync(ct);
+        if (source is null)
+            return StatusCode(403, new { Message = "SolveBeforeSolution" });
+        if (string.IsNullOrWhiteSpace(source.Title) ||
+            string.IsNullOrWhiteSpace(source.Question) ||
+            string.IsNullOrWhiteSpace(source.Solution) ||
+            source.Options.Count(o => o.IsCorrect) != 1)
+            return Conflict(new { Message = "ExportContentUnavailable" });
+
+        var diagram = await db.ProblemDiagrams.AsNoTracking()
+            .Where(d => d.ProblemId == problemId)
+            .Select(d => new { d.SchemaVersion, d.DiagramJson, d.AltTextAr, d.AltTextEn })
+            .SingleOrDefaultAsync(ct);
+        object? scene = null;
+        if (diagram != null)
+        {
+            if (diagram.SchemaVersion != 1 ||
+                !GeometrySceneValidator.TryParse(diagram.DiagramJson, out var parsed))
+                return Conflict(new { Message = "ExportDiagramUnavailable" });
+            scene = new {
+                schemaVersion = 1, viewport = parsed.GetProperty("viewport"),
+                objects = parsed.GetProperty("objects"),
+                altTextAr = diagram.AltTextAr, altTextEn = diagram.AltTextEn
+            };
+        }
+        return Ok(new { Language = language, source.Title, source.Question, source.Solution,
+            source.Stage, source.Category, source.Points, source.Options, Diagram = scene });
+    }
+}
