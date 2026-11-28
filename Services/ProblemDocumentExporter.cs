@@ -38,17 +38,33 @@ public static class ProblemDocumentExporter
         var ratio=Math.Min(scale,Math.Min(maxWidth/bmp.Width,maxHeight/bmp.Height));
         return new Part(alt,Png:png,Width:bmp.Width*ratio,Height:bmp.Height*ratio);
     }
+    // Keep ordinary numbers and arithmetic selectable and inline. Only
+    // expressions that actually require typesetting become images.
+    private static string? PlainMath(string tex)
+    {
+        var value=tex.Trim().Replace(@"\times","×").Replace(@"\div","÷").Replace(@"\cdot","·")
+            .Replace(@"\leq","≤").Replace(@"\geq","≥").Replace(@"\neq","≠");
+        return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%]+$") ? value : null;
+    }
+    private static string Ltr(string value) => "\u2066"+value+"\u2069";
     private static Part Equation(string tex)
     {
         tex=tex.Trim();
         if(tex.Length>1500 || tex.Length==0) throw new InvalidDataException("Unsupported equation size");
+        if(PlainMath(tex) is string plain) return new Part(Ltr(plain));
         // Plain Arabic option text is shaped by the document text engine.
         if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
         var painter=new MathPainter{LaTeX=tex,FontSize=36,TextColor=SKColors.Black};
         if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
         using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
         using var buffer=new MemoryStream();png.CopyTo(buffer);
-        return Picture(buffer.ToArray(),tex,420,150,0.36f);
+        // An opaque background keeps black formulas legible in viewers
+        // which recolor the page for dark mode.
+        using var source=SKBitmap.Decode(buffer.ToArray()) ?? throw new InvalidDataException("Equation image unavailable");
+        using var opaque=new SKBitmap(source.Width,source.Height);
+        using(var canvas=new SKCanvas(opaque)){canvas.Clear(SKColors.White);canvas.DrawBitmap(source,0,0);}
+        using var image=SKImage.FromBitmap(opaque);using var encoded=image.Encode(SKEncodedImageFormat.Png,100);
+        return Picture(encoded.ToArray(),tex,420,150,0.36f);
     }
     private static string Unwrap(string token)
     {
@@ -69,22 +85,45 @@ public static class ProblemDocumentExporter
             new(T("السؤال","Question"),Purple,true)};
         void Rich(string value)
         {
+            var line=new System.Text.StringBuilder();
+            void Flush()
+            {
+                if(line.Length==0)return;
+                var text=line.ToString().Trim();line.Clear();
+                if(text.Length>0)items.Add(new Part(text));
+            }
             foreach(var token in MathTokens.Split(value))
             {
                 ct.ThrowIfCancellationRequested();
                 if(items.Count>180)throw new InvalidDataException("Too many document elements");
-                if(string.IsNullOrWhiteSpace(token))continue;
-                if(MathTokens.IsMatch(token))items.Add(Equation(Unwrap(token)));
-                else foreach(var line in token.Split('\n'))
-                    if(!string.IsNullOrWhiteSpace(line)){
-                        var trimmed=line.Trim();
-                        // Standalone plain arithmetic must remain left-to-right in both locales.
-                        items.Add(Regex.IsMatch(trimmed,@"^[0-9\s+\-*/=().×÷−]+$")&&trimmed.Contains('=')
-                            ? Equation(trimmed.Replace("×",@"\times ").Replace("÷",@"\div ").Replace("−","-")):new Part(trimmed));
+                if(MathTokens.IsMatch(token))
+                {
+                    var tex=Unwrap(token);
+                    if(PlainMath(tex) is string plain)
+                    {
+                        line.Append(Ltr(plain));
                     }
+                    else
+                    {
+                        Flush();
+                        items.Add(Equation(tex));
+                    }
+                }
+                else
+                {
+                    var segments=token.Replace("\r\n","\n").Split('\n');
+                    for(var i=0;i<segments.Length;i++)
+                    {
+                        if(i>0)Flush();
+                        line.Append(segments[i]);
+                    }
+                }
             }
+            Flush();
         }
-        Rich(data.Title);Rich(data.Question);
+        // The title is a list preview; the question is the authoritative
+        // full prompt. Do not print the preview a second time.
+        Rich(string.IsNullOrWhiteSpace(data.Question)?data.Title:data.Question);
         if(data.Geometry is JsonElement scene)
         {
             items.Add(Diagram(scene,ar));
@@ -211,7 +250,7 @@ public static class ProblemDocumentExporter
             {
                 var props=new XElement(w+"pPr",
                     p.OptionLabel!=null?new XElement(w+"shd",new XAttribute(w+"fill",p.Correct?"ECFDF5":"F8FAFC")):null,
-                    ar?new XElement(w+"bidi"):null,
+                    ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]")?new XElement(w+"bidi"):null,
                     new XElement(w+"spacing",new XAttribute(w+"after","50")),
                     new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null&&p.OptionLabel==null?"center":ar?"right":"left")));
                 if(p.Heading)props.AddFirst(new XElement(w+"keepNext"));
@@ -225,8 +264,8 @@ public static class ProblemDocumentExporter
                         p.Heading?new XElement(w+"b"):null,p.Heading?new XElement(w+"bCs"):null,
                         new XElement(w+"color",new XAttribute(w+"val",p.Color)),
                         new XElement(w+"sz",new XAttribute(w+"val",sz)),new XElement(w+"szCs",new XAttribute(w+"val",sz)),
-                        ar?new XElement(w+"rtl"):null,
-                        new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi","ar"))),
+                        ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]")?new XElement(w+"rtl"):null,
+                        new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi",ar?"ar":"en-US"))),
                         new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.Text)));
                 }
                 else
