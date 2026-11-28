@@ -173,7 +173,7 @@ Assert(!gmailTransport.IsConfigured,"Missing Gmail refresh token must not fall b
 gmailConfig["MathWorldEmail:Gmail:RefreshToken"]="mock-refresh";
 Assert(gmailTransport.IsConfigured&&gmailTransport.AllowsRecipient(gmailItem.Recipient)&&!gmailTransport.AllowsRecipient("other@example.test"),"Gmail test recipient boundary.");
 Assert((await gmailTransport.SendAsync(gmailItem,mail,default)).State=="Accepted"&&gmailFactory.TokenCalls==1&&gmailFactory.SendCalls==1,"Gmail OAuth and MIME send.");
-Assert(gmailFactory.Mime.Contains("From: MathWorld <sender@example.test>")&&gmailFactory.Mime.Contains("To: recipient@example.test")&&gmailFactory.Mime.Contains("multipart/alternative")&&gmailFactory.Mime.Contains("=?UTF-8?B?"),"MIME headers and bilingual subject.");
+Assert(gmailFactory.Mime.Contains("From: MathSuper <sender@example.test>")&&gmailFactory.Mime.Contains("To: recipient@example.test")&&gmailFactory.Mime.Contains("multipart/alternative")&&gmailFactory.Mime.Contains("=?UTF-8?B?"),"MIME headers and bilingual subject.");
 Assert(gmailFactory.Mime.Contains(Convert.ToBase64String(Encoding.UTF8.GetBytes(mail.Html),Base64FormattingOptions.InsertLineBreaks)),"HTML body preserved.");
 gmailFactory.TokenStatus=System.Net.HttpStatusCode.BadRequest;
 Assert((await gmailTransport.SendAsync(gmailItem,mail,default)).State=="Failed"&&gmailFactory.SendCalls==1,"Token rejection must not send.");
@@ -418,7 +418,7 @@ using (var reopened = new ClosedXML.Excel.XLWorkbook(new MemoryStream(xlsx)))
     Assert(sheet.Cell("K14").GetDouble() == 42 &&
            sheet.Cell("D14").GetDouble() == 1,
         "Real report totals must remain numeric and accurately typed.");
-    Assert(sheet.Cell("B1").GetString().Contains("MathWorld") &&
+    Assert(sheet.Cell("B1").GetString().Contains("MathSuper") &&
            sheet.Cell("A6").GetDouble() == 1,
         "Visible report header and metric cards should contain real data.");
     Assert(sheet.Cell("B1").Style.Alignment.Horizontal == ClosedXML.Excel.XLAlignmentHorizontalValues.Right &&

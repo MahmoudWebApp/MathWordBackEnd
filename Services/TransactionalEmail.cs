@@ -27,8 +27,8 @@ public static class MathWorldEmailLayout
         var ar = locale == "ar";
         var p = brand.Profile;
         var name = ar ? p.NameAr : p.NameEn;
-        var wordmark = string.Equals(name,"MathWorld",StringComparison.OrdinalIgnoreCase)
-            ? "<span dir=\"ltr\"><span style=\"color:#5C24FF\">Math</span><span style=\"color:#FF2399\">World</span></span>"
+        var wordmark = string.Equals(name,PlatformBrandService.BrandName,StringComparison.OrdinalIgnoreCase)
+            ? "<span dir=\"ltr\"><span style=\"color:#5C24FF\">Math</span><span style=\"color:#FF2399\">Super</span></span>"
             : E(name);
         var description = ar ? p.DescriptionAr : p.DescriptionEn;
         var address = ar ? p.ContactAddressAr : p.ContactAddressEn;
@@ -45,7 +45,7 @@ public static class MathWorldEmailLayout
             html.Append($"<p><a style=\"display:inline-block;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none\" href=\"{E(actionUrl)}\">{E(actionLabel)}</a></p><p dir=\"ltr\" style=\"font-size:12px;overflow-wrap:anywhere;direction:ltr;text-align:{alignment}\">{E(actionUrl)}</p>");
             plain.AppendLine().AppendLine(actionLabel).AppendLine(actionUrl);
         }
-        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:20px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.6\"><strong>{wordmark}</strong><p>{(ar ? "هذه رسالة من منصة MathWorld." : "This is a message from MathWorld.")}</p>");
+        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:20px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.6\"><strong>{wordmark}</strong><p>{(ar ? "هذه رسالة من منصة MathSuper." : "This is a message from MathSuper.")}</p>");
         plain.AppendLine().AppendLine(name);
         foreach (var value in new[] { description, address, p.Phone, p.SupportEmail })
             if (!string.IsNullOrWhiteSpace(value)) { html.Append($"<div>{E(value)}</div>"); plain.AppendLine(value); }
@@ -121,7 +121,7 @@ public sealed class SmtpTransactionalEmailSender(IConfiguration configuration) :
         {
             using var message = new MailMessage
             {
-                From = new MailAddress(settings.From, "MathWorld"),
+                From = new MailAddress(settings.From, PlatformBrandService.BrandName),
                 Subject = email.Subject, Body = email.PlainText, IsBodyHtml = false,
                 SubjectEncoding = Encoding.UTF8, BodyEncoding = Encoding.UTF8
             };

@@ -18,8 +18,8 @@ public sealed record PlatformSocialLink
 
 public sealed record PlatformBrandProfile
 {
-    public string NameAr { get; init; } = "MathWorld";
-    public string NameEn { get; init; } = "MathWorld";
+    public string NameAr { get; init; } = PlatformBrandService.BrandName;
+    public string NameEn { get; init; } = PlatformBrandService.BrandName;
     public string? LogoUrl { get; init; }
     public string? SupportEmail { get; init; }
     public string? Phone { get; init; }
@@ -37,6 +37,7 @@ public sealed record PlatformBrandView(int Revision, string WebsiteUrl, Platform
 
 public sealed class PlatformBrandService(AppDbContext db, IConfiguration config)
 {
+    public const string BrandName = "MathSuper";
     public const string DefaultOrigin = "https://math-world-frontend.vercel.app";
     private const string LogoPath = "/mathworld-mark-transparent-v3.png";
 
@@ -120,9 +121,12 @@ public sealed class PlatformBrandService(AppDbContext db, IConfiguration config)
         return true;
     }
 
+    private static string NormalizeName(string value) =>
+        string.Equals(value.Trim(), "MathWorld", StringComparison.OrdinalIgnoreCase) ? BrandName : value.Trim();
+
     private PlatformBrandProfile Normalize(PlatformBrandProfile p) => p with
     {
-        NameAr = p.NameAr.Trim(), NameEn = p.NameEn.Trim(),
+        NameAr = NormalizeName(p.NameAr), NameEn = NormalizeName(p.NameEn),
         LogoUrl = Clean(p.LogoUrl) ?? Defaults().LogoUrl,
         SupportEmail = Clean(p.SupportEmail), Phone = Clean(p.Phone),
         ContactAddressAr = Clean(p.ContactAddressAr), ContactAddressEn = Clean(p.ContactAddressEn),

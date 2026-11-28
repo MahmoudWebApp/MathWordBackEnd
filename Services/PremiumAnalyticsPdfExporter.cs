@@ -14,7 +14,7 @@ namespace MathWorldAPI.Services;
 /// </summary>
 public static class PremiumAnalyticsPdfExporter
 {
-    // A restrained professional reporting palette. The official MathWorld
+    // A restrained professional reporting palette. The official MathSuper
     // logo above remains unchanged and embedded in both localized PDFs.
     private const string Navy = "#223047";
     private const string Teal = "#0F766E";
@@ -45,7 +45,7 @@ public static class PremiumAnalyticsPdfExporter
         _ = Initialized.Value;
         using var imageStream = typeof(PremiumAnalyticsPdfExporter).Assembly
             .GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("MathWorld approved report logo missing");
+            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var imageBuffer = new MemoryStream();
         imageStream.CopyTo(imageBuffer);
         var logo = imageBuffer.ToArray();
@@ -72,7 +72,7 @@ public static class PremiumAnalyticsPdfExporter
                     row.ConstantItem(56).Height(56).Image(logo);
                     row.RelativeItem().PaddingLeft(14).Column(column =>
                     {
-                        column.Item().Text("MathWorld").FontSize(20).Bold().FontColor(Navy);
+                        column.Item().Text("MathSuper").FontSize(20).Bold().FontColor(Navy);
                         column.Item().Text(ar ? "منصة الرياضيات التفاعلية" :
                             "Interactive mathematics learning").FontSize(9).FontColor(Teal);
                         column.Item().Text(ar ? "تقرير التقدم في الرياضيات" :
@@ -203,7 +203,7 @@ public static class PremiumAnalyticsPdfExporter
 
                 page.Footer().PaddingTop(8).BorderTop(1).BorderColor(Border).Row(row =>
                 {
-                    row.RelativeItem().Text("MathWorld").FontColor(Navy).SemiBold();
+                    row.RelativeItem().Text("MathSuper").FontColor(Navy).SemiBold();
                     row.RelativeItem().AlignRight().Text(text =>
                     {
                         text.Span(ar ? "الصفحة " : "Page ");
@@ -223,7 +223,7 @@ public static class PremiumAnalyticsPdfExporter
     {
         _ = Initialized.Value;
         using var imageStream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("MathWorld approved logo missing");
+            ?? throw new InvalidOperationException("MathSuper approved logo missing");
         using var buffer=new MemoryStream();imageStream.CopyTo(buffer);var logo=buffer.ToArray();
         string T(string a,string e)=>ar?a:e;
         var groups=new (string Title,string[] Lines)[]
@@ -262,7 +262,7 @@ public static class PremiumAnalyticsPdfExporter
         return Document.Create(doc=>doc.Page(page=>{
             page.Size(PageSizes.A4);page.Margin(34);page.PageColor(Colors.White);
             page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(11).FontColor(Navy));
-            page.Header().Row(row=>{row.ConstantItem(44).Height(44).Image(logo);row.RelativeItem().PaddingHorizontal(12).AlignMiddle().Text(T("MathWorld | دليل إضافة المسائل","MathWorld | Problem authoring guide")).FontSize(18).Bold().FontColor(Teal);});
+            page.Header().Row(row=>{row.ConstantItem(44).Height(44).Image(logo);row.RelativeItem().PaddingHorizontal(12).AlignMiddle().Text(T("MathSuper | دليل إضافة المسائل","MathSuper | Problem authoring guide")).FontSize(18).Bold().FontColor(Teal);});
             var root=page.Content().PaddingTop(14);root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
             root.Column(col=>{
                 col.Spacing(10);
@@ -271,7 +271,7 @@ public static class PremiumAnalyticsPdfExporter
                     foreach(var line in group.Lines)col.Item().PaddingHorizontal(6).Text(line);
                 }
             });
-            page.Footer().AlignCenter().Text(t=>{t.Span("MathWorld • ");t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
+            page.Footer().AlignCenter().Text(t=>{t.Span("MathSuper • ");t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
         })).GeneratePdf();
     }
 
@@ -279,7 +279,7 @@ public static class PremiumAnalyticsPdfExporter
     {
         _ = Initialized.Value;
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("MathWorld approved report logo missing");
+            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
         return Document.Create(document=>document.Page(page=>{
             page.Size(PageSizes.A4.Landscape());page.Margin(36);page.PageColor(Colors.White);
@@ -287,7 +287,7 @@ public static class PremiumAnalyticsPdfExporter
             var root=page.Content();root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
             root.Border(2).BorderColor(Teal).Padding(24).Column(col=>{
                 col.Spacing(12);col.Item().AlignCenter().Width(60).Height(60).Image(logo);
-                col.Item().AlignCenter().Text("MathWorld").FontSize(25).Bold().FontColor(Teal);
+                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor(Teal);
                 col.Item().AlignCenter().Text(ar?"شهادة اجتياز امتحان":"Exam achievement certificate").FontSize(27).Bold();
                 col.Item().AlignCenter().Text(exam.CertificateStudentName??"").FontSize(24).SemiBold();
                 col.Item().AlignCenter().Text(ar?exam.TitleAr:exam.TitleEn).FontSize(20).SemiBold();
@@ -295,7 +295,7 @@ public static class PremiumAnalyticsPdfExporter
                 col.Item().AlignCenter().Text(exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture));
                 col.Item().AlignCenter().Text(ar?"رمز التحقق":"Verification code").FontSize(11);
                 col.Item().ContentFromLeftToRight().AlignCenter().Text(exam.VerificationCode??"").FontSize(12).SemiBold();
-                col.Item().AlignCenter().Text(ar?"شهادة تعليمية صادرة عن MathWorld، وليست اعتماداً أكاديمياً خارجياً.":"Issued by MathWorld; not an external academic accreditation.").FontSize(10);
+                col.Item().AlignCenter().Text(ar?"شهادة تعليمية صادرة عن MathSuper، وليست اعتماداً أكاديمياً خارجياً.":"Issued by MathSuper; not an external academic accreditation.").FontSize(10);
             });
         })).GeneratePdf();
     }
@@ -304,7 +304,7 @@ public static class PremiumAnalyticsPdfExporter
     {
         _ = Initialized.Value;
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("MathWorld approved report logo missing");
+            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);
         var logo=buffer.ToArray();
         var c=certificate;
@@ -316,7 +316,7 @@ public static class PremiumAnalyticsPdfExporter
             root.Border(2).BorderColor(Teal).Padding(24).Column(col=>{
                 col.Spacing(12);
                 col.Item().AlignCenter().Width(60).Height(60).Image(logo);
-                col.Item().AlignCenter().Text("MathWorld").FontSize(25).Bold().FontColor(Teal);
+                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor(Teal);
                 col.Item().AlignCenter().Text(ar?"شهادة إكمال وإتقان":"Certificate of completion and mastery").FontSize(27).Bold();
                 col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(13);
                 col.Item().AlignCenter().Text(c.StudentName).FontSize(25).SemiBold();
@@ -326,7 +326,7 @@ public static class PremiumAnalyticsPdfExporter
                 col.Item().AlignCenter().Text(c.IssuedAtUtc.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)).SemiBold();
                 col.Item().PaddingTop(6).BorderTop(1).BorderColor(Border).PaddingTop(8).AlignCenter().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11);
                 col.Item().ContentFromLeftToRight().AlignCenter().Text(c.VerificationCode).FontSize(12).SemiBold();
-                col.Item().AlignCenter().Text(ar?"شهادة إنجاز تعليمية من MathWorld، وليست اعتماداً أكاديمياً رسمياً.":"A MathWorld learning achievement, not a formal academic accreditation.").FontSize(9);
+                col.Item().AlignCenter().Text(ar?"شهادة إنجاز تعليمية من MathSuper، وليست اعتماداً أكاديمياً رسمياً.":"A MathSuper learning achievement, not a formal academic accreditation.").FontSize(9);
             });
         })).GeneratePdf();
     }

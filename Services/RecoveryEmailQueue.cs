@@ -39,7 +39,7 @@ public sealed class BrevoEmailTransport(IConfiguration config, IHttpClientFactor
         request.Headers.Add("api-key", Read("ApiKey"));
         request.Content = JsonContent.Create(new
         {
-            sender = new { email = Read("From"), name = "MathWorld" },
+            sender = new { email = Read("From"), name = "MathSuper" },
             to = new[] { new { email = item.Recipient } },
             subject = email.Subject,
             htmlContent = email.Html,
@@ -248,7 +248,7 @@ public sealed class RecoveryEmailWorker(IServiceScopeFactory scopes, IConfigurat
             if(RecoveryTokenCodec.Hash(secret)!=grant.TokenHash)return new("Cancelled",ErrorCode:"RecoveryKeyRotated");
             var url=brand.WebsiteUrl+"/"+item.Locale+"/verify-email#token="+secret;
             var code=codec.DeriveEmailVerificationCode(grant.Id);
-            email=MathWorldEmailLayout.Render(brand,item.Locale,ar?"أهلاً بك في MathWorld — تأكيد البريد":"Welcome to MathWorld — verify your email",
+            email=MathWorldEmailLayout.Render(brand,item.Locale,ar?"أهلاً بك في MathSuper — تأكيد البريد":"Welcome to MathSuper — verify your email",
                 ar?$"رمز تأكيد بريدك: {code}. أدخله في التطبيق خلال 20 دقيقة أو استخدم الرابط أدناه. لا تشارك الرمز مع أي شخص. تجاهل الرسالة إن لم تطلبها."
                 :$"Your email verification code: {code}. Enter it in the app within 20 minutes or use the link below. Never share the code. Ignore this email if you did not request it.",
                 ar?"تأكيد البريد":"Verify email",url);

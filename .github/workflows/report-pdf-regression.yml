@@ -39,8 +39,8 @@ jobs:
           sed -n '1,20p' ci-reports/ar.txt
           echo '--- EN extracted text ---'
           sed -n '1,20p' ci-reports/en.txt
-          grep -q 'MathWorld' ci-reports/ar.txt
-          grep -q 'MathWorld' ci-reports/en.txt
+          grep -q 'MathSuper' ci-reports/ar.txt
+          grep -q 'MathSuper' ci-reports/en.txt
           grep -q 'Mathematics progress report' ci-reports/en.txt
           # RTL PDF extraction may reorder Arabic words; verify Arabic text
           # is extractable rather than requiring one visual-order substring.
