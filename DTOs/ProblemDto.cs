@@ -564,6 +564,7 @@ namespace MathWorldAPI.DTOs
     public class ErrorNotebookProblemDto
     {
         public int Id { get; set; }
+        public int NotebookTrackId { get; set; }
         public string Title { get; set; } = string.Empty;
         public int StageId { get; set; }
         public string StageName { get; set; } = string.Empty;
@@ -585,6 +586,7 @@ namespace MathWorldAPI.DTOs
     public class SetErrorNotebookArchiveDto
     {
         public bool IsArchived { get; set; }
+        public int? NotebookTrackId { get; set; }
     }
 
     /// <summary>
