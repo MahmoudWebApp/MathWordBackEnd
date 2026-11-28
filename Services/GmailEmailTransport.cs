@@ -29,7 +29,7 @@ internal static class GmailEmailTransport
         }
         if(part.Length>0)words.Add("=?UTF-8?B?"+Convert.ToBase64String(Encoding.UTF8.GetBytes(part.ToString()))+"?=");
         var subject=string.Join("\r\n ",words);
-        return "From: MathWorld <"+from+">\r\nTo: "+item.Recipient+
+        return "From: "+PlatformBrandService.BrandName+" <"+from+">\r\nTo: "+item.Recipient+
             "\r\nSubject: "+subject+"\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\""+boundary+"\"\r\n\r\n"+
             "--"+boundary+"\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"+Base64Body(mail.PlainText)+"\r\n"+
             "--"+boundary+"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"+Base64Body(mail.Html)+"\r\n--"+boundary+"--\r\n";
