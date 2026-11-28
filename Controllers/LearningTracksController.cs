@@ -130,8 +130,8 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
         var uid=int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         if(!await db.Users.AsNoTracking().AnyAsync(u=>u.Id==uid&&u.IsActive&&u.Role=="Student"&&u.CurrentStageId==t.StageId&&u.CurrentTrackId==id,ct))
             return StatusCode(403,new{Message="CurrentTrackOnly"});
-        var valid=tracks.ValidProblems(id).Where(p=>p.CategoryId==categoryId);
-        if(!await valid.AnyAsync(ct))return NotFound();
+        var categoryProblems=tracks.ValidProblems(id).Where(p=>p.CategoryId==categoryId);
+        var valid=categoryProblems;
         var scopedProgress=TrackPractice.For(db,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),id));
         if(hideSolved)valid=valid.Where(p=>!scopedProgress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.IsSolved));
         var term=q?.Trim();
@@ -145,6 +145,13 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
                 EF.Functions.ILike(p.QuestionTextEn,pattern,"!"));
         }
         var total=await valid.CountAsync(ct);
+        // A nonempty filtered count also proves category membership. Only an
+        // empty filtered result needs the original existence check to distinguish
+        // a valid empty search (200) from an unavailable category (404).
+        if(total==0 && ((!hideSolved&&string.IsNullOrEmpty(term)) ||
+            !await categoryProblems.AnyAsync(ct)))return NotFound();
+        if(total==0 || (page-1)*pageSize>=total)
+            return Ok(new{TrackId=id,CategoryId=categoryId,Total=total,Page=page,PageSize=pageSize,Items=Array.Empty<object>()});
         var items=await valid.OrderBy(p=>scopedProgress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.IsSolved)).ThenBy(p=>p.Id).Skip((page-1)*pageSize).Take(pageSize)
             .Select(p=>new{p.Id,p.CategoryId,p.TitleAr,p.TitleEn,p.Points,p.StageId,
                 CategoryNameAr=p.Category.NameAr,CategoryNameEn=p.Category.NameEn,

@@ -232,6 +232,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     practice=f"/api/users/learning-tracks/{tid}/categories/{category}/problems"
     catalog=expect("GET",practice,200,token=student)
     assert catalog["Items"][0]["Id"]==pid and catalog["PageSize"]==5
+    beyond=expect("GET",practice+"?page=2&pageSize=5",200,token=student)
+    assert beyond["Total"]==1 and beyond["Page"]==2 and beyond["PageSize"]==5 and beyond["Items"]==[]
     from urllib.parse import quote
     for title in (catalog["Items"][0]["TitleAr"],catalog["Items"][0]["TitleEn"]):
         found=expect("GET",practice+"?q="+quote(title[:100]),200,token=student)
