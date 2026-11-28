@@ -128,7 +128,7 @@ def main():
     for key in expected_templates:
         for language in ("ar","en"):
             message=expect("GET",f"{preview}?template={key}&language={language}",200,token=admin_token)
-            assert message["Subject"] and message["PlainText"] and "MathWorld" in message["Html"]
+            assert message["Subject"] and message["PlainText"] and "MathSuper" in message["Html"]
             assert ('dir="rtl"' if language=="ar" else 'dir="ltr"') in message["Html"]
             assert "#token=" not in message["Html"] and "#token=" not in message["PlainText"]
             assert ("معاينة" if language=="ar" else "[PREVIEW]") in message["Subject"]
