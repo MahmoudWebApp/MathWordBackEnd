@@ -15,6 +15,7 @@ namespace MathWorldAPI.Controllers
     /// </summary>
     [ApiController]
     [Route("api")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public sealed class LeaderboardController : ControllerBase
     {
         private readonly AppDbContext _db;
@@ -84,7 +85,7 @@ namespace MathWorldAPI.Controllers
             // Keep learners with solved history after stage changes, but don't
             // manufacture a ranking position for people with zero solves.
             var members = _db.Users.AsNoTracking().Where(u => u.Role == "Student" &&
-                (!usePermanent || u.IsActive));
+                ((admin && !usePermanent) || u.IsActive));
             var ordinary = _db.UserProgresses.AsNoTracking().Where(p =>
                 p.IsSolved && p.Problem.StageId == stageId)
                 .Select(p=>new{p.UserId,Points=(long)p.Problem.Points,EarnedAt=p.SolvedAt,
