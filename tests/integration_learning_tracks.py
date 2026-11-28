@@ -480,6 +480,8 @@ def verify_track_free_outside_stage_pair(admin,student,uid,stage1,all_tracks):
     public=expect("GET",f"/api/stages/{stage}/tracks",200)["Items"]
     item=next(x for x in public if x["Id"]==tid)
     assert item["FreeProblemsCount"]==3 and item["ProblemsCount"]==4
+    assert item["CategoriesCount"]==len(categories) and item["SkillsCount"]==len(skills)
+    assert item["SkillsCount"]<item["ProblemsCount"]
     detail=expect("GET",f"/api/learning-tracks/{tid}",200)
     assert [x["Id"] for x in detail["Categories"] if x["IsFree"]]==categories[:2]
     assert all(set(x)<={"Id","CategoryId","TitleAr","TitleEn"} for x in detail["Examples"])

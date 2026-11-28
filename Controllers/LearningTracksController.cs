@@ -23,17 +23,21 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             return Ok(new{Enabled=false,Items=result});
         }
 
-        // Group valid published content once, with its track metadata.
+        // Aggregate by narrow integer keys before projecting bilingual metadata.
+        // Keep the exact shared membership rule, distinct counts and free ordering.
         // Only the empty-result path needs a separate stage existence check.
-        var rows=await (from link in tracks.ValidLinks()
-            join t in db.LearningTracks.AsNoTracking() on link.TrackId equals t.Id
-            join category in db.Categories.AsNoTracking() on link.CategoryId equals category.Id
-            where t.StageId==stageId&&t.IsPublished
-            group link by new{t.Id,t.StageId,t.Code,t.Kind,t.NameAr,t.NameEn,t.DescriptionAr,t.DescriptionEn,t.SortOrder,
-                CategoryId=category.Id,category.Order} into g
-            select new{g.Key,
+        var visible=db.LearningTracks.AsNoTracking().Where(t=>t.StageId==stageId&&t.IsPublished);
+        var coverage=from link in tracks.ValidLinks()
+            where visible.Any(t=>t.Id==link.TrackId)
+            group link by new{link.TrackId,link.CategoryId} into g
+            select new{g.Key.TrackId,g.Key.CategoryId,
                 Problems=g.Select(x=>x.ProblemId).Distinct().Count(),
-                Skills=g.Select(x=>x.SkillId).Distinct().Count()}).ToListAsync(ct);
+                Skills=g.Select(x=>x.SkillId).Distinct().Count()};
+        var rows=await (from c in coverage
+            join t in visible on c.TrackId equals t.Id
+            join category in db.Categories.AsNoTracking() on c.CategoryId equals category.Id
+            select new{Key=new{t.Id,t.StageId,t.Code,t.Kind,t.NameAr,t.NameEn,t.DescriptionAr,t.DescriptionEn,t.SortOrder,
+                CategoryId=category.Id,category.Order},c.Problems,c.Skills}).ToListAsync(ct);
         if(rows.Count==0&&!await db.EducationalStages.AnyAsync(s=>s.Id==stageId,ct))return NotFound();
         foreach(var group in rows.GroupBy(row=>row.Key.Id)
             .OrderBy(g=>g.First().Key.SortOrder).ThenBy(g=>g.Key))
