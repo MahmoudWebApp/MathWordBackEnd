@@ -236,6 +236,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     practice=f"/api/users/learning-tracks/{tid}/categories/{category}/problems"
     catalog=expect("GET",practice,200,token=student)
     assert catalog["Items"][0]["Id"]==pid and catalog["PageSize"]==5
+    assert not any(catalog["Items"][0][k] for k in ("IsSolved","HasAttempted","IsFavorite"))
     beyond=expect("GET",practice+"?page=2&pageSize=5",200,token=student)
     assert beyond["Total"]==1 and beyond["Page"]==2 and beyond["PageSize"]==5 and beyond["Items"]==[]
     from urllib.parse import quote
@@ -299,6 +300,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":wrong_option,"TimeSpentSeconds":3,"PracticeScopeId":0},student)
     wrong=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":wrong_option,"TimeSpentSeconds":3,"PracticeScopeId":oid},student)
     assert not wrong["IsCorrect"]
+    other_catalog=expect("GET",f"/api/users/learning-tracks/{oid}/categories/{category}/problems",200,token=student)
+    assert other_catalog["Total"]==1 and len(other_catalog["Items"])==1
+    other_item=other_catalog["Items"][0]
+    assert other_item["Id"]==pid and not other_item["IsSolved"] and other_item["HasAttempted"] and other_item["IsFavorite"]
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==0
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
     list_page("solved",1,0,[])
@@ -315,6 +320,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert not any(b["Key"]==f"track_{tid}_grade_champion" for b in new_badges)
     expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
     assert list_page("favorites",1,1,[pid])[0]["IsSolved"]
+    restored_item=expect("GET",practice,200,token=student)["Items"][0]
+    assert restored_item["IsSolved"] and restored_item["HasAttempted"] and restored_item["IsFavorite"]
     assert list_page("solved",1,1,[pid])[0]["HasAttempted"]
     for language in ("ar","en"):
         exported=expect("GET",export_route+"?language="+language,200,token=student)
