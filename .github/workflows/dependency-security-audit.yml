@@ -1,0 +1,48 @@
+name: NuGet dependency security audit
+
+on:
+  pull_request:
+    paths:
+      - '**/*.csproj'
+      - '**/packages.lock.json'
+      - '**/Directory.Packages.props'
+      - '.github/workflows/dependency-security-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Restore dependencies
+        run: dotnet restore MathWorldAPI.csproj
+      - name: Audit direct and transitive NuGet dependencies
+        run: |
+          dotnet list MathWorldAPI.csproj package --vulnerable --include-transitive --format json > nuget-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("nuget-audit.json").read_text())
+          print(json.dumps(report, indent=2))
+          findings = []
+          for project in report.get("projects", []):
+              for framework in project.get("frameworks", []):
+                  for key in ("topLevelPackages", "transitivePackages"):
+                      for package in framework.get(key, []):
+                          for vulnerability in package.get("vulnerabilities", []):
+                              findings.append((package.get("id"), vulnerability.get("severity"), vulnerability.get("advisoryurl")))
+          if findings:
+              raise SystemExit("NuGet advisories require review before release: " + str(findings))
+          PY
+      - name: Report outdated dependencies
+        if: always()
+        run: dotnet list MathWorldAPI.csproj package --outdated --include-transitive
