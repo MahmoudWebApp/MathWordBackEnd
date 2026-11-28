@@ -85,7 +85,10 @@ public sealed class ProblemCategoryAccessService
                 return new List<int>();
 
             var learner = await _db.Users.AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+                .Where(u => u.Id == id)
+                .Select(u => new { u.IsActive, u.Role, u.SubscriptionType,
+                    u.PremiumExpiresAtUtc, u.CurrentStageId, u.CurrentTrackId })
+                .FirstOrDefaultAsync(cancellationToken);
             if (learner == null || !learner.IsActive ||
                 principal.Identity?.IsAuthenticated != true)
                 return new List<int>();
@@ -96,7 +99,7 @@ public sealed class ProblemCategoryAccessService
             if (!string.Equals(learner.Role, "Student", StringComparison.OrdinalIgnoreCase))
                 return new List<int>();
 
-            if (PremiumEntitlement.IsActive(learner))
+            if (PremiumEntitlement.IsActive(learner.SubscriptionType, learner.PremiumExpiresAtUtc))
                 return await _db.Categories.AsNoTracking()
                     .Select(c => c.Id).ToListAsync(cancellationToken);
 

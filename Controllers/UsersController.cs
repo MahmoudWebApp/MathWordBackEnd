@@ -61,8 +61,10 @@ namespace MathWorldAPI.Controllers
 
             var user = await _context.Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(item =>
-                    item.Id == userId);
+                .Where(item => item.Id == userId)
+                .Select(item => new { item.Id, item.FullName, item.Email, item.Role,
+                    item.SubscriptionType, item.CurrentStageId, item.CurrentTrackId, item.CreatedAt })
+                .FirstOrDefaultAsync(HttpContext.RequestAborted);
 
             if (user == null)
             {
