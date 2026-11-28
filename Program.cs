@@ -668,6 +668,28 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 // Catch unhandled exceptions from the remaining pipeline.
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
+// Prevent intermediaries from storing credentials, personalized API data,
+// or authentication failures, even when a controller omits ResponseCache.
+// Register before the downstream middleware so OnStarting applies last.
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path;
+    if (path.StartsWithSegments("/api") &&
+        (path.StartsWithSegments("/api/auth") ||
+         context.Request.Headers.ContainsKey("Authorization")))
+    {
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers["Cache-Control"] = "no-store, private";
+            context.Response.Headers["Pragma"] = "no-cache";
+            context.Response.Headers.Remove("Expires");
+            return Task.CompletedTask;
+        });
+    }
+    await next(context);
+});
+
+
 app.UseResponseCompression();
 
 if (app.Environment.IsDevelopment())
