@@ -285,15 +285,35 @@ public static class PremiumAnalyticsPdfExporter
             page.Size(PageSizes.A4.Landscape());page.Margin(36);page.PageColor(Colors.White);
             page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontColor(Navy).FontSize(15));
             var root=page.Content();root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
-            root.Border(2).BorderColor(Teal).Padding(24).Column(col=>{
-                col.Spacing(12);col.Item().AlignCenter().Width(60).Height(60).Image(logo);
-                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor(Teal);
-                col.Item().AlignCenter().Text(ar?"شهادة اجتياز امتحان":"Exam achievement certificate").FontSize(27).Bold();
-                col.Item().AlignCenter().Text(exam.CertificateStudentName??"").FontSize(24).SemiBold();
-                col.Item().AlignCenter().Text(ar?exam.TitleAr:exam.TitleEn).FontSize(20).SemiBold();
-                col.Item().AlignCenter().Text(ar?$"الدرجة: {exam.Score} من {exam.Total} — حد النجاح {exam.PassPercent}%":$"Score: {exam.Score} of {exam.Total} — pass threshold {exam.PassPercent}%");
-                col.Item().AlignCenter().Text(exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture));
-                col.Item().AlignCenter().Text(ar?"رمز التحقق":"Verification code").FontSize(11);
+            var accent=exam.StageId switch { 1=>"#087E99", 2=>"#C05B18", 3=>"#21785F", 4=>"#7937C3", _=>"#5C24FF" };
+            root.Border(3).BorderColor("#5C24FF").Padding(6).Border(1).BorderColor("#FF2399").PaddingHorizontal(26).PaddingVertical(14).Column(col=>{
+                col.Spacing(8);
+                col.Item().Row(row=>{
+                    row.RelativeItem().Height(5).Background("#5C24FF");
+                    row.RelativeItem().Height(5).Background("#A21CAF");
+                    row.RelativeItem().Height(5).Background("#FF2399");
+                });
+                col.Item().AlignCenter().Width(72).Height(72).Image(logo);
+                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor("#5C24FF");
+                col.Item().AlignCenter().Text(ar?"شهادة اجتياز امتحان":"Exam achievement certificate").FontSize(32).Bold();
+                col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(14).FontColor("#536377");
+                col.Item().AlignCenter().Text(exam.CertificateStudentName??"").FontSize(30).SemiBold().FontColor(Navy);
+                col.Item().Background("#F8F5FF").Padding(10).AlignCenter().Text(ar?exam.TitleAr:exam.TitleEn).FontSize(21).SemiBold().FontColor(accent);
+                col.Item().Row(row=>{
+                    row.RelativeItem().AlignCenter().Column(c=>{
+                        c.Item().AlignCenter().Text(ar?"النتيجة":"Score").FontSize(12);
+                        c.Item().AlignCenter().Text($"{exam.Score} / {exam.Total}").FontSize(25).Bold().FontColor(Green);
+                    });
+                    row.RelativeItem().AlignCenter().Column(c=>{
+                        c.Item().AlignCenter().Text(ar?"حد النجاح":"Pass threshold").FontSize(12);
+                        c.Item().AlignCenter().Text($"{exam.PassPercent}%").FontSize(22).SemiBold().FontColor(accent);
+                    });
+                    row.RelativeItem().AlignCenter().Column(c=>{
+                        c.Item().AlignCenter().Text(ar?"تاريخ الإصدار":"Issued").FontSize(12);
+                        c.Item().AlignCenter().Text(exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)).FontSize(17).SemiBold();
+                    });
+                });
+                col.Item().PaddingTop(5).BorderTop(1).BorderColor(Border).PaddingTop(7).AlignCenter().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11);
                 col.Item().ContentFromLeftToRight().AlignCenter().Text(exam.VerificationCode??"").FontSize(12).SemiBold();
                 col.Item().AlignCenter().Text(ar?"شهادة تعليمية صادرة عن MathSuper، وليست اعتماداً أكاديمياً خارجياً.":"Issued by MathSuper; not an external academic accreditation.").FontSize(10);
             });

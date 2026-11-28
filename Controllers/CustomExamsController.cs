@@ -177,7 +177,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     {
         if(!Enabled)return NotFound();if(lang is not ("ar" or "en"))return BadRequest();if(await Owner(ct)==null)return Unauthorized();var e=await Find(id,ct);if(e?.VerificationCode==null||!e.FinishedAtUtc.HasValue)return NotFound();
         Response.Headers["X-Content-Type-Options"]="nosniff";
-        return File(PremiumAnalyticsPdfExporter.CreateExamCertificate(e,lang=="ar"),"application/pdf",$"mathworld-exam-{e.Id:D}-{lang}.pdf");
+        return File(PremiumAnalyticsPdfExporter.CreateExamCertificate(e,lang=="ar"),"application/pdf",$"mathsuper-exam-{e.Id:D}-{lang}.pdf");
     }
     [AllowAnonymous]
     [HttpGet("/api/exam-certificates/verify/{code}")]
