@@ -61,8 +61,10 @@ namespace MathWorldAPI.Controllers
 
             var user = await _context.Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(item =>
-                    item.Id == userId);
+                .Where(item => item.Id == userId)
+                .Select(item => new { item.Id, item.FullName, item.Email, item.Role,
+                    item.SubscriptionType, item.CurrentStageId, item.CurrentTrackId, item.CreatedAt })
+                .FirstOrDefaultAsync(HttpContext.RequestAborted);
 
             if (user == null)
             {
@@ -128,32 +130,51 @@ namespace MathWorldAPI.Controllers
                     officialCorrectCount / (double)totalAttempted * 100)
                 : 0;
 
-            var recentSolvedData = await scopedProgress
+            // Only fetch the fields used by dashboard cards, not full
+            // question bodies, solutions or editorial data.
+            var previews = (IQueryable<UserProgress> query) => query.Select(progress => new
+            {
+                progress.ProblemId, progress.SolvedAt, progress.LastAttemptAt,
+                Preview = new ProblemPreviewDto
+                {
+                    Id = progress.Problem.Id,
+                    Title = language == "en" ? progress.Problem.TitleEn : progress.Problem.TitleAr,
+                    StageId = progress.Problem.StageId,
+                    StageName = language == "en" ? progress.Problem.Stage.NameEn : progress.Problem.Stage.NameAr,
+                    CategoryId = progress.Problem.CategoryId,
+                    CategoryName = language == "en" ? progress.Problem.Category.NameEn : progress.Problem.Category.NameAr,
+                    Points = progress.Problem.Points,
+                    ViewsCount = progress.Problem.ViewsCount,
+                    RequiresLogin = true,
+                    IsSolved = progress.IsSolved,
+                    HasAttempted = progress.Attempts > 0
+                }
+            });
+
+            var recentSolvedData = await previews(scopedProgress
                 .Where(progress => progress.IsSolved)
-                .Include(progress => progress.Problem).ThenInclude(problem => problem.Category)
-                .Include(progress => progress.Problem).ThenInclude(problem => problem.Stage)
                 .OrderByDescending(progress => progress.SolvedAt)
-                .Take(5)
-                .ToListAsync(ct);
+                .Take(5)).ToListAsync(ct);
 
-            var recentFavoritesData = await favorites
+            var recentFavoritesData = await previews(favorites
                 .Where(progress => progress.Problem.Category.StageId == progress.Problem.StageId)
-                .Include(progress => progress.Problem).ThenInclude(problem => problem.Category)
-                .Include(progress => progress.Problem).ThenInclude(problem => problem.Stage)
                 .OrderByDescending(progress => progress.LastAttemptAt)
-                .Take(5)
-                .ToListAsync(ct);
+                .Take(5)).ToListAsync(ct);
 
+            // Global favorites and track-specific progress remain separate.
             var favoriteIds = recentFavoritesData.Select(progress => progress.ProblemId).ToArray();
-            // Legacy/shared practice already loaded these exact progress rows
-            // with the same account, track, stage and category predicates.
-            // Isolated track practice still needs its separate scoped lookup.
-            var favoriteState = practiceScope == 0
-                ? recentFavoritesData.ToDictionary(progress => progress.ProblemId)
-                : favoriteIds.Length == 0
-                    ? new Dictionary<int, UserProgress>()
-                    : await scopedProgress.Where(progress => favoriteIds.Contains(progress.ProblemId))
-                        .ToDictionaryAsync(progress => progress.ProblemId, ct);
+            if (practiceScope != 0 && favoriteIds.Length > 0)
+            {
+                var favoriteState = await scopedProgress.Where(progress => favoriteIds.Contains(progress.ProblemId))
+                    .Select(progress => new { progress.ProblemId, progress.IsSolved, progress.Attempts })
+                    .ToDictionaryAsync(progress => progress.ProblemId, ct);
+                foreach (var favorite in recentFavoritesData)
+                {
+                    var state = favoriteState.GetValueOrDefault(favorite.ProblemId);
+                    favorite.Preview.IsSolved = state?.IsSolved == true;
+                    favorite.Preview.HasAttempted = (state?.Attempts ?? 0) > 0;
+                }
+            }
             var dashboard =
                 new UserDashboardDto
                 {
@@ -176,44 +197,19 @@ namespace MathWorldAPI.Controllers
                         user.CreatedAt,
 
                     RecentSolved =
-                        recentSolvedData
-                            .Take(3)
-                            .Select(progress =>
-                                MapToProblemPreview(
-                                    progress.Problem,
-                                    language,
-                                    progress.IsSolved,
-                                    progress.Attempts > 0))
-                            .ToList(),
+                        recentSolvedData.Take(3).Select(progress => progress.Preview).ToList(),
 
                     RecentFavorites =
-                        recentFavoritesData
-                            .Select(progress =>
-                                MapToProblemPreview(
-                                    progress.Problem,
-                                    language,
-                                    favoriteState.GetValueOrDefault(progress.ProblemId)?.IsSolved==true,
-                                    (favoriteState.GetValueOrDefault(progress.ProblemId)?.Attempts??0)>0))
-                            .ToList(),
+                        recentFavoritesData.Select(progress => progress.Preview).ToList(),
 
                     RecentActivities =
                         recentSolvedData
                             .Select(progress =>
                                 new RecentActivityItemDto
                                 {
-                                    ProblemId =
-                                        progress.Problem.Id,
-
-                                    Title = language == "en"
-                                        ? progress.Problem.TitleEn
-                                        : progress.Problem.TitleAr,
-
-                                    CategoryName =
-                                        language == "en"
-                                            ? progress.Problem
-                                                .Category.NameEn
-                                            : progress.Problem
-                                                .Category.NameAr,
+                                    ProblemId = progress.ProblemId,
+                                    Title = progress.Preview.Title,
+                                    CategoryName = progress.Preview.CategoryName,
 
                                     SolvedAt =
                                         progress.SolvedAt

@@ -213,6 +213,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     # Disposable fixture only: verify Premium's scoped resume, challenge and
     # report do not return unrelated problems in the same stage.
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    export_route=f"/api/problems/{pid}/export-content"
+    expect("GET",export_route+"?language=en",401)
+    expect("GET",export_route+"?language=fr",400,token=student)
+    expect("GET",export_route+"?language=en",403,token=student)
     resume=expect("GET","/api/users/learning-tracks/continue",200,token=student)
     assert resume["TrackId"]==tid and resume["Problem"]["Id"]==pid
     expect("GET",f"/api/problems/{pid}/hints?practiceScopeId=0",409,token=student)
@@ -232,6 +236,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     practice=f"/api/users/learning-tracks/{tid}/categories/{category}/problems"
     catalog=expect("GET",practice,200,token=student)
     assert catalog["Items"][0]["Id"]==pid and catalog["PageSize"]==5
+    beyond=expect("GET",practice+"?page=2&pageSize=5",200,token=student)
+    assert beyond["Total"]==1 and beyond["Page"]==2 and beyond["PageSize"]==5 and beyond["Items"]==[]
     from urllib.parse import quote
     for title in (catalog["Items"][0]["TitleAr"],catalog["Items"][0]["TitleEn"]):
         found=expect("GET",practice+"?q="+quote(title[:100]),200,token=student)
@@ -250,6 +256,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4},student)
     expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":tid},student)
     assert expect("GET",practice,200,token=student)["Items"][0]["IsSolved"]
+    expect("GET",export_route+"?language=en",403,token=student)
     filtered=expect("GET",practice+"?hideSolved=true",200,token=student)
     assert filtered["Total"]==0 and filtered["Items"]==[]
     assert expect("GET",practice+"?hideSolved=false",200,token=student)["Total"]==1
@@ -284,6 +291,7 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==0
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    expect("GET",export_route+"?language=en",403,token=student)
     # The same shared question has different practice histories per grade.
     expect("GET",f"/api/users/premium-analytics?trackId={tid}",400,token=student)
     new_report=expect("GET",f"/api/users/premium-analytics?trackId={oid}",200,token=student)
@@ -291,6 +299,32 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert not next(b for b in new_badges if b["Key"]==f"track_{oid}_grade_champion")["Earned"]
     assert not any(b["Key"]==f"track_{tid}_grade_champion" for b in new_badges)
     expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
+    for language in ("ar","en"):
+        exported=expect("GET",export_route+"?language="+language,200,token=student)
+        assert exported["Language"]==language and exported["Question"] and exported["Solution"]
+        assert sum(o["IsCorrect"] for o in exported["Options"])==1
+    # Actual file bytes, not an HTML/JSON masquerading as a download.
+    import xml.etree.ElementTree as ET
+    for language in ("ar","en"):
+        for fmt in ("pdf","docx"):
+            request=urllib.request.Request(BASE+f"/api/problems/{pid}/export?language={language}&format={fmt}",headers={"Authorization":"Bearer "+student})
+            with urllib.request.urlopen(request,timeout=45) as response:
+                raw=response.read()
+                assert response.headers.get_content_type()==("application/pdf" if fmt=="pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                assert response.headers.get("Cache-Control","").find("no-store")>=0
+                assert len(raw)>1000
+            if fmt=="pdf":
+                assert raw.startswith(b"%PDF-") and b"%%EOF" in raw[-100:]
+            else:
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    assert z.testzip() is None
+                    assert "[Content_Types].xml" in z.namelist() and "word/_rels/document.xml.rels" in z.namelist()
+                    doc=ET.fromstring(z.read("word/document.xml"))
+                    ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+                    assert bool(doc.findall(".//w:pPr/w:bidi",ns))==(language=="ar")
+                    text=" ".join(n.text or "" for n in doc.findall(".//w:t",ns))
+                    assert ("طريقة الحل" if language=="ar" else "Solution") in text
+                    assert len([n for n in z.namelist() if n.startswith("word/media/")])>=5
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]

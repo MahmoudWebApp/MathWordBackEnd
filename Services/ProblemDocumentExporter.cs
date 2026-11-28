@@ -1,0 +1,250 @@
+using System.Globalization;
+using System.IO.Compression;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using CSharpMath.SkiaSharp;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+using SkiaSharp;
+
+namespace MathWorldAPI.Services;
+
+public sealed record ProblemDocumentOption(string Latex, bool Correct);
+public sealed record ProblemDocument(string Title,string Question,string Solution,string Stage,string Category,
+    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic);
+
+/// <summary>On-demand, bounded document output; text stays selectable/editable and equations are rendered.</summary>
+public static class ProblemDocumentExporter
+{
+    private sealed record Part(string Text, string Color = "273345", bool Heading = false, byte[]? Png = null,
+        float Width = 0, float Height = 0);
+    private const string Purple="5C24FF", Pink="FF2399";
+    private static readonly Regex MathTokens = new(
+        @"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\r\n])+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])",
+        RegexOptions.Compiled, TimeSpan.FromMilliseconds(250));
+    private static byte[] Resource(string name)
+    {
+        using var stream=typeof(ProblemDocumentExporter).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException("Report resource missing");
+        using var buffer=new MemoryStream();stream.CopyTo(buffer);return buffer.ToArray();
+    }
+    private static Part Picture(byte[] png,string alt,float maxWidth=420,float maxHeight=220,float scale=0.5f)
+    {
+        using var bmp=SKBitmap.Decode(png);
+        if(bmp is null || bmp.Width<=0 || bmp.Height<=0 || bmp.Width>8192 || bmp.Height>4096)
+            throw new InvalidDataException("Invalid export image");
+        var ratio=Math.Min(scale,Math.Min(maxWidth/bmp.Width,maxHeight/bmp.Height));
+        return new Part(alt,Png:png,Width:bmp.Width*ratio,Height:bmp.Height*ratio);
+    }
+    private static Part Equation(string tex)
+    {
+        tex=tex.Trim();
+        if(tex.Length>1500 || tex.Length==0) throw new InvalidDataException("Unsupported equation size");
+        // Plain Arabic option text is shaped by the document text engine.
+        if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
+        var painter=new MathPainter{LaTeX=tex,FontSize=36,TextColor=SKColors.Black};
+        if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
+        using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
+        using var buffer=new MemoryStream();png.CopyTo(buffer);
+        return Picture(buffer.ToArray(),tex);
+    }
+    private static string Unwrap(string token)
+    {
+        if(token.StartsWith("$$")&&token.EndsWith("$$"))return token[2..^2];
+        if(token.StartsWith("$")&&token.EndsWith("$"))return token[1..^1];
+        if((token.StartsWith(@"\(")&&token.EndsWith(@"\)"))||(token.StartsWith(@"\[")&&token.EndsWith(@"\]")))return token[2..^2];
+        return token;
+    }
+    private static List<Part> Compose(ProblemDocument data,CancellationToken ct)
+    {
+        if(data.Question.Length>5000||data.Solution.Length>12000||data.Options.Length!=4)
+            throw new InvalidDataException("Export exceeds document limits");
+        var ar=data.Arabic;
+        string T(string a,string e)=>ar?a:e;
+        var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathWorld",52,52,1),
+            new("MathWorld",Purple,true),new(T("السؤال والحل","Question and solution"),Pink,true),
+            new(data.Stage+"  •  "+data.Category),new(T("النقاط: ","Points: ")+data.Points.ToString(CultureInfo.InvariantCulture)),
+            new(T("السؤال","Question"),Purple,true)};
+        void Rich(string value)
+        {
+            foreach(var token in MathTokens.Split(value))
+            {
+                ct.ThrowIfCancellationRequested();
+                if(items.Count>180)throw new InvalidDataException("Too many document elements");
+                if(string.IsNullOrWhiteSpace(token))continue;
+                if(MathTokens.IsMatch(token))items.Add(Equation(Unwrap(token)));
+                else foreach(var line in token.Split('\n'))
+                    if(!string.IsNullOrWhiteSpace(line))items.Add(new Part(line.Trim()));
+            }
+        }
+        Rich(data.Title);Rich(data.Question);
+        if(data.Geometry is JsonElement scene)
+        {
+            items.Add(Diagram(scene,ar));
+            items.Add(new Part(scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??""));
+        }
+        items.Add(new(T("الخيارات","Options"),Purple,true));
+        for(var i=0;i<data.Options.Length;i++)
+        {
+            items.Add(new Part((i+1).ToString(CultureInfo.InvariantCulture)+"."));
+            items.Add(Equation(Unwrap(data.Options[i].Latex.Trim())));
+        }
+        items.Add(new(T("الإجابة الصحيحة","Correct answer"),"15803D",true));
+        items.Add(Equation(Unwrap(data.Options.Single(o=>o.Correct).Latex.Trim())));
+        items.Add(new(T("طريقة الحل","Solution"),Purple,true));Rich(data.Solution);
+        return items;
+    }
+    // Render exactly the same validated primitives as the learner diagram.
+    private static Part Diagram(JsonElement scene,bool ar)
+    {
+        float N(JsonElement e,string k)=>(float)e.GetProperty(k).GetDouble();
+        var v=scene.GetProperty("viewport");var w=N(v,"width");var h=N(v,"height");
+        var scale=Math.Min(1000/w,720/h);
+        if(scale<=0 || !float.IsFinite(scale))throw new InvalidDataException("Invalid diagram");
+        using var bmp=new SKBitmap(Math.Max(1,(int)Math.Ceiling(w*scale)),Math.Max(1,(int)Math.Ceiling(h*scale)));
+        using var canvas=new SKCanvas(bmp);canvas.Clear(SKColors.White);canvas.Scale(scale);
+        using var stroke=new SKPaint{Color=SKColors.Black,Style=SKPaintStyle.Stroke,StrokeWidth=2,IsAntialias=true,StrokeCap=SKStrokeCap.Round};
+        using var fill=new SKPaint{Color=SKColors.Black,Style=SKPaintStyle.Fill,IsAntialias=true};
+        using var fontStream=new MemoryStream(Resource("MathWorld.Brand.PdfArabicRegular.ttf"));
+        using var font=SKTypeface.FromStream(fontStream);
+        using var labels=new SKPaint{Color=SKColors.Black,IsAntialias=true,TextSize=14,Typeface=font};
+        void Line(float x1,float y1,float x2,float y2,bool arrow=false)
+        {
+            canvas.DrawLine(x1,y1,x2,y2,stroke);
+            if(!arrow)return;
+            var a=Math.Atan2(y2-y1,x2-x1);
+            foreach(var d in new[]{-.5,.5})
+                canvas.DrawLine(x2,y2,x2-12*(float)Math.Cos(a+d),y2-12*(float)Math.Sin(a+d),stroke);
+        }
+        foreach(var o in scene.GetProperty("objects").EnumerateArray())
+        {
+            var type=o.GetProperty("type").GetString();float x=0,y=0;
+            switch(type)
+            {
+                case "point": x=N(o,"x");y=N(o,"y");canvas.DrawCircle(x,y,3.5f,fill);break;
+                case "circle": x=N(o,"cx");y=N(o,"cy");canvas.DrawCircle(x,y,N(o,"r"),stroke);break;
+                case "segment":case "ray":case "vector":case "line":
+                    x=N(o,"x1");y=N(o,"y1");Line(x,y,N(o,"x2"),N(o,"y2"),type!="segment");break;
+                case "polygon":
+                    using(var p=new SKPath())
+                    {
+                        var points=o.GetProperty("points").EnumerateArray().ToArray();x=N(points[0],"x");y=N(points[0],"y");p.MoveTo(x,y);
+                        foreach(var pt in points.Skip(1))p.LineTo(N(pt,"x"),N(pt,"y"));
+                        p.Close();canvas.DrawPath(p,stroke);
+                    }
+                    break;
+                case "angle":
+                    x=N(o,"cx");y=N(o,"cy");var r=N(o,"radius");
+                    var start=N(o,"startDegrees");var end=N(o,"endDegrees");
+                    canvas.DrawArc(new SKRect(x-r,y-r,x+r,y+r),-start,-(end-start),false,stroke);break;
+                case "axes":
+                    x=N(o,"originX");y=N(o,"originY");var xl=N(o,"xLength");var yl=N(o,"yLength");
+                    Line(x-xl,y,x+xl,y,true);Line(x,y+yl,x,y-yl,true);break;
+                default:throw new InvalidDataException("Unsupported diagram object");
+            }
+            if(type!="axes"&&o.TryGetProperty("label",out var label)&&!string.IsNullOrEmpty(label.GetString()))
+                canvas.DrawText(label.GetString()!,x+7,y-8,labels);
+        }
+        using var image=SKImage.FromBitmap(bmp);using var png=image.Encode(SKEncodedImageFormat.Png,100);
+        return Picture(png.ToArray(),scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??"",420,280,0.5f);
+    }
+    public static byte[] Create(ProblemDocument data,string format,CancellationToken ct)
+    {
+        var parts=Compose(data,ct);
+        ct.ThrowIfCancellationRequested();
+        return format=="pdf"?Pdf(parts,data.Arabic):format=="docx"?Word(parts,data.Arabic):throw new InvalidDataException("Unsupported format");
+    }
+    private static byte[] Pdf(List<Part> parts,bool ar)
+    {
+        PremiumAnalyticsPdfExporter.EnsureFontsInitialized();
+        return Document.Create(doc=>doc.Page(page=>{
+            page.Size(PageSizes.A4);page.Margin(36);
+            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(12).FontColor("#273345"));
+            var root=ar?page.Content().ContentFromRightToLeft():page.Content().ContentFromLeftToRight();
+            root.Column(col=>{
+                col.Spacing(7);
+                foreach(var p in parts)
+                {
+                    if(p.Png is not null)col.Item().AlignCenter().Width(p.Width).Height(p.Height).Image(p.Png).FitArea();
+                    else if(p.Heading)col.Item().PaddingTop(6).Text(p.Text).Bold().FontSize(15).FontColor("#"+p.Color);
+                    else col.Item().Text(p.Text).FontColor("#"+p.Color);
+                }
+            });
+            page.Footer().BorderTop(1).BorderColor("#5C24FF").PaddingTop(5).Row(row=>{
+                row.RelativeItem().Text("MathWorld").FontColor("#5C24FF").Bold();
+                row.RelativeItem().AlignRight().Text(t=>{t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
+            });
+        })).GeneratePdf();
+    }
+    // A real OOXML package with image relationships, bidi paragraphs and editable text.
+    private static byte[] Word(List<Part> parts,bool ar)
+    {
+        XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            r="http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+            rel="http://schemas.openxmlformats.org/package/2006/relationships",
+            ct="http://schemas.openxmlformats.org/package/2006/content-types",
+            wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
+            a="http://schemas.openxmlformats.org/drawingml/2006/main",
+            pic="http://schemas.openxmlformats.org/drawingml/2006/picture";
+        using var buffer=new MemoryStream();
+        using(var zip=new ZipArchive(buffer,ZipArchiveMode.Create,true))
+        {
+            void Xml(string path,XElement xml){using var stream=zip.CreateEntry(path).Open();new XDocument(xml).Save(stream);}
+            var relationships=new XElement(rel+"Relationships");
+            var body=new XElement(w+"body");var n=0;
+            foreach(var p in parts)
+            {
+                var props=new XElement(w+"pPr",
+                    ar?new XElement(w+"bidi"):null,
+                    new XElement(w+"spacing",new XAttribute(w+"after","100")),
+                    new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null?"center":ar?"right":"left")));
+                if(p.Heading)props.AddFirst(new XElement(w+"keepNext"));
+                var paragraph=new XElement(w+"p",props);
+                if(p.Png is null)
+                {
+                    var sz=p.Heading?"30":"24";
+                    paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",
+                        new XElement(w+"rFonts",new XAttribute(w+"ascii","Arial"),new XAttribute(w+"hAnsi","Arial"),new XAttribute(w+"cs","Arial")),
+                        p.Heading?new XElement(w+"b"):null,p.Heading?new XElement(w+"bCs"):null,
+                        new XElement(w+"color",new XAttribute(w+"val",p.Color)),
+                        new XElement(w+"sz",new XAttribute(w+"val",sz)),new XElement(w+"szCs",new XAttribute(w+"val",sz)),
+                        ar?new XElement(w+"rtl"):null,
+                        new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi","ar"))),
+                        new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.Text)));
+                }
+                else
+                {
+                    n++;var id="rId"+n;var name="image"+n+".png";
+                    using(var stream=zip.CreateEntry("word/media/"+name).Open())stream.Write(p.Png);
+                    relationships.Add(new XElement(rel+"Relationship",new XAttribute("Id",id),
+                        new XAttribute("Type",r.NamespaceName+"/image"),new XAttribute("Target","media/"+name)));
+                    var cx=(long)(p.Width*12700);var cy=(long)(p.Height*12700);
+                    XElement Extent(XNamespace ns,string tag)=>new(ns+tag,new XAttribute("cx",cx),new XAttribute("cy",cy));
+                    var picture=new XElement(pic+"pic",
+                        new XElement(pic+"nvPicPr",new XElement(pic+"cNvPr",new XAttribute("id",n),new XAttribute("name",name)),new XElement(pic+"cNvPicPr")),
+                        new XElement(pic+"blipFill",new XElement(a+"blip",new XAttribute(r+"embed",id)),new XElement(a+"stretch",new XElement(a+"fillRect"))),
+                        new XElement(pic+"spPr",new XElement(a+"xfrm",new XElement(a+"off",new XAttribute("x",0),new XAttribute("y",0)),Extent(a,"ext")),
+                            new XElement(a+"prstGeom",new XAttribute("prst","rect"),new XElement(a+"avLst"))));
+                    paragraph.Add(new XElement(w+"r",new XElement(w+"drawing",new XElement(wp+"inline",
+                        Extent(wp,"extent"),new XElement(wp+"docPr",new XAttribute("id",n),new XAttribute("name",name),new XAttribute("descr",p.Text)),
+                        new XElement(a+"graphic",new XElement(a+"graphicData",new XAttribute("uri",pic.NamespaceName),picture))))));
+                }
+                body.Add(paragraph);
+            }
+            body.Add(new XElement(w+"sectPr",new XElement(w+"pgSz",new XAttribute(w+"w",11906),new XAttribute(w+"h",16838)),
+                new XElement(w+"pgMar",new XAttribute(w+"top",900),new XAttribute(w+"bottom",900),new XAttribute(w+"left",900),new XAttribute(w+"right",900),new XAttribute(w+"header",400),new XAttribute(w+"footer",400),new XAttribute(w+"gutter",0)),
+                ar?new XElement(w+"bidi"):null));
+            Xml("word/document.xml",new XElement(w+"document",new XAttribute(XNamespace.Xmlns+"w",w),new XAttribute(XNamespace.Xmlns+"r",r),body));
+            Xml("word/_rels/document.xml.rels",relationships);
+            Xml("_rels/.rels",new XElement(rel+"Relationships",new XElement(rel+"Relationship",new XAttribute("Id","rId1"),new XAttribute("Type",r.NamespaceName+"/officeDocument"),new XAttribute("Target","word/document.xml"))));
+            Xml("[Content_Types].xml",new XElement(ct+"Types",
+                new XElement(ct+"Default",new XAttribute("Extension","rels"),new XAttribute("ContentType","application/vnd.openxmlformats-package.relationships+xml")),
+                new XElement(ct+"Default",new XAttribute("Extension","xml"),new XAttribute("ContentType","application/xml")),
+                new XElement(ct+"Default",new XAttribute("Extension","png"),new XAttribute("ContentType","image/png")),
+                new XElement(ct+"Override",new XAttribute("PartName","/word/document.xml"),new XAttribute("ContentType","application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"))));
+        }
+        return buffer.ToArray();
+    }
+}

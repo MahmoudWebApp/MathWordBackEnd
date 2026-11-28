@@ -784,8 +784,9 @@ namespace MathWorldAPI.Controllers
                 return StatusCode(StatusCodes.Status403Forbidden,
                     new { Message = "CategoryLocked" });
 
-            if(!await HttpContext.RequestServices.GetRequiredService<LearningTrackService>()
-                .CanPracticeAsync(User,problem.Id,HttpContext.RequestAborted))
+            var practiceAccess=await HttpContext.RequestServices.GetRequiredService<LearningTrackService>()
+                .ResolvePracticeAccessAsync(User,problem.Id,HttpContext.RequestAborted);
+            if(!practiceAccess.Allowed)
                 return StatusCode(403,new{Message="CurrentTrackOnly"});
 
             var categoryIcon =
@@ -856,7 +857,9 @@ namespace MathWorldAPI.Controllers
 
             if (userId.HasValue)
             {
-                var practiceScope=await TrackPractice.CurrentAsync(_context,HttpContext,HttpContext.RequestAborted);
+                // The live membership check already validated the selected track.
+                // Reuse the same scope instead of a second visible-track query.
+                var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),practiceAccess.TrackId);
                 var progress =
                     await TrackPractice.For(_context,practiceScope)
                         .AsNoTracking()

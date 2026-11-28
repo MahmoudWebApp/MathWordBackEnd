@@ -69,21 +69,25 @@ public sealed class StudentAchievementsController : ControllerBase
         // Record the threshold crossing from the same history used for the badge.
         // This is not a Premium activation or historical badge-unlock timestamp.
         // Never substitute the current date for missing legacy solve dates.
-        var dates=permanentEnabled
-            ? await _db.PermanentProblemAchievements.AsNoTracking()
-                .Where(p=>p.UserId==userId&&p.StageId==stageId)
-                .OrderBy(p=>p.EarnedAtUtc).ThenBy(p=>p.ProblemId)
-                .Take(Milestones.Max(m=>m.Count)).Select(p=>(DateTime?)p.EarnedAtUtc).ToListAsync(ct)
-            : await _db.UserProgresses.AsNoTracking()
-                .Where(p=>p.UserId==userId&&p.IsSolved&&p.Problem.StageId==stageId)
-                .GroupBy(p=>p.ProblemId)
-                .Select(g=>g.Min(p=>p.SolvedAt))
-                .OrderBy(d=>d==null?0:1).ThenBy(d=>d)
-                .Take(Milestones.Max(m=>m.Count)).ToListAsync(ct);
-        if(dates.All(d=>d.HasValue))
-            for(var i=0;i<badges.Count;i++)
-                if(badges[i].Earned&&dates.Count>=badges[i].RequiredSolved)
-                    badges[i]=badges[i] with {MilestoneReachedAtUtc=dates[badges[i].RequiredSolved-1]};
+        // No milestone date is exposed before a badge is earned.
+        if (badges.Any(b=>b.Earned))
+        {
+            var dates=permanentEnabled
+                ? await _db.PermanentProblemAchievements.AsNoTracking()
+                    .Where(p=>p.UserId==userId&&p.StageId==stageId)
+                    .OrderBy(p=>p.EarnedAtUtc).ThenBy(p=>p.ProblemId)
+                    .Take(Milestones.Max(m=>m.Count)).Select(p=>(DateTime?)p.EarnedAtUtc).ToListAsync(ct)
+                : await _db.UserProgresses.AsNoTracking()
+                    .Where(p=>p.UserId==userId&&p.IsSolved&&p.Problem.StageId==stageId)
+                    .GroupBy(p=>p.ProblemId)
+                    .Select(g=>g.Min(p=>p.SolvedAt))
+                    .OrderBy(d=>d==null?0:1).ThenBy(d=>d)
+                    .Take(Milestones.Max(m=>m.Count)).ToListAsync(ct);
+            if(dates.All(d=>d.HasValue))
+                for(var i=0;i<badges.Count;i++)
+                    if(badges[i].Earned&&dates.Count>=badges[i].RequiredSolved)
+                        badges[i]=badges[i] with {MilestoneReachedAtUtc=dates[badges[i].RequiredSolved-1]};
+        }
 
         badges.Add(StudentBadgeRules.Create("all_stages_explorer","مستكشف جميع المراحل","All-Stage Explorer",
             stageCount,stagesWithSolved,allBadgesEnabled,"stages","globe",
@@ -121,11 +125,12 @@ public sealed class StudentAchievementsController : ControllerBase
                     solvedIds=solvedIds.Union(_db.PermanentProblemAchievements.AsNoTracking()
                         .Where(a=>a.UserId==userId&&scope.Any(p=>p.Id==a.ProblemId)).Select(a=>a.ProblemId));
             }
-            var categoryTotals=await scope.GroupBy(p=>p.CategoryId).Select(g=>new{Id=g.Key,Total=g.Count()}).ToListAsync(ct);
-            var categorySolved=await scope.Where(p=>solvedIds.Contains(p.Id)).GroupBy(p=>p.CategoryId)
-                .Select(g=>new{Id=g.Key,Total=g.Count()}).ToListAsync(ct);
+            // Preserve distinct solved-id membership in one aggregate.
+            var categoryTotals=await scope.GroupBy(p=>p.CategoryId)
+                .Select(g=>new{Id=g.Key,Total=g.Count(),Solved=g.Count(p=>solvedIds.Contains(p.Id))})
+                .ToListAsync(ct);
             var total=categoryTotals.Sum(c=>c.Total);
-            var completed=categoryTotals.Count(c=>c.Total>0&&categorySolved.Any(s=>s.Id==c.Id&&s.Total==c.Total));
+            var completed=categoryTotals.Count(c=>c.Total>0&&c.Solved==c.Total);
             var mastered=await progress.Where(p=>p.MasteryStatus=="Mastered").Select(p=>p.ProblemId).Distinct().CountAsync(ct);
             var firstTry=await independent.Distinct().CountAsync(ct);
             var activityDays=await days.Distinct().ToListAsync(ct);
@@ -133,7 +138,7 @@ public sealed class StudentAchievementsController : ControllerBase
             var gradeNameAr=track?.NameAr??"المرحلة الحالية";
             var gradeNameEn=track?.NameEn??"current stage";
             badges.AddRange(StudentBadgeRules.GradeBadges(prefix,gradeNameAr,gradeNameEn,total,
-                categorySolved.Sum(c=>c.Total),mastered,completed,categoryTotals.Count,firstTry,
+                categoryTotals.Sum(c=>c.Solved),mastered,completed,categoryTotals.Count,firstTry,
                 StudentBadgeRules.LongestStreak(activityDays),allBadgesEnabled,trackId.HasValue));
         }
 
