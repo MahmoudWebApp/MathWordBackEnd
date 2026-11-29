@@ -19,6 +19,7 @@ public sealed class CustomExam
     public DateTime CreatedAtUtc { get; set; }
     public DateTime? FinishedAtUtc { get; set; }
     public DateTime? AbandonedAtUtc { get; set; }
+    public DateTime? DeletedAtUtc { get; set; }
     public int? Score { get; set; }
     public string? CertificateStudentName { get; set; }
     public string? VerificationCode { get; set; }

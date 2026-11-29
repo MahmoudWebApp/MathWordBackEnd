@@ -16,6 +16,29 @@ static void Assert(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
+// Real single-question exports in both languages, including literal math
+// and editable text. Verify file structure, not just a successful HTTP call.
+foreach(var arabic in new[]{false,true})
+{
+    var sample=new ProblemDocument(arabic?"قيمة القوة":"Evaluate the power",
+        arabic?"ما قيمة $2³$؟":"What is $2³$?",
+        arabic?"نحسب $2³ = 8$.":"Compute $2³ = 8$.",
+        arabic?"المرحلة":"Stage",arabic?"الأسس":"Powers",10,
+        new[]{new ProblemDocumentOption("8",true),new ProblemDocumentOption("2²",false),
+            new ProblemDocumentOption("2⁴",false),new ProblemDocumentOption("2⁵",false)},null,arabic);
+    var questionPdf=ProblemDocumentExporter.Create(sample,"pdf",CancellationToken.None);
+    Assert(questionPdf.Length>1000 && Encoding.ASCII.GetString(questionPdf,0,5)=="%PDF-",
+        "Single-question export must be a real PDF.");
+    var questionWord=ProblemDocumentExporter.Create(sample,"docx",CancellationToken.None);
+    using var wordZip=new ZipArchive(new MemoryStream(questionWord),ZipArchiveMode.Read);
+    var entry=wordZip.GetEntry("word/document.xml") ?? throw new InvalidOperationException("Missing Word document");
+    using var wordStream=entry.Open();
+    var xml=XDocument.Load(wordStream);
+    Assert(xml.Root?.Value.Contains("2³")==true,"Literal exponent must remain exact in the editable Word file.");
+    Assert(wordZip.GetEntry("[Content_Types].xml")!=null,"Word package must have content types.");
+}
+Console.WriteLine("PASS: bilingual single-question PDF and Word with literal Unicode math.");
+
 // A DB outage must not masquerade as a content/revision conflict.
 Assert(GlobalExceptionMiddleware.IsDatabaseUnavailable(
     new Microsoft.EntityFrameworkCore.DbUpdateException("write outcome unknown",
@@ -130,6 +153,19 @@ foreach (var locale in new[] { "ar", "en" })
         !socialMail.Html.Contains("javascript:") && !socialMail.PlainText.Contains("javascript:"),
         "Only enabled safe social links appear in configured order and plain-text fallback.");
     Assert(socialMail.Html.Contains(locale == "ar" ? "text-align:right" : "text-align:left"), "Explicit email content alignment.");
+    Assert(socialMail.Html.Contains(brandOrigin + "/email-social/facebook.png") &&
+           socialMail.Html.Contains(brandOrigin + "/email-social/youtube.png") &&
+           socialMail.Html.Contains("border:1px solid #9ca3af"),
+           "Email social controls share the neutral bordered icon design.");
+    foreach(var key in EmailTemplateSamples.Keys)
+    {
+        var preview=EmailTemplateSamples.Render(new PlatformBrandView(0,brandOrigin,socialBrand),locale,key,false);
+        Assert(preview.Html.Contains(brandOrigin + "/email-social/youtube.png") &&
+               preview.Html.Contains(locale=="ar"?"dir=\"rtl\"":"dir=\"ltr\"") &&
+               preview.Html.Contains("name=\"viewport\"") &&
+               preview.PlainText.Contains("https://youtube.example/mathworld"),
+               "Every email preview uses the shared responsive bilingual layout.");
+    }
 }
 Assert(!mail.Html.Contains("تابعونا على مواقع التواصل الاجتماعي"), "No social heading for empty enabled list.");
 Console.WriteLine("PASS: centralized brand validation, safe bilingual email layout and official action links.");
@@ -470,6 +506,23 @@ foreach (var (ar, code) in new[] { (true, "ar"), (false, "en") })
     }
 }
 Console.WriteLine("PASS: native Arabic/English branded Premium PDF generation.");
+foreach(var (arabic,language) in new[]{(true,"ar"),(false,"en")})
+{
+    var exam = new CustomExam { StageId=1,TitleAr="الصف الأول — الأعداد",TitleEn="Grade one — Numbers",
+        CertificateStudentName=arabic?"طالب تجريبي":"Sample learner",Score=4,Total=5,PassPercent=70,
+        FinishedAtUtc=DateTime.UtcNow,VerificationCode=new string('a',32)};
+    var completion=new LearningCertificate { StageId=2,StudentName=exam.CertificateStudentName,
+        TitleAr="الأعداد والجبر",TitleEn="Numbers and algebra",TotalProblems=20,RequiredSkills=4,
+        IssuedAtUtc=DateTime.UtcNow,VerificationCode=new string('b',32)};
+    foreach(var (kind,bytes) in new[]{("exam",PremiumAnalyticsPdfExporter.CreateExamCertificate(exam,arabic)),
+        ("completion",PremiumAnalyticsPdfExporter.CreateCertificate(completion,arabic))})
+    {
+        Assert(bytes.Length>1500&&Encoding.ASCII.GetString(bytes,0,5)=="%PDF-","Real bilingual certificate PDF.");
+        var folder=Environment.GetEnvironmentVariable("MATHWORLD_REPORT_SAMPLE_DIR");
+        if(!string.IsNullOrWhiteSpace(folder)){Directory.CreateDirectory(folder);File.WriteAllBytes(Path.Combine(folder,$"mathsuper-certificate-{kind}-{language}.pdf"),bytes);}
+    }
+}
+Console.WriteLine("PASS: bilingual exam and completion certificates.");
 
 foreach (var (method, route, action) in new[]
 {

@@ -22,6 +22,16 @@ namespace MathWorldAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("MathWorldAPI.Models.PracticeCycleGeneration", b=>
+                {
+                    b.Property<int>("UserId").HasColumnType("integer");
+                    b.Property<int>("StageId").HasColumnType("integer");
+                    b.Property<int>("PracticeScopeId").HasColumnType("integer");
+                    b.Property<int>("CategoryId").HasColumnType("integer");
+                    b.Property<Guid>("Generation").HasColumnType("uuid");
+                    b.HasKey("UserId","StageId","PracticeScopeId","CategoryId");
+                    b.ToTable("PracticeCycleGenerations");
+                });
             modelBuilder.Entity("MathWorldAPI.Models.CustomExam", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid");
@@ -40,6 +50,7 @@ namespace MathWorldAPI.Migrations
                     b.Property<DateTime>("CreatedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<DateTime?>("FinishedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<DateTime?>("AbandonedAtUtc").HasColumnType("timestamp with time zone");
+                    b.Property<DateTime?>("DeletedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<int?>("Score").HasColumnType("integer");
                     b.Property<string>("CertificateStudentName").HasMaxLength(300).HasColumnType("character varying(300)");
                     b.Property<string>("VerificationCode").HasMaxLength(32).HasColumnType("character varying(32)");
@@ -1761,6 +1772,10 @@ namespace MathWorldAPI.Migrations
                 {
                     b.HasOne("MathWorldAPI.Models.AppUser", null).WithMany()
                         .HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                });
+            modelBuilder.Entity("MathWorldAPI.Models.PracticeCycleGeneration", b=>
+                {
+                    b.HasOne("MathWorldAPI.Models.AppUser",null).WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                 });
             modelBuilder.Entity("MathWorldAPI.Models.PermanentProblemAchievement", b =>
                 {

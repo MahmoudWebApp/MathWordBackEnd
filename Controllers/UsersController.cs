@@ -700,11 +700,12 @@ namespace MathWorldAPI.Controllers
             GetErrorNotebook(
                 [FromQuery] bool includeArchived = false,
                 [FromQuery] int? pageSize = null, [FromQuery] int page = 1,
-                [FromQuery] int? stageId = null, [FromQuery] bool dueOnly = false)
-            => await RetryListReadAsync<ErrorNotebookProblemDto>(() => GetErrorNotebookCore(includeArchived,pageSize,page,stageId,dueOnly));
+                [FromQuery] int? stageId = null, [FromQuery] bool dueOnly = false,
+                [FromQuery] bool includeAllUnsolved = false)
+            => await RetryListReadAsync<ErrorNotebookProblemDto>(() => GetErrorNotebookCore(includeArchived,pageSize,page,stageId,dueOnly,includeAllUnsolved));
 
         private async Task<ActionResult<ApiResponse<List<ErrorNotebookProblemDto>>>> GetErrorNotebookCore(
-            bool includeArchived,int? pageSize,int page,int? stageId,bool dueOnly)
+            bool includeArchived,int? pageSize,int page,int? stageId,bool dueOnly,bool includeAllUnsolved)
         {
             if (page < 1 || page > 10000 || pageSize is < 1 or > 50) return BadRequest();
             var userId =
@@ -716,6 +717,24 @@ namespace MathWorldAPI.Controllers
             var language =
                 LanguageHelper.GetLanguageFromRequest(
                     Request);
+
+            // A learner with no matching notebook rows cannot have visible
+            // notebook entries in any track or stage. Avoid catalog joins and
+            // entitlement queries for this common case, but never mask DB errors.
+            var notebookRows = _context.UserProgresses.IgnoreQueryFilters().AsNoTracking()
+                .Where(p => p.UserId == userId && p.IsInErrorNotebook);
+            if (includeAllUnsolved) notebookRows = notebookRows.Where(p => !p.IsSolved);
+            else if (pageSize.HasValue || !includeArchived)
+                notebookRows = notebookRows.Where(p => p.IsErrorNotebookArchived == includeArchived);
+            if (!await notebookRows.AnyAsync(HttpContext.RequestAborted))
+            {
+                if (pageSize.HasValue)
+                {
+                    Response.Headers["X-Total-Count"] = "0";
+                    Response.Headers["X-Due-Count"] = "0";
+                }
+                return Ok(LanguageHelper.SuccessResponse(new List<ErrorNotebookProblemDto>(), "ErrorNotebookRetrieved", language));
+            }
 
             var allowedCategories = await HttpContext.RequestServices
                 .GetRequiredService<ProblemCategoryAccessService>()
@@ -741,7 +760,11 @@ namespace MathWorldAPI.Controllers
                 query=query.Where(p=>validLinks.Any(q=>q.TrackId==trackId&&q.ProblemId==p.ProblemId));
             }
 
-            if (!includeArchived)
+            if (includeAllUnsolved)
+            {
+                query = query.Where(p => !p.IsSolved);
+            }
+            else if (!includeArchived)
             {
                 query =
                     query.Where(progress =>
@@ -751,13 +774,13 @@ namespace MathWorldAPI.Controllers
             if (pageSize.HasValue)
             {
                 if (stageId.HasValue) query = query.Where(p => p.Problem.StageId == stageId.Value);
-                query = query.Where(p => p.IsErrorNotebookArchived == includeArchived);
+                if (!includeAllUnsolved) query = query.Where(p => p.IsErrorNotebookArchived == includeArchived);
                 var now = DateTime.UtcNow;
-                var due = query.Where(p => !p.IsErrorNotebookArchived && p.NextReviewAt != null && p.NextReviewAt <= now);
+                var due = query.Where(p => (includeAllUnsolved || !p.IsErrorNotebookArchived) && p.NextReviewAt != null && p.NextReviewAt <= now);
                 var counts = await query.GroupBy(_ => 1).Select(g => new
                 {
                     Total = g.Count(),
-                    Due = g.Count(p => !p.IsErrorNotebookArchived && p.NextReviewAt != null && p.NextReviewAt <= now)
+                    Due = g.Count(p => (includeAllUnsolved || !p.IsErrorNotebookArchived) && p.NextReviewAt != null && p.NextReviewAt <= now)
                 }).FirstOrDefaultAsync(HttpContext.RequestAborted);
                 var dueCount = counts?.Due ?? 0;
                 Response.Headers["X-Due-Count"] = dueCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
