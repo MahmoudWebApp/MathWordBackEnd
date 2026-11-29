@@ -16,14 +16,14 @@ namespace MathWorldAPI.Controllers;
 [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
 public sealed class ProblemHintsController(AppDbContext db,ProblemCategoryAccessService access,LearningTrackService tracks):ControllerBase
 {
-    public sealed record HintRequest(int Level,int? PracticeScopeId=null);
+    public sealed record HintRequest(int Level,int? PracticeScopeId=null,string? PracticeCycleVersion=null);
     [HttpGet]
-    public Task<IActionResult> Status(int problemId,[FromQuery]int? practiceScopeId,CancellationToken ct)=>Handle(problemId,null,practiceScopeId,ct);
+    public Task<IActionResult> Status(int problemId,[FromQuery]int? practiceScopeId,[FromQuery]string? practiceCycleVersion,CancellationToken ct)=>Handle(problemId,null,practiceScopeId,practiceCycleVersion,ct);
     [HttpPost]
     [EnableRateLimiting("solution-preview")]
-    public Task<IActionResult> Reveal(int problemId,HintRequest request,CancellationToken ct)=>Handle(problemId,request.Level,request.PracticeScopeId,ct);
+    public Task<IActionResult> Reveal(int problemId,HintRequest request,CancellationToken ct)=>Handle(problemId,request.Level,request.PracticeScopeId,request.PracticeCycleVersion,ct);
 
-    private async Task<IActionResult> Handle(int problemId,int? level,int? expectedScope,CancellationToken ct)
+    private async Task<IActionResult> Handle(int problemId,int? level,int? expectedScope,string? expectedVersion,CancellationToken ct)
     {
         if(!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var id))return Unauthorized();
         if(level.HasValue&&level.Value is not (1 or 2))return BadRequest(new{Message="InvalidHintLevel"});
@@ -43,6 +43,8 @@ public sealed class ProblemHintsController(AppDbContext db,ProblemCategoryAccess
         if(TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())&&
             (expectedScope.HasValue?expectedScope.Value!=practiceScope:practiceScope!=0))
             return Conflict(new{Message="PracticeScopeChanged"});
+        if(!await PracticeCycleVersions.MatchesAsync(db,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),id,problem.StageId,practiceScope,problem.CategoryId,expectedVersion,ct))
+            return Conflict(new{Message="PracticeCycleChanged"});
         var progress=await TrackPractice.For(db,practiceScope).AsTracking().SingleOrDefaultAsync(p=>p.UserId==id&&p.ProblemId==problemId,ct);
         if(progress?.IsSolved==true)return Conflict(new{Message="AlreadySolved"});
         BilingualText[]? hints=null;

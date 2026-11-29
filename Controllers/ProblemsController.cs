@@ -860,6 +860,8 @@ namespace MathWorldAPI.Controllers
                 // The live membership check already validated the selected track.
                 // Reuse the same scope instead of a second visible-track query.
                 var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),practiceAccess.TrackId);
+                // Read the epoch before progress so a concurrent reset cannot stamp old progress with a new epoch.
+                var cycleVersion=await PracticeCycleVersions.ReadAsync(_context,userId.Value,problem.StageId,practiceScope,problem.CategoryId,HttpContext.RequestAborted);
                 var progress =
                     await TrackPractice.For(_context,practiceScope)
                         .AsNoTracking()
@@ -893,6 +895,7 @@ namespace MathWorldAPI.Controllers
                         {
                             HasDiagram = detail!.HasDiagram,
                             PracticeScopeId=TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())?practiceScope:null,
+                            PracticeCycleVersion=cycleVersion,
                             Id =
                                 problem.Id,
 
@@ -1264,6 +1267,8 @@ namespace MathWorldAPI.Controllers
             if(TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())&&
                 (dto.PracticeScopeId.HasValue?dto.PracticeScopeId.Value!=practiceScope:practiceScope!=0))
                 return Conflict(new{Message="PracticeScopeChanged"});
+            if(!await PracticeCycleVersions.MatchesAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),userId.Value,problem.StageId,practiceScope,problem.CategoryId,dto.PracticeCycleVersion,HttpContext.RequestAborted))
+                return Conflict(new{Message="PracticeCycleChanged"});
             var progress =
                 await TrackPractice.For(_context,practiceScope).AsTracking()
                     .FirstOrDefaultAsync(progressItem =>

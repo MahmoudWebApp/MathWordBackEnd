@@ -119,6 +119,12 @@ namespace MathWorldAPI.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<PracticeCycleGeneration>(e=>
+            {
+                e.ToTable("PracticeCycleGenerations");
+                e.HasKey(x=>new{x.UserId,x.StageId,x.PracticeScopeId,x.CategoryId});
+                e.HasOne<AppUser>().WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Cascade);
+            });
             modelBuilder.Entity<CustomExam>(e =>
             {
                 e.Property(x=>x.Id).ValueGeneratedNever();

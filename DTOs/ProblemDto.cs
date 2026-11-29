@@ -137,6 +137,7 @@ namespace MathWorldAPI.DTOs
     {
         public bool HasDiagram { get; set; }
         public int? PracticeScopeId { get; set; }
+        public string? PracticeCycleVersion { get; set; }
         public object? SolutionStructure { get; set; }
         /// <summary>
         /// Gets or sets the problem ID.
@@ -368,6 +369,7 @@ namespace MathWorldAPI.DTOs
     public class SubmitAnswerDto
     {
         public int? PracticeScopeId { get; set; }
+        public string? PracticeCycleVersion { get; set; }
         /// <summary>
         /// Gets or sets the problem ID.
         /// </summary>
