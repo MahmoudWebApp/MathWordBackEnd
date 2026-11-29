@@ -89,6 +89,7 @@ var mathExportCases=new (string Family,string Math)[]{
     ("modulo", @"p_j=6j\pmod{18}"),
     ("text", @"\text{C}"),
     ("underbrace", @"ab=\underbrace{a+\cdots+a}_{b\text{ terms}}"),
+    ("underbrace-power", @"a^n=\underbrace{a\cdot a\cdots a}_{n\text{ factors}}"),
     ("empty-set", @"\varnothing"),
     ("hat", @"\widehat S=200+300"),
     ("sets", @"A\cap B\subseteq A\cup B"),
@@ -119,7 +120,17 @@ foreach(var format in new[]{"pdf","docx"})
         {
             using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
             using var input=zip.GetEntry("word/document.xml")!.Open();
-            Assert(XDocument.Load(input).Root!=null,"Word document invalid.");
+            var exportedXml=XDocument.Load(input);
+            Assert(exportedXml.Root!=null,"Word document invalid.");
+            if(family.StartsWith("underbrace",StringComparison.Ordinal))
+            {
+                Assert(zip.Entries.Count(e=>e.FullName.StartsWith("word/media/",StringComparison.Ordinal))>=2,
+                    "Annotated equation must be rendered as an image in addition to the logo.");
+            }
+            if(family=="ceil")
+                Assert(exportedXml.Root!.Value.Contains("⌈13/12⌉=2"),"Ceiling notation must be preserved.");
+            if(family=="trig")
+                Assert(exportedXml.Root!.Value.Contains("sin² θ+cos² θ=1"),"Trigonometric identity must be preserved.");
         }
     }
     catch(Exception ex)
