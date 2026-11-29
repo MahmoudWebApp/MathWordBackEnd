@@ -64,6 +64,74 @@ foreach(var arabic in new[]{false,true})
 }
 Console.WriteLine("PASS: live Euclidean algorithm export regression in Arabic and English.");
 
+// Representative syntax families from the bank, using synthetic equations
+// instead of persisting the production question bank in the repository.
+var mathExportCases=new (string Family,string Math)[]{
+    ("fraction", @"\frac{3}{4}+\frac{1}{2}"),
+    ("text-fraction", @"S-\tfrac12 S=4"),
+    ("radical", @"\sqrt{9}+\sqrt[3]{8}"),
+    ("matrix", @"\begin{pmatrix}4&2\\1&5\end{pmatrix}"),
+    ("array", @"\begin{array}{cc}1&2\\3&4\end{array}"),
+    ("cases", @"f(x)=\begin{cases}x&x>0\\0&x\le0\end{cases}"),
+    ("double-integral", @"\iint_R xy \, dA"),
+    ("integral", @"\int_0^1 x^2\,dx"),
+    ("limit", @"\lim_{x\to0}\frac{\sin x}{x}"),
+    ("implication", @"x>2,\ x\le7\implies2<x\le7"),
+    ("ceil", @"\lceil13/12\rceil=2"),
+    ("floor", @"n=\left\lfloor\frac{M}{m}\right\rfloor"),
+    ("long-arrow", @"|x-a|=d\quad\Longrightarrow\quad x=a\pm d"),
+    ("norm", @"D_u f=\nabla f\cdot(v/\lVert v\rVert)"),
+    ("blackboard", @"\mathbb{R}^2"),
+    ("bold-vector", @"\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y"),
+    ("negated-relation", @"4\ge4,\quad3\not\ge4"),
+    ("operator", @"\operatorname{mode}=4"),
+    ("directed-vector", @"\overrightarrow{AB}=(x_B-x_A,y_B-y_A)"),
+    ("modulo", @"p_j=6j\pmod{18}"),
+    ("text", @"\text{C}"),
+    ("underbrace", @"ab=\underbrace{a+\cdots+a}_{b\text{ terms}}"),
+    ("empty-set", @"\varnothing"),
+    ("hat", @"\widehat S=200+300"),
+    ("sets", @"A\cap B\subseteq A\cup B"),
+    ("sum", @"\sum_{k=1}^{n}k=\frac{n(n+1)}2"),
+    ("binomial", @"\binom{5}{2}"),
+    ("logic", @"p\land\neg q\lor r"),
+    ("partial", @"\frac{\partial f}{\partial x}"),
+    ("log", @"\log_2 8=3"),
+    ("determinant", @"\det(A)=0"),
+    ("trig", @"\sin^2\theta+\cos^2\theta=1")
+};
+var exportFailures=new List<string>();
+foreach(var (family,expression) in mathExportCases)
+foreach(var ar in new[]{true,false})
+foreach(var format in new[]{"pdf","docx"})
+{
+    try
+    {
+        var sample=new ProblemDocument(ar?"اختبار الصيغة":"Formula test",
+            ar?"اقرأ التعبير الرياضي.":"Read the expression.",
+            "$"+expression+"$",ar?"مرحلة":"Stage",ar?"فئة":"Topic",10,
+            new[]{new ProblemDocumentOption("1",true),new ProblemDocumentOption("2",false),
+                new ProblemDocumentOption("3",false),new ProblemDocumentOption("4",false)},null,ar);
+        var bytes=ProblemDocumentExporter.Create(sample,format,CancellationToken.None);
+        Assert(bytes.Length>100,"Document is empty.");
+        if(format=="pdf") Assert(Encoding.ASCII.GetString(bytes,0,5)=="%PDF-","PDF signature invalid.");
+        else
+        {
+            using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
+            using var input=zip.GetEntry("word/document.xml")!.Open();
+            Assert(XDocument.Load(input).Root!=null,"Word document invalid.");
+        }
+    }
+    catch(Exception ex)
+    {
+        exportFailures.Add(family+"/"+(ar?"ar":"en")+"/"+format+": "+ex.GetType().Name);
+    }
+}
+foreach(var failure in exportFailures) Console.Error.WriteLine("EXPORT FAILED: "+failure);
+Assert(exportFailures.Count==0,"One or more representative math export cases failed.");
+Console.WriteLine($"PASS: {mathExportCases.Length*4} representative bilingual PDF and Word export cases.");
+
+
 
 // A DB outage must not masquerade as a content/revision conflict.
 Assert(GlobalExceptionMiddleware.IsDatabaseUnavailable(
