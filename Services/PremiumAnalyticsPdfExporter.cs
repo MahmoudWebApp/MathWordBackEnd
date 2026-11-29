@@ -5,6 +5,7 @@ using QuestPDF.Drawing;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
+using SkiaSharp;
 
 namespace MathWorldAPI.Services;
 
@@ -299,6 +300,40 @@ public static class PremiumAnalyticsPdfExporter
             metrics,certificate.VerificationCode);
     }
 
+    // MathSuper's own issue mark, not an external accreditation seal.
+    private static byte[] CertificateSeal(byte[] logo)
+    {
+        using var bitmap = new SKBitmap(420, 420);
+        using var canvas = new SKCanvas(bitmap);
+        canvas.Clear(SKColors.Transparent);
+        var purple = SKColor.Parse("#5C24FF");
+        using var ring = new SKPaint { Color = purple, IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = 7 };
+        canvas.DrawCircle(210, 210, 194, ring);
+        ring.StrokeWidth = 3;
+        canvas.DrawCircle(210, 210, 177, ring);
+        canvas.DrawCircle(210, 210, 145, ring);
+        using var dot = new SKPaint { Color = SKColor.Parse("#FF2399"), IsAntialias = true };
+        for (var i = 0; i < 32; i++)
+        {
+            var angle = i * Math.PI / 16;
+            canvas.DrawCircle(210 + 161 * (float)Math.Cos(angle), 210 + 161 * (float)Math.Sin(angle), 3, dot);
+        }
+        using var brand = SKBitmap.Decode(logo) ?? throw new InvalidOperationException("MathSuper approved logo invalid");
+        var scale = Math.Min(126f / brand.Width, 126f / brand.Height);
+        var w = brand.Width * scale;
+        var h = brand.Height * scale;
+        using var paint = new SKPaint { IsAntialias = true, FilterQuality = SKFilterQuality.High };
+        canvas.DrawBitmap(brand, new SKRect(210-w/2, 174-h/2, 210+w/2, 174+h/2), paint);
+        using var text = new SKPaint { IsAntialias = true, Color = purple, TextAlign = SKTextAlign.Center, TextSize = 30, FakeBoldText = true };
+        canvas.DrawText("MathSuper", 210, 270, text);
+        text.TextSize = 18;
+        text.FakeBoldText = false;
+        canvas.DrawText("ISSUED BY", 210, 294, text);
+        using var image = SKImage.FromBitmap(bitmap);
+        using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
+        return encoded.ToArray();
+    }
+
     private static byte[] CertificateDocument(bool ar,string title,string student,string scope,int stageId,
         (string Label,string Value)[] metrics,string code)
     {
@@ -306,24 +341,25 @@ public static class PremiumAnalyticsPdfExporter
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
+        var seal=CertificateSeal(logo);
         var accent=stageId switch {1=>"#087E99",2=>"#C05B18",3=>"#21785F",4=>"#7937C3",_=>"#5C24FF"};
         return Document.Create(doc=>doc.Page(page=>{
             page.Size(PageSizes.A4.Landscape());page.Margin(28);page.PageColor(Colors.White);
             page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(13).FontColor(Navy));
             var root=page.Content();
             root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
-            root.Border(2).BorderColor("#5C24FF").Padding(5).Border(1).BorderColor("#FF2399").Padding(20).Column(col=>{
-                col.Spacing(6);
+            root.Border(2).BorderColor("#5C24FF").Padding(7).Border(1).BorderColor("#D7C8FF").Padding(23).Column(col=>{
+                col.Spacing(9);
                 col.Item().Row(row=>{
                     row.RelativeItem().Height(4).Background("#5C24FF");
                     row.RelativeItem().Height(4).Background("#A21CAF");
                     row.RelativeItem().Height(4).Background("#FF2399");
                 });
-                col.Item().AlignCenter().Width(52).Height(52).Image(logo);
+                col.Item().AlignCenter().Width(58).Height(58).Image(logo);
                 col.Item().AlignCenter().Text("MathSuper").FontSize(22).Bold().FontColor("#5C24FF");
-                col.Item().AlignCenter().Text(title).FontSize(27).Bold();
+                col.Item().AlignCenter().Text(title).FontSize(30).Bold();
                 col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(12).FontColor("#536377");
-                col.Item().AlignCenter().Text(student).FontSize(student.Length>100?17:26).SemiBold();
+                col.Item().AlignCenter().Text(student).FontSize(student.Length>100?17:31).SemiBold().FontColor(Navy);
                 col.Item().Background("#F8F5FF").Padding(9).AlignCenter().Text(scope).FontSize(scope.Length>150?13:19).SemiBold().FontColor(accent);
                 col.Item().Row(row=>{
                     foreach(var metric in metrics)
@@ -335,15 +371,14 @@ public static class PremiumAnalyticsPdfExporter
                     }
                 });
                 col.Item().PaddingTop(8).BorderTop(1).BorderColor(Border).PaddingTop(8).Row(row=>{
-                    row.RelativeItem().Column(c=>{
+                    row.RelativeItem().AlignMiddle().PaddingHorizontal(10).Column(c=>{
                         c.Item().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11).SemiBold();
                         c.Item().ContentFromLeftToRight().Text(code).FontSize(11);
                         c.Item().Text(ar?"شهادة إنجاز تعليمية، وليست اعتماداً أكاديمياً رسمياً.":"Learning achievement; not formal academic accreditation.").FontSize(9).FontColor("#536377");
                     });
-                    row.ConstantItem(178).Border(1).BorderColor("#A16207").Background("#FFFBEB").Padding(7).Column(c=>{
-                        c.Item().AlignCenter().Text(ar?"ختم الإصدار المؤسسي":"Institutional issue seal").FontSize(11).Bold().FontColor("#92400E");
-                        c.Item().AlignCenter().Text("MathSuper").Bold().FontSize(16).FontColor("#5C24FF");
-                        c.Item().AlignCenter().Text(ar?"صادرة عن المنصة":"Issued by the platform").FontSize(9);
+                    row.ConstantItem(142).AlignMiddle().Column(c=>{
+                        c.Item().AlignCenter().Width(94).Height(94).Image(seal).FitArea();
+                        c.Item().AlignCenter().Text(ar?"ختم إصدار MathSuper":"MathSuper issue seal").FontSize(10).SemiBold().FontColor("#5C24FF");
                     });
                 });
             });
