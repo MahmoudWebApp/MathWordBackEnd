@@ -187,9 +187,9 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET","/api/users/learning-track",200,token=student)["TrackId"]==tid
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
     # New learner: empty notebook and archive remain real successful responses.
-    for archived in ("false","true"):
+    for mode in ("includeArchived=false","includeArchived=true","includeAllUnsolved=true"):
         for due_only in ("false","true"):
-            route=f"/api/users/error-notebook?includeArchived={archived}&page=1&pageSize=5&stageId={stage1}&dueOnly={due_only}"
+            route=f"/api/users/error-notebook?{mode}&page=1&pageSize=5&stageId={stage1}&dueOnly={due_only}"
             assert expect("GET",route,200,token=student)==[]
             req=urllib.request.Request(BASE+route,headers={"Authorization":"Bearer "+student})
             with urllib.request.urlopen(req,timeout=20) as response:
