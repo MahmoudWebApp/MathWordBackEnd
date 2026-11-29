@@ -56,6 +56,33 @@ public static class ProblemDocumentExporter
         // and selectable; do not translate superscripts or other operators.
         return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%±∓√∞π°²³¹⁰⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉]+$") ? value : null;
     }
+    // Normalize equivalent notation for the older CSharpMath parser, only
+    // within the renderer. The original source remains unchanged.
+    private static string NormalizeMath(string tex)
+    {
+        const RegexOptions opts=RegexOptions.CultureInvariant;
+        var timeout=TimeSpan.FromMilliseconds(250);
+        // Keep the negation on the relation rather than dropping it.
+        tex=Regex.Replace(tex,@"\\not\s*\\(geq|ge|leq|le)(?![A-Za-z])",
+            m=>m.Groups[1].Value is "geq" or "ge"?@"\ngeq ":@"\nleq ",opts,timeout);
+        tex=Regex.Replace(tex,@"\\(tfrac|dfrac|implies|lVert|rVert|overrightarrow)(?![A-Za-z])",
+            m=>m.Groups[1].Value switch
+            {
+                "tfrac" or "dfrac"=>@"\frac ",
+                "implies"=>@"\Rightarrow ",
+                "lVert" or "rVert"=>@"\Vert ",
+                "overrightarrow"=>@"\vec ",
+                _=>m.Value
+            },opts,timeout);
+        // Equivalent parenthesized modular notation, retaining the modulus.
+        tex=Regex.Replace(tex,@"\\pmod\s*\{([^{}]+)\}",m=>@"\quad(\operatorname{mod} "+m.Groups[1].Value+")",opts,timeout);
+        // Explicit groups after ^/_ and single-digit fraction arguments.
+        tex=Regex.Replace(tex,@"\\frac\s*([0-9])\s*([0-9])(?![0-9])",@"\frac{$1}{$2}",opts,timeout);
+        tex=Regex.Replace(tex,@"([_^])([0-9])(?![0-9])","$1{$2}",opts,timeout);
+        tex=Regex.Replace(tex,@"\\([A-Za-z]+)(?=[0-9])",m=>m.Value+" ",opts,timeout);
+        return tex;
+    }
+
     private static string Ltr(string value) => "\u2066"+value+"\u2069";
     private static Part Equation(string tex)
     {
@@ -65,6 +92,12 @@ public static class ProblemDocumentExporter
         // Plain Arabic option text is shaped by the document text engine.
         if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
         var painter=new MathPainter{LaTeX=tex,FontSize=36,TextColor=SKColors.Black};
+        if(!string.IsNullOrEmpty(painter.ErrorMessage))
+        {
+            var normalized=NormalizeMath(tex);
+            if(!string.Equals(normalized,tex,StringComparison.Ordinal))
+                painter.LaTeX=normalized;
+        }
         if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
         using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
         using var buffer=new MemoryStream();png.CopyTo(buffer);
