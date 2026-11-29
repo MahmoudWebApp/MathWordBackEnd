@@ -38,6 +38,32 @@ foreach(var arabic in new[]{false,true})
     Assert(wordZip.GetEntry("[Content_Types].xml")!=null,"Word package must have content types.");
 }
 Console.WriteLine("PASS: bilingual single-question PDF and Word with literal Unicode math.");
+ 
+// Regression for live problem 209: the real Euclidean algorithm uses \gcd,
+// \bmod and \quad. Both languages must export every expression successfully.
+foreach(var arabic in new[]{false,true})
+{
+    var sample=new ProblemDocument(
+        arabic?"القاسم المشترك الأكبر":"Greatest common divisor",
+        arabic?"أوجد القاسم المشترك الأكبر لـ6 و10.":"Find gcd(6,10).",
+        (arabic?"نستعمل خوارزمية إقليدس.":"Use Euclid's algorithm.")+"\n\n"+
+        @"$\gcd(a,b)=\gcd(b,a\bmod b)$"+"\n\n"+
+        @"$10=1\times6+4,\quad 6=1\times4+2,\quad 4=2\times2+0$"+"\n\n"+
+        @"$6\div2=3,\quad 10\div2=5$",
+        arabic?"السابع":"Grade 7",arabic?"نظرية الأعداد":"Number theory",10,
+        new[]{new ProblemDocumentOption("5",false),new ProblemDocumentOption("0",false),
+            new ProblemDocumentOption("2",true),new ProblemDocumentOption("3",false)},null,arabic);
+    var pdf=ProblemDocumentExporter.Create(sample,"pdf",CancellationToken.None);
+    Assert(pdf.Length>1000&&Encoding.ASCII.GetString(pdf,0,5)=="%PDF-","Euclidean algorithm PDF must render.");
+    var word=ProblemDocumentExporter.Create(sample,"docx",CancellationToken.None);
+    using var zip=new ZipArchive(new MemoryStream(word),ZipArchiveMode.Read);
+    using var stream=zip.GetEntry("word/document.xml")!.Open();
+    var value=XDocument.Load(stream).Root!.Value;
+    Assert(value.Contains("gcd(a,b)")&&value.Contains("mod")&&value.Contains("4=2×2+0")&&value.Contains("10÷2=5"),
+        "Euclidean algorithm Word must preserve the complete mathematical solution.");
+}
+Console.WriteLine("PASS: live Euclidean algorithm export regression in Arabic and English.");
+
 
 // A DB outage must not masquerade as a content/revision conflict.
 Assert(GlobalExceptionMiddleware.IsDatabaseUnavailable(
