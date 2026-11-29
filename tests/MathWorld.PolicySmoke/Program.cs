@@ -11,6 +11,13 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Configuration;
 
+// Opt-in local audit; the default CI path remains synthetic and offline.
+if (args.Length == 1 && args[0] == "--audit-bank-exports")
+{
+    Environment.ExitCode = await BankExportAudit.RunAsync();
+    return;
+}
+
 static void Assert(bool condition, string message)
 {
     if (!condition) throw new InvalidOperationException(message);
@@ -38,6 +45,113 @@ foreach(var arabic in new[]{false,true})
     Assert(wordZip.GetEntry("[Content_Types].xml")!=null,"Word package must have content types.");
 }
 Console.WriteLine("PASS: bilingual single-question PDF and Word with literal Unicode math.");
+ 
+// Regression for live problem 209: the real Euclidean algorithm uses \gcd,
+// \bmod and \quad. Both languages must export every expression successfully.
+foreach(var arabic in new[]{false,true})
+{
+    var sample=new ProblemDocument(
+        arabic?"القاسم المشترك الأكبر":"Greatest common divisor",
+        arabic?"أوجد القاسم المشترك الأكبر لـ6 و10.":"Find gcd(6,10).",
+        (arabic?"نستعمل خوارزمية إقليدس.":"Use Euclid's algorithm.")+"\n\n"+
+        @"$\gcd(a,b)=\gcd(b,a\bmod b)$"+"\n\n"+
+        @"$10=1\times6+4,\quad 6=1\times4+2,\quad 4=2\times2+0$"+"\n\n"+
+        @"$6\div2=3,\quad 10\div2=5$",
+        arabic?"السابع":"Grade 7",arabic?"نظرية الأعداد":"Number theory",10,
+        new[]{new ProblemDocumentOption("5",false),new ProblemDocumentOption("0",false),
+            new ProblemDocumentOption("2",true),new ProblemDocumentOption("3",false)},null,arabic);
+    var pdf=ProblemDocumentExporter.Create(sample,"pdf",CancellationToken.None);
+    Assert(pdf.Length>1000&&Encoding.ASCII.GetString(pdf,0,5)=="%PDF-","Euclidean algorithm PDF must render.");
+    var word=ProblemDocumentExporter.Create(sample,"docx",CancellationToken.None);
+    using var zip=new ZipArchive(new MemoryStream(word),ZipArchiveMode.Read);
+    using var stream=zip.GetEntry("word/document.xml")!.Open();
+    var value=XDocument.Load(stream).Root!.Value;
+    Assert(value.Contains("gcd(a,b)")&&value.Contains("mod")&&value.Contains("4=2×2+0")&&value.Contains("10÷2=5"),
+        "Euclidean algorithm Word must preserve the complete mathematical solution.");
+}
+Console.WriteLine("PASS: live Euclidean algorithm export regression in Arabic and English.");
+
+// Representative syntax families from the bank, using synthetic equations
+// instead of persisting the production question bank in the repository.
+var mathExportCases=new (string Family,string Math)[]{
+    ("fraction", @"\frac{3}{4}+\frac{1}{2}"),
+    ("text-fraction", @"S-\tfrac12 S=4"),
+    ("radical", @"\sqrt{9}+\sqrt[3]{8}"),
+    ("matrix", @"\begin{pmatrix}4&2\\1&5\end{pmatrix}"),
+    ("array", @"\begin{array}{cc}1&2\\3&4\end{array}"),
+    ("cases", @"f(x)=\begin{cases}x&x>0\\0&x\le0\end{cases}"),
+    ("double-integral", @"\iint_R xy \, dA"),
+    ("integral", @"\int_0^1 x^2\,dx"),
+    ("limit", @"\lim_{x\to0}\frac{\sin x}{x}"),
+    ("implication", @"x>2,\ x\le7\implies2<x\le7"),
+    ("ceil", @"\lceil13/12\rceil=2"),
+    ("floor", @"n=\left\lfloor\frac{M}{m}\right\rfloor"),
+    ("long-arrow", @"|x-a|=d\quad\Longrightarrow\quad x=a\pm d"),
+    ("norm", @"D_u f=\nabla f\cdot(v/\lVert v\rVert)"),
+    ("blackboard", @"\mathbb{R}^2"),
+    ("bold-vector", @"\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y"),
+    ("negated-relation", @"4\ge4,\quad3\not\ge4"),
+    ("operator", @"\operatorname{mode}=4"),
+    ("directed-vector", @"\overrightarrow{AB}=(x_B-x_A,y_B-y_A)"),
+    ("modulo", @"p_j=6j\pmod{18}"),
+    ("text", @"\text{C}"),
+    ("underbrace", @"ab=\underbrace{a+\cdots+a}_{b\text{ terms}}"),
+    ("underbrace-power", @"a^n=\underbrace{a\cdot a\cdots a}_{n\text{ factors}}"),
+    ("empty-set", @"\varnothing"),
+    ("hat", @"\widehat S=200+300"),
+    ("sets", @"A\cap B\subseteq A\cup B"),
+    ("sum", @"\sum_{k=1}^{n}k=\frac{n(n+1)}2"),
+    ("binomial", @"\binom{5}{2}"),
+    ("logic", @"p\land\neg q\lor r"),
+    ("partial", @"\frac{\partial f}{\partial x}"),
+    ("log", @"\log_2 8=3"),
+    ("determinant", @"\det(A)=0"),
+    ("trig", @"\sin^2\theta+\cos^2\theta=1")
+};
+var exportFailures=new List<string>();
+foreach(var (family,expression) in mathExportCases)
+foreach(var ar in new[]{true,false})
+foreach(var format in new[]{"pdf","docx"})
+{
+    try
+    {
+        var sample=new ProblemDocument(ar?"اختبار الصيغة":"Formula test",
+            ar?"اقرأ التعبير الرياضي.":"Read the expression.",
+            "$"+expression+"$",ar?"مرحلة":"Stage",ar?"فئة":"Topic",10,
+            new[]{new ProblemDocumentOption("1",true),new ProblemDocumentOption("2",false),
+                new ProblemDocumentOption("3",false),new ProblemDocumentOption("4",false)},null,ar);
+        var bytes=ProblemDocumentExporter.Create(sample,format,CancellationToken.None);
+        Assert(bytes.Length>100,"Document is empty.");
+        if(format=="pdf") Assert(Encoding.ASCII.GetString(bytes,0,5)=="%PDF-","PDF signature invalid.");
+        else
+        {
+            using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
+            using var input=zip.GetEntry("word/document.xml")!.Open();
+            var exportedXml=XDocument.Load(input);
+            Assert(exportedXml.Root!=null,"Word document invalid.");
+            if(family.StartsWith("underbrace",StringComparison.Ordinal))
+            {
+                Assert(zip.Entries.Count(e=>e.FullName.StartsWith("word/media/",StringComparison.Ordinal))>=2,
+                    "Annotated equation must be rendered as an image in addition to the logo.");
+            }
+            if(family=="ceil")
+                Assert(exportedXml.Descendants().Attributes("descr").Any(a=>a.Value==expression)
+                    &&zip.Entries.Count(e=>e.FullName.StartsWith("word/media/",StringComparison.Ordinal))>=2,
+                    "Ceiling notation must be preserved as mathematical artwork with source alt text.");
+            if(family=="trig")
+                Assert(exportedXml.Root!.Value.Contains("sin² θ+cos² θ=1"),"Trigonometric identity must be preserved.");
+        }
+    }
+    catch(Exception ex)
+    {
+        exportFailures.Add(family+"/"+(ar?"ar":"en")+"/"+format+": "+ex.GetType().Name);
+    }
+}
+foreach(var failure in exportFailures) Console.Error.WriteLine("EXPORT FAILED: "+failure);
+Assert(exportFailures.Count==0,"One or more representative math export cases failed.");
+Console.WriteLine($"PASS: {mathExportCases.Length*4} representative bilingual PDF and Word export cases.");
+
+
 
 // A DB outage must not masquerade as a content/revision conflict.
 Assert(GlobalExceptionMiddleware.IsDatabaseUnavailable(
@@ -523,6 +637,14 @@ foreach(var (arabic,language) in new[]{(true,"ar"),(false,"en")})
     }
 }
 Console.WriteLine("PASS: bilingual exam and completion certificates.");
+var verificationCode=new string('a',32);
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl(verificationCode,true,"https://verify.example.org")==
+    "https://verify.example.org/api/exam-certificates/verify/"+verificationCode,"Exam verification route must match controller.");
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl(verificationCode,false,"https://verify.example.org")==
+    "https://verify.example.org/api/certificates/verify/"+verificationCode,"Completion verification route must match controller.");
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl("invalid",true)==null,"Invalid verification code must not produce a QR.");
+Console.WriteLine("PASS: certificate QR route and invalid code handling.");
+
 
 foreach (var (method, route, action) in new[]
 {

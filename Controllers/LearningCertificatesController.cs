@@ -169,7 +169,7 @@ public sealed class LearningCertificatesController(AppDbContext db,IConfiguratio
         var c=await db.LearningCertificates.AsNoTracking().SingleOrDefaultAsync(x=>x.Id==id&&x.UserId==UserId,ct);
         if(c==null)return NotFound();
         Response.Headers["X-Content-Type-Options"]="nosniff";
-        return File(PremiumAnalyticsPdfExporter.CreateCertificate(c,lang=="ar"),"application/pdf",$"mathworld-certificate-{c.Id:D}-{lang}.pdf");
+        return File(PremiumAnalyticsPdfExporter.CreateCertificate(c,lang=="ar",config["Certificates:VerificationOrigin"]),"application/pdf",$"mathworld-certificate-{c.Id:D}-{lang}.pdf");
     }
 
     // High-entropy verification capability, no public names or student IDs.

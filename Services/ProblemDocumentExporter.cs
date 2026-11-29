@@ -13,7 +13,7 @@ namespace MathWorldAPI.Services;
 
 public sealed record ProblemDocumentOption(string Latex, bool Correct);
 public sealed record ProblemDocument(string Title,string Question,string Solution,string Stage,string Category,
-    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic);
+    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null);
 
 /// <summary>On-demand, bounded document output; text stays selectable/editable and equations are rendered.</summary>
 public static class ProblemDocumentExporter
@@ -42,12 +42,151 @@ public static class ProblemDocumentExporter
     // expressions that actually require typesetting become images.
     private static string? PlainMath(string tex)
     {
-        var value=tex.Trim().Replace(@"\times","×").Replace(@"\div","÷").Replace(@"\cdot","·")
-            .Replace(@"\leq","≤").Replace(@"\geq","≥").Replace(@"\neq","≠");
+        // Convert only complete, unambiguous LaTeX control words. This also
+        // covers the Euclidean-algorithm expressions used in the live bank.
+        var value=Regex.Replace(tex.Trim(),
+            @"\\(times|div|cdot|leq|geq|neq|gcd|bmod|mod|quad|qquad)(?![A-Za-z])",
+            m=>m.Groups[1].Value switch
+            {
+                "times"=>"×", "div"=>"÷", "cdot"=>"·", "leq"=>"≤",
+                "geq"=>"≥", "neq"=>"≠", "gcd"=>"gcd", "bmod" or "mod"=>" mod ",
+                "quad"=>"   ", "qquad"=>"      ", _=>m.Value
+            },RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
         // Literal Unicode mathematics needs no LaTeX parser. Keep it verbatim
         // and selectable; do not translate superscripts or other operators.
         return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%±∓√∞π°²³¹⁰⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉]+$") ? value : null;
     }
+    // Normalize equivalent notation for the older CSharpMath parser, only
+    // within the renderer. The original source remains unchanged.
+    private static string NormalizeMath(string tex)
+    {
+        const RegexOptions opts=RegexOptions.CultureInvariant;
+        var timeout=TimeSpan.FromMilliseconds(250);
+        // Keep the negation on the relation rather than dropping it.
+        tex=Regex.Replace(tex,@"\\not\s*\\(geq|ge|leq|le)(?![A-Za-z])",
+            m=>m.Groups[1].Value is "geq" or "ge"?@"\ngeq ":@"\nleq ",opts,timeout);
+        tex=Regex.Replace(tex,@"\\(tfrac|dfrac|implies|lVert|rVert|overrightarrow)(?![A-Za-z])",
+            m=>m.Groups[1].Value switch
+            {
+                "tfrac" or "dfrac"=>@"\frac ",
+                "implies"=>@"\Rightarrow ",
+                "lVert" or "rVert"=>@"\Vert ",
+                "overrightarrow"=>@"\vec ",
+                _=>m.Value
+            },opts,timeout);
+        // Equivalent parenthesized modular notation, retaining the modulus.
+        tex=Regex.Replace(tex,@"\\pmod\s*\{([^{}]+)\}",m=>@"\quad(\operatorname{mod} "+m.Groups[1].Value+")",opts,timeout);
+        // Explicit groups after ^/_ and single-digit fraction arguments.
+        tex=Regex.Replace(tex,@"\\frac\s*([0-9])\s*([0-9])(?![0-9])",@"\frac{$1}{$2}",opts,timeout);
+        tex=Regex.Replace(tex,@"([_^])([0-9])(?![0-9])","$1{$2}",opts,timeout);
+        tex=Regex.Replace(tex,@"\\([A-Za-z]+)(?=[0-9])",m=>m.Value+" ",opts,timeout);
+        return tex;
+    }
+
+    // Bounded, exact plain-text fallback for simple unsupported notation.
+    // Complex scripts and structures still require the typesetting engine.
+    private static string? SimpleNotation(string tex)
+    {
+        const RegexOptions opts=RegexOptions.CultureInvariant;
+        var timeout=TimeSpan.FromMilliseconds(250);
+        var value=Regex.Replace(tex,@"\\(sin|cos|tan|theta|lceil|rceil)(?![A-Za-z])",
+            m=>m.Groups[1].Value switch
+            {
+                "sin"=>"sin", "cos"=>"cos", "tan"=>"tan", "theta"=>" θ",
+                "lceil"=>"⌈", "rceil"=>"⌉", _=>m.Value
+            },opts,timeout);
+        value=Regex.Replace(value,@"\^(?:\{([0-9])\}|([0-9])(?![0-9]))",
+            m=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[int.Parse(m.Groups[1].Success?m.Groups[1].Value:m.Groups[2].Value,CultureInfo.InvariantCulture)].ToString(),opts,timeout);
+        if(string.Equals(value,tex,StringComparison.Ordinal))return null;
+        return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%±∓√∞πθ⌈⌉²³¹⁰⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉]+$",opts,timeout)?value:null;
+    }
+
+    private static SKBitmap RenderMathBitmap(string tex,float fontSize=36)
+    {
+        var painter=new MathPainter{LaTeX=tex,FontSize=fontSize,TextColor=SKColors.Black};
+        if(!string.IsNullOrEmpty(painter.ErrorMessage))
+        {
+            var normalized=NormalizeMath(tex);
+            if(!string.Equals(normalized,tex,StringComparison.Ordinal))
+                painter.LaTeX=normalized;
+        }
+        if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
+        using var png=painter.DrawAsStream()??throw new InvalidDataException("Equation image unavailable");
+        using var buffer=new MemoryStream();png.CopyTo(buffer);
+        var bitmap=SKBitmap.Decode(buffer.ToArray())??throw new InvalidDataException("Equation image unavailable");
+        if(bitmap.Width<=0||bitmap.Height<=0||bitmap.Width>8192||bitmap.Height>4096)
+        {
+            bitmap.Dispose();throw new InvalidDataException("Invalid export image");
+        }
+        return bitmap;
+    }
+
+    // CSharpMath 0.5.1 does not implement \underbrace. Preserve the actual
+    // annotated span using a drawn brace, rather than deleting the annotation.
+    private static Part? Underbrace(string tex)
+    {
+        const string command=@"\underbrace";
+        var at=tex.IndexOf(command,StringComparison.Ordinal);
+        if(at<0||tex.IndexOf(command,at+command.Length,StringComparison.Ordinal)>=0)return null;
+        var prefix=tex[..at];
+        if(prefix.Count(c=>c=='{')!=prefix.Count(c=>c=='}'))return null;
+        int pos=at+command.Length;
+        void SkipSpaces(){while(pos<tex.Length&&char.IsWhiteSpace(tex[pos]))pos++;}
+        string? ReadGroup()
+        {
+            SkipSpaces();
+            if(pos>=tex.Length||tex[pos]!='{')return null;
+            int start=++pos,depth=1;
+            while(pos<tex.Length)
+            {
+                var c=tex[pos++];
+                if(c=='\\'&&pos<tex.Length&&(tex[pos]=='{'||tex[pos]=='}')){pos++;continue;}
+                if(c=='{')depth++;
+                else if(c=='}'&&--depth==0)return tex[start..(pos-1)];
+            }
+            return null;
+        }
+        var body=ReadGroup();SkipSpaces();
+        if(body is null||pos>=tex.Length||tex[pos++]!='_')return null;
+        var annotation=ReadGroup();
+        if(string.IsNullOrWhiteSpace(body)||string.IsNullOrWhiteSpace(annotation))return null;
+        var suffix=tex[pos..];
+        if(suffix.TrimStart().StartsWith("^")||suffix.TrimStart().StartsWith("_"))return null;
+        using var left=string.IsNullOrWhiteSpace(prefix)?null:RenderMathBitmap(prefix);
+        using var middle=RenderMathBitmap(body);
+        using var label=RenderMathBitmap(annotation,24);
+        using var right=string.IsNullOrWhiteSpace(suffix)?null:RenderMathBitmap(suffix);
+        var mainHeight=Math.Max(middle.Height,Math.Max(left?.Height??0,right?.Height??0));
+        const int padding=6,braceHeight=18,gap=5;
+        var centerWidth=Math.Max(middle.Width,label.Width)+padding*2;
+        var width=(left?.Width??0)+centerWidth+(right?.Width??0)+padding*2;
+        var height=mainHeight+braceHeight+label.Height+padding*2+gap;
+        if(width>8192||height>4096)throw new InvalidDataException("Invalid export image");
+        using var result=new SKBitmap(width,height);
+        using(var canvas=new SKCanvas(result))
+        {
+            canvas.Clear(SKColors.White);
+            float x=padding;
+            if(left!=null){canvas.DrawBitmap(left,x,padding+(mainHeight-left.Height)/2f);x+=left.Width;}
+            var start=x+(centerWidth-middle.Width)/2f;
+            canvas.DrawBitmap(middle,start,padding+(mainHeight-middle.Height)/2f);
+            float y=padding+mainHeight+2,end=start+middle.Width,mid=(start+end)/2f;
+            using var brace=new SKPath();
+            brace.MoveTo(start,y);
+            brace.CubicTo(start,y+8,start+5,y+9,mid-6,y+9);
+            brace.QuadTo(mid,y+9,mid,y+braceHeight);
+            brace.QuadTo(mid,y+9,mid+6,y+9);
+            brace.CubicTo(end-5,y+9,end,y+8,end,y);
+            using var pen=new SKPaint{Color=SKColors.Black,Style=SKPaintStyle.Stroke,StrokeWidth=1.6f,IsAntialias=true};
+            canvas.DrawPath(brace,pen);
+            canvas.DrawBitmap(label,x+(centerWidth-label.Width)/2f,y+braceHeight+gap);
+            x+=centerWidth;
+            if(right!=null)canvas.DrawBitmap(right,x,padding+(mainHeight-right.Height)/2f);
+        }
+        using var image=SKImage.FromBitmap(result);using var encoded=image.Encode(SKEncodedImageFormat.Png,100);
+        return Picture(encoded.ToArray(),tex,420,150,0.36f);
+    }
+
     private static string Ltr(string value) => "\u2066"+value+"\u2069";
     private static Part Equation(string tex)
     {
@@ -56,13 +195,15 @@ public static class ProblemDocumentExporter
         if(PlainMath(tex) is string plain) return new Part(Ltr(plain));
         // Plain Arabic option text is shaped by the document text engine.
         if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
-        var painter=new MathPainter{LaTeX=tex,FontSize=36,TextColor=SKColors.Black};
-        if(!string.IsNullOrEmpty(painter.ErrorMessage))throw new InvalidDataException("Unsupported LaTeX");
-        using var png=painter.DrawAsStream() ?? throw new InvalidDataException("Equation image unavailable");
-        using var buffer=new MemoryStream();png.CopyTo(buffer);
-        // An opaque background keeps black formulas legible in viewers
-        // which recolor the page for dark mode.
-        using var source=SKBitmap.Decode(buffer.ToArray()) ?? throw new InvalidDataException("Equation image unavailable");
+        if(Underbrace(tex) is Part annotated)return annotated;
+        // The bundled Arabic font does not cover ceiling glyphs. Typeset
+        // balanced ceiling delimiters as math artwork, not as plain text.
+        if(SimpleNotation(tex) is string notation && !notation.Contains('⌈') && !notation.Contains('⌉'))
+            return new Part(Ltr(notation));
+        var renderTex=Regex.Replace(tex,@"(?<!\\left)\\lceil(?![A-Za-z])",@"\left\lceil ",RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
+        renderTex=Regex.Replace(renderTex,@"(?<!\\right)\\rceil(?![A-Za-z])",@"\right\rceil ",RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
+        using var source=RenderMathBitmap(renderTex);
+        // Keep black formulas legible even in viewers with dark mode.
         using var opaque=new SKBitmap(source.Width,source.Height);
         using(var canvas=new SKCanvas(opaque)){canvas.Clear(SKColors.White);canvas.DrawBitmap(source,0,0);}
         using var image=SKImage.FromBitmap(opaque);using var encoded=image.Encode(SKEncodedImageFormat.Png,100);
@@ -128,8 +269,9 @@ public static class ProblemDocumentExporter
         Rich(string.IsNullOrWhiteSpace(data.Question)?data.Title:data.Question);
         if(data.Geometry is JsonElement scene)
         {
-            items.Add(Diagram(scene,ar));
-            items.Add(new Part(scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??""));
+            var alt=data.GeometryAltText??(scene.TryGetProperty(ar?"altTextAr":"altTextEn",out var label)?label.GetString():null)??"";
+            items.Add(Diagram(scene,alt));
+            if(!string.IsNullOrWhiteSpace(alt))items.Add(new Part(alt));
         }
         items.Add(new(T("الخيارات","Options"),Purple,true));
         for(var i=0;i<data.Options.Length;i++)
@@ -141,7 +283,7 @@ public static class ProblemDocumentExporter
         return items;
     }
     // Render exactly the same validated primitives as the learner diagram.
-    private static Part Diagram(JsonElement scene,bool ar)
+    private static Part Diagram(JsonElement scene,string alt)
     {
         float N(JsonElement e,string k)=>(float)e.GetProperty(k).GetDouble();
         var v=scene.GetProperty("viewport");var w=N(v,"width");var h=N(v,"height");
@@ -192,7 +334,7 @@ public static class ProblemDocumentExporter
                 canvas.DrawText(label.GetString()!,x+7,y-8,labels);
         }
         using var image=SKImage.FromBitmap(bmp);using var png=image.Encode(SKEncodedImageFormat.Png,100);
-        return Picture(png.ToArray(),scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??"",420,280,0.5f);
+        return Picture(png.ToArray(),alt,420,280,0.5f);
     }
     public static byte[] Create(ProblemDocument data,string format,CancellationToken ct)
     {

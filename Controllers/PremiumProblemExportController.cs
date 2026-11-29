@@ -109,7 +109,7 @@ public sealed class PremiumProblemExportController(
             {
                 var data = new ProblemDocument(source.Title,source.Question,source.Solution,
                     source.Stage,source.Category,source.Points,
-                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar);
+                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn);
                 var bytes = ProblemDocumentExporter.Create(data,format,ct);
                 return File(bytes,format=="pdf" ? "application/pdf" :
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
