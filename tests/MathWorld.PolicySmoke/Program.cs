@@ -130,6 +130,19 @@ foreach (var locale in new[] { "ar", "en" })
         !socialMail.Html.Contains("javascript:") && !socialMail.PlainText.Contains("javascript:"),
         "Only enabled safe social links appear in configured order and plain-text fallback.");
     Assert(socialMail.Html.Contains(locale == "ar" ? "text-align:right" : "text-align:left"), "Explicit email content alignment.");
+    Assert(socialMail.Html.Contains(brandOrigin + "/email-social/facebook.png") &&
+           socialMail.Html.Contains(brandOrigin + "/email-social/youtube.png") &&
+           socialMail.Html.Contains("border:1px solid #9ca3af"),
+           "Email social controls share the neutral bordered icon design.");
+    foreach(var key in EmailTemplateSamples.Keys)
+    {
+        var preview=EmailTemplateSamples.Render(new PlatformBrandView(0,brandOrigin,socialBrand),locale,key,false);
+        Assert(preview.Html.Contains(brandOrigin + "/email-social/youtube.png") &&
+               preview.Html.Contains(locale=="ar"?"dir=\"rtl\"":"dir=\"ltr\"") &&
+               preview.Html.Contains("name=\"viewport\"") &&
+               preview.PlainText.Contains("https://youtube.example/mathworld"),
+               "Every email preview uses the shared responsive bilingual layout.");
+    }
 }
 Assert(!mail.Html.Contains("تابعونا على مواقع التواصل الاجتماعي"), "No social heading for empty enabled list.");
 Console.WriteLine("PASS: centralized brand validation, safe bilingual email layout and official action links.");
