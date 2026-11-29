@@ -1,0 +1,1869 @@
+{
+  "batch": "V115",
+  "sourceHead": "c5bafe7f9631b1bd04990b8180a1b4e268cde1f7",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and repair reconciliation, final curriculum review, amendment fingerprints, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "family": "overlap-shared-observation",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "قراءة تظهر في مجموعتين",
+          "En": "One reading in both groups"
+        },
+        "Question": {
+          "Ar": "متوسط القراءات الست الأولى من قائمة هو $11$، ومتوسط القراءات الخمس الأخيرة $14$. تشترك المجموعتان في قراءة واحدة قيمتها $16$ وتغطيان القائمة كلها. ما متوسط القائمة؟",
+          "En": "The first six readings average $11$ and the last five average $14$. They share just one reading, valued at $16$, and together cover the list. What is the overall mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "LatexCode": "13.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "LatexCode": "10.9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حوّل كل متوسط إلى مجموع.",
+            "En": "Recover each subtotal."
+          },
+          {
+            "Ar": "صحّح عدد القراءات ومجموعها عند دمج القائمتين.",
+            "En": "Correct both count and total for the overlap."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حوّل كل متوسط إلى مجموع.",
+            "En": "Recover each subtotal."
+          },
+          "FormulaLatex": "\\bar x=(6a+5b-c)/(6+5-1)",
+          "Steps": [
+            {
+              "Ar": "المجموعان $66$ و$70$ يشملان القراءة $16$ مرتين.",
+              "En": "Both subtotals, $66$ and $70$, include the shared $16$."
+            },
+            {
+              "Ar": "مجموع القراءات العشر المختلفة $66+70-16=120$.",
+              "En": "The ten distinct readings total $66+70-16=120$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$120/10=12$",
+            "En": "$120/10=12$"
+          },
+          "Result": {
+            "Ar": "$12$",
+            "En": "$12$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المجموع الفريد مع نسخة إضافية من القراءة المشتركة يساوي $120+16=136$، وهو مجموع المجموعين.",
+            "En": "Adding one extra copy to the unique total gives $120+16=136$, the sum of both subtotals."
+          },
+          "CommonError": {
+            "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+            "En": "Averages the group means directly."
+          }
+        }
+      },
+      "flat_ar": "حوّل كل متوسط إلى مجموع.\n\n$\\bar x=(6a+5b-c)/(6+5-1)$\n\n1. المجموعان $66$ و$70$ يشملان القراءة $16$ مرتين.\n\n2. مجموع القراءات العشر المختلفة $66+70-16=120$.\n\n$120/10=12$\n\n$12$\n\nالمجموع الفريد مع نسخة إضافية من القراءة المشتركة يساوي $120+16=136$، وهو مجموع المجموعين.\n\nيأخذ متوسط المتوسطين مباشرة.",
+      "flat_en": "Recover each subtotal.\n\n$\\bar x=(6a+5b-c)/(6+5-1)$\n\n1. Both subtotals, $66$ and $70$, include the shared $16$.\n\n2. The ten distinct readings total $66+70-16=120$.\n\n$120/10=12$\n\n$12$\n\nAdding one extra copy to the unique total gives $120+16=136$, the sum of both subtotals.\n\nAverages the group means directly.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حوّل كل متوسط إلى مجموع.",
+            "En": "Recover each subtotal."
+          },
+          {
+            "Ar": "صحّح عدد القراءات ومجموعها عند دمج القائمتين.",
+            "En": "Correct both count and total for the overlap."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حوّل كل متوسط إلى مجموع.",
+            "En": "Recover each subtotal."
+          },
+          "FormulaLatex": "\\bar x=(6a+5b-c)/(6+5-1)",
+          "Steps": [
+            {
+              "Ar": "المجموعان $66$ و$70$ يشملان القراءة $16$ مرتين.",
+              "En": "Both subtotals, $66$ and $70$, include the shared $16$."
+            },
+            {
+              "Ar": "مجموع القراءات العشر المختلفة $66+70-16=120$.",
+              "En": "The ten distinct readings total $66+70-16=120$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$120/10=12$",
+            "En": "$120/10=12$"
+          },
+          "Result": {
+            "Ar": "$12$",
+            "En": "$12$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المجموع الفريد مع نسخة إضافية من القراءة المشتركة يساوي $120+16=136$، وهو مجموع المجموعين.",
+            "En": "Adding one extra copy to the unique total gives $120+16=136$, the sum of both subtotals."
+          },
+          "CommonError": {
+            "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+            "En": "Averages the group means directly."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "family": "rolling-window",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "نافذة قياس متحركة",
+          "En": "A moving measurement window"
+        },
+        "Question": {
+          "Ar": "متوسط قياسات خمسة أيام متتالية $18$. في نافذة الأيام الخمسة التالية المزاحة يوماً واحداً خرج القياس $14$ ودخل قياس جديد، فصار المتوسط $19.2$. ما القياس الجديد؟",
+          "En": "Five consecutive daily readings average $18$. Moving the five-day window forward one day removes $14$ and adds a new reading, raising the mean to $19.2$. What reading entered?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "LatexCode": "15.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "عدد القيم في النافذة ثابت.",
+            "En": "The window size stays fixed."
+          },
+          {
+            "Ar": "حوّل تغير المتوسط إلى تغير المجموع.",
+            "En": "Convert the change in mean into a change in total."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عدد القيم في النافذة ثابت.",
+            "En": "The window size stays fixed."
+          },
+          "FormulaLatex": "x-14=5(19.2-18)",
+          "Steps": [
+            {
+              "Ar": "ارتفع المجموع بمقدار $5\\times1.2=6$.",
+              "En": "The sum increased by $5\\times1.2=6$."
+            },
+            {
+              "Ar": "القراءة الداخلة أكبر من الخارجة بست وحدات.",
+              "En": "The entering reading exceeds the leaving one by six units."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$14+6=20$",
+            "En": "$14+6=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المجموع الجديد $90-14+20=96$ ومتوسطه $19.2$.",
+            "En": "The new total is $90-14+20=96$, giving mean $19.2$."
+          },
+          "CommonError": {
+            "Ar": "يعكس اتجاه تغير المجموع.",
+            "En": "Reverses the direction of the change."
+          }
+        }
+      },
+      "flat_ar": "عدد القيم في النافذة ثابت.\n\n$x-14=5(19.2-18)$\n\n1. ارتفع المجموع بمقدار $5\\times1.2=6$.\n\n2. القراءة الداخلة أكبر من الخارجة بست وحدات.\n\n$14+6=20$\n\n$20$\n\nالمجموع الجديد $90-14+20=96$ ومتوسطه $19.2$.\n\nيعكس اتجاه تغير المجموع.",
+      "flat_en": "The window size stays fixed.\n\n$x-14=5(19.2-18)$\n\n1. The sum increased by $5\\times1.2=6$.\n\n2. The entering reading exceeds the leaving one by six units.\n\n$14+6=20$\n\n$20$\n\nThe new total is $90-14+20=96$, giving mean $19.2$.\n\nReverses the direction of the change.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "عدد القيم في النافذة ثابت.",
+            "En": "The window size stays fixed."
+          },
+          {
+            "Ar": "حوّل تغير المتوسط إلى تغير المجموع.",
+            "En": "Convert the change in mean into a change in total."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عدد القيم في النافذة ثابت.",
+            "En": "The window size stays fixed."
+          },
+          "FormulaLatex": "x-14=5(19.2-18)",
+          "Steps": [
+            {
+              "Ar": "ارتفع المجموع بمقدار $5\\times1.2=6$.",
+              "En": "The sum increased by $5\\times1.2=6$."
+            },
+            {
+              "Ar": "القراءة الداخلة أكبر من الخارجة بست وحدات.",
+              "En": "The entering reading exceeds the leaving one by six units."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$14+6=20$",
+            "En": "$14+6=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المجموع الجديد $90-14+20=96$ ومتوسطه $19.2$.",
+            "En": "The new total is $90-14+20=96$, giving mean $19.2$."
+          },
+          "CommonError": {
+            "Ar": "يعكس اتجاه تغير المجموع.",
+            "En": "Reverses the direction of the change."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-repeated-observation",
+      "family": "repeated-observation",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "قيمة نُسخت مرتين",
+          "En": "A duplicated observation"
+        },
+        "Question": {
+          "Ar": "لثماني مشاهدات متوسط $15$. نُسخت إحداها مرة إضافية فأصبح متوسط القيم التسع $16$. ما القيمة التي نُسخت؟",
+          "En": "Eight observations have mean $15$. One is copied once more, making the mean of the nine values $16$. Which value was copied?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب مجموع النسختين من القائمة.",
+            "En": "Compute the total of each version of the list."
+          },
+          {
+            "Ar": "الفرق بين المجموعين يعود إلى نسخة واحدة.",
+            "En": "The difference is due to a single extra copy."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب مجموع النسختين من القائمة.",
+            "En": "Compute the total of each version of the list."
+          },
+          "FormulaLatex": "x=9b-8a",
+          "Steps": [
+            {
+              "Ar": "المجموع الأصلي $8\\times15=120$.",
+              "En": "The original total is $8\\times15=120$."
+            },
+            {
+              "Ar": "المجموع بعد النسخ $9\\times16=144$.",
+              "En": "After copying, the total is $9\\times16=144$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$144-120=24$",
+            "En": "$144-120=24$"
+          },
+          "Result": {
+            "Ar": "$24$",
+            "En": "$24$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "حذف $24$ من $144$ يعيد المجموع $120$ لثماني مشاهدات.",
+            "En": "Removing $24$ from $144$ restores the eight-observation total of $120$."
+          },
+          "CommonError": {
+            "Ar": "يطرح المتوسطين فقط.",
+            "En": "Subtracts only the means."
+          }
+        }
+      },
+      "flat_ar": "احسب مجموع النسختين من القائمة.\n\n$x=9b-8a$\n\n1. المجموع الأصلي $8\\times15=120$.\n\n2. المجموع بعد النسخ $9\\times16=144$.\n\n$144-120=24$\n\n$24$\n\nحذف $24$ من $144$ يعيد المجموع $120$ لثماني مشاهدات.\n\nيطرح المتوسطين فقط.",
+      "flat_en": "Compute the total of each version of the list.\n\n$x=9b-8a$\n\n1. The original total is $8\\times15=120$.\n\n2. After copying, the total is $9\\times16=144$.\n\n$144-120=24$\n\n$24$\n\nRemoving $24$ from $144$ restores the eight-observation total of $120$.\n\nSubtracts only the means.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب مجموع النسختين من القائمة.",
+            "En": "Compute the total of each version of the list."
+          },
+          {
+            "Ar": "الفرق بين المجموعين يعود إلى نسخة واحدة.",
+            "En": "The difference is due to a single extra copy."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب مجموع النسختين من القائمة.",
+            "En": "Compute the total of each version of the list."
+          },
+          "FormulaLatex": "x=9b-8a",
+          "Steps": [
+            {
+              "Ar": "المجموع الأصلي $8\\times15=120$.",
+              "En": "The original total is $8\\times15=120$."
+            },
+            {
+              "Ar": "المجموع بعد النسخ $9\\times16=144$.",
+              "En": "After copying, the total is $9\\times16=144$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$144-120=24$",
+            "En": "$144-120=24$"
+          },
+          "Result": {
+            "Ar": "$24$",
+            "En": "$24$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "حذف $24$ من $144$ يعيد المجموع $120$ لثماني مشاهدات.",
+            "En": "Removing $24$ from $144$ restores the eight-observation total of $120$."
+          },
+          "CommonError": {
+            "Ar": "يطرح المتوسطين فقط.",
+            "En": "Subtracts only the means."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-baseline-index",
+      "family": "baseline-index",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متوسط بعد تحويل الوحدة",
+          "En": "Mean after a unit conversion"
+        },
+        "Question": {
+          "Ar": "حُوّلت درجات حرارة يوم كامل من السلسيوس إلى الفهرنهايت بالعلاقة $F=1.8C+32$. إذا كان متوسط القراءات بالفهرنهايت $68$، فما متوسط القراءات الأصلية بالسلسيوس؟",
+          "En": "Every temperature reading was converted from Celsius using $F=1.8C+32$. If the mean in Fahrenheit is $68$, what was the original Celsius mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "36",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "64.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "LatexCode": "154.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "طبّق العلاقة على متوسط القراءات.",
+            "En": "Apply the conversion to the mean."
+          },
+          {
+            "Ar": "اعكس الإضافة قبل عكس الضرب.",
+            "En": "Undo the addition before undoing multiplication."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "طبّق العلاقة على متوسط القراءات.",
+            "En": "Apply the conversion to the mean."
+          },
+          "FormulaLatex": "\\bar F=1.8\\bar C+32",
+          "Steps": [
+            {
+              "Ar": "يضاف $32$ إلى كل قراءة، لذلك يضاف $32$ إلى المتوسط أيضاً.",
+              "En": "Adding $32$ to every reading adds $32$ to the mean."
+            },
+            {
+              "Ar": "بعد طرح $32$ يتبقى $36$ وهو $1.8$ مرة المتوسط الأصلي.",
+              "En": "Subtracting $32$ leaves $36$, or $1.8$ times the original mean."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$36/1.8=20$",
+            "En": "$36/1.8=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بالتعويض $1.8\\times20+32=68$.",
+            "En": "Substitution gives $1.8\\times20+32=68$."
+          },
+          "CommonError": {
+            "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+            "En": "Multiplies by the scale factor instead of dividing."
+          }
+        }
+      },
+      "flat_ar": "طبّق العلاقة على متوسط القراءات.\n\n$\\bar F=1.8\\bar C+32$\n\n1. يضاف $32$ إلى كل قراءة، لذلك يضاف $32$ إلى المتوسط أيضاً.\n\n2. بعد طرح $32$ يتبقى $36$ وهو $1.8$ مرة المتوسط الأصلي.\n\n$36/1.8=20$\n\n$20$\n\nبالتعويض $1.8\\times20+32=68$.\n\nيضرب في معامل التحويل بدلاً من القسمة عليه.",
+      "flat_en": "Apply the conversion to the mean.\n\n$\\bar F=1.8\\bar C+32$\n\n1. Adding $32$ to every reading adds $32$ to the mean.\n\n2. Subtracting $32$ leaves $36$, or $1.8$ times the original mean.\n\n$36/1.8=20$\n\n$20$\n\nSubstitution gives $1.8\\times20+32=68$.\n\nMultiplies by the scale factor instead of dividing.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "طبّق العلاقة على متوسط القراءات.",
+            "En": "Apply the conversion to the mean."
+          },
+          {
+            "Ar": "اعكس الإضافة قبل عكس الضرب.",
+            "En": "Undo the addition before undoing multiplication."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "طبّق العلاقة على متوسط القراءات.",
+            "En": "Apply the conversion to the mean."
+          },
+          "FormulaLatex": "\\bar F=1.8\\bar C+32",
+          "Steps": [
+            {
+              "Ar": "يضاف $32$ إلى كل قراءة، لذلك يضاف $32$ إلى المتوسط أيضاً.",
+              "En": "Adding $32$ to every reading adds $32$ to the mean."
+            },
+            {
+              "Ar": "بعد طرح $32$ يتبقى $36$ وهو $1.8$ مرة المتوسط الأصلي.",
+              "En": "Subtracting $32$ leaves $36$, or $1.8$ times the original mean."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$36/1.8=20$",
+            "En": "$36/1.8=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بالتعويض $1.8\\times20+32=68$.",
+            "En": "Substitution gives $1.8\\times20+32=68$."
+          },
+          "CommonError": {
+            "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+            "En": "Multiplies by the scale factor instead of dividing."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-mean-change-infer-count",
+      "family": "mean-change-infer-count",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "استنتاج عدد المشاركين",
+          "En": "Inferring the original count"
+        },
+        "Question": {
+          "Ar": "متوسط نقاط فريق $14$. عند انضمام مشارك حصل على $26$ نقطة ارتفع المتوسط إلى $15$. كم مشاركاً كان في الفريق أصلاً؟",
+          "En": "A team's mean score was $14$. After a participant with $26$ points joined, the mean rose to $15$. How many participants were originally on the team?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد بعد الانضمام.",
+              "En": "Gives the count after joining."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "26",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+              "En": "Uses the new score as a count."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم المتوسط الجديد بوصفه عدداً للمشاركين.",
+              "En": "Uses the new mean as a count."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.",
+            "En": "Write the old total using an unknown count."
+          },
+          {
+            "Ar": "يزداد المقام واحداً بانضمام المشارك.",
+            "En": "Adding a participant increases the denominator by one."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.",
+            "En": "Write the old total using an unknown count."
+          },
+          "FormulaLatex": "14n+26=15(n+1)",
+          "Steps": [
+            {
+              "Ar": "المجموع الجديد هو $14n+26$ لعدد $n+1$ مشاركاً.",
+              "En": "The new total is $14n+26$ for $n+1$ participants."
+            },
+            {
+              "Ar": "نفك القوس ونطرح $14n+15$ من الطرفين.",
+              "En": "Expand and subtract $14n+15$ from both sides."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$n=26-15=11$",
+            "En": "$n=26-15=11$"
+          },
+          "Result": {
+            "Ar": "$11$",
+            "En": "$11$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$(11\\times14+26)/12=15$.",
+            "En": "The new mean is $(11\\times14+26)/12=15$."
+          },
+          "CommonError": {
+            "Ar": "يستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+            "En": "Uses the new score as a count."
+          }
+        }
+      },
+      "flat_ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.\n\n$14n+26=15(n+1)$\n\n1. المجموع الجديد هو $14n+26$ لعدد $n+1$ مشاركاً.\n\n2. نفك القوس ونطرح $14n+15$ من الطرفين.\n\n$n=26-15=11$\n\n$11$\n\n$(11\\times14+26)/12=15$.\n\nيستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+      "flat_en": "Write the old total using an unknown count.\n\n$14n+26=15(n+1)$\n\n1. The new total is $14n+26$ for $n+1$ participants.\n\n2. Expand and subtract $14n+15$ from both sides.\n\n$n=26-15=11$\n\n$11$\n\nThe new mean is $(11\\times14+26)/12=15$.\n\nUses the new score as a count.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.",
+            "En": "Write the old total using an unknown count."
+          },
+          {
+            "Ar": "يزداد المقام واحداً بانضمام المشارك.",
+            "En": "Adding a participant increases the denominator by one."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.",
+            "En": "Write the old total using an unknown count."
+          },
+          "FormulaLatex": "14n+26=15(n+1)",
+          "Steps": [
+            {
+              "Ar": "المجموع الجديد هو $14n+26$ لعدد $n+1$ مشاركاً.",
+              "En": "The new total is $14n+26$ for $n+1$ participants."
+            },
+            {
+              "Ar": "نفك القوس ونطرح $14n+15$ من الطرفين.",
+              "En": "Expand and subtract $14n+15$ from both sides."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$n=26-15=11$",
+            "En": "$n=26-15=11$"
+          },
+          "Result": {
+            "Ar": "$11$",
+            "En": "$11$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$(11\\times14+26)/12=15$.",
+            "En": "The new mean is $(11\\times14+26)/12=15$."
+          },
+          "CommonError": {
+            "Ar": "يستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+            "En": "Uses the new score as a count."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد بعد الانضمام.",
+              "En": "Gives the count after joining."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+              "En": "Uses the new score as a count."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم المتوسط الجديد بوصفه عدداً للمشاركين.",
+              "En": "Uses the new mean as a count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-rounding-feasible-total",
+      "family": "rounding-feasible-total",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متوسط معروض بعد التقريب",
+          "En": "A rounded mean"
+        },
+        "Question": {
+          "Ar": "سُجّلت ست درجات صحيحة. قُرِّب متوسطها إلى أقرب عُشر فظهر $7.3$. ما مجموع الدرجات؟",
+          "En": "Six integer scores have a mean displayed as $7.3$ after rounding to the nearest tenth. What is their sum?"
+        },
+        "Options": [
+          {
+            "LatexCode": "43",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "LatexCode": "43.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "LatexCode": "44",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد مجال المتوسط قبل التقريب.",
+            "En": "Find the interval of unrounded means."
+          },
+          {
+            "Ar": "المجموع يجب أن يكون عدداً صحيحاً.",
+            "En": "The total must be an integer."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد مجال المتوسط قبل التقريب.",
+            "En": "Find the interval of unrounded means."
+          },
+          "FormulaLatex": "7.25\\le S/6<7.35",
+          "Steps": [
+            {
+              "Ar": "يقع المجموع بين $43.5$ و$44.1$ تقريباً وفق حدود التقريب.",
+              "En": "The rounding bounds put the total between $43.5$ and $44.1$."
+            },
+            {
+              "Ar": "العدد الصحيح الوحيد داخل المجال هو $44$؛ اختيار قاعدة التعادل لا يؤثر هنا.",
+              "En": "The only integer in the interval is $44$; the tie convention cannot affect this result."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$44/6\\approx7.333$",
+            "En": "$44/6\\approx7.333$"
+          },
+          "Result": {
+            "Ar": "$44$",
+            "En": "$44$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "للمجموعين المجاورين متوسطان $43/6$ و$45/6$، ولا يقرّب أي منهما إلى $7.3$.",
+            "En": "The neighbouring totals give $43/6$ and $45/6$, neither of which rounds to $7.3$."
+          },
+          "CommonError": {
+            "Ar": "متوسطه $7.5$.",
+            "En": "Its mean is $7.5$."
+          }
+        }
+      },
+      "flat_ar": "حدّد مجال المتوسط قبل التقريب.\n\n$7.25\\le S/6<7.35$\n\n1. يقع المجموع بين $43.5$ و$44.1$ تقريباً وفق حدود التقريب.\n\n2. العدد الصحيح الوحيد داخل المجال هو $44$؛ اختيار قاعدة التعادل لا يؤثر هنا.\n\n$44/6\\approx7.333$\n\n$44$\n\nللمجموعين المجاورين متوسطان $43/6$ و$45/6$، ولا يقرّب أي منهما إلى $7.3$.\n\nمتوسطه $7.5$.",
+      "flat_en": "Find the interval of unrounded means.\n\n$7.25\\le S/6<7.35$\n\n1. The rounding bounds put the total between $43.5$ and $44.1$.\n\n2. The only integer in the interval is $44$; the tie convention cannot affect this result.\n\n$44/6\\approx7.333$\n\n$44$\n\nThe neighbouring totals give $43/6$ and $45/6$, neither of which rounds to $7.3$.\n\nIts mean is $7.5$.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد مجال المتوسط قبل التقريب.",
+            "En": "Find the interval of unrounded means."
+          },
+          {
+            "Ar": "المجموع يجب أن يكون عدداً صحيحاً.",
+            "En": "The total must be an integer."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد مجال المتوسط قبل التقريب.",
+            "En": "Find the interval of unrounded means."
+          },
+          "FormulaLatex": "7.25\\le S/6<7.35",
+          "Steps": [
+            {
+              "Ar": "يقع المجموع بين $43.5$ و$44.1$ تقريباً وفق حدود التقريب.",
+              "En": "The rounding bounds put the total between $43.5$ and $44.1$."
+            },
+            {
+              "Ar": "العدد الصحيح الوحيد داخل المجال هو $44$؛ اختيار قاعدة التعادل لا يؤثر هنا.",
+              "En": "The only integer in the interval is $44$; the tie convention cannot affect this result."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$44/6\\approx7.333$",
+            "En": "$44/6\\approx7.333$"
+          },
+          "Result": {
+            "Ar": "$44$",
+            "En": "$44$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "للمجموعين المجاورين متوسطان $43/6$ و$45/6$، ولا يقرّب أي منهما إلى $7.3$.",
+            "En": "The neighbouring totals give $43/6$ and $45/6$, neither of which rounds to $7.3$."
+          },
+          "CommonError": {
+            "Ar": "متوسطه $7.5$.",
+            "En": "Its mean is $7.5$."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-means-of-pairs",
+      "family": "means-of-pairs",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "ثلاثة متوسطات ثنائية",
+          "En": "Three pairwise means"
+        },
+        "Question": {
+          "Ar": "لثلاث قيم $a,b,c$ متوسطات الأزواج الآتية، $(a+b)/2=8$ و$(b+c)/2=11$ و$(a+c)/2=14$. ما متوسط القيم الثلاث؟",
+          "En": "Three values satisfy $(a+b)/2=8$, $(b+c)/2=11$, and $(a+c)/2=14$. What is the mean of the three values?"
+        },
+        "Options": [
+          {
+            "LatexCode": "33",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المجموع فقط.",
+              "En": "Finds only the sum."
+            }
+          },
+          {
+            "LatexCode": "16.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم مجموع القيم على اثنين.",
+              "En": "Divides the total by two."
+            }
+          },
+          {
+            "LatexCode": "22",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط مجاميع الأزواج لا متوسطاتها.",
+              "En": "Averages pair sums rather than pair means."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اجمع علاقات الأزواج الثلاثة.",
+            "En": "Add the three pair relations."
+          },
+          {
+            "Ar": "احسب عدد مرات ظهور كل قيمة في المجموع.",
+            "En": "Count how often each value occurs."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اجمع علاقات الأزواج الثلاثة.",
+            "En": "Add the three pair relations."
+          },
+          "FormulaLatex": "a+b+c=8+11+14",
+          "Steps": [
+            {
+              "Ar": "في مجموع المتوسطات يظهر كل متغير مرتين بمعامل نصف.",
+              "En": "Each variable appears twice with coefficient one half in the sum of pair means."
+            },
+            {
+              "Ar": "إذن مجموع القيم $33$، ونقسمه على ثلاثة.",
+              "En": "The values sum to $33$, which we divide by three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$33/3=11$",
+            "En": "$33/3=11$"
+          },
+          "Result": {
+            "Ar": "$11$",
+            "En": "$11$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تحقق القيم $11,5,17$ العلاقات الثلاث ومتوسطها $11$.",
+            "En": "The values $11,5,17$ satisfy all three conditions and average $11$."
+          },
+          "CommonError": {
+            "Ar": "يحسب المجموع فقط.",
+            "En": "Finds only the sum."
+          }
+        }
+      },
+      "flat_ar": "اجمع علاقات الأزواج الثلاثة.\n\n$a+b+c=8+11+14$\n\n1. في مجموع المتوسطات يظهر كل متغير مرتين بمعامل نصف.\n\n2. إذن مجموع القيم $33$، ونقسمه على ثلاثة.\n\n$33/3=11$\n\n$11$\n\nتحقق القيم $11,5,17$ العلاقات الثلاث ومتوسطها $11$.\n\nيحسب المجموع فقط.",
+      "flat_en": "Add the three pair relations.\n\n$a+b+c=8+11+14$\n\n1. Each variable appears twice with coefficient one half in the sum of pair means.\n\n2. The values sum to $33$, which we divide by three.\n\n$33/3=11$\n\n$11$\n\nThe values $11,5,17$ satisfy all three conditions and average $11$.\n\nFinds only the sum.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اجمع علاقات الأزواج الثلاثة.",
+            "En": "Add the three pair relations."
+          },
+          {
+            "Ar": "احسب عدد مرات ظهور كل قيمة في المجموع.",
+            "En": "Count how often each value occurs."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اجمع علاقات الأزواج الثلاثة.",
+            "En": "Add the three pair relations."
+          },
+          "FormulaLatex": "a+b+c=8+11+14",
+          "Steps": [
+            {
+              "Ar": "في مجموع المتوسطات يظهر كل متغير مرتين بمعامل نصف.",
+              "En": "Each variable appears twice with coefficient one half in the sum of pair means."
+            },
+            {
+              "Ar": "إذن مجموع القيم $33$، ونقسمه على ثلاثة.",
+              "En": "The values sum to $33$, which we divide by three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$33/3=11$",
+            "En": "$33/3=11$"
+          },
+          "Result": {
+            "Ar": "$11$",
+            "En": "$11$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تحقق القيم $11,5,17$ العلاقات الثلاث ومتوسطها $11$.",
+            "En": "The values $11,5,17$ satisfy all three conditions and average $11$."
+          },
+          "CommonError": {
+            "Ar": "يحسب المجموع فقط.",
+            "En": "Finds only the sum."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المجموع فقط.",
+              "En": "Finds only the sum."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم مجموع القيم على اثنين.",
+              "En": "Divides the total by two."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط مجاميع الأزواج لا متوسطاتها.",
+              "En": "Averages pair sums rather than pair means."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-interval-data-minimum",
+      "family": "interval-data-minimum",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أدنى متوسط من فئتين",
+          "En": "Smallest mean from grouped data"
+        },
+        "Question": {
+          "Ar": "في سجل أربع قيم صحيحة بين $10$ و$14$ شاملةً، وقيمتان صحيحتان بين $20$ و$24$ شاملةً. ما أصغر متوسط حسابي ممكن للقيم الست؟",
+          "En": "A record contains four integers from $10$ through $14$ and two from $20$ through $24$. What is the smallest possible mean of the six values?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين وزني الفئتين.",
+              "En": "Gives both groups equal weight."
+            }
+          },
+          {
+            "LatexCode": "40/3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل القيمتين المطلوبتين من الفئة العليا.",
+              "En": "Ignores the two required higher values."
+            }
+          },
+          {
+            "LatexCode": "46/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مركزي الفئتين بدلاً من حدّيهما الأدنى.",
+              "En": "Uses the class midpoints instead of the lower bounds."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ثبّت عدد القيم في كل مجموعة.",
+            "En": "Keep the number of values in each group fixed."
+          },
+          {
+            "Ar": "لخفض المجموع اختر أدنى قيمة مسموحة في كل مجموعة.",
+            "En": "Minimise the sum by choosing each group's lower bound."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ثبّت عدد القيم في كل مجموعة.",
+            "En": "Keep the number of values in each group fixed."
+          },
+          "FormulaLatex": "\\bar x_{min}=(4L_1+2L_2)/6",
+          "Steps": [
+            {
+              "Ar": "أقل مجموع للمجموعة الأولى $40$ وللثانية $40$.",
+              "En": "The minimum subtotal is $40$ for each group."
+            },
+            {
+              "Ar": "يمكن بلوغ المجموع $80$ باختيار الحدود الدنيا لكل القيم.",
+              "En": "The total of $80$ is attained by choosing all lower endpoints."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$80/6=40/3$",
+            "En": "$80/6=40/3$"
+          },
+          "Result": {
+            "Ar": "$40/3$",
+            "En": "$40/3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "أي زيادة في أي قيمة ترفع المجموع، بينما يبقى المقام ستة.",
+            "En": "Increasing any value raises the total with denominator fixed at six."
+          },
+          "CommonError": {
+            "Ar": "يتجاهل القيمتين المطلوبتين من الفئة العليا.",
+            "En": "Ignores the two required higher values."
+          }
+        }
+      },
+      "flat_ar": "ثبّت عدد القيم في كل مجموعة.\n\n$\\bar x_{min}=(4L_1+2L_2)/6$\n\n1. أقل مجموع للمجموعة الأولى $40$ وللثانية $40$.\n\n2. يمكن بلوغ المجموع $80$ باختيار الحدود الدنيا لكل القيم.\n\n$80/6=40/3$\n\n$40/3$\n\nأي زيادة في أي قيمة ترفع المجموع، بينما يبقى المقام ستة.\n\nيتجاهل القيمتين المطلوبتين من الفئة العليا.",
+      "flat_en": "Keep the number of values in each group fixed.\n\n$\\bar x_{min}=(4L_1+2L_2)/6$\n\n1. The minimum subtotal is $40$ for each group.\n\n2. The total of $80$ is attained by choosing all lower endpoints.\n\n$80/6=40/3$\n\n$40/3$\n\nIncreasing any value raises the total with denominator fixed at six.\n\nIgnores the two required higher values.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ثبّت عدد القيم في كل مجموعة.",
+            "En": "Keep the number of values in each group fixed."
+          },
+          {
+            "Ar": "لخفض المجموع اختر أدنى قيمة مسموحة في كل مجموعة.",
+            "En": "Minimise the sum by choosing each group's lower bound."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ثبّت عدد القيم في كل مجموعة.",
+            "En": "Keep the number of values in each group fixed."
+          },
+          "FormulaLatex": "\\bar x_{min}=(4L_1+2L_2)/6",
+          "Steps": [
+            {
+              "Ar": "أقل مجموع للمجموعة الأولى $40$ وللثانية $40$.",
+              "En": "The minimum subtotal is $40$ for each group."
+            },
+            {
+              "Ar": "يمكن بلوغ المجموع $80$ باختيار الحدود الدنيا لكل القيم.",
+              "En": "The total of $80$ is attained by choosing all lower endpoints."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$80/6=40/3$",
+            "En": "$80/6=40/3$"
+          },
+          "Result": {
+            "Ar": "$40/3$",
+            "En": "$40/3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "أي زيادة في أي قيمة ترفع المجموع، بينما يبقى المقام ستة.",
+            "En": "Increasing any value raises the total with denominator fixed at six."
+          },
+          "CommonError": {
+            "Ar": "يتجاهل القيمتين المطلوبتين من الفئة العليا.",
+            "En": "Ignores the two required higher values."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين وزني الفئتين.",
+              "En": "Gives both groups equal weight."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل القيمتين المطلوبتين من الفئة العليا.",
+              "En": "Ignores the two required higher values."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مركزي الفئتين بدلاً من حدّيهما الأدنى.",
+              "En": "Uses the class midpoints instead of the lower bounds."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-row-column-means",
+      "family": "row-column-means",
+      "skill_key": "secondary-arithmetic-mean",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 35,
+      "skill": 53,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 35,
+        "PrimarySkillId": 53,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متوسط عمود في جدول",
+          "En": "A column mean in a table"
+        },
+        "Question": {
+          "Ar": "في جدول من ثلاثة صفوف وعمودين، متوسطات الصفوف بالترتيب $8,12,16$. متوسط العمود الأول $9$. ما متوسط العمود الثاني؟",
+          "En": "A three-row, two-column table has row means $8,12,16$, each taken over both cells in its row. The first column averages $9$. What is the second column mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حوّل متوسطات الصفوف إلى مجاميع.",
+            "En": "Convert row means into row totals."
+          },
+          {
+            "Ar": "اطرح مجموع العمود الأول من مجموع الجدول.",
+            "En": "Subtract the first column total from the table total."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حوّل متوسطات الصفوف إلى مجاميع.",
+            "En": "Convert row means into row totals."
+          },
+          "FormulaLatex": "3b=2(8+12+16)-3(9)",
+          "Steps": [
+            {
+              "Ar": "مجموع الخلايا الست $72$، ومجموع العمود الأول $27$.",
+              "En": "The six cells total $72$ and the first column totals $27$."
+            },
+            {
+              "Ar": "يتبقى للعمود الثاني $45$ موزعة على ثلاث خلايا.",
+              "En": "The second column has $45$ across three cells."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$45/3=15$",
+            "En": "$45/3=15$"
+          },
+          "Result": {
+            "Ar": "$15$",
+            "En": "$15$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العمودان متساويا الحجم ومتوسط متوسطَيهما $(9+15)/2=12$ يطابق متوسط الجدول.",
+            "En": "The equal-sized columns give $(9+15)/2=12$, matching the table mean."
+          },
+          "CommonError": {
+            "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+            "En": "Gives the difference between the overall and first-column means."
+          }
+        }
+      },
+      "flat_ar": "حوّل متوسطات الصفوف إلى مجاميع.\n\n$3b=2(8+12+16)-3(9)$\n\n1. مجموع الخلايا الست $72$، ومجموع العمود الأول $27$.\n\n2. يتبقى للعمود الثاني $45$ موزعة على ثلاث خلايا.\n\n$45/3=15$\n\n$15$\n\nالعمودان متساويا الحجم ومتوسط متوسطَيهما $(9+15)/2=12$ يطابق متوسط الجدول.\n\nيعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+      "flat_en": "Convert row means into row totals.\n\n$3b=2(8+12+16)-3(9)$\n\n1. The six cells total $72$ and the first column totals $27$.\n\n2. The second column has $45$ across three cells.\n\n$45/3=15$\n\n$15$\n\nThe equal-sized columns give $(9+15)/2=12$, matching the table mean.\n\nGives the difference between the overall and first-column means.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حوّل متوسطات الصفوف إلى مجاميع.",
+            "En": "Convert row means into row totals."
+          },
+          {
+            "Ar": "اطرح مجموع العمود الأول من مجموع الجدول.",
+            "En": "Subtract the first column total from the table total."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حوّل متوسطات الصفوف إلى مجاميع.",
+            "En": "Convert row means into row totals."
+          },
+          "FormulaLatex": "3b=2(8+12+16)-3(9)",
+          "Steps": [
+            {
+              "Ar": "مجموع الخلايا الست $72$، ومجموع العمود الأول $27$.",
+              "En": "The six cells total $72$ and the first column totals $27$."
+            },
+            {
+              "Ar": "يتبقى للعمود الثاني $45$ موزعة على ثلاث خلايا.",
+              "En": "The second column has $45$ across three cells."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$45/3=15$",
+            "En": "$45/3=15$"
+          },
+          "Result": {
+            "Ar": "$15$",
+            "En": "$15$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العمودان متساويا الحجم ومتوسط متوسطَيهما $(9+15)/2=12$ يطابق متوسط الجدول.",
+            "En": "The equal-sized columns give $(9+15)/2=12$, matching the table mean."
+          },
+          "CommonError": {
+            "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+            "En": "Gives the difference between the overall and first-column means."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "problemId": 2444,
+      "sourceRowMd5": "980ae616074ba6a9473debfe1da696ac",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "2",
+          "correct": false,
+          "id": 9765
+        },
+        {
+          "code": "3",
+          "correct": false,
+          "id": 9766
+        },
+        {
+          "code": "6",
+          "correct": true,
+          "id": 9767
+        },
+        {
+          "code": "12",
+          "correct": false,
+          "id": 9768
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "تظهر القيمة 4 ثلاث مرات، وتظهر القيمة 10 عدداً مجهولاً n من المرات. إذا كان المتوسط الحسابي 8، فما n؟",
+        "QuestionTextEn": "The value 4 occurs three times and the value 10 occurs an unknown number n of times. If the arithmetic mean is 8, find n."
+      },
+      "after": {
+        "QuestionTextAr": "في مجموعة بيانات تتكرر القيمة $4$ ثلاث مرات وتتكرر القيمة $10$ عدد $n$ من المرات، وهما القيمتان الوحيدتان. إذا كان المتوسط الحسابي $8$، فما قيمة $n$؟",
+        "QuestionTextEn": "A data set contains only the values $4$ and $10$. The value $4$ occurs three times and $10$ occurs $n$ times. If the mean is $8$, find $n$."
+      },
+      "review": "Stem-only proposal. Preserve all original options, IDs and keys."
+    }
+  ],
+  "review": {
+    "category": 35,
+    "linkedPublished": 11,
+    "linkedSkills": [
+      53
+    ],
+    "answerKeys": [
+      "12",
+      "20",
+      "24",
+      "20",
+      "11",
+      "44",
+      "11",
+      "40/3",
+      "15"
+    ],
+    "checks": "Nine mathematical checks and exact bilingual stem screening vs live categories and targeted open drafts. Not a final cross-branch semantic review."
+  }
+}
