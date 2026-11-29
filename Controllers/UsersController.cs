@@ -717,6 +717,23 @@ namespace MathWorldAPI.Controllers
                 LanguageHelper.GetLanguageFromRequest(
                     Request);
 
+            // A learner with no matching notebook rows cannot have visible
+            // notebook entries in any track or stage. Avoid catalog joins and
+            // entitlement queries for this common case, but never mask DB errors.
+            var notebookRows = _context.UserProgresses.IgnoreQueryFilters().AsNoTracking()
+                .Where(p => p.UserId == userId && p.IsInErrorNotebook);
+            if (pageSize.HasValue || !includeArchived)
+                notebookRows = notebookRows.Where(p => p.IsErrorNotebookArchived == includeArchived);
+            if (!await notebookRows.AnyAsync(HttpContext.RequestAborted))
+            {
+                if (pageSize.HasValue)
+                {
+                    Response.Headers["X-Total-Count"] = "0";
+                    Response.Headers["X-Due-Count"] = "0";
+                }
+                return Ok(LanguageHelper.SuccessResponse(new List<ErrorNotebookProblemDto>(), "ErrorNotebookRetrieved", language));
+            }
+
             var allowedCategories = await HttpContext.RequestServices
                 .GetRequiredService<ProblemCategoryAccessService>()
                 .GetAllowedCategoryIdsAsync(User, HttpContext.RequestAborted);
