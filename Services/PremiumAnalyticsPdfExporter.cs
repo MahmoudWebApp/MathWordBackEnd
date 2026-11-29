@@ -312,7 +312,7 @@ public static class PremiumAnalyticsPdfExporter
         void Frame(float inset,string color,float width)
         {
             paint.Color=SKColor.Parse(color);paint.StrokeWidth=width;
-            canvas.DrawRect(inset,inset,842-inset,595-inset,paint);
+            canvas.DrawRect(new SKRect(inset,inset,842-inset,595-inset),paint);
         }
         Frame(13,"#33204D",2.5f);
         Frame(19,"#AC8A48",.9f);
@@ -342,6 +342,10 @@ public static class PremiumAnalyticsPdfExporter
         paint.StrokeWidth=2;canvas.DrawCircle(210,210,182,paint);
         canvas.DrawCircle(210,210,129,paint);
         paint.Style=SKPaintStyle.Fill;
+        using var fontStream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.PdfArabicSemiBold.ttf")
+            ?? throw new InvalidOperationException("MathSuper certificate seal font missing");
+        using var typeface=SKTypeface.FromStream(fontStream)??throw new InvalidOperationException("MathSuper certificate seal font invalid");
+        paint.Typeface=typeface;
         paint.TextAlign=SKTextAlign.Center;paint.TextSize=29;paint.FakeBoldText=true;
         canvas.DrawText("MathSuper",210,88,paint);
         paint.TextSize=19;paint.FakeBoldText=false;
@@ -423,8 +427,8 @@ public static class PremiumAnalyticsPdfExporter
                     });
                     row.RelativeItem().AlignMiddle().Column(c=>{
                         c.Item().AlignCenter().Text("MathSuper").FontSize(13).Bold().FontColor(royal);
-                        c.Item().PaddingTop(3).Height(1).Background(gold);
-                        c.Item().AlignCenter().Text(ar?"إدارة المنصة":"Platform administration").FontSize(10);
+                        c.Item().PaddingTop(3).AlignCenter().Width(132).Height(1).Background(gold);
+                        c.Item().AlignCenter().Text(ar?"صادرة عن إدارة المنصة":"Issued by platform administration").FontSize(10);
                     });
                 });
                 col.Item().AlignCenter().Text(ar?"شهادة إنجاز تعليمية، وليست اعتماداً أكاديمياً رسمياً.":"Learning achievement; not formal academic accreditation.").FontSize(9).FontColor("#536377");
