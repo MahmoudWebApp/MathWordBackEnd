@@ -429,12 +429,19 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET","/api/users/error-notebook",200,token=student)==notebook
     assert expect("PUT",archive,200,{"IsArchived":True,"NotebookTrackId":oid},student)["IsArchived"]
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    unified=f"/api/users/error-notebook?includeAllUnsolved=true&page=1&pageSize=5&stageId={stage1}"
+    assert [item["Id"] for item in expect("GET",unified,200,token=student)]==[pid]
+    req=urllib.request.Request(BASE+unified,headers={"Authorization":"Bearer "+student})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        assert response.headers.get("X-Total-Count")=="1"
+
     assert not expect("PUT",archive,200,{"IsArchived":False,"NotebookTrackId":oid},student)["IsArchived"]
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
     print("PASS: stale and missing notebook track rejected, correct scope archive/restore")
     again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid},student)
     assert again["IsCorrect"] and again["PointsEarned"]==0
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    assert expect("GET",unified,200,token=student)==[]
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
     # Whole-grade reset must affect the selected grade, retain global favorites
