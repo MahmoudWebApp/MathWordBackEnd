@@ -129,11 +129,13 @@ def verify_sessions(admin, learner, other, stage):
     assert any(x["Solved"]==mine["SolvedProblems"] and x["Points"]==mine["Points"] for x in stage_report["TopStudents"])
     assert sum(x["AttemptsInWindow"] for x in stage_report["Categories"])>=7
     expect("GET","/api/admin/engagement/overview",403,token=other)
-    # A legacy stage reset is still distinct from session restart, but must
-    # never erase lifetime credit or change lifetime ranking.
-    expect("POST","/api/users/practice/reset",200,{"StageId":stage},other)
+    # A daily session is not completion of the ordinary grade. Reject a
+    # premature stage reset without modifying current or lifetime progress.
+    rejected=expect("POST","/api/users/practice/reset",409,{"StageId":stage},other)
+    assert rejected["Message"]=="PracticeScopeIncomplete",rejected
     reset=expect("GET","/api/users/journey",200,token=other)
-    assert reset["SolvedProblems"]==0 and reset["PermanentPoints"]==after["PermanentPoints"]
+    assert reset["SolvedProblems"]==after["SolvedProblems"]
+    assert reset["PermanentPoints"]==after["PermanentPoints"]
     after_analytics=expect("GET","/api/users/premium-analytics",200,token=other)
     for field in ("AttemptedProblems","SolvedProblems","Attempts","CorrectAttempts","IncorrectAttempts","AwardedPoints","FirstTryCorrect"):
         assert after_analytics[field]==analytics[field],field

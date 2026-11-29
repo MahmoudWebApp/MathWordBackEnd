@@ -247,12 +247,16 @@ def main():
     notebook = expect("GET", "/api/users/error-notebook", 200, token=users[0])
     assert mistake_id not in {p["Id"] for p in notebook}, notebook
     assert submit(users[0], mistake_id, mistake_answer)[0] == 409
-    # Resetting the entire selected stage is also allowed.
-    stage_reset = expect("POST", "/api/users/practice/reset", 200,
+    # The whole stage remains incomplete (including the favorite and paging
+    # fixtures). Reject the reset without erasing attempts or solved state.
+    before_reset = expect("GET", f"/api/problems/{mistake_id}", 200, token=users[0])
+    stage_reset = expect("POST", "/api/users/practice/reset", 409,
                          {"StageId": 1}, users[0])
-    assert stage_reset["ResetSolved"] >= 2, stage_reset
+    assert stage_reset["Message"] == "PracticeScopeIncomplete", stage_reset
     restored = expect("GET", f"/api/problems/{mistake_id}", 200, token=users[0])
-    assert not restored["IsSolved"] and not restored["HasAttempted"], restored
+    assert restored["IsSolved"] and restored["HasAttempted"], restored
+    assert restored["AttemptCount"] == before_reset["AttemptCount"]
+    assert restored["PracticeCycleVersion"] == before_reset["PracticeCycleVersion"]
     assert api("POST", "/api/users/practice/reset", {"StageId": 2}, users[0])[0] == 403
 
     print("PASS: atomic solves, solved replay denied, topic reset, immutable attempts")
