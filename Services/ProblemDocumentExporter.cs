@@ -13,7 +13,7 @@ namespace MathWorldAPI.Services;
 
 public sealed record ProblemDocumentOption(string Latex, bool Correct);
 public sealed record ProblemDocument(string Title,string Question,string Solution,string Stage,string Category,
-    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic);
+    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null);
 
 /// <summary>On-demand, bounded document output; text stays selectable/editable and equations are rendered.</summary>
 public static class ProblemDocumentExporter
@@ -128,8 +128,9 @@ public static class ProblemDocumentExporter
         Rich(string.IsNullOrWhiteSpace(data.Question)?data.Title:data.Question);
         if(data.Geometry is JsonElement scene)
         {
-            items.Add(Diagram(scene,ar));
-            items.Add(new Part(scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??""));
+            var alt=data.GeometryAltText??(scene.TryGetProperty(ar?"altTextAr":"altTextEn",out var label)?label.GetString():null)??"";
+            items.Add(Diagram(scene,alt));
+            if(!string.IsNullOrWhiteSpace(alt))items.Add(new Part(alt));
         }
         items.Add(new(T("الخيارات","Options"),Purple,true));
         for(var i=0;i<data.Options.Length;i++)
@@ -141,7 +142,7 @@ public static class ProblemDocumentExporter
         return items;
     }
     // Render exactly the same validated primitives as the learner diagram.
-    private static Part Diagram(JsonElement scene,bool ar)
+    private static Part Diagram(JsonElement scene,string alt)
     {
         float N(JsonElement e,string k)=>(float)e.GetProperty(k).GetDouble();
         var v=scene.GetProperty("viewport");var w=N(v,"width");var h=N(v,"height");
@@ -192,7 +193,7 @@ public static class ProblemDocumentExporter
                 canvas.DrawText(label.GetString()!,x+7,y-8,labels);
         }
         using var image=SKImage.FromBitmap(bmp);using var png=image.Encode(SKEncodedImageFormat.Png,100);
-        return Picture(png.ToArray(),scene.GetProperty(ar?"altTextAr":"altTextEn").GetString()??"",420,280,0.5f);
+        return Picture(png.ToArray(),alt,420,280,0.5f);
     }
     public static byte[] Create(ProblemDocument data,string format,CancellationToken ct)
     {
