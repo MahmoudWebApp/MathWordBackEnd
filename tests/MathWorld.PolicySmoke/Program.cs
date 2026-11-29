@@ -11,6 +11,13 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Configuration;
 
+// Opt-in local audit; the default CI path remains synthetic and offline.
+if (args.Length == 1 && args[0] == "--audit-bank-exports")
+{
+    Environment.ExitCode = await BankExportAudit.RunAsync();
+    return;
+}
+
 static void Assert(bool condition, string message)
 {
     if (!condition) throw new InvalidOperationException(message);
