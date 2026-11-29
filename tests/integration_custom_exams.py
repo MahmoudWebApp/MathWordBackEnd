@@ -54,6 +54,8 @@ def verify_custom_exams(admin, learner, other, stage):
     expect("POST",ROOT+"/start",409,dict(start,RequestId=str(uuid4())),other)
     expect("GET",path,404,token=learner)
     expect("POST",path+"/finish",409,token=other)
+    expect("DELETE",path,409,token=other)
+    expect("DELETE",path,404,token=learner)
     seen=set()
     for pos in range(5):
         current=expect("GET",path,200,token=other)
@@ -100,4 +102,19 @@ def verify_custom_exams(admin, learner, other, stage):
     assert expect("GET",path,200,token=other)["CertificateIssued"]
     with urlopen(Request(BASE+path+"/certificate?lang=en",headers={"Authorization":"Bearer "+other}),timeout=45) as r:
         assert r.read(5)==b"%PDF-"
+    # A former Premium student can remove their own closed exam.
+    expect("DELETE",path,404,token=learner)
+    expect("DELETE",path,204,token=other)
+    expect("DELETE",path,204,token=other)
+    expect("GET",path,404,token=other)
+    expect("GET",path+"/certificate",404,token=other)
+    expect("GET","/api/exam-certificates/verify/"+code,404)
+    assert all(x["Id"]!=eid for x in expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)["Items"])
+    assert all(x["Id"]!=eid for x in expect("GET",ROOT+"?certificatesOnly=true&page=1&pageSize=5",200,token=other)["Items"])
+    assert expect("GET",fpath,200,token=other)["Score"]==0
+    sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    expect("POST",ROOT+"/start",409,start,other)
+    assert expect("GET","/api/users/current-grade-report",200,token=other)==baseline
+    sql(f"""UPDATE "Users" SET "SubscriptionType"='Free',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    print("PASS: owned exam removal, revoked verification, idempotency and report isolation")
     print("PASS: Premium exam lifecycle, private correct answers, replay, fail/pass, bilingual PDF, scope and reward isolation, expired Premium certificate")

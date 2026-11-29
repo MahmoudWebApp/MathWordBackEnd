@@ -40,6 +40,7 @@ namespace MathWorldAPI.Migrations
                     b.Property<DateTime>("CreatedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<DateTime?>("FinishedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<DateTime?>("AbandonedAtUtc").HasColumnType("timestamp with time zone");
+                    b.Property<DateTime?>("DeletedAtUtc").HasColumnType("timestamp with time zone");
                     b.Property<int?>("Score").HasColumnType("integer");
                     b.Property<string>("CertificateStudentName").HasMaxLength(300).HasColumnType("character varying(300)");
                     b.Property<string>("VerificationCode").HasMaxLength(32).HasColumnType("character varying(32)");
