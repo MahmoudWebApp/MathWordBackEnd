@@ -44,7 +44,9 @@ public static class ProblemDocumentExporter
     {
         var value=tex.Trim().Replace(@"\times","×").Replace(@"\div","÷").Replace(@"\cdot","·")
             .Replace(@"\leq","≤").Replace(@"\geq","≥").Replace(@"\neq","≠");
-        return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%]+$") ? value : null;
+        // Literal Unicode mathematics needs no LaTeX parser. Keep it verbatim
+        // and selectable; do not translate superscripts or other operators.
+        return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%±∓√∞π°²³¹⁰⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉]+$") ? value : null;
     }
     private static string Ltr(string value) => "\u2066"+value+"\u2069";
     private static Part Equation(string tex)

@@ -15,7 +15,8 @@ namespace MathWorldAPI.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class PremiumProblemExportController(
     AppDbContext db, IConfiguration configuration,
-    ProblemCategoryAccessService access, LearningTrackService tracks) : ControllerBase
+    ProblemCategoryAccessService access, LearningTrackService tracks,
+    ILogger<PremiumProblemExportController> logger) : ControllerBase
 {
     // Expensive rendering is intentionally bounded on the free instance.
     private static readonly SemaphoreSlim RenderSlot = new(1,1);
@@ -114,8 +115,12 @@ public sealed class PremiumProblemExportController(
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                     $"MathSuper-question-{problemId}-{language}.{format}");
             }
-            catch (InvalidDataException)
+            catch (InvalidDataException ex)
             {
+                // Exporter failures have fixed internal messages; do not log
+                // the question, solution, equation contents or student data.
+                logger.LogWarning("Problem export rejected: problem {ProblemId}, language {Language}, format {Format}, reason {Reason}, correlation {CorrelationId}",
+                    problemId, language, format, ex.Message, HttpContext.TraceIdentifier);
                 return UnprocessableEntity(new { Message = "ExportRenderingUnavailable" });
             }
             finally { RenderSlot.Release(); }

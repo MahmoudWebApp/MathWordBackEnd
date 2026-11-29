@@ -16,6 +16,29 @@ static void Assert(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
+// Real single-question exports in both languages, including literal math
+// and editable text. Verify file structure, not just a successful HTTP call.
+foreach(var arabic in new[]{false,true})
+{
+    var sample=new ProblemDocument(arabic?"قيمة القوة":"Evaluate the power",
+        arabic?"ما قيمة $2³$؟":"What is $2³$?",
+        arabic?"نحسب $2³ = 8$.":"Compute $2³ = 8$.",
+        arabic?"المرحلة":"Stage",arabic?"الأسس":"Powers",10,
+        new[]{new ProblemDocumentOption("8",true),new ProblemDocumentOption("2²",false),
+            new ProblemDocumentOption("2⁴",false),new ProblemDocumentOption("2⁵",false)},null,arabic);
+    var questionPdf=ProblemDocumentExporter.Create(sample,"pdf",CancellationToken.None);
+    Assert(questionPdf.Length>1000 && Encoding.ASCII.GetString(questionPdf,0,5)=="%PDF-",
+        "Single-question export must be a real PDF.");
+    var questionWord=ProblemDocumentExporter.Create(sample,"docx",CancellationToken.None);
+    using var wordZip=new ZipArchive(new MemoryStream(questionWord),ZipArchiveMode.Read);
+    var entry=wordZip.GetEntry("word/document.xml") ?? throw new InvalidOperationException("Missing Word document");
+    using var wordStream=entry.Open();
+    var xml=XDocument.Load(wordStream);
+    Assert(xml.Root?.Value.Contains("2³")==true,"Literal exponent must remain exact in the editable Word file.");
+    Assert(wordZip.GetEntry("[Content_Types].xml")!=null,"Word package must have content types.");
+}
+Console.WriteLine("PASS: bilingual single-question PDF and Word with literal Unicode math.");
+
 // A DB outage must not masquerade as a content/revision conflict.
 Assert(GlobalExceptionMiddleware.IsDatabaseUnavailable(
     new Microsoft.EntityFrameworkCore.DbUpdateException("write outcome unknown",
