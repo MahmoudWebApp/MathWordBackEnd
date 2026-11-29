@@ -1037,3 +1037,45 @@ Independent readback 13/13 Published revision 3, exact bilingual titles/question
 ## V89 — complete grade 5 substitution and deepen triangles (2026-11-27)
 Verified starting head c4a012fdfb70ab52d7d22eb751cfd691f6bff299; live 1588, structured 1479, coverage 1477/1760, 58/88 complete. Reviewed 13 candidates, held four for overlapping angle or area reasoning. Nine retained after live stage 1 algebra/geometry review and global bilingual nearest-token screening including active drafts, with manual operation and variable-placement comparison for symbolic stems. Six grade 5 category 2 substitution tasks (fractional coefficient, repeated variable under subtraction, variable denominator, correct replacement, input change, precedence comparison) and three category 3 triangle tasks (classification of missing angle, correction magnitude, area invariant under parallel vertex movement). Specs scripts/reviewed_v89_depth_specs_20261127.json at 97cecbe5ebece774010426c894f3c3d903fbd03c; guarded SQL scripts/publish_reviewed_v89_20261127.sql at cf2d1dacdf37e685c56fc0f0b14374461c3905d6. Rollback rehearsal succeeded; zero V89 keys and unchanged total verified before one-time publication. DO NOT REPLAY.
 Independent readback 9/9 Published revision 3, exact bilingual titles/questions/flat solutions and structured WizardJson/metadata/hints/feedback, four distinct ordered options with one correct, correct category/track/primary skill/points, four owner_sql audit events each (36). Problem IDs 3303–3311, drafts 2595–2603. Grade 5 category 2 14→20 newly complete, category 3 12→15. Live 1597, structured 1488, cumulative additions 748, legacy corrections 509, remaining legacy 109. Capped published scope coverage 1486/1760 (84.4%), gap 274, 59/88 complete, 29 incomplete. Grade 5 remaining category 3 five, categories 33/81/82 nine each. No legacy/schema/taxonomy/learner/UI/entitlement changes. Local bank tests, KaTeX, CI and device rendering not rerun; full curriculum audit outstanding. Next V90 verify head and live, complete grade 5 category 3 and advance categories 33/81/82. Continue legacy source-locked amendments separately.
+
+## V99 — 2026-11-29, read-only Aiven inventory and grade 6 drafts
+
+Base 6fc075b24719cf43b092eb2337100561c3c89175, PR #193. Published scope: 14 tracks, 38 base categories in catalog, 88 track/category links, 61 complete. 1,617 distinct problems, 1,572 distinct assigned to published tracks (1,572 assignments). Capped coverage 1,506/1,760 = 85.57%. Gap 254. Active DB drafts: 49 new, 71 amendments. The 1,742 Published wizard rows are editorial history. Git proposals are counted separately. No write, release or main merge. Phase two decision: Admin alone manages content; preserve review history. Role changes outside this work.
+
+| Track | Name | Published | Linked categories | Assignments within categories | At 20 | Gap in linked categories | Deficit by category ID |
+|---:|---|---|---:|---:|---:|---:|---|
+| 1 | الصف الأول | yes | 5 | 90 | 4 | 10 | 82: 10 |
+| 2 | الصف الثاني | yes | 5 | 100 | 5 | 0 | — |
+| 3 | الصف الثالث | yes | 6 | 120 | 6 | 0 | — |
+| 4 | الصف الرابع | yes | 8 | 160 | 8 | 0 | — |
+| 5 | الصف الخامس | yes | 7 | 113 | 4 | 27 | 33: 9, 81: 9, 82: 9 |
+| 6 | الصف السادس | yes | 5 | 69 | 1 | 31 | 2: 4, 3: 9, 4: 9, 81: 9 |
+| 7 | الصف السابع | yes | 8 | 142 | 6 | 19 | 6: 9, 84: 10 |
+| 8 | الصف الثامن | yes | 8 | 142 | 6 | 18 | 84: 9, 85: 9 |
+| 9 | الصف التاسع | yes | 5 | 81 | 3 | 19 | 84: 10, 85: 9 |
+| 10 | الصف العاشر | yes | 6 | 100 | 3 | 27 | 35: 9, 87: 9, 88: 9 |
+| 11 | الصف الحادي عشر | yes | 9 | 143 | 5 | 37 | 9: 9, 10: 10, 12: 9, 87: 9 |
+| 12 | الصف الثاني عشر | yes | 6 | 84 | 2 | 36 | 10: 9, 86: 9, 87: 9, 88: 9 |
+| 13 | التفاضل والتكامل | no | 4 | 77 | 2 | 17 | 16: 2, 93: 15 |
+| 14 | الجبر الخطي | no | 1 | 34 | 1 | 0 | — |
+| 15 | المعادلات التفاضلية | no | 1 | 35 | 1 | 0 | — |
+| 16 | الاحتمالات والإحصاء | no | 1 | 5 | 0 | 15 | 89: 15 |
+| 17 | الرياضيات المتقطعة | no | 1 | 35 | 1 | 0 | — |
+| 18 | التحليل العددي | no | 1 | 16 | 0 | 4 | 90: 4 |
+| 19 | التحسين الرياضي | no | 1 | 18 | 0 | 2 | 91: 2 |
+| 20 | المستوى الأول | yes | 5 | 117 | 4 | 15 | 93: 15 |
+| 21 | المستوى الثاني | yes | 5 | 111 | 4 | 15 | 89: 15 |
+
+Unpublished university courses are listed for planning and excluded from the first target. The seven courses and two published levels are distinct catalog structures. The expanded model of 7,600 places needs owner-approved university mapping. Gaps above refer only to existing category links; unpublished courses with fewer than five would also need additional categories if selected.
+
+Offline candidates: V94–98 contain 19 additions and 10 legacy repair proposals. V99 adds 3, total 22 additions. Read all 1,617 live and 120 active draft stems for the comparison corpus. Scoped geometry inventory and wording/family searches identified no exact match for V99; final curriculum/semantic approval and device rendering outstanding. Primary grade-six curriculum reference: https://www.thecorestandards.org/Math/Content/6/G/A/1/ . Grade 6 categories 2/3/4 respectively have 16/11/11 live and 4/9/9 offline proposals. Do not subtract these from the live gap.
+
+Legacy answer review: problems 155,167,179,191,203 all ask for the perimeter of a rectangle from its two sides. Independent sums 22,26,30,34,38 agree with the single correct option and both solution texts. One five-member repeated family requires editorial review in light of grade placement and historical attempts; retain IDs and answers. No deletion or reassignment proposed.
+
+Draft edits: V94 table-rule distractors 7 and 11 had explanations that only substituted guesses; replace with 4 and 37 tied to particular mistakes. V97 triangle-error previously rewarded returning the correct area without finding the excess because both were 20. The revised mistake produces a different excess. Prior versions available in the parent commit. No change to a live answer. Next: verify actual visual rendering; continue with uncovered grade/category pairs outside the three grade-six pairs provisionally filled above.
+
+## V100 — 2026-11-29, grade 1
+
+Read all ten live texts for track 1/category 82 and checked the length skill mapping (321). Two new bilingual proposals extend indirect comparison and reasoning about unequal units. Rejected an offset ruler idea before drafting due to related existing pencil comparisons. V94–100 now contain 24 offline new proposals. Grade 1/category 82 remains at 10/20 live. No live writes. Visual, curricular and final cross-branch semantic sign-off remain open.
+
+Verification: all 19 marked keys from V94–98 matched independent recomputations after the two draft edits. All five V99/V100 problems reviewed in both languages. Checked scaled area, variable hinge height, equal-area altitude, endpoint ordering and counterexamples producing each of the three possible orderings for unequal units. Five legacy correct keys match independent sums. Balanced dollar delimiters and brace counts in candidate text V94–100. Existing offline pipeline suite passed 12/12; it does not exercise UI rendering or attest scientific completeness. Zero live corrections applied. Next verify visual display and review the remaining eight grade-one length/time places accounting for the two offline candidates.
