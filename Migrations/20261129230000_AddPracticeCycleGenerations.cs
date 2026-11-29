@@ -22,6 +22,7 @@ public sealed class AddPracticeCycleGenerations : Migration
             table.ForeignKey("FK_PracticeCycleGenerations_Users_UserId",x=>x.UserId,"Users","Id",onDelete:ReferentialAction.Cascade);
         });
         m.Sql("ALTER TABLE \"PracticeCycleGenerations\" ENABLE ROW LEVEL SECURITY; REVOKE ALL ON TABLE \"PracticeCycleGenerations\" FROM PUBLIC;");
+        m.Sql("DO $ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN REVOKE ALL ON TABLE \"PracticeCycleGenerations\" FROM anon; END IF; IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN REVOKE ALL ON TABLE \"PracticeCycleGenerations\" FROM authenticated; END IF; END $;");
     }
     protected override void Down(MigrationBuilder m)=>throw new NotSupportedException("Practice cycle generations cannot be discarded safely.");
 }
