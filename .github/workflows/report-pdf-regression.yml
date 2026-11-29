@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils >/dev/null
+          sudo apt-get install -y -qq poppler-utils zbar-tools >/dev/null
           for language in ar en; do
             file="ci-reports/mathworld-synthetic-premium-report-$language.pdf"
             pdfinfo "$file" | grep -E 'Pages:|Page size:|PDF version:'
@@ -43,6 +43,17 @@ jobs:
               grep -q 'MathSuper' "ci-reports/certificate-$kind-$language.txt"
               pdftoppm -f 1 -singlefile -png -scale-to 1200 "$file" "ci-reports/certificate-$kind-$language"
               test -s "ci-reports/certificate-$kind-$language.png"
+              # Scan the actual printed certificate, not a separately generated QR.
+              pdftoppm -f 1 -singlefile -png -r 300 "$file" "ci-reports/qr-scan"
+              decoded="$(zbarimg --quiet --raw ci-reports/qr-scan.png)"
+              if [ "$kind" = exam ]; then
+                expected="https://mathwordbackend.onrender.com/api/exam-certificates/verify/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              else
+                expected="https://mathwordbackend.onrender.com/api/certificates/verify/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              fi
+              test "$decoded" = "$expected"
+              rm ci-reports/qr-scan.png
+              echo "PASS: scanned certificate QR $kind/$language"
             done
           done
           echo '--- AR extracted text ---'
