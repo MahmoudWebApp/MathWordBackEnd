@@ -128,7 +128,9 @@ foreach(var format in new[]{"pdf","docx"})
                     "Annotated equation must be rendered as an image in addition to the logo.");
             }
             if(family=="ceil")
-                Assert(exportedXml.Root!.Value.Contains("⌈13/12⌉=2"),"Ceiling notation must be preserved.");
+                Assert(exportedXml.Descendants().Attributes("descr").Any(a=>a.Value==expression)
+                    &&zip.Entries.Count(e=>e.FullName.StartsWith("word/media/",StringComparison.Ordinal))>=2,
+                    "Ceiling notation must be preserved as mathematical artwork with source alt text.");
             if(family=="trig")
                 Assert(exportedXml.Root!.Value.Contains("sin² θ+cos² θ=1"),"Trigonometric identity must be preserved.");
         }
