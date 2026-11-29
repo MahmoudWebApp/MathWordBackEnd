@@ -1,0 +1,1912 @@
+{
+  "batch": "V113",
+  "sourceHead": "c8cab8db4d10f2f08694b7030a2cb44d954c4010",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and repair reconciliation, final curriculum review, amendment fingerprints, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v113-grade-9-unequal-bag-paths",
+      "family": "unequal-bag-paths",
+      "skill_key": "simple-compound-events",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 337,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 337,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "اختيار الكيس أولاً",
+          "En": "Choosing a bag first"
+        },
+        "Question": {
+          "Ar": "نختار أحد كيسين بقطعة نقد عادلة، ثم نسحب كرة عشوائياً من الكيس المختار. في الأول كرة حمراء وثلاث زرقاء، وفي الثاني كرتان حمراوان وواحدة زرقاء. ما احتمال سحب كرة حمراء؟",
+          "En": "A fair coin selects one of two bags. A ball is then drawn uniformly from that bag. The first contains one red and three blue balls, the second two red and one blue. What is the probability of red?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3/7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "LatexCode": "11/24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "LatexCode": "11/12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ارسم مساراً لكل كيس.",
+            "En": "Draw one path for each bag."
+          },
+          {
+            "Ar": "اضرب احتمال اختيار الكيس في احتمال الأحمر داخله.",
+            "En": "Multiply each bag's selection probability by its red fraction."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ارسم مساراً لكل كيس.",
+            "En": "Draw one path for each bag."
+          },
+          "FormulaLatex": "P(R)=P(B_1)P(R\\mid B_1)+P(B_2)P(R\\mid B_2)",
+          "Steps": [
+            {
+              "Ar": "يعطي المسار الأول $(1/2)(1/4)=1/8$.",
+              "En": "The first path contributes $(1/2)(1/4)=1/8$."
+            },
+            {
+              "Ar": "يعطي المسار الثاني $(1/2)(2/3)=1/3$. نجمع لأن المسارين لا يجتمعان.",
+              "En": "The second contributes $(1/2)(2/3)=1/3$. Add the mutually exclusive paths."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$1/8+1/3=11/24$",
+            "En": "$1/8+1/3=11/24$"
+          },
+          "Result": {
+            "Ar": "$11/24$",
+            "En": "$11/24$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المتمم للأزرق يساوي $1-(3/8+1/6)=11/24$.",
+            "En": "Taking the complement of blue gives $1-(3/8+1/6)=11/24$."
+          },
+          "CommonError": {
+            "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+            "En": "Multiplies the red fractions of both bags."
+          }
+        }
+      },
+      "flat_ar": "ارسم مساراً لكل كيس.\n\n$P(R)=P(B_1)P(R\\mid B_1)+P(B_2)P(R\\mid B_2)$\n\n1. يعطي المسار الأول $(1/2)(1/4)=1/8$.\n\n2. يعطي المسار الثاني $(1/2)(2/3)=1/3$. نجمع لأن المسارين لا يجتمعان.\n\n$1/8+1/3=11/24$\n\n$11/24$\n\nالمتمم للأزرق يساوي $1-(3/8+1/6)=11/24$.\n\nيضرب احتمالي الأحمر من الكيسين.",
+      "flat_en": "Draw one path for each bag.\n\n$P(R)=P(B_1)P(R\\mid B_1)+P(B_2)P(R\\mid B_2)$\n\n1. The first path contributes $(1/2)(1/4)=1/8$.\n\n2. The second contributes $(1/2)(2/3)=1/3$. Add the mutually exclusive paths.\n\n$1/8+1/3=11/24$\n\n$11/24$\n\nTaking the complement of blue gives $1-(3/8+1/6)=11/24$.\n\nMultiplies the red fractions of both bags.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ارسم مساراً لكل كيس.",
+            "En": "Draw one path for each bag."
+          },
+          {
+            "Ar": "اضرب احتمال اختيار الكيس في احتمال الأحمر داخله.",
+            "En": "Multiply each bag's selection probability by its red fraction."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ارسم مساراً لكل كيس.",
+            "En": "Draw one path for each bag."
+          },
+          "FormulaLatex": "P(R)=P(B_1)P(R\\mid B_1)+P(B_2)P(R\\mid B_2)",
+          "Steps": [
+            {
+              "Ar": "يعطي المسار الأول $(1/2)(1/4)=1/8$.",
+              "En": "The first path contributes $(1/2)(1/4)=1/8$."
+            },
+            {
+              "Ar": "يعطي المسار الثاني $(1/2)(2/3)=1/3$. نجمع لأن المسارين لا يجتمعان.",
+              "En": "The second contributes $(1/2)(2/3)=1/3$. Add the mutually exclusive paths."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$1/8+1/3=11/24$",
+            "En": "$1/8+1/3=11/24$"
+          },
+          "Result": {
+            "Ar": "$11/24$",
+            "En": "$11/24$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المتمم للأزرق يساوي $1-(3/8+1/6)=11/24$.",
+            "En": "Taking the complement of blue gives $1-(3/8+1/6)=11/24$."
+          },
+          "CommonError": {
+            "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+            "En": "Multiplies the red fractions of both bags."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "family": "first-repeat-third",
+      "skill_key": "simple-compound-events",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 337,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 337,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أول تكرار للون",
+          "En": "First repeated colour"
+        },
+        "Question": {
+          "Ar": "ندير قرصاً عادلاً بثلاثة ألوان متساوية ثلاث مرات مستقلة. ما احتمال أن يظهر أول لون مكرر في الدورة الثالثة بالضبط؟",
+          "En": "Spin a fair three-colour spinner independently three times. What is the probability that the first repeat occurs on spin three?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "LatexCode": "4/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+            "En": "The first spin cannot repeat an earlier colour."
+          },
+          {
+            "Ar": "يجب أن يعطي الدوران الأولان لونين مختلفين.",
+            "En": "The first two spins must show different colours."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+            "En": "The first spin cannot repeat an earlier colour."
+          },
+          "FormulaLatex": "P=P(D_2)P(R_3\\mid D_2)",
+          "Steps": [
+            {
+              "Ar": "بعد أي لون أول، يختلف عنه لونان من ثلاثة في الدورة الثانية.",
+              "En": "After any first colour, two of the three colours differ from it on spin two."
+            },
+            {
+              "Ar": "بعد لونين مختلفين، يكرّر لونان من ثلاثة أحدهما في الدورة الثالثة.",
+              "En": "After two distinct colours, two of the three repeat one of them on spin three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(2/3)(2/3)=4/9$",
+            "En": "$(2/3)(2/3)=4/9$"
+          },
+          "Result": {
+            "Ar": "$4/9$",
+            "En": "$4/9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "توجد $3\\times2\\times2=12$ سلسلة مناسبة من $27$.",
+            "En": "There are $3\\times2\\times2=12$ suitable sequences out of $27$."
+          },
+          "CommonError": {
+            "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+            "En": "This is the probability of a repeat on spin two."
+          }
+        }
+      },
+      "flat_ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.\n\n$P=P(D_2)P(R_3\\mid D_2)$\n\n1. بعد أي لون أول، يختلف عنه لونان من ثلاثة في الدورة الثانية.\n\n2. بعد لونين مختلفين، يكرّر لونان من ثلاثة أحدهما في الدورة الثالثة.\n\n$(2/3)(2/3)=4/9$\n\n$4/9$\n\nتوجد $3\\times2\\times2=12$ سلسلة مناسبة من $27$.\n\nهذا احتمال تكرار اللون الأول في الدورة الثانية.",
+      "flat_en": "The first spin cannot repeat an earlier colour.\n\n$P=P(D_2)P(R_3\\mid D_2)$\n\n1. After any first colour, two of the three colours differ from it on spin two.\n\n2. After two distinct colours, two of the three repeat one of them on spin three.\n\n$(2/3)(2/3)=4/9$\n\n$4/9$\n\nThere are $3\\times2\\times2=12$ suitable sequences out of $27$.\n\nThis is the probability of a repeat on spin two.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+            "En": "The first spin cannot repeat an earlier colour."
+          },
+          {
+            "Ar": "يجب أن يعطي الدوران الأولان لونين مختلفين.",
+            "En": "The first two spins must show different colours."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+            "En": "The first spin cannot repeat an earlier colour."
+          },
+          "FormulaLatex": "P=P(D_2)P(R_3\\mid D_2)",
+          "Steps": [
+            {
+              "Ar": "بعد أي لون أول، يختلف عنه لونان من ثلاثة في الدورة الثانية.",
+              "En": "After any first colour, two of the three colours differ from it on spin two."
+            },
+            {
+              "Ar": "بعد لونين مختلفين، يكرّر لونان من ثلاثة أحدهما في الدورة الثالثة.",
+              "En": "After two distinct colours, two of the three repeat one of them on spin three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(2/3)(2/3)=4/9$",
+            "En": "$(2/3)(2/3)=4/9$"
+          },
+          "Result": {
+            "Ar": "$4/9$",
+            "En": "$4/9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "توجد $3\\times2\\times2=12$ سلسلة مناسبة من $27$.",
+            "En": "There are $3\\times2\\times2=12$ suitable sequences out of $27$."
+          },
+          "CommonError": {
+            "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+            "En": "This is the probability of a repeat on spin two."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-cropped-dice-diagonal",
+      "family": "cropped-dice-diagonal",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "نتائج بعد إخفاء أحد الحجرين",
+          "En": "Outcomes with a hidden die"
+        },
+        "Question": {
+          "Ar": "رُمِي حجرا نرد مختلفا اللون، أوجههما من $1$ إلى $6$. عُلم أن الفرق المطلق بين العددين يساوي $2$. كم زوجاً مرتباً يظل ممكناً؟",
+          "En": "Two differently coloured six-sided dice show numbers from $1$ to $6$. Their absolute difference is known to be $2$. How many ordered outcomes remain possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+            "En": "Find the pairs in which the first die is smaller."
+          },
+          {
+            "Ar": "بدّل دوري الحجرين لكل زوج.",
+            "En": "Swap the two dice in every such pair."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+            "En": "Find the pairs in which the first die is smaller."
+          },
+          "FormulaLatex": "N=2(6-2)",
+          "Steps": [
+            {
+              "Ar": "الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.",
+              "En": "The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$."
+            },
+            {
+              "Ar": "ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.",
+              "En": "Reversing each produces another valid order with no duplicates."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4+4=8$",
+            "En": "$4+4=8$"
+          },
+          "Result": {
+            "Ar": "$8$",
+            "En": "$8$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "أعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.",
+            "En": "The six values have $1,1,2,2,1,1$ possible partners, totalling $8$."
+          },
+          "CommonError": {
+            "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+            "En": "Assumes two partners even at the boundaries."
+          }
+        }
+      },
+      "flat_ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.\n\n$N=2(6-2)$\n\n1. الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.\n\n2. ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.\n\n$4+4=8$\n\n$8$\n\nأعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.\n\nيفترض وجود شريكين حتى عند طرفي المجال.",
+      "flat_en": "Find the pairs in which the first die is smaller.\n\n$N=2(6-2)$\n\n1. The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$.\n\n2. Reversing each produces another valid order with no duplicates.\n\n$4+4=8$\n\n$8$\n\nThe six values have $1,1,2,2,1,1$ possible partners, totalling $8$.\n\nAssumes two partners even at the boundaries.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+            "En": "Find the pairs in which the first die is smaller."
+          },
+          {
+            "Ar": "بدّل دوري الحجرين لكل زوج.",
+            "En": "Swap the two dice in every such pair."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+            "En": "Find the pairs in which the first die is smaller."
+          },
+          "FormulaLatex": "N=2(6-2)",
+          "Steps": [
+            {
+              "Ar": "الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.",
+              "En": "The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$."
+            },
+            {
+              "Ar": "ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.",
+              "En": "Reversing each produces another valid order with no duplicates."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4+4=8$",
+            "En": "$4+4=8$"
+          },
+          "Result": {
+            "Ar": "$8$",
+            "En": "$8$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "أعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.",
+            "En": "The six values have $1,1,2,2,1,1$ possible partners, totalling $8$."
+          },
+          "CommonError": {
+            "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+            "En": "Assumes two partners even at the boundaries."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "family": "threshold-redraw",
+      "skill_key": "simple-compound-events",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 337,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 337,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "فرصة ثانية مشروطة",
+          "En": "A conditional second chance"
+        },
+        "Question": {
+          "Ar": "نرمي حجر نرد عادلاً. إذا ظهر $1$ أو $2$ نرميه مرة ثانية مستقلة ونعتمد النتيجة الثانية، وإلا نعتمد الأولى. ما احتمال أن تكون النتيجة المعتمدة $6$؟",
+          "En": "Roll a fair die. If it shows $1$ or $2$, reroll independently once and keep the second result. Otherwise keep the first. What is the probability that the kept result is $6$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "LatexCode": "1/18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+            "En": "A six can be kept from either roll."
+          },
+          {
+            "Ar": "الوصول إلى الرمية الثانية له شرط.",
+            "En": "Reaching the second roll requires a trigger."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+            "En": "A six can be kept from either roll."
+          },
+          "FormulaLatex": "P=P(6_1)+P(T)P(6_2\\mid T)",
+          "Steps": [
+            {
+              "Ar": "احتمال اعتماد ستة مباشرة هو $1/6$.",
+              "En": "The probability of keeping a six immediately is $1/6$."
+            },
+            {
+              "Ar": "احتمال الوصول إلى الإعادة ثم الحصول على ستة هو $(2/6)(1/6)$.",
+              "En": "The probability of triggering a reroll and then getting six is $(2/6)(1/6)$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$1/6+2/36=2/9$",
+            "En": "$1/6+2/36=2/9$"
+          },
+          "Result": {
+            "Ar": "$2/9$",
+            "En": "$2/9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "من $36$ زوجاً افتراضياً ينجح ستة تبدأ بستة واثنان يبدآن بشرط الإعادة وينتهيان بستة.",
+            "En": "Of $36$ potential pairs, six start with six and two start with the trigger and end with six."
+          },
+          "CommonError": {
+            "Ar": "يهمل فرصة الإعادة.",
+            "En": "Ignores the reroll."
+          }
+        }
+      },
+      "flat_ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.\n\n$P=P(6_1)+P(T)P(6_2\\mid T)$\n\n1. احتمال اعتماد ستة مباشرة هو $1/6$.\n\n2. احتمال الوصول إلى الإعادة ثم الحصول على ستة هو $(2/6)(1/6)$.\n\n$1/6+2/36=2/9$\n\n$2/9$\n\nمن $36$ زوجاً افتراضياً ينجح ستة تبدأ بستة واثنان يبدآن بشرط الإعادة وينتهيان بستة.\n\nيهمل فرصة الإعادة.",
+      "flat_en": "A six can be kept from either roll.\n\n$P=P(6_1)+P(T)P(6_2\\mid T)$\n\n1. The probability of keeping a six immediately is $1/6$.\n\n2. The probability of triggering a reroll and then getting six is $(2/6)(1/6)$.\n\n$1/6+2/36=2/9$\n\n$2/9$\n\nOf $36$ potential pairs, six start with six and two start with the trigger and end with six.\n\nIgnores the reroll.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+            "En": "A six can be kept from either roll."
+          },
+          {
+            "Ar": "الوصول إلى الرمية الثانية له شرط.",
+            "En": "Reaching the second roll requires a trigger."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+            "En": "A six can be kept from either roll."
+          },
+          "FormulaLatex": "P=P(6_1)+P(T)P(6_2\\mid T)",
+          "Steps": [
+            {
+              "Ar": "احتمال اعتماد ستة مباشرة هو $1/6$.",
+              "En": "The probability of keeping a six immediately is $1/6$."
+            },
+            {
+              "Ar": "احتمال الوصول إلى الإعادة ثم الحصول على ستة هو $(2/6)(1/6)$.",
+              "En": "The probability of triggering a reroll and then getting six is $(2/6)(1/6)$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$1/6+2/36=2/9$",
+            "En": "$1/6+2/36=2/9$"
+          },
+          "Result": {
+            "Ar": "$2/9$",
+            "En": "$2/9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "من $36$ زوجاً افتراضياً ينجح ستة تبدأ بستة واثنان يبدآن بشرط الإعادة وينتهيان بستة.",
+            "En": "Of $36$ potential pairs, six start with six and two start with the trigger and end with six."
+          },
+          "CommonError": {
+            "Ar": "يهمل فرصة الإعادة.",
+            "En": "Ignores the reroll."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-rectangular-lattice-path",
+      "family": "rectangular-lattice-path",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "طريق عبر شبكة",
+          "En": "Routes on a grid"
+        },
+        "Question": {
+          "Ar": "للوصول إلى المكتبة يجب السير ثلاث خطوات شرقاً وخطوتين شمالاً، بأي ترتيب. كم مساراً مختلفاً يمكن سلوكه إذا اختلف المساران عند اختلاف ترتيب الخطوات؟",
+          "En": "A walk to a library requires three east steps and two north steps in any order. How many distinct step sequences reach it?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب خمسة أماكن للخطوات.",
+            "En": "Write five slots for the steps."
+          },
+          {
+            "Ar": "يكفي اختيار موضعي الخطوتين شمالاً.",
+            "En": "It is enough to choose the two north-step positions."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب خمسة أماكن للخطوات.",
+            "En": "Write five slots for the steps."
+          },
+          "FormulaLatex": "N=5\\times4/2",
+          "Steps": [
+            {
+              "Ar": "توجد خمس إمكانات لاختيار موضع أول وأربع لموضع آخر.",
+              "En": "There are five choices of a first slot and four for another."
+            },
+            {
+              "Ar": "لا يغيّر تبديل تسمية الخطوتين الشماليتين المسار، فنقسم على اثنين.",
+              "En": "Interchanging the labels of the north steps gives the same sequence, so divide by two."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$20/2=10$",
+            "En": "$20/2=10$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بحسب موضع أول خطوة شمالية تتوزع المسارات إلى $4+3+2+1=10$.",
+            "En": "Grouping by the first north step gives $4+3+2+1=10$."
+          },
+          "CommonError": {
+            "Ar": "يعد كل زوج مواضع مرتين.",
+            "En": "Counts each position pair twice."
+          }
+        }
+      },
+      "flat_ar": "اكتب خمسة أماكن للخطوات.\n\n$N=5\\times4/2$\n\n1. توجد خمس إمكانات لاختيار موضع أول وأربع لموضع آخر.\n\n2. لا يغيّر تبديل تسمية الخطوتين الشماليتين المسار، فنقسم على اثنين.\n\n$20/2=10$\n\n$10$\n\nبحسب موضع أول خطوة شمالية تتوزع المسارات إلى $4+3+2+1=10$.\n\nيعد كل زوج مواضع مرتين.",
+      "flat_en": "Write five slots for the steps.\n\n$N=5\\times4/2$\n\n1. There are five choices of a first slot and four for another.\n\n2. Interchanging the labels of the north steps gives the same sequence, so divide by two.\n\n$20/2=10$\n\n$10$\n\nGrouping by the first north step gives $4+3+2+1=10$.\n\nCounts each position pair twice.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب خمسة أماكن للخطوات.",
+            "En": "Write five slots for the steps."
+          },
+          {
+            "Ar": "يكفي اختيار موضعي الخطوتين شمالاً.",
+            "En": "It is enough to choose the two north-step positions."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب خمسة أماكن للخطوات.",
+            "En": "Write five slots for the steps."
+          },
+          "FormulaLatex": "N=5\\times4/2",
+          "Steps": [
+            {
+              "Ar": "توجد خمس إمكانات لاختيار موضع أول وأربع لموضع آخر.",
+              "En": "There are five choices of a first slot and four for another."
+            },
+            {
+              "Ar": "لا يغيّر تبديل تسمية الخطوتين الشماليتين المسار، فنقسم على اثنين.",
+              "En": "Interchanging the labels of the north steps gives the same sequence, so divide by two."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$20/2=10$",
+            "En": "$20/2=10$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بحسب موضع أول خطوة شمالية تتوزع المسارات إلى $4+3+2+1=10$.",
+            "En": "Grouping by the first north step gives $4+3+2+1=10$."
+          },
+          "CommonError": {
+            "Ar": "يعد كل زوج مواضع مرتين.",
+            "En": "Counts each position pair twice."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-unique-middle-draw",
+      "family": "unique-middle-draw",
+      "skill_key": "simple-compound-events",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 337,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 337,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "البطاقة الوسطى في القيمة",
+          "En": "The middle-ranked card"
+        },
+        "Question": {
+          "Ar": "نخلط البطاقات المرقمة من $1$ إلى $5$ عشوائياً ثم نكشف أول ثلاث بطاقات بالترتيب. ما احتمال أن تكون قيمة البطاقة الثانية بين قيمتي الأولى والثالثة؟",
+          "En": "Uniformly shuffle cards numbered $1$ through $5$ and reveal the first three in order. What is the probability that the second value lies between the first and third?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "فكّر في ترتيب القيم الثلاث من الأصغر إلى الأكبر.",
+            "En": "Think about the ranks of the three values."
+          },
+          {
+            "Ar": "بعد تثبيت مجموعة البطاقات المختارة، تكون ترتيباتها متساوية الاحتمال.",
+            "En": "For any fixed set of three cards, their orders are equally likely."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "فكّر في ترتيب القيم الثلاث من الأصغر إلى الأكبر.",
+            "En": "Think about the ranks of the three values."
+          },
+          "FormulaLatex": "P=2/3!",
+          "Steps": [
+            {
+              "Ar": "لكل ثلاث قيم مختلفة ستة ترتيبات ممكنة.",
+              "En": "Each set of three distinct values admits six orders."
+            },
+            {
+              "Ar": "تقع القيمة المتوسطة في الموضع الثاني في ترتيبين، التصاعدي والتنازلي.",
+              "En": "The middle value is second in two orders, increasing and decreasing."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$2/6=1/3$",
+            "En": "$2/6=1/3$"
+          },
+          "Result": {
+            "Ar": "$1/3$",
+            "En": "$1/3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بالتناظر يمكن أن تقع القيمة المتوسطة في أي موضع من الثلاثة بالاحتمال نفسه.",
+            "En": "By symmetry the middle rank is equally likely in each of the three positions."
+          },
+          "CommonError": {
+            "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+            "En": "Treats the two verbal cases as equally likely."
+          }
+        }
+      },
+      "flat_ar": "فكّر في ترتيب القيم الثلاث من الأصغر إلى الأكبر.\n\n$P=2/3!$\n\n1. لكل ثلاث قيم مختلفة ستة ترتيبات ممكنة.\n\n2. تقع القيمة المتوسطة في الموضع الثاني في ترتيبين، التصاعدي والتنازلي.\n\n$2/6=1/3$\n\n$1/3$\n\nبالتناظر يمكن أن تقع القيمة المتوسطة في أي موضع من الثلاثة بالاحتمال نفسه.\n\nيفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+      "flat_en": "Think about the ranks of the three values.\n\n$P=2/3!$\n\n1. Each set of three distinct values admits six orders.\n\n2. The middle value is second in two orders, increasing and decreasing.\n\n$2/6=1/3$\n\n$1/3$\n\nBy symmetry the middle rank is equally likely in each of the three positions.\n\nTreats the two verbal cases as equally likely.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "فكّر في ترتيب القيم الثلاث من الأصغر إلى الأكبر.",
+            "En": "Think about the ranks of the three values."
+          },
+          {
+            "Ar": "بعد تثبيت مجموعة البطاقات المختارة، تكون ترتيباتها متساوية الاحتمال.",
+            "En": "For any fixed set of three cards, their orders are equally likely."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "فكّر في ترتيب القيم الثلاث من الأصغر إلى الأكبر.",
+            "En": "Think about the ranks of the three values."
+          },
+          "FormulaLatex": "P=2/3!",
+          "Steps": [
+            {
+              "Ar": "لكل ثلاث قيم مختلفة ستة ترتيبات ممكنة.",
+              "En": "Each set of three distinct values admits six orders."
+            },
+            {
+              "Ar": "تقع القيمة المتوسطة في الموضع الثاني في ترتيبين، التصاعدي والتنازلي.",
+              "En": "The middle value is second in two orders, increasing and decreasing."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$2/6=1/3$",
+            "En": "$2/6=1/3$"
+          },
+          "Result": {
+            "Ar": "$1/3$",
+            "En": "$1/3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بالتناظر يمكن أن تقع القيمة المتوسطة في أي موضع من الثلاثة بالاحتمال نفسه.",
+            "En": "By symmetry the middle rank is equally likely in each of the three positions."
+          },
+          "CommonError": {
+            "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+            "En": "Treats the two verbal cases as equally likely."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-locked-pair-keyring",
+      "family": "locked-pair-keyring",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مفتاحان على حامل",
+          "En": "Two keys on a holder"
+        },
+        "Question": {
+          "Ar": "توجد خمسة مفاتيح مختلفة. نختار مفتاحين لحامل واحد دون اعتبار للترتيب، لكن مفتاحَي المخزن لا يجوز وضعهما معاً. كم اختياراً مسموحاً؟",
+          "En": "Five distinct keys are available. Choose two for one holder, ignoring order, but the two storage keys may not be chosen together. How many choices are allowed?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب أولاً جميع الأزواج غير المرتبة.",
+            "En": "Count all unordered pairs first."
+          },
+          {
+            "Ar": "كم زوجاً ممنوعاً تحدد العبارة؟",
+            "En": "How many forbidden pairs does the rule specify?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب أولاً جميع الأزواج غير المرتبة.",
+            "En": "Count all unordered pairs first."
+          },
+          "FormulaLatex": "N=\\frac{5\\times4}{2}-1",
+          "Steps": [
+            {
+              "Ar": "يوجد $10$ أزواج قبل تطبيق الشرط.",
+              "En": "There are $10$ pairs before applying the rule."
+            },
+            {
+              "Ar": "نستبعد زوج مفتاحَي المخزن فقط. يجوز استخدام أحدهما مع مفتاح آخر.",
+              "En": "Exclude just the pair of storage keys. Either may still be paired with a different key."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$10-1=9$",
+            "En": "$10-1=9$"
+          },
+          "Result": {
+            "Ar": "$9$",
+            "En": "$9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "توجد ثلاثة أزواج من المفاتيح الأخرى و$2\\times3=6$ أزواج مختلطة.",
+            "En": "There are three pairs of other keys and $2\\times3=6$ mixed pairs."
+          },
+          "CommonError": {
+            "Ar": "يطرح الزوج المحظور مرتين.",
+            "En": "Subtracts the forbidden pair twice."
+          }
+        }
+      },
+      "flat_ar": "احسب أولاً جميع الأزواج غير المرتبة.\n\n$N=\\frac{5\\times4}{2}-1$\n\n1. يوجد $10$ أزواج قبل تطبيق الشرط.\n\n2. نستبعد زوج مفتاحَي المخزن فقط. يجوز استخدام أحدهما مع مفتاح آخر.\n\n$10-1=9$\n\n$9$\n\nتوجد ثلاثة أزواج من المفاتيح الأخرى و$2\\times3=6$ أزواج مختلطة.\n\nيطرح الزوج المحظور مرتين.",
+      "flat_en": "Count all unordered pairs first.\n\n$N=\\frac{5\\times4}{2}-1$\n\n1. There are $10$ pairs before applying the rule.\n\n2. Exclude just the pair of storage keys. Either may still be paired with a different key.\n\n$10-1=9$\n\n$9$\n\nThere are three pairs of other keys and $2\\times3=6$ mixed pairs.\n\nSubtracts the forbidden pair twice.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب أولاً جميع الأزواج غير المرتبة.",
+            "En": "Count all unordered pairs first."
+          },
+          {
+            "Ar": "كم زوجاً ممنوعاً تحدد العبارة؟",
+            "En": "How many forbidden pairs does the rule specify?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب أولاً جميع الأزواج غير المرتبة.",
+            "En": "Count all unordered pairs first."
+          },
+          "FormulaLatex": "N=\\frac{5\\times4}{2}-1",
+          "Steps": [
+            {
+              "Ar": "يوجد $10$ أزواج قبل تطبيق الشرط.",
+              "En": "There are $10$ pairs before applying the rule."
+            },
+            {
+              "Ar": "نستبعد زوج مفتاحَي المخزن فقط. يجوز استخدام أحدهما مع مفتاح آخر.",
+              "En": "Exclude just the pair of storage keys. Either may still be paired with a different key."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$10-1=9$",
+            "En": "$10-1=9$"
+          },
+          "Result": {
+            "Ar": "$9$",
+            "En": "$9$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "توجد ثلاثة أزواج من المفاتيح الأخرى و$2\\times3=6$ أزواج مختلطة.",
+            "En": "There are three pairs of other keys and $2\\times3=6$ mixed pairs."
+          },
+          "CommonError": {
+            "Ar": "يطرح الزوج المحظور مرتين.",
+            "En": "Subtracts the forbidden pair twice."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "family": "nested-event-bounds",
+      "skill_key": "simple-compound-events",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 337,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 337,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متى يمكن جمع الاحتمالين؟",
+          "En": "How large can the union be?"
+        },
+        "Question": {
+          "Ar": "في يوم مختار عشوائياً، احتمال أن يتدرب فريق الرسم $0.7$ واحتمال أن يتدرب فريق الموسيقى $0.6$. ما أصغر احتمال ممكن أن يتدرب فريق واحد على الأقل؟",
+          "En": "On a randomly selected day, the art team practises with probability $0.7$ and the music team with probability $0.6$. What is the smallest possible probability that at least one practises?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0.3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "LatexCode": "0.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "LatexCode": "0.7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+            "En": "The union includes every practice day of each team."
+          },
+          {
+            "Ar": "تخيّل أن جميع أيام الفريق الأقل تدريباً تقع ضمن أيام الفريق الآخر.",
+            "En": "Imagine that all practice days of the less frequent team fall within those of the other."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+            "En": "The union includes every practice day of each team."
+          },
+          "FormulaLatex": "P(A\\cup B)\\ge\\max(P(A),P(B))",
+          "Steps": [
+            {
+              "Ar": "يشمل الاتحاد كل أيام تدريب فريق الرسم، لذلك لا يمكن أن يقل احتماله عن $0.7$.",
+              "En": "The union cannot be less likely than the art-team event, since it contains every art practice day."
+            },
+            {
+              "Ar": "يمكن بلوغ الحد عندما تقع جميع أيام الموسيقى ضمن أيام الرسم.",
+              "En": "The bound is attained when all music practice days are art practice days."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\max(0.7,0.6)=0.7$",
+            "En": "$\\max(0.7,0.6)=0.7$"
+          },
+          "Result": {
+            "Ar": "$0.7$",
+            "En": "$0.7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثال من عشرة أيام متساوية الاحتمال، يتدرب فريق الرسم في الأيام السبعة الأولى والموسيقى في الستة الأولى.",
+            "En": "In ten equally likely days, let art practise on the first seven and music on the first six."
+          },
+          "CommonError": {
+            "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+            "En": "This is the largest possible union."
+          }
+        }
+      },
+      "flat_ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.\n\n$P(A\\cup B)\\ge\\max(P(A),P(B))$\n\n1. يشمل الاتحاد كل أيام تدريب فريق الرسم، لذلك لا يمكن أن يقل احتماله عن $0.7$.\n\n2. يمكن بلوغ الحد عندما تقع جميع أيام الموسيقى ضمن أيام الرسم.\n\n$\\max(0.7,0.6)=0.7$\n\n$0.7$\n\nمثال من عشرة أيام متساوية الاحتمال، يتدرب فريق الرسم في الأيام السبعة الأولى والموسيقى في الستة الأولى.\n\nهذه أكبر قيمة ممكنة للاتحاد.",
+      "flat_en": "The union includes every practice day of each team.\n\n$P(A\\cup B)\\ge\\max(P(A),P(B))$\n\n1. The union cannot be less likely than the art-team event, since it contains every art practice day.\n\n2. The bound is attained when all music practice days are art practice days.\n\n$\\max(0.7,0.6)=0.7$\n\n$0.7$\n\nIn ten equally likely days, let art practise on the first seven and music on the first six.\n\nThis is the largest possible union.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+            "En": "The union includes every practice day of each team."
+          },
+          {
+            "Ar": "تخيّل أن جميع أيام الفريق الأقل تدريباً تقع ضمن أيام الفريق الآخر.",
+            "En": "Imagine that all practice days of the less frequent team fall within those of the other."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+            "En": "The union includes every practice day of each team."
+          },
+          "FormulaLatex": "P(A\\cup B)\\ge\\max(P(A),P(B))",
+          "Steps": [
+            {
+              "Ar": "يشمل الاتحاد كل أيام تدريب فريق الرسم، لذلك لا يمكن أن يقل احتماله عن $0.7$.",
+              "En": "The union cannot be less likely than the art-team event, since it contains every art practice day."
+            },
+            {
+              "Ar": "يمكن بلوغ الحد عندما تقع جميع أيام الموسيقى ضمن أيام الرسم.",
+              "En": "The bound is attained when all music practice days are art practice days."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\max(0.7,0.6)=0.7$",
+            "En": "$\\max(0.7,0.6)=0.7$"
+          },
+          "Result": {
+            "Ar": "$0.7$",
+            "En": "$0.7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثال من عشرة أيام متساوية الاحتمال، يتدرب فريق الرسم في الأيام السبعة الأولى والموسيقى في الستة الأولى.",
+            "En": "In ten equally likely days, let art practise on the first seven and music on the first six."
+          },
+          "CommonError": {
+            "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+            "En": "This is the largest possible union."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-identical-tokens-bins",
+      "family": "identical-tokens-bins",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-9",
+      "track": 9,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          9
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "توزيع ثلاث قطع",
+          "En": "Distributing three counters"
+        },
+        "Question": {
+          "Ar": "نوزع ثلاث قطع متماثلة بين صندوقين مختلفي اللون. يجوز ترك صندوق فارغاً. إذا سجلنا عدد القطع في كل صندوق، فكم سجلاً مختلفاً يمكن أن نحصل عليه؟",
+          "En": "Distribute three identical counters between two differently coloured boxes. Empty boxes are allowed. Recording the count in each box, how many distinct records are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+            "En": "Start with the count in the first box."
+          },
+          {
+            "Ar": "بمجرد اختيار هذا العدد يتحدد عدد القطع في الصندوق الآخر.",
+            "En": "Once that count is chosen, the other count is fixed."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+            "En": "Start with the count in the first box."
+          },
+          "FormulaLatex": "b=3-a",
+          "Steps": [
+            {
+              "Ar": "يأخذ العدد $a$ إحدى القيم $0,1,2,3$.",
+              "En": "The count $a$ can be $0,1,2,3$."
+            },
+            {
+              "Ar": "تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.",
+              "En": "Each value gives one record because the counts sum to three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=3+1=4$",
+            "En": "$N=3+1=4$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "السجلات هي $(0,3),(1,2),(2,1),(3,0)$.",
+            "En": "The records are $(0,3),(1,2),(2,1),(3,0)$."
+          },
+          "CommonError": {
+            "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+            "En": "Excludes the two records with an empty box."
+          }
+        }
+      },
+      "flat_ar": "ابدأ بعدد القطع في الصندوق الأول.\n\n$b=3-a$\n\n1. يأخذ العدد $a$ إحدى القيم $0,1,2,3$.\n\n2. تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.\n\n$N=3+1=4$\n\n$4$\n\nالسجلات هي $(0,3),(1,2),(2,1),(3,0)$.\n\nيستبعد السجلين اللذين فيهما صندوق فارغ.",
+      "flat_en": "Start with the count in the first box.\n\n$b=3-a$\n\n1. The count $a$ can be $0,1,2,3$.\n\n2. Each value gives one record because the counts sum to three.\n\n$N=3+1=4$\n\n$4$\n\nThe records are $(0,3),(1,2),(2,1),(3,0)$.\n\nExcludes the two records with an empty box.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+            "En": "Start with the count in the first box."
+          },
+          {
+            "Ar": "بمجرد اختيار هذا العدد يتحدد عدد القطع في الصندوق الآخر.",
+            "En": "Once that count is chosen, the other count is fixed."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+            "En": "Start with the count in the first box."
+          },
+          "FormulaLatex": "b=3-a",
+          "Steps": [
+            {
+              "Ar": "يأخذ العدد $a$ إحدى القيم $0,1,2,3$.",
+              "En": "The count $a$ can be $0,1,2,3$."
+            },
+            {
+              "Ar": "تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.",
+              "En": "Each value gives one record because the counts sum to three."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=3+1=4$",
+            "En": "$N=3+1=4$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "السجلات هي $(0,3),(1,2),(2,1),(3,0)$.",
+            "En": "The records are $(0,3),(1,2),(2,1),(3,0)$."
+          },
+          "CommonError": {
+            "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+            "En": "Excludes the two records with an empty box."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "problemId": 1659,
+      "sourceRowMd5": "153262f39adac63e435c53ccdc31206b",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "\\frac{1}{8}",
+          "correct": true,
+          "id": 6625
+        },
+        {
+          "code": "\\frac{1}{4}",
+          "correct": false,
+          "id": 6626
+        },
+        {
+          "code": "\\frac{1}{6}",
+          "correct": false,
+          "id": 6627
+        },
+        {
+          "code": "\\frac{1}{2}",
+          "correct": false,
+          "id": 6628
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "قرص من أربعة أقسام متساوية أحدها أزرق، ومعه قطعة نقود عادلة. ما احتمال ظهور الأزرق ووجه الصورة معاً؟",
+        "QuestionTextEn": "A spinner has four equal sectors, one blue. A fair coin is flipped. What is the chance of blue and heads together?"
+      },
+      "after": {
+        "QuestionTextAr": "نُدير قرصاً عادلاً له أربعة أقسام متساوية أحدها أزرق، ونرمي قطعة نقد عادلة بصورة مستقلة عن دوران القرص. ما احتمال الوقوف على الأزرق وظهور وجه الصورة معاً؟",
+        "QuestionTextEn": "Spin a fair spinner with four equal sectors, one blue, and independently toss a fair coin. What is the probability of landing on blue and getting heads?"
+      },
+      "review": "Specify independence in the stem. Preserve answers and IDs."
+    },
+    {
+      "problemId": 1688,
+      "sourceRowMd5": "84ff7c623938802457174b8964e8606b",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "\\frac{1}{4}",
+          "correct": false,
+          "id": 6741
+        },
+        {
+          "code": "\\frac{1}{3}",
+          "correct": false,
+          "id": 6742
+        },
+        {
+          "code": "\\frac{1}{2}",
+          "correct": true,
+          "id": 6743
+        },
+        {
+          "code": "\\frac{3}{4}",
+          "correct": false,
+          "id": 6744
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "نرمي قطعتين نقديتين عادلتين. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "QuestionTextEn": "Two fair coins are tossed. What is the probability of obtaining exactly one head?"
+      },
+      "after": {
+        "QuestionTextAr": "نرمي قطعتين نقديتين عادلتين بصورة مستقلة. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "QuestionTextEn": "Two fair coins are tossed independently. What is the probability of exactly one head?"
+      },
+      "review": "Specify independence in the stem. Preserve answers and IDs."
+    }
+  ],
+  "review": {
+    "grade9Counts": {
+      "6": 20,
+      "22": 20,
+      "34": 20,
+      "84": 10,
+      "85": 11
+    },
+    "checkedNumericKeys": [
+      0.4583333333333333,
+      0.4444444444444444,
+      8,
+      0.2222222222222222,
+      10,
+      0.3333333333333333,
+      9,
+      0.7,
+      4
+    ],
+    "screenedDatabaseStems": 95,
+    "repairKeys": [
+      "1/8",
+      "1/2"
+    ]
+  }
+}
