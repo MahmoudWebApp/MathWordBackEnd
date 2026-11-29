@@ -90,6 +90,24 @@ public sealed class PracticeCyclesController : ControllerBase
         var solvedIds = rows.Where(p => p.IsSolved).Select(p => p.ProblemId).ToArray();
         var attemptedCount = rows.Count(p => p.Attempts > 0);
 
+        // Restart is available only after completing the entire selected
+        // category or grade. Never treat inaccessible questions as completed.
+        var target = request.CategoryId.HasValue
+            ? eligible.Where(p => p.CategoryId == request.CategoryId.Value)
+            : eligible;
+        if (!PremiumEntitlement.IsActive(latest.SubscriptionType, latest.PremiumExpiresAtUtc))
+        {
+            var access = HttpContext.RequestServices.GetRequiredService<ProblemCategoryAccessService>();
+            var free = track == null
+                ? await access.GetFreeCategoryIdsAsync(request.StageId, ct)
+                : await access.GetTrackFreeCategoryIdsAsync(track.Id, request.StageId, ct: ct);
+            if (await target.AnyAsync(p => !free.Contains(p.CategoryId), ct))
+                return StatusCode(StatusCodes.Status403Forbidden, new { Message = "PracticeScopeLocked" });
+        }
+        var total = await target.CountAsync(ct);
+        if (total == 0 || solvedIds.Distinct().Count() != total)
+            return Conflict(new { Message = "PracticeScopeIncomplete" });
+
         // Update only the selected cycle rows in SQL under the learner lock.
         // Explicit tracking is not necessary and no global favorite/audit
         // column is touched. The transaction rolls everything back on failure.
@@ -129,6 +147,7 @@ public sealed class PracticeCyclesController : ControllerBase
                     p => p.SolvedCount > 0 ? p.SolvedCount - 1 : 0), ct);
 
         var preservedFavorites=await _db.UserProgresses.CountAsync(p=>p.UserId==userId&&p.IsFavorite&&eligible.Any(q=>q.Id==p.ProblemId)&&(!request.CategoryId.HasValue||p.Problem.CategoryId==request.CategoryId),ct);
+        await PracticeCycleVersions.RotateAsync(_db,userId,request.StageId,practiceScope,request.CategoryId??0,ct);
         await transaction.CommitAsync(ct);
 
         return Ok(new

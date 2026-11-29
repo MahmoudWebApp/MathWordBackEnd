@@ -229,14 +229,25 @@ def verify_solve(admin,pid,stage,category):
     expect("GET",root+"/hints",409,token=student)
     assert expect("GET",root+"/premium-solution",200,token=student)["CorrectOptionId"]==correct
     assert expect("GET",root,200,token=student)["SolutionStructure"]["FormulaLatex"]=="a+b"
-    expect("POST","/api/users/practice/reset",200,{"StageId":stage,"CategoryId":category},student)
-    expect("GET",root+"/premium-solution",403,token=student)
-    assert expect("GET",root+"/hints",200,token=student)["RevealedCount"]==0
-    again=expect("POST","/api/problems/submit",200,answer(correct),student)
-    assert again["PointsEarned"]==0 and not again["UsedHint"]
+    # Editorial fixtures may share a category with other published problems.
+    # A single correct answer must not reset an incomplete category.
+    category_count=int(sql(f'SELECT COUNT(*) FROM "Problems" WHERE "StageId"={stage} AND "CategoryId"={category}'))
+    assert category_count>=1
+    if category_count>1:
+        rejected=expect("POST","/api/users/practice/reset",409,{"StageId":stage,"CategoryId":category},student)
+        assert rejected["Message"]=="PracticeScopeIncomplete"
+        assert expect("GET",root+"/premium-solution",200,token=student)["CorrectOptionId"]==correct
+        expect("GET",root+"/hints",409,token=student)
+        expect("POST","/api/problems/submit",409,answer(correct),student)
+    else:
+        expect("POST","/api/users/practice/reset",200,{"StageId":stage,"CategoryId":category},student)
+        expect("GET",root+"/premium-solution",403,token=student)
+        assert expect("GET",root+"/hints",200,token=student)["RevealedCount"]==0
+        again=expect("POST","/api/problems/submit",200,answer(correct),student)
+        assert again["PointsEarned"]==0 and not again["UsedHint"]
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Free' WHERE "Id"={uid}""")
     expect("GET",root+"/hints",403,token=student)
-    print("PASS: no early answer, ordered/idempotent hints, recorded assistance, correct-only structure, reset hides answers and prevents repeat points")
+    print("PASS: no early answer, ordered/idempotent hints, recorded assistance, correct-only structure, completion-gated reset and repeat-point protection")
 
 def verify_amendment(admin,supervisor,pid):
     root="/api/editorial/problems"

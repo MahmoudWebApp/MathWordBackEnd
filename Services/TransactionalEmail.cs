@@ -36,16 +36,16 @@ public static class MathWorldEmailLayout
         var alignment = ar ? "right" : "left";
         var plain = new StringBuilder().AppendLine(name).AppendLine().AppendLine(title).AppendLine(body);
         var html = new StringBuilder()
-            .Append($"<!doctype html><html lang=\"{(ar ? "ar" : "en")}\" dir=\"{direction}\"><body style=\"margin:0;background:#f5f3ff;font-family:Arial,sans-serif;color:#1f2937\"><table role=\"presentation\" width=\"100%\"><tr><td align=\"center\"><table role=\"presentation\" width=\"100%\" style=\"max-width:600px;background:#fff;border-radius:12px;overflow:hidden\"><tr><td style=\"padding:24px;background:#f3e8ff;color:#4c1d95;text-align:center\">");
+            .Append($"<!doctype html><html lang=\"{(ar ? "ar" : "en")}\" dir=\"{direction}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body style=\"margin:0;background:#f5f3ff;font-family:Arial,sans-serif;color:#1f2937\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f5f3ff\"><tr><td align=\"center\" style=\"padding:16px 8px\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden\"><tr><td style=\"height:5px;line-height:5px;font-size:0;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399)\">&nbsp;</td></tr><tr><td style=\"padding:24px;background:#fff;color:#4c1d95;text-align:center;border-bottom:1px solid #e5e7eb\">");
         if (PlatformBrandService.IsSameOrigin(p.LogoUrl, brand.WebsiteUrl))
             html.Append($"<img src=\"{E(p.LogoUrl)}\" alt=\"{E(name)}\" width=\"64\" height=\"64\" style=\"display:block;margin:auto\">");
-        html.Append($"<strong>{wordmark}</strong></td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"padding:24px;direction:{direction};text-align:{alignment}\"><h1 style=\"font-size:22px\">{E(title)}</h1><p style=\"line-height:1.7\">{TextBlock(body)}</p>");
+        html.Append($"<strong style=\"display:block;font-size:22px;line-height:1.4;margin-top:8px\">{wordmark}</strong></td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"padding:24px;direction:{direction};text-align:{alignment}\"><h1 style=\"margin:0 0 16px;color:#5c24ff;font-size:22px;line-height:1.5\">{E(title)}</h1><p style=\"font-size:16px;line-height:1.8;margin:0 0 16px\">{TextBlock(body)}</p>");
         if (actionUrl is not null)
         {
-            html.Append($"<p><a style=\"display:inline-block;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none\" href=\"{E(actionUrl)}\">{E(actionLabel)}</a></p><p dir=\"ltr\" style=\"font-size:12px;overflow-wrap:anywhere;direction:ltr;text-align:{alignment}\">{E(actionUrl)}</p>");
+            html.Append($"<p><a style=\"display:inline-block;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399);color:#fff;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:bold\" href=\"{E(actionUrl)}\">{E(actionLabel)}</a></p><p dir=\"ltr\" style=\"font-size:12px;overflow-wrap:anywhere;direction:ltr;text-align:{alignment}\">{E(actionUrl)}</p>");
             plain.AppendLine().AppendLine(actionLabel).AppendLine(actionUrl);
         }
-        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:20px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.6\"><strong>{wordmark}</strong><p>{(ar ? "هذه رسالة من منصة MathSuper." : "This is a message from MathSuper.")}</p>");
+        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:24px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.8\"><strong>{wordmark}</strong><p>{(ar ? "هذه رسالة من منصة MathSuper." : "This is a message from MathSuper.")}</p>");
         plain.AppendLine().AppendLine(name);
         foreach (var value in new[] { description, address, p.Phone, p.SupportEmail })
             if (!string.IsNullOrWhiteSpace(value)) { html.Append($"<div>{E(value)}</div>"); plain.AppendLine(value); }
@@ -69,19 +69,22 @@ public static class MathWorldEmailLayout
         if (social.Length > 0)
         {
             var heading = ar ? "تابعونا على مواقع التواصل الاجتماعي" : "Follow us on social media";
-            html.Append($"<p style=\"margin:18px 0 8px;font-weight:bold\">{E(heading)}</p><div>");
+            html.Append($"<p style=\"margin:18px 0 8px;font-weight:bold;text-align:center\">{E(heading)}</p><div style=\"text-align:center\">");
             plain.AppendLine().AppendLine(heading);
             foreach (var link in social)
             {
                 var label = ar ? link.LabelAr : link.LabelEn;
-                // Text-based marks remain visible when mail clients block images.
-                var mark = link.Platform.Trim().ToLowerInvariant() switch
+                // Same-origin PNGs derived from the web footer artwork. PNG
+                // works in mail clients that do not support SVG; alt and
+                // plain text retain accessible links when images are blocked.
+                var icon = link.Platform.Trim().ToLowerInvariant() switch
                 {
-                    "facebook" => "f", "instagram" => "◎", "youtube" => "▶",
-                    "tiktok" => "♪", "linkedin" => "in", "twitter" or "x" or "x (twitter)" => "X",
-                    "github" => "GH", "telegram" => "➤", "whatsapp" => "☎", _ => "↗"
+                    "facebook" => "facebook", "instagram" => "instagram", "youtube" => "youtube",
+                    "tiktok" => "tiktok", "linkedin" => "linkedin", "twitter" or "x" or "x (twitter)" => "x",
+                    "github" => "github", _ => "link"
                 };
-                html.Append($"<a href=\"{E(link.Url)}\" style=\"display:inline-block;margin:4px;padding:6px 10px;border:1px solid #ddd6fe;border-radius:6px;background:#fff;color:#5b21b6;text-decoration:none\"><span dir=\"ltr\" style=\"display:inline-block;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399);color:#fff;border-radius:4px;min-width:22px;padding:2px;text-align:center;font-weight:bold\">{E(mark)}</span> {E(label)}</a>");
+                var iconUrl = brand.WebsiteUrl.TrimEnd('/') + "/email-social/" + icon + ".png";
+                html.Append($"<a href=\"{E(link.Url)}\" title=\"{E(label)}\" aria-label=\"{E(label)}\" style=\"display:inline-block;margin:4px;padding:10px;border:1px solid #9ca3af;border-radius:10px;background:#fff;color:#6b7280;text-decoration:none;vertical-align:middle\"><img src=\"{E(iconUrl)}\" alt=\"{E(label)}\" width=\"20\" height=\"20\" style=\"display:block;border:0;width:20px;height:20px\"></a>");
                 plain.AppendLine($"{label}: {link.Url}");
             }
             html.Append("</div>");

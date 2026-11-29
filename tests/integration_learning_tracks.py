@@ -186,6 +186,15 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
     assert expect("GET","/api/users/learning-track",200,token=student)["TrackId"]==tid
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
+    # New learner: empty notebook and archive remain real successful responses.
+    for mode in ("includeArchived=false","includeArchived=true","includeAllUnsolved=true"):
+        for due_only in ("false","true"):
+            route=f"/api/users/error-notebook?{mode}&page=1&pageSize=5&stageId={stage1}&dueOnly={due_only}"
+            assert expect("GET",route,200,token=student)==[]
+            req=urllib.request.Request(BASE+route,headers={"Authorization":"Bearer "+student})
+            with urllib.request.urlopen(req,timeout=20) as response:
+                assert response.headers.get("X-Total-Count")=="0"
+                assert response.headers.get("X-Due-Count")=="0"
     journey=expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)
     assert journey["TrackId"]==tid and journey["TotalProblems"]==1 and journey["TrackPracticeIsolationEnabled"]
     scoped=expect("GET",f"/api/problems/search?stageId={stage1}",200,token=student)
@@ -209,6 +218,11 @@ def verify_tracks(admin, student, uid, stage1, stage2):
         expect("POST","/api/problems/submit",403,{"ProblemId":int(outside),"SelectedOptionId":1,"TimeSpentSeconds":1},student)
         expect("GET",f"/api/problems/{outside}/diagram",403,token=student)
     expect("POST","/api/users/practice/reset",409,{"StageId":stage1},student)
+    before_reset_version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    for reset_scope in ({"StageId":stage1,"TrackId":tid},{"StageId":stage1,"TrackId":tid,"CategoryId":category}):
+        rejected=expect("POST","/api/users/practice/reset",409,reset_scope,student)
+        assert rejected["Message"]=="PracticeScopeIncomplete"
+    assert expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]==before_reset_version
     expect("GET","/api/users/learning-tracks/continue",403,token=student)
     # Disposable fixture only: verify Premium's scoped resume, challenge and
     # report do not return unrelated problems in the same stage.
@@ -408,8 +422,13 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==1
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
     assert expect("GET",f"/api/users/favorite/check/{pid}",200,token=student)["IsFavorite"]
+    category_version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
     changed=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":tid,"CategoryId":category},student)
     assert changed["ResetSolved"]==1 and changed["PreservedFavorites"]==1
+    assert expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]!=category_version
+    expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":tid,"PracticeCycleVersion":category_version},student)
+    rejected=expect("POST","/api/users/practice/reset",409,{"StageId":stage1,"TrackId":tid,"CategoryId":category},student)
+    assert rejected["Message"]=="PracticeScopeIncomplete"
     assert expect("GET",practice,200,token=student)["Items"][0]["IsSolved"] is False
     expect("PUT","/api/users/learning-track",200,{"TrackId":oid},student)
     notebook=expect("GET","/api/users/error-notebook",200,token=student)
@@ -420,28 +439,40 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert expect("GET","/api/users/error-notebook",200,token=student)==notebook
     assert expect("PUT",archive,200,{"IsArchived":True,"NotebookTrackId":oid},student)["IsArchived"]
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    unified=f"/api/users/error-notebook?includeAllUnsolved=true&page=1&pageSize=5&stageId={stage1}"
+    assert [item["Id"] for item in expect("GET",unified,200,token=student)]==[pid]
+    req=urllib.request.Request(BASE+unified,headers={"Authorization":"Bearer "+student})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        assert response.headers.get("X-Total-Count")=="1"
+
     assert not expect("PUT",archive,200,{"IsArchived":False,"NotebookTrackId":oid},student)["IsArchived"]
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
     print("PASS: stale and missing notebook track rejected, correct scope archive/restore")
     again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid},student)
     assert again["IsCorrect"] and again["PointsEarned"]==0
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    assert expect("GET",unified,200,token=student)==[]
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
     # Whole-grade reset must affect the selected grade, retain global favorites
     # and permanent credit, and be safe when repeated before any new answer.
+    old_version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
     grade_reset=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":oid},student)
+    new_version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    assert old_version!=new_version
+    expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid,"PracticeCycleVersion":old_version},student)
     assert grade_reset["StageId"]==stage1 and grade_reset["TrackId"]==oid
     assert grade_reset.get("CategoryId") is None and grade_reset["PracticeCycleReset"] is True
     assert grade_reset["ResetSolved"]==1 and grade_reset["PreservedFavorites"]==1
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==0
     assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
-    repeated=expect("POST","/api/users/practice/reset",200,{"StageId":stage1,"TrackId":oid},student)
-    assert repeated["ResetSolved"]==0 and repeated["ResetProblems"]==0
-    assert repeated["PreservedFavorites"]==1
+    repeated=expect("POST","/api/users/practice/reset",409,{"StageId":stage1,"TrackId":oid},student)
+    assert repeated["Message"]=="PracticeScopeIncomplete"
+    final_version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    assert final_version==new_version
     assert expect("GET",f"/api/users/favorite/check/{pid}",200,token=student)["IsFavorite"]
     assert sql(f'SELECT COUNT(*) FROM "PermanentProblemAchievements" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="1"
-    again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid},student)
+    again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid,"PracticeCycleVersion":final_version},student)
     assert again["IsCorrect"] and again["PointsEarned"]==0
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
     print("PASS: whole-grade restart, repeat reset and permanent rewards preserved")

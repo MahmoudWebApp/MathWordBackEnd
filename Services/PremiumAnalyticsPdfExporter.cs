@@ -277,76 +277,75 @@ public static class PremiumAnalyticsPdfExporter
 
     public static byte[] CreateExamCertificate(MathWorldAPI.Models.CustomExam exam,bool ar)
     {
-        _ = Initialized.Value;
-        using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
-            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
-        using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
-        return Document.Create(document=>document.Page(page=>{
-            page.Size(PageSizes.A4.Landscape());page.Margin(36);page.PageColor(Colors.White);
-            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontColor(Navy).FontSize(15));
-            var root=page.Content();root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
-            var accent=exam.StageId switch { 1=>"#087E99", 2=>"#C05B18", 3=>"#21785F", 4=>"#7937C3", _=>"#5C24FF" };
-            root.Border(3).BorderColor("#5C24FF").Padding(6).Border(1).BorderColor("#FF2399").PaddingHorizontal(26).PaddingVertical(14).Column(col=>{
-                col.Spacing(8);
-                col.Item().Row(row=>{
-                    row.RelativeItem().Height(5).Background("#5C24FF");
-                    row.RelativeItem().Height(5).Background("#A21CAF");
-                    row.RelativeItem().Height(5).Background("#FF2399");
-                });
-                col.Item().AlignCenter().Width(72).Height(72).Image(logo);
-                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor("#5C24FF");
-                col.Item().AlignCenter().Text(ar?"شهادة اجتياز امتحان":"Exam achievement certificate").FontSize(32).Bold();
-                col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(14).FontColor("#536377");
-                col.Item().AlignCenter().Text(exam.CertificateStudentName??"").FontSize(30).SemiBold().FontColor(Navy);
-                col.Item().Background("#F8F5FF").Padding(10).AlignCenter().Text(ar?exam.TitleAr:exam.TitleEn).FontSize(21).SemiBold().FontColor(accent);
-                col.Item().Row(row=>{
-                    row.RelativeItem().AlignCenter().Column(c=>{
-                        c.Item().AlignCenter().Text(ar?"النتيجة":"Score").FontSize(12);
-                        c.Item().AlignCenter().Text($"{exam.Score} / {exam.Total}").FontSize(25).Bold().FontColor(Green);
-                    });
-                    row.RelativeItem().AlignCenter().Column(c=>{
-                        c.Item().AlignCenter().Text(ar?"حد النجاح":"Pass threshold").FontSize(12);
-                        c.Item().AlignCenter().Text($"{exam.PassPercent}%").FontSize(22).SemiBold().FontColor(accent);
-                    });
-                    row.RelativeItem().AlignCenter().Column(c=>{
-                        c.Item().AlignCenter().Text(ar?"تاريخ الإصدار":"Issued").FontSize(12);
-                        c.Item().AlignCenter().Text(exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)).FontSize(17).SemiBold();
-                    });
-                });
-                col.Item().PaddingTop(5).BorderTop(1).BorderColor(Border).PaddingTop(7).AlignCenter().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11);
-                col.Item().ContentFromLeftToRight().AlignCenter().Text(exam.VerificationCode??"").FontSize(12).SemiBold();
-                col.Item().AlignCenter().Text(ar?"شهادة تعليمية صادرة عن MathSuper، وليست اعتماداً أكاديمياً خارجياً.":"Issued by MathSuper; not an external academic accreditation.").FontSize(10);
-            });
-        })).GeneratePdf();
+        var metrics=new (string Label,string Value)[]{
+            (ar?"النتيجة":"Score",$"{exam.Score} / {exam.Total}"),
+            (ar?"حد النجاح":"Pass threshold",$"{exam.PassPercent}%"),
+            (ar?"تاريخ الإصدار":"Issued",exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
+        };
+        return CertificateDocument(ar,ar?"شهادة اجتياز امتحان":"Exam achievement certificate",
+            exam.CertificateStudentName??"",ar?exam.TitleAr:exam.TitleEn,exam.StageId,
+            metrics,exam.VerificationCode??"");
     }
 
     public static byte[] CreateCertificate(MathWorldAPI.Models.LearningCertificate certificate,bool ar)
     {
-        _ = Initialized.Value;
+        var metrics=new (string Label,string Value)[]{
+            (ar?"المسائل المكتملة":"Completed problems",certificate.TotalProblems.ToString(CultureInfo.InvariantCulture)),
+            (ar?"مهارات الحل المستقل":"Independent skills",certificate.RequiredSkills.ToString(CultureInfo.InvariantCulture)),
+            (ar?"تاريخ الإصدار":"Issued",certificate.IssuedAtUtc.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
+        };
+        return CertificateDocument(ar,ar?"شهادة إكمال وإتقان":"Certificate of completion and mastery",
+            certificate.StudentName,ar?certificate.TitleAr:certificate.TitleEn,certificate.StageId,
+            metrics,certificate.VerificationCode);
+    }
+
+    private static byte[] CertificateDocument(bool ar,string title,string student,string scope,int stageId,
+        (string Label,string Value)[] metrics,string code)
+    {
+        _=Initialized.Value;
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
-        using var buffer=new MemoryStream();stream.CopyTo(buffer);
-        var logo=buffer.ToArray();
-        var c=certificate;
-        return Document.Create(document=>document.Page(page=>{
-            page.Size(PageSizes.A4.Landscape());page.Margin(36);page.PageColor(Colors.White);
-            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontColor(Navy).FontSize(15));
+        using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
+        var accent=stageId switch {1=>"#087E99",2=>"#C05B18",3=>"#21785F",4=>"#7937C3",_=>"#5C24FF"};
+        return Document.Create(doc=>doc.Page(page=>{
+            page.Size(PageSizes.A4.Landscape());page.Margin(28);page.PageColor(Colors.White);
+            page.DefaultTextStyle(t=>t.FontFamily("IBM Plex Sans Arabic").FontSize(13).FontColor(Navy));
             var root=page.Content();
             root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
-            root.Border(2).BorderColor(Teal).Padding(24).Column(col=>{
-                col.Spacing(12);
-                col.Item().AlignCenter().Width(60).Height(60).Image(logo);
-                col.Item().AlignCenter().Text("MathSuper").FontSize(25).Bold().FontColor(Teal);
-                col.Item().AlignCenter().Text(ar?"شهادة إكمال وإتقان":"Certificate of completion and mastery").FontSize(27).Bold();
-                col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(13);
-                col.Item().AlignCenter().Text(c.StudentName).FontSize(25).SemiBold();
-                col.Item().AlignCenter().Text(ar?c.TitleAr:c.TitleEn).FontSize(20).SemiBold().FontColor(Teal);
-                col.Item().AlignCenter().Text(ar?$"أكمل {c.TotalProblems} مسألة وأثبت الحل المستقل في {c.RequiredSkills} مهارة.":$"Completed {c.TotalProblems} problems and demonstrated independent solving in {c.RequiredSkills} skills.");
-                col.Item().AlignCenter().Text(ar?"تاريخ الإصدار (UTC)":"Issued (UTC)").FontSize(11);
-                col.Item().AlignCenter().Text(c.IssuedAtUtc.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)).SemiBold();
-                col.Item().PaddingTop(6).BorderTop(1).BorderColor(Border).PaddingTop(8).AlignCenter().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11);
-                col.Item().ContentFromLeftToRight().AlignCenter().Text(c.VerificationCode).FontSize(12).SemiBold();
-                col.Item().AlignCenter().Text(ar?"شهادة إنجاز تعليمية من MathSuper، وليست اعتماداً أكاديمياً رسمياً.":"A MathSuper learning achievement, not a formal academic accreditation.").FontSize(9);
+            root.Border(2).BorderColor("#5C24FF").Padding(5).Border(1).BorderColor("#FF2399").Padding(20).Column(col=>{
+                col.Spacing(6);
+                col.Item().Row(row=>{
+                    row.RelativeItem().Height(4).Background("#5C24FF");
+                    row.RelativeItem().Height(4).Background("#A21CAF");
+                    row.RelativeItem().Height(4).Background("#FF2399");
+                });
+                col.Item().AlignCenter().Width(52).Height(52).Image(logo);
+                col.Item().AlignCenter().Text("MathSuper").FontSize(22).Bold().FontColor("#5C24FF");
+                col.Item().AlignCenter().Text(title).FontSize(27).Bold();
+                col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة إلى":"This certificate is awarded to").FontSize(12).FontColor("#536377");
+                col.Item().AlignCenter().Text(student).FontSize(student.Length>100?17:26).SemiBold();
+                col.Item().Background("#F8F5FF").Padding(9).AlignCenter().Text(scope).FontSize(scope.Length>150?13:19).SemiBold().FontColor(accent);
+                col.Item().Row(row=>{
+                    foreach(var metric in metrics)
+                    {
+                        row.RelativeItem().AlignCenter().Column(c=>{
+                            c.Item().AlignCenter().Text(metric.Label).FontSize(11).FontColor("#536377");
+                            c.Item().ContentFromLeftToRight().AlignCenter().Text(metric.Value).FontSize(19).Bold().FontColor(accent);
+                        });
+                    }
+                });
+                col.Item().PaddingTop(8).BorderTop(1).BorderColor(Border).PaddingTop(8).Row(row=>{
+                    row.RelativeItem().Column(c=>{
+                        c.Item().Text(ar?"رمز التحقق من الشهادة":"Certificate verification code").FontSize(11).SemiBold();
+                        c.Item().ContentFromLeftToRight().Text(code).FontSize(11);
+                        c.Item().Text(ar?"شهادة إنجاز تعليمية، وليست اعتماداً أكاديمياً رسمياً.":"Learning achievement; not formal academic accreditation.").FontSize(9).FontColor("#536377");
+                    });
+                    row.ConstantItem(178).Border(1).BorderColor("#A16207").Background("#FFFBEB").Padding(7).Column(c=>{
+                        c.Item().AlignCenter().Text(ar?"ختم الإصدار المؤسسي":"Institutional issue seal").FontSize(11).Bold().FontColor("#92400E");
+                        c.Item().AlignCenter().Text("MathSuper").Bold().FontSize(16).FontColor("#5C24FF");
+                        c.Item().AlignCenter().Text(ar?"صادرة عن المنصة":"Issued by the platform").FontSize(9);
+                    });
+                });
             });
         })).GeneratePdf();
     }
