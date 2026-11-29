@@ -637,6 +637,14 @@ foreach(var (arabic,language) in new[]{(true,"ar"),(false,"en")})
     }
 }
 Console.WriteLine("PASS: bilingual exam and completion certificates.");
+var verificationCode=new string('a',32);
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl(verificationCode,true,"https://verify.example.org")==
+    "https://verify.example.org/api/exam-certificates/verify/"+verificationCode,"Exam verification route must match controller.");
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl(verificationCode,false,"https://verify.example.org")==
+    "https://verify.example.org/api/certificates/verify/"+verificationCode,"Completion verification route must match controller.");
+Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl("invalid",true)==null,"Invalid verification code must not produce a QR.");
+Console.WriteLine("PASS: certificate QR route and invalid code handling.");
+
 
 foreach (var (method, route, action) in new[]
 {
