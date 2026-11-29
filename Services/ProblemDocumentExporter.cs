@@ -42,8 +42,16 @@ public static class ProblemDocumentExporter
     // expressions that actually require typesetting become images.
     private static string? PlainMath(string tex)
     {
-        var value=tex.Trim().Replace(@"\times","×").Replace(@"\div","÷").Replace(@"\cdot","·")
-            .Replace(@"\leq","≤").Replace(@"\geq","≥").Replace(@"\neq","≠");
+        // Convert only complete, unambiguous LaTeX control words. This also
+        // covers the Euclidean-algorithm expressions used in the live bank.
+        var value=Regex.Replace(tex.Trim(),
+            @"\\(times|div|cdot|leq|geq|neq|gcd|bmod|mod|quad|qquad)(?![A-Za-z])",
+            m=>m.Groups[1].Value switch
+            {
+                "times"=>"×", "div"=>"÷", "cdot"=>"·", "leq"=>"≤",
+                "geq"=>"≥", "neq"=>"≠", "gcd"=>"gcd", "bmod" or "mod"=>" mod ",
+                "quad"=>"   ", "qquad"=>"      ", _=>m.Value
+            },RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
         // Literal Unicode mathematics needs no LaTeX parser. Keep it verbatim
         // and selectable; do not translate superscripts or other operators.
         return Regex.IsMatch(value,@"^[0-9A-Za-z\s.,+\-−*/=<>≤≥≠×÷·():%±∓√∞π°²³¹⁰⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉]+$") ? value : null;
