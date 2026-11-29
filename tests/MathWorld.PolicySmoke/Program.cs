@@ -470,6 +470,23 @@ foreach (var (ar, code) in new[] { (true, "ar"), (false, "en") })
     }
 }
 Console.WriteLine("PASS: native Arabic/English branded Premium PDF generation.");
+foreach(var (arabic,language) in new[]{(true,"ar"),(false,"en")})
+{
+    var exam = new CustomExam { StageId=1,TitleAr="الصف الأول — الأعداد",TitleEn="Grade one — Numbers",
+        CertificateStudentName=arabic?"طالب تجريبي":"Sample learner",Score=4,Total=5,PassPercent=70,
+        FinishedAtUtc=DateTime.UtcNow,VerificationCode=new string('a',32)};
+    var completion=new LearningCertificate { StageId=2,StudentName=exam.CertificateStudentName,
+        TitleAr="الأعداد والجبر",TitleEn="Numbers and algebra",TotalProblems=20,RequiredSkills=4,
+        IssuedAtUtc=DateTime.UtcNow,VerificationCode=new string('b',32)};
+    foreach(var (kind,bytes) in new[]{("exam",PremiumAnalyticsPdfExporter.CreateExamCertificate(exam,arabic)),
+        ("completion",PremiumAnalyticsPdfExporter.CreateCertificate(completion,arabic))})
+    {
+        Assert(bytes.Length>1500&&Encoding.ASCII.GetString(bytes,0,5)=="%PDF-","Real bilingual certificate PDF.");
+        var folder=Environment.GetEnvironmentVariable("MATHWORLD_REPORT_SAMPLE_DIR");
+        if(!string.IsNullOrWhiteSpace(folder)){Directory.CreateDirectory(folder);File.WriteAllBytes(Path.Combine(folder,$"mathsuper-certificate-{kind}-{language}.pdf"),bytes);}
+    }
+}
+Console.WriteLine("PASS: bilingual exam and completion certificates.");
 
 foreach (var (method, route, action) in new[]
 {
