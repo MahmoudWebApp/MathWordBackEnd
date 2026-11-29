@@ -1,0 +1,1870 @@
+{
+  "batch": "V116",
+  "sourceHead": "e2c72756c7c8e50384b93594a93117e53031a050",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and repair reconciliation, final curriculum review, amendment fingerprints, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v116-grade-10-moving-origin",
+      "family": "moving-origin",
+      "skill_key": "vector-components",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 340,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 340,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "السرعة النسبية",
+          "En": "Relative velocity"
+        },
+        "Question": {
+          "Ar": "بالنسبة إلى الأرض تتحرك عربة بالسرعة $(5,-1)$ ومركبة تصوير بالسرعة $(2,3)$ بالمتر في الثانية. ما سرعة العربة المتجهة كما تقيسها مركبة التصوير، بمحورين موازيين لمحوري الأرض؟",
+          "En": "Relative to the ground, a cart has velocity $(5,-1)$ and a camera vehicle has velocity $(2,3)$ in metres per second. What is the cart's velocity relative to the camera, in parallel axes?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(7,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "LatexCode": "(3,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "قارن موضعي الجسمين بعد ثانية واحدة.",
+            "En": "Compare the two positions after one second."
+          },
+          {
+            "Ar": "اطرح حركة المراقب من حركة العربة.",
+            "En": "Subtract the observer's motion from the cart's motion."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن موضعي الجسمين بعد ثانية واحدة.",
+            "En": "Compare the two positions after one second."
+          },
+          "FormulaLatex": "v_{rel}=v_{cart}-v_{cam}",
+          "Steps": [
+            {
+              "Ar": "تتغير المسافة الأفقية النسبية بمقدار $5-2=3$ في الثانية.",
+              "En": "The relative horizontal coordinate changes by $5-2=3$ per second."
+            },
+            {
+              "Ar": "التغير الرأسي النسبي هو $-1-3=-4$ في الثانية.",
+              "En": "The relative vertical change per second is $-1-3=-4$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(5,-1)-(2,3)=(3,-4)$",
+            "En": "$(5,-1)-(2,3)=(3,-4)$"
+          },
+          "Result": {
+            "Ar": "$(3,-4)$",
+            "En": "$(3,-4)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بإضافة سرعة المراقب نستعيد $(3,-4)+(2,3)=(5,-1)$.",
+            "En": "Adding the observer velocity recovers $(3,-4)+(2,3)=(5,-1)$."
+          },
+          "CommonError": {
+            "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+            "En": "Computes the camera velocity relative to the cart."
+          }
+        }
+      },
+      "flat_ar": "قارن موضعي الجسمين بعد ثانية واحدة.\n\n$v_{rel}=v_{cart}-v_{cam}$\n\n1. تتغير المسافة الأفقية النسبية بمقدار $5-2=3$ في الثانية.\n\n2. التغير الرأسي النسبي هو $-1-3=-4$ في الثانية.\n\n$(5,-1)-(2,3)=(3,-4)$\n\n$(3,-4)$\n\nبإضافة سرعة المراقب نستعيد $(3,-4)+(2,3)=(5,-1)$.\n\nيحسب سرعة المراقب بالنسبة إلى العربة.",
+      "flat_en": "Compare the two positions after one second.\n\n$v_{rel}=v_{cart}-v_{cam}$\n\n1. The relative horizontal coordinate changes by $5-2=3$ per second.\n\n2. The relative vertical change per second is $-1-3=-4$.\n\n$(5,-1)-(2,3)=(3,-4)$\n\n$(3,-4)$\n\nAdding the observer velocity recovers $(3,-4)+(2,3)=(5,-1)$.\n\nComputes the camera velocity relative to the cart.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "قارن موضعي الجسمين بعد ثانية واحدة.",
+            "En": "Compare the two positions after one second."
+          },
+          {
+            "Ar": "اطرح حركة المراقب من حركة العربة.",
+            "En": "Subtract the observer's motion from the cart's motion."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن موضعي الجسمين بعد ثانية واحدة.",
+            "En": "Compare the two positions after one second."
+          },
+          "FormulaLatex": "v_{rel}=v_{cart}-v_{cam}",
+          "Steps": [
+            {
+              "Ar": "تتغير المسافة الأفقية النسبية بمقدار $5-2=3$ في الثانية.",
+              "En": "The relative horizontal coordinate changes by $5-2=3$ per second."
+            },
+            {
+              "Ar": "التغير الرأسي النسبي هو $-1-3=-4$ في الثانية.",
+              "En": "The relative vertical change per second is $-1-3=-4$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(5,-1)-(2,3)=(3,-4)$",
+            "En": "$(5,-1)-(2,3)=(3,-4)$"
+          },
+          "Result": {
+            "Ar": "$(3,-4)$",
+            "En": "$(3,-4)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بإضافة سرعة المراقب نستعيد $(3,-4)+(2,3)=(5,-1)$.",
+            "En": "Adding the observer velocity recovers $(3,-4)+(2,3)=(5,-1)$."
+          },
+          "CommonError": {
+            "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+            "En": "Computes the camera velocity relative to the cart."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "family": "rotated-basis",
+      "skill_key": "vector-components",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 340,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 340,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مركبتان بعد تدوير المحورين",
+          "En": "Components after rotating axes"
+        },
+        "Question": {
+          "Ar": "إزاحة مركبتاها شرقاً وشمالاً $(4,-3)$. اختير محور أول موجب نحو الشمال ومحور ثانٍ موجب نحو الغرب. ما مركبتا الإزاحة وفق الترتيب الجديد؟",
+          "En": "A displacement has east and north components $(4,-3)$. New positive axes point north first and west second. What are the displacement components in the new order?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "LatexCode": "(-3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(4,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+            "En": "Write down the positive direction of each new axis."
+          },
+          {
+            "Ar": "الغرب عكس الشرق.",
+            "En": "West is the opposite of east."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+            "En": "Write down the positive direction of each new axis."
+          },
+          "FormulaLatex": "(u_N,u_W)=(u_N,-u_E)",
+          "Steps": [
+            {
+              "Ar": "المركبة على محور الشمال تبقى $-3$ وتصبح الأولى.",
+              "En": "The north component remains $-3$ and comes first."
+            },
+            {
+              "Ar": "أربع وحدات شرقاً تعني $-4$ على محور الغرب.",
+              "En": "Four units east means $-4$ along the west axis."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(u_N,u_W)=(-3,-4)$",
+            "En": "$(u_N,u_W)=(-3,-4)$"
+          },
+          "Result": {
+            "Ar": "$(-3,-4)$",
+            "En": "$(-3,-4)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المركبتان الجديدتان تصفان ثلاث وحدات جنوباً وأربعاً شرقاً كما في الوصف الأصلي.",
+            "En": "The new components still describe three units south and four east."
+          },
+          "CommonError": {
+            "Ar": "يبقي المحورين الأصليين.",
+            "En": "Keeps the original axes."
+          }
+        }
+      },
+      "flat_ar": "اكتب الاتجاه الموجب لكل محور جديد.\n\n$(u_N,u_W)=(u_N,-u_E)$\n\n1. المركبة على محور الشمال تبقى $-3$ وتصبح الأولى.\n\n2. أربع وحدات شرقاً تعني $-4$ على محور الغرب.\n\n$(u_N,u_W)=(-3,-4)$\n\n$(-3,-4)$\n\nالمركبتان الجديدتان تصفان ثلاث وحدات جنوباً وأربعاً شرقاً كما في الوصف الأصلي.\n\nيبقي المحورين الأصليين.",
+      "flat_en": "Write down the positive direction of each new axis.\n\n$(u_N,u_W)=(u_N,-u_E)$\n\n1. The north component remains $-3$ and comes first.\n\n2. Four units east means $-4$ along the west axis.\n\n$(u_N,u_W)=(-3,-4)$\n\n$(-3,-4)$\n\nThe new components still describe three units south and four east.\n\nKeeps the original axes.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+            "En": "Write down the positive direction of each new axis."
+          },
+          {
+            "Ar": "الغرب عكس الشرق.",
+            "En": "West is the opposite of east."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+            "En": "Write down the positive direction of each new axis."
+          },
+          "FormulaLatex": "(u_N,u_W)=(u_N,-u_E)",
+          "Steps": [
+            {
+              "Ar": "المركبة على محور الشمال تبقى $-3$ وتصبح الأولى.",
+              "En": "The north component remains $-3$ and comes first."
+            },
+            {
+              "Ar": "أربع وحدات شرقاً تعني $-4$ على محور الغرب.",
+              "En": "Four units east means $-4$ along the west axis."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(u_N,u_W)=(-3,-4)$",
+            "En": "$(u_N,u_W)=(-3,-4)$"
+          },
+          "Result": {
+            "Ar": "$(-3,-4)$",
+            "En": "$(-3,-4)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المركبتان الجديدتان تصفان ثلاث وحدات جنوباً وأربعاً شرقاً كما في الوصف الأصلي.",
+            "En": "The new components still describe three units south and four east."
+          },
+          "CommonError": {
+            "Ar": "يبقي المحورين الأصليين.",
+            "En": "Keeps the original axes."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "family": "return-path-efficiency",
+      "skill_key": "magnitude",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 339,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 339,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "المسافة والإزاحة",
+          "En": "Distance and displacement"
+        },
+        "Question": {
+          "Ar": "يسير روبوت $6$ م شرقاً ثم $8$ م شمالاً ثم $6$ م غرباً. ما نسبة مقدار الإزاحة النهائية إلى طول المسار المقطوع؟",
+          "En": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          },
+          {
+            "LatexCode": "2/5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+            "En": "Find path length by adding the leg lengths."
+          },
+          {
+            "Ar": "اجمع الإزاحات مع مراعاة الاتجاه قبل حساب مقدارها.",
+            "En": "Add directed displacements before finding the magnitude."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+            "En": "Find path length by adding the leg lengths."
+          },
+          "FormulaLatex": "r=\\|d\\|/L",
+          "Steps": [
+            {
+              "Ar": "تلغي الحركتان الأفقيتان إحداهما الأخرى فتبقى إزاحة مقدارها $8$ م.",
+              "En": "The horizontal movements cancel, leaving a displacement of magnitude $8$ m."
+            },
+            {
+              "Ar": "طول المسار $6+8+6=20$ م.",
+              "En": "The path length is $6+8+6=20$ m."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$8/20=2/5$",
+            "En": "$8/20=2/5$"
+          },
+          "Result": {
+            "Ar": "$2/5$",
+            "En": "$2/5$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تقع نقطة النهاية على بعد ثمانية أمتار شمال البداية، رغم قطع عشرين متراً.",
+            "En": "The endpoint is eight metres north of the start despite twenty metres of travel."
+          },
+          "CommonError": {
+            "Ar": "يقلب النسبة.",
+            "En": "Inverts the ratio."
+          }
+        }
+      },
+      "flat_ar": "احسب طول المسار بجمع أطوال مراحله.\n\n$r=\\|d\\|/L$\n\n1. تلغي الحركتان الأفقيتان إحداهما الأخرى فتبقى إزاحة مقدارها $8$ م.\n\n2. طول المسار $6+8+6=20$ م.\n\n$8/20=2/5$\n\n$2/5$\n\nتقع نقطة النهاية على بعد ثمانية أمتار شمال البداية، رغم قطع عشرين متراً.\n\nيقلب النسبة.",
+      "flat_en": "Find path length by adding the leg lengths.\n\n$r=\\|d\\|/L$\n\n1. The horizontal movements cancel, leaving a displacement of magnitude $8$ m.\n\n2. The path length is $6+8+6=20$ m.\n\n$8/20=2/5$\n\n$2/5$\n\nThe endpoint is eight metres north of the start despite twenty metres of travel.\n\nInverts the ratio.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+            "En": "Find path length by adding the leg lengths."
+          },
+          {
+            "Ar": "اجمع الإزاحات مع مراعاة الاتجاه قبل حساب مقدارها.",
+            "En": "Add directed displacements before finding the magnitude."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+            "En": "Find path length by adding the leg lengths."
+          },
+          "FormulaLatex": "r=\\|d\\|/L",
+          "Steps": [
+            {
+              "Ar": "تلغي الحركتان الأفقيتان إحداهما الأخرى فتبقى إزاحة مقدارها $8$ م.",
+              "En": "The horizontal movements cancel, leaving a displacement of magnitude $8$ m."
+            },
+            {
+              "Ar": "طول المسار $6+8+6=20$ م.",
+              "En": "The path length is $6+8+6=20$ m."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$8/20=2/5$",
+            "En": "$8/20=2/5$"
+          },
+          "Result": {
+            "Ar": "$2/5$",
+            "En": "$2/5$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تقع نقطة النهاية على بعد ثمانية أمتار شمال البداية، رغم قطع عشرين متراً.",
+            "En": "The endpoint is eight metres north of the start despite twenty metres of travel."
+          },
+          "CommonError": {
+            "Ar": "يقلب النسبة.",
+            "En": "Inverts the ratio."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "family": "fractional-segment",
+      "skill_key": "vector-components",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 340,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 340,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "نقطة تقسم قطعة بنسبة",
+          "En": "Internal division of a segment"
+        },
+        "Question": {
+          "Ar": "تقع $P$ على القطعة من $A=(-2,1)$ إلى $B=(10,9)$ بحيث $AP:PB=3:1$. ما إحداثيا $P$؟",
+          "En": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates."
+        },
+        "Options": [
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "LatexCode": "(1,3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "LatexCode": "(7,7)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(4,5)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+            "En": "Determine the fraction of the entire segment represented by $AP$."
+          },
+          {
+            "Ar": "أضف جزء الإزاحة المناسب إلى نقطة البداية.",
+            "En": "Add that fraction of the displacement to the starting point."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+            "En": "Determine the fraction of the entire segment represented by $AP$."
+          },
+          "FormulaLatex": "P=A+\\frac34(B-A)",
+          "Steps": [
+            {
+              "Ar": "الإزاحة من $A$ إلى $B$ هي $(12,8)$.",
+              "En": "The displacement from $A$ to $B$ is $(12,8)$."
+            },
+            {
+              "Ar": "ثلاثة أرباعها $(9,6)$، نضيفها إلى $A$.",
+              "En": "Three quarters of it is $(9,6)$, which is added to $A$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(-2,1)+(9,6)=(7,7)$",
+            "En": "$(-2,1)+(9,6)=(7,7)$"
+          },
+          "Result": {
+            "Ar": "$(7,7)$",
+            "En": "$(7,7)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الإزاحتان $(9,6)$ و$(3,2)$ لهما الاتجاه نفسه ونسبتهما ثلاثة إلى واحد.",
+            "En": "The displacements $(9,6)$ and $(3,2)$ point the same way and have ratio three to one."
+          },
+          "CommonError": {
+            "Ar": "يحسب المنتصف.",
+            "En": "Finds the midpoint."
+          }
+        }
+      },
+      "flat_ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.\n\n$P=A+\\frac34(B-A)$\n\n1. الإزاحة من $A$ إلى $B$ هي $(12,8)$.\n\n2. ثلاثة أرباعها $(9,6)$، نضيفها إلى $A$.\n\n$(-2,1)+(9,6)=(7,7)$\n\n$(7,7)$\n\nالإزاحتان $(9,6)$ و$(3,2)$ لهما الاتجاه نفسه ونسبتهما ثلاثة إلى واحد.\n\nيحسب المنتصف.",
+      "flat_en": "Determine the fraction of the entire segment represented by $AP$.\n\n$P=A+\\frac34(B-A)$\n\n1. The displacement from $A$ to $B$ is $(12,8)$.\n\n2. Three quarters of it is $(9,6)$, which is added to $A$.\n\n$(-2,1)+(9,6)=(7,7)$\n\n$(7,7)$\n\nThe displacements $(9,6)$ and $(3,2)$ point the same way and have ratio three to one.\n\nFinds the midpoint.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+            "En": "Determine the fraction of the entire segment represented by $AP$."
+          },
+          {
+            "Ar": "أضف جزء الإزاحة المناسب إلى نقطة البداية.",
+            "En": "Add that fraction of the displacement to the starting point."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+            "En": "Determine the fraction of the entire segment represented by $AP$."
+          },
+          "FormulaLatex": "P=A+\\frac34(B-A)",
+          "Steps": [
+            {
+              "Ar": "الإزاحة من $A$ إلى $B$ هي $(12,8)$.",
+              "En": "The displacement from $A$ to $B$ is $(12,8)$."
+            },
+            {
+              "Ar": "ثلاثة أرباعها $(9,6)$، نضيفها إلى $A$.",
+              "En": "Three quarters of it is $(9,6)$, which is added to $A$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(-2,1)+(9,6)=(7,7)$",
+            "En": "$(-2,1)+(9,6)=(7,7)$"
+          },
+          "Result": {
+            "Ar": "$(7,7)$",
+            "En": "$(7,7)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الإزاحتان $(9,6)$ و$(3,2)$ لهما الاتجاه نفسه ونسبتهما ثلاثة إلى واحد.",
+            "En": "The displacements $(9,6)$ and $(3,2)$ point the same way and have ratio three to one."
+          },
+          "CommonError": {
+            "Ar": "يحسب المنتصف.",
+            "En": "Finds the midpoint."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-axis-nearest-vector",
+      "family": "axis-nearest-vector",
+      "skill_key": "magnitude",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 339,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 339,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أقصر إزاحة ضمن عائلة",
+          "En": "Shortest displacement in a family"
+        },
+        "Question": {
+          "Ar": "تأخذ إزاحة الشكل $(t-4,7)$ حيث $t$ عدد حقيقي. ما أصغر مقدار ممكن لها؟",
+          "En": "A displacement has the form $(t-4,7)$ for a real $t$. What is its smallest possible magnitude?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المركبة الثابتة.",
+              "En": "Ignores the fixed component."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي قيمة المتغير عند الحد الأدنى.",
+              "En": "Gives the minimising parameter."
+            }
+          },
+          {
+            "LatexCode": "49",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المقدار.",
+              "En": "Gives the squared magnitude."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "افحص مربع المقدار أولاً.",
+            "En": "Inspect the squared magnitude first."
+          },
+          {
+            "Ar": "أي حد في المجموع يمكن جعله صفراً؟",
+            "En": "Which term in the sum can be made zero?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افحص مربع المقدار أولاً.",
+            "En": "Inspect the squared magnitude first."
+          },
+          "FormulaLatex": "\\|v\\|^2=(t-4)^2+49",
+          "Steps": [
+            {
+              "Ar": "المربع الأول غير سالب، فمربع المقدار لا يقل عن $49$.",
+              "En": "The first square is nonnegative, so the squared magnitude is at least $49$."
+            },
+            {
+              "Ar": "عند $t=4$ يتحقق الحد، ونأخذ جذره الموجب.",
+              "En": "At $t=4$ this bound is attained; take its positive square root."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\sqrt{49}=7$",
+            "En": "$\\sqrt{49}=7$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الإزاحة $(0,7)$ مقدارها سبعة، وأي مركبة أفقية غير صفرية تزيده.",
+            "En": "The vector $(0,7)$ has length seven, and any nonzero horizontal component increases it."
+          },
+          "CommonError": {
+            "Ar": "يهمل المركبة الثابتة.",
+            "En": "Ignores the fixed component."
+          }
+        }
+      },
+      "flat_ar": "افحص مربع المقدار أولاً.\n\n$\\|v\\|^2=(t-4)^2+49$\n\n1. المربع الأول غير سالب، فمربع المقدار لا يقل عن $49$.\n\n2. عند $t=4$ يتحقق الحد، ونأخذ جذره الموجب.\n\n$\\sqrt{49}=7$\n\n$7$\n\nالإزاحة $(0,7)$ مقدارها سبعة، وأي مركبة أفقية غير صفرية تزيده.\n\nيهمل المركبة الثابتة.",
+      "flat_en": "Inspect the squared magnitude first.\n\n$\\|v\\|^2=(t-4)^2+49$\n\n1. The first square is nonnegative, so the squared magnitude is at least $49$.\n\n2. At $t=4$ this bound is attained; take its positive square root.\n\n$\\sqrt{49}=7$\n\n$7$\n\nThe vector $(0,7)$ has length seven, and any nonzero horizontal component increases it.\n\nIgnores the fixed component.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "افحص مربع المقدار أولاً.",
+            "En": "Inspect the squared magnitude first."
+          },
+          {
+            "Ar": "أي حد في المجموع يمكن جعله صفراً؟",
+            "En": "Which term in the sum can be made zero?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افحص مربع المقدار أولاً.",
+            "En": "Inspect the squared magnitude first."
+          },
+          "FormulaLatex": "\\|v\\|^2=(t-4)^2+49",
+          "Steps": [
+            {
+              "Ar": "المربع الأول غير سالب، فمربع المقدار لا يقل عن $49$.",
+              "En": "The first square is nonnegative, so the squared magnitude is at least $49$."
+            },
+            {
+              "Ar": "عند $t=4$ يتحقق الحد، ونأخذ جذره الموجب.",
+              "En": "At $t=4$ this bound is attained; take its positive square root."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\sqrt{49}=7$",
+            "En": "$\\sqrt{49}=7$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الإزاحة $(0,7)$ مقدارها سبعة، وأي مركبة أفقية غير صفرية تزيده.",
+            "En": "The vector $(0,7)$ has length seven, and any nonzero horizontal component increases it."
+          },
+          "CommonError": {
+            "Ar": "يهمل المركبة الثابتة.",
+            "En": "Ignores the fixed component."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المركبة الثابتة.",
+              "En": "Ignores the fixed component."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي قيمة المتغير عند الحد الأدنى.",
+              "En": "Gives the minimising parameter."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المقدار.",
+              "En": "Gives the squared magnitude."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-grid-calibration",
+      "family": "grid-calibration",
+      "skill_key": "vector-components",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 340,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 340,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مركبات بإحداثيات ذات مقياسين",
+          "En": "Components on a two-scale grid"
+        },
+        "Question": {
+          "Ar": "تمثّل خانة أفقية واحدة $3$ م شرقاً وخانة رأسية واحدة $2$ م شمالاً. تحركت علامة من موضع الشبكة $(1,5)$ إلى $(4,2)$. ما مركبتا الإزاحة بالمتر؟",
+          "En": "One horizontal grid unit represents $3$ m east and one vertical unit represents $2$ m north. A marker moves from grid position $(1,5)$ to $(4,2)$. What are its displacement components in metres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(9,-6)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(3,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "LatexCode": "(6,-9)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+            "En": "Compute the coordinate differences in grid units."
+          },
+          {
+            "Ar": "استخدم مقياس كل محور على حدة.",
+            "En": "Use each axis's own scale."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+            "En": "Compute the coordinate differences in grid units."
+          },
+          "FormulaLatex": "d=(3\\Delta x,2\\Delta y)",
+          "Steps": [
+            {
+              "Ar": "التغير على الشبكة $(4-1,2-5)=(3,-3)$.",
+              "En": "The grid change is $(4-1,2-5)=(3,-3)$."
+            },
+            {
+              "Ar": "نضرب المركبة الأولى في ثلاثة والثانية في اثنين.",
+              "En": "Multiply the first component by three and the second by two."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(3\\times3,2\\times(-3))=(9,-6)$",
+            "En": "$(3\\times3,2\\times(-3))=(9,-6)$"
+          },
+          "Result": {
+            "Ar": "$(9,-6)$",
+            "En": "$(9,-6)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "ثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.",
+            "En": "Three grid units east and nine metres east represent the same horizontal displacement."
+          },
+          "CommonError": {
+            "Ar": "يبقي القياس بخانات الشبكة.",
+            "En": "Leaves the result in grid units."
+          }
+        }
+      },
+      "flat_ar": "احسب فرق الإحداثيين بوحدات الشبكة.\n\n$d=(3\\Delta x,2\\Delta y)$\n\n1. التغير على الشبكة $(4-1,2-5)=(3,-3)$.\n\n2. نضرب المركبة الأولى في ثلاثة والثانية في اثنين.\n\n$(3\\times3,2\\times(-3))=(9,-6)$\n\n$(9,-6)$\n\nثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.\n\nيبقي القياس بخانات الشبكة.",
+      "flat_en": "Compute the coordinate differences in grid units.\n\n$d=(3\\Delta x,2\\Delta y)$\n\n1. The grid change is $(4-1,2-5)=(3,-3)$.\n\n2. Multiply the first component by three and the second by two.\n\n$(3\\times3,2\\times(-3))=(9,-6)$\n\n$(9,-6)$\n\nThree grid units east and nine metres east represent the same horizontal displacement.\n\nLeaves the result in grid units.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+            "En": "Compute the coordinate differences in grid units."
+          },
+          {
+            "Ar": "استخدم مقياس كل محور على حدة.",
+            "En": "Use each axis's own scale."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+            "En": "Compute the coordinate differences in grid units."
+          },
+          "FormulaLatex": "d=(3\\Delta x,2\\Delta y)",
+          "Steps": [
+            {
+              "Ar": "التغير على الشبكة $(4-1,2-5)=(3,-3)$.",
+              "En": "The grid change is $(4-1,2-5)=(3,-3)$."
+            },
+            {
+              "Ar": "نضرب المركبة الأولى في ثلاثة والثانية في اثنين.",
+              "En": "Multiply the first component by three and the second by two."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$(3\\times3,2\\times(-3))=(9,-6)$",
+            "En": "$(3\\times3,2\\times(-3))=(9,-6)$"
+          },
+          "Result": {
+            "Ar": "$(9,-6)$",
+            "En": "$(9,-6)$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "ثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.",
+            "En": "Three grid units east and nine metres east represent the same horizontal displacement."
+          },
+          "CommonError": {
+            "Ar": "يبقي القياس بخانات الشبكة.",
+            "En": "Leaves the result in grid units."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-scale-time-speed",
+      "family": "scale-time-speed",
+      "skill_key": "magnitude",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 339,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 339,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "سرعة من تتبع موقعين",
+          "En": "Speed from two tracked positions"
+        },
+        "Question": {
+          "Ar": "يتحرك جسم بخط مستقيم بسرعة متجهة ثابتة. عند الثانية $2$ كان موضعه $(1,-1)$ م، وعند الثانية $6$ صار $(13,4)$ م. ما مقدار سرعته بالمتر في الثانية؟",
+          "En": "An object moves with constant velocity. Its position at second $2$ is $(1,-1)$ m and at second $6$ is $(13,4)$ m. What is its speed in metres per second?"
+        },
+        "Options": [
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "LatexCode": "3.25",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "LatexCode": "4.25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب طول الإزاحة بين الرصدين.",
+            "En": "Find the displacement length between observations."
+          },
+          {
+            "Ar": "استخدم الزمن المنقضي بينهما.",
+            "En": "Use elapsed time between them."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب طول الإزاحة بين الرصدين.",
+            "En": "Find the displacement length between observations."
+          },
+          "FormulaLatex": "s=\\|B-A\\|/(t_2-t_1)",
+          "Steps": [
+            {
+              "Ar": "الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.",
+              "En": "The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m."
+            },
+            {
+              "Ar": "الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.",
+              "En": "Four seconds elapsed, so divide the length by four."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$13/4=3.25$",
+            "En": "$13/4=3.25$"
+          },
+          "Result": {
+            "Ar": "$3.25$",
+            "En": "$3.25$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.",
+            "En": "Velocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$."
+          },
+          "CommonError": {
+            "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+            "En": "Counts both timestamps as full seconds and divides by five."
+          }
+        }
+      },
+      "flat_ar": "احسب طول الإزاحة بين الرصدين.\n\n$s=\\|B-A\\|/(t_2-t_1)$\n\n1. الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.\n\n2. الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.\n\n$13/4=3.25$\n\n$3.25$\n\nمركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.\n\nيقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+      "flat_en": "Find the displacement length between observations.\n\n$s=\\|B-A\\|/(t_2-t_1)$\n\n1. The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m.\n\n2. Four seconds elapsed, so divide the length by four.\n\n$13/4=3.25$\n\n$3.25$\n\nVelocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$.\n\nCounts both timestamps as full seconds and divides by five.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب طول الإزاحة بين الرصدين.",
+            "En": "Find the displacement length between observations."
+          },
+          {
+            "Ar": "استخدم الزمن المنقضي بينهما.",
+            "En": "Use elapsed time between them."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب طول الإزاحة بين الرصدين.",
+            "En": "Find the displacement length between observations."
+          },
+          "FormulaLatex": "s=\\|B-A\\|/(t_2-t_1)",
+          "Steps": [
+            {
+              "Ar": "الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.",
+              "En": "The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m."
+            },
+            {
+              "Ar": "الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.",
+              "En": "Four seconds elapsed, so divide the length by four."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$13/4=3.25$",
+            "En": "$13/4=3.25$"
+          },
+          "Result": {
+            "Ar": "$3.25$",
+            "En": "$3.25$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.",
+            "En": "Velocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$."
+          },
+          "CommonError": {
+            "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+            "En": "Counts both timestamps as full seconds and divides by five."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "family": "basis-decomposition",
+      "skill_key": "vector-components",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 340,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 340,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "تفكيك متجه على اتجاهين",
+          "En": "Resolving along two directions"
+        },
+        "Question": {
+          "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+          "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب معادلة لكل مركبة.",
+            "En": "Write one equation per component."
+          },
+          {
+            "Ar": "اطرح معادلة المركبة الرأسية من معادلة الأفقية.",
+            "En": "Subtract the vertical-component equation from the horizontal one."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب معادلة لكل مركبة.",
+            "En": "Write one equation per component."
+          },
+          "FormulaLatex": "(a+b,a-b)=(8,2)",
+          "Steps": [
+            {
+              "Ar": "المعادلتان هما $a+b=8$ و$a-b=2$.",
+              "En": "The equations are $a+b=8$ and $a-b=2$."
+            },
+            {
+              "Ar": "بطرح الثانية من الأولى نحصل على $2b=6$.",
+              "En": "Subtracting the second from the first gives $2b=6$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$b=6/2=3$",
+            "En": "$b=6/2=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "نعوّض $5u+3v=(5,5)+(3,-3)=(8,2)$.",
+            "En": "Substitute $5u+3v=(5,5)+(3,-3)=(8,2)$."
+          },
+          "CommonError": {
+            "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+            "En": "Reverses one side of the subtraction only."
+          }
+        }
+      },
+      "flat_ar": "اكتب معادلة لكل مركبة.\n\n$(a+b,a-b)=(8,2)$\n\n1. المعادلتان هما $a+b=8$ و$a-b=2$.\n\n2. بطرح الثانية من الأولى نحصل على $2b=6$.\n\n$b=6/2=3$\n\n$3$\n\nنعوّض $5u+3v=(5,5)+(3,-3)=(8,2)$.\n\nيعكس ترتيب الطرح دون عكس الطرف الآخر.",
+      "flat_en": "Write one equation per component.\n\n$(a+b,a-b)=(8,2)$\n\n1. The equations are $a+b=8$ and $a-b=2$.\n\n2. Subtracting the second from the first gives $2b=6$.\n\n$b=6/2=3$\n\n$3$\n\nSubstitute $5u+3v=(5,5)+(3,-3)=(8,2)$.\n\nReverses one side of the subtraction only.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب معادلة لكل مركبة.",
+            "En": "Write one equation per component."
+          },
+          {
+            "Ar": "اطرح معادلة المركبة الرأسية من معادلة الأفقية.",
+            "En": "Subtract the vertical-component equation from the horizontal one."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب معادلة لكل مركبة.",
+            "En": "Write one equation per component."
+          },
+          "FormulaLatex": "(a+b,a-b)=(8,2)",
+          "Steps": [
+            {
+              "Ar": "المعادلتان هما $a+b=8$ و$a-b=2$.",
+              "En": "The equations are $a+b=8$ and $a-b=2$."
+            },
+            {
+              "Ar": "بطرح الثانية من الأولى نحصل على $2b=6$.",
+              "En": "Subtracting the second from the first gives $2b=6$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$b=6/2=3$",
+            "En": "$b=6/2=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "نعوّض $5u+3v=(5,5)+(3,-3)=(8,2)$.",
+            "En": "Substitute $5u+3v=(5,5)+(3,-3)=(8,2)$."
+          },
+          "CommonError": {
+            "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+            "En": "Reverses one side of the subtraction only."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-magnitude-two-reflections",
+      "family": "magnitude-two-reflections",
+      "skill_key": "magnitude",
+      "track_code": "grade-10",
+      "track": 10,
+      "stage": 3,
+      "category": 87,
+      "skill": 339,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 87,
+        "PrimarySkillId": 339,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          10
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مقدار التغير بعد انعكاس",
+          "En": "Magnitude of change after reflection"
+        },
+        "Question": {
+          "Ar": "متجه سرعة قبل ارتداد جسم عن جدار رأسي هو $(7,-2)$، وبعده $(-7,-2)$ بالمتر في الثانية. ما مقدار التغير في متجه السرعة؟",
+          "En": "Before bouncing off a vertical wall, an object's velocity is $(7,-2)$ m/s. Afterwards it is $(-7,-2)$ m/s. What is the magnitude of the change in velocity?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح مقداري السرعتين بدلاً من طرح المتجهين.",
+              "En": "Subtracts speeds instead of velocity vectors."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مقدار المركبة الأفقية الأولية فقط.",
+              "En": "Gives only the initial horizontal component magnitude."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+              "En": "Gives a signed component rather than a magnitude."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+            "En": "Calculate the change vector before its magnitude."
+          },
+          {
+            "Ar": "المركبة التي لم تتغير تساهم بصفر في الفرق.",
+            "En": "An unchanged component contributes zero to the difference."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+            "En": "Calculate the change vector before its magnitude."
+          },
+          "FormulaLatex": "\\Delta v=v_f-v_i",
+          "Steps": [
+            {
+              "Ar": "المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.",
+              "En": "The horizontal change is $-7-7=-14$ and the vertical change is zero."
+            },
+            {
+              "Ar": "مقدار المتجه $(-14,0)$ موجب.",
+              "En": "The magnitude of $(-14,0)$ is positive."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\sqrt{(-14)^2+0^2}=14$",
+            "En": "$\\sqrt{(-14)^2+0^2}=14$"
+          },
+          "Result": {
+            "Ar": "$14$",
+            "En": "$14$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "السرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.",
+            "En": "Speed is unchanged, but the horizontal reversal changes that component by twice its original magnitude."
+          },
+          "CommonError": {
+            "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+            "En": "Gives a signed component rather than a magnitude."
+          }
+        }
+      },
+      "flat_ar": "احسب متجه التغير قبل أخذ مقداره.\n\n$\\Delta v=v_f-v_i$\n\n1. المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.\n\n2. مقدار المتجه $(-14,0)$ موجب.\n\n$\\sqrt{(-14)^2+0^2}=14$\n\n$14$\n\nالسرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.\n\nيعطي مركبة موقعة بدلاً من مقدار.",
+      "flat_en": "Calculate the change vector before its magnitude.\n\n$\\Delta v=v_f-v_i$\n\n1. The horizontal change is $-7-7=-14$ and the vertical change is zero.\n\n2. The magnitude of $(-14,0)$ is positive.\n\n$\\sqrt{(-14)^2+0^2}=14$\n\n$14$\n\nSpeed is unchanged, but the horizontal reversal changes that component by twice its original magnitude.\n\nGives a signed component rather than a magnitude.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+            "En": "Calculate the change vector before its magnitude."
+          },
+          {
+            "Ar": "المركبة التي لم تتغير تساهم بصفر في الفرق.",
+            "En": "An unchanged component contributes zero to the difference."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+            "En": "Calculate the change vector before its magnitude."
+          },
+          "FormulaLatex": "\\Delta v=v_f-v_i",
+          "Steps": [
+            {
+              "Ar": "المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.",
+              "En": "The horizontal change is $-7-7=-14$ and the vertical change is zero."
+            },
+            {
+              "Ar": "مقدار المتجه $(-14,0)$ موجب.",
+              "En": "The magnitude of $(-14,0)$ is positive."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\sqrt{(-14)^2+0^2}=14$",
+            "En": "$\\sqrt{(-14)^2+0^2}=14$"
+          },
+          "Result": {
+            "Ar": "$14$",
+            "En": "$14$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "السرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.",
+            "En": "Speed is unchanged, but the horizontal reversal changes that component by twice its original magnitude."
+          },
+          "CommonError": {
+            "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+            "En": "Gives a signed component rather than a magnitude."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح مقداري السرعتين بدلاً من طرح المتجهين.",
+              "En": "Subtracts speeds instead of velocity vectors."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مقدار المركبة الأفقية الأولية فقط.",
+              "En": "Gives only the initial horizontal component magnitude."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+              "En": "Gives a signed component rather than a magnitude."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "problemId": 1663,
+      "sourceRowMd5": "3399fe06757d24048a079c0ec41aa20e",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "(3,-6)",
+          "correct": false,
+          "id": 6641
+        },
+        {
+          "code": "(-3,4)",
+          "correct": false,
+          "id": 6642
+        },
+        {
+          "code": "(-3,6)",
+          "correct": true,
+          "id": 6643
+        },
+        {
+          "code": "(1,4)",
+          "correct": false,
+          "id": 6644
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "QuestionTextEn": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "after": {
+        "QuestionTextAr": "تبدأ الإزاحة عند $A=(2,-1)$ وتنتهي عند $B=(-1,5)$. ما مركبتا المتجه $\\overrightarrow{AB}$؟",
+        "QuestionTextEn": "A displacement starts at $A=(2,-1)$ and ends at $B=(-1,5)$. What are the components of $\\overrightarrow{AB}$?"
+      },
+      "review": "Stem-only proposal. Preserve all original options, IDs and keys."
+    }
+  ],
+  "review": {
+    "category": 87,
+    "linkedPublished": 11,
+    "linkedSkills": [
+      340,
+      339
+    ],
+    "answerKeys": [
+      "(3,-4)",
+      "(-3,-4)",
+      "2/5",
+      "(7,7)",
+      "7",
+      "(9,-6)",
+      "3.25",
+      "3",
+      "14"
+    ],
+    "checks": "Nine mathematical checks and exact bilingual stem screening vs live categories and targeted open drafts. Not a final cross-branch semantic review."
+  }
+}
