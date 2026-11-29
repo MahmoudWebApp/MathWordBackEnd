@@ -196,8 +196,13 @@ public static class ProblemDocumentExporter
         // Plain Arabic option text is shaped by the document text engine.
         if(!tex.Contains('\\') && Regex.IsMatch(tex,@"[\u0600-\u06FF]"))return new Part(tex);
         if(Underbrace(tex) is Part annotated)return annotated;
-        if(SimpleNotation(tex) is string notation)return new Part(Ltr(notation));
-        using var source=RenderMathBitmap(tex);
+        // The bundled Arabic font does not cover ceiling glyphs. Typeset
+        // balanced ceiling delimiters as math artwork, not as plain text.
+        if(SimpleNotation(tex) is string notation && !notation.Contains('⌈') && !notation.Contains('⌉'))
+            return new Part(Ltr(notation));
+        var renderTex=Regex.Replace(tex,@"(?<!\\left)\\lceil(?![A-Za-z])",@"\left\lceil ",RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
+        renderTex=Regex.Replace(renderTex,@"(?<!\\right)\\rceil(?![A-Za-z])",@"\right\rceil ",RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(250));
+        using var source=RenderMathBitmap(renderTex);
         // Keep black formulas legible even in viewers with dark mode.
         using var opaque=new SKBitmap(source.Width,source.Height);
         using(var canvas=new SKCanvas(opaque)){canvas.Clear(SKColors.White);canvas.DrawBitmap(source,0,0);}
