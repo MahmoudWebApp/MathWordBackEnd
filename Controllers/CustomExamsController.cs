@@ -32,7 +32,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     }
     private bool Enabled=>config.GetValue<bool>("CustomExams:Enabled");
     private Task<AppUser?> Owner(CancellationToken ct)=>db.Users.AsNoTracking().SingleOrDefaultAsync(u=>u.Id==Uid&&u.IsActive&&u.Role=="Student",ct);
-    private Task<CustomExam?> Find(Guid id,CancellationToken ct)=>db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.Id==id&&e.UserId==Uid,ct);
+    private Task<CustomExam?> Find(Guid id,CancellationToken ct)=>db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.Id==id&&e.UserId==Uid&&e.DeletedAtUtc==null,ct);
     private async Task Lock(CancellationToken ct)=>await db.Database.SqlQuery<int>($"SELECT 1 AS \"Value\" FROM pg_advisory_xact_lock({-987654321},{Uid})").SingleAsync(ct);
     private static ExamSnapshot Snapshot(CustomExam e)
     {
@@ -100,7 +100,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         var owner=await Owner(ct);if(owner==null)return Unauthorized();if(!PremiumEntitlement.IsActive(owner))return StatusCode(403,new{Message="PremiumRequired"});
         var t=await tracks.ActiveAsync(owner.CurrentStageId,owner.CurrentTrackId,ct);if(t==null)return Conflict(new{Message="LearningTrackRequired"});
         var replay=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.StartRequestId==input.RequestId,ct);
-        if(replay!=null){if(replay.TrackId!=t.Id||replay.CategoryId!=input.CategoryId||replay.Total!=input.Count||Snapshot(replay).DifficultyLevel!=input.DifficultyLevel)return Conflict(new{Message="ExamRequestConflict"});return Ok(View(replay));}
+        if(replay!=null){if(replay.DeletedAtUtc!=null)return Conflict(new{Message="ExamDeleted"});if(replay.TrackId!=t.Id||replay.CategoryId!=input.CategoryId||replay.Total!=input.Count||Snapshot(replay).DifficultyLevel!=input.DifficultyLevel)return Conflict(new{Message="ExamRequestConflict"});return Ok(View(replay));}
         var active=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.FinishedAtUtc==null&&e.AbandonedAtUtc==null,ct);
         if(active!=null)return Conflict(new{Message="ActiveExamExists",ExamId=active.Id});
         var allowed=await access.GetAllowedCategoryIdsAsync(User,ct)??new List<int>();
@@ -123,7 +123,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     {
         if(!Enabled)return NotFound();if(await Owner(ct)==null)return Unauthorized();
         if(page<1||page>10000||pageSize is <1 or >50)return BadRequest();
-        var mine=db.Set<CustomExam>().AsNoTracking().Where(e=>e.UserId==Uid);
+        var mine=db.Set<CustomExam>().AsNoTracking().Where(e=>e.UserId==Uid&&e.DeletedAtUtc==null);
         var query=certificatesOnly?mine.Where(e=>e.VerificationCode!=null):mine;
         var ordered=query.OrderByDescending(e=>e.CreatedAtUtc).ThenBy(e=>e.Id);
         var selection=pageSize.HasValue?ordered.Skip((page-1)*pageSize.Value).Take(pageSize.Value):ordered.Take(100);
@@ -172,6 +172,23 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         if(!Enabled)return NotFound();await using var tx=await db.Database.BeginTransactionAsync(ct);await Lock(ct);
         if(await Owner(ct)==null)return Unauthorized();var e=await Find(id,ct);if(e==null)return NotFound();if(e.FinishedAtUtc.HasValue)return Conflict(new{Message="ExamClosed"});e.AbandonedAtUtc??=Now();await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(new{e.Id,e.AbandonedAtUtc});
     }
+    // Soft removal preserves the original grading record and start-request
+    // idempotency while hiding the exam and invalidating its public certificate.
+    // Only the owner may remove a closed exam; no effect on learning rewards.
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id,CancellationToken ct)
+    {
+        if(!Enabled)return NotFound();
+        await using var tx=await db.Database.BeginTransactionAsync(ct);await Lock(ct);
+        if(await Owner(ct)==null)return Unauthorized();
+        var e=await db.Set<CustomExam>().SingleOrDefaultAsync(x=>x.Id==id&&x.UserId==Uid,ct);
+        if(e==null)return NotFound();
+        if(e.DeletedAtUtc.HasValue)return NoContent();
+        if(!e.FinishedAtUtc.HasValue&&!e.AbandonedAtUtc.HasValue)return Conflict(new{Message="ExamActive"});
+        e.DeletedAtUtc=Now();
+        await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);
+        return NoContent();
+    }
     [HttpGet("{id:guid}/certificate")]
     public async Task<IActionResult> Certificate(Guid id,[FromQuery]string lang="ar",CancellationToken ct=default)
     {
@@ -183,7 +200,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     [HttpGet("/api/exam-certificates/verify/{code}")]
     public async Task<IActionResult> Verify(string code,CancellationToken ct)
     {
-        if(!Enabled||code.Length!=32||code.Any(c=>!Uri.IsHexDigit(c)))return NotFound();var e=await db.Set<CustomExam>().AsNoTracking().SingleOrDefaultAsync(e=>e.VerificationCode==code.ToLowerInvariant(),ct);if(e==null)return NotFound();
+        if(!Enabled||code.Length!=32||code.Any(c=>!Uri.IsHexDigit(c)))return NotFound();var e=await db.Set<CustomExam>().AsNoTracking().SingleOrDefaultAsync(e=>e.VerificationCode==code.ToLowerInvariant()&&e.DeletedAtUtc==null,ct);if(e==null)return NotFound();
         return Ok(new{Valid=true,e.TitleAr,e.TitleEn,e.Score,e.Total,e.PassPercent,e.FinishedAtUtc,e.PolicyVersion});
     }
 }

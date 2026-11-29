@@ -26,7 +26,8 @@ def call(method, route, payload=None, token=None):
     try:
         with urllib.request.urlopen(req, timeout=20) as response:
             status = response.status
-            return status, json.loads(response.read())
+            raw = response.read()
+            return status, {} if status == 204 and not raw else json.loads(raw)
     except urllib.error.HTTPError as error:
         status = error.code
         raw = error.read()
