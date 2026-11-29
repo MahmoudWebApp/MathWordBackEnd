@@ -276,7 +276,7 @@ public static class PremiumAnalyticsPdfExporter
         })).GeneratePdf();
     }
 
-    public static byte[] CreateExamCertificate(MathWorldAPI.Models.CustomExam exam,bool ar)
+    public static byte[] CreateExamCertificate(MathWorldAPI.Models.CustomExam exam,bool ar,string? publicOrigin=null)
     {
         var metrics=new (string Label,string Value)[]{
             (ar?"النتيجة":"Score",$"{exam.Score} / {exam.Total}"),
@@ -285,10 +285,10 @@ public static class PremiumAnalyticsPdfExporter
         };
         return CertificateDocument(ar,ar?"شهادة اجتياز امتحان":"Exam achievement certificate",
             exam.CertificateStudentName??"",ar?exam.TitleAr:exam.TitleEn,exam.StageId,
-            metrics,exam.VerificationCode??"");
+            metrics,exam.VerificationCode??"",true,publicOrigin);
     }
 
-    public static byte[] CreateCertificate(MathWorldAPI.Models.LearningCertificate certificate,bool ar)
+    public static byte[] CreateCertificate(MathWorldAPI.Models.LearningCertificate certificate,bool ar,string? publicOrigin=null)
     {
         var metrics=new (string Label,string Value)[]{
             (ar?"المسائل المكتملة":"Completed problems",certificate.TotalProblems.ToString(CultureInfo.InvariantCulture)),
@@ -297,7 +297,7 @@ public static class PremiumAnalyticsPdfExporter
         };
         return CertificateDocument(ar,ar?"شهادة إكمال وإتقان":"Certificate of completion and mastery",
             certificate.StudentName,ar?certificate.TitleAr:certificate.TitleEn,certificate.StageId,
-            metrics,certificate.VerificationCode);
+            metrics,certificate.VerificationCode,false,publicOrigin);
     }
 
     // Decorative elements are independent of the learner's data. All actual
@@ -385,14 +385,28 @@ public static class PremiumAnalyticsPdfExporter
         using var img=SKImage.FromBitmap(bitmap);using var png=img.Encode(SKEncodedImageFormat.Png,100);return png.ToArray();
     }
 
+    // Never derive a verification link from the inbound Host header.
+    public static string? CertificateVerificationUrl(string code,bool exam,string? publicOrigin=null)
+    {
+        if(code.Length!=32||code.Any(c=>!Uri.IsHexDigit(c)))return null;
+        var origin=string.IsNullOrWhiteSpace(publicOrigin)?"https://mathwordbackend.onrender.com":publicOrigin;
+        if(!Uri.TryCreate(origin,UriKind.Absolute,out var uri)||uri.Scheme!="https"||
+            uri.AbsolutePath!="/"||uri.Query.Length!=0||uri.Fragment.Length!=0||uri.UserInfo.Length!=0)
+            throw new InvalidOperationException("Invalid certificate verification origin");
+        return uri.GetLeftPart(UriPartial.Authority)+
+            (exam?"/api/exam-certificates/verify/":"/api/certificates/verify/")+code.ToLowerInvariant();
+    }
+
     private static byte[] CertificateDocument(bool ar,string title,string student,string scope,int stageId,
-        (string Label,string Value)[] metrics,string code)
+        (string Label,string Value)[] metrics,string code,bool exam,string? publicOrigin)
     {
         _=Initialized.Value;
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
         var seal=CertificateSeal(logo);var artwork=CertificateArtwork();
+        var verificationUrl=CertificateVerificationUrl(code,exam,publicOrigin);
+        var qr=verificationUrl is null?null:QRCoder.PngByteQRCodeHelper.GetQRCode(verificationUrl,QRCoder.QRCodeGenerator.ECCLevel.Q,8);
         var accent=stageId switch {1=>"#087E99",2=>"#C05B18",3=>"#21785F",4=>"#7937C3",_=>"#5C24FF"};
         const string royal="#3B0A74",gold="#B78022";
         return Document.Create(doc=>doc.Page(page=>{
@@ -430,6 +444,7 @@ public static class PremiumAnalyticsPdfExporter
                 col.Item().PaddingTop(4).Row(row=>{
                     row.Spacing(10);
                     row.RelativeItem().AlignMiddle().Column(c=>{
+                        if(qr!=null)c.Item().AlignCenter().Width(74).Height(74).Image(qr).FitArea();
                         c.Item().Text(ar?"رمز التحقق":"Verification code").FontSize(10).SemiBold().FontColor(royal);
                         c.Item().ContentFromLeftToRight().Text(code).FontSize(9);
                     });
