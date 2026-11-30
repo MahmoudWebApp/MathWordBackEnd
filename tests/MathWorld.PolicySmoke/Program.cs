@@ -604,7 +604,11 @@ var workbookReport = new StudentPremiumAnalyticsController.StudentAnalyticsRepor
         new StudentPremiumAnalyticsController.CategoryStatistics(
             1, 1, "المرحلة الأولى", "Stage one",
             "=1+2", "Arithmetic", 1, 1, 0, 2, 1, 1, 1, 10, 42)
-    });
+            { TotalProblems = 20, MasteredProblems = 1 }
+    }) { TotalProblems = 20 };
+Assert(workbookReport.TotalProblems == workbookReport.Categories.Sum(c => c.TotalProblems) &&
+       workbookReport.SolvedProblems <= workbookReport.TotalProblems,
+    "Synthetic export must have a meaningful denominator matching the category totals.");
 var xlsx = PremiumAnalyticsXlsxExporter.Create(workbookReport, true);
 var sampleWorkbookPath = Environment.GetEnvironmentVariable("MATHWORLD_XLSX_SAMPLE_PATH");
 if (!string.IsNullOrWhiteSpace(sampleWorkbookPath))
@@ -656,6 +660,8 @@ using (var reopened = new ClosedXML.Excel.XLWorkbook(new MemoryStream(xlsx)))
     Assert(sheet.Cell("K14").GetDouble() == 42 &&
            sheet.Cell("D14").GetDouble() == 1,
         "Real report totals must remain numeric and accurately typed.");
+    Assert(sheet.Cell("A16").GetString().Contains("1 / 20"),
+        "Export must retain the actual solved-to-total ratio.");
     Assert(sheet.Cell("B1").GetString().Contains("MathSuper") &&
            sheet.Cell("A6").GetDouble() == 1,
         "Visible report header and metric cards should contain real data.");
