@@ -534,6 +534,7 @@ namespace MathWorldAPI.Migrations
                         .IsRequired()
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)");
+                    b.Property<bool>("IsTestCode").HasColumnType("boolean");
                     b.Property<int>("PremiumDays").HasColumnType("integer");
                     b.Property<int>("CreatedByAdminId").HasColumnType("integer");
                     b.Property<DateTime>("CreatedAtUtc").HasColumnType("timestamp with time zone");
