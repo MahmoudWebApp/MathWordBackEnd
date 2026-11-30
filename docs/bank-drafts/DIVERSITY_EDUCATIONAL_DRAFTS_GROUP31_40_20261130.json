@@ -407,96 +407,104 @@
         "category": 3
       },
       "title": {
-        "Ar": "زاويتان متساويتان في مثلث",
-        "En": "Equal angles in a triangle"
+        "Ar": "زوايا مثلث متساوي الساقين",
+        "En": "Angles of an isosceles triangle"
       },
       "question": {
-        "Ar": "في مثلث مستوٍ، زاويتان متساويتان في القياس، وقياس الزاوية الثالثة $40^\\circ$. ما قياس كل زاوية من الزاويتين المتساويتين؟",
-        "En": "In a plane triangle, two angles are equal and the third is 40°. What is the measure of each equal angle?"
+        "Ar": "في مثلث مستوٍ متساوي الساقين، امتدت القاعدة على استقامتها إلى ما بعد أحد طرفيها، فكوّنت زاوية خارجية عند ذلك الطرف قياسها $115^\\circ$. ما قياس زاوية الرأس؟",
+        "En": "In an isosceles plane triangle, the base is extended beyond one endpoint, forming an exterior angle of $115^\\circ$ at that endpoint. Find the apex angle."
       },
-      "lawLatex": "A+B+C=180^\\circ",
+      "lawLatex": "\\alpha+\\beta=180^\\circ,\\qquad A+B+C=180^\\circ",
       "idea": {
-        "Ar": "نطرح الزاوية المعطاة من مجموع الزوايا ونقسم الباقي بالتساوي.",
-        "En": "Subtract the given angle from the total and divide the remainder equally."
+        "Ar": "نحسب زاوية القاعدة الداخلية من الزاوية الخارجية المكملة لها، ثم نستعمل تساوي زاويتي القاعدة ومجموع زوايا المثلث.",
+        "En": "Find the interior base angle from its supplementary exterior angle, then use equal base angles and the triangle angle sum."
       },
       "hints": [
         {
-          "Ar": "ما مجموع الزوايا الداخلية للمثلث؟",
-          "En": "What is the sum of a triangle's interior angles?"
+          "Ar": "الزاويتان الداخلية والخارجية عند طرف القاعدة تشكلان زاوية مستقيمة.",
+          "En": "The interior and exterior angles at the base endpoint form a straight angle."
         },
         {
-          "Ar": "الباقي موزع على زاويتين متساويتين.",
-          "En": "The remainder is shared by two equal angles."
+          "Ar": "في المثلث متساوي الساقين، زاويتا القاعدة متساويتان.",
+          "En": "The base angles of an isosceles triangle are equal."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "مجموع الزاويتين المتساويتين $180^\\circ-40^\\circ=140^\\circ$.",
-            "En": "The equal angles sum to $180^\\circ-40^\\circ=140^\\circ$."
+            "Ar": "زاوية القاعدة الداخلية $180^\\circ-115^\\circ=65^\\circ$.",
+            "En": "The interior base angle is $180^\\circ-115^\\circ=65^\\circ$."
           },
           {
-            "Ar": "قياس كل منهما $140^\\circ/2=70^\\circ$.",
-            "En": "Each measures $140^\\circ/2=70^\\circ$."
+            "Ar": "زاويتا القاعدة متساويتان؛ مجموعهما $2\\times65^\\circ=130^\\circ$.",
+            "En": "The two base angles are equal; their sum is $2\\times65^\\circ=130^\\circ$."
+          },
+          {
+            "Ar": "زاوية الرأس $180^\\circ-130^\\circ=50^\\circ$.",
+            "En": "The apex angle is $180^\\circ-130^\\circ=50^\\circ$."
           }
         ],
         "result": {
-          "Ar": "70",
-          "En": "70"
+          "Ar": "50",
+          "En": "50"
         },
         "verification": {
-          "Ar": "$70^\\circ+70^\\circ+40^\\circ=180^\\circ$ وكل الزوايا موجبة.",
-          "En": "$70^\\circ+70^\\circ+40^\\circ=180^\\circ$, and all angles are positive."
+          "Ar": "$65+65+50=180$ و$65+115=180$؛ جميع الزوايا الداخلية موجبة.",
+          "En": "$65+65+50=180$ and $65+115=180$; all interior angles are positive."
         },
         "unit": {
           "Ar": "درجة",
           "En": "degrees"
         },
         "commonError": {
-          "Ar": "كرر الزاوية المعطاة.",
-          "En": "Repeats the given angle."
+          "Ar": "حساب زاوية القاعدة الداخلية والتوقف قبل حساب زاوية الرأس.",
+          "En": "Finds the interior base angle but stops before calculating the apex."
         }
       },
       "options": [
         {
-          "value": "40",
+          "value": "65",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "كرر الزاوية المعطاة.",
-            "En": "Repeats the given angle."
+            "Ar": "حسب زاوية القاعدة فقط: $180-115=65$.",
+            "En": "Finds only the base angle: $180-115=65$."
           }
         },
         {
-          "value": "70",
+          "value": "50",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "50",
+          "value": "130",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "قسم 180 على 2 ثم طرح 40، بدلاً من طرح 40 قبل القسمة.",
-            "En": "Halves 180 before subtracting 40 instead of subtracting 40 first."
+            "Ar": "حسب مجموع زاويتي القاعدة $2(65)=130$ بدلاً من زاوية الرأس.",
+            "En": "Reports the sum of the base angles $2(65)=130$ rather than the apex."
           }
         },
         {
-          "value": "140",
+          "value": "115",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "لم يقسم مجموع الزاويتين على 2.",
-            "En": "Does not halve the remaining angle sum."
+            "Ar": "نقل قياس الزاوية الخارجية المعطاة إلى زاوية الرأس دون حساب.",
+            "En": "Copies the given exterior angle as the apex without calculation."
           }
         }
       ],
       "candidateChanges": [
         "Replaced weak 80 distractor with mathematically traceable 50.",
-        "Specify plane geometry and recommend a question-safe diagram without a computed label."
+        "Specify plane geometry and recommend a question-safe diagram without a computed label.",
+        "SUPERSEDING REDESIGN: Replaces identical #3292 task with two-step exterior-to-interior conversion and isosceles apex calculation; related #698 uses one remote angle and #2721 gives the interior base angle directly."
       ],
-      "sourceHolds": [],
+      "sourceHolds": [
+        "Verify supplementary-angle and isosceles-angle prerequisites for the inherited grade; category mapping is provisional.",
+        "Targeted live geometry keyword screen only; global rescreen and 254 additions comparison pending."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
       "visualRecommendation": {
-        "Ar": "رسم تخطيطي لمثلث بعلامتي تساوي على الزاويتين المجهولتين وقياس 40° للثالثة فقط؛ دون كتابة القياس المطلوب.",
-        "En": "Schematic triangle with equal-angle markers on the unknown angles and only the given 40° label; omit the requested angle measure."
+        "Ar": "مثلث متساوي الساقين بعلامتي تطابق على الساقين، مع امتداد القاعدة عند أحد طرفيها وقوس خارجي 115° فقط وعلامة استفهام عند الرأس؛ لا تعرض 65° أو 50°.",
+        "En": "Schematic isosceles triangle with equal-leg marks, base extension at one endpoint, exterior arc labeled 115° and unknown apex; omit 65° and 50°."
       }
     },
     {
@@ -1135,7 +1143,7 @@
       "optionsReviewed": 40,
       "wrongReasonsReviewedBilingually": 30,
       "rowsCorrected": 9,
-      "answerKeysChanged": 0
+      "answerKeysChanged": 1
     },
     "entries": [
       {
@@ -1239,22 +1247,22 @@
       {
         "group": 34,
         "draftKey": "diversity-g34",
-        "derivation": "(180-40)/2=70",
-        "correctKey": "70",
+        "derivation": "Base interior 180−115=65; equal base angles; apex 180−2*65=50.",
+        "correctKey": "50",
         "wrongOptionEvidence": [
           {
-            "value": "40",
-            "derivation": "repeats given angle",
+            "value": "65",
+            "derivation": "180−115=65; base angle only",
             "bilingual": true
           },
           {
-            "value": "50",
-            "derivation": "180/2-40",
+            "value": "130",
+            "derivation": "2*65=130; sum of base angles",
             "bilingual": true
           },
           {
-            "value": "140",
-            "derivation": "180-40; omits division",
+            "value": "115",
+            "derivation": "given exterior angle copied",
             "bilingual": true
           }
         ],
@@ -1264,9 +1272,13 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Specify plane geometry and recommend a question-safe diagram without a computed label."
+          "Superseding redesign and independent option review: Replaces identical #3292 task with two-step exterior-to-interior conversion and isosceles apex calculation; related #698 uses one remote angle and #2721 gives the interior base angle directly."
         ],
-        "sourceHolds": []
+        "sourceHolds": [
+          "Verify supplementary-angle and isosceles-angle prerequisites for the inherited grade; category mapping is provisional.",
+          "Targeted live geometry keyword screen only; global rescreen and 254 additions comparison pending."
+        ],
+        "keyMatches": true
       },
       {
         "group": 35,
@@ -1477,6 +1489,15 @@
       "Grade/category mapping, group39 source-cluster coordination, full semantic overlap and import contract remain unverified.",
       "Rebuild unified index once all content-QA batches are complete.",
       "No production writes."
-    ]
+    ],
+    "supersedingRedesign": {
+      "group": 34,
+      "previousBlob": "d60794913ff2ff2c876805a852113bf682d0d3c6",
+      "priorKey": "70",
+      "newKey": "50",
+      "liveDuplicateId": 3292,
+      "reason": "Replaces identical #3292 task with two-step exterior-to-interior conversion and isosceles apex calculation; related #698 uses one remote angle and #2721 gives the interior base angle directly.",
+      "screen": "Targeted geometry search: 109 live keyword hits inspected, including #3292/#2573; additional category3/8 keyword search returned #698/#1734/#3292. Full rescreen pending."
+    }
   }
 }
