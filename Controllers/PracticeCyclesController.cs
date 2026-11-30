@@ -32,8 +32,25 @@ public sealed class PracticeCyclesController : ControllerBase
 
     [HttpPost("reset")]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> Reset([FromBody] ResetPracticeRequest? request,
+    public Task<IActionResult> Reset([FromBody] ResetPracticeRequest? request,
         CancellationToken ct)
+    {
+        if (request?.SolvedOnly == true || request?.ProblemId != null)
+            return Task.FromResult<IActionResult>(BadRequest(new { Message = "InvalidPracticeScope" }));
+        return ResetCore(request, ct);
+    }
+
+    [HttpPost("reset-solved")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public Task<IActionResult> ResetSolved([FromBody] ResetPracticeRequest? request, CancellationToken ct)
+    {
+        if (request is null || request.CategoryId.HasValue)
+            return Task.FromResult<IActionResult>(BadRequest(new { Message = "InvalidPracticeScope" }));
+        request.SolvedOnly = true;
+        return ResetCore(request, ct);
+    }
+
+    private async Task<IActionResult> ResetCore(ResetPracticeRequest? request, CancellationToken ct)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)
             || userId <= 0) return Unauthorized();
