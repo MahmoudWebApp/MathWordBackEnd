@@ -299,105 +299,107 @@
       },
       "classificationProposal": {
         "skill": {
-          "Ar": "اللوغاريتمات والأسس السالبة",
-          "En": "Logarithms and negative exponents"
+          "Ar": "حل متباينة لوغاريتمية بأساس كسري",
+          "En": "Logarithmic inequality with reciprocal base"
         },
         "difficulty": "medium",
-        "gradeProposal": "Grade 10 or 11 candidate; verify logarithm and negative-exponent prerequisites",
+        "gradeProposal": "Upper-secondary candidate; verify logarithm, monotonicity and inequality prerequisites. Category 86 candidate, not approved.",
         "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
       },
       "title": {
-        "Ar": "لوغاريتم عدد كسري",
-        "En": "Logarithm of a fractional argument"
+        "Ar": "حل متباينة لوغاريتمية",
+        "En": "Solving a logarithmic inequality"
       },
       "question": {
-        "Ar": "ما قيمة $\\log_4\\left(\\frac{1}{16}\\right)$؟",
-        "En": "Evaluate $\\log_4\\left(\\frac{1}{16}\\right)$."
+        "Ar": "ما مجموعة حلول المتباينة $\\log_{\\frac13}(x-2)\\ge -2$ في مجموعة الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $\\log_{\\frac13}(x-2)\\ge -2$?"
       },
-      "lawLatex": "\\log_b x=y\\iff b^y=x,\\quad b>0,\\ b\\ne1,\\ x>0",
+      "lawLatex": "\\log_b u\\ge c\\iff 0<u\\le b^c\\quad(0<b<1)",
       "idea": {
-        "Ar": "نحوّل المعادلة اللوغاريتمية إلى صيغة أسية ونستخدم مقلوب القوة.",
-        "En": "Convert the logarithmic equation to exponential form and use the reciprocal power."
+        "Ar": "نحدد المجال ثم نراعي تناقص اللوغاريتم ذي الأساس الواقع بين صفر وواحد.",
+        "En": "Determine the domain, then use the decreasing behavior of a logarithm with base between zero and one."
       },
       "hints": [
         {
-          "Ar": "اكتب المسألة على صورة معادلة أسية باستعمال تعريف اللوغاريتم.",
-          "En": "Rewrite the problem as an exponential equation using the definition of logarithm."
+          "Ar": "ما شرط تعريف اللوغاريتم بالنسبة إلى مدخله؟",
+          "En": "What condition must the logarithm's argument satisfy?"
         },
         {
-          "Ar": "اكتب $16=4^2$ واستعمل العلاقة $b^{-n}=1/b^n$.",
-          "En": "Write $16=4^2$ and use $b^{-n}=1/b^n$."
+          "Ar": "هل الدالة اللوغاريتمية بهذا الأساس متزايدة أم متناقصة؟",
+          "En": "Is the logarithmic function with this base increasing or decreasing?"
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "لنفرض أن $y=\\log_4(1/16)$، إذن $4^y=1/16$.",
-            "En": "Let $y=\\log_4(1/16)$, so $4^y=1/16$."
+            "Ar": "يجب أن يكون $x-2>0$، أي $x>2$.",
+            "En": "The argument must satisfy $x-2>0$, so $x>2$."
           },
           {
-            "Ar": "$1/16=1/4^2=4^{-2}$.",
-            "En": "$1/16=1/4^2=4^{-2}$."
+            "Ar": "الأساس بين صفر وواحد؛ لذا نعكس اتجاه المتباينة: $x-2\\le(\\frac13)^{-2}=9$.",
+            "En": "The base lies between zero and one, so reverse the inequality: $x-2\\le(\\frac13)^{-2}=9$."
           },
           {
-            "Ar": "إذن $y=-2$.",
-            "En": "Therefore $y=-2$."
+            "Ar": "بالتقاطع مع المجال نحصل على $2<x\\le11$.",
+            "En": "Intersecting with the domain gives $2<x\\le11$."
           }
         ],
         "result": {
-          "Ar": "-2",
-          "En": "-2"
+          "Ar": "(2,11]",
+          "En": "(2,11]"
         },
         "verification": {
-          "Ar": "$4^{-2}=\\frac1{16}$، والأساس أكبر من 1 والمدخل بين 0 و1.",
-          "En": "$4^{-2}=\\frac1{16}$; the base exceeds 1 and the argument lies between 0 and 1."
+          "Ar": "عند $x=11$، $\\log_{1/3}9=-2$ فتتحقق المساواة. عند $x=3$ قيمة اللوغاريتم صفر، وعند $x=2$ لا يكون معرّفاً. ولكل $x>11$ يكون أصغر من $-2$ بالتناقص.",
+          "En": "At $x=11$, $\\log_{1/3}9=-2$, so equality holds. At $x=3$ the logarithm is zero; at $x=2$ it is undefined. For every $x>11$ it is less than $-2$ by monotonicity."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "استخدام الأس الموجب للعدد 16 مع تجاهل أن مدخل اللوغاريتم هو مقلوبه.",
-          "En": "Using the positive exponent for 16 while ignoring that the logarithm's argument is its reciprocal."
+          "Ar": "عدم عكس اتجاه المتباينة للأساس الواقع بين صفر وواحد.",
+          "En": "Failing to reverse the inequality for a base between zero and one."
         }
       },
       "options": [
         {
-          "value": "2",
+          "value": "(2,11)",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "$4^2=16$؛ أهمل المقلوب.",
-            "En": "$4^2=16$: ignores the reciprocal."
+            "Ar": "استبعد 11 كأن المتباينة صارمة، رغم أن المساواة تتحقق عندها.",
+            "En": "Excludes 11 as though the inequality were strict, despite equality there."
           }
         },
         {
-          "value": "-4",
-          "isCorrect": false,
-          "distractorReason": {
-            "Ar": "خلط اللوغاريتم بالقسمة فحسب $16/4=4$، ثم وضع إشارة سالبة لأن المعطى مقلوب 16؛ لكن $4^{-4}=1/256$ لا $1/16$.",
-            "En": "Confuses logarithm with division, computing $16/4=4$ and attaching a minus sign because the argument is a reciprocal; however, $4^{-4}=1/256$, not $1/16$."
-          }
-        },
-        {
-          "value": "\\frac12",
-          "isCorrect": false,
-          "distractorReason": {
-            "Ar": "حسب الأس الموجب 2 ثم أخذ مقلوبه $1/2$ بدلاً من تغيير إشارته.",
-            "En": "Finds positive exponent 2 then takes its reciprocal $1/2$ instead of negating it."
-          }
-        },
-        {
-          "value": "-2",
+          "value": "(2,11]",
           "isCorrect": true,
           "distractorReason": null
+        },
+        {
+          "value": "[2,11]",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ضمّ 2 رغم أن اللوغاريتم عندها غير معرّف لأن مدخله صفر.",
+            "En": "Includes 2 although its logarithm is undefined because the argument is zero."
+          }
+        },
+        {
+          "value": "[11,\\infty)",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أبقى اتجاه المتباينة فاستنتج $x-2\\ge9$، رغم تناقص الدالة.",
+            "En": "Keeps the inequality direction and obtains $x-2\\ge9$, despite the function being decreasing."
+          }
         }
       ],
       "candidateChanges": [
         "Clarified -4 as reporting negative base magnitude; retained prerequisite hold.",
-        "Clarify first hint and derive the -4 misconception with a countercheck."
+        "Clarify first hint and derive the -4 misconception with a countercheck.",
+        "SUPERSEDING REDESIGN: reciprocal-power evaluation duplicated #637 in pedagogical structure; replace with reciprocal-base inequality requiring domain, monotonicity and boundary reasoning. Source IDs retained only for provenance."
       ],
       "sourceHolds": [
-        "Check negative exponent prerequisite for grade mapping."
+        "Verify prerequisite coverage and actual taxonomy mapping (category 86 candidate, inherited category 9 unapproved).",
+        "Refresh global screen against all 1617 live stems and 254 additions."
       ],
       "visualRecommendation": null,
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
@@ -649,7 +651,7 @@
       "optionsReviewed": 20,
       "wrongReasonsReviewedBilingually": 15,
       "rowsCorrected": 5,
-      "answerKeysChanged": 0
+      "answerKeysChanged": 1
     },
     "entries": [
       {
@@ -721,23 +723,23 @@
       {
         "group": 64,
         "draftKey": "diversity-g64",
-        "derivation": "4^-2=1/16; base4 positive and not 1",
-        "correctKey": "-2",
+        "derivation": "Domain x>2; base 1/3 decreasing, so x-2 <= 3^2=9; intersection (2,11].",
+        "correctKey": "(2,11]",
         "keyMatches": true,
         "wrongOptionEvidence": [
           {
-            "value": "2",
-            "derivation": "4²=16 (ignores reciprocal)",
+            "value": "(2,11)",
+            "derivation": "excludes equality at 11",
             "bilingual": true
           },
           {
-            "value": "-4",
-            "derivation": "-(16/4)=-4; 4^-4=1/256",
+            "value": "[2,11]",
+            "derivation": "includes undefined log(0)",
             "bilingual": true
           },
           {
-            "value": "\\frac12",
-            "derivation": "reciprocal of positive exponent 2 rather than negation",
+            "value": "[11,\\infty)",
+            "derivation": "fails to reverse inequality; x=12 violates it",
             "bilingual": true
           }
         ],
@@ -747,10 +749,11 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Clarify first hint and derive the -4 misconception with a countercheck."
+          "Superseding redesign and independent key/option review."
         ],
         "sourceHolds": [
-          "Check negative exponent prerequisite for grade mapping."
+          "Verify prerequisite coverage and actual taxonomy mapping (category 86 candidate, inherited category 9 unapproved).",
+          "Refresh global screen against all 1617 live stems and 254 additions."
         ]
       },
       {
@@ -830,6 +833,22 @@
       "Grade proposals remain provisional; group68 localized option schema and rendering not verified.",
       "Global semantic overlap and import contract remain unverified.",
       "No production writes."
-    ]
+    ],
+    "supersedingRedesign": {
+      "group": 64,
+      "priorBlob": "5587c0560f5393c995b0d69f349a7ed0ddcbdcc3",
+      "priorKey": "-2",
+      "newKey": "(2,11]",
+      "reason": "Insufficient educational diversity against live #637.",
+      "targetedScreen": {
+        "category9LogRows": 7,
+        "allBankKeywordMatches": 33,
+        "additionFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+        "additionBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+        "additionRowsReviewed": 9,
+        "finding": "No equivalent reciprocal-base logarithmic inequality in targeted keyword results or V118. #1723 evaluates reciprocal-base log; #1720/#2630 solve log equations."
+      },
+      "hold": "Refresh unified index and global comparison; taxonomy and rendering pending."
+    }
   }
 }
