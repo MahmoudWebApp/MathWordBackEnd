@@ -1,0 +1,1517 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 12,
+    "originalOptions": 48,
+    "correctKeysVerified": 12,
+    "structuredBilingualProposals": 12,
+    "mixedLanguageOptionHolds": 11,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "340/352/364/376/388 are near-identical intermediate-value theorem tasks differing only in endpoint values. Flag for family diversity review; no automatic deletion. Their distractor 'defined only at 0' contradicts the given value at 1, so it is pedagogically weak. 479 standard-deviation increase verified from population variances, and also holds for sample SD since n is unchanged. 482 'doubles' could also hold for a zero-range data set; clarify nonzero range or ask general invariant before final approval. 11 mixed-language option sets held for locale-specific option review; preserve source options and keys. Difficulty 2 is provisional. No schema/import or actual rendering verification."
+  ],
+  "rows": [
+    {
+      "problemId": 340,
+      "sourceGuard": "09116392a3e9ff46c73e1ca4013492f1",
+      "solutionGuard": "6a6925fe6dbed3e494885439696a25e6",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1349,
+          "order": 1,
+          "value": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+        },
+        {
+          "correct": true,
+          "id": 1350,
+          "order": 2,
+          "value": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+        },
+        {
+          "correct": false,
+          "id": 1351,
+          "order": 3,
+          "value": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1352,
+          "order": 4,
+          "value": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+        }
+      ],
+      "correctOptionId": 1350,
+      "originalStems": {
+        "Ar": "لدالة $f$ تحقق $f(0)=-2$ و$f(1)=3$، ما الشرط الكافي لضمان وجود جذر في $(0,1)$ بنظرية القيمة الوسيطة؟",
+        "En": "For $f(0)=-2$ and $f(1)=3$, what sufficient condition guarantees a root in $(0,1)$ by the intermediate value theorem?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قارن إشارتي قيمتي الدالة عند طرفي الفترة.",
+              "En": "Compare the signs at the interval endpoints."
+            },
+            {
+              "Ar": "ما شرط مبرهنة القيمة الوسيطة على الفترة المغلقة؟",
+              "En": "What does the intermediate value theorem require on the closed interval?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.",
+              "En": "A real-valued continuous function on a closed interval takes every value between its endpoint values."
+            },
+            "FormulaLatex": "f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0",
+            "Steps": [
+              {
+                "Ar": "لدينا $-2<0<3$.",
+                "En": "We have $-2<0<3$."
+              },
+              {
+                "Ar": "إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.",
+                "En": "Continuity on the entire interval guarantees an interior point where the function equals zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f(0)=-2<0<3=f(1)$",
+              "En": "$f(0)=-2<0<3=f(1)$"
+            },
+            "Result": {
+              "Ar": "الاتصال على $[0,1]$.",
+              "En": "Continuity on $[0,1]$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.",
+              "En": "Opposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero."
+            },
+            "CommonError": {
+              "Ar": "لا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+              "En": "Do not replace continuity throughout the interval with differentiability at one point."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق عند الطرف وحده لا يضمن الاتصال داخل الفترة.",
+                "En": "Differentiability at one endpoint does not guarantee interior continuity."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يناقض المعطى الذي يحدد أيضاً قيمة الدالة عند 1.",
+                "En": "This contradicts the given value at 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون قيمة الطرف منتهية لا يضمن الاتصال على الفترة.",
+                "En": "A finite endpoint value does not guarantee interval continuity."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. لدينا $-2<0<3$.\n\n2. إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.\n\n$f(0)=-2<0<3=f(1)$\n\nالاتصال على $[0,1]$.\n\nلا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.\n\nلا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+        "DetailedSolutionEn": "A real-valued continuous function on a closed interval takes every value between its endpoint values.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. We have $-2<0<3$.\n\n2. Continuity on the entire interval guarantees an interior point where the function equals zero.\n\n$f(0)=-2<0<3=f(1)$\n\nContinuity on $[0,1]$.\n\nOpposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero.\n\nDo not replace continuity throughout the interval with differentiability at one point."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 352,
+      "sourceGuard": "22613e8f429f4357cd2a49b1a86f9579",
+      "solutionGuard": "79ea1df339452caebd270467f2a7d419",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1397,
+          "order": 1,
+          "value": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+        },
+        {
+          "correct": false,
+          "id": 1398,
+          "order": 2,
+          "value": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1399,
+          "order": 3,
+          "value": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1400,
+          "order": 4,
+          "value": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+        }
+      ],
+      "correctOptionId": 1397,
+      "originalStems": {
+        "Ar": "لدالة $f$ تحقق $f(0)=-3$ و$f(1)=4$، ما الشرط الكافي لضمان وجود جذر في $(0,1)$ بنظرية القيمة الوسيطة؟",
+        "En": "For $f(0)=-3$ and $f(1)=4$, what sufficient condition guarantees a root in $(0,1)$ by the intermediate value theorem?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قارن إشارتي قيمتي الدالة عند طرفي الفترة.",
+              "En": "Compare the signs at the interval endpoints."
+            },
+            {
+              "Ar": "ما شرط مبرهنة القيمة الوسيطة على الفترة المغلقة؟",
+              "En": "What does the intermediate value theorem require on the closed interval?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.",
+              "En": "A real-valued continuous function on a closed interval takes every value between its endpoint values."
+            },
+            "FormulaLatex": "f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0",
+            "Steps": [
+              {
+                "Ar": "لدينا $-3<0<4$.",
+                "En": "We have $-3<0<4$."
+              },
+              {
+                "Ar": "إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.",
+                "En": "Continuity on the entire interval guarantees an interior point where the function equals zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f(0)=-3<0<4=f(1)$",
+              "En": "$f(0)=-3<0<4=f(1)$"
+            },
+            "Result": {
+              "Ar": "الاتصال على $[0,1]$.",
+              "En": "Continuity on $[0,1]$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.",
+              "En": "Opposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero."
+            },
+            "CommonError": {
+              "Ar": "لا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+              "En": "Do not replace continuity throughout the interval with differentiability at one point."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يناقض المعطى الذي يحدد أيضاً قيمة الدالة عند 1.",
+                "En": "This contradicts the given value at 1."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون قيمة الطرف منتهية لا يضمن الاتصال على الفترة.",
+                "En": "A finite endpoint value does not guarantee interval continuity."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق عند الطرف وحده لا يضمن الاتصال داخل الفترة.",
+                "En": "Differentiability at one endpoint does not guarantee interior continuity."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. لدينا $-3<0<4$.\n\n2. إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.\n\n$f(0)=-3<0<4=f(1)$\n\nالاتصال على $[0,1]$.\n\nلا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.\n\nلا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+        "DetailedSolutionEn": "A real-valued continuous function on a closed interval takes every value between its endpoint values.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. We have $-3<0<4$.\n\n2. Continuity on the entire interval guarantees an interior point where the function equals zero.\n\n$f(0)=-3<0<4=f(1)$\n\nContinuity on $[0,1]$.\n\nOpposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero.\n\nDo not replace continuity throughout the interval with differentiability at one point."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 364,
+      "sourceGuard": "ec7e6ec3abcc1f57ee048159d8deb299",
+      "solutionGuard": "896ad19bb5b9db695a9e34f569f6f6c5",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1445,
+          "order": 1,
+          "value": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1446,
+          "order": 2,
+          "value": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1447,
+          "order": 3,
+          "value": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+        },
+        {
+          "correct": true,
+          "id": 1448,
+          "order": 4,
+          "value": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+        }
+      ],
+      "correctOptionId": 1448,
+      "originalStems": {
+        "Ar": "لدالة $f$ تحقق $f(0)=-4$ و$f(1)=5$، ما الشرط الكافي لضمان وجود جذر في $(0,1)$ بنظرية القيمة الوسيطة؟",
+        "En": "For $f(0)=-4$ and $f(1)=5$, what sufficient condition guarantees a root in $(0,1)$ by the intermediate value theorem?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قارن إشارتي قيمتي الدالة عند طرفي الفترة.",
+              "En": "Compare the signs at the interval endpoints."
+            },
+            {
+              "Ar": "ما شرط مبرهنة القيمة الوسيطة على الفترة المغلقة؟",
+              "En": "What does the intermediate value theorem require on the closed interval?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.",
+              "En": "A real-valued continuous function on a closed interval takes every value between its endpoint values."
+            },
+            "FormulaLatex": "f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0",
+            "Steps": [
+              {
+                "Ar": "لدينا $-4<0<5$.",
+                "En": "We have $-4<0<5$."
+              },
+              {
+                "Ar": "إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.",
+                "En": "Continuity on the entire interval guarantees an interior point where the function equals zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f(0)=-4<0<5=f(1)$",
+              "En": "$f(0)=-4<0<5=f(1)$"
+            },
+            "Result": {
+              "Ar": "الاتصال على $[0,1]$.",
+              "En": "Continuity on $[0,1]$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.",
+              "En": "Opposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero."
+            },
+            "CommonError": {
+              "Ar": "لا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+              "En": "Do not replace continuity throughout the interval with differentiability at one point."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يناقض المعطى الذي يحدد أيضاً قيمة الدالة عند 1.",
+                "En": "This contradicts the given value at 1."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون قيمة الطرف منتهية لا يضمن الاتصال على الفترة.",
+                "En": "A finite endpoint value does not guarantee interval continuity."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق عند الطرف وحده لا يضمن الاتصال داخل الفترة.",
+                "En": "Differentiability at one endpoint does not guarantee interior continuity."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. لدينا $-4<0<5$.\n\n2. إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.\n\n$f(0)=-4<0<5=f(1)$\n\nالاتصال على $[0,1]$.\n\nلا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.\n\nلا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+        "DetailedSolutionEn": "A real-valued continuous function on a closed interval takes every value between its endpoint values.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. We have $-4<0<5$.\n\n2. Continuity on the entire interval guarantees an interior point where the function equals zero.\n\n$f(0)=-4<0<5=f(1)$\n\nContinuity on $[0,1]$.\n\nOpposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero.\n\nDo not replace continuity throughout the interval with differentiability at one point."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 376,
+      "sourceGuard": "b8e3fa1829f4808267f2f0ad17623027",
+      "solutionGuard": "de3211ff7b08f93ab0092d36fb911d59",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1493,
+          "order": 1,
+          "value": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1494,
+          "order": 2,
+          "value": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+        },
+        {
+          "correct": true,
+          "id": 1495,
+          "order": 3,
+          "value": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+        },
+        {
+          "correct": false,
+          "id": 1496,
+          "order": 4,
+          "value": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+        }
+      ],
+      "correctOptionId": 1495,
+      "originalStems": {
+        "Ar": "لدالة $f$ تحقق $f(0)=-5$ و$f(1)=6$، ما الشرط الكافي لضمان وجود جذر في $(0,1)$ بنظرية القيمة الوسيطة؟",
+        "En": "For $f(0)=-5$ and $f(1)=6$, what sufficient condition guarantees a root in $(0,1)$ by the intermediate value theorem?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قارن إشارتي قيمتي الدالة عند طرفي الفترة.",
+              "En": "Compare the signs at the interval endpoints."
+            },
+            {
+              "Ar": "ما شرط مبرهنة القيمة الوسيطة على الفترة المغلقة؟",
+              "En": "What does the intermediate value theorem require on the closed interval?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.",
+              "En": "A real-valued continuous function on a closed interval takes every value between its endpoint values."
+            },
+            "FormulaLatex": "f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0",
+            "Steps": [
+              {
+                "Ar": "لدينا $-5<0<6$.",
+                "En": "We have $-5<0<6$."
+              },
+              {
+                "Ar": "إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.",
+                "En": "Continuity on the entire interval guarantees an interior point where the function equals zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f(0)=-5<0<6=f(1)$",
+              "En": "$f(0)=-5<0<6=f(1)$"
+            },
+            "Result": {
+              "Ar": "الاتصال على $[0,1]$.",
+              "En": "Continuity on $[0,1]$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.",
+              "En": "Opposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero."
+            },
+            "CommonError": {
+              "Ar": "لا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+              "En": "Do not replace continuity throughout the interval with differentiability at one point."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون قيمة الطرف منتهية لا يضمن الاتصال على الفترة.",
+                "En": "A finite endpoint value does not guarantee interval continuity."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق عند الطرف وحده لا يضمن الاتصال داخل الفترة.",
+                "En": "Differentiability at one endpoint does not guarantee interior continuity."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يناقض المعطى الذي يحدد أيضاً قيمة الدالة عند 1.",
+                "En": "This contradicts the given value at 1."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. لدينا $-5<0<6$.\n\n2. إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.\n\n$f(0)=-5<0<6=f(1)$\n\nالاتصال على $[0,1]$.\n\nلا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.\n\nلا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+        "DetailedSolutionEn": "A real-valued continuous function on a closed interval takes every value between its endpoint values.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. We have $-5<0<6$.\n\n2. Continuity on the entire interval guarantees an interior point where the function equals zero.\n\n$f(0)=-5<0<6=f(1)$\n\nContinuity on $[0,1]$.\n\nOpposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero.\n\nDo not replace continuity throughout the interval with differentiability at one point."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 388,
+      "sourceGuard": "55343e047a3373b4cc2aa89fe05ee762",
+      "solutionGuard": "72f66ef5366c8bb879e48eb8ba090031",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1541,
+          "order": 1,
+          "value": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+        },
+        {
+          "correct": true,
+          "id": 1542,
+          "order": 2,
+          "value": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+        },
+        {
+          "correct": false,
+          "id": 1543,
+          "order": 3,
+          "value": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+        },
+        {
+          "correct": false,
+          "id": 1544,
+          "order": 4,
+          "value": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+        }
+      ],
+      "correctOptionId": 1542,
+      "originalStems": {
+        "Ar": "لدالة $f$ تحقق $f(0)=-6$ و$f(1)=7$، ما الشرط الكافي لضمان وجود جذر في $(0,1)$ بنظرية القيمة الوسيطة؟",
+        "En": "For $f(0)=-6$ and $f(1)=7$, what sufficient condition guarantees a root in $(0,1)$ by the intermediate value theorem?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قارن إشارتي قيمتي الدالة عند طرفي الفترة.",
+              "En": "Compare the signs at the interval endpoints."
+            },
+            {
+              "Ar": "ما شرط مبرهنة القيمة الوسيطة على الفترة المغلقة؟",
+              "En": "What does the intermediate value theorem require on the closed interval?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.",
+              "En": "A real-valued continuous function on a closed interval takes every value between its endpoint values."
+            },
+            "FormulaLatex": "f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0",
+            "Steps": [
+              {
+                "Ar": "لدينا $-6<0<7$.",
+                "En": "We have $-6<0<7$."
+              },
+              {
+                "Ar": "إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.",
+                "En": "Continuity on the entire interval guarantees an interior point where the function equals zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f(0)=-6<0<7=f(1)$",
+              "En": "$f(0)=-6<0<7=f(1)$"
+            },
+            "Result": {
+              "Ar": "الاتصال على $[0,1]$.",
+              "En": "Continuity on $[0,1]$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.",
+              "En": "Opposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero."
+            },
+            "CommonError": {
+              "Ar": "لا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+              "En": "Do not replace continuity throughout the interval with differentiability at one point."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق عند الطرف وحده لا يضمن الاتصال داخل الفترة.",
+                "En": "Differentiability at one endpoint does not guarantee interior continuity."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يناقض المعطى الذي يحدد أيضاً قيمة الدالة عند 1.",
+                "En": "This contradicts the given value at 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون قيمة الطرف منتهية لا يضمن الاتصال على الفترة.",
+                "En": "A finite endpoint value does not guarantee interval continuity."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تأخذ الدالة الحقيقية المتصلة على فترة مغلقة كل قيمة بين قيمتيها عند الطرفين.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. لدينا $-6<0<7$.\n\n2. إذا كانت الدالة متصلة على كامل الفترة، تضمن المبرهنة وجود نقطة داخلها تأخذ عندها القيمة صفر.\n\n$f(0)=-6<0<7=f(1)$\n\nالاتصال على $[0,1]$.\n\nلا يكفي اختلاف الإشارتين وحده: دالة تساوي قيمة الطرف السالب قبل المنتصف وقيمة الطرف الموجب بعده لا تأخذ الصفر.\n\nلا تستبدل الاتصال على الفترة بالاشتقاق عند نقطة واحدة.",
+        "DetailedSolutionEn": "A real-valued continuous function on a closed interval takes every value between its endpoint values.\n\n$f\\in C([0,1]),\\ f(0)<0<f(1)\\Rightarrow\\exists c\\in(0,1):f(c)=0$\n\n1. We have $-6<0<7$.\n\n2. Continuity on the entire interval guarantees an interior point where the function equals zero.\n\n$f(0)=-6<0<7=f(1)$\n\nContinuity on $[0,1]$.\n\nOpposite signs alone are insufficient: a step function taking the negative endpoint value before the midpoint and the positive value thereafter never equals zero.\n\nDo not replace continuity throughout the interval with differentiability at one point."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 444,
+      "sourceGuard": "4645d84c0fbeaec619b1328abfa92f8c",
+      "solutionGuard": "19350e0325fce93a30e7d52896d5c4ed",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1765,
+          "order": 1,
+          "value": "35"
+        },
+        {
+          "correct": true,
+          "id": 1766,
+          "order": 2,
+          "value": "21"
+        },
+        {
+          "correct": false,
+          "id": 1767,
+          "order": 3,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 1768,
+          "order": 4,
+          "value": "42"
+        }
+      ],
+      "correctOptionId": 1766,
+      "originalStems": {
+        "Ar": "كم طريقة لاختيار شخصين من 7 أشخاص دون ترتيب؟",
+        "En": "How many unordered ways can two people be selected from seven?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "هل يهم ترتيب الشخصين؟",
+              "En": "Does the order of the two people matter?"
+            },
+            {
+              "Ar": "احسب الاختيارات المرتبة ثم أزل التكرار.",
+              "En": "Count ordered choices and remove duplicates."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم التوافيق لأن ترتيب الشخصين غير مهم.",
+              "En": "Use combinations because order is irrelevant."
+            },
+            "FormulaLatex": "\\binom{n}{r}=\\frac{n!}{r!(n-r)!}",
+            "Steps": [
+              {
+                "Ar": "للاختيار الأول سبع إمكانات وللثاني ست.",
+                "En": "There are seven first choices and six second choices."
+              },
+              {
+                "Ar": "كل زوج غير مرتب يظهر مرتين في العد المرتب.",
+                "En": "Each unordered pair is counted twice."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom72=\\frac{7\\times6}{2}=21$",
+              "En": "$\\binom72=\\frac{7\\times6}{2}=21$"
+            },
+            "Result": {
+              "Ar": "$21$ طريقة.",
+              "En": "$21$ ways."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$6+5+4+3+2+1=21$.",
+              "En": "$6+5+4+3+2+1=21$."
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم التباديل عندما يكون الترتيب غير مهم.",
+              "En": "Do not use permutations when order is irrelevant."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي عدد الأزواج المختلفة الناتج عن اختيار شخصين من سبعة.",
+                "En": "This does not equal the number of distinct pairs from seven people."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي عدد الأزواج المختلفة الناتج عن اختيار شخصين من سبعة.",
+                "En": "This does not equal the number of distinct pairs from seven people."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا عدد الاختيارات المرتبة قبل القسمة على اثنين.",
+                "En": "This counts ordered pairs before division by two."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نستخدم التوافيق لأن ترتيب الشخصين غير مهم.\n\n$\\binom{n}{r}=\\frac{n!}{r!(n-r)!}$\n\n1. للاختيار الأول سبع إمكانات وللثاني ست.\n\n2. كل زوج غير مرتب يظهر مرتين في العد المرتب.\n\n$\\binom72=\\frac{7\\times6}{2}=21$\n\n$21$ طريقة.\n\n$6+5+4+3+2+1=21$.\n\nلا تستخدم التباديل عندما يكون الترتيب غير مهم.",
+        "DetailedSolutionEn": "Use combinations because order is irrelevant.\n\n$\\binom{n}{r}=\\frac{n!}{r!(n-r)!}$\n\n1. There are seven first choices and six second choices.\n\n2. Each unordered pair is counted twice.\n\n$\\binom72=\\frac{7\\times6}{2}=21$\n\n$21$ ways.\n\n$6+5+4+3+2+1=21$.\n\nDo not use permutations when order is irrelevant."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 479,
+      "sourceGuard": "fb0b3decd4bd2323561ab8974d7fc58d",
+      "solutionGuard": "2247065c4910559545ddf4806ba19ec9",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1905,
+          "order": 1,
+          "value": "\\text{المتوسط (Mean)}"
+        },
+        {
+          "correct": true,
+          "id": 1906,
+          "order": 2,
+          "value": "\\text{الوسيط (Median)}"
+        },
+        {
+          "correct": false,
+          "id": 1907,
+          "order": 3,
+          "value": "\\text{المدى (Range)}"
+        },
+        {
+          "correct": false,
+          "id": 1908,
+          "order": 4,
+          "value": "\\text{الانحراف المعياري (Std. deviation)}"
+        }
+      ],
+      "correctOptionId": 1906,
+      "originalStems": {
+        "Ar": "إذا استُبدلت أكبر قيمة في البيانات 4، 5، 6، 7، 50 بالعدد 500، فأي مقياس من الآتي يبقى دون تغيير؟",
+        "En": "If the largest value in 4, 5, 6, 7, 50 is replaced by 500, which statistic remains unchanged?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "رتّب القيم وحدد موقع القيمة الوسطى.",
+              "En": "Order the data and identify the middle position."
+            },
+            {
+              "Ar": "هل يتغير العنصر الثالث عند تغيير أكبر قيمة فقط؟",
+              "En": "Does the third value change when only the maximum changes?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الوسيط يعتمد على الموقع في البيانات المرتبة، لا على مقدار القيمة المتطرفة.",
+              "En": "The median depends on ordered position, not the magnitude of an extreme value."
+            },
+            "FormulaLatex": "\\operatorname{median}(x_1,\\ldots,x_5)=x_3",
+            "Steps": [
+              {
+                "Ar": "القيمة الثالثة في القائمة الأصلية هي 6.",
+                "En": "The third value in the original list is 6."
+              },
+              {
+                "Ar": "بعد استبدال 50 بـ500 تبقى القيمة الثالثة 6.",
+                "En": "After replacing 50 with 500, the third value remains 6."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$M_{\\mathrm{before}}=M_{\\mathrm{after}}=6$",
+              "En": "$M_{\\mathrm{before}}=M_{\\mathrm{after}}=6$"
+            },
+            "Result": {
+              "Ar": "الوسيط.",
+              "En": "Median."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "يتغير المتوسط من $72/5$ إلى $522/5$، والمدى من 46 إلى 496، ويزداد التشتت.",
+              "En": "The mean changes from $72/5$ to $522/5$, the range from 46 to 496, and spread increases."
+            },
+            "CommonError": {
+              "Ar": "لا تخلط الوسيط بالمتوسط الحسابي المتأثر بالقيم المتطرفة.",
+              "En": "Do not confuse the median with the mean, which is sensitive to extreme values."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ازداد مجموع القيم بمقدار 450.",
+                "En": "The total increased by 450."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ازداد المدى من 46 إلى 496.",
+                "En": "The range increased from 46 to 496."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تغيّر تشتت القيم عن متوسطها؛ الانحراف المعياري يزداد.",
+                "En": "The spread about the mean changes; standard deviation increases."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الوسيط يعتمد على الموقع في البيانات المرتبة، لا على مقدار القيمة المتطرفة.\n\n$\\operatorname{median}(x_1,\\ldots,x_5)=x_3$\n\n1. القيمة الثالثة في القائمة الأصلية هي 6.\n\n2. بعد استبدال 50 بـ500 تبقى القيمة الثالثة 6.\n\n$M_{\\mathrm{before}}=M_{\\mathrm{after}}=6$\n\nالوسيط.\n\nيتغير المتوسط من $72/5$ إلى $522/5$، والمدى من 46 إلى 496، ويزداد التشتت.\n\nلا تخلط الوسيط بالمتوسط الحسابي المتأثر بالقيم المتطرفة.",
+        "DetailedSolutionEn": "The median depends on ordered position, not the magnitude of an extreme value.\n\n$\\operatorname{median}(x_1,\\ldots,x_5)=x_3$\n\n1. The third value in the original list is 6.\n\n2. After replacing 50 with 500, the third value remains 6.\n\n$M_{\\mathrm{before}}=M_{\\mathrm{after}}=6$\n\nMedian.\n\nThe mean changes from $72/5$ to $522/5$, the range from 46 to 496, and spread increases.\n\nDo not confuse the median with the mean, which is sensitive to extreme values."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 480,
+      "sourceGuard": "571d1606d05ece8b3bce6ca49129cef4",
+      "solutionGuard": "9db8f538b556f44f2b6f856233325df3",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1909,
+          "order": 1,
+          "value": "\\text{الصف أ (Class A)}"
+        },
+        {
+          "correct": false,
+          "id": 1910,
+          "order": 2,
+          "value": "\\text{الصف ب (Class B)}"
+        },
+        {
+          "correct": false,
+          "id": 1911,
+          "order": 3,
+          "value": "\\text{النسب متساوية (Equal proportions)}"
+        },
+        {
+          "correct": false,
+          "id": 1912,
+          "order": 4,
+          "value": "\\text{لا يمكن التحديد (Cannot determine)}"
+        }
+      ],
+      "correctOptionId": 1909,
+      "originalStems": {
+        "Ar": "في الصف أ 15 طالبة و12 طالباً، وفي الصف ب 10 طالبات و18 طالباً. أي الصفين لديه نسبة أعلى من الطالبات؟",
+        "En": "Class A has 15 girls and 12 boys; Class B has 10 girls and 18 boys. Which class has the higher proportion of girls?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب العدد الكلي في كل صف.",
+              "En": "Find the total in each class."
+            },
+            {
+              "Ar": "قارن نسب الطالبات، لا أعدادهن فقط.",
+              "En": "Compare proportions, not just counts."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نسبة الطالبات هي عدد الطالبات مقسوماً على العدد الكلي.",
+              "En": "The proportion of girls is their count divided by the class total."
+            },
+            "FormulaLatex": "p=\\frac{g}{g+b}",
+            "Steps": [
+              {
+                "Ar": "الصف أ فيه 27 طالباً وطالبة، والصف ب فيه 28.",
+                "En": "Class A has 27 students and class B has 28."
+              },
+              {
+                "Ar": "نقارن الكسرين بالمقارنة الضربية.",
+                "En": "Compare the fractions by cross multiplication."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{15}{27}>\\frac{10}{28}$",
+              "En": "$\\frac{15}{27}>\\frac{10}{28}$"
+            },
+            "Result": {
+              "Ar": "الصف أ.",
+              "En": "Class A."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$15\\times28=420>270=10\\times27$.",
+              "En": "$15\\times28=420>270=10\\times27$."
+            },
+            "CommonError": {
+              "Ar": "لا تقسم عدد الطالبات على عدد الطلاب الذكور وحده.",
+              "En": "Do not divide the number of girls by the number of boys alone."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نسبة الصف أ نحو 55.6% ونسبة الصف ب نحو 35.7%.",
+                "En": "Class A is approximately 55.6% and class B approximately 35.7%."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نسبة الصف أ نحو 55.6% ونسبة الصف ب نحو 35.7%.",
+                "En": "Class A is approximately 55.6% and class B approximately 35.7%."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المعطيات تكفي لحساب النسبتين.",
+                "En": "The data suffice to calculate both proportions."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نسبة الطالبات هي عدد الطالبات مقسوماً على العدد الكلي.\n\n$p=\\frac{g}{g+b}$\n\n1. الصف أ فيه 27 طالباً وطالبة، والصف ب فيه 28.\n\n2. نقارن الكسرين بالمقارنة الضربية.\n\n$\\frac{15}{27}>\\frac{10}{28}$\n\nالصف أ.\n\n$15\\times28=420>270=10\\times27$.\n\nلا تقسم عدد الطالبات على عدد الطلاب الذكور وحده.",
+        "DetailedSolutionEn": "The proportion of girls is their count divided by the class total.\n\n$p=\\frac{g}{g+b}$\n\n1. Class A has 27 students and class B has 28.\n\n2. Compare the fractions by cross multiplication.\n\n$\\frac{15}{27}>\\frac{10}{28}$\n\nClass A.\n\n$15\\times28=420>270=10\\times27$.\n\nDo not divide the number of girls by the number of boys alone."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 482,
+      "sourceGuard": "517d3125d336dcf7b61fa5b719039c8f",
+      "solutionGuard": "206be37fb9875eee977e91ef35ed9f3a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1917,
+          "order": 1,
+          "value": "\\text{يزيد بمقدار 5 (Increases by 5)}"
+        },
+        {
+          "correct": false,
+          "id": 1918,
+          "order": 2,
+          "value": "\\text{ينقص بمقدار 5 (Decreases by 5)}"
+        },
+        {
+          "correct": true,
+          "id": 1919,
+          "order": 3,
+          "value": "\\text{لا يتغير (Unchanged)}"
+        },
+        {
+          "correct": false,
+          "id": 1920,
+          "order": 4,
+          "value": "\\text{يتضاعف (Doubles)}"
+        }
+      ],
+      "correctOptionId": 1919,
+      "originalStems": {
+        "Ar": "إذا أضفنا 5 إلى كل قيمة في مجموعة بيانات، ماذا يحدث للمدى؟",
+        "En": "If 5 is added to every value in a dataset, what happens to the range?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب تعريف المدى.",
+              "En": "Write the definition of the range."
+            },
+            {
+              "Ar": "أضف 5 إلى القيمتين العظمى والصغرى.",
+              "En": "Add 5 to both extrema."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "إزاحة كل البيانات بالمقدار نفسه لا تغير الفرق بين الطرفين.",
+              "En": "Shifting every observation by the same amount preserves the difference between extremes."
+            },
+            "FormulaLatex": "R=x_{\\max}-x_{\\min}",
+            "Steps": [
+              {
+                "Ar": "القيمة العظمى الجديدة هي العظمى القديمة زائد 5.",
+                "En": "The new maximum is the old maximum plus 5."
+              },
+              {
+                "Ar": "القيمة الصغرى الجديدة هي الصغرى القديمة زائد 5.",
+                "En": "The new minimum is the old minimum plus 5."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$",
+              "En": "$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$"
+            },
+            "Result": {
+              "Ar": "لا يتغير المدى.",
+              "En": "The range is unchanged."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مثلاً: مدى 2 و8 هو 6، ومدى 7 و13 هو 6 أيضاً.",
+              "En": "For example, the range of 2 and 8 is 6, and that of 7 and 13 is also 6."
+            },
+            "CommonError": {
+              "Ar": "لا تضف 5 إلى المدى نفسه؛ الإضافة تطبق على الطرفين.",
+              "En": "Do not add 5 to the range itself; both extremes shift."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+                "En": "The shift cancels when subtracting the minimum from the maximum."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+                "En": "The shift cancels when subtracting the minimum from the maximum."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+                "En": "The shift cancels when subtracting the minimum from the maximum."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "إزاحة كل البيانات بالمقدار نفسه لا تغير الفرق بين الطرفين.\n\n$R=x_{\\max}-x_{\\min}$\n\n1. القيمة العظمى الجديدة هي العظمى القديمة زائد 5.\n\n2. القيمة الصغرى الجديدة هي الصغرى القديمة زائد 5.\n\n$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$\n\nلا يتغير المدى.\n\nمثلاً: مدى 2 و8 هو 6، ومدى 7 و13 هو 6 أيضاً.\n\nلا تضف 5 إلى المدى نفسه؛ الإضافة تطبق على الطرفين.",
+        "DetailedSolutionEn": "Shifting every observation by the same amount preserves the difference between extremes.\n\n$R=x_{\\max}-x_{\\min}$\n\n1. The new maximum is the old maximum plus 5.\n\n2. The new minimum is the old minimum plus 5.\n\n$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$\n\nThe range is unchanged.\n\nFor example, the range of 2 and 8 is 6, and that of 7 and 13 is also 6.\n\nDo not add 5 to the range itself; both extremes shift."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 487,
+      "sourceGuard": "cf40d65c01886555657990560ae4175b",
+      "solutionGuard": "b0447ba83b62ef9ff84f1867405337f3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1937,
+          "order": 1,
+          "value": "\\text{يتقارب إلى 4 (Converges to 4)}"
+        },
+        {
+          "correct": true,
+          "id": 1938,
+          "order": 2,
+          "value": "\\text{يتباعد إلى ما لا نهاية (+infinity)}"
+        },
+        {
+          "correct": false,
+          "id": 1939,
+          "order": 3,
+          "value": "\\text{يتقارب إلى 2 (Converges to 2)}"
+        },
+        {
+          "correct": false,
+          "id": 1940,
+          "order": 4,
+          "value": "\\text{يتذبذب (Oscillates)}"
+        }
+      ],
+      "correctOptionId": 1938,
+      "originalStems": {
+        "Ar": "ماذا يحدث لمجاميع المتسلسلة $2+4+8+16+\\cdots$؟",
+        "En": "What happens to the partial sums of the series $2+4+8+16+\\cdots$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حدّد النسبة المشتركة للمتسلسلة الهندسية.",
+              "En": "Identify the geometric ratio."
+            },
+            {
+              "Ar": "افحص سلوك المجموع الجزئي عندما يزداد عدد الحدود.",
+              "En": "Examine the partial sums as the number of terms grows."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المجاميع الجزئية لمتسلسلة هندسية موجبة نسبتها 2 تزداد بلا حد.",
+              "En": "Partial sums of a positive geometric series with ratio 2 grow without bound."
+            },
+            "FormulaLatex": "S_n=\\frac{a(1-r^n)}{1-r}\\quad(r\\ne1)",
+            "Steps": [
+              {
+                "Ar": "الحد الأول 2 والنسبة المشتركة 2.",
+                "En": "The first term and common ratio are both 2."
+              },
+              {
+                "Ar": "نعوّض في صيغة المجموع الجزئي.",
+                "En": "Substitute into the finite-sum formula."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_n=2(2^n-1)$",
+              "En": "$S_n=2(2^n-1)$"
+            },
+            "Result": {
+              "Ar": "$S_n\\to+\\infty$.",
+              "En": "$S_n\\to+\\infty$."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المجاميع الأولى هي 2 و6 و14 و30، وتستمر في الازدياد.",
+              "En": "The first sums are 2, 6, 14 and 30 and keep increasing."
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم صيغة مجموع المتسلسلة اللانهائية المتقاربة عندما تكون النسبة 2.",
+              "En": "Do not apply the convergent infinite-series formula when the ratio is 2."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية غير محدودة، فلا تقترب من عدد منتهٍ.",
+                "En": "The partial sums are unbounded and do not approach a finite number."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية غير محدودة، فلا تقترب من عدد منتهٍ.",
+                "En": "The partial sums are unbounded and do not approach a finite number."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كل حد موجب، لذا المجاميع متزايدة لا متذبذبة.",
+                "En": "Every term is positive, so partial sums increase rather than oscillate."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المجاميع الجزئية لمتسلسلة هندسية موجبة نسبتها 2 تزداد بلا حد.\n\n$S_n=\\frac{a(1-r^n)}{1-r}\\quad(r\\ne1)$\n\n1. الحد الأول 2 والنسبة المشتركة 2.\n\n2. نعوّض في صيغة المجموع الجزئي.\n\n$S_n=2(2^n-1)$\n\n$S_n\\to+\\infty$.\n\nالمجاميع الأولى هي 2 و6 و14 و30، وتستمر في الازدياد.\n\nلا تستخدم صيغة مجموع المتسلسلة اللانهائية المتقاربة عندما تكون النسبة 2.",
+        "DetailedSolutionEn": "Partial sums of a positive geometric series with ratio 2 grow without bound.\n\n$S_n=\\frac{a(1-r^n)}{1-r}\\quad(r\\ne1)$\n\n1. The first term and common ratio are both 2.\n\n2. Substitute into the finite-sum formula.\n\n$S_n=2(2^n-1)$\n\n$S_n\\to+\\infty$.\n\nThe first sums are 2, 6, 14 and 30 and keep increasing.\n\nDo not apply the convergent infinite-series formula when the ratio is 2."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 488,
+      "sourceGuard": "bf5158820db13d31a647635a4bbcdaf2",
+      "solutionGuard": "01900a33851b008a2c08643c539a52d9",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1941,
+          "order": 1,
+          "value": "\\text{صحيحة (True)}"
+        },
+        {
+          "correct": false,
+          "id": 1942,
+          "order": 2,
+          "value": "\\text{خاطئة (False)}"
+        },
+        {
+          "correct": false,
+          "id": 1943,
+          "order": 3,
+          "value": "\\text{غير معرّفة (Undefined)}"
+        },
+        {
+          "correct": false,
+          "id": 1944,
+          "order": 4,
+          "value": "\\text{تعتمد على Q (Depends on Q)}"
+        }
+      ],
+      "correctOptionId": 1941,
+      "originalStems": {
+        "Ar": "إذا كانت $P$ خاطئة و$Q$ صحيحة، فما قيمة $P\\Rightarrow Q$؟",
+        "En": "If $P$ is false and $Q$ is true, what is the truth value of $P\\Rightarrow Q$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "تذكّر الحالة الوحيدة التي تجعل الشرطية خاطئة.",
+              "En": "Recall the only case making implication false."
+            },
+            {
+              "Ar": "عوّض قيمتي صدق المقدمة والنتيجة.",
+              "En": "Substitute the two truth values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الاستلزام المادي يكافئ نفي المقدمة أو تحقق النتيجة.",
+              "En": "Material implication is equivalent to negating the antecedent or affirming the consequent."
+            },
+            "FormulaLatex": "P\\Rightarrow Q\\equiv\\neg P\\lor Q",
+            "Steps": [
+              {
+                "Ar": "المقدمة خاطئة، لذا نفيها صحيح.",
+                "En": "The antecedent is false, so its negation is true."
+              },
+              {
+                "Ar": "فصل قضيتين إحداهما صحيحة يكون صحيحاً.",
+                "En": "A disjunction with at least one true operand is true."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\neg\\mathrm{F}\\lor\\mathrm{T}=\\mathrm{T}$",
+              "En": "$\\neg\\mathrm{F}\\lor\\mathrm{T}=\\mathrm{T}$"
+            },
+            "Result": {
+              "Ar": "صحيحة.",
+              "En": "True."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "لا تكون الشرطية خاطئة إلا إذا كانت المقدمة صحيحة والنتيجة خاطئة.",
+              "En": "An implication is false only with a true antecedent and false consequent."
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر الشرطية خاطئة لمجرد أن المقدمة خاطئة.",
+              "En": "Do not treat implication as false merely because its antecedent is false."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عند خطأ المقدمة يكون الاستلزام المادي صحيحاً مهما كانت قيمة النتيجة.",
+                "En": "With a false antecedent, material implication is true regardless of the consequent."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عند خطأ المقدمة يكون الاستلزام المادي صحيحاً مهما كانت قيمة النتيجة.",
+                "En": "With a false antecedent, material implication is true regardless of the consequent."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عند خطأ المقدمة يكون الاستلزام المادي صحيحاً مهما كانت قيمة النتيجة.",
+                "En": "With a false antecedent, material implication is true regardless of the consequent."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الاستلزام المادي يكافئ نفي المقدمة أو تحقق النتيجة.\n\n$P\\Rightarrow Q\\equiv\\neg P\\lor Q$\n\n1. المقدمة خاطئة، لذا نفيها صحيح.\n\n2. فصل قضيتين إحداهما صحيحة يكون صحيحاً.\n\n$\\neg\\mathrm{F}\\lor\\mathrm{T}=\\mathrm{T}$\n\nصحيحة.\n\nلا تكون الشرطية خاطئة إلا إذا كانت المقدمة صحيحة والنتيجة خاطئة.\n\nلا تعتبر الشرطية خاطئة لمجرد أن المقدمة خاطئة.",
+        "DetailedSolutionEn": "Material implication is equivalent to negating the antecedent or affirming the consequent.\n\n$P\\Rightarrow Q\\equiv\\neg P\\lor Q$\n\n1. The antecedent is false, so its negation is true.\n\n2. A disjunction with at least one true operand is true.\n\n$\\neg\\mathrm{F}\\lor\\mathrm{T}=\\mathrm{T}$\n\nTrue.\n\nAn implication is false only with a true antecedent and false consequent.\n\nDo not treat implication as false merely because its antecedent is false."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 492,
+      "sourceGuard": "220fc25530b391bd9f67b7e98f81b058",
+      "solutionGuard": "471103c91015ff2b9c94e31c45c67e46",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1957,
+          "order": 1,
+          "value": "\\text{نعم (Yes)}"
+        },
+        {
+          "correct": false,
+          "id": 1958,
+          "order": 2,
+          "value": "\\text{لا (No)}"
+        },
+        {
+          "correct": false,
+          "id": 1959,
+          "order": 3,
+          "value": "\\text{فقط إذا اختيرت الأربعة (Only all 4)}"
+        },
+        {
+          "correct": false,
+          "id": 1960,
+          "order": 4,
+          "value": "\\text{فقط إذا اختير اثنان (Only 2)}"
+        }
+      ],
+      "correctOptionId": 1957,
+      "originalStems": {
+        "Ar": "اختيرت ثلاثة أعداد مختلفة من $\\{1,2,3,4\\}$. هل يُضمن وجود عددين مجموعهما 5؟",
+        "En": "Three distinct numbers are chosen from $\\{1,2,3,4\\}$. Must two of them add up to 5?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قسّم الأعداد إلى أزواج مجموع كل منها 5.",
+              "En": "Partition the numbers into pairs summing to 5."
+            },
+            {
+              "Ar": "طبّق مبدأ الحمام على ثلاثة أعداد وزوجين.",
+              "En": "Apply the pigeonhole principle to three numbers and two pairs."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختيار ثلاثة عناصر موزعة على مجموعتين يفرض اختيار عنصرين من مجموعة واحدة.",
+              "En": "Selecting three elements from two groups forces two elements from one group."
+            },
+            "FormulaLatex": "3>2",
+            "Steps": [
+              {
+                "Ar": "الزوجان هما $\\{1,4\\}$ و$\\{2,3\\}$.",
+                "En": "The pairs are $\\{1,4\\}$ and $\\{2,3\\}$."
+              },
+              {
+                "Ar": "لا يمكن اختيار ثلاثة أعداد مختلفة دون إكمال أحد الزوجين.",
+                "En": "Three distinct numbers cannot be chosen without completing one pair."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1+4=2+3=5$",
+              "En": "$1+4=2+3=5$"
+            },
+            "Result": {
+              "Ar": "نعم، دائماً.",
+              "En": "Yes, always."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المجموعات الثلاثية الأربع كلها تحتوي أحد الزوجين.",
+              "En": "All four possible three-element subsets contain one of the pairs."
+            },
+            "CommonError": {
+              "Ar": "لا تفترض أن اختيار عددين عشوائيين يكفي؛ الضمان هنا لاختيار ثلاثة.",
+              "En": "Do not assume any two selections suffice; the guarantee here requires three."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "اختيار ثلاثة من زوجين يضمن اكتمال أحدهما دون الحاجة لاختيار الأربعة.",
+                "En": "Three selections from two pairs force one complete pair without needing all four."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "اختيار ثلاثة من زوجين يضمن اكتمال أحدهما دون الحاجة لاختيار الأربعة.",
+                "En": "Three selections from two pairs force one complete pair without needing all four."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "اختيار ثلاثة من زوجين يضمن اكتمال أحدهما دون الحاجة لاختيار الأربعة.",
+                "En": "Three selections from two pairs force one complete pair without needing all four."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "اختيار ثلاثة عناصر موزعة على مجموعتين يفرض اختيار عنصرين من مجموعة واحدة.\n\n$3>2$\n\n1. الزوجان هما $\\{1,4\\}$ و$\\{2,3\\}$.\n\n2. لا يمكن اختيار ثلاثة أعداد مختلفة دون إكمال أحد الزوجين.\n\n$1+4=2+3=5$\n\nنعم، دائماً.\n\nالمجموعات الثلاثية الأربع كلها تحتوي أحد الزوجين.\n\nلا تفترض أن اختيار عددين عشوائيين يكفي؛ الضمان هنا لاختيار ثلاثة.",
+        "DetailedSolutionEn": "Selecting three elements from two groups forces two elements from one group.\n\n$3>2$\n\n1. The pairs are $\\{1,4\\}$ and $\\{2,3\\}$.\n\n2. Three distinct numbers cannot be chosen without completing one pair.\n\n$1+4=2+3=5$\n\nYes, always.\n\nAll four possible three-element subsets contain one of the pairs.\n\nDo not assume any two selections suffice; the guarantee here requires three."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    }
+  ]
+}
