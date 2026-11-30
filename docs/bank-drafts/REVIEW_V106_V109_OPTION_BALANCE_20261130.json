@@ -1,0 +1,2555 @@
+{
+  "status": "OFFLINE_REVIEW_PROPOSAL_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseCommit": "6e372d665a53f0b603117921e08e2ed2a5a1b907",
+  "previousReviewCommit": "29603d7484a08fee39ccf407615abfef1034fb84",
+  "scope": "V106–V109; 19 offline candidates only",
+  "checks": {
+    "uniqueKeys": 19,
+    "uniqueArabicStems": 19,
+    "uniqueEnglishStems": 19,
+    "fourDistinctOptionStringsAndOneKey": 19,
+    "scopeAndStructuredMetadataConsistency": 19,
+    "correctAnswerPreservedInProposedReordering": 19,
+    "independentlyRecomputedKeys": [
+      [
+        "9",
+        "11",
+        "18",
+        "5",
+        "-4"
+      ],
+      [
+        "4",
+        "6",
+        "3x-5=7"
+      ],
+      [
+        "4",
+        "20",
+        "10",
+        "2",
+        "y<3"
+      ],
+      [
+        "x\\ge5",
+        "\\mathbb{R}",
+        "\\{7,8,9\\}",
+        "3",
+        "\\varnothing",
+        "7-a>7-b"
+      ]
+    ],
+    "optionPositionCountsBefore": [
+      6,
+      7,
+      2,
+      4
+    ],
+    "optionPositionCountsAfter": [
+      4,
+      5,
+      5,
+      5
+    ],
+    "cumulativeReviewBefore": [
+      18,
+      65,
+      76,
+      27
+    ],
+    "cumulativeReviewAfter": [
+      46,
+      46,
+      47,
+      47
+    ],
+    "byBatch": [
+      {
+        "batch": "V106",
+        "before": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "batch": "V107",
+        "before": [
+          0,
+          2,
+          0,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "batch": "V108",
+        "before": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "batch": "V109",
+        "before": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "after": [
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "wordingChanges": 8,
+    "changes": 15
+  },
+  "reviewNotes": [
+    "All 19 keys independently recomputed from stems. Explicitly disambiguate exact original equation from a solution-equivalent distractor in V107; clarify fourth-test maximum and real domain in V108. Flag V108 minimum-average-integer and V114 missing-average-score for cross-grade semantic review: similar threshold model with distinct weights. V109 compound inequalities need grade-level confirmation.",
+    "Stored order only; runtime shuffling not verified.",
+    "No full semantic comparison against live bank or other branches.",
+    "No renderer or CI execution.",
+    "Patch proposal only; original files unchanged. Revalidate source blobs and full review before use. No production writes."
+  ],
+  "changes": [
+    {
+      "key": "growth-v106-grade-7-split-three",
+      "sourceFile": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "before": {
+        "Question": {
+          "Ar": "قُسّم شريط طوله $40$ سم إلى ثلاثة أجزاء طولها $x$ و$2x$ و$x+4$ سم. ما قيمة $x$؟",
+          "En": "A $40$ cm strip is divided into three pieces of lengths $x$, $2x$, and $x+4$ cm. What is $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الزيادة البالغة أربعة سنتيمترات.",
+              "En": "Ignores the extra four centimetres."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على ثلاثة بدلاً من جمع معاملات المجهول.",
+              "En": "Divides the remainder by three instead of adding the variable coefficients."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على اثنين فقط.",
+              "En": "Divides the remainder by only two."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الزيادة البالغة أربعة سنتيمترات.",
+              "En": "Ignores the extra four centimetres."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على ثلاثة بدلاً من جمع معاملات المجهول.",
+              "En": "Divides the remainder by three instead of adding the variable coefficients."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على اثنين فقط.",
+              "En": "Divides the remainder by only two."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "قُسّم شريط طوله $40$ سم إلى ثلاث قطع، أطوالها $x$ و$2x$ و$x+4$ بالسنتيمتر. ما قيمة $x$؟",
+          "En": "A $40$ cm strip is divided into three pieces of lengths $x$, $2x$, and $x+4$ cm. What is $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الزيادة البالغة أربعة سنتيمترات.",
+              "En": "Ignores the extra four centimetres."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على ثلاثة بدلاً من جمع معاملات المجهول.",
+              "En": "Divides the remainder by three instead of adding the variable coefficients."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على اثنين فقط.",
+              "En": "Divides the remainder by only two."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الزيادة البالغة أربعة سنتيمترات.",
+              "En": "Ignores the extra four centimetres."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على ثلاثة بدلاً من جمع معاملات المجهول.",
+              "En": "Divides the remainder by three instead of adding the variable coefficients."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم الباقي على اثنين فقط.",
+              "En": "Divides the remainder by only two."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "sourceFile": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "before": {
+        "Question": {
+          "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+          "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطرف الأيسر $10$ فقط.",
+              "En": "Gives only $10$ on the left."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعالج الحد الأول وحده ويتجاهل الثاني.",
+              "En": "Uses only the first term and ignores the second."
+            }
+          },
+          {
+            "LatexCode": "75",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المقامين ثم يضرب الناتج في $15$.",
+              "En": "Adds denominators and multiplies by $15$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطرف الأيسر $10$ فقط.",
+              "En": "Gives only $10$ on the left."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعالج الحد الأول وحده ويتجاهل الثاني.",
+              "En": "Uses only the first term and ignores the second."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المقامين ثم يضرب الناتج في $15$.",
+              "En": "Adds denominators and multiplies by $15$."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+          "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطرف الأيسر $10$ فقط.",
+              "En": "Gives only $10$ on the left."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعالج الحد الأول وحده ويتجاهل الثاني.",
+              "En": "Uses only the first term and ignores the second."
+            }
+          },
+          {
+            "LatexCode": "75",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المقامين ثم يضرب الناتج في $15$.",
+              "En": "Adds denominators and multiplies by $15$."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطرف الأيسر $10$ فقط.",
+              "En": "Gives only $10$ on the left."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعالج الحد الأول وحده ويتجاهل الثاني.",
+              "En": "Uses only the first term and ignores the second."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المقامين ثم يضرب الناتج في $15$.",
+              "En": "Adds denominators and multiplies by $15$."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-decimal-equation",
+      "sourceFile": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "before": {
+        "Question": {
+          "Ar": "في المعادلة $1.5x+0.5=8$، ما قيمة $x$؟",
+          "En": "In the equation $1.5x+0.5=8$, what is $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينتج الطرف الأيسر $6.5$ لا $8$.",
+              "En": "Produces $6.5$, not $8$, on the left."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "7.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف بعد طرح الحد الثابت.",
+              "En": "Stops after subtracting the constant."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الباقي دون قسمة صحيحة على المعامل.",
+              "En": "Doubles the remainder instead of dividing by the coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينتج الطرف الأيسر $6.5$ لا $8$.",
+              "En": "Produces $6.5$, not $8$, on the left."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف بعد طرح الحد الثابت.",
+              "En": "Stops after subtracting the constant."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الباقي دون قسمة صحيحة على المعامل.",
+              "En": "Doubles the remainder instead of dividing by the coefficient."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "في المعادلة $1.5x+0.5=8$، ما قيمة $x$؟",
+          "En": "In the equation $1.5x+0.5=8$, what is $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينتج الطرف الأيسر $6.5$ لا $8$.",
+              "En": "Produces $6.5$, not $8$, on the left."
+            }
+          },
+          {
+            "LatexCode": "7.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف بعد طرح الحد الثابت.",
+              "En": "Stops after subtracting the constant."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الباقي دون قسمة صحيحة على المعامل.",
+              "En": "Doubles the remainder instead of dividing by the coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينتج الطرف الأيسر $6.5$ لا $8$.",
+              "En": "Produces $6.5$, not $8$, on the left."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف بعد طرح الحد الثابت.",
+              "En": "Stops after subtracting the constant."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الباقي دون قسمة صحيحة على المعامل.",
+              "En": "Doubles the remainder instead of dividing by the coefficient."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "sourceFile": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $x=-3$ حلاً للمعادلة $ax+5=17$، فما قيمة المعامل $a$؟",
+          "En": "If $x=-3$ is a solution of $ax+5=17$, what is the coefficient $a$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "-4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة قيمة المجهول المعطاة.",
+              "En": "Ignores the sign of the given variable value."
+            }
+          },
+          {
+            "LatexCode": "-12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح $17$ من $5$ ولا يقسم.",
+              "En": "Subtracts $17$ from $5$ without dividing."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بطرح $5$ من $17$.",
+              "En": "Stops after subtracting $5$ from $17$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة قيمة المجهول المعطاة.",
+              "En": "Ignores the sign of the given variable value."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح $17$ من $5$ ولا يقسم.",
+              "En": "Subtracts $17$ from $5$ without dividing."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بطرح $5$ من $17$.",
+              "En": "Stops after subtracting $5$ from $17$."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $x=-3$ حلاً للمعادلة $ax+5=17$، فما قيمة المعامل $a$؟",
+          "En": "If $x=-3$ is a solution of $ax+5=17$, what is the coefficient $a$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة قيمة المجهول المعطاة.",
+              "En": "Ignores the sign of the given variable value."
+            }
+          },
+          {
+            "LatexCode": "-4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح $17$ من $5$ ولا يقسم.",
+              "En": "Subtracts $17$ from $5$ without dividing."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بطرح $5$ من $17$.",
+              "En": "Stops after subtracting $5$ from $17$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة قيمة المجهول المعطاة.",
+              "En": "Ignores the sign of the given variable value."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح $17$ من $5$ ولا يقسم.",
+              "En": "Subtracts $17$ from $5$ without dividing."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بطرح $5$ من $17$.",
+              "En": "Stops after subtracting $5$ from $17$."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v107-grade-7-equal-service-cost",
+      "sourceFile": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "before": {
+        "Question": {
+          "Ar": "تتقاضى خدمة طباعة $12$ وحدة ثابتة و$3$ وحدات لكل صفحة، وتتقاضى خدمة أخرى $4$ وحدات ثابتة و$5$ وحدات لكل صفحة. عند كم صفحة تتساوى التكلفتان؟",
+          "En": "One printing service charges a fixed fee of $12$ units plus $3$ per page. Another charges $4$ units plus $5$ per page. At how many pages do the costs match?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط فرق السعر لكل صفحة بعدد الصفحات.",
+              "En": "Confuses the difference in per-page prices with the number of pages."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فرق الرسوم الثابتة دون قسمته على فرق سعر الصفحة.",
+              "En": "Finds only the difference in fixed fees."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الرسوم الثابتة بدلاً من طرحهما.",
+              "En": "Adds the fixed fees instead of subtracting them."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط فرق السعر لكل صفحة بعدد الصفحات.",
+              "En": "Confuses the difference in per-page prices with the number of pages."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فرق الرسوم الثابتة دون قسمته على فرق سعر الصفحة.",
+              "En": "Finds only the difference in fixed fees."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الرسوم الثابتة بدلاً من طرحهما.",
+              "En": "Adds the fixed fees instead of subtracting them."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تتقاضى خدمة طباعة رسماً ثابتاً قدره $12$ وحدة نقدية، إضافة إلى $3$ وحدات نقدية لكل صفحة. وتتقاضى خدمة أخرى رسماً ثابتاً قدره $4$ وحدات نقدية، إضافة إلى $5$ وحدات نقدية لكل صفحة. عند طباعة كم صفحة تتساوى التكلفتان؟",
+          "En": "One printing service charges a fixed fee of $12$ units plus $3$ per page. Another charges $4$ units plus $5$ per page. At how many pages do the costs match?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط فرق السعر لكل صفحة بعدد الصفحات.",
+              "En": "Confuses the difference in per-page prices with the number of pages."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فرق الرسوم الثابتة دون قسمته على فرق سعر الصفحة.",
+              "En": "Finds only the difference in fixed fees."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الرسوم الثابتة بدلاً من طرحهما.",
+              "En": "Adds the fixed fees instead of subtracting them."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط فرق السعر لكل صفحة بعدد الصفحات.",
+              "En": "Confuses the difference in per-page prices with the number of pages."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فرق الرسوم الثابتة دون قسمته على فرق سعر الصفحة.",
+              "En": "Finds only the difference in fixed fees."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الرسوم الثابتة بدلاً من طرحهما.",
+              "En": "Adds the fixed fees instead of subtracting them."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v107-grade-7-identity-constant",
+      "sourceFile": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "before": {
+        "Question": {
+          "Ar": "ما قيمة $k$ التي تجعل المعادلة $3(x+2)=3x+k$ صحيحة لكل عدد حقيقي $x$؟",
+          "En": "What value of $k$ makes $3(x+2)=3x+k$ true for every real number $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينسى توزيع العامل 3 على الثابت.",
+              "En": "Fails to distribute 3 over the constant."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار معامل المتغير بدلاً من الحد الثابت.",
+              "En": "Chooses the coefficient of the variable instead of the constant."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع 3 و2 بدلاً من ضربهما.",
+              "En": "Adds 3 and 2 instead of multiplying."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينسى توزيع العامل 3 على الثابت.",
+              "En": "Fails to distribute 3 over the constant."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار معامل المتغير بدلاً من الحد الثابت.",
+              "En": "Chooses the coefficient of the variable instead of the constant."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع 3 و2 بدلاً من ضربهما.",
+              "En": "Adds 3 and 2 instead of multiplying."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ما قيمة $k$ التي تجعل المساواة $3(x+2)=3x+k$ صحيحة لكل عدد حقيقي $x$؟",
+          "En": "What value of $k$ makes $3(x+2)=3x+k$ true for every real number $x$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينسى توزيع العامل 3 على الثابت.",
+              "En": "Fails to distribute 3 over the constant."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار معامل المتغير بدلاً من الحد الثابت.",
+              "En": "Chooses the coefficient of the variable instead of the constant."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع 3 و2 بدلاً من ضربهما.",
+              "En": "Adds 3 and 2 instead of multiplying."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينسى توزيع العامل 3 على الثابت.",
+              "En": "Fails to distribute 3 over the constant."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار معامل المتغير بدلاً من الحد الثابت.",
+              "En": "Chooses the coefficient of the variable instead of the constant."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع 3 و2 بدلاً من ضربهما.",
+              "En": "Adds 3 and 2 instead of multiplying."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "sourceFile": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "before": {
+        "Question": {
+          "Ar": "ضُرب طرفا معادلة خطية في العدد $-2$ فأصبحت $-6x+10=-14$. أي معادلة كانت قبل الضرب؟",
+          "En": "Both sides of a linear equation were multiplied by $-2$, producing $-6x+10=-14$. Which equation was the original?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3x+5=7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الحد الثابت عند القسمة على سالب.",
+              "En": "Fails to change the sign of the constant when dividing by a negative."
+            }
+          },
+          {
+            "LatexCode": "3x-5=7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-3x+5=-7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على موجب اثنين بدلاً من سالب اثنين.",
+              "En": "Divides by positive two instead of negative two."
+            }
+          },
+          {
+            "LatexCode": "3x-5=-7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الطرف الأيمن.",
+              "En": "Fails to change the sign of the right-hand side."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الحد الثابت عند القسمة على سالب.",
+              "En": "Fails to change the sign of the constant when dividing by a negative."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على موجب اثنين بدلاً من سالب اثنين.",
+              "En": "Divides by positive two instead of negative two."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الطرف الأيمن.",
+              "En": "Fails to change the sign of the right-hand side."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ضُرب طرفا معادلة خطية في العدد $-2$ فنتجت المعادلة $-6x+10=-14$. أي خيار يمثل الصيغة الأصلية للطرفين بالضبط قبل الضرب، دون أي ضرب أو قسمة إضافية؟",
+          "En": "Both sides of a linear equation were multiplied by $-2$, producing $-6x+10=-14$. Which option gives the exact original expressions on both sides, before multiplication and without any additional scaling?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3x+5=7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الحد الثابت عند القسمة على سالب.",
+              "En": "Fails to change the sign of the constant when dividing by a negative."
+            }
+          },
+          {
+            "LatexCode": "3x-5=7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-3x+5=-7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على موجب اثنين بدلاً من سالب اثنين.",
+              "En": "Divides by positive two instead of negative two."
+            }
+          },
+          {
+            "LatexCode": "3x-5=-7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الطرف الأيمن.",
+              "En": "Fails to change the sign of the right-hand side."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الحد الثابت عند القسمة على سالب.",
+              "En": "Fails to change the sign of the constant when dividing by a negative."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على موجب اثنين بدلاً من سالب اثنين.",
+              "En": "Divides by positive two instead of negative two."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يغيّر إشارة الطرف الأيمن.",
+              "En": "Fails to change the sign of the right-hand side."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "sourceFile": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "before": {
+        "Question": {
+          "Ar": "كتب طالب $2(x+5)=18$ ثم $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟",
+          "En": "A student writes $2(x+5)=18$ and then $2x+5=18$. What value of $x$ satisfies the original equation?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "6.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟",
+          "En": "A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-minimum-average-integer",
+      "sourceFile": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "before": {
+        "Question": {
+          "Ar": "حصل طالب في ثلاثة اختبارات على $12,15,17$ من $20$. ما أقل درجة صحيحة في الاختبار الرابع تجعل متوسط الدرجات لا يقل عن $16$؟",
+          "En": "A student scored $12,15,17$ out of $20$ on three tests. What is the smallest integer score on the fourth test that makes the mean at least $16$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            }
+          },
+          {
+            "LatexCode": "19",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟",
+          "En": "A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            }
+          },
+          {
+            "LatexCode": "19",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-strict-space-capacity",
+      "sourceFile": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "before": {
+        "Question": {
+          "Ar": "طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟",
+          "En": "A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟",
+          "En": "A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "sourceFile": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "before": {
+        "Question": {
+          "Ar": "كل عدد $x$ يحقق $x<-1$. إذا عرّفنا $y=x+4$، فما الشرط الذي يصف جميع قيم $y$ الممكنة بالضبط؟",
+          "En": "Let $x$ range over all numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "y<3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "y<-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            }
+          },
+          {
+            "LatexCode": "y>3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            }
+          },
+          {
+            "LatexCode": "y\\le3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            },
+            "Order": 4
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟",
+          "En": "Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "y<3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "y<-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            }
+          },
+          {
+            "LatexCode": "y>3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            }
+          },
+          {
+            "LatexCode": "y\\le3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-decimal-clear-scale",
+      "sourceFile": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "before": {
+        "Question": {
+          "Ar": "حل المتباينة $0.4x-0.7\\ge1.3$ في الأعداد الحقيقية.",
+          "En": "Solve $0.4x-0.7\\ge1.3$ over the real numbers."
+        },
+        "Options": [
+          {
+            "LatexCode": "x\\ge5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "x\\le5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عُكس الاتجاه عند القسمة على عدد موجب.",
+              "En": "Reverses the direction when dividing by a positive number."
+            }
+          },
+          {
+            "LatexCode": "x\\ge1.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طُرح الحد الثابت بدلاً من إضافته.",
+              "En": "Subtracts the constant instead of adding it."
+            }
+          },
+          {
+            "LatexCode": "x\\ge0.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "خطأ في التعامل مع الفاصلة العشرية.",
+              "En": "Misplaces the decimal point."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عُكس الاتجاه عند القسمة على عدد موجب.",
+              "En": "Reverses the direction when dividing by a positive number."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طُرح الحد الثابت بدلاً من إضافته.",
+              "En": "Subtracts the constant instead of adding it."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "خطأ في التعامل مع الفاصلة العشرية.",
+              "En": "Misplaces the decimal point."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "حل المتباينة $0.4x-0.7\\ge1.3$ في الأعداد الحقيقية.",
+          "En": "Solve $0.4x-0.7\\ge1.3$ over the real numbers."
+        },
+        "Options": [
+          {
+            "LatexCode": "x\\le5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عُكس الاتجاه عند القسمة على عدد موجب.",
+              "En": "Reverses the direction when dividing by a positive number."
+            }
+          },
+          {
+            "LatexCode": "x\\ge5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "x\\ge1.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طُرح الحد الثابت بدلاً من إضافته.",
+              "En": "Subtracts the constant instead of adding it."
+            }
+          },
+          {
+            "LatexCode": "x\\ge0.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "خطأ في التعامل مع الفاصلة العشرية.",
+              "En": "Misplaces the decimal point."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عُكس الاتجاه عند القسمة على عدد موجب.",
+              "En": "Reverses the direction when dividing by a positive number."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طُرح الحد الثابت بدلاً من إضافته.",
+              "En": "Subtracts the constant instead of adding it."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "خطأ في التعامل مع الفاصلة العشرية.",
+              "En": "Misplaces the decimal point."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourceFile": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "before": {
+        "Question": {
+          "Ar": "لدى نادٍ $24$ بطاقة. يريد توزيع بطاقتين لكل فريق، على أن يشارك $7$ فرق على الأقل وتبقى $6$ بطاقات احتياطية على الأقل. أي مجموعة تمثل جميع الأعداد الممكنة للفرق؟",
+          "En": "A club has $24$ cards and gives two to each team. At least $7$ teams must participate and at least $6$ cards must remain. Which set gives all possible team counts?"
+        },
+        "Options": [
+          {
+            "LatexCode": "\\{7,8,9\\}",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\{6,7,8,9\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم ستة فرق رغم الحد الأدنى المطلوب.",
+              "En": "Includes six teams despite the minimum participation rule."
+            }
+          },
+          {
+            "LatexCode": "\\{7,8,9,10\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عشرة فرق تترك أربع بطاقات فقط.",
+              "En": "Ten teams leave only four cards."
+            }
+          },
+          {
+            "LatexCode": "\\{9\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يذكر العدد الأقصى وحده لا جميع الأعداد الممكنة.",
+              "En": "Gives only the maximum, not all possible counts."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم ستة فرق رغم الحد الأدنى المطلوب.",
+              "En": "Includes six teams despite the minimum participation rule."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عشرة فرق تترك أربع بطاقات فقط.",
+              "En": "Ten teams leave only four cards."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يذكر العدد الأقصى وحده لا جميع الأعداد الممكنة.",
+              "En": "Gives only the maximum, not all possible counts."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لدى نادٍ $24$ بطاقة. يريد توزيع بطاقتين على كل فريق مشارك، على أن يشارك $7$ فرق على الأقل وأن تبقى $6$ بطاقات احتياطية على الأقل. أي مجموعة تمثل جميع الأعداد الممكنة للفرق المشاركة؟",
+          "En": "A club has $24$ cards and gives two to each team. At least $7$ teams must participate and at least $6$ cards must remain. Which set gives all possible team counts?"
+        },
+        "Options": [
+          {
+            "LatexCode": "\\{6,7,8,9\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم ستة فرق رغم الحد الأدنى المطلوب.",
+              "En": "Includes six teams despite the minimum participation rule."
+            }
+          },
+          {
+            "LatexCode": "\\{7,8,9,10\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عشرة فرق تترك أربع بطاقات فقط.",
+              "En": "Ten teams leave only four cards."
+            }
+          },
+          {
+            "LatexCode": "\\{7,8,9\\}",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\{9\\}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يذكر العدد الأقصى وحده لا جميع الأعداد الممكنة.",
+              "En": "Gives only the maximum, not all possible counts."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم ستة فرق رغم الحد الأدنى المطلوب.",
+              "En": "Includes six teams despite the minimum participation rule."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "عشرة فرق تترك أربع بطاقات فقط.",
+              "En": "Ten teams leave only four cards."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يذكر العدد الأقصى وحده لا جميع الأعداد الممكنة.",
+              "En": "Gives only the maximum, not all possible counts."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-disjoint-rays-union",
+      "sourceFile": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "before": {
+        "Question": {
+          "Ar": "يُقبل العدد الحقيقي $x$ إذا حقق واحداً على الأقل من الشرطين $x<-2$ أو $x\\ge3$. أي عدد من الخيارات مقبول؟",
+          "En": "A real number $x$ is accepted if it satisfies at least one of $x<-2$ or $x\\ge3$. Which listed number is accepted?"
+        },
+        "Options": [
+          {
+            "LatexCode": "-2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الحد الأيسر مستبعد لأن الشرط صارم.",
+              "En": "The left boundary is excluded because the inequality is strict."
+            }
+          },
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقع بين النطاقين ولا يحقق أياً من الشرطين.",
+              "En": "Lies between the ranges and satisfies neither condition."
+            }
+          },
+          {
+            "LatexCode": "2.9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "أصغر من الحد الأيمن وأكبر من الحد الأيسر.",
+              "En": "Below the right boundary and above the left boundary."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الحد الأيسر مستبعد لأن الشرط صارم.",
+              "En": "The left boundary is excluded because the inequality is strict."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقع بين النطاقين ولا يحقق أياً من الشرطين.",
+              "En": "Lies between the ranges and satisfies neither condition."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "أصغر من الحد الأيمن وأكبر من الحد الأيسر.",
+              "En": "Below the right boundary and above the left boundary."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يُقبل العدد الحقيقي $x$ إذا حقق واحداً على الأقل من الشرطين $x<-2$ أو $x\\ge3$. أي عدد من الخيارات مقبول؟",
+          "En": "A real number $x$ is accepted if it satisfies at least one of $x<-2$ or $x\\ge3$. Which listed number is accepted?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الحد الأيسر مستبعد لأن الشرط صارم.",
+              "En": "The left boundary is excluded because the inequality is strict."
+            }
+          },
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقع بين النطاقين ولا يحقق أياً من الشرطين.",
+              "En": "Lies between the ranges and satisfies neither condition."
+            }
+          },
+          {
+            "LatexCode": "2.9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "أصغر من الحد الأيمن وأكبر من الحد الأيسر.",
+              "En": "Below the right boundary and above the left boundary."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الحد الأيسر مستبعد لأن الشرط صارم.",
+              "En": "The left boundary is excluded because the inequality is strict."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقع بين النطاقين ولا يحقق أياً من الشرطين.",
+              "En": "Lies between the ranges and satisfies neither condition."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "أصغر من الحد الأيمن وأكبر من الحد الأيسر.",
+              "En": "Below the right boundary and above the left boundary."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-deduction-order-of-expressions",
+      "sourceFile": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $a<b$، فأي متباينة صحيحة دائماً مهما كانت القيمتان الحقيقيتان؟",
+          "En": "If $a<b$, which inequality is always true for any real values of the two numbers?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2a+1>2b+1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في موجب والجمع يحفظان الاتجاه.",
+              "En": "Positive multiplication and addition preserve the direction."
+            }
+          },
+          {
+            "LatexCode": "7-a>7-b",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "a-3>b-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طرح عدد ثابت من الطرفين يحفظ الاتجاه.",
+              "En": "Subtracting a constant from both sides preserves the direction."
+            }
+          },
+          {
+            "LatexCode": "-a<-b",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في سالب يعكس الاتجاه.",
+              "En": "Multiplication by a negative number reverses the direction."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في موجب والجمع يحفظان الاتجاه.",
+              "En": "Positive multiplication and addition preserve the direction."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طرح عدد ثابت من الطرفين يحفظ الاتجاه.",
+              "En": "Subtracting a constant from both sides preserves the direction."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في سالب يعكس الاتجاه.",
+              "En": "Multiplication by a negative number reverses the direction."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $a<b$، فأي متباينة صحيحة دائماً مهما كانت القيمتان الحقيقيتان؟",
+          "En": "If $a<b$, which inequality is always true for any real values of the two numbers?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2a+1>2b+1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في موجب والجمع يحفظان الاتجاه.",
+              "En": "Positive multiplication and addition preserve the direction."
+            }
+          },
+          {
+            "LatexCode": "a-3>b-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طرح عدد ثابت من الطرفين يحفظ الاتجاه.",
+              "En": "Subtracting a constant from both sides preserves the direction."
+            }
+          },
+          {
+            "LatexCode": "-a<-b",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في سالب يعكس الاتجاه.",
+              "En": "Multiplication by a negative number reverses the direction."
+            }
+          },
+          {
+            "LatexCode": "7-a>7-b",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في موجب والجمع يحفظان الاتجاه.",
+              "En": "Positive multiplication and addition preserve the direction."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "طرح عدد ثابت من الطرفين يحفظ الاتجاه.",
+              "En": "Subtracting a constant from both sides preserves the direction."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الضرب في سالب يعكس الاتجاه.",
+              "En": "Multiplication by a negative number reverses the direction."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
