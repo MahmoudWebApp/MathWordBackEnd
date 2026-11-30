@@ -1,0 +1,1176 @@
+{
+  "status": "OFFLINE_DISK_PENTAGON_LP_CUBE_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 6,
+    "optionsRead": 24,
+    "uniqueCorrectOptionVerified": 6,
+    "pentagonAnglesVerifiedNumerically": [
+      90,
+      110,
+      119.99999999999999,
+      100,
+      120.00000000000001
+    ],
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Pentagon vertex angles verified from edge vectors; label positions remain subject to visual QA. 2887 uses a 270-degree arc, with dashed missing quarter; verify angle renderer and distinction between removed and retained area. 2915 objective parallel to x+y=6 means every point on that boundary maximizes it; no solution line shown in prompt. Cube hidden edges and face mark require visual inspection."
+  ],
+  "rows": [
+    {
+      "problemId": 2830,
+      "sourceGuard": "4d942323e00289b28917df4ecb3dbf7c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11309,
+          "order": 1,
+          "value": "64\\pi"
+        },
+        {
+          "correct": true,
+          "id": 11310,
+          "order": 2,
+          "value": "32\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11311,
+          "order": 3,
+          "value": "8\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11312,
+          "order": 4,
+          "value": "16\\pi"
+        }
+      ],
+      "correctOptionId": 11310,
+      "correctValue": "32\\pi",
+      "originalStems": {
+        "Ar": "قرصان دائريان غير متداخلين، نصف قطر كل منهما 4 سم. ما مجموع مساحتيهما بدلالة π؟",
+        "En": "Two nonoverlapping disks each have radius four centimetres. What is their combined area in terms of pi?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 400,
+            "height": 240
+          },
+          "objects": [
+            {
+              "id": "left",
+              "type": "circle",
+              "cx": 100,
+              "cy": 120,
+              "r": 64
+            },
+            {
+              "id": "left-center",
+              "type": "point",
+              "x": 100,
+              "y": 120
+            },
+            {
+              "id": "left-radius",
+              "type": "segment",
+              "x1": 100,
+              "y1": 120,
+              "x2": 164,
+              "y2": 120
+            },
+            {
+              "id": "left-label",
+              "type": "segment",
+              "x1": 111,
+              "y1": 112,
+              "x2": 111.25,
+              "y2": 112,
+              "label": "4 cm"
+            },
+            {
+              "id": "right",
+              "type": "circle",
+              "cx": 300,
+              "cy": 120,
+              "r": 64
+            },
+            {
+              "id": "right-center",
+              "type": "point",
+              "x": 300,
+              "y": 120
+            },
+            {
+              "id": "right-radius",
+              "type": "segment",
+              "x1": 300,
+              "y1": 120,
+              "x2": 364,
+              "y2": 120
+            },
+            {
+              "id": "right-label",
+              "type": "segment",
+              "x1": 311,
+              "y1": 112,
+              "x2": 311.25,
+              "y2": 112,
+              "label": "4 cm"
+            }
+          ],
+          "altTextAr": "قرصان منفصلان متساويان، نصف قطر كل منهما 4 سم.",
+          "altTextEn": "Two separate equal disks, each with radius 4 cm."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2846,
+      "sourceGuard": "7a53523998b32062e1ce5021b740ea3b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11373,
+          "order": 1,
+          "value": "74\\pi"
+        },
+        {
+          "correct": true,
+          "id": 11374,
+          "order": 2,
+          "value": "24\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11375,
+          "order": 3,
+          "value": "2\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11376,
+          "order": 4,
+          "value": "4\\pi"
+        }
+      ],
+      "correctOptionId": 11374,
+      "correctValue": "24\\pi",
+      "originalStems": {
+        "Ar": "لدينا قرصان نصفا قطريهما 7 سم و5 سم. بكم تزيد مساحة الأكبر على الأصغر بدلالة π؟",
+        "En": "Two disks have radii seven and five centimetres. By how much does the larger area exceed the smaller, in terms of pi?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 450,
+            "height": 270
+          },
+          "objects": [
+            {
+              "id": "large",
+              "type": "circle",
+              "cx": 125,
+              "cy": 135,
+              "r": 105
+            },
+            {
+              "id": "large-center",
+              "type": "point",
+              "x": 125,
+              "y": 135
+            },
+            {
+              "id": "large-radius",
+              "type": "segment",
+              "x1": 125,
+              "y1": 135,
+              "x2": 230,
+              "y2": 135
+            },
+            {
+              "id": "large-label",
+              "type": "segment",
+              "x1": 146.25,
+              "y1": 127,
+              "x2": 146.5,
+              "y2": 127,
+              "label": "7 cm"
+            },
+            {
+              "id": "small",
+              "type": "circle",
+              "cx": 340,
+              "cy": 135,
+              "r": 75
+            },
+            {
+              "id": "small-center",
+              "type": "point",
+              "x": 340,
+              "y": 135
+            },
+            {
+              "id": "small-radius",
+              "type": "segment",
+              "x1": 340,
+              "y1": 135,
+              "x2": 415,
+              "y2": 135
+            },
+            {
+              "id": "small-label",
+              "type": "segment",
+              "x1": 353.75,
+              "y1": 127,
+              "x2": 354,
+              "y2": 127,
+              "label": "5 cm"
+            }
+          ],
+          "altTextAr": "قرصان منفصلان، مرسومان بالمقياس نفسه، نصفا قطريهما 7 سم و5 سم.",
+          "altTextEn": "Two separate disks drawn at the same scale, with radii 7 cm and 5 cm."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2847,
+      "sourceGuard": "7756f1f17ef90595e586b9683f9a5f3a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11377,
+          "order": 1,
+          "value": "108"
+        },
+        {
+          "correct": false,
+          "id": 11378,
+          "order": 2,
+          "value": "180"
+        },
+        {
+          "correct": true,
+          "id": 11379,
+          "order": 3,
+          "value": "120"
+        },
+        {
+          "correct": false,
+          "id": 11380,
+          "order": 4,
+          "value": "60"
+        }
+      ],
+      "correctOptionId": 11379,
+      "correctValue": "120",
+      "originalStems": {
+        "Ar": "في مضلع خماسي، قياسات أربع زوايا داخلية هي 90° و110° و120° و100°. ما قياس الزاوية الخامسة؟",
+        "En": "Four interior angles of a pentagon are 90°, 110°, 120° and 100°. Find the fifth angle in degrees."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 330,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "pentagon",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 75,
+                  "y": 225
+                },
+                {
+                  "x": 225,
+                  "y": 225
+                },
+                {
+                  "x": 252.36161146605352,
+                  "y": 149.82459033712735
+                },
+                {
+                  "x": 188.0828504973996,
+                  "y": 73.22014602522952
+                },
+                {
+                  "x": 75,
+                  "y": 138.50856020063338
+                }
+              ]
+            },
+            {
+              "id": "a",
+              "type": "segment",
+              "x1": 84,
+              "y1": 212,
+              "x2": 84.25,
+              "y2": 212,
+              "label": "90°"
+            },
+            {
+              "id": "b",
+              "type": "segment",
+              "x1": 181,
+              "y1": 213,
+              "x2": 181.25,
+              "y2": 213,
+              "label": "110°"
+            },
+            {
+              "id": "c",
+              "type": "segment",
+              "x1": 206,
+              "y1": 153,
+              "x2": 206.25,
+              "y2": 153,
+              "label": "120°"
+            },
+            {
+              "id": "d",
+              "type": "segment",
+              "x1": 166,
+              "y1": 101,
+              "x2": 166.25,
+              "y2": 101,
+              "label": "100°"
+            },
+            {
+              "id": "e",
+              "type": "segment",
+              "x1": 86,
+              "y1": 153,
+              "x2": 86.25,
+              "y2": 153,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "مضلع خماسي؛ زواياه الداخلية الأربع المعطاة 90 و110 و120 و100 درجة، والخامسة مجهولة.",
+          "altTextEn": "Pentagon with four given interior angles of 90, 110, 120 and 100 degrees, and the fifth unknown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2887,
+      "sourceGuard": "af6af0ce12b7588a244a0effbd4b960c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11537,
+          "order": 1,
+          "value": "18\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11538,
+          "order": 2,
+          "value": "36\\pi"
+        },
+        {
+          "correct": true,
+          "id": 11539,
+          "order": 3,
+          "value": "27\\pi"
+        },
+        {
+          "correct": false,
+          "id": 11540,
+          "order": 4,
+          "value": "9\\pi"
+        }
+      ],
+      "correctOptionId": 11539,
+      "correctValue": "27\\pi",
+      "originalStems": {
+        "Ar": "قُسم قرص نصف قطره 6 سم إلى أربعة أجزاء متساوية المساحة وأزيل جزء واحد. ما مساحة الباقي بدلالة π؟",
+        "En": "A disk of radius six centimetres is divided into four equal-area parts and one part is removed. Find the remaining area in terms of pi."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 320,
+            "height": 280
+          },
+          "objects": [
+            {
+              "id": "remaining-arc",
+              "type": "angle",
+              "cx": 160,
+              "cy": 140,
+              "radius": 100,
+              "startDegrees": 90,
+              "endDegrees": 360
+            },
+            {
+              "id": "radial-up",
+              "type": "segment",
+              "x1": 160,
+              "y1": 140,
+              "x2": 160,
+              "y2": 40
+            },
+            {
+              "id": "radial-right",
+              "type": "segment",
+              "x1": 160,
+              "y1": 140,
+              "x2": 260,
+              "y2": 140
+            },
+            {
+              "id": "partition-left",
+              "type": "segment",
+              "x1": 160,
+              "y1": 140,
+              "x2": 60,
+              "y2": 140
+            },
+            {
+              "id": "partition-down",
+              "type": "segment",
+              "x1": 160,
+              "y1": 140,
+              "x2": 160,
+              "y2": 240
+            },
+            {
+              "id": "removed-dash-0",
+              "type": "segment",
+              "x1": 260,
+              "y1": 140,
+              "x2": 259.7564050259824,
+              "y2": 133.02435262558748
+            },
+            {
+              "id": "removed-dash-1",
+              "type": "segment",
+              "x1": 259.144486137381,
+              "y1": 126.94738077799484,
+              "x2": 257.99247046208296,
+              "y2": 120.06320655828029
+            },
+            {
+              "id": "removed-dash-2",
+              "type": "segment",
+              "x1": 256.5925826289068,
+              "y1": 114.11809548974793,
+              "x2": 254.5518575599317,
+              "y2": 107.44318455428433
+            },
+            {
+              "id": "removed-dash-3",
+              "type": "segment",
+              "x1": 252.3879532511287,
+              "y1": 101.73165676349103,
+              "x2": 249.49343616020252,
+              "y2": 95.38021868901913
+            },
+            {
+              "id": "removed-dash-4",
+              "type": "segment",
+              "x1": 246.60254037844388,
+              "y1": 90,
+              "x2": 242.90375725550416,
+              "y2": 84.08070965292531
+            },
+            {
+              "id": "removed-dash-5",
+              "type": "segment",
+              "x1": 239.33533402912352,
+              "y1": 79.12385709912793,
+              "x2": 234.89557207890022,
+              "y2": 73.73799517842625
+            },
+            {
+              "id": "removed-dash-6",
+              "type": "segment",
+              "x1": 230.71067811865476,
+              "y1": 69.28932188134526,
+              "x2": 225.60590289905073,
+              "y2": 64.5290419777228
+            },
+            {
+              "id": "removed-dash-7",
+              "type": "segment",
+              "x1": 220.87614290087208,
+              "y1": 60.664665970876484,
+              "x2": 215.19369853120583,
+              "y2": 56.611417793283195
+            },
+            {
+              "id": "removed-dash-8",
+              "type": "segment",
+              "x1": 210,
+              "y1": 53.39745962155614,
+              "x2": 203.83711467890774,
+              "y2": 50.120595370083294
+            },
+            {
+              "id": "removed-dash-9",
+              "type": "segment",
+              "x1": 198.268343236509,
+              "y1": 47.61204674887132,
+              "x2": 191.7304656405092,
+              "y2": 45.16763447938007
+            },
+            {
+              "id": "removed-dash-10",
+              "type": "segment",
+              "x1": 185.88190451025207,
+              "y1": 43.407417371093175,
+              "x2": 179.0808995376545,
+              "y2": 41.837281655233596
+            },
+            {
+              "id": "removed-dash-11",
+              "type": "segment",
+              "x1": 173.05261922200518,
+              "y1": 40.85551386261896,
+              "x2": 166.1048539534857,
+              "y2": 40.186520157813305
+            },
+            {
+              "id": "radius",
+              "type": "segment",
+              "x1": 103,
+              "y1": 163,
+              "x2": 103.25,
+              "y2": 163,
+              "label": "6 cm"
+            },
+            {
+              "id": "removed",
+              "type": "segment",
+              "x1": 181,
+              "y1": 92,
+              "x2": 181.25,
+              "y2": 92,
+              "label": "×"
+            }
+          ],
+          "altTextAr": "قرص نصف قطره 6 سم، مقسم إلى أربعة أرباع؛ الربع المحذوف محدد بحد خارجي متقطع وعلامة ضرب، والثلاثة الباقية بحدود متصلة.",
+          "altTextEn": "Disk of radius 6 cm partitioned into four quarters; the removed quarter has a dashed outer boundary and cross mark, the remaining quarters have solid boundaries."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2915,
+      "sourceGuard": "a7b1a9bc26fc73492b53e1adc981874e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11649,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 11650,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 11651,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 11652,
+          "order": 4,
+          "value": "\\infty"
+        }
+      ],
+      "correctOptionId": 11652,
+      "correctValue": "\\infty",
+      "originalStems": {
+        "Ar": "عظّم $2x+2y$ تحت القيود $x\\ge0,y\\ge0,x+y\\le6$. كم نقطة تحقق القيمة العظمى؟ المتغيران حقيقيان.",
+        "En": "Maximize $2x+2y$ subject to $x\\ge0,y\\ge0,x+y\\le6$. How many points attain the maximum? Both variables are real."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 370,
+            "height": 325
+          },
+          "objects": [
+            {
+              "id": "x-axis",
+              "type": "segment",
+              "x1": 55,
+              "y1": 285,
+              "x2": 327,
+              "y2": 285
+            },
+            {
+              "id": "y-axis",
+              "type": "segment",
+              "x1": 55,
+              "y1": 285,
+              "x2": 55,
+              "y2": 13
+            },
+            {
+              "id": "feasible",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 285
+                },
+                {
+                  "x": 259,
+                  "y": 285
+                },
+                {
+                  "x": 55,
+                  "y": 81
+                }
+              ]
+            },
+            {
+              "id": "region",
+              "type": "segment",
+              "x1": 89,
+              "y1": 217,
+              "x2": 89.25,
+              "y2": 217,
+              "label": "R"
+            },
+            {
+              "id": "x-name",
+              "type": "segment",
+              "x1": 319,
+              "y1": 278,
+              "x2": 319.25,
+              "y2": 278,
+              "label": "x"
+            },
+            {
+              "id": "y-name",
+              "type": "segment",
+              "x1": 59,
+              "y1": 22,
+              "x2": 59.25,
+              "y2": 22,
+              "label": "y"
+            },
+            {
+              "id": "xt-0",
+              "type": "segment",
+              "x1": 55,
+              "y1": 285,
+              "x2": 55,
+              "y2": 290
+            },
+            {
+              "id": "xl-0",
+              "type": "segment",
+              "x1": 44,
+              "y1": 310,
+              "x2": 44.25,
+              "y2": 310,
+              "label": "0"
+            },
+            {
+              "id": "xt-1",
+              "type": "segment",
+              "x1": 89,
+              "y1": 285,
+              "x2": 89,
+              "y2": 290
+            },
+            {
+              "id": "xl-1",
+              "type": "segment",
+              "x1": 78,
+              "y1": 310,
+              "x2": 78.25,
+              "y2": 310,
+              "label": "1"
+            },
+            {
+              "id": "yt-1",
+              "type": "segment",
+              "x1": 50,
+              "y1": 251,
+              "x2": 55,
+              "y2": 251
+            },
+            {
+              "id": "yl-1",
+              "type": "segment",
+              "x1": 31,
+              "y1": 264,
+              "x2": 31.25,
+              "y2": 264,
+              "label": "1"
+            },
+            {
+              "id": "xt-2",
+              "type": "segment",
+              "x1": 123,
+              "y1": 285,
+              "x2": 123,
+              "y2": 290
+            },
+            {
+              "id": "xl-2",
+              "type": "segment",
+              "x1": 112,
+              "y1": 310,
+              "x2": 112.25,
+              "y2": 310,
+              "label": "2"
+            },
+            {
+              "id": "yt-2",
+              "type": "segment",
+              "x1": 50,
+              "y1": 217,
+              "x2": 55,
+              "y2": 217
+            },
+            {
+              "id": "yl-2",
+              "type": "segment",
+              "x1": 31,
+              "y1": 230,
+              "x2": 31.25,
+              "y2": 230,
+              "label": "2"
+            },
+            {
+              "id": "xt-3",
+              "type": "segment",
+              "x1": 157,
+              "y1": 285,
+              "x2": 157,
+              "y2": 290
+            },
+            {
+              "id": "xl-3",
+              "type": "segment",
+              "x1": 146,
+              "y1": 310,
+              "x2": 146.25,
+              "y2": 310,
+              "label": "3"
+            },
+            {
+              "id": "yt-3",
+              "type": "segment",
+              "x1": 50,
+              "y1": 183,
+              "x2": 55,
+              "y2": 183
+            },
+            {
+              "id": "yl-3",
+              "type": "segment",
+              "x1": 31,
+              "y1": 196,
+              "x2": 31.25,
+              "y2": 196,
+              "label": "3"
+            },
+            {
+              "id": "xt-4",
+              "type": "segment",
+              "x1": 191,
+              "y1": 285,
+              "x2": 191,
+              "y2": 290
+            },
+            {
+              "id": "xl-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 310,
+              "x2": 180.25,
+              "y2": 310,
+              "label": "4"
+            },
+            {
+              "id": "yt-4",
+              "type": "segment",
+              "x1": 50,
+              "y1": 149,
+              "x2": 55,
+              "y2": 149
+            },
+            {
+              "id": "yl-4",
+              "type": "segment",
+              "x1": 31,
+              "y1": 162,
+              "x2": 31.25,
+              "y2": 162,
+              "label": "4"
+            },
+            {
+              "id": "xt-5",
+              "type": "segment",
+              "x1": 225,
+              "y1": 285,
+              "x2": 225,
+              "y2": 290
+            },
+            {
+              "id": "xl-5",
+              "type": "segment",
+              "x1": 214,
+              "y1": 310,
+              "x2": 214.25,
+              "y2": 310,
+              "label": "5"
+            },
+            {
+              "id": "yt-5",
+              "type": "segment",
+              "x1": 50,
+              "y1": 115,
+              "x2": 55,
+              "y2": 115
+            },
+            {
+              "id": "yl-5",
+              "type": "segment",
+              "x1": 31,
+              "y1": 128,
+              "x2": 31.25,
+              "y2": 128,
+              "label": "5"
+            },
+            {
+              "id": "xt-6",
+              "type": "segment",
+              "x1": 259,
+              "y1": 285,
+              "x2": 259,
+              "y2": 290
+            },
+            {
+              "id": "xl-6",
+              "type": "segment",
+              "x1": 248,
+              "y1": 310,
+              "x2": 248.25,
+              "y2": 310,
+              "label": "6"
+            },
+            {
+              "id": "yt-6",
+              "type": "segment",
+              "x1": 50,
+              "y1": 81,
+              "x2": 55,
+              "y2": 81
+            },
+            {
+              "id": "yl-6",
+              "type": "segment",
+              "x1": 31,
+              "y1": 94,
+              "x2": 31.25,
+              "y2": 94,
+              "label": "6"
+            }
+          ],
+          "altTextAr": "محوران إحداثيان ومنطقة مثلثة R تحقق القيود المعطاة؛ لا تظهر خطوط دالة الهدف أو نقاط الحل.",
+          "altTextEn": "Coordinate axes with triangular feasible region R satisfying the given constraints; no objective line or optimal points are shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2990,
+      "sourceGuard": "d82d060b95352194fd451ab60d8a853f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11949,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 11950,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 11951,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 11952,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 11950,
+      "correctValue": "4",
+      "originalStems": {
+        "Ar": "اختر وجهاً واحداً لمكعب. كم وجهاً آخر يشترك معه في حافة كاملة؟",
+        "En": "Choose one face of a cube. How many other faces share a complete edge with it?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 220,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 220,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 90,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 90,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 270,
+              "y1": 40,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 140,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "hidden-0-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 140,
+              "y2": 53.43333333333334
+            },
+            {
+              "id": "hidden-0-1",
+              "type": "segment",
+              "x1": 140,
+              "y1": 61.666666666666664,
+              "x2": 140,
+              "y2": 75.1
+            },
+            {
+              "id": "hidden-0-2",
+              "type": "segment",
+              "x1": 140,
+              "y1": 83.33333333333333,
+              "x2": 140,
+              "y2": 96.76666666666668
+            },
+            {
+              "id": "hidden-0-3",
+              "type": "segment",
+              "x1": 140,
+              "y1": 105,
+              "x2": 140,
+              "y2": 118.43333333333334
+            },
+            {
+              "id": "hidden-0-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 126.66666666666666,
+              "x2": 140,
+              "y2": 140.10000000000002
+            },
+            {
+              "id": "hidden-0-5",
+              "type": "segment",
+              "x1": 140,
+              "y1": 148.33333333333334,
+              "x2": 140,
+              "y2": 161.76666666666665
+            },
+            {
+              "id": "hidden-1-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 170,
+              "x2": 153.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-1",
+              "type": "segment",
+              "x1": 161.66666666666666,
+              "y1": 170,
+              "x2": 175.1,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-2",
+              "type": "segment",
+              "x1": 183.33333333333331,
+              "y1": 170,
+              "x2": 196.76666666666668,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-3",
+              "type": "segment",
+              "x1": 205,
+              "y1": 170,
+              "x2": 218.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-4",
+              "type": "segment",
+              "x1": 226.66666666666666,
+              "y1": 170,
+              "x2": 240.10000000000002,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-5",
+              "type": "segment",
+              "x1": 248.33333333333334,
+              "y1": 170,
+              "x2": 261.76666666666665,
+              "y2": 170
+            },
+            {
+              "id": "hidden-2-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 95.16666666666667,
+              "y2": 210.35
+            },
+            {
+              "id": "hidden-2-1",
+              "type": "segment",
+              "x1": 98.33333333333333,
+              "y1": 207.5,
+              "x2": 103.5,
+              "y2": 202.85
+            },
+            {
+              "id": "hidden-2-2",
+              "type": "segment",
+              "x1": 106.66666666666666,
+              "y1": 200,
+              "x2": 111.83333333333334,
+              "y2": 195.35
+            },
+            {
+              "id": "hidden-2-3",
+              "type": "segment",
+              "x1": 115,
+              "y1": 192.5,
+              "x2": 120.16666666666667,
+              "y2": 187.85
+            },
+            {
+              "id": "hidden-2-4",
+              "type": "segment",
+              "x1": 123.33333333333333,
+              "y1": 185,
+              "x2": 128.5,
+              "y2": 180.35
+            },
+            {
+              "id": "hidden-2-5",
+              "type": "segment",
+              "x1": 131.66666666666669,
+              "y1": 177.5,
+              "x2": 136.83333333333334,
+              "y2": 172.85
+            },
+            {
+              "id": "selected-face",
+              "type": "segment",
+              "x1": 145,
+              "y1": 152,
+              "x2": 145.25,
+              "y2": 152,
+              "label": "F"
+            }
+          ],
+          "altTextAr": "مكعب بمنظور، وجهه الأمامي محدد بالرمز F، والحواف المخفية متقطعة.",
+          "altTextEn": "Perspective cube with front face labeled F and dashed hidden edges."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
