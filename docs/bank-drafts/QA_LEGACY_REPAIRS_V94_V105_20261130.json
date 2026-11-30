@@ -1,0 +1,363 @@
+{
+  "status": "OFFLINE_LEGACY_REPAIR_QA_NO_IMPORT",
+  "sourceHead": "1914a3e0e20962906ceeedfb1e6f43fac84831bd",
+  "summary": {
+    "historicalMarkdownRepairs": 19,
+    "distinctIds": 19,
+    "derivedFromRepairExcerpt": 15,
+    "partialSourceMathChecks": 4,
+    "cumulativeHistoricalReviewed": 45,
+    "remainingHistoricalRecords": 0
+  },
+  "sources": [
+    {
+      "path": "docs/BANK_V94_DRAFT_20261129.md",
+      "blob": "48e9e0fdfbc066ea37011c05878a463f6f35fc46",
+      "repairIds": [
+        2328,
+        2498
+      ]
+    },
+    {
+      "path": "docs/BANK_V95_DRAFT_20261129.md",
+      "blob": "0a53c6b2feb7e2d6fa5d7bd7414c04f3f1a1f565",
+      "repairIds": [
+        2178,
+        2273
+      ]
+    },
+    {
+      "path": "docs/BANK_V96_DRAFT_20261129.md",
+      "blob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b",
+      "repairIds": [
+        2384,
+        2600
+      ]
+    },
+    {
+      "path": "docs/BANK_V97_DRAFT_20261129.md",
+      "blob": "5ea1b9d2648fa19bc18a52441677c3eb509c72d5",
+      "repairIds": [
+        613,
+        614
+      ]
+    },
+    {
+      "path": "docs/BANK_V98_DRAFT_20261129.md",
+      "blob": "6496984135e70e5d8016e32ec4573b86cecccb87",
+      "repairIds": [
+        615,
+        616
+      ]
+    },
+    {
+      "path": "docs/BANK_V101_DRAFT_20261129.md",
+      "blob": "bba89ae2c6170308debb837e492f687be5a6b554",
+      "repairIds": [
+        2058,
+        2263
+      ]
+    },
+    {
+      "path": "docs/BANK_V102_DRAFT_20261129.md",
+      "blob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "repairIds": [
+        1750,
+        2294
+      ]
+    },
+    {
+      "path": "docs/BANK_V103_DRAFT_20261129.md",
+      "blob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "repairIds": [
+        852
+      ]
+    },
+    {
+      "path": "docs/BANK_V104_DRAFT_20261129.md",
+      "blob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "repairIds": [
+        1589
+      ]
+    },
+    {
+      "path": "docs/BANK_V105_DRAFT_20261129.md",
+      "blob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "repairIds": [
+        2295,
+        2555,
+        2599
+      ]
+    }
+  ],
+  "zeroRepairBatches": [
+    99,
+    100
+  ],
+  "rows": [
+    {
+      "problemId": 2328,
+      "sourcePath": "docs/BANK_V94_DRAFT_20261129.md",
+      "sourceBlob": "48e9e0fdfbc066ea37011c05878a463f6f35fc46",
+      "sourceRepairText": "2328: expected fingerprint 5a9db23bf272c8de7302f920e1f030ae. Replace x/5 with \\frac{x}{5} and 35/5 with \\frac{35}{5} inside existing math delimiters in both question and detailed solution, structured Steps and Verification. Wrap bare 4−3 in $4-3$ in CommonError and matching distractor reason and flat solutions. Keep titles, formula, hints, option IDs 9301–9304 and values 5,20,23,35 (correct) unchanged. Verify 35/5-3=4.",
+      "derivedAnswer": "35",
+      "derivation": "35/5-3=4",
+      "verificationScope": "PARTIAL_SOURCE_MATH_CHECK",
+      "limitations": "Equation and option values inferred from repair; exact full stem required before import.",
+      "coordinationNotes": [],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2498,
+      "sourcePath": "docs/BANK_V94_DRAFT_20261129.md",
+      "sourceBlob": "48e9e0fdfbc066ea37011c05878a463f6f35fc46",
+      "sourceRepairText": "2498: expected fingerprint ab61e2f38e823a90ff822ac2ea9262cc. Questions: AR إذا كان $x=7$ حلاً للمعادلة $4x+b=39$، فما قيمة $b$؟ EN If $x=7$ solves the equation $4x+b=39$, what is $b$? Wrap x in first hint and x,b,4x in corresponding distractor reasons. In structured Steps and Verification normalize doubled backslash before cdot to a single literal backslash if confirmed after JSON parsing; do not change matrix row breaks or unrelated escapes. Keep titles, flat solution and options 9981–9984 (7,11 correct,28,35). Verify 39-4*7=11. All proposed math delimiters balanced by inspection. Before approval, reread fingerprints and option snapshots, validate serialized JSON and actual renderer. No changes applied.",
+      "derivedAnswer": "11",
+      "derivation": "39-4*7=11",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2178,
+      "sourcePath": "docs/BANK_V95_DRAFT_20261129.md",
+      "sourceBlob": "0a53c6b2feb7e2d6fa5d7bd7414c04f3f1a1f565",
+      "sourceRepairText": "2178 fingerprint aaa8ba0b2db590fdc877d22200ba6ffc. Wrap variable x in question and hint 2 in both languages; wrap 4x in flat solution and structured step 1. Normalize two literal backslashes before cdot in flat solutions and structured Verification to one after JSON parsing. Keep title, formula, options 8701–8704 and correct 8703 (4x+9=41). Check 4*8+9=41.",
+      "derivedAnswer": "4x+9=41",
+      "derivation": "x=8 satisfies equation",
+      "verificationScope": "PARTIAL_SOURCE_MATH_CHECK",
+      "limitations": "Only selected equation and verification available; full question and other choices not present.",
+      "coordinationNotes": [],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2273,
+      "sourcePath": "docs/BANK_V95_DRAFT_20261129.md",
+      "sourceBlob": "0a53c6b2feb7e2d6fa5d7bd7414c04f3f1a1f565",
+      "sourceRepairText": "2273 fingerprint a14a38c20b4b9b5a40787e896faac0aa. Wrap 6x+5=47 and x in both questions. In flat solutions and structured FormulaLatex, Steps, Substitution and Result replace (47-5)/6 with \\frac{47-5}{6} and 42/6 with \\frac{42}{6}; preserve existing delimiters and raw formula contract. Normalize doubled literal backslash before cdot in Verification only and matching flat text. Proposed option formatting only, preserve IDs and flags: 9081 \\frac{47+5}{6}; 9082 \\frac{47}{6}-5; 9083 \\frac{47-5}{6} (correct); 9084 \\frac{47-6}{5}. Option old values must match exact snapshot before any authorized update. Numeric values 26/3,17/6,7,41/5 distinct. Check 6*7+5=47. No semantic or student data changes. Validate serialized JSON, delimiters and actual renderer before publication. No execution authorized.",
+      "derivedAnswer": "(47-5)/6",
+      "derivation": "42/6=7; 26/3,17/6,7,41/5 distinct",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Option presentation changes preserve numeric value, IDs and correct flags; verify exact original code and client renderer.",
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2384,
+      "sourcePath": "docs/BANK_V96_DRAFT_20261129.md",
+      "sourceBlob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b",
+      "sourceRepairText": "2384 fingerprint fb20e74c98fa34076814b62901459d4e. Wrap both standalone x occurrences in both question languages with $x$. Replace exact (x+8)/4=11 with \\frac{x+8}{4}=11 in flat solutions and parsed Solution.FormulaLatex; replace (36+8)/4=11 with \\frac{36+8}{4}=11 in flat solutions and parsed Verification.Ar/En. Preserve existing delimiters, hints, titles and all options 9525–9528 (3,19,36*,52). Check (36+8)/4=11.",
+      "derivedAnswer": "36",
+      "derivation": "(x+8)/4=11 gives x=36",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2600,
+      "sourcePath": "docs/BANK_V96_DRAFT_20261129.md",
+      "sourceBlob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b",
+      "sourceRepairText": "2600 fingerprint 63fa9d96c73a3235eb52731fec1bf640. Wrap standalone x in both questions; replace exact x=(27+5)/4 with x=\\frac{27+5}{4} in flat solutions and parsed Substitution.Ar/En. Normalize two literal backslashes before cdot to one in flat solutions and parsed Verification.Ar/En. Preserve formula, titles, hints, options 10389–10392 (8*,5,7,32). Check 4*8-5=27.",
+      "derivedAnswer": "8",
+      "derivation": "4x-5=27 gives x=8",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 613,
+      "sourcePath": "docs/BANK_V97_DRAFT_20261129.md",
+      "sourceBlob": "5ea1b9d2648fa19bc18a52441677c3eb509c72d5",
+      "sourceRepairText": "613 fingerprint 4d48a556ac6e43ab2fa45dfe37a8303a. Question AR: مساحة مثلث $42\\,\\mathrm{cm}^2$ وقاعدته $12\\,\\mathrm{cm}$. ما ارتفاعه بالسنتيمتر؟ EN: A triangle has area $42\\,\\mathrm{cm}^2$ and base $12\\,\\mathrm{cm}$. What is its height in centimeters? In both flat solutions and parsed Solution.Steps[2], replace h=84/12=7 with h=\\frac{84}{12}=7 within existing delimiters. In flat and parsed verification brace denominator 2. In parsed structured fields normalize doubled literal backslashes before frac, times, Rightarrow only; do not alter JSON escapes directly. Options snapshot 2441=3.5 false,2442=6 false,2443=7 true,2444=14 false. Check 12*7/2=42.",
+      "derivedAnswer": "7",
+      "derivation": "2*42/12=7",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 614,
+      "sourcePath": "docs/BANK_V97_DRAFT_20261129.md",
+      "sourceBlob": "5ea1b9d2648fa19bc18a52441677c3eb509c72d5",
+      "sourceRepairText": "614 fingerprint 3f6ee19511a8d5677987336c63246783. Question AR: مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟ EN: A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters? Flat AR: القانون المستخدم: مساحة المثلث القائم تساوي نصف حاصل ضرب طولي الضلعين المتعامدين. لأن الضلعين متعامدان، يمثّلان القاعدة والارتفاع: $A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$. EN: Rule used: right-triangle area is half the product of the perpendicular side lengths. The perpendicular sides serve as base and height: $A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$. Options snapshot 2445=17 false,2446=36 true,2447=72 false,2448=81 false. Structured content absent; existing amendment g1-amend-614 must be reconciled before approval. No structure fabricated here.",
+      "derivedAnswer": "36",
+      "derivation": "9*8/2=36",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Preserve structured editorial content from consolidated eight; do not overwrite it with flat legacy-only solution. Merge bilingual measurement notation and reconcile g1-amend dependency."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 615,
+      "sourcePath": "docs/BANK_V98_DRAFT_20261129.md",
+      "sourceBlob": "6496984135e70e5d8016e32ec4573b86cecccb87",
+      "sourceRepairText": "615 fingerprint 9e29752d337a7fb7c59e586a306011ad. AR question: مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟ EN: A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters? In flat solutions retain verbal rule and explanation; replace calculation with $A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$ and wrap the given lengths with LaTeX. No structured content present; reconcile g1-amend-615 before approval. Options unchanged: 2449=30 false,2450=35 true,2451=60 false,2452=84 false. Check 14*5/2=35.",
+      "derivedAnswer": "35",
+      "derivation": "14*5/2=35",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Preserve structured editorial content from consolidated eight; do not overwrite it with flat legacy-only solution. Merge bilingual measurement notation and reconcile g1-amend dependency."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 616,
+      "sourcePath": "docs/BANK_V98_DRAFT_20261129.md",
+      "sourceBlob": "6496984135e70e5d8016e32ec4573b86cecccb87",
+      "sourceRepairText": "616 fingerprint 6ed9e50d0286e68a47ebf9ccb290f1b0. AR question: مستطيل أبعاده $10\\,\\mathrm{cm}$ و$6\\,\\mathrm{cm}$، قُسم بقطر إلى مثلثين. ما مساحة أحد المثلثين بالسنتيمتر المربع؟ EN: A rectangle measuring $10\\,\\mathrm{cm}$ by $6\\,\\mathrm{cm}$ is split into two triangles by a diagonal. What is the area of either triangle in square centimeters? Flat and parsed Steps[0]: replace 10×6=60 with $10\\times6=60$ and unit with $\\mathrm{cm}^2$; Steps[2] wrap 60 and 30 with units as appropriate. Flat and parsed Substitution: $A=\\frac{10\\times6}{2}=30$. Parsed FormulaLatex and Verification: normalize doubled literal backslashes before frac and times only, preserving JSON escaping. Unit field requires renderer contract check before changing; leave it unchanged now. Options unchanged 2453=16 false,2454=30 true,2455=32 false,2456=60 false. Check 2*30=60.",
+      "derivedAnswer": "30",
+      "derivation": "10*6/2=30",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2058,
+      "sourcePath": "docs/BANK_V101_DRAFT_20261129.md",
+      "sourceBlob": "bba89ae2c6170308debb837e492f687be5a6b554",
+      "sourceRepairText": "* 2058, fraction notation: both flat solutions and parsed Solution.FormulaLatex use 30=60/2. Replace that exact expression with 30=\\frac{60}{2}, preserving the existing delimiters for the flat solutions and the raw formula in structured data. Also revise the flat answer lines “$2{:}30$ وقت” and “$2{:}30$ Time” to “الوقت هو $2{:}30$.” and “The time is $2{:}30$.” Check the structured result and export composition before adoption. Correct option 8222 remains unchanged.",
+      "derivedAnswer": "2:30",
+      "derivation": "30 minutes is half of 60; recorded key half past two",
+      "verificationScope": "PARTIAL_SOURCE_MATH_CHECK",
+      "limitations": "Clock question and full options not present; confirm original hands/description.",
+      "coordinationNotes": [
+        "Coordinate clock scene and locale-specific time formatting."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2263,
+      "sourcePath": "docs/BANK_V101_DRAFT_20261129.md",
+      "sourceBlob": "bba89ae2c6170308debb837e492f687be5a6b554",
+      "sourceRepairText": "* 2263, Arabic wording and math direction: replace “الشريط A أطول من B، والشريط B أطول من C. أي شريط هو الأقصر؟ الخيارات D تعني أنها متساوية.” with “الشريط $A$ أطول من الشريط $B$، والشريط $B$ أطول من الشريط $C$. أيّ الأشرطة هو الأقصر؟ اختر $D$ إذا كانت أطوال الأشرطة الثلاثة متساوية.” In English use “Strip $A$ is longer than strip $B$, and strip $B$ is longer than strip $C$. Which strip is shortest? Choose $D$ if all three strips have the same length.” Correct option 9043 remains unchanged.",
+      "derivedAnswer": "C",
+      "derivation": "A>B>C implies C shortest",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Merge with later Arabic grammar repair; keep explicit all three lengths equal for option D."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 1750,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "sourceRepairText": "* **1750, explanation and prerequisite knowledge.** The flat AR solution ends with the imperative “قرّب كل سعر إلى أقرب عشرة بدلاً من رفعه دائماً.” The structured source correctly places it in CommonError, but the flat sequence lacks a label, turning the mistake into apparent advice. Replace the Arabic CommonError and corresponding flat sentence with “من الأخطاء الشائعة اختيار أقرب عشرة؛ هنا نحتاج إلى أول مضاعف للعشرة لا يقلّ عن السعر حتى يغطي التقدير ثمن كل سلعة.” English: “A common mistake is to use the nearest ten. Here, each replacement must be at least the price so that the estimate covers every item.” In both worked solutions and the structured formula replace the ceiling/summation expression with $50+70+90=210$, retaining raw math in the formula field. Explain $42\\to50$, $66\\to70$, $83\\to90$ in the steps. Check: $42+66+83=191$, and $210-191=8+4+7=19$. Preserves existing correct option 6991 and its value 210.",
+      "derivedAnswer": "210",
+      "derivation": "round upward 42,66,83 to 50,70,90; total 210; excess 19",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "CommonError must be clearly marked as a mistake, not presented as instructional advice."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2294,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "sourceRepairText": "* **2294, inline division and choice presentation.** In the bilingual question replace bare 612÷29 with $612\\div29$. In the two flat solutions and corresponding parsed structured formula, substitution and steps wherever the division occurs, render $600\\div30$ and $600\\div30=20$. Proposed raw option values by existing ID: 9165 → 600\\div20, 9166 → 600\\div30, 9167 → 700\\div30, 9168 → 610\\div30. Verify option renderer on both clients first. Each expression is identical in value to its source, and 9166 keeps the sole true flag.",
+      "derivedAnswer": "600/30",
+      "derivation": "612 nearest hundred 600,29 nearest ten 30; 600/30=20",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Option presentation changes preserve numeric value, IDs and correct flags; verify exact original code and client renderer.",
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 852,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "sourceRepairText": "852: Both flat solutions and parsed Solution.FormulaLatex use N=\\left\\lceil\\frac{145}{38}\\right\\rceil. Replace the ceiling notation with the grade-appropriate comparison $3\\times38=114<145\\leq152=4\\times38$. In the two worked solutions enclose the current bare calculations in math delimiters: $3\\times38=114$ and $145-114=31$. AR explanation: ثلاث حافلات لا تكفي، إذ يبقى 31 طالبًا. أربع حافلات تتسع للجميع وتبقى سبعة مقاعد فارغة. EN: Three buses leave 31 pupils without a seat. Four buses carry everyone with seven seats to spare. Preserve option IDs 3401–3404 and the sole true option 3402. Source fingerprint 56d890fa1280380cafbaddea6fb1cfe6 (same content fingerprint expression as V102); no active linked amendment in this read.",
+      "derivedAnswer": "4",
+      "derivation": "3*38=114<145<=152=4*38",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Grade-appropriate comparison; raw FormulaLatex must not contain inline dollar delimiters."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 1589,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "sourceRepairText": "1589: The general formula N=L/l uses visually similar upper/lower case letters. Replace it in the bilingual flat solutions and parsed Solution.FormulaLatex with \\frac{1200}{75}=16. Explain the operation in the step before substitution: عدد القطع يساوي طول الحبل بالسنتيمتر مقسومًا على طول القطعة بالسنتيمتر. / Divide the rope length in centimetres by the piece length in centimetres. Replace 1200/75=16 with \\frac{1200}{75}=16 in flat and structured substitution wherever present, retaining field-specific delimiters. Keep the independent check $16\\times75=1200$. Option 6347 stays correct and options 6345–6348 retain their IDs and values. Source fingerprint 6cdf5f73a5161150c346c643c17c39f0; no active linked amendment in this read.",
+      "derivedAnswer": "16",
+      "derivation": "1200/75=16",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Prefer meaningful variable names or arithmetic rather than visually similar l/L; retain units and independent check."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2295,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "sourceRepairText": "2295: Old bilingual question contains bare Unicode minus and slash fractions; replace AR with \"أي عدد هو الأصغر: $-0.6$، $-\\frac{3}{4}$، $-0.5$، $-\\frac{1}{4}$؟\" and EN with \"Which number is smallest: $-0.6$, $-\\frac{3}{4}$, $-0.5$, $-\\frac{1}{4}$?\" Replace $-3/4=-0.75$ and $-1/4=-0.25$ with properly braced fractions in bilingual flat solutions and parsed structured Steps/Substitution. Preserve all options 9169–9172 and key 9170. Exact old question AR md5 3a51699f1f20bd3d6e055ee43cbace52; flat solution AR md5 87125b8d6d0b4a0157f0a0dc97cf5026; EN b90553cd707277682fd99a81523996a7.",
+      "derivedAnswer": "-3/4",
+      "derivation": "-0.75<-0.6<-0.5<-0.25",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2555,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "sourceRepairText": "2555: Replace FormulaLatex \"-6/8=-3/4\" with \"-\\frac{6}{8}=-\\frac{3}{4}\", and replace $3/4=0.75$ and $-6/8=-0.75$ in bilingual flat/structured Steps/Substitution with $\\frac{3}{4}=0.75$ and $-\\frac{6}{8}=-0.75$. Preserve all option IDs and key 10210. Exact old flat solution AR md5 a489c2972f5cedc6b299f3f3a2f46456; EN 53244f5a78268f1482dfbeb4fbc5d1da.",
+      "derivedAnswer": "key id 10210",
+      "derivation": "-6/8=-3/4=-0.75; 3/4=0.75",
+      "verificationScope": "PARTIAL_SOURCE_MATH_CHECK",
+      "limitations": "Full question and options not present; verify actual task/key.",
+      "coordinationNotes": [],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2599,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "sourceRepairText": "2599: The flat solution ends with \"أهمل الصفر.\" / \"Omits zero.\" without a label; this reads like an instruction contradicting the correct enumeration. Replace this final sentence and parsed Solution.CommonError (not the answer) with \"خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما.\" / \"Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them.\" The distractor explanation for option 10385 can retain its diagnostic meaning. Preserve options 10385–10388 and key 10388. Exact old flat solution AR md5 f82cfa16f8ad3ee8e242a68de39d61b0; EN 835fb59ecbe156c28ddd332fae7bf1ff.",
+      "derivedAnswer": "3",
+      "derivation": "integers strictly between -2 and 2 are -1,0,1",
+      "verificationScope": "DERIVED_FROM_REPAIR_EXCERPT",
+      "limitations": "Not full option or live source verification; exact original field guards still required.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change.",
+        "CommonError must be clearly marked as a mistake, not presented as instructional advice."
+      ],
+      "status": "OFFLINE_REPAIR_REVIEW_NOT_IMPORTABLE"
+    }
+  ],
+  "holds": [
+    "Historical count of 45 records is reconciled across V94–V127; not equivalent to 45 fresh live validations.",
+    "Four partial-source records require complete original question and option review.",
+    "Official source fingerprints, exact before values, all overlapping patches, client rendering and import validation remain pending. No production writes."
+  ]
+}
