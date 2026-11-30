@@ -1,0 +1,2521 @@
+{
+  "status": "OFFLINE_REVIEW_PROPOSAL_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseCommit": "6e372d665a53f0b603117921e08e2ed2a5a1b907",
+  "previousReviewCommit": "a31c05408f641001312c026c6e01164d5d6e1862",
+  "scope": "V113–V114; 19 offline candidates only",
+  "checks": {
+    "uniqueKeys": 19,
+    "uniqueArabicStems": 19,
+    "uniqueEnglishStems": 19,
+    "fourDistinctOptionStringsAndOneKey": 19,
+    "scopeAndStructuredMetadataConsistency": 19,
+    "correctAnswerPreservedInProposedReordering": 19,
+    "independentlyRecomputedKeys": [
+      [
+        "11/24",
+        "4/9",
+        "8",
+        "2/9",
+        "10",
+        "1/3",
+        "9",
+        "0.7",
+        "4"
+      ],
+      [
+        "16",
+        "84",
+        "6",
+        "[10,15)",
+        "13",
+        "33",
+        "7",
+        "21\\%",
+        "x<13",
+        "25"
+      ]
+    ],
+    "optionPositionCountsBefore": [
+      2,
+      6,
+      8,
+      3
+    ],
+    "optionPositionCountsAfter": [
+      5,
+      5,
+      5,
+      4
+    ],
+    "cumulativeReviewBefore": [
+      10,
+      52,
+      68,
+      19
+    ],
+    "cumulativeReviewAfter": [
+      37,
+      37,
+      38,
+      37
+    ],
+    "byBatch": [
+      {
+        "batch": "V113",
+        "before": [
+          1,
+          2,
+          4,
+          2
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "batch": "V114",
+        "before": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          3,
+          2
+        ]
+      }
+    ],
+    "wordingChanges": 7,
+    "changes": 15
+  },
+  "reviewNotes": [
+    "All 19 keys independently recomputed from stems. Seven wording clarifications; clarify equal probability, independent reroll, whole-number percentages and same student in weighted tests. Check whether event bounds and conditional probability suit the approved grade-nine skills in final curriculum review.",
+    "Stored order only; runtime shuffling not verified.",
+    "No full semantic comparison against live bank or other branches.",
+    "No renderer or CI execution.",
+    "Patch proposal only; original files unchanged. Revalidate source blobs and full review before use. No production writes."
+  ],
+  "changes": [
+    {
+      "key": "growth-v113-grade-9-unequal-bag-paths",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "نختار أحد كيسين بقطعة نقد عادلة، ثم نسحب كرة عشوائياً من الكيس المختار. في الأول كرة حمراء وثلاث زرقاء، وفي الثاني كرتان حمراوان وواحدة زرقاء. ما احتمال سحب كرة حمراء؟",
+          "En": "A fair coin selects one of two bags. A ball is then drawn uniformly from that bag. The first contains one red and three blue balls, the second two red and one blue. What is the probability of red?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3/7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "LatexCode": "11/24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "LatexCode": "11/12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نختار أحد كيسين باحتمالين متساويين باستعمال قطعة نقد عادلة، ثم نسحب كرة من الكيس المختار بحيث تكون جميع كراته متساوية الاحتمال في السحب. في الأول كرة حمراء وثلاث كرات زرقاء، وفي الثاني كرتان حمراوان وكرة زرقاء. ما احتمال سحب كرة حمراء؟",
+          "En": "A fair coin selects one of two bags. A ball is then drawn uniformly from that bag. The first contains one red and three blue balls, the second two red and one blue. What is the probability of red?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3/7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "LatexCode": "11/12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          },
+          {
+            "LatexCode": "11/24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+              "En": "Pools the balls as if there were one bag."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل وزني اختيار الكيسين.",
+              "En": "Omits both bag-selection weights."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "ندير قرصاً عادلاً بثلاثة ألوان متساوية ثلاث مرات مستقلة. ما احتمال أن يظهر أول لون مكرر في الدورة الثالثة بالضبط؟",
+          "En": "Spin a fair three-colour spinner independently three times. What is the probability that the first repeat occurs on spin three?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "LatexCode": "4/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ندير قرصاً مقسماً إلى ثلاثة قطاعات متساوية، لكل منها لون مختلف، ثلاث مرات مستقلة. ما احتمال أن تكون نتيجتا الدوران الأول والثاني مختلفتين، وأن يطابق لون الدوران الثالث أحد اللونين السابقين؟",
+          "En": "Spin a fair three-colour spinner independently three times. What is the probability that the first repeat occurs on spin three?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "LatexCode": "4/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص شرطاً واحداً فقط.",
+              "En": "Checks only one condition."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+              "En": "Requires repeating only the first colour."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-cropped-dice-diagonal",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "رُمِي حجرا نرد مختلفا اللون، أوجههما من $1$ إلى $6$. عُلم أن الفرق المطلق بين العددين يساوي $2$. كم زوجاً مرتباً يظل ممكناً؟",
+          "En": "Two differently coloured six-sided dice show numbers from $1$ to $6$. Their absolute difference is known to be $2$. How many ordered outcomes remain possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "رُمِي حجرا نرد مختلفا اللون، أوجههما من $1$ إلى $6$. عُلم أن الفرق المطلق بين العددين يساوي $2$. كم زوجاً مرتباً يظل ممكناً؟",
+          "En": "Two differently coloured six-sided dice show numbers from $1$ to $6$. Their absolute difference is known to be $2$. How many ordered outcomes remain possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الترتيبات المعكوسة.",
+              "En": "Omits reversed orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+              "En": "Assumes one partner for each first-die value."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "نرمي حجر نرد عادلاً. إذا ظهر $1$ أو $2$ نرميه مرة ثانية مستقلة ونعتمد النتيجة الثانية، وإلا نعتمد الأولى. ما احتمال أن تكون النتيجة المعتمدة $6$؟",
+          "En": "Roll a fair die. If it shows $1$ or $2$, reroll independently once and keep the second result. Otherwise keep the first. What is the probability that the kept result is $6$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "LatexCode": "1/18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نرمي حجر نرد عادلاً. إذا ظهر $1$ أو $2$، نعيد الرمي مرة واحدة بصورة مستقلة عن الرمية الأولى ونعتمد النتيجة الثانية. وإلا نعتمد النتيجة الأولى. ما احتمال أن تكون النتيجة المعتمدة $6$؟",
+          "En": "Roll a fair die. If it shows $1$ or $2$, reroll independently once and keep the second result. Otherwise keep the first. What is the probability that the kept result is $6$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "LatexCode": "2/9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+              "En": "Treats the second chance as guaranteed."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب النجاح بعد الإعادة وحده.",
+              "En": "Counts only success after a reroll."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-rectangular-lattice-path",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "للوصول إلى المكتبة يجب السير ثلاث خطوات شرقاً وخطوتين شمالاً، بأي ترتيب. كم مساراً مختلفاً يمكن سلوكه إذا اختلف المساران عند اختلاف ترتيب الخطوات؟",
+          "En": "A walk to a library requires three east steps and two north steps in any order. How many distinct step sequences reach it?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "للوصول إلى المكتبة يجب السير ثلاث خطوات شرقاً وخطوتين شمالاً، بأي ترتيب. كم مساراً مختلفاً يمكن سلوكه إذا اختلف المساران عند اختلاف ترتيب الخطوات؟",
+          "En": "A walk to a library requires three east steps and two north steps in any order. How many distinct step sequences reach it?"
+        },
+        "Options": [
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد كل زوج مواضع مرتين.",
+              "En": "Counts each position pair twice."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحدد موقع خطوة شمالية واحدة فقط.",
+              "En": "Specifies only one north step."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل جميع سلاسل الطول خمسة دون ضبط عدد الخطوات شمالاً.",
+              "En": "Counts all length-five sequences regardless of their north-step count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-unique-middle-draw",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "نخلط البطاقات المرقمة من $1$ إلى $5$ عشوائياً ثم نكشف أول ثلاث بطاقات بالترتيب. ما احتمال أن تكون قيمة البطاقة الثانية بين قيمتي الأولى والثالثة؟",
+          "En": "Uniformly shuffle cards numbered $1$ through $5$ and reveal the first three in order. What is the probability that the second value lies between the first and third?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نخلط البطاقات المرقمة من $1$ إلى $5$ بحيث تكون جميع ترتيباتها متساوية الاحتمال، ثم نكشف أول ثلاث بطاقات بالترتيب. ما احتمال أن تقع قيمة البطاقة الثانية بين قيمتي الأولى والثالثة؟",
+          "En": "Uniformly shuffle cards numbered $1$ through $5$ and reveal the first three in order. What is the probability that the second value lies between the first and third?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب الترتيب التصاعدي وحده.",
+              "En": "Counts only increasing order."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن وجود حالتين لفظيتين يجعلهما متساويتين في الاحتمال.",
+              "En": "Treats the two verbal cases as equally likely."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب احتمال وجود القيمة المتوسطة في أحد الطرفين.",
+              "En": "Counts the middle value at either end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-locked-pair-keyring",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "توجد خمسة مفاتيح مختلفة. نختار مفتاحين لحامل واحد دون اعتبار للترتيب، لكن مفتاحَي المخزن لا يجوز وضعهما معاً. كم اختياراً مسموحاً؟",
+          "En": "Five distinct keys are available. Choose two for one holder, ignoring order, but the two storage keys may not be chosen together. How many choices are allowed?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "توجد خمسة مفاتيح مختلفة. نختار مفتاحين لحامل واحد دون اعتبار للترتيب، لكن مفتاحَي المخزن لا يجوز وضعهما معاً. كم اختياراً مسموحاً؟",
+          "En": "Five distinct keys are available. Choose two for one holder, ignoring order, but the two storage keys may not be chosen together. How many choices are allowed?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج المسموحة مرتبة.",
+              "En": "Counts allowed pairs in both orders."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مفتاحَي المخزن تماماً.",
+              "En": "Removes both storage keys entirely."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الزوج المحظور مرتين.",
+              "En": "Subtracts the forbidden pair twice."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "في يوم مختار عشوائياً، احتمال أن يتدرب فريق الرسم $0.7$ واحتمال أن يتدرب فريق الموسيقى $0.6$. ما أصغر احتمال ممكن أن يتدرب فريق واحد على الأقل؟",
+          "En": "On a randomly selected day, the art team practises with probability $0.7$ and the music team with probability $0.6$. What is the smallest possible probability that at least one practises?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0.3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "LatexCode": "0.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "LatexCode": "0.7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "في يوم مختار عشوائياً، احتمال أن يتدرب فريق الرسم $0.7$ واحتمال أن يتدرب فريق الموسيقى $0.6$. ما أصغر احتمال ممكن أن يتدرب فريق واحد على الأقل؟",
+          "En": "On a randomly selected day, the art team practises with probability $0.7$ and the music team with probability $0.6$. What is the smallest possible probability that at least one practises?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0.7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "0.3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "LatexCode": "0.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا أصغر احتمال للتقاطع.",
+              "En": "This is the minimum intersection probability."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+              "En": "Does not cover the larger art probability."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+              "En": "This is the largest possible union."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v113-grade-9-identical-tokens-bins",
+      "sourceFile": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "before": {
+        "Question": {
+          "Ar": "نوزع ثلاث قطع متماثلة بين صندوقين مختلفي اللون. يجوز ترك صندوق فارغاً. إذا سجلنا عدد القطع في كل صندوق، فكم سجلاً مختلفاً يمكن أن نحصل عليه؟",
+          "En": "Distribute three identical counters between two differently coloured boxes. Empty boxes are allowed. Recording the count in each box, how many distinct records are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نوزع ثلاث قطع متماثلة بين صندوقين مختلفي اللون. يجوز ترك صندوق فارغاً. إذا سجلنا عدد القطع في كل صندوق، فكم سجلاً مختلفاً يمكن أن نحصل عليه؟",
+          "En": "Distribute three identical counters between two differently coloured boxes. Empty boxes are allowed. Recording the count in each box, how many distinct records are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل أحد طرفي المجال.",
+              "En": "Omits one endpoint of the range."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+              "En": "Distinguishes individual counters although only counts are recorded."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-missing-average-score",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "درجتا اختبارين هما $65$ و$80$، ووزن كل منهما واحد. وزن الاختبار الأخير اثنان. ما أقل درجة صحيحة في الاختبار الأخير تجعل المتوسط الموزون $78$ على الأقل؟",
+          "En": "Two tests scored $65$ and $80$ with weight one each. The final test has weight two. What is the least integer final score giving a weighted mean of at least $78$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "83",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقرّب إلى الأسفل فيخالف الحد الأدنى.",
+              "En": "Rounds down below the threshold."
+            }
+          },
+          {
+            "LatexCode": "89",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الاختبارات الثلاثة بأوزان متساوية.",
+              "En": "Gives all tests equal weight."
+            }
+          },
+          {
+            "LatexCode": "84",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "78",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+              "En": "Equates the required score with the target mean."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقرّب إلى الأسفل فيخالف الحد الأدنى.",
+              "En": "Rounds down below the threshold."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الاختبارات الثلاثة بأوزان متساوية.",
+              "En": "Gives all tests equal weight."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+              "En": "Equates the required score with the target mean."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "حصل طالب على درجتين $65$ و$80$ في اختبارين وزن كل منهما واحد، ووزن الاختبار النهائي اثنان. ما أصغر عدد صحيح يمكن أن يحصل عليه في الاختبار النهائي ليصبح المتوسط الموزون $78$ على الأقل؟",
+          "En": "A student scored $65$ and $80$ on two tests with weight one each. The final test has weight two. What is the least integer final score giving a weighted mean of at least $78$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "83",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقرّب إلى الأسفل فيخالف الحد الأدنى.",
+              "En": "Rounds down below the threshold."
+            }
+          },
+          {
+            "LatexCode": "89",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الاختبارات الثلاثة بأوزان متساوية.",
+              "En": "Gives all tests equal weight."
+            }
+          },
+          {
+            "LatexCode": "84",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "78",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+              "En": "Equates the required score with the target mean."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقرّب إلى الأسفل فيخالف الحد الأدنى.",
+              "En": "Rounds down below the threshold."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعامل الاختبارات الثلاثة بأوزان متساوية.",
+              "En": "Gives all tests equal weight."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+              "En": "Equates the required score with the target mean."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-percent-mixture",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "في وعاء $12$ لتراً من محلول تركيزه الحجمي $30\\%$. نضيف ماءً نقياً ونفترض أن الحجوم تُجمع. ما أقل عدد صحيح من لترات الماء يجعل التركيز لا يتجاوز $20\\%$؟",
+          "En": "A container holds $12$ litres of a solution at $30\\%$ by volume. Add pure water, assuming volumes add. What is the least whole number of litres of water that makes the concentration at most $20\\%$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الحجم الكلي بدلاً من الماء المضاف.",
+              "En": "Gives final volume instead of water added."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي التركيز فوق الحد المطلوب.",
+              "En": "Leaves the concentration above the limit."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+              "En": "Doubles the volume without finding the minimum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الحجم الكلي بدلاً من الماء المضاف.",
+              "En": "Gives final volume instead of water added."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي التركيز فوق الحد المطلوب.",
+              "En": "Leaves the concentration above the limit."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+              "En": "Doubles the volume without finding the minimum."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يحتوي وعاء على $12$ لتراً من محلول تركيزه الحجمي $30\\%$. نضيف ماءً نقياً بافتراض أن حجم المزيج يساوي مجموع الحجمين. ما أقل عدد صحيح من اللترات التي يجب إضافتها حتى لا يتجاوز التركيز $20\\%$؟",
+          "En": "A container holds $12$ litres of a solution at $30\\%$ by volume. Add pure water, assuming volumes add. What is the least whole number of litres of water that makes the concentration at most $20\\%$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الحجم الكلي بدلاً من الماء المضاف.",
+              "En": "Gives final volume instead of water added."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي التركيز فوق الحد المطلوب.",
+              "En": "Leaves the concentration above the limit."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+              "En": "Doubles the volume without finding the minimum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الحجم الكلي بدلاً من الماء المضاف.",
+              "En": "Gives final volume instead of water added."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي التركيز فوق الحد المطلوب.",
+              "En": "Leaves the concentration above the limit."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+              "En": "Doubles the volume without finding the minimum."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-affine-inversion",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "يعرض مؤشّر القيمة $r=14-0.8x$. أي مجال للقيم الحقيقية $x$ يجعل القراءة تحقق $2<r\\le6$؟",
+          "En": "A gauge displays $r=14-0.8x$. Which interval of real inputs $x$ produces a reading satisfying $2<r\\le6$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(10,15]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل إدراج الطرفين.",
+              "En": "Swaps endpoint inclusion."
+            }
+          },
+          {
+            "LatexCode": "[10,15)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "[10,15]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يدخل القراءة الدنيا المستبعدة.",
+              "En": "Includes the excluded lower reading."
+            }
+          },
+          {
+            "LatexCode": "(10,15)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط القراءة العليا المسموح بها.",
+              "En": "Drops the allowed upper reading."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل إدراج الطرفين.",
+              "En": "Swaps endpoint inclusion."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يدخل القراءة الدنيا المستبعدة.",
+              "En": "Includes the excluded lower reading."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط القراءة العليا المسموح بها.",
+              "En": "Drops the allowed upper reading."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يعرض مؤشّر القيمة $r=14-0.8x$. أي مجال للقيم الحقيقية $x$ يجعل القراءة تحقق $2<r\\le6$؟",
+          "En": "A gauge displays $r=14-0.8x$. Which interval of real inputs $x$ produces a reading satisfying $2<r\\le6$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "[10,15)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(10,15]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل إدراج الطرفين.",
+              "En": "Swaps endpoint inclusion."
+            }
+          },
+          {
+            "LatexCode": "[10,15]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يدخل القراءة الدنيا المستبعدة.",
+              "En": "Includes the excluded lower reading."
+            }
+          },
+          {
+            "LatexCode": "(10,15)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط القراءة العليا المسموح بها.",
+              "En": "Drops the allowed upper reading."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل إدراج الطرفين.",
+              "En": "Swaps endpoint inclusion."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يدخل القراءة الدنيا المستبعدة.",
+              "En": "Includes the excluded lower reading."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط القراءة العليا المسموح بها.",
+              "En": "Drops the allowed upper reading."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-integer-budget-two-groups",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "تشارك مجموعتان في نشاط يضم $42$ طالباً. يجب أن يكون عدد طلاب المجموعة الأولى أكبر من ضعف عدد الثانية. ما أكبر عدد ممكن لطلاب المجموعة الثانية؟",
+          "En": "Two groups contain $42$ students in total. The first must have strictly more than twice as many students as the second. What is the greatest possible size of the second group?"
+        },
+        "Options": [
+          {
+            "LatexCode": "21",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض مجموعتين متساويتين.",
+              "En": "Assumes equal groups."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة الممنوعة.",
+              "En": "Allows the forbidden equality."
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "28",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حجم المجموعة الأكبر عند المساواة.",
+              "En": "Gives the larger group's size at equality."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض مجموعتين متساويتين.",
+              "En": "Assumes equal groups."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة الممنوعة.",
+              "En": "Allows the forbidden equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حجم المجموعة الأكبر عند المساواة.",
+              "En": "Gives the larger group's size at equality."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تشارك مجموعتان في نشاط يضم $42$ طالباً. يجب أن يكون عدد طلاب المجموعة الأولى أكبر من ضعف عدد الثانية. ما أكبر عدد ممكن لطلاب المجموعة الثانية؟",
+          "En": "Two groups contain $42$ students in total. The first must have strictly more than twice as many students as the second. What is the greatest possible size of the second group?"
+        },
+        "Options": [
+          {
+            "LatexCode": "21",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض مجموعتين متساويتين.",
+              "En": "Assumes equal groups."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة الممنوعة.",
+              "En": "Allows the forbidden equality."
+            }
+          },
+          {
+            "LatexCode": "28",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حجم المجموعة الأكبر عند المساواة.",
+              "En": "Gives the larger group's size at equality."
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض مجموعتين متساويتين.",
+              "En": "Assumes equal groups."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة الممنوعة.",
+              "En": "Allows the forbidden equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حجم المجموعة الأكبر عند المساواة.",
+              "En": "Gives the larger group's size at equality."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-odd-threshold-sum",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "مجموع ثلاثة أعداد فردية موجبة متتالية أقل من $100$. ما أكبر قيمة ممكنة للعدد الأوسط؟",
+          "En": "Three consecutive positive odd integers have sum less than $100$. What is the greatest possible middle integer?"
+        },
+        "Options": [
+          {
+            "LatexCode": "31",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يترك عدداً فردياً أكبر صالحاً.",
+              "En": "Leaves a larger valid odd integer."
+            }
+          },
+          {
+            "LatexCode": "33",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "35",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المجموع أكبر من الحد.",
+              "En": "Makes the sum exceed the bound."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الفردية.",
+              "En": "Ignores the oddness requirement."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يترك عدداً فردياً أكبر صالحاً.",
+              "En": "Leaves a larger valid odd integer."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المجموع أكبر من الحد.",
+              "En": "Makes the sum exceed the bound."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الفردية.",
+              "En": "Ignores the oddness requirement."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "مجموع ثلاثة أعداد فردية موجبة متتالية أقل من $100$. ما أكبر قيمة ممكنة للعدد الأوسط؟",
+          "En": "Three consecutive positive odd integers have sum less than $100$. What is the greatest possible middle integer?"
+        },
+        "Options": [
+          {
+            "LatexCode": "31",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يترك عدداً فردياً أكبر صالحاً.",
+              "En": "Leaves a larger valid odd integer."
+            }
+          },
+          {
+            "LatexCode": "35",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المجموع أكبر من الحد.",
+              "En": "Makes the sum exceed the bound."
+            }
+          },
+          {
+            "LatexCode": "33",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الفردية.",
+              "En": "Ignores the oddness requirement."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يترك عدداً فردياً أكبر صالحاً.",
+              "En": "Leaves a larger valid odd integer."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المجموع أكبر من الحد.",
+              "En": "Makes the sum exceed the bound."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الفردية.",
+              "En": "Ignores the oddness requirement."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v114-grade-9-bounded-price-after-rebate",
+      "sourceFile": "docs/bank-drafts/V114_grade9_inequalities_20261129.json",
+      "sourceBlob": "470d9a2208cf99331646bb99cd45c1b8116e479c",
+      "before": {
+        "Question": {
+          "Ar": "زاد سعر سلعة من $80$ إلى $100$ ريال. ما أقل نسبة خصم من السعر الجديد تجعل السعر النهائي أقل من السعر الأصلي، إذا كانت نسبة الخصم عدداً صحيحاً مئوياً؟",
+          "En": "An item's price rose from $80$ to $100$ riyals. What is the smallest whole-number percentage discount on the new price that makes the final price strictly lower than the original?"
+        },
+        "Options": [
+          {
+            "LatexCode": "20\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعيد السعر إلى قيمته الأصلية فقط.",
+              "En": "Merely returns the price to its original value."
+            }
+          },
+          {
+            "LatexCode": "25\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نسبة الزيادة محسوبة من السعر القديم.",
+              "En": "This is the increase relative to the old price."
+            }
+          },
+          {
+            "LatexCode": "19\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي السعر أعلى من السعر القديم.",
+              "En": "Leaves the price above the original."
+            }
+          },
+          {
+            "LatexCode": "21\\%",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعيد السعر إلى قيمته الأصلية فقط.",
+              "En": "Merely returns the price to its original value."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نسبة الزيادة محسوبة من السعر القديم.",
+              "En": "This is the increase relative to the old price."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي السعر أعلى من السعر القديم.",
+              "En": "Leaves the price above the original."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ارتفع سعر سلعة من $80$ ريالاً إلى $100$ ريال. ما أصغر نسبة خصم على السعر الجديد تجعل السعر النهائي أقل من السعر الأصلي، إذا كان عدد النقاط المئوية للخصم عدداً صحيحاً؟",
+          "En": "An item's price rose from $80$ to $100$ riyals. What is the smallest whole-number percentage discount on the new price that makes the final price strictly lower than the original?"
+        },
+        "Options": [
+          {
+            "LatexCode": "20\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعيد السعر إلى قيمته الأصلية فقط.",
+              "En": "Merely returns the price to its original value."
+            }
+          },
+          {
+            "LatexCode": "25\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نسبة الزيادة محسوبة من السعر القديم.",
+              "En": "This is the increase relative to the old price."
+            }
+          },
+          {
+            "LatexCode": "19\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي السعر أعلى من السعر القديم.",
+              "En": "Leaves the price above the original."
+            }
+          },
+          {
+            "LatexCode": "21\\%",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعيد السعر إلى قيمته الأصلية فقط.",
+              "En": "Merely returns the price to its original value."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نسبة الزيادة محسوبة من السعر القديم.",
+              "En": "This is the increase relative to the old price."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي السعر أعلى من السعر القديم.",
+              "En": "Leaves the price above the original."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
