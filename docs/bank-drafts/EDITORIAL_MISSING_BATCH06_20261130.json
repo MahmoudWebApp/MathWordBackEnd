@@ -1,0 +1,1523 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 12,
+    "originalOptions": 48,
+    "correctKeysVerified": 12,
+    "structuredBilingualProposals": 12,
+    "mixedLanguageOptionHolds": 5,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "507 aligns class identifiers across Arabic stem and options. 705 states independence explicitly. 510 distinguishes ordinary convergence from Cesaro summation; 512 gives a general dyadic-block lower bound. 619 raw percent choice strings require renderer checks; preserve original values. 649 verification uses determinant-preserving row subtraction. 614/615 preserve original square-centimeter meaning. Difficulty levels proposed, not authoritative. FormulaLatex fields containing English text need locale review; schema/import and visual tests pending. No source fingerprint conversion or live edits."
+  ],
+  "rows": [
+    {
+      "problemId": 504,
+      "sourceGuard": "9efb4d4ecd423bc94b05a423653d8f6d",
+      "solutionGuard": "120fcab618cfd139c7e734abd884a1c8",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 2005,
+          "order": 1,
+          "value": "\\frac79"
+        },
+        {
+          "correct": false,
+          "id": 2006,
+          "order": 2,
+          "value": "\\frac7{11}"
+        },
+        {
+          "correct": false,
+          "id": 2007,
+          "order": 3,
+          "value": "\\text{متساويان (Both equal)}"
+        },
+        {
+          "correct": false,
+          "id": 2008,
+          "order": 4,
+          "value": "\\text{المعطيات غير كافية (Insufficient info)}"
+        }
+      ],
+      "correctOptionId": 2005,
+      "originalStems": {
+        "Ar": "أيهما أكبر: $\\frac79$ أم $\\frac7{11}$؟",
+        "En": "Which is greater, $\\frac79$ or $\\frac7{11}$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "قارن حجم الجزء الواحد في الكسرين.",
+              "En": "Compare the size of one unit fraction in each fraction."
+            },
+            {
+              "Ar": "عند تساوي البسطين، أي المقامين يعطي أجزاء أكبر؟",
+              "En": "With equal numerators, which denominator gives larger pieces?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند مقارنة كسرين موجبين لهما البسط نفسه، يكون الكسر ذو المقام الأصغر أكبر.",
+              "En": "For positive fractions with the same numerator, the smaller denominator gives the larger fraction."
+            },
+            "FormulaLatex": "\\frac ab>\\frac ac\\quad(a>0,\\ 0<b<c)",
+            "Steps": [
+              {
+                "Ar": "البسطان متساويان ويساويان 7.",
+                "En": "Both numerators equal 7."
+              },
+              {
+                "Ar": "التسع أكبر من الجزء الحادي عشر من الواحد نفسه.",
+                "En": "One ninth is larger than one eleventh of the same whole."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac79=\\frac{77}{99}>\\frac{63}{99}=\\frac7{11}$",
+              "En": "$\\frac79=\\frac{77}{99}>\\frac{63}{99}=\\frac7{11}$"
+            },
+            "Result": {
+              "Ar": "$\\frac79$",
+              "En": "$\\frac79$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$7\\times11=77>63=7\\times9$",
+              "En": "$7\\times11=77>63=7\\times9$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر المقام الأكبر دليلاً على كبر الكسر عند تساوي البسطين.",
+              "En": "Do not assume a larger denominator means a larger fraction when numerators are equal."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الأجزاء من أحد عشر أصغر من الأجزاء من تسعة.",
+                "En": "Elevenths are smaller than ninths."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسران لهما قيمتان مختلفتان عند توحيد المقامين.",
+                "En": "The fractions have different values over a common denominator."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "البسط والمقام معلومان في الكسرين.",
+                "En": "Both numerators and denominators are known."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند مقارنة كسرين موجبين لهما البسط نفسه، يكون الكسر ذو المقام الأصغر أكبر.\n\n$\\frac ab>\\frac ac\\quad(a>0,\\ 0<b<c)$\n\n1. البسطان متساويان ويساويان 7.\n\n2. التسع أكبر من الجزء الحادي عشر من الواحد نفسه.\n\n$\\frac79=\\frac{77}{99}>\\frac{63}{99}=\\frac7{11}$\n\n$\\frac79$\n\n$7\\times11=77>63=7\\times9$\n\nلا تعتبر المقام الأكبر دليلاً على كبر الكسر عند تساوي البسطين.",
+        "DetailedSolutionEn": "For positive fractions with the same numerator, the smaller denominator gives the larger fraction.\n\n$\\frac ab>\\frac ac\\quad(a>0,\\ 0<b<c)$\n\n1. Both numerators equal 7.\n\n2. One ninth is larger than one eleventh of the same whole.\n\n$\\frac79=\\frac{77}{99}>\\frac{63}{99}=\\frac7{11}$\n\n$\\frac79$\n\n$7\\times11=77>63=7\\times9$\n\nDo not assume a larger denominator means a larger fraction when numerators are equal."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 507,
+      "sourceGuard": "833e239122d810b651437a2f29e40f9e",
+      "solutionGuard": "44ca74387f3ba5d5d2896d0cf880861e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2017,
+          "order": 1,
+          "value": "\\text{الصف أ (Class A)}"
+        },
+        {
+          "correct": true,
+          "id": 2018,
+          "order": 2,
+          "value": "\\text{الصف ب (Class B)}"
+        },
+        {
+          "correct": false,
+          "id": 2019,
+          "order": 3,
+          "value": "\\text{النسب متساوية (Equal shares)}"
+        },
+        {
+          "correct": false,
+          "id": 2020,
+          "order": 4,
+          "value": "\\text{لا يمكن المقارنة (Cannot compare)}"
+        }
+      ],
+      "correctOptionId": 2018,
+      "originalStems": {
+        "Ar": "في الصف الأول يأتي 3 من أصل 8 طلاب بالدراجة، وفي الصف الثاني يأتي 4 من أصل 10. أي صف فيه نسبة أكبر من راكبي الدراجات؟",
+        "En": "In class A, 3 of 8 pupils cycle to school. In class B, 4 of 10 cycle. Which class has the larger fraction of cyclists?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في الصف أ يأتي $3$ من أصل $8$ طلاب بالدراجة، وفي الصف ب يأتي $4$ من أصل $10$ طلاب بالدراجة. أي الصفين فيه نسبة أكبر من راكبي الدراجات؟",
+        "QuestionTextEn": "In class A, 3 of 8 pupils cycle to school. In class B, 4 of 10 pupils cycle to school. Which class has the larger fraction of cyclists?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اكتب نسبة راكبي الدراجات إلى جميع الطلاب في كل صف.",
+              "En": "Write cyclists divided by total pupils for each class."
+            },
+            {
+              "Ar": "وحّد المقامين أو استخدم الضرب التبادلي.",
+              "En": "Use a common denominator or cross multiplication."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نقارن الكسرين لا العددين المطلقين.",
+              "En": "Compare fractions rather than absolute counts."
+            },
+            "FormulaLatex": "\\frac ab<\\frac cd\\iff ad<bc\\quad(b,d>0)",
+            "Steps": [
+              {
+                "Ar": "نسبة الصف أ هي $3/8$ ونسبة الصف ب هي $4/10$.",
+                "En": "Class A has fraction $3/8$ and class B has $4/10$."
+              },
+              {
+                "Ar": "بالمقارنة الضربية نحصل على 30 و32.",
+                "En": "Cross multiplication gives 30 and 32."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac38=\\frac{15}{40}<\\frac{16}{40}=\\frac4{10}$",
+              "En": "$\\frac38=\\frac{15}{40}<\\frac{16}{40}=\\frac4{10}$"
+            },
+            "Result": {
+              "Ar": "الصف ب.",
+              "En": "Class B."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3\\times10=30<32=4\\times8$",
+              "En": "$3\\times10=30<32=4\\times8$"
+            },
+            "CommonError": {
+              "Ar": "لا تقارن عدد راكبي الدراجات فقط؛ العدد الكلي مختلف.",
+              "En": "Do not compare counts alone; class sizes differ."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نسبة الصف أ أصغر، فهي 15/40.",
+                "En": "Class A has the smaller fraction, 15/40."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عند توحيد المقامين نحصل على بسطين مختلفين.",
+                "En": "The numerators differ over a common denominator."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد راكبي الدراجات والعدد الكلي معلومان.",
+                "En": "The cyclist counts and class totals are given."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نقارن الكسرين لا العددين المطلقين.\n\n$\\frac ab<\\frac cd\\iff ad<bc\\quad(b,d>0)$\n\n1. نسبة الصف أ هي $3/8$ ونسبة الصف ب هي $4/10$.\n\n2. بالمقارنة الضربية نحصل على 30 و32.\n\n$\\frac38=\\frac{15}{40}<\\frac{16}{40}=\\frac4{10}$\n\nالصف ب.\n\n$3\\times10=30<32=4\\times8$\n\nلا تقارن عدد راكبي الدراجات فقط؛ العدد الكلي مختلف.",
+        "DetailedSolutionEn": "Compare fractions rather than absolute counts.\n\n$\\frac ab<\\frac cd\\iff ad<bc\\quad(b,d>0)$\n\n1. Class A has fraction $3/8$ and class B has $4/10$.\n\n2. Cross multiplication gives 30 and 32.\n\n$\\frac38=\\frac{15}{40}<\\frac{16}{40}=\\frac4{10}$\n\nClass B.\n\n$3\\times10=30<32=4\\times8$\n\nDo not compare counts alone; class sizes differ."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 510,
+      "sourceGuard": "812b3f4ad1836bb965b6671f0ed2a0bd",
+      "solutionGuard": "b0756a2d5ded8e843049e30a38355e82",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2029,
+          "order": 1,
+          "value": "\\text{يتقارب إلى 0 (Converges to 0)}"
+        },
+        {
+          "correct": false,
+          "id": 2030,
+          "order": 2,
+          "value": "\\text{يتقارب إلى نصف (Converges to 1/2)}"
+        },
+        {
+          "correct": true,
+          "id": 2031,
+          "order": 3,
+          "value": "\\text{لا يتقارب (Does not converge)}"
+        },
+        {
+          "correct": false,
+          "id": 2032,
+          "order": 4,
+          "value": "\\text{يتقارب إلى 1 (Converges to 1)}"
+        }
+      ],
+      "correctOptionId": 2031,
+      "originalStems": {
+        "Ar": "هل تتقارب المتسلسلة $1-1+1-1+\\cdots$ بالمعنى المعتاد للمجموع اللانهائي؟",
+        "En": "Does the series $1-1+1-1+\\cdots$ converge in the usual sense of an infinite sum?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب المجاميع الجزئية الأربعة الأولى.",
+              "En": "Compute the first four partial sums."
+            },
+            {
+              "Ar": "هل تتجه المجاميع إلى نهاية واحدة؟",
+              "En": "Do the partial sums approach one limit?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تقارب المتسلسلة بالمعنى المعتاد يعني تقارب متتالية مجاميعها الجزئية.",
+              "En": "Ordinary convergence of a series means convergence of its partial sums."
+            },
+            "FormulaLatex": "S_n=\\sum_{k=1}^n(-1)^{k-1}",
+            "Steps": [
+              {
+                "Ar": "المجاميع الجزئية الأولى 1، 0، 1، 0.",
+                "En": "The first partial sums are 1, 0, 1, 0."
+              },
+              {
+                "Ar": "للمجاميع ذات الفهارس الفردية والزوجية نهايتان مختلفتان.",
+                "En": "Odd and even partial sums have different limits."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2m}=0,\\quad S_{2m-1}=1$",
+              "En": "$S_{2m}=0,\\quad S_{2m-1}=1$"
+            },
+            "Result": {
+              "Ar": "المتسلسلة لا تتقارب بالمعنى المعتاد.",
+              "En": "The series does not converge in the ordinary sense."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "حدود المتسلسلة نفسها لا تؤول إلى صفر.",
+              "En": "The terms themselves also fail to tend to zero."
+            },
+            "CommonError": {
+              "Ar": "لا تجمع الأزواج أو تأخذ متوسط المجاميع الجزئية وتعدّه مجموعاً عادياً.",
+              "En": "Do not group pairs or average partial sums and call the result an ordinary sum."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الفردية تساوي 1 فلا تتجه المجاميع كلها إلى صفر.",
+                "En": "Odd partial sums equal 1, so the sequence cannot tend to zero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النصف ناتج جمع سيزارو، لا نهاية المجاميع الجزئية العادية.",
+                "En": "One half is a Cesàro sum, not an ordinary partial-sum limit."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الزوجية تساوي صفر فلا تتجه كلها إلى 1.",
+                "En": "Even partial sums equal zero, so they cannot all tend to 1."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تقارب المتسلسلة بالمعنى المعتاد يعني تقارب متتالية مجاميعها الجزئية.\n\n$S_n=\\sum_{k=1}^n(-1)^{k-1}$\n\n1. المجاميع الجزئية الأولى 1، 0، 1، 0.\n\n2. للمجاميع ذات الفهارس الفردية والزوجية نهايتان مختلفتان.\n\n$S_{2m}=0,\\quad S_{2m-1}=1$\n\nالمتسلسلة لا تتقارب بالمعنى المعتاد.\n\nحدود المتسلسلة نفسها لا تؤول إلى صفر.\n\nلا تجمع الأزواج أو تأخذ متوسط المجاميع الجزئية وتعدّه مجموعاً عادياً.",
+        "DetailedSolutionEn": "Ordinary convergence of a series means convergence of its partial sums.\n\n$S_n=\\sum_{k=1}^n(-1)^{k-1}$\n\n1. The first partial sums are 1, 0, 1, 0.\n\n2. Odd and even partial sums have different limits.\n\n$S_{2m}=0,\\quad S_{2m-1}=1$\n\nThe series does not converge in the ordinary sense.\n\nThe terms themselves also fail to tend to zero.\n\nDo not group pairs or average partial sums and call the result an ordinary sum."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 511,
+      "sourceGuard": "384a7d9c6b379a337b465b7c6f84fed3",
+      "solutionGuard": "e06e9e86085f8dbfa3b7e2941eaba9a3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2033,
+          "order": 1,
+          "value": "\\text{يتقارب إلى سالب ثلث (Converges to -1/3)}"
+        },
+        {
+          "correct": false,
+          "id": 2034,
+          "order": 2,
+          "value": "\\text{يتقارب إلى 0 (Converges to 0)}"
+        },
+        {
+          "correct": true,
+          "id": 2035,
+          "order": 3,
+          "value": "\\text{يتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 2036,
+          "order": 4,
+          "value": "\\text{يتقارب إلى 1 (Converges to 1)}"
+        }
+      ],
+      "correctOptionId": 2035,
+      "originalStems": {
+        "Ar": "ما حكم تقارب المتسلسلة $1-2+4-8+16-\\cdots$؟",
+        "En": "Does the series $1-2+4-8+16-\\cdots$ converge?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب الحد العام للمتسلسلة.",
+              "En": "Write the general term."
+            },
+            {
+              "Ar": "تحقق من الشرط الضروري لتقارب المتسلسلة.",
+              "En": "Check the necessary condition for series convergence."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "إذا تقاربت متسلسلة فلا بد أن تؤول حدودها إلى الصفر.",
+              "En": "If a series converges, its terms must tend to zero."
+            },
+            "FormulaLatex": "\\sum a_n\\text{ converges}\\Rightarrow\\lim_{n\\to\\infty}a_n=0",
+            "Steps": [
+              {
+                "Ar": "الحد العام هو $a_n=(-2)^{n-1}$.",
+                "En": "The general term is $a_n=(-2)^{n-1}$."
+              },
+              {
+                "Ar": "القيم المطلقة للحدود تزداد بلا حد، فلا يتحقق الشرط الضروري.",
+                "En": "The absolute values grow without bound, violating the necessary condition."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$|a_n|=2^{n-1}\\to+\\infty$",
+              "En": "$|a_n|=2^{n-1}\\to+\\infty$"
+            },
+            "Result": {
+              "Ar": "المتسلسلة متباعدة.",
+              "En": "The series diverges."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$S_n=\\frac{1-(-2)^n}{3}$",
+              "En": "$S_n=\\frac{1-(-2)^n}{3}$"
+            },
+            "CommonError": {
+              "Ar": "صيغة المجموع الهندسي اللانهائي تشترط أن تكون القيمة المطلقة للنسبة المشتركة أقل من 1.",
+              "En": "The infinite geometric sum formula requires the absolute common ratio to be less than 1."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يجوز استخدام صيغة المجموع الهندسي اللانهائي لأن قيمة النسبة المطلقة 2.",
+                "En": "The infinite geometric sum formula is invalid because the ratio has magnitude 2."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الحدود نفسها لا تؤول إلى صفر.",
+                "En": "The terms do not approach zero."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية غير محدودة ومتذبذبة.",
+                "En": "The partial sums are unbounded and oscillatory."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "إذا تقاربت متسلسلة فلا بد أن تؤول حدودها إلى الصفر.\n\n$\\sum a_n\\text{ converges}\\Rightarrow\\lim_{n\\to\\infty}a_n=0$\n\n1. الحد العام هو $a_n=(-2)^{n-1}$.\n\n2. القيم المطلقة للحدود تزداد بلا حد، فلا يتحقق الشرط الضروري.\n\n$|a_n|=2^{n-1}\\to+\\infty$\n\nالمتسلسلة متباعدة.\n\n$S_n=\\frac{1-(-2)^n}{3}$\n\nصيغة المجموع الهندسي اللانهائي تشترط أن تكون القيمة المطلقة للنسبة المشتركة أقل من 1.",
+        "DetailedSolutionEn": "If a series converges, its terms must tend to zero.\n\n$\\sum a_n\\text{ converges}\\Rightarrow\\lim_{n\\to\\infty}a_n=0$\n\n1. The general term is $a_n=(-2)^{n-1}$.\n\n2. The absolute values grow without bound, violating the necessary condition.\n\n$|a_n|=2^{n-1}\\to+\\infty$\n\nThe series diverges.\n\n$S_n=\\frac{1-(-2)^n}{3}$\n\nThe infinite geometric sum formula requires the absolute common ratio to be less than 1."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 512,
+      "sourceGuard": "84ff78df0141d92d5e96a696a029b437",
+      "solutionGuard": "a6bb9c16ef229d874bc200e76e217516",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2037,
+          "order": 1,
+          "value": "\\text{الحدود إلى صفر إذن تتقارب (Terms to zero, converge)}"
+        },
+        {
+          "correct": true,
+          "id": 2038,
+          "order": 2,
+          "value": "\\text{كل كتلة مضاعفة تضيف نصفاً على الأقل (Each block adds at least 1/2)}"
+        },
+        {
+          "correct": false,
+          "id": 2039,
+          "order": 3,
+          "value": "\\text{كل الحدود نسبية إذن تتقارب (All rational, converge)}"
+        },
+        {
+          "correct": false,
+          "id": 2040,
+          "order": 4,
+          "value": "\\text{الحدود المتناوبة تتلاشى (Alternation cancels)}"
+        }
+      ],
+      "correctOptionId": 2038,
+      "originalStems": {
+        "Ar": "لماذا لا تتقارب المتسلسلة التوافقية $1+\\frac12+\\frac13+\\frac14+\\cdots$؟",
+        "En": "Why does the harmonic series $1+\\frac12+\\frac13+\\frac14+\\cdots$ diverge?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "جمّع الحدود من 1/3 إلى 1/4، ثم من 1/5 إلى 1/8.",
+              "En": "Group terms from 1/3 to 1/4, then 1/5 to 1/8."
+            },
+            {
+              "Ar": "استخدم أصغر حد في كل مجموعة لإيجاد حد سفلي لمجموعها.",
+              "En": "Use the smallest term in each block to bound the block sum below."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تقسيم المتسلسلة التوافقية إلى مجموعات تتضاعف أطوالها يثبت عدم محدودية المجاميع الجزئية.",
+              "En": "Grouping the harmonic series into blocks of doubling size proves its partial sums are unbounded."
+            },
+            "FormulaLatex": "\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge 2^{j-1}\\frac1{2^j}=\\frac12\\quad(j\\ge1)",
+            "Steps": [
+              {
+                "Ar": "كل مجموعة تحتوي نصف عدد مقام آخر حد فيها.",
+                "En": "Each block has half as many terms as its final denominator."
+              },
+              {
+                "Ar": "كل حد في المجموعة لا يقل عن مقلوب مقام آخر حد.",
+                "En": "Every term is at least the reciprocal of the final denominator."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2^m}\\ge1+\\frac m2\\to+\\infty$",
+              "En": "$S_{2^m}\\ge1+\\frac m2\\to+\\infty$"
+            },
+            "Result": {
+              "Ar": "تتباعد لأن كل مجموعة تضيف نصفاً على الأقل.",
+              "En": "It diverges because each block adds at least one half."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac13+\\frac14\\ge\\frac24=\\frac12$",
+              "En": "$\\frac13+\\frac14\\ge\\frac24=\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "اقتراب الحدود إلى الصفر شرط ضروري للتقارب، وليس شرطاً كافياً.",
+              "En": "Terms tending to zero is necessary, not sufficient, for convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتسلسلة التوافقية مثال مضاد لهذا الاستنتاج.",
+                "En": "The harmonic series is a counterexample to that conclusion."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كون الحدود نسبية لا يضمن التقارب.",
+                "En": "Rational terms do not guarantee convergence."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "جميع الحدود موجبة، فلا يوجد تناوب في الإشارات.",
+                "En": "Every term is positive; signs do not alternate."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تقسيم المتسلسلة التوافقية إلى مجموعات تتضاعف أطوالها يثبت عدم محدودية المجاميع الجزئية.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge 2^{j-1}\\frac1{2^j}=\\frac12\\quad(j\\ge1)$\n\n1. كل مجموعة تحتوي نصف عدد مقام آخر حد فيها.\n\n2. كل حد في المجموعة لا يقل عن مقلوب مقام آخر حد.\n\n$S_{2^m}\\ge1+\\frac m2\\to+\\infty$\n\nتتباعد لأن كل مجموعة تضيف نصفاً على الأقل.\n\n$\\frac13+\\frac14\\ge\\frac24=\\frac12$\n\nاقتراب الحدود إلى الصفر شرط ضروري للتقارب، وليس شرطاً كافياً.",
+        "DetailedSolutionEn": "Grouping the harmonic series into blocks of doubling size proves its partial sums are unbounded.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge 2^{j-1}\\frac1{2^j}=\\frac12\\quad(j\\ge1)$\n\n1. Each block has half as many terms as its final denominator.\n\n2. Every term is at least the reciprocal of the final denominator.\n\n$S_{2^m}\\ge1+\\frac m2\\to+\\infty$\n\nIt diverges because each block adds at least one half.\n\n$\\frac13+\\frac14\\ge\\frac24=\\frac12$\n\nTerms tending to zero is necessary, not sufficient, for convergence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 614,
+      "sourceGuard": "fc14fa740eb3c13743364ced539bdd1b",
+      "solutionGuard": "3c97f12a8fc1bbed97ef7dd50351f77e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "originalStems": {
+        "Ar": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "En": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 9 سم والارتفاع العمودي 8 سم.",
+                "En": "The base is 9 cm and perpendicular height is 8 cm."
+              },
+              {
+                "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                "En": "The two perpendicular sides serve as base and height."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{9\\times8}2=36$",
+              "En": "$\\frac{9\\times8}2=36$"
+            },
+            "Result": {
+              "Ar": "$36$ سم².",
+              "En": "$36$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times36=9\\times8$",
+              "En": "$2\\times36=9\\times8$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                "En": "This adds the sides instead of finding area."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                "En": "This is the product before halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الضلع 9.",
+                "En": "This squares the 9 cm side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 9 سم والارتفاع العمودي 8 سم.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$\\frac{9\\times8}2=36$\n\n$36$ سم².\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 9 cm and perpendicular height is 8 cm.\n\n2. The two perpendicular sides serve as base and height.\n\n$\\frac{9\\times8}2=36$\n\n$36$ cm².\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 615,
+      "sourceGuard": "3ea870479f2d15cbfaacffa7faac8d20",
+      "solutionGuard": "e9464e59e44b01cffcfbbc1665890c0a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "originalStems": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 14 سم والارتفاع العمودي 5 سم.",
+                "En": "The base is 14 cm and perpendicular height is 5 cm."
+              },
+              {
+                "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                "En": "The 12 cm side is not the given perpendicular height and is not used."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{14\\times5}2=35$",
+              "En": "$\\frac{14\\times5}2=35$"
+            },
+            "Result": {
+              "Ar": "$35$ سم².",
+              "En": "$35$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times35=14\\times5$",
+              "En": "$2\\times35=14\\times5$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                "En": "This halves 12 times 5 instead of the given base times height."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                "En": "This multiplies 12 by 5 without halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                "En": "This halves the product of the base and oblique side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 14 سم والارتفاع العمودي 5 سم.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$\\frac{14\\times5}2=35$\n\n$35$ سم².\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 14 cm and perpendicular height is 5 cm.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$\\frac{14\\times5}2=35$\n\n$35$ cm².\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 619,
+      "sourceGuard": "7a9800ef58e165dc37f7968226add838",
+      "solutionGuard": "d8cc6c8c36458765ae740cfc1775de93",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2465,
+          "order": 1,
+          "value": "20%"
+        },
+        {
+          "correct": true,
+          "id": 2466,
+          "order": 2,
+          "value": "25%"
+        },
+        {
+          "correct": false,
+          "id": 2467,
+          "order": 3,
+          "value": "30%"
+        },
+        {
+          "correct": false,
+          "id": 2468,
+          "order": 4,
+          "value": "40%"
+        }
+      ],
+      "correctOptionId": 2466,
+      "originalStems": {
+        "Ar": "اختار 30 طالباً الرياضيات من بين 120 طالباً. ما نسبتهم المئوية؟",
+        "En": "30 out of 120 pupils chose mathematics. What percentage is that?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اكتب الجزء على الكل.",
+              "En": "Write the part divided by the whole."
+            },
+            {
+              "Ar": "حوّل الكسر إلى نسبة مئوية.",
+              "En": "Convert the fraction to a percentage."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "النسبة المئوية تعبّر عن الجزء بالنسبة إلى الكل من أصل مئة.",
+              "En": "A percentage expresses the part per hundred of the whole."
+            },
+            "FormulaLatex": "p=\\frac{\\text{part}}{\\text{whole}}\\times100\\%",
+            "Steps": [
+              {
+                "Ar": "الجزء 30 والكل 120.",
+                "En": "The part is 30 and the whole is 120."
+              },
+              {
+                "Ar": "الكسر المبسط هو $1/4$.",
+                "En": "The fraction simplifies to $1/4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{30}{120}\\times100\\%=25\\%$",
+              "En": "$\\frac{30}{120}\\times100\\%=25\\%$"
+            },
+            "Result": {
+              "Ar": "$25\\%$",
+              "En": "$25\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.25\\times120=30$",
+              "En": "$0.25\\times120=30$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر عدد الطلاب نفسه نسبة مئوية.",
+              "En": "Do not treat the number of pupils itself as a percentage."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "20% من 120 تساوي 24.",
+                "En": "20% of 120 is 24."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "30% من 120 تساوي 36.",
+                "En": "30% of 120 is 36."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "40% من 120 تساوي 48.",
+                "En": "40% of 120 is 48."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "النسبة المئوية تعبّر عن الجزء بالنسبة إلى الكل من أصل مئة.\n\n$p=\\frac{\\text{part}}{\\text{whole}}\\times100\\%$\n\n1. الجزء 30 والكل 120.\n\n2. الكسر المبسط هو $1/4$.\n\n$\\frac{30}{120}\\times100\\%=25\\%$\n\n$25\\%$\n\n$0.25\\times120=30$\n\nلا تعتبر عدد الطلاب نفسه نسبة مئوية.",
+        "DetailedSolutionEn": "A percentage expresses the part per hundred of the whole.\n\n$p=\\frac{\\text{part}}{\\text{whole}}\\times100\\%$\n\n1. The part is 30 and the whole is 120.\n\n2. The fraction simplifies to $1/4$.\n\n$\\frac{30}{120}\\times100\\%=25\\%$\n\n$25\\%$\n\n$0.25\\times120=30$\n\nDo not treat the number of pupils itself as a percentage."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 649,
+      "sourceGuard": "2c49095976c417a1cf116eb6451f2790",
+      "solutionGuard": "4f2d7de3e8df5ffc3277b12886e42a13",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2585,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 2586,
+          "order": 2,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2587,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 2588,
+          "order": 4,
+          "value": "13"
+        }
+      ],
+      "correctOptionId": 2586,
+      "originalStems": {
+        "Ar": "ما محدد المصفوفة التي عموداها (1، 2) و(3، 7)؟",
+        "En": "What is the determinant of the matrix with columns (1, 2) and (3, 7)?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "رتّب المتجهين كعمودين في المصفوفة.",
+              "En": "Place the two vectors as matrix columns."
+            },
+            {
+              "Ar": "استخدم الفرق بين حاصلَي ضرب القطرين.",
+              "En": "Use the difference of the two diagonal products."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحسب محدد مصفوفة مربعة من الرتبة الثانية بطرح حاصل ضرب القطر الثانوي من الرئيسي.",
+              "En": "For a two-by-two matrix, subtract the off-diagonal product from the main diagonal product."
+            },
+            "FormulaLatex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+            "Steps": [
+              {
+                "Ar": "المصفوفة هي $\\begin{pmatrix}1&3\\\\2&7\\end{pmatrix}$.",
+                "En": "The matrix is $\\begin{pmatrix}1&3\\\\2&7\\end{pmatrix}$."
+              },
+              {
+                "Ar": "حاصلَا الضرب هما 7 و6.",
+                "En": "The two products are 7 and 6."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1\\times7-3\\times2=1$",
+              "En": "$1\\times7-3\\times2=1$"
+            },
+            "Result": {
+              "Ar": "$1$",
+              "En": "$1$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\det\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}=1$",
+              "En": "$\\det\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}=1$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع حاصلَي ضرب القطرين؛ اطرح الثاني من الأول.",
+              "En": "Do not add diagonal products; subtract the second from the first."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الفرق بين 7 و6 غير صفري.",
+                "En": "The difference between 7 and 6 is nonzero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "حاصل ضرب القطر الثانوي هو 6، وليس 2.",
+                "En": "The off-diagonal product is 6, not 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع حاصلَي الضرب بدلاً من الفرق.",
+                "En": "This adds the diagonal products rather than subtracting."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحسب محدد مصفوفة مربعة من الرتبة الثانية بطرح حاصل ضرب القطر الثانوي من الرئيسي.\n\n$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$\n\n1. المصفوفة هي $\\begin{pmatrix}1&3\\\\2&7\\end{pmatrix}$.\n\n2. حاصلَا الضرب هما 7 و6.\n\n$1\\times7-3\\times2=1$\n\n$1$\n\n$\\det\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}=1$\n\nلا تجمع حاصلَي ضرب القطرين؛ اطرح الثاني من الأول.",
+        "DetailedSolutionEn": "For a two-by-two matrix, subtract the off-diagonal product from the main diagonal product.\n\n$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$\n\n1. The matrix is $\\begin{pmatrix}1&3\\\\2&7\\end{pmatrix}$.\n\n2. The two products are 7 and 6.\n\n$1\\times7-3\\times2=1$\n\n$1$\n\n$\\det\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}=1$\n\nDo not add diagonal products; subtract the second from the first."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 691,
+      "sourceGuard": "9d32f2662cb532b28516d69eb3f80511",
+      "solutionGuard": "91c1a1f52188813cdaf474388cd8d0ef",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2817,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 2818,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 2819,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 2820,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "correctOptionId": 2819,
+      "originalStems": {
+        "Ar": "رتّبت 72 بلاطة في 8 صفوف متساوية. ما عدد البلاطات في كل صف؟",
+        "En": "72 tiles are arranged in 8 equal rows. How many tiles are in each row?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "كل الصفوف فيها العدد نفسه من البلاطات.",
+              "En": "Every row contains the same number of tiles."
+            },
+            {
+              "Ar": "اقسم العدد الكلي على عدد الصفوف.",
+              "En": "Divide the total by the number of rows."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند التوزيع بالتساوي، العدد في كل مجموعة يساوي العدد الكلي مقسوماً على عدد المجموعات.",
+              "En": "For equal groups, the number per group is the total divided by the group count."
+            },
+            "FormulaLatex": "x=\\frac{N}{r}",
+            "Steps": [
+              {
+                "Ar": "لدينا 72 بلاطة و8 صفوف.",
+                "En": "There are 72 tiles and 8 rows."
+              },
+              {
+                "Ar": "نبحث عن عدد إذا ضربناه في 8 أعطى 72.",
+                "En": "Find the number that gives 72 when multiplied by 8."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=72\\div8=9$",
+              "En": "$x=72\\div8=9$"
+            },
+            "Result": {
+              "Ar": "$9$ بلاطات في كل صف.",
+              "En": "$9$ tiles per row."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$8\\times9=72$",
+              "En": "$8\\times9=72$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد الصفوف بعدد البلاطات في الصف.",
+              "En": "Do not confuse row count with tiles per row."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "8 صفوف من 7 تعطي 56.",
+                "En": "8 rows of 7 give 56."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "8 صفوف من 8 تعطي 64.",
+                "En": "8 rows of 8 give 64."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "8 صفوف من 10 تعطي 80.",
+                "En": "8 rows of 10 give 80."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند التوزيع بالتساوي، العدد في كل مجموعة يساوي العدد الكلي مقسوماً على عدد المجموعات.\n\n$x=\\frac{N}{r}$\n\n1. لدينا 72 بلاطة و8 صفوف.\n\n2. نبحث عن عدد إذا ضربناه في 8 أعطى 72.\n\n$x=72\\div8=9$\n\n$9$ بلاطات في كل صف.\n\n$8\\times9=72$\n\nلا تخلط عدد الصفوف بعدد البلاطات في الصف.",
+        "DetailedSolutionEn": "For equal groups, the number per group is the total divided by the group count.\n\n$x=\\frac{N}{r}$\n\n1. There are 72 tiles and 8 rows.\n\n2. Find the number that gives 72 when multiplied by 8.\n\n$x=72\\div8=9$\n\n$9$ tiles per row.\n\n$8\\times9=72$\n\nDo not confuse row count with tiles per row."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 698,
+      "sourceGuard": "5db2ccf0134390db17347f41ea1935c6",
+      "solutionGuard": "9d3b0c0baee494553acc3a85e6bc6290",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2845,
+          "order": 1,
+          "value": "45"
+        },
+        {
+          "correct": false,
+          "id": 2846,
+          "order": 2,
+          "value": "55"
+        },
+        {
+          "correct": true,
+          "id": 2847,
+          "order": 3,
+          "value": "80"
+        },
+        {
+          "correct": false,
+          "id": 2848,
+          "order": 4,
+          "value": "125"
+        }
+      ],
+      "correctOptionId": 2847,
+      "originalStems": {
+        "Ar": "زاوية خارجية في مثلث تساوي 125°، وإحدى الزاويتين الداخليتين غير المجاورتين تساوي 45°. كم قياس الأخرى؟",
+        "En": "An exterior angle of a triangle is 125°, and one remote interior angle is 45°. What is the other remote interior angle?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "قياس زاوية خارجية لمثلث $125^\\circ$، وقياس إحدى الزاويتين الداخليتين غير المجاورتين لها $45^\\circ$. ما قياس الزاوية الداخلية الأخرى غير المجاورة لها بالدرجات؟",
+        "QuestionTextEn": "An exterior angle of a triangle measures $125^\\circ$, and one remote interior angle measures $45^\\circ$. Find the other remote interior angle in degrees.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "تذكّر علاقة الزاوية الخارجية بالزاويتين الداخليتين البعيدتين عنها.",
+              "En": "Recall how the exterior angle relates to the two remote interior angles."
+            },
+            {
+              "Ar": "اطرح الزاوية الداخلية المعلومة من الزاوية الخارجية.",
+              "En": "Subtract the known remote angle from the exterior angle."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تساوي الزاوية الخارجية مجموع الزاويتين الداخليتين غير المجاورتين لها.",
+              "En": "An exterior angle equals the sum of its two remote interior angles."
+            },
+            "FormulaLatex": "E=\\alpha+\\beta",
+            "Steps": [
+              {
+                "Ar": "نعوّض بقياسي الزاويتين المعلومتين.",
+                "En": "Substitute the two given angle measures."
+              },
+              {
+                "Ar": "نعزل قياس الزاوية المجهولة بالطرح.",
+                "En": "Isolate the unknown measure by subtraction."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=125^\\circ-45^\\circ=80^\\circ$",
+              "En": "$x=125^\\circ-45^\\circ=80^\\circ$"
+            },
+            "Result": {
+              "Ar": "$80^\\circ$",
+              "En": "$80^\\circ$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$45^\\circ+80^\\circ+55^\\circ=180^\\circ$",
+              "En": "$45^\\circ+80^\\circ+55^\\circ=180^\\circ$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط الزاوية الداخلية المجاورة للخارجية مع الزاويتين البعيدتين عنها.",
+              "En": "Do not confuse the adjacent interior angle with the remote angles."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه الزاوية الداخلية المعلومة بالفعل.",
+                "En": "This is the already given remote angle."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه الزاوية المجاورة للخارجية، وليست البعيدة المطلوبة.",
+                "En": "This is the adjacent interior angle, not the required remote angle."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا قياس الزاوية الخارجية نفسها.",
+                "En": "This is the exterior angle itself."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "تساوي الزاوية الخارجية مجموع الزاويتين الداخليتين غير المجاورتين لها.\n\n$E=\\alpha+\\beta$\n\n1. نعوّض بقياسي الزاويتين المعلومتين.\n\n2. نعزل قياس الزاوية المجهولة بالطرح.\n\n$x=125^\\circ-45^\\circ=80^\\circ$\n\n$80^\\circ$\n\n$45^\\circ+80^\\circ+55^\\circ=180^\\circ$\n\nلا تخلط الزاوية الداخلية المجاورة للخارجية مع الزاويتين البعيدتين عنها.",
+        "DetailedSolutionEn": "An exterior angle equals the sum of its two remote interior angles.\n\n$E=\\alpha+\\beta$\n\n1. Substitute the two given angle measures.\n\n2. Isolate the unknown measure by subtraction.\n\n$x=125^\\circ-45^\\circ=80^\\circ$\n\n$80^\\circ$\n\n$45^\\circ+80^\\circ+55^\\circ=180^\\circ$\n\nDo not confuse the adjacent interior angle with the remote angles."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 705,
+      "sourceGuard": "ac0b3ca0a0983906a3c0c37b38ed9835",
+      "solutionGuard": "95a396bce1a3f1400c3a118ef6fc00fa",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2765,
+          "order": 1,
+          "value": "\\frac4{36}"
+        },
+        {
+          "correct": true,
+          "id": 2766,
+          "order": 2,
+          "value": "\\frac5{36}"
+        },
+        {
+          "correct": false,
+          "id": 2767,
+          "order": 3,
+          "value": "\\frac6{36}"
+        },
+        {
+          "correct": false,
+          "id": 2768,
+          "order": 4,
+          "value": "\\frac8{36}"
+        }
+      ],
+      "correctOptionId": 2766,
+      "originalStems": {
+        "Ar": "نرمي نردين عادلين. ما احتمال أن يكون مجموع الوجهين 8؟",
+        "En": "Two fair six-sided dice are rolled. What is the probability that their sum is 8?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي حجري نرد عادلين سداسيي الأوجه بصورة مستقلة. ما احتمال أن يكون مجموع الرقمين الظاهرين 8؟",
+        "QuestionTextEn": "Two fair six-sided dice are rolled independently. What is the probability that their sum is 8?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب جميع الأزواج المرتبة الممكنة.",
+              "En": "Count all ordered outcomes."
+            },
+            {
+              "Ar": "ابحث عن أزواج مجموعها 8.",
+              "En": "Find the ordered pairs whose sum is 8."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مع عدالة الحجرين واستقلال الرميتين تكون الأزواج المرتبة متساوية الاحتمال.",
+              "En": "With fair independent dice, ordered outcomes are equally likely."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "عدد جميع الأزواج $6\\times6=36$.",
+                "En": "There are $6\\times6=36$ ordered outcomes."
+              },
+              {
+                "Ar": "الأزواج المطلوبة هي $(2,6),(3,5),(4,4),(5,3),(6,2)$.",
+                "En": "The favorable pairs are $(2,6),(3,5),(4,4),(5,3),(6,2)$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac5{36}$",
+              "En": "$\\frac5{36}$"
+            },
+            "Result": {
+              "Ar": "$\\frac5{36}$",
+              "En": "$\\frac5{36}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$36\\times\\frac5{36}=5$",
+              "En": "$36\\times\\frac5{36}=5$"
+            },
+            "CommonError": {
+              "Ar": "عدّ الزوجين المعكوسين نتيجتين مختلفتين، والزوج المتساوي مرة واحدة.",
+              "En": "Count reversed unequal pairs separately and the equal pair only once."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينقص هذا العد نتيجة ملائمة واحدة.",
+                "En": "This count omits one favorable outcome."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هناك خمس نتائج ملائمة لا ست.",
+                "En": "There are five favorable outcomes, not six."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجموع المطلوب 8 ليس عدد النتائج الملائمة.",
+                "En": "The target sum 8 is not the favorable outcome count."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مع عدالة الحجرين واستقلال الرميتين تكون الأزواج المرتبة متساوية الاحتمال.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. عدد جميع الأزواج $6\\times6=36$.\n\n2. الأزواج المطلوبة هي $(2,6),(3,5),(4,4),(5,3),(6,2)$.\n\n$\\frac5{36}$\n\n$\\frac5{36}$\n\n$36\\times\\frac5{36}=5$\n\nعدّ الزوجين المعكوسين نتيجتين مختلفتين، والزوج المتساوي مرة واحدة.",
+        "DetailedSolutionEn": "With fair independent dice, ordered outcomes are equally likely.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. There are $6\\times6=36$ ordered outcomes.\n\n2. The favorable pairs are $(2,6),(3,5),(4,4),(5,3),(6,2)$.\n\n$\\frac5{36}$\n\n$\\frac5{36}$\n\n$36\\times\\frac5{36}=5$\n\nCount reversed unequal pairs separately and the equal pair only once."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    }
+  ]
+}
