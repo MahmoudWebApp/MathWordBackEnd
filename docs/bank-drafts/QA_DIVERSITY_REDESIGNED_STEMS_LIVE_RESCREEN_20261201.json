@@ -1,5 +1,5 @@
 {
-  "status": "CURRENT_REDESIGNS_RESCREENED_MANUAL_ADJUDICATION_PENDING",
+  "status": "CURRENT_REDESIGNS_SCREEN_AND_FLAGGED_PAIR_REVIEW_COMPLETE_IMPORT_HOLD",
   "sourceHead": "0537221f2e5ea605061906f109074e5f4dbb63cb",
   "previousScreen": {
     "path": "docs/bank-drafts/QA_DIVERSITY_LIVE_BANK_TEXT_TEMPLATE_SCREEN_20261130.json",
@@ -157,7 +157,47 @@
   ],
   "internal": [],
   "holds": [
-    "Adjudicate all flagged pairs; review 254 additions separately and verify classification.",
+    "Lexical and template screening plus adjudication of flagged pairs is not proof of universal semantic uniqueness.",
+    "Compare all 65 current drafts with the 254 additions; verify taxonomy and source fingerprint, and actual rendering.",
     "No production writes."
-  ]
+  ],
+  "adjudication": {
+    "summary": {
+      "flaggedPairsReviewed": 3,
+      "distinctTargets": 3,
+      "confirmedEquivalences": 0
+    },
+    "decisions": [
+      {
+        "draftKey": "diversity-g64",
+        "liveId": 2240,
+        "decision": "DISTINCT_TARGET_OR_REQUIRED_OPERATION",
+        "rationale": "Live solves a linear inequality with positive constant denominator; draft requires logarithm domain, decreasing reciprocal base and endpoint inclusion.",
+        "source": {
+          "Ar": "ما مجموعة حلول $\\frac{x}{4}+2\\ge5$ في الأعداد الحقيقية؟",
+          "En": "What is the real solution set of $\\frac{x}{4}+2\\ge5$?"
+        }
+      },
+      {
+        "draftKey": "diversity-g64",
+        "liveId": 2049,
+        "decision": "DISTINCT_TARGET_OR_REQUIRED_OPERATION",
+        "rationale": "Live cancels equal variable terms and obtains an impossible inequality; draft has nonempty bounded solution after logarithmic transformation.",
+        "source": {
+          "Ar": "ما مجموعة حلول المتباينة $3(x+2)<3x+5$ في الأعداد الحقيقية؟",
+          "En": "What is the real solution set of $3(x+2)<3x+5$?"
+        }
+      },
+      {
+        "draftKey": "diversity-g64",
+        "liveId": 1994,
+        "decision": "DISTINCT_TARGET_OR_REQUIRED_OPERATION",
+        "rationale": "Live solves a linear inequality by collecting variable terms on one side; draft uses decreasing logarithm and argument positivity.",
+        "source": {
+          "Ar": "ما مجموعة حلول المتباينة $4x+5\\le2x+13$ في الأعداد الحقيقية؟",
+          "En": "What is the real solution set of $4x+5\\le2x+13$?"
+        }
+      }
+    ]
+  }
 }
