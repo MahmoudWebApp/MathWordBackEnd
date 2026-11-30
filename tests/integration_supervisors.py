@@ -68,6 +68,12 @@ def main():
     if students["Items"]:
         expect("GET",f'/api/supervisor/students/{students["Items"][0]["Id"]}/activity',200,token=supervisor)
     expect("GET",ROUTE,403,token=supervisor)
+    # Read-only staff cannot access editorial content or start a draft.
+    editorial="/api/editorial/problems"
+    expect("GET",editorial,403,token=supervisor)
+    expect("GET",f"{editorial}/{draft}",403,token=supervisor)
+    expect("POST",editorial,403,{"Revision":0,"Content":{}},supervisor)
+    expect("POST",f"{editorial}/{draft}/submit",403,{"Revision":0},supervisor)
     rev+=1
     expect("PUT",f"{ROUTE}/{sid}",200,{"IsActive":True,"Permissions":1,"Revision":rev},admin)
     expect("GET","/api/supervisor/permissions",401,token=supervisor)
@@ -76,7 +82,10 @@ def main():
     assert status==200
     token=token_of(result["Data"])
     assert expect("GET","/api/supervisor/permissions",200,token=token)["Permissions"]==1
-    expect("POST",f"/api/editorial/problems/{draft}/submit",403,{"Revision":0},token)
+    before_draft=expect("GET",f"/api/editorial/problems/{draft}",200,token=token)
+    expect("POST",f"/api/editorial/problems/{draft}/submit",403,{"Revision":before_draft["Revision"]},token)
+    after_draft=expect("GET",f"/api/editorial/problems/{draft}",200,token=token)
+    assert after_draft["Status"]==before_draft["Status"] and after_draft["Revision"]==before_draft["Revision"]
     expect("PUT",f"{ROUTE}/{sid}",200,{"IsActive":False,"Permissions":1,"Revision":rev+1},admin)
     expect("GET","/api/supervisor/permissions",401,token=token)
     status,result=login(EMAIL,PWD)

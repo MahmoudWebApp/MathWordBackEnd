@@ -97,8 +97,16 @@ def verify_wizard(admin,supervisor,sid):
     expect("PUT",path,409,{"Revision":2,"Content":p},supervisor)
     expect("PUT",path,400,{"Revision":2,"Content":{}},admin)
     expect("POST",path+"/publish",403,{"Revision":2,"Confirm":True},supervisor)
+    expect("POST",path+"/publish",403,{"Revision":2,"Confirm":True,"DirectApproval":True,"Note":"Unauthorized direct publication"},supervisor)
+    expect("POST",path+"/withdraw",409,{"Revision":2,"Note":"Cannot withdraw pending review"},supervisor)
+    expect("POST",path+"/publish",409,{"Revision":2,"Confirm":True},admin)
+    assert sql('SELECT COUNT(*) FROM "Problems"')==count
+    unchanged=expect("GET",path,200,token=admin)
+    assert unchanged["Status"]=="PendingReview" and unchanged["Revision"]==2
     returned=expect("POST",path+"/review",200,{"Revision":2,"Confirm":False,"Note":"Check the steps"},admin)
     assert returned["Status"]=="NeedsChanges"
+    expect("POST",path+"/publish",409,{"Revision":3,"Confirm":True,"DirectApproval":True,"Note":"Must resubmit"},admin)
+    assert sql('SELECT COUNT(*) FROM "Problems"')==count
     expect("PUT",path,200,{"Revision":3,"Content":p},supervisor)
     expect("POST",path+"/submit",200,{"Revision":4},supervisor)
     approved=expect("POST",path+"/review",200,{"Revision":5,"Confirm":True,"Note":"Validated mathematical content"},admin)
