@@ -17,6 +17,24 @@ def main():
     expect("PUT", "/api/users/learning-stage", 200, {"StageId": 1}, learner1)
     expect("PUT", "/api/users/learning-stage", 200, {"StageId": 2}, learner2)
 
+    # Customization must never mutate account identity or other learners.
+    custom = "/api/users/customization"
+    assert api("GET", custom)[0] == 401
+    assert api("GET", custom, token=admin)[0] == 403
+    original = expect("GET", "/api/users/profile", 200, token=learner1)
+    assert expect("GET", custom, 200, token=learner1).get("AvatarKey") is None
+    assert api("PUT", custom, {"DisplayName":"Math Hero","AvatarKey":"https://invalid.example/a.svg"}, learner1)[0] == 400
+    assert api("PUT", custom, {"DisplayName":"<bad>","AvatarKey":"pi"}, learner1)[0] == 400
+    saved = expect("PUT", custom, 200, {"DisplayName":"بطل الرياضيات","AvatarKey":"pi"}, learner1)
+    assert saved["AvatarKey"] == "pi" and saved["DisplayName"] == "بطل الرياضيات", saved
+    assert expect("GET", custom, 200, token=learner1) == saved
+    assert expect("GET", custom, 200, token=learner2).get("AvatarKey") is None
+    profile = expect("GET", "/api/users/profile", 200, token=learner1)
+    assert all(profile[k] == original[k] for k in ("Id","FullName","Email","Role","CurrentStageId"))
+    expect("PUT", custom, 200, {"DisplayName":None,"AvatarKey":None}, learner1)
+    assert expect("GET", custom, 200, token=learner1).get("AvatarKey") is None
+    print("PASS: isolated learner customization, allowlist, validation and identity preservation")
+
     # Persistent notifications: no cross-learner visibility, private unread
     # state, Admin-only creation and optional stage-scoped announcements.
     assert api("GET", "/api/notifications")[0] == 401
