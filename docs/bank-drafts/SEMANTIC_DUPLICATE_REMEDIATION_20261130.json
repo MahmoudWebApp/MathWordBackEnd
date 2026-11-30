@@ -1,0 +1,1073 @@
+{
+  "status": "OFFLINE_DUPLICATE_REMEDIATION_CANDIDATES_ONLY",
+  "checks": {
+    "sourceProblems": 13,
+    "semanticGroups": 6,
+    "replacementCandidates": 4,
+    "checkedLearnerRecords": 0,
+    "productionWrites": false
+  },
+  "groups": [
+    {
+      "ids": [
+        67,
+        83
+      ],
+      "finding": "Same initial value problem, stage/category/skill/tracks.",
+      "decision": "retain 67; propose distinct 83 task"
+    },
+    {
+      "ids": [
+        64,
+        291
+      ],
+      "finding": "Same three-heads task, same skill; both have no track links.",
+      "decision": "retain 64; propose conditional task for 291; review track placement separately"
+    },
+    {
+      "ids": [
+        339,
+        654
+      ],
+      "finding": "Same geometric limit; same tracks, different primary skills 72 and 74.",
+      "decision": "retain 339; candidate 654 tests monotonicity versus convergence"
+    },
+    {
+      "ids": [
+        446,
+        1650
+      ],
+      "finding": "Same De Morgan task; same tracks, different primary skills 109 and 301.",
+      "decision": "retain 446; propose nested expression for 1650"
+    },
+    {
+      "ids": [
+        26,
+        1684
+      ],
+      "finding": "Same dice sum seven across different stages and skills; neither linked to a track.",
+      "decision": "retain pending curriculum placement; no automatic deletion"
+    },
+    {
+      "ids": [
+        857,
+        1613,
+        1697
+      ],
+      "finding": "857 and 1697 same coordinates across grades 9 and 10; 1613 same displacement in grade 10 but different category/skill.",
+      "decision": "retain pending cross-stage reinforcement review; 1697 diagram and editorial guards must be coordinated"
+    }
+  ],
+  "sources": [
+    {
+      "CategoryId": 12,
+      "Id": 26,
+      "StageId": 3,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": true,
+          "id": 93,
+          "order": 1,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 94,
+          "order": 2,
+          "value": "\\frac{1}{12}"
+        },
+        {
+          "correct": false,
+          "id": 95,
+          "order": 3,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 96,
+          "order": 4,
+          "value": "\\frac{1}{3}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 52,
+          "primary": true
+        }
+      ],
+      "solution_hash": "8bbf9da5d45be995f9845d972587bd9f",
+      "source_hash": "9631d5c5684d30618566f4e918ca65aa",
+      "title_hash": "9631d5c5684d30618566f4e918ca65aa",
+      "tracks": null
+    },
+    {
+      "CategoryId": 12,
+      "Id": 64,
+      "StageId": 3,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": true,
+          "id": 245,
+          "order": 1,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 246,
+          "order": 2,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 247,
+          "order": 3,
+          "value": "\\frac{3}{8}"
+        },
+        {
+          "correct": false,
+          "id": 248,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 55,
+          "primary": true
+        }
+      ],
+      "solution_hash": "b7ea3096529ce5e39b8bdb8bb1dcb014",
+      "source_hash": "17277bee4f5b96101cfd918b56fea970",
+      "title_hash": "17277bee4f5b96101cfd918b56fea970",
+      "tracks": null
+    },
+    {
+      "CategoryId": 15,
+      "Id": 67,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 257,
+          "order": 1,
+          "value": "y=e^{2x}"
+        },
+        {
+          "correct": false,
+          "id": 258,
+          "order": 2,
+          "value": "y=2x"
+        },
+        {
+          "correct": false,
+          "id": 259,
+          "order": 3,
+          "value": "y=2e^{-x}"
+        },
+        {
+          "correct": true,
+          "id": 260,
+          "order": 4,
+          "value": "y=2e^{x}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 66,
+          "primary": true
+        }
+      ],
+      "solution_hash": "75b384166e3cc4952d20b93f51757085",
+      "source_hash": "17575c351a849168a640962f8817218e",
+      "title_hash": "411173be8bb4e05e11d6eee069f10c05",
+      "tracks": [
+        15,
+        21
+      ]
+    },
+    {
+      "CategoryId": 15,
+      "Id": 83,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 321,
+          "order": 1,
+          "value": "2+1x"
+        },
+        {
+          "correct": true,
+          "id": 322,
+          "order": 2,
+          "value": "2e^{1x}"
+        },
+        {
+          "correct": false,
+          "id": 323,
+          "order": 3,
+          "value": "2e^{-1x}"
+        },
+        {
+          "correct": false,
+          "id": 324,
+          "order": 4,
+          "value": "e^{1x}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 66,
+          "primary": true
+        }
+      ],
+      "solution_hash": "3613fe47042e734d4d9ba4ac45dccb54",
+      "source_hash": "f4786e10e8c9c37e2ae554a0f0bde01d",
+      "title_hash": "b351fd988e493dcb39328f7a3d31e2bd",
+      "tracks": [
+        15,
+        21
+      ]
+    },
+    {
+      "CategoryId": 12,
+      "Id": 291,
+      "StageId": 3,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 1153,
+          "order": 1,
+          "value": "\\frac{3}{8}"
+        },
+        {
+          "correct": true,
+          "id": 1154,
+          "order": 2,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 1155,
+          "order": 3,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 1156,
+          "order": 4,
+          "value": "\\frac{1}{9}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 55,
+          "primary": true
+        }
+      ],
+      "solution_hash": "b7ea3096529ce5e39b8bdb8bb1dcb014",
+      "source_hash": "5842477b096414c8b03c1359b399a9d6",
+      "title_hash": "5842477b096414c8b03c1359b399a9d6",
+      "tracks": null
+    },
+    {
+      "CategoryId": 36,
+      "Id": 339,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 1345,
+          "order": 1,
+          "value": "\\frac{1}{2}"
+        },
+        {
+          "correct": false,
+          "id": 1346,
+          "order": 2,
+          "value": "+\\infty"
+        },
+        {
+          "correct": true,
+          "id": 1347,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 1348,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "skills": [
+        {
+          "id": 72,
+          "primary": true
+        }
+      ],
+      "solution_hash": "7c7c961a8dd9f4f1789be214df0eb3dc",
+      "source_hash": "b4ba18a7ef2c488d2528118e4c456316",
+      "title_hash": "ac4e6567383f8316da8b8af198cf690c",
+      "tracks": [
+        13,
+        20
+      ]
+    },
+    {
+      "CategoryId": 24,
+      "Id": 446,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": true,
+          "id": 1773,
+          "order": 1,
+          "value": "\\neg P\\lor\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 1774,
+          "order": 2,
+          "value": "\\neg P\\land\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 1775,
+          "order": 3,
+          "value": "P\\lor Q"
+        },
+        {
+          "correct": false,
+          "id": 1776,
+          "order": 4,
+          "value": "P\\land\\neg Q"
+        }
+      ],
+      "skills": [
+        {
+          "id": 109,
+          "primary": true
+        }
+      ],
+      "solution_hash": "f5a26a878ac7b923f1cfc1f8c06d5620",
+      "source_hash": "89f3aa3474558dfdcff02704f890b98a",
+      "title_hash": "9b9a9c184da0b73044448bb4150dd975",
+      "tracks": [
+        17,
+        20
+      ]
+    },
+    {
+      "CategoryId": 36,
+      "Id": 654,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": true,
+          "id": 2605,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 2606,
+          "order": 2,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2607,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2608,
+          "order": 4,
+          "value": "\\infty"
+        }
+      ],
+      "skills": [
+        {
+          "id": 74,
+          "primary": true
+        }
+      ],
+      "solution_hash": "594b26c4b444d14626f9bcef3f258381",
+      "source_hash": "4af6a096b070cb232172f7e6635ebb84",
+      "title_hash": "57ccd18f66936b9808337eac9721eb95",
+      "tracks": [
+        13,
+        20
+      ]
+    },
+    {
+      "CategoryId": 34,
+      "Id": 857,
+      "StageId": 2,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 3421,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 3422,
+          "order": 2,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 3423,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 3424,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "skills": [
+        {
+          "id": 37,
+          "primary": true
+        }
+      ],
+      "solution_hash": "9d01df211b5b3c4f780e98cd81974566",
+      "source_hash": "c4907bd58108c01356d683636ef49b69",
+      "title_hash": "c8bb1478794e86ffacf25f3325c2ab0d",
+      "tracks": [
+        9
+      ]
+    },
+    {
+      "CategoryId": 88,
+      "Id": 1613,
+      "StageId": 3,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": true,
+          "id": 6441,
+          "order": 1,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6442,
+          "order": 2,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 6443,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6444,
+          "order": 4,
+          "value": "7"
+        }
+      ],
+      "skills": [
+        {
+          "id": 329,
+          "primary": true
+        }
+      ],
+      "solution_hash": "6b3129cd443aedd6cbe6d125dee01141",
+      "source_hash": "dacac3458972dc4552109d6b2db45d63",
+      "title_hash": "dacac3458972dc4552109d6b2db45d63",
+      "tracks": [
+        10
+      ]
+    },
+    {
+      "CategoryId": 24,
+      "Id": 1650,
+      "StageId": 4,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 6589,
+          "order": 1,
+          "value": "\\neg P\\land\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 6590,
+          "order": 2,
+          "value": "P\\lor Q"
+        },
+        {
+          "correct": false,
+          "id": 6591,
+          "order": 3,
+          "value": "P\\land Q"
+        },
+        {
+          "correct": true,
+          "id": 6592,
+          "order": 4,
+          "value": "\\neg P\\lor\\neg Q"
+        }
+      ],
+      "skills": [
+        {
+          "id": 301,
+          "primary": true
+        }
+      ],
+      "solution_hash": "0818780d7ed18dfcc95d25d30646f864",
+      "source_hash": "09b80571d14b495bd554fb2ae0dcef23",
+      "title_hash": "09b80571d14b495bd554fb2ae0dcef23",
+      "tracks": [
+        17,
+        20
+      ]
+    },
+    {
+      "CategoryId": 85,
+      "Id": 1684,
+      "StageId": 2,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 6725,
+          "order": 1,
+          "value": "\\frac{1}{12}"
+        },
+        {
+          "correct": false,
+          "id": 6726,
+          "order": 2,
+          "value": "\\frac{1}{9}"
+        },
+        {
+          "correct": true,
+          "id": 6727,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6728,
+          "order": 4,
+          "value": "\\frac{1}{3}"
+        }
+      ],
+      "skills": [
+        {
+          "id": 337,
+          "primary": true
+        }
+      ],
+      "solution_hash": "77fc6e02e23177ea398e921ddecf3c04",
+      "source_hash": "47cca21e66a7d1fdc94f63f4e95c3cfb",
+      "title_hash": "110d80b300fec5e9298e5cb0e918a0ea",
+      "tracks": null
+    },
+    {
+      "CategoryId": 87,
+      "Id": 1697,
+      "StageId": 3,
+      "learner_records": 0,
+      "options": [
+        {
+          "correct": false,
+          "id": 6777,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6778,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": true,
+          "id": 6779,
+          "order": 3,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6780,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "skills": [
+        {
+          "id": 339,
+          "primary": true
+        }
+      ],
+      "solution_hash": "1eca20f37763b2bb5d71212f28d55693",
+      "source_hash": "fa61d7c0815488af340398926cbb1cef",
+      "title_hash": "fa61d7c0815488af340398926cbb1cef",
+      "tracks": [
+        10
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "problemId": 83,
+      "source": {
+        "CategoryId": 15,
+        "Id": 83,
+        "StageId": 4,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 321,
+            "order": 1,
+            "value": "2+1x"
+          },
+          {
+            "correct": true,
+            "id": 322,
+            "order": 2,
+            "value": "2e^{1x}"
+          },
+          {
+            "correct": false,
+            "id": 323,
+            "order": 3,
+            "value": "2e^{-1x}"
+          },
+          {
+            "correct": false,
+            "id": 324,
+            "order": 4,
+            "value": "e^{1x}"
+          }
+        ],
+        "skills": [
+          {
+            "id": 66,
+            "primary": true
+          }
+        ],
+        "solution_hash": "3613fe47042e734d4d9ba4ac45dccb54",
+        "source_hash": "f4786e10e8c9c37e2ae554a0f0bde01d",
+        "title_hash": "b351fd988e493dcb39328f7a3d31e2bd",
+        "tracks": [
+          15,
+          21
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "استنتاج معامل النمو في معادلة تفاضلية",
+          "En": "Infer the growth coefficient in a differential equation"
+        },
+        "question": {
+          "Ar": "لدالة موجبة $y$ تحقق $y'=ky$ حيث $k$ ثابت حقيقي. إذا كان $y(0)=4$ و$y(2)=12$، فما قيمة $k$؟",
+          "En": "A positive function $y$ satisfies $y'=ky$ for a real constant $k$. Given $y(0)=4$ and $y(2)=12$, find $k$."
+        },
+        "key": "\\frac{\\ln3}{2}",
+        "options": [
+          "\\ln3",
+          "\\frac{\\ln3}{2}",
+          "\\frac32",
+          "-\\frac{\\ln3}{2}"
+        ],
+        "reasons": [
+          {
+            "Ar": "لم يُقسم اللوغاريتم على الزمن 2.",
+            "En": "Fails to divide the logarithm by time 2."
+          },
+          null,
+          {
+            "Ar": "استبدل اللوغاريتم بالنسبة العددية.",
+            "En": "Uses the ratio rather than its logarithm."
+          },
+          {
+            "Ar": "الإشارة سالبة رغم أن الكمية تنمو.",
+            "En": "Negative coefficient contradicts growth."
+          }
+        ],
+        "hints": [
+          {
+            "Ar": "اكتب الحل العام بدلالة $k$.",
+            "En": "Write the general solution in terms of $k$."
+          },
+          {
+            "Ar": "استخدم اللوغاريتم بعد التعويض عند الزمن 2.",
+            "En": "Take a logarithm after substituting time 2."
+          }
+        ],
+        "formula": "y(x)=y(0)e^{kx}",
+        "steps": [
+          {
+            "Ar": "$12=4e^{2k}$، ومنه $e^{2k}=3$.",
+            "En": "$12=4e^{2k}$, giving $e^{2k}=3$."
+          },
+          {
+            "Ar": "بأخذ اللوغاريتم الطبيعي نحصل على $2k=\\ln3$.",
+            "En": "Taking natural logs gives $2k=\\ln3$."
+          }
+        ],
+        "verification": "4e^{2(\\ln3/2)}=12",
+        "common": {
+          "Ar": "لا تخلط عامل النمو بمعامل الأس.",
+          "En": "Do not confuse the growth factor with the exponential coefficient."
+        }
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY",
+      "notes": "New task is a semantic replacement proposal, not an in-place mutation. Recheck all dependencies and duplicate search, including outside these skill groups, before any approved publication; use new problem identity if existing history appears."
+    },
+    {
+      "problemId": 291,
+      "source": {
+        "CategoryId": 12,
+        "Id": 291,
+        "StageId": 3,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 1153,
+            "order": 1,
+            "value": "\\frac{3}{8}"
+          },
+          {
+            "correct": true,
+            "id": 1154,
+            "order": 2,
+            "value": "\\frac{1}{8}"
+          },
+          {
+            "correct": false,
+            "id": 1155,
+            "order": 3,
+            "value": "\\frac{1}{4}"
+          },
+          {
+            "correct": false,
+            "id": 1156,
+            "order": 4,
+            "value": "\\frac{1}{9}"
+          }
+        ],
+        "skills": [
+          {
+            "id": 55,
+            "primary": true
+          }
+        ],
+        "solution_hash": "b7ea3096529ce5e39b8bdb8bb1dcb014",
+        "source_hash": "5842477b096414c8b03c1359b399a9d6",
+        "title_hash": "5842477b096414c8b03c1359b399a9d6",
+        "tracks": null
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "احتمال شرطي في ثلاث رميات",
+          "En": "Conditional probability in three coin tosses"
+        },
+        "question": {
+          "Ar": "نرمي قطعة نقد عادلة ثلاث مرات مستقلة. إذا علمنا أن وجه الصورة ظهر مرة واحدة على الأقل، فما احتمال ظهوره مرتين بالضبط؟",
+          "En": "A fair coin is tossed independently three times. Given that at least one head occurred, what is the probability of exactly two heads?"
+        },
+        "key": "\\frac37",
+        "options": [
+          "\\frac38",
+          "\\frac37",
+          "\\frac17",
+          "\\frac67"
+        ],
+        "reasons": [
+          {
+            "Ar": "هذا الاحتمال غير الشرطي من أصل ثمانية نواتج.",
+            "En": "This is the unconditional probability among eight outcomes."
+          },
+          null,
+          {
+            "Ar": "يعد نتيجة ملائمة واحدة بدلاً من ثلاث.",
+            "En": "Counts one favorable outcome instead of three."
+          },
+          {
+            "Ar": "يعد الحالات ذات صورة واحدة أو صورتين معاً.",
+            "En": "Counts outcomes with either one or two heads."
+          }
+        ],
+        "hints": [
+          {
+            "Ar": "استبعد النتيجة التي لا تحتوي أي صورة.",
+            "En": "Exclude the outcome with no heads."
+          },
+          {
+            "Ar": "عدّ حالات ظهور صورتين بالضبط داخل النواتج المتبقية.",
+            "En": "Count exactly two heads among the remaining outcomes."
+          }
+        ],
+        "formula": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
+        "steps": [
+          {
+            "Ar": "من ثمانية نواتج متساوية الاحتمال نستبعد كتابة-كتابة-كتابة، فتبقى سبعة.",
+            "En": "Of eight equally likely outcomes, exclude TTT, leaving seven."
+          },
+          {
+            "Ar": "حالات صورتين هي HHT وHTH وTHH، وعددها ثلاث.",
+            "En": "The three exactly-two-heads outcomes are HHT, HTH and THH."
+          }
+        ],
+        "verification": "\\frac{3/8}{7/8}=\\frac37",
+        "common": {
+          "Ar": "لا تستخدم جميع النواتج بعد إعطاء شرط يغيّر فضاء العينة.",
+          "En": "Do not keep the full sample space after conditioning."
+        }
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY",
+      "notes": "New task is a semantic replacement proposal, not an in-place mutation. Recheck all dependencies and duplicate search, including outside these skill groups, before any approved publication; use new problem identity if existing history appears."
+    },
+    {
+      "problemId": 654,
+      "source": {
+        "CategoryId": 36,
+        "Id": 654,
+        "StageId": 4,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": true,
+            "id": 2605,
+            "order": 1,
+            "value": "0"
+          },
+          {
+            "correct": false,
+            "id": 2606,
+            "order": 2,
+            "value": "\\frac12"
+          },
+          {
+            "correct": false,
+            "id": 2607,
+            "order": 3,
+            "value": "1"
+          },
+          {
+            "correct": false,
+            "id": 2608,
+            "order": 4,
+            "value": "\\infty"
+          }
+        ],
+        "skills": [
+          {
+            "id": 74,
+            "primary": true
+          }
+        ],
+        "solution_hash": "594b26c4b444d14626f9bcef3f258381",
+        "source_hash": "4af6a096b070cb232172f7e6635ebb84",
+        "title_hash": "57ccd18f66936b9808337eac9721eb95",
+        "tracks": [
+          13,
+          20
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "التمييز بين التقارب والرتابة",
+          "En": "Distinguish convergence from monotonicity"
+        },
+        "question": {
+          "Ar": "لتكن $a_n=2+\\frac{(-1)^n}{n}$ لكل $n\\ge1$. ما الوصف الصحيح للمتتالية؟",
+          "En": "Let $a_n=2+\\frac{(-1)^n}{n}$ for $n\\ge1$. Which description is correct?"
+        },
+        "key": "\\text{Converges to 2, not monotone}",
+        "options": [
+          "\\text{Converges to 2, not monotone}",
+          "\\text{Converges to 0, not monotone}",
+          "\\text{Diverges}",
+          "\\text{Converges to 2, monotone}"
+        ],
+        "localizedOptionsAr": [
+          "\\text{تتقارب إلى 2 وليست رتيبة}",
+          "\\text{تتقارب إلى صفر وليست رتيبة}",
+          "\\text{تتباعد}",
+          "\\text{تتقارب إلى 2 وهي رتيبة}"
+        ],
+        "reasons": [
+          null,
+          {
+            "Ar": "الحد المتذبذب يقترب من صفر لكن الثابت 2 يبقى.",
+            "En": "The oscillating term tends to zero, but the constant 2 remains."
+          },
+          {
+            "Ar": "مقدار التذبذب يقترب من صفر.",
+            "En": "Oscillation amplitude tends to zero."
+          },
+          {
+            "Ar": "الحدود الأولى 1 و2.5 و5/3 ليست رتيبة.",
+            "En": "The first terms 1, 2.5 and 5/3 are not monotone."
+          }
+        ],
+        "hints": [
+          {
+            "Ar": "قارن مقدار الفرق عن 2 بالعدد $1/n$.",
+            "En": "Compare the magnitude of the difference from 2 with $1/n$."
+          },
+          {
+            "Ar": "احسب الحدود الثلاثة الأولى لتختبر الرتابة.",
+            "En": "Compute the first three terms to test monotonicity."
+          }
+        ],
+        "formula": "|a_n-2|=\\frac1n",
+        "steps": [
+          {
+            "Ar": "بما أن $1/n\\to0$، فإن $a_n\\to2$.",
+            "En": "Since $1/n\\to0$, we have $a_n\\to2$."
+          },
+          {
+            "Ar": "الحدود الأولى $1,\\frac52,\\frac53$ تتزايد ثم تتناقص؛ إذن المتتالية ليست رتيبة.",
+            "En": "The first terms $1,\\frac52,\\frac53$ increase then decrease, so the sequence is not monotone."
+          }
+        ],
+        "verification": "a_{2m}>2,\\quad a_{2m-1}<2",
+        "common": {
+          "Ar": "الرتابة ليست شرطاً ضرورياً للتقارب.",
+          "En": "Monotonicity is not necessary for convergence."
+        }
+      },
+      "reviewStatus": "LOCALIZED_OPTION_CONTRACT_HOLD",
+      "notes": "New task is a semantic replacement proposal, not an in-place mutation. Recheck all dependencies and duplicate search, including outside these skill groups, before any approved publication; use new problem identity if existing history appears."
+    },
+    {
+      "problemId": 1650,
+      "source": {
+        "CategoryId": 24,
+        "Id": 1650,
+        "StageId": 4,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 6589,
+            "order": 1,
+            "value": "\\neg P\\land\\neg Q"
+          },
+          {
+            "correct": false,
+            "id": 6590,
+            "order": 2,
+            "value": "P\\lor Q"
+          },
+          {
+            "correct": false,
+            "id": 6591,
+            "order": 3,
+            "value": "P\\land Q"
+          },
+          {
+            "correct": true,
+            "id": 6592,
+            "order": 4,
+            "value": "\\neg P\\lor\\neg Q"
+          }
+        ],
+        "skills": [
+          {
+            "id": 301,
+            "primary": true
+          }
+        ],
+        "solution_hash": "0818780d7ed18dfcc95d25d30646f864",
+        "source_hash": "09b80571d14b495bd554fb2ae0dcef23",
+        "title_hash": "09b80571d14b495bd554fb2ae0dcef23",
+        "tracks": [
+          17,
+          20
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "نفي عبارة منطقية مركبة",
+          "En": "Negate a compound logical proposition"
+        },
+        "question": {
+          "Ar": "أي عبارة تكافئ $\\neg((P\\lor Q)\\land R)$ منطقياً؟",
+          "En": "Which expression is logically equivalent to $\\neg((P\\lor Q)\\land R)$?"
+        },
+        "key": "(\\neg P\\land\\neg Q)\\lor\\neg R",
+        "options": [
+          "(\\neg P\\lor\\neg Q)\\land\\neg R",
+          "(P\\lor Q)\\lor\\neg R",
+          "\\neg P\\land\\neg Q\\land\\neg R",
+          "(\\neg P\\land\\neg Q)\\lor\\neg R"
+        ],
+        "reasons": [
+          {
+            "Ar": "لم تُطبق قانون دي مورغان بشكل صحيح في المرحلتين.",
+            "En": "Misapplies De Morgan's law at both levels."
+          },
+          {
+            "Ar": "لم يُنفَ الاقتران الداخلي بالشكل الصحيح.",
+            "En": "Fails to negate the inner disjunction."
+          },
+          {
+            "Ar": "يشترط كذب R مع كذب P وQ، وهذا ليس لازماً.",
+            "En": "Requires R to be false along with P and Q, which is not necessary."
+          },
+          null
+        ],
+        "hints": [
+          {
+            "Ar": "ابدأ بنفي الاقتران الخارجي.",
+            "En": "Negate the outer conjunction first."
+          },
+          {
+            "Ar": "طبّق قانون دي مورغان على الفصل الداخلي.",
+            "En": "Apply De Morgan's law to the inner disjunction."
+          }
+        ],
+        "formula": "\\neg(A\\land B)\\equiv\\neg A\\lor\\neg B",
+        "steps": [
+          {
+            "Ar": "$\\neg((P\\lor Q)\\land R)\\equiv\\neg(P\\lor Q)\\lor\\neg R$.",
+            "En": "$\\neg((P\\lor Q)\\land R)\\equiv\\neg(P\\lor Q)\\lor\\neg R$."
+          },
+          {
+            "Ar": "$\\neg(P\\lor Q)\\equiv\\neg P\\land\\neg Q$.",
+            "En": "$\\neg(P\\lor Q)\\equiv\\neg P\\land\\neg Q$."
+          }
+        ],
+        "verification": "\\neg((P\\lor Q)\\land R)\\equiv(\\neg P\\land\\neg Q)\\lor\\neg R",
+        "common": {
+          "Ar": "وزّع النفي في كل مستوى مع تبديل الرابط المنطقي.",
+          "En": "Distribute negation at each level, switching the connective."
+        }
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY",
+      "notes": "New task is a semantic replacement proposal, not an in-place mutation. Recheck all dependencies and duplicate search, including outside these skill groups, before any approved publication; use new problem identity if existing history appears."
+    }
+  ],
+  "notes": [
+    "Reviewed neighboring questions for skills 55,66,74,301,339. Four candidates preserve target skills by intent, not approved mappings. 654 requires bilingual option fields and rendering contract before import. 291 conditional probability may need difficulty/classification review. No global proof of nonduplication or official import validation. Existing editorial proposals for replaced IDs must be superseded, not applied alongside replacements. No changes to tracks, points, IDs, options or database."
+  ]
+}
