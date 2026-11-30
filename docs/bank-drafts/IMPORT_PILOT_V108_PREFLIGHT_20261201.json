@@ -18,7 +18,7 @@
   "summary": {
     "gapFillPilotRows": 5,
     "reviewOverlaysApplied": 4,
-    "readOnlyPreflightPassed": 0,
+    "readOnlyPreflightPassed": 5,
     "options": 20,
     "correctKeysVerified": 5,
     "productionWrites": 0
@@ -29,73 +29,73 @@
       "category": 6,
       "current_category_count": 11,
       "duplicate_stems": 0,
-      "existing_key": "[REDACTED]",
       "key": "growth-v108-grade-7-distribution-error-two-terms",
       "revision": 143,
       "scope_ok": true,
       "skill": 25,
       "track": 7,
+      "unused_identifier": true,
       "capacity_ok": true,
-      "pass": false
+      "pass": true
     },
     {
       "batch_additions": 4,
       "category": 84,
       "current_category_count": 10,
       "duplicate_stems": 0,
-      "existing_key": "[REDACTED]",
       "key": "growth-v108-grade-7-minimum-average-integer",
       "revision": 143,
       "scope_ok": true,
       "skill": 325,
       "track": 7,
+      "unused_identifier": true,
       "capacity_ok": true,
-      "pass": false
+      "pass": true
     },
     {
       "batch_additions": 4,
       "category": 84,
       "current_category_count": 10,
       "duplicate_stems": 0,
-      "existing_key": "[REDACTED]",
       "key": "growth-v108-grade-7-nested-ray-membership",
       "revision": 143,
       "scope_ok": true,
       "skill": 326,
       "track": 7,
+      "unused_identifier": true,
       "capacity_ok": true,
-      "pass": false
+      "pass": true
     },
     {
       "batch_additions": 4,
       "category": 84,
       "current_category_count": 10,
       "duplicate_stems": 0,
-      "existing_key": "[REDACTED]",
       "key": "growth-v108-grade-7-strict-space-capacity",
       "revision": 143,
       "scope_ok": true,
       "skill": 325,
       "track": 7,
+      "unused_identifier": true,
       "capacity_ok": true,
-      "pass": false
+      "pass": true
     },
     {
       "batch_additions": 4,
       "category": 84,
       "current_category_count": 10,
       "duplicate_stems": 0,
-      "existing_key": "[REDACTED]",
       "key": "growth-v108-grade-7-translate-solution-set",
       "revision": 143,
       "scope_ok": true,
       "skill": 326,
       "track": 7,
+      "unused_identifier": true,
       "capacity_ok": true,
-      "pass": false
+      "pass": true
     }
   ],
-  "preflightSql": "WITH batch AS (SELECT * FROM jsonb_to_recordset($bank108$[{\"key\":\"growth-v108-grade-7-distribution-error-two-terms\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":6,\"skill\":25,\"skill_key\":\"middle-linear-equations\",\"ar\":\"بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟\",\"en\":\"A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?\"},{\"key\":\"growth-v108-grade-7-minimum-average-integer\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟\",\"en\":\"A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?\"},{\"key\":\"growth-v108-grade-7-strict-space-capacity\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟\",\"en\":\"A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?\"},{\"key\":\"growth-v108-grade-7-nested-ray-membership\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"المجموعة $A$ تضم كل الأعداد التي تحقق $x>2$، والمجموعة $B$ تضم كل الأعداد التي تحقق $x\\\\ge2$. ما العدد الذي ينتمي إلى $B$ ولا ينتمي إلى $A$؟\",\"en\":\"Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\\\ge2$. Which number belongs to $B$ but not to $A$?\"},{\"key\":\"growth-v108-grade-7-translate-solution-set\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟\",\"en\":\"Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?\"}]$bank108$::jsonb) AS b(key text,track int,track_code text,stage int,category int,skill int,skill_key text,ar text,en text)),\nseen AS (SELECT \"QuestionTextAr\" ar,\"QuestionTextEn\" en FROM public.\"Problems\" UNION ALL SELECT \"QuestionTextAr\",\"QuestionTextEn\" FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn' AND \"WizardJson\" IS NOT NULL UNION ALL SELECT \"WizardJson\"::jsonb#>>'{Question,Ar}',\"WizardJson\"::jsonb#>>'{Question,En}' FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn'),\nscope AS (SELECT track,category,count(*) AS additions FROM batch GROUP BY track,category)\nSELECT b.key,b.track,b.category,b.skill,l.\"Revision\" AS revision,\n(EXISTS(SELECT 1 FROM public.\"LearningTracks\" t WHERE t.\"Id\"=b.track AND t.\"Code\"=b.track_code AND t.\"StageId\"=b.stage AND t.\"IsPublished\" AND t.\"Revision\"<2147483647) AND EXISTS(SELECT 1 FROM public.\"Categories\" c WHERE c.\"Id\"=b.category AND c.\"StageId\"=b.stage) AND EXISTS(SELECT 1 FROM public.\"CurriculumSkills\" s JOIN public.\"CurriculumDomains\" d ON d.\"Id\"=s.\"DomainId\" WHERE s.\"Id\"=b.skill AND s.\"StableKey\"=b.skill_key AND s.\"StageId\"=b.stage AND s.\"CategoryId\"=b.category AND s.\"IsPublished\" AND d.\"IsPublished\") AND EXISTS(SELECT 1 FROM public.\"LearningTrackCategories\" c WHERE c.\"TrackId\"=b.track AND c.\"CategoryId\"=b.category) AND EXISTS(SELECT 1 FROM public.\"LearningTrackSkills\" s WHERE s.\"TrackId\"=b.track AND s.\"SkillId\"=b.skill)) AS scope_ok,\n(SELECT count(*) FROM public.\"CurriculumDraftItems\" d WHERE d.\"ContentKey\"=b.key) AS existing_key,\n(SELECT count(*) FROM seen s WHERE upper(regexp_replace(btrim(s.ar),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.ar),'[[:space:]]+',' ','g')) OR upper(regexp_replace(btrim(s.en),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.en),'[[:space:]]+',' ','g'))) AS duplicate_stems,\n(SELECT count(*) FROM public.\"LearningTrackProblems\" tp JOIN public.\"Problems\" p ON p.\"Id\"=tp.\"ProblemId\" WHERE tp.\"TrackId\"=b.track AND p.\"CategoryId\"=b.category) AS current_category_count,\ns.additions AS batch_additions\nFROM batch b JOIN scope s ON s.track=b.track AND s.category=b.category LEFT JOIN public.\"LearningTracks\" l ON l.\"Id\"=b.track ORDER BY b.key",
+  "preflightSql": "WITH batch AS (SELECT * FROM jsonb_to_recordset($bank108$[{\"key\":\"growth-v108-grade-7-distribution-error-two-terms\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":6,\"skill\":25,\"skill_key\":\"middle-linear-equations\",\"ar\":\"بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟\",\"en\":\"A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?\"},{\"key\":\"growth-v108-grade-7-minimum-average-integer\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟\",\"en\":\"A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?\"},{\"key\":\"growth-v108-grade-7-strict-space-capacity\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟\",\"en\":\"A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?\"},{\"key\":\"growth-v108-grade-7-nested-ray-membership\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"المجموعة $A$ تضم كل الأعداد التي تحقق $x>2$، والمجموعة $B$ تضم كل الأعداد التي تحقق $x\\\\ge2$. ما العدد الذي ينتمي إلى $B$ ولا ينتمي إلى $A$؟\",\"en\":\"Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\\\ge2$. Which number belongs to $B$ but not to $A$?\"},{\"key\":\"growth-v108-grade-7-translate-solution-set\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟\",\"en\":\"Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?\"}]$bank108$::jsonb) AS b(key text,track int,track_code text,stage int,category int,skill int,skill_key text,ar text,en text)),\nseen AS (SELECT \"QuestionTextAr\" ar,\"QuestionTextEn\" en FROM public.\"Problems\" UNION ALL SELECT \"QuestionTextAr\",\"QuestionTextEn\" FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn' AND \"WizardJson\" IS NOT NULL UNION ALL SELECT \"WizardJson\"::jsonb#>>'{Question,Ar}',\"WizardJson\"::jsonb#>>'{Question,En}' FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn'),\nscope AS (SELECT track,category,count(*) AS additions FROM batch GROUP BY track,category)\nSELECT b.key,b.track,b.category,b.skill,l.\"Revision\" AS revision,\n(EXISTS(SELECT 1 FROM public.\"LearningTracks\" t WHERE t.\"Id\"=b.track AND t.\"Code\"=b.track_code AND t.\"StageId\"=b.stage AND t.\"IsPublished\" AND t.\"Revision\"<2147483647) AND EXISTS(SELECT 1 FROM public.\"Categories\" c WHERE c.\"Id\"=b.category AND c.\"StageId\"=b.stage) AND EXISTS(SELECT 1 FROM public.\"CurriculumSkills\" s JOIN public.\"CurriculumDomains\" d ON d.\"Id\"=s.\"DomainId\" WHERE s.\"Id\"=b.skill AND s.\"StableKey\"=b.skill_key AND s.\"StageId\"=b.stage AND s.\"CategoryId\"=b.category AND s.\"IsPublished\" AND d.\"IsPublished\") AND EXISTS(SELECT 1 FROM public.\"LearningTrackCategories\" c WHERE c.\"TrackId\"=b.track AND c.\"CategoryId\"=b.category) AND EXISTS(SELECT 1 FROM public.\"LearningTrackSkills\" s WHERE s.\"TrackId\"=b.track AND s.\"SkillId\"=b.skill)) AS scope_ok,\nNOT EXISTS(SELECT 1 FROM public.\"CurriculumDraftItems\" d WHERE d.\"ContentKey\"=b.key) AS unused_identifier,\n(SELECT count(*) FROM seen s WHERE upper(regexp_replace(btrim(s.ar),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.ar),'[[:space:]]+',' ','g')) OR upper(regexp_replace(btrim(s.en),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.en),'[[:space:]]+',' ','g'))) AS duplicate_stems,\n(SELECT count(*) FROM public.\"LearningTrackProblems\" tp JOIN public.\"Problems\" p ON p.\"Id\"=tp.\"ProblemId\" WHERE tp.\"TrackId\"=b.track AND p.\"CategoryId\"=b.category) AS current_category_count,\ns.additions AS batch_additions\nFROM batch b JOIN scope s ON s.track=b.track AND s.category=b.category LEFT JOIN public.\"LearningTracks\" l ON l.\"Id\"=b.track ORDER BY b.key",
   "rows": [
     {
       "key": "growth-v108-grade-7-distribution-error-two-terms",
@@ -1102,5 +1102,6 @@
     "No database write or transaction simulation executed; historical SQL contract inspected, not a substitute for actual importer test.",
     "The 20 cap is the historical gap-fill script safeguard, not a general category maximum. Recheck all 254 additions together before release.",
     "Visual requirements and actual UI/PDF/Word/Flutter rendering not verified; no approval to publish."
-  ]
+  ],
+  "preflightCorrection": "Initial numeric existing_key result field was masked by connector; rerun with NOT EXISTS boolean confirmed actual result. No data mutations."
 }
