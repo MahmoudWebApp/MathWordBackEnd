@@ -1,0 +1,374 @@
+{
+  "status": "READ_ONLY_SOURCE_VERIFICATION_NO_IMPORT",
+  "sourceHead": "83438b5124e35ce2c30276bfcb67c923d2364d0e",
+  "summary": {
+    "readOnlySourceRows": 4,
+    "correctKeys": 4,
+    "uniqueOptions": 4,
+    "matchingHistoricalContentOrFieldHashes": 2,
+    "unresolvedHistoricalGuardComparison": 2,
+    "partialSourceRecordsClosed": 4
+  },
+  "rows": [
+    {
+      "problemId": 2058,
+      "sourceContentMd5": "09be76103d22633bc208b93fa2d8e83b",
+      "sourceFieldMd5": {
+        "ar": "424bb793fc5e4b2594ab9de514a6a5ab",
+        "en": "8b870d7c95a65d1986593336182889c1"
+      },
+      "historicalGuard": "09be76103d22633bc208b93fa2d8e83b",
+      "guardStatus": "MATCH_CONTENT_HASH",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8221,
+          "order": 1,
+          "value": "2{:}00"
+        },
+        {
+          "correct": true,
+          "id": 8222,
+          "order": 2,
+          "value": "2{:}30"
+        },
+        {
+          "correct": false,
+          "id": 8223,
+          "order": 3,
+          "value": "3{:}00"
+        },
+        {
+          "correct": false,
+          "id": 8224,
+          "order": 4,
+          "value": "6{:}02"
+        }
+      ],
+      "correctOptionId": 8222,
+      "originalStems": {
+        "Ar": "على ساعة ذات عقربين، يشير عقرب الدقائق إلى العدد 6 ويقع عقرب الساعات في منتصف المسافة بين 2 و3. ما الوقت؟",
+        "En": "On an analogue clock, the minute hand points to 6 and the hour hand is halfway between 2 and 3. What time is it?"
+      },
+      "originalDetailedSolutions": {
+        "Ar": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.\n\n$30=60/2$\n\n1. عقرب الدقائق عند 6 يعني 30 دقيقة.\n\n2. عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.\n\n$2{:}30$\n\n$2{:}30$ وقت\n\nبعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.\n\nلا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+        "En": "A minute hand at 6 means half an hour past the hour already passed by the hour hand.\n\n$30=60/2$\n\n1. The minute hand at 6 means 30 minutes.\n\n2. The hour hand between 2 and 3 means two o'clock has passed.\n\n$2{:}30$\n\n$2{:}30$ Time\n\nAnother half hour brings 3:00 and the minute hand to 12.\n\nDo not swap the roles of the hour and minute hands."
+      },
+      "structuredSolution": {
+        "Idea": {
+          "Ar": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.",
+          "En": "A minute hand at 6 means half an hour past the hour already passed by the hour hand."
+        },
+        "FormulaLatex": "30=60/2",
+        "Steps": [
+          {
+            "Ar": "عقرب الدقائق عند 6 يعني 30 دقيقة.",
+            "En": "The minute hand at 6 means 30 minutes."
+          },
+          {
+            "Ar": "عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.",
+            "En": "The hour hand between 2 and 3 means two o'clock has passed."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$2{:}30$",
+          "En": "$2{:}30$"
+        },
+        "Result": {
+          "Ar": "$2{:}30$",
+          "En": "$2{:}30$"
+        },
+        "Unit": {
+          "Ar": "وقت",
+          "En": "Time"
+        },
+        "Verification": {
+          "Ar": "بعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.",
+          "En": "Another half hour brings 3:00 and the minute hand to 12."
+        },
+        "CommonError": {
+          "Ar": "لا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+          "En": "Do not swap the roles of the hour and minute hands."
+        }
+      },
+      "derivedAnswer": "2{:}30",
+      "derivation": "Minute hand at 6 means 30 minutes; hour hand halfway from 2 to 3 gives 2:30.",
+      "keyMatches": true,
+      "optionsUnique": true,
+      "notes": [
+        "Clock scene and locale rendering still require client QA."
+      ]
+    },
+    {
+      "problemId": 2178,
+      "sourceContentMd5": "e657859b0e9645f9694d3d3bf36d9d95",
+      "sourceFieldMd5": {
+        "ar": "c0a361f9751c19b828123c888379fe2e",
+        "en": "a6e1cedec69e1548c121d398ecd8ba8f"
+      },
+      "historicalGuard": "aaa8ba0b2db590fdc877d22200ba6ffc",
+      "guardStatus": "HISTORICAL_HASH_NOT_COMPARABLE_OR_MISMATCH",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8701,
+          "order": 1,
+          "value": "4(x+9)=41"
+        },
+        {
+          "correct": false,
+          "id": 8702,
+          "order": 2,
+          "value": "9x+4=41"
+        },
+        {
+          "correct": true,
+          "id": 8703,
+          "order": 3,
+          "value": "4x+9=41"
+        },
+        {
+          "correct": false,
+          "id": 8704,
+          "order": 4,
+          "value": "4x-9=41"
+        }
+      ],
+      "correctOptionId": 8703,
+      "originalStems": {
+        "Ar": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+        "En": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?"
+      },
+      "originalDetailedSolutions": {
+        "Ar": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+        "En": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+      },
+      "structuredSolution": {
+        "Idea": {
+          "Ar": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.",
+          "En": "Translate operations in order: multiplication first, then addition."
+        },
+        "FormulaLatex": "4x+9=41",
+        "Steps": [
+          {
+            "Ar": "الضرب في 4 يعطي 4x.",
+            "En": "Multiplication by 4 gives 4x."
+          },
+          {
+            "Ar": "إضافة 9 تعطي الطرف الذي يساوي 41.",
+            "En": "Adding 9 gives the expression equal to 41."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$4x+9=41$",
+          "En": "$4x+9=41$"
+        },
+        "Result": {
+          "Ar": "$4x+9=41$",
+          "En": "$4x+9=41$"
+        },
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        },
+        "Verification": {
+          "Ar": "$4\\cdot8+9=41$",
+          "En": "$4\\cdot8+9=41$"
+        },
+        "CommonError": {
+          "Ar": "انتبه إلى موضع الأقواس وترتيب العمليات.",
+          "En": "Pay attention to parentheses and operation order."
+        }
+      },
+      "derivedAnswer": "4x+9=41",
+      "derivation": "Multiply x by 4 then add 9 gives 4x+9=41; x=8 checks.",
+      "keyMatches": true,
+      "optionsUnique": true,
+      "notes": [
+        "Historical fingerprint algorithm not confirmed; do not treat fresh content MD5 as official fingerprint."
+      ]
+    },
+    {
+      "problemId": 2328,
+      "sourceContentMd5": "741f7778a76e5a314728bf3c3d816874",
+      "sourceFieldMd5": {
+        "ar": "9a3f3ffcc2f683d46f972ab4e2ee1f3e",
+        "en": "e23c82f4edce320cf1edbacc454feb36"
+      },
+      "historicalGuard": "5a9db23bf272c8de7302f920e1f030ae",
+      "guardStatus": "HISTORICAL_HASH_NOT_COMPARABLE_OR_MISMATCH",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9301,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9302,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 9303,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": true,
+          "id": 9304,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "correctOptionId": 9304,
+      "originalStems": {
+        "Ar": "حل المعادلة $x/5-3=4$.",
+        "En": "Solve the equation $x/5-3=4$."
+      },
+      "originalDetailedSolutions": {
+        "Ar": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+        "En": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3."
+      },
+      "structuredSolution": {
+        "Idea": {
+          "Ar": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.",
+          "En": "Add three to both sides, then multiply both sides by five."
+        },
+        "FormulaLatex": "x=5(4+3)",
+        "Steps": [
+          {
+            "Ar": "$x/5=7$",
+            "En": "$x/5=7$"
+          },
+          {
+            "Ar": "$x=35$",
+            "En": "$x=35$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$x=35$",
+          "En": "$x=35$"
+        },
+        "Result": {
+          "Ar": "$35$",
+          "En": "$35$"
+        },
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        },
+        "Verification": {
+          "Ar": "$35/5-3=4$",
+          "En": "$35/5-3=4$"
+        },
+        "CommonError": {
+          "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+          "En": "5 multiplies five by the difference 4−3."
+        }
+      },
+      "derivedAnswer": "35",
+      "derivation": "x/5-3=4 implies x/5=7 then x=35.",
+      "keyMatches": true,
+      "optionsUnique": true,
+      "notes": [
+        "Historical fingerprint algorithm not confirmed; explicitly label common error rather than presenting as instruction."
+      ]
+    },
+    {
+      "problemId": 2555,
+      "sourceContentMd5": "588acc0e974b3ee83c91c339c86ded29",
+      "sourceFieldMd5": {
+        "ar": "a489c2972f5cedc6b299f3f3a2f46456",
+        "en": "53244f5a78268f1482dfbeb4fbc5d1da"
+      },
+      "historicalGuard": null,
+      "guardStatus": "MATCH_FIELD_HASHES",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 10209,
+          "order": 1,
+          "value": "-1.25"
+        },
+        {
+          "correct": true,
+          "id": 10210,
+          "order": 2,
+          "value": "-0.75"
+        },
+        {
+          "correct": false,
+          "id": 10211,
+          "order": 3,
+          "value": "0.75"
+        },
+        {
+          "correct": false,
+          "id": 10212,
+          "order": 4,
+          "value": "-0.6"
+        }
+      ],
+      "correctOptionId": 10210,
+      "originalStems": {
+        "Ar": "أي عدد من الخيارات يساوي $-\\frac{6}{8}$؟",
+        "En": "Which number equals $-\\frac68$?"
+      },
+      "originalDetailedSolutions": {
+        "Ar": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nلا تحذف السالب عند تغيير التمثيل.",
+        "En": "Simplify and convert to decimal while preserving the sign.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nKeep the negative sign when changing representations."
+      },
+      "structuredSolution": {
+        "Idea": {
+          "Ar": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.",
+          "En": "Simplify and convert to decimal while preserving the sign."
+        },
+        "FormulaLatex": "-6/8=-3/4",
+        "Steps": [
+          {
+            "Ar": "$3/4=0.75$",
+            "En": "$3/4=0.75$"
+          },
+          {
+            "Ar": "$-6/8=-0.75$",
+            "En": "$-6/8=-0.75$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$3/4=0.75$",
+          "En": "$3/4=0.75$"
+        },
+        "Result": {
+          "Ar": "$-0.75$",
+          "En": "$-0.75$"
+        },
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        },
+        "Verification": {
+          "Ar": "$-0.75\\cdot8=-6$",
+          "En": "$-0.75\\cdot8=-6$"
+        },
+        "CommonError": {
+          "Ar": "لا تحذف السالب عند تغيير التمثيل.",
+          "En": "Keep the negative sign when changing representations."
+        }
+      },
+      "derivedAnswer": "-0.75",
+      "derivation": "-6/8=-3/4=-0.75.",
+      "keyMatches": true,
+      "optionsUnique": true,
+      "notes": [
+        "Additional literal double backslash in question fraction and verification multiplication observed; normalize only after parsing, with exact source checks."
+      ]
+    }
+  ],
+  "holds": [
+    "Historical MD5 methods may differ; two hashes cannot be declared stale without algorithm reconciliation.",
+    "No official importer fingerprint, runtime render, or production write. Full 45-record fresh live verification not claimed."
+  ]
+}
