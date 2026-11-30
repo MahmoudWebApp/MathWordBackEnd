@@ -1,0 +1,1388 @@
+{
+  "status": "OFFLINE_COLOR_VISUAL_DESIGN_SPEC_NOT_IMPORTABLE",
+  "sourceHead": "2c45b97b8022abe57e9d1987f9cd067a555160a1",
+  "summary": {
+    "specifications": 10,
+    "questionSpecs": 9,
+    "solutionOnlySpecs": 1,
+    "newV1Scenes": 0,
+    "productionWrites": false
+  },
+  "rendererEvidence": {
+    "backend": {
+      "path": "Services/GeometrySceneValidator.cs",
+      "schemaVersion": 1,
+      "allowedPrimitives": [
+        "point",
+        "segment",
+        "ray",
+        "vector",
+        "line",
+        "circle",
+        "polygon",
+        "angle",
+        "axes"
+      ],
+      "maxObjects": 100
+    },
+    "web": {
+      "commit": "f07e6a0dbe61f9ebee204cc645a62e1ac918ac42",
+      "path": "src/components/math/GeometryDiagram.tsx",
+      "blob": "73a576ceea8343436a178260e0395ca387287111",
+      "behavior": "Shared currentColor stroke and unfilled shapes."
+    },
+    "flutter": {
+      "commit": "064b680584d6b1c0a793b98be2892df58bfa086d",
+      "path": "lib/widgets/geometry_diagram.dart",
+      "blob": "ea12482e3b96834b0ee55a9e75317eb06a69ac3f",
+      "behavior": "Shared theme onSurface stroke."
+    }
+  },
+  "proposedContract": {
+    "status": "NOT_IMPLEMENTED",
+    "semanticPalette": [
+      "red",
+      "blue",
+      "green",
+      "neutral"
+    ],
+    "requirements": [
+      "Use finite allowlisted semantic color roles, not arbitrary markup or CSS.",
+      "Maintain v1 compatibility; choose versioning strategy only after backend/web/flutter/export contract review.",
+      "Render exact sector sweeps and shared boundaries; fixed math orientation in RTL.",
+      "Use redundant non-color marks or localized labels where needed; preserve actual colors when named by the stem.",
+      "Verify light/dark contrast, mobile size, PDF/Word export, accessibility, invalid role rejection and no answer leakage.",
+      "Keep solution-only assets out of public question diagram API."
+    ]
+  },
+  "rows": [
+    {
+      "problemId": 1657,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "9ac64a5b586bfa5575a4435acb2b484d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6617,
+          "order": 1,
+          "value": "\\frac{1}{3}"
+        },
+        {
+          "correct": true,
+          "id": 6618,
+          "order": 2,
+          "value": "\\frac{2}{3}"
+        },
+        {
+          "correct": false,
+          "id": 6619,
+          "order": 3,
+          "value": "\\frac{1}{2}"
+        },
+        {
+          "correct": false,
+          "id": 6620,
+          "order": 4,
+          "value": "\\frac{5}{6}"
+        }
+      ],
+      "correctOptionId": 6618,
+      "derivedAnswer": "2/3",
+      "originalStems": {
+        "Ar": "قرص به 3 أقسام حمراء وقسمان أزرقان وقسم أخضر واحد، وكل الأقسام متساوية. ما احتمال عدم توقف المؤشر عند الأزرق؟",
+        "En": "An equal-section spinner has 3 red, 2 blue and 1 green section. What is the probability of not landing on blue?"
+      },
+      "semanticModel": {
+        "kind": "spinner",
+        "sectors": [
+          {
+            "color": "red",
+            "degrees": 60
+          },
+          {
+            "color": "red",
+            "degrees": 60
+          },
+          {
+            "color": "red",
+            "degrees": 60
+          },
+          {
+            "color": "blue",
+            "degrees": 60
+          },
+          {
+            "color": "blue",
+            "degrees": 60
+          },
+          {
+            "color": "green",
+            "degrees": 60
+          }
+        ]
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "sector",
+            "id": "sector-0",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -90,
+            "sweepDegrees": 60,
+            "fillRole": "red"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-1",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -30,
+            "sweepDegrees": 60,
+            "fillRole": "red"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-2",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 30,
+            "sweepDegrees": 60,
+            "fillRole": "red"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-3",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 90,
+            "sweepDegrees": 60,
+            "fillRole": "blue"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-4",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 150,
+            "sweepDegrees": 60,
+            "fillRole": "blue"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-5",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 210,
+            "sweepDegrees": 60,
+            "fillRole": "green"
+          }
+        ],
+        "altTextAr": "قرص بستة قطاعات متساوية: ثلاثة حمراء واثنان أزرقان وواحد أخضر.",
+        "altTextEn": "Six equal sectors: three red, two blue, one green."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "No fixed stopping pointer or selected sector. Distinct semantic colors and redundant accessible labels; do not highlight favorable outcomes.",
+        "Propose explicit uniform stopping direction in both languages."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 1659,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "6936662b2811681018e4e50b22285020",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6625,
+          "order": 1,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 6626,
+          "order": 2,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6627,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6628,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "correctOptionId": 6625,
+      "derivedAnswer": "1/8",
+      "originalStems": {
+        "Ar": "قرص من أربعة أقسام متساوية أحدها أزرق، ومعه قطعة نقود عادلة. ما احتمال ظهور الأزرق ووجه الصورة معاً؟",
+        "En": "A spinner has four equal sectors, one blue. A fair coin is flipped. What is the chance of blue and heads together?"
+      },
+      "semanticModel": {
+        "kind": "spinnerAndCoin",
+        "sectors": [
+          {
+            "color": "blue",
+            "degrees": 90
+          },
+          {
+            "color": "neutral",
+            "degrees": 90
+          },
+          {
+            "color": "neutral",
+            "degrees": 90
+          },
+          {
+            "color": "neutral",
+            "degrees": 90
+          }
+        ],
+        "coinFaces": [
+          "heads",
+          "tails"
+        ]
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "sector",
+            "id": "sector-0",
+            "cx": 116,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -90,
+            "sweepDegrees": 90,
+            "fillRole": "blue"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-1",
+            "cx": 116,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 0,
+            "sweepDegrees": 90,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-2",
+            "cx": 116,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 90,
+            "sweepDegrees": 90,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-3",
+            "cx": 116,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 180,
+            "sweepDegrees": 90,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "coinFaces",
+            "faces": [
+              "heads",
+              "tails"
+            ],
+            "centerX": 269,
+            "centerY": 120,
+            "faceRadius": 24
+          }
+        ],
+        "altTextAr": "قرص بأربعة قطاعات متساوية، واحد أزرق وثلاثة محايدة، وتمثيل لوجهي قطعة نقد.",
+        "altTextEn": "Four equal sectors, one blue and three neutral, with the two coin faces represented separately."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "No fixed stopping pointer or selected sector. Distinct semantic colors and redundant accessible labels; do not highlight favorable outcomes.",
+        "Use existing editorial IID/uniform stopping revision; coin face illustration must not imply an actual toss result."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 1685,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "c714facd8b5be053502ae1c2ed662657",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6729,
+          "order": 1,
+          "value": "\\frac{4}{5}"
+        },
+        {
+          "correct": false,
+          "id": 6730,
+          "order": 2,
+          "value": "\\frac{48}{125}"
+        },
+        {
+          "correct": false,
+          "id": 6731,
+          "order": 3,
+          "value": "\\frac{61}{125}"
+        },
+        {
+          "correct": true,
+          "id": 6732,
+          "order": 4,
+          "value": "\\frac{64}{125}"
+        }
+      ],
+      "correctOptionId": 6732,
+      "derivedAnswer": "64/125",
+      "originalStems": {
+        "Ar": "قرص فيه خمسة أقسام متساوية أحدها أحمر. نديره ثلاث مرات مستقلة. ما احتمال ألّا يظهر الأحمر في أي منها؟",
+        "En": "An equal five-sector spinner has one red sector. It is spun three independent times. What is the chance no spin is red?"
+      },
+      "semanticModel": {
+        "kind": "spinner",
+        "sectors": [
+          {
+            "color": "red",
+            "degrees": 72
+          },
+          {
+            "color": "neutral",
+            "degrees": 72
+          },
+          {
+            "color": "neutral",
+            "degrees": 72
+          },
+          {
+            "color": "neutral",
+            "degrees": 72
+          },
+          {
+            "color": "neutral",
+            "degrees": 72
+          }
+        ]
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "sector",
+            "id": "sector-0",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -90,
+            "sweepDegrees": 72,
+            "fillRole": "red"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-1",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -18,
+            "sweepDegrees": 72,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-2",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 54,
+            "sweepDegrees": 72,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-3",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 126,
+            "sweepDegrees": 72,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-4",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 198,
+            "sweepDegrees": 72,
+            "fillRole": "neutral"
+          }
+        ],
+        "altTextAr": "قرص بخمسة قطاعات متساوية، واحد أحمر وأربعة محايدة.",
+        "altTextEn": "Five equal sectors, one red and four neutral."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "No fixed stopping pointer or selected sector. Distinct semantic colors and redundant accessible labels; do not highlight favorable outcomes.",
+        "Propose explicit uniform stopping direction in both languages; retain independent spins."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2029,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "286855aa3bd604a8cf1fe06e91eaca44",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8105,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 8106,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 8107,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 8108,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 8107,
+      "derivedAnswer": "5",
+      "originalStems": {
+        "Ar": "رسمت نور صفاً من خمسة مربعات. لوّنت أول ثلاثة مربعات بالأزرق، ثم وضعت دائرة داخل آخر ثلاثة مربعات. كم مربعاً يحمل لوناً أو دائرة أو كليهما؟",
+        "En": "Nour draws a row of five squares. She colours the first three blue and draws a circle inside the last three. How many squares have colour, a circle, or both?"
+      },
+      "semanticModel": {
+        "kind": "row",
+        "cells": [
+          {
+            "fill": "blue",
+            "circle": false
+          },
+          {
+            "fill": "blue",
+            "circle": false
+          },
+          {
+            "fill": "blue",
+            "circle": true
+          },
+          {
+            "fill": null,
+            "circle": true
+          },
+          {
+            "fill": null,
+            "circle": true
+          }
+        ],
+        "direction": "physical-left-to-right; mark correspondence with localized description explicitly"
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 120
+        },
+        "shapes": [
+          {
+            "kind": "rect",
+            "x": 28,
+            "y": 32,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 84,
+            "y": 32,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 140,
+            "y": 32,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": "circle"
+          },
+          {
+            "kind": "rect",
+            "x": 196,
+            "y": 32,
+            "width": 56,
+            "height": 56,
+            "fillRole": null,
+            "mark": "circle"
+          },
+          {
+            "kind": "rect",
+            "x": 252,
+            "y": 32,
+            "width": 56,
+            "height": 56,
+            "fillRole": null,
+            "mark": "circle"
+          }
+        ],
+        "altTextAr": "صف من خمسة مربعات، أول ثلاثة من اليسار زرقاء وآخر ثلاثة تحوي دائرة.",
+        "altTextEn": "Row of five squares; leftmost three blue, rightmost three contain a circle."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "Add explicit from-left wording in both stems; never mirror geometric order in RTL."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2158,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "3315dea9b4c81ae7739727c45c185493",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8621,
+          "order": 1,
+          "value": "\\frac14"
+        },
+        {
+          "correct": true,
+          "id": 8622,
+          "order": 2,
+          "value": "\\frac24"
+        },
+        {
+          "correct": false,
+          "id": 8623,
+          "order": 3,
+          "value": "\\frac34"
+        },
+        {
+          "correct": false,
+          "id": 8624,
+          "order": 4,
+          "value": "\\frac44"
+        }
+      ],
+      "correctOptionId": 8622,
+      "derivedAnswer": "2/4",
+      "originalStems": {
+        "Ar": "قُسّم مستطيل إلى أربعة أجزاء متساوية المساحة. لُوّن جزء واحد بالأزرق وجزء آخر بالأحمر. ما الكسر الذي يمثل المساحة غير الملوّنة؟",
+        "En": "A rectangle is partitioned into four equal-area parts. One part is coloured blue and another red. What fraction of the rectangle is uncoloured?"
+      },
+      "semanticModel": {
+        "kind": "grid",
+        "columns": 2,
+        "rows": 2,
+        "cellColors": [
+          "blue",
+          "red",
+          null,
+          null
+        ]
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 180
+        },
+        "shapes": [
+          {
+            "kind": "rect",
+            "x": 80,
+            "y": 24,
+            "width": 88,
+            "height": 64,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 168,
+            "y": 24,
+            "width": 88,
+            "height": 64,
+            "fillRole": "red",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 80,
+            "y": 88,
+            "width": 88,
+            "height": 64,
+            "fillRole": null,
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 168,
+            "y": 88,
+            "width": 88,
+            "height": 64,
+            "fillRole": null,
+            "mark": null
+          }
+        ],
+        "altTextAr": "مستطيل من أربعة أجزاء متساوية، جزء أزرق وجزء أحمر والباقي غير ملون.",
+        "altTextEn": "Rectangle with four equal areas, one blue, one red, remaining areas uncolored."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2397,
+      "sourcePath": "docs/bank-drafts/VISUAL_COLOR_REQUIREMENTS_20261130.json",
+      "sourceBlob": "42f0630770b66329f860da76e564edda5cd73af3",
+      "sourceGuard": "aeed32f52c30b601c1610be7da7d18f5",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9577,
+          "order": 1,
+          "value": "\\frac13"
+        },
+        {
+          "correct": false,
+          "id": 9578,
+          "order": 2,
+          "value": "\\frac14"
+        },
+        {
+          "correct": true,
+          "id": 9579,
+          "order": 3,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 9580,
+          "order": 4,
+          "value": "\\frac34"
+        }
+      ],
+      "correctOptionId": 9579,
+      "derivedAnswer": "1/2",
+      "originalStems": {
+        "Ar": "قرص دائري عادل في اتجاه توقف مؤشره، مقسم إلى قطاع أحمر زاويته 180° وقطاع أزرق زاويته 90° وقطاع أخضر زاويته 90°. ما احتمال توقف المؤشر في القطاع الأحمر؟",
+        "En": "A spinner has a uniformly random stopping direction. Its red sector is 180°, blue sector 90° and green sector 90°. What is the probability of landing on red?"
+      },
+      "semanticModel": {
+        "kind": "spinner",
+        "sectors": [
+          {
+            "color": "red",
+            "degrees": 180
+          },
+          {
+            "color": "blue",
+            "degrees": 90
+          },
+          {
+            "color": "green",
+            "degrees": 90
+          }
+        ]
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "sector",
+            "id": "sector-0",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": -90,
+            "sweepDegrees": 180,
+            "fillRole": "red"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-1",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 90,
+            "sweepDegrees": 90,
+            "fillRole": "blue"
+          },
+          {
+            "kind": "sector",
+            "id": "sector-2",
+            "cx": 168,
+            "cy": 120,
+            "radius": 88,
+            "startDegrees": 180,
+            "sweepDegrees": 90,
+            "fillRole": "green"
+          }
+        ],
+        "altTextAr": "قرص فيه قطاع أحمر نصف دائري وقطاع أزرق وآخر أخضر، كل منهما ربع دائرة.",
+        "altTextEn": "Spinner with a red semicircle and blue and green quarter-circle sectors."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "No fixed stopping pointer or selected sector. Distinct semantic colors and redundant accessible labels; do not highlight favorable outcomes."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 1884,
+      "sourcePath": "docs/bank-drafts/VISUAL_MEASUREMENT_ANGLE_WHEEL_PILOT_20261130.json",
+      "sourceBlob": "5aaa8f509af8478f7e92f6a8aac3da87725247d0",
+      "sourceGuard": "e797948afc05e4f5a51f60f52d64182b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7525,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 7526,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": true,
+          "id": 7527,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 7528,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 7527,
+      "derivedAnswer": "7",
+      "originalStems": {
+        "Ar": "على شريط واحد عُلّمت حدود أرباعه بالأزرق وحدود أسداسه بالأحمر. استُبعد طرفا الشريط من العدّ. كم موضعاً داخلياً يحمل علامة حمراء أو زرقاء أو كلتيهما؟",
+        "En": "On one strip the quarter divisions are marked blue and the sixth divisions red. The two endpoints are excluded. How many distinct interior positions carry a red mark, a blue mark, or both?"
+      },
+      "semanticModel": {
+        "kind": "stripDivisionMarks",
+        "commonDenominator": 12,
+        "blue": [
+          3,
+          6,
+          9
+        ],
+        "red": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "showBothAtCoincidence": true,
+        "excludeEndpoints": true
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 160
+        },
+        "shapes": [
+          {
+            "kind": "segment",
+            "x1": 24,
+            "y1": 80,
+            "x2": 312,
+            "y2": 80
+          },
+          {
+            "kind": "mark",
+            "x": 96,
+            "y": 80,
+            "direction": "above",
+            "strokeRole": "blue",
+            "shape": "tick"
+          },
+          {
+            "kind": "mark",
+            "x": 168,
+            "y": 80,
+            "direction": "above",
+            "strokeRole": "blue",
+            "shape": "tick"
+          },
+          {
+            "kind": "mark",
+            "x": 240,
+            "y": 80,
+            "direction": "above",
+            "strokeRole": "blue",
+            "shape": "tick"
+          },
+          {
+            "kind": "mark",
+            "x": 72,
+            "y": 80,
+            "direction": "below",
+            "strokeRole": "red",
+            "shape": "triangle"
+          },
+          {
+            "kind": "mark",
+            "x": 120,
+            "y": 80,
+            "direction": "below",
+            "strokeRole": "red",
+            "shape": "triangle"
+          },
+          {
+            "kind": "mark",
+            "x": 168,
+            "y": 80,
+            "direction": "below",
+            "strokeRole": "red",
+            "shape": "triangle"
+          },
+          {
+            "kind": "mark",
+            "x": 216,
+            "y": 80,
+            "direction": "below",
+            "strokeRole": "red",
+            "shape": "triangle"
+          },
+          {
+            "kind": "mark",
+            "x": 264,
+            "y": 80,
+            "direction": "below",
+            "strokeRole": "red",
+            "shape": "triangle"
+          }
+        ],
+        "altTextAr": "شريط بعلامات الأرباع الزرقاء أعلى الخط وعلامات الأسداس الحمراء أسفله، مع ظهور العلامتين في الموضع المشترك.",
+        "altTextEn": "Strip with blue quarter marks above and red sixth marks below; both marks visible at the shared position."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "Endpoint marks are excluded. Do not label the count of distinct positions."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 2115,
+      "sourcePath": "docs/bank-drafts/VISUAL_EARLY_GEOMETRY_PILOT_20261130.json",
+      "sourceBlob": "0e0ae519c83a5b0a123866e1a600991bc76b5468",
+      "sourceGuard": "26010c788ed27119a9e869c49218f341",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 8449,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 8450,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 8451,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 8452,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8449,
+      "derivedAnswer": "2",
+      "originalStems": {
+        "Ar": "غطت خمسة مشابك ورقية متطابقة طول قلم أحمر، وغطت سبعة مشابك من النوع نفسه طول قلم أزرق، دون فراغات أو تداخل. كم مشبكاً يغطي الفرق بين الطولين؟",
+        "En": "Five identical paperclips cover a red pencil exactly, and seven of the same paperclips cover a blue pencil exactly, without gaps or overlap. How many paperclips cover the difference in lengths?"
+      },
+      "semanticModel": {
+        "kind": "paperclipMeasurement",
+        "sameScale": true,
+        "pencils": [
+          {
+            "color": "red",
+            "lengthInClips": 5
+          },
+          {
+            "color": "blue",
+            "lengthInClips": 7
+          }
+        ],
+        "showDifferenceLabel": false
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 180
+        },
+        "shapes": [
+          {
+            "kind": "pencil",
+            "x": 24,
+            "y": 36,
+            "length": 200,
+            "height": 16,
+            "fillRole": "red"
+          },
+          {
+            "kind": "paperclip",
+            "x": 24,
+            "y": 59,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 64,
+            "y": 59,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 104,
+            "y": 59,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 144,
+            "y": 59,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 184,
+            "y": 59,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "pencil",
+            "x": 24,
+            "y": 112,
+            "length": 280,
+            "height": 16,
+            "fillRole": "blue"
+          },
+          {
+            "kind": "paperclip",
+            "x": 24,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 64,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 104,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 144,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 184,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 224,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          },
+          {
+            "kind": "paperclip",
+            "x": 264,
+            "y": 135,
+            "width": 40,
+            "height": 12
+          }
+        ],
+        "altTextAr": "قلمان أحمر وأزرق، يقابل الأول خمسة مشابك متطابقة والثاني سبعة، على مقياس واحد.",
+        "altTextEn": "Red and blue pencils aligned with five and seven identical paperclips respectively, at one common scale."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "No bracket or label for the difference. Pencil length includes tip."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 3055,
+      "sourcePath": "docs/bank-drafts/VISUAL_ELEMENTARY_SPATIAL_FRACTIONS_PILOT_20261130.json",
+      "sourceBlob": "8ed9fe4c1a71dc3d71a7a9c21696a675bededd21",
+      "sourceGuard": "fcb3be6b4982eef188d702f37a0053ee",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12209,
+          "order": 1,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 12210,
+          "order": 2,
+          "value": "13"
+        },
+        {
+          "correct": false,
+          "id": 12211,
+          "order": 3,
+          "value": "14"
+        },
+        {
+          "correct": true,
+          "id": 12212,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 12212,
+      "derivedAnswer": "12",
+      "originalStems": {
+        "Ar": "في حلقة خرز خرزة حمراء واحدة. بدأت سلمى منها فعدّتها 1، ثم عدّت كل خرزة بالترتيب. عند وصولها إلى الحمراء مرة أخرى قالت 13. كم خرزة في الحلقة؟",
+        "En": "A bead ring has one red bead. Salma starts there, calling it 1, and counts each bead in order. When she next reaches the red bead she says 13. How many beads are on the ring?"
+      },
+      "semanticModel": {
+        "kind": "beadRing",
+        "beadCount": 12,
+        "markedStartIndex": 0,
+        "startColor": "red",
+        "showOrdinalLabels": false
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "circle",
+            "cx": 168,
+            "cy": 34,
+            "r": 12,
+            "fillRole": "red"
+          },
+          {
+            "kind": "circle",
+            "cx": 211,
+            "cy": 45.521815274538284,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 242.47818472546174,
+            "cy": 77,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 254,
+            "cy": 120,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 242.47818472546174,
+            "cy": 163,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 211,
+            "cy": 194.47818472546172,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 168,
+            "cy": 206,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 125.00000000000003,
+            "cy": 194.47818472546174,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 93.52181527453827,
+            "cy": 163,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 82,
+            "cy": 120.00000000000001,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 93.52181527453828,
+            "cy": 77,
+            "r": 12,
+            "fillRole": "neutral"
+          },
+          {
+            "kind": "circle",
+            "cx": 124.99999999999997,
+            "cy": 45.5218152745383,
+            "r": 12,
+            "fillRole": "neutral"
+          }
+        ],
+        "altTextAr": "حلقة خرز بعد الإجابة، فيها خرزة بداية حمراء وإحدى عشرة خرزة أخرى.",
+        "altTextEn": "Post-answer bead ring with a red starting bead and eleven other beads."
+      },
+      "visibility": "SOLUTION_ONLY",
+      "notes": [
+        "Never attach to current public GET diagram endpoint; full count directly reveals answer. Require a separately gated solution illustration or retain text only."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    },
+    {
+      "problemId": 3120,
+      "sourcePath": "docs/bank-drafts/VISUAL_ELEMENTARY_SPATIAL_FRACTIONS_PILOT_20261130.json",
+      "sourceBlob": "8ed9fe4c1a71dc3d71a7a9c21696a675bededd21",
+      "sourceGuard": "4e79bfe12dd81f9817765e39c42d88fe",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12469,
+          "order": 1,
+          "value": "\\frac{4}{9}"
+        },
+        {
+          "correct": false,
+          "id": 12470,
+          "order": 2,
+          "value": "\\frac{3}{7}"
+        },
+        {
+          "correct": false,
+          "id": 12471,
+          "order": 3,
+          "value": "\\frac{2}{7}"
+        },
+        {
+          "correct": true,
+          "id": 12472,
+          "order": 4,
+          "value": "\\frac{4}{7}"
+        }
+      ],
+      "correctOptionId": 12472,
+      "derivedAnswer": "4/7",
+      "originalStems": {
+        "Ar": "في فسيفساء 4 مربعات حمراء و3 زرقاء ومربعان أخضران، كلها متساوية المساحة. إذا نظرنا فقط إلى المربعات غير الخضراء، فما الكسر الذي تمثله المربعات الحمراء من تلك المجموعة؟",
+        "En": "A mosaic has 4 red squares, 3 blue squares and 2 green squares, all of equal area. Considering only the non-green squares, what fraction of that group is red?"
+      },
+      "semanticModel": {
+        "kind": "mosaic",
+        "rows": 3,
+        "columns": 3,
+        "colors": [
+          "red",
+          "red",
+          "red",
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green"
+        ],
+        "equalArea": true
+      },
+      "previewSpec": {
+        "viewport": {
+          "width": 336,
+          "height": 240
+        },
+        "shapes": [
+          {
+            "kind": "rect",
+            "x": 84,
+            "y": 36,
+            "width": 56,
+            "height": 56,
+            "fillRole": "red",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 140,
+            "y": 36,
+            "width": 56,
+            "height": 56,
+            "fillRole": "red",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 196,
+            "y": 36,
+            "width": 56,
+            "height": 56,
+            "fillRole": "red",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 84,
+            "y": 92,
+            "width": 56,
+            "height": 56,
+            "fillRole": "red",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 140,
+            "y": 92,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 196,
+            "y": 92,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 84,
+            "y": 148,
+            "width": 56,
+            "height": 56,
+            "fillRole": "blue",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 140,
+            "y": 148,
+            "width": 56,
+            "height": 56,
+            "fillRole": "green",
+            "mark": null
+          },
+          {
+            "kind": "rect",
+            "x": 196,
+            "y": 148,
+            "width": 56,
+            "height": 56,
+            "fillRole": "green",
+            "mark": null
+          }
+        ],
+        "altTextAr": "فسيفساء من مربعات متساوية، أربعة حمراء وثلاثة زرقاء واثنان أخضران.",
+        "altTextEn": "Equal-sized mosaic squares: four red, three blue and two green."
+      },
+      "visibility": "QUESTION_GIVENS",
+      "notes": [
+        "Do not hide green squares in question view or annotate the reduced denominator."
+      ],
+      "status": "DESIGN_SPEC_ONLY_NOT_V1_SCENE_NOT_IMPORTABLE"
+    }
+  ]
+}
