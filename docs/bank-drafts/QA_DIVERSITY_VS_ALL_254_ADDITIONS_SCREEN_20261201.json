@@ -1,5 +1,5 @@
 {
-  "status": "ADDITION_CROSS_SCREEN_COMPLETE_MANUAL_ADJUDICATION_PENDING_IMPORT_HOLD",
+  "status": "ADDITION_CROSS_SCREEN_AND_FLAGGED_PAIR_REVIEW_COMPLETE_IMPORT_HOLD",
   "sourceHead": "3e484e2ddfd8e79bcf8f71e8bb7e3b206ce7b621",
   "sources": [
     {
@@ -85,12 +85,23 @@
           "arScore": 0.55,
           "enScore": 0.588
         }
-      ]
+      ],
+      "decision": "DISTINCT_TARGET_AND_SOLUTION_SET",
+      "rationale": {
+        "Ar": "متباينة V109 خطية، وبنشر الأقواس وحذف الحد 2x تصبح −6≤−5، وهي صحيحة لكل x حقيقي. أما G64 فتتطلب مجال اللوغاريتم x>2 وعكس اتجاه المتباينة بسبب الأساس 1/3، وتنتج مجموعة الحل (2,11]. التشابه في صياغة طلب مجموعة الحل فقط، وليس في المهارة أو المعطيات أو الحل.",
+        "En": "V109 is a linear inequality; expansion and cancellation of 2x leave −6≤−5, true for every real x. G64 requires domain x>2 and reversal of the inequality because base 1/3 is decreasing, yielding (2,11]. Shared wording only; different skills, data and solution sets."
+      }
     }
   ],
   "holds": [
-    "Manual semantic adjudication pending for flagged pairs.",
-    "No production writes, import or approval.",
-    "Unflagged pairs are not certified universally semantically distinct; curriculum and skill allocation review still required."
-  ]
+    "No equivalence found among flagged pairs; lexical screening does not establish universal semantic uniqueness.",
+    "Curriculum mapping, intentional practice allocation, source fingerprint checks, actual rendering and import validation remain pending.",
+    "No production writes or import."
+  ],
+  "adjudication": {
+    "flaggedPairsReviewed": 1,
+    "distinctTargets": 1,
+    "confirmedEquivalences": 0,
+    "unreviewedFlaggedPairs": 0
+  }
 }
