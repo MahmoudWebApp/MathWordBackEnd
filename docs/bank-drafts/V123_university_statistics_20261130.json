@@ -3008,7 +3008,119 @@
       }
     }
   ],
-  "repairs": [],
+  "repairs": [
+    {
+      "problemId": 1580,
+      "sourceRowMd5": "75113f971cb7abc5d7f898690ce73248",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "5",
+          "correct": false,
+          "id": 6309
+        },
+        {
+          "code": "0.6",
+          "correct": false,
+          "id": 6310
+        },
+        {
+          "code": "3",
+          "correct": true,
+          "id": 6311
+        },
+        {
+          "code": "15",
+          "correct": false,
+          "id": 6312
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "QuestionTextEn": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "after": {
+        "QuestionTextAr": "سُحبت $n=25$ مشاهدة مستقلة من مجتمع انحرافه المعياري $\\sigma=15$. ما الخطأ المعياري لمتوسط العينة؟",
+        "QuestionTextEn": "There are $n=25$ independent observations from a population with standard deviation $\\sigma=15$. What is the standard error of the sample mean?"
+      },
+      "review": "Clarify independent observations, target parameter and math notation. Preserve all other fields and options."
+    },
+    {
+      "problemId": 1582,
+      "sourceRowMd5": "cb974426eddcaad598664069a6f96734",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "[90,110]",
+          "correct": false,
+          "id": 6317
+        },
+        {
+          "code": "[98.04,101.96]",
+          "correct": true,
+          "id": 6318
+        },
+        {
+          "code": "[99.04,100.96]",
+          "correct": false,
+          "id": 6319
+        },
+        {
+          "code": "[96,104]",
+          "correct": false,
+          "id": 6320
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+        "QuestionTextEn": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval."
+      },
+      "after": {
+        "QuestionTextAr": "لعينة من $n=100$ مشاهدة مستقلة متوسط $\\bar{x}=100$، والانحراف المعياري للمجتمع معلوم ويساوي $\\sigma=10$. باستخدام التقريب الطبيعي والقيمة الحرجة $1.96$، ما فترة الثقة الثنائية $95\\%$ لمتوسط المجتمع؟",
+        "QuestionTextEn": "An independent sample of $n=100$ observations has mean $\\bar{x}=100$. The known population standard deviation is $\\sigma=10$. Using the normal approximation and critical value $1.96$, what is the two-sided $95\\%$ confidence interval for the population mean?"
+      },
+      "review": "Clarify independent observations, target parameter and math notation. Preserve all other fields and options."
+    },
+    {
+      "problemId": 1583,
+      "sourceRowMd5": "2abdcdc2e81d44dcbbf3cfdf3b018416",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "0.98",
+          "correct": false,
+          "id": 6321
+        },
+        {
+          "code": "1.96",
+          "correct": true,
+          "id": 6322
+        },
+        {
+          "code": "8",
+          "correct": false,
+          "id": 6323
+        },
+        {
+          "code": "15.68",
+          "correct": false,
+          "id": 6324
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "QuestionTextEn": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "after": {
+        "QuestionTextAr": "في عينة من $n=64$ مشاهدة مستقلة، الانحراف المعياري المعلوم للمجتمع $\\sigma=8$. ما هامش الخطأ لتقدير متوسط المجتمع باستخدام فترة ثقة طبيعية ثنائية الطرف وقيمة حرجة $1.96$؟",
+        "QuestionTextEn": "For $n=64$ independent observations, the known population standard deviation is $\\sigma=8$. What is the margin of error for the population mean using a two-sided normal interval with critical value $1.96$?"
+      },
+      "review": "Clarify independent observations, target parameter and math notation. Preserve all other fields and options."
+    }
+  ],
   "review": {
     "testedKeys": [
       "0.82",
