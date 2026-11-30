@@ -1,0 +1,549 @@
+{
+  "status": "OFFLINE_VECTOR_GROUPED_FRACTION_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 2,
+    "optionsRead": 8,
+    "uniqueCorrectOptionVerified": 2,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Vector uses equal scale and correct direction for u-v, without labeling the answer. Fraction brackets preserve equal-cell sizes and avoid reliance on colors. Actual rendered label and bracket inspection pending."
+  ],
+  "rows": [
+    {
+      "problemId": 2580,
+      "sourceGuard": "15f5db4eb9b7de62aa5d2333819fbe13",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 10309,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 10310,
+          "order": 2,
+          "value": "21"
+        },
+        {
+          "correct": false,
+          "id": 10311,
+          "order": 3,
+          "value": "225"
+        },
+        {
+          "correct": true,
+          "id": 10312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 10312,
+      "correctValue": "15",
+      "originalStems": {
+        "Ar": "متجهان متعامدان معياراهما 9 و12. ما معيار الفرق بينهما؟",
+        "En": "Two perpendicular vectors have norms nine and twelve. Find the norm of their difference."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 270,
+            "height": 275
+          },
+          "objects": [
+            {
+              "id": "u",
+              "type": "vector",
+              "x1": 55,
+              "y1": 225,
+              "x2": 190,
+              "y2": 225
+            },
+            {
+              "id": "v",
+              "type": "vector",
+              "x1": 55,
+              "y1": 225,
+              "x2": 55,
+              "y2": 45
+            },
+            {
+              "id": "difference",
+              "type": "vector",
+              "x1": 55,
+              "y1": 45,
+              "x2": 190,
+              "y2": 225
+            },
+            {
+              "id": "right-angle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 225
+                },
+                {
+                  "x": 70,
+                  "y": 225
+                },
+                {
+                  "x": 70,
+                  "y": 210
+                },
+                {
+                  "x": 55,
+                  "y": 210
+                }
+              ]
+            },
+            {
+              "id": "u-length",
+              "type": "segment",
+              "x1": 107,
+              "y1": 250,
+              "x2": 107.25,
+              "y2": 250,
+              "label": "9"
+            },
+            {
+              "id": "v-length",
+              "type": "segment",
+              "x1": 23,
+              "y1": 138,
+              "x2": 23.25,
+              "y2": 138,
+              "label": "12"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 135,
+              "y1": 123,
+              "x2": 135.25,
+              "y2": 123,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "متجهان متعامدان من نقطة مشتركة، طولاهما 9 و12، ومتجه الفرق من رأس الثاني إلى رأس الأول بطول مجهول.",
+          "altTextEn": "Two perpendicular vectors from a common origin, lengths 9 and 12; their difference runs from the second tip to the first, with unknown length."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2593,
+      "sourceGuard": "46c1919b27c28658f447c664b7259d46",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 10361,
+          "order": 1,
+          "value": "\\frac14"
+        },
+        {
+          "correct": false,
+          "id": 10362,
+          "order": 2,
+          "value": "\\frac1{12}"
+        },
+        {
+          "correct": false,
+          "id": 10363,
+          "order": 3,
+          "value": "\\frac13"
+        },
+        {
+          "correct": false,
+          "id": 10364,
+          "order": 4,
+          "value": "\\frac34"
+        }
+      ],
+      "correctOptionId": 10361,
+      "correctValue": "\\frac14",
+      "originalStems": {
+        "Ar": "شريط مقسم إلى 12 جزءاً متساوياً. جُمعت كل ثلاثة أجزاء متجاورة في مجموعة واحدة. ما الكسر الذي تمثله مجموعة واحدة من الشريط كله؟",
+        "En": "A strip is divided into twelve equal parts. Every three adjacent parts are grouped together. What fraction of the whole strip is one group?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 400,
+            "height": 145
+          },
+          "objects": [
+            {
+              "id": "cell-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 50
+                },
+                {
+                  "x": 58,
+                  "y": 50
+                },
+                {
+                  "x": 58,
+                  "y": 90
+                },
+                {
+                  "x": 30,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 58,
+                  "y": 50
+                },
+                {
+                  "x": 86,
+                  "y": 50
+                },
+                {
+                  "x": 86,
+                  "y": 90
+                },
+                {
+                  "x": 58,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 86,
+                  "y": 50
+                },
+                {
+                  "x": 114,
+                  "y": 50
+                },
+                {
+                  "x": 114,
+                  "y": 90
+                },
+                {
+                  "x": 86,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-3",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 114,
+                  "y": 50
+                },
+                {
+                  "x": 142,
+                  "y": 50
+                },
+                {
+                  "x": 142,
+                  "y": 90
+                },
+                {
+                  "x": 114,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-4",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 142,
+                  "y": 50
+                },
+                {
+                  "x": 170,
+                  "y": 50
+                },
+                {
+                  "x": 170,
+                  "y": 90
+                },
+                {
+                  "x": 142,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-5",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 170,
+                  "y": 50
+                },
+                {
+                  "x": 198,
+                  "y": 50
+                },
+                {
+                  "x": 198,
+                  "y": 90
+                },
+                {
+                  "x": 170,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-6",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 198,
+                  "y": 50
+                },
+                {
+                  "x": 226,
+                  "y": 50
+                },
+                {
+                  "x": 226,
+                  "y": 90
+                },
+                {
+                  "x": 198,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-7",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 226,
+                  "y": 50
+                },
+                {
+                  "x": 254,
+                  "y": 50
+                },
+                {
+                  "x": 254,
+                  "y": 90
+                },
+                {
+                  "x": 226,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-8",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 254,
+                  "y": 50
+                },
+                {
+                  "x": 282,
+                  "y": 50
+                },
+                {
+                  "x": 282,
+                  "y": 90
+                },
+                {
+                  "x": 254,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-9",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 282,
+                  "y": 50
+                },
+                {
+                  "x": 310,
+                  "y": 50
+                },
+                {
+                  "x": 310,
+                  "y": 90
+                },
+                {
+                  "x": 282,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-10",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 310,
+                  "y": 50
+                },
+                {
+                  "x": 338,
+                  "y": 50
+                },
+                {
+                  "x": 338,
+                  "y": 90
+                },
+                {
+                  "x": 310,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "cell-11",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 338,
+                  "y": 50
+                },
+                {
+                  "x": 366,
+                  "y": 50
+                },
+                {
+                  "x": 366,
+                  "y": 90
+                },
+                {
+                  "x": 338,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "group-left-0",
+              "type": "segment",
+              "x1": 33,
+              "y1": 105,
+              "x2": 33,
+              "y2": 115
+            },
+            {
+              "id": "group-bottom-0",
+              "type": "segment",
+              "x1": 33,
+              "y1": 115,
+              "x2": 111,
+              "y2": 115
+            },
+            {
+              "id": "group-right-0",
+              "type": "segment",
+              "x1": 111,
+              "y1": 105,
+              "x2": 111,
+              "y2": 115
+            },
+            {
+              "id": "group-left-1",
+              "type": "segment",
+              "x1": 117,
+              "y1": 105,
+              "x2": 117,
+              "y2": 115
+            },
+            {
+              "id": "group-bottom-1",
+              "type": "segment",
+              "x1": 117,
+              "y1": 115,
+              "x2": 195,
+              "y2": 115
+            },
+            {
+              "id": "group-right-1",
+              "type": "segment",
+              "x1": 195,
+              "y1": 105,
+              "x2": 195,
+              "y2": 115
+            },
+            {
+              "id": "group-left-2",
+              "type": "segment",
+              "x1": 201,
+              "y1": 105,
+              "x2": 201,
+              "y2": 115
+            },
+            {
+              "id": "group-bottom-2",
+              "type": "segment",
+              "x1": 201,
+              "y1": 115,
+              "x2": 279,
+              "y2": 115
+            },
+            {
+              "id": "group-right-2",
+              "type": "segment",
+              "x1": 279,
+              "y1": 105,
+              "x2": 279,
+              "y2": 115
+            },
+            {
+              "id": "group-left-3",
+              "type": "segment",
+              "x1": 285,
+              "y1": 105,
+              "x2": 285,
+              "y2": 115
+            },
+            {
+              "id": "group-bottom-3",
+              "type": "segment",
+              "x1": 285,
+              "y1": 115,
+              "x2": 363,
+              "y2": 115
+            },
+            {
+              "id": "group-right-3",
+              "type": "segment",
+              "x1": 363,
+              "y1": 105,
+              "x2": 363,
+              "y2": 115
+            }
+          ],
+          "altTextAr": "شريط من اثني عشر جزءاً متساوياً، مع أقواس تجميع أسفل كل ثلاثة أجزاء متجاورة.",
+          "altTextEn": "A strip of twelve equal cells, with brackets grouping each three adjacent cells."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
