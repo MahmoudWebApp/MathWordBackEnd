@@ -1,0 +1,724 @@
+{
+  "status": "OFFLINE_COMPOUND_GEOMETRY_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 8,
+    "optionsRead": 32,
+    "uniqueCorrectOptionVerified": 8,
+    "viewportBoundsStaticCheck": 8,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Existing primitives only. Initial pentagon/triangle apex outside viewport detected by static check, reduced radius and repositioned before saving. 1900 dimension label placement requires rendered checks. 3156 upper arc depends on signed sweep contract; verify actual clients. 2944 midpoint segment unshaded. Original stems and options preserved. No production import."
+  ],
+  "rows": [
+    {
+      "problemId": 1734,
+      "sourceGuard": "dd30bbc23e7b4a25c970638a28c41419",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6925,
+          "value": "1080"
+        },
+        {
+          "correct": false,
+          "id": 6926,
+          "value": "900"
+        },
+        {
+          "correct": false,
+          "id": 6927,
+          "value": "540"
+        },
+        {
+          "correct": true,
+          "id": 6928,
+          "value": "720"
+        }
+      ],
+      "correctOptionId": 6928,
+      "correctValue": "720",
+      "originalStems": {
+        "Ar": "نُلصق مثلثاً متساوي الأضلاع خارج خماسي منتظم بحيث يشتركان في ضلع كامل فقط. ما مجموع الزوايا الداخلية للشكل الذي يرسمه الحد الخارجي؟",
+        "En": "An equilateral triangle is attached outside a regular pentagon so that they share exactly one full side. What is the sum of the interior angles of the polygon traced by the outer boundary?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 220
+          },
+          "objects": [
+            {
+              "id": "pentagon",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 144.7328848624516,
+                  "y": 86.45898033750315
+                },
+                {
+                  "x": 215.2671151375484,
+                  "y": 86.45898033750315
+                },
+                {
+                  "x": 237.06339097770922,
+                  "y": 153.54101966249684
+                },
+                {
+                  "x": 180,
+                  "y": 195
+                },
+                {
+                  "x": 122.93660902229078,
+                  "y": 153.54101966249686
+                }
+              ]
+            },
+            {
+              "id": "equilateral",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 144.7328848624516,
+                  "y": 86.45898033750315
+                },
+                {
+                  "x": 215.2671151375484,
+                  "y": 86.45898033750315
+                },
+                {
+                  "x": 180,
+                  "y": 25.37454508288789
+                }
+              ]
+            }
+          ],
+          "altTextAr": "خماسي منتظم يتشارك ضلعه العلوي بالكامل مع مثلث متساوي الأضلاع خارجه.",
+          "altTextEn": "Regular pentagon with an equilateral triangle attached externally along its entire upper side."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1900,
+      "sourceGuard": "837e3263d70f0c551d14c8e66a6323cd",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7589,
+          "value": "24"
+        },
+        {
+          "correct": false,
+          "id": 7590,
+          "value": "27"
+        },
+        {
+          "correct": true,
+          "id": 7591,
+          "value": "21"
+        },
+        {
+          "correct": false,
+          "id": 7592,
+          "value": "31"
+        }
+      ],
+      "correctOptionId": 7591,
+      "correctValue": "21",
+      "originalStems": {
+        "Ar": "بطاقة مستطيلة عرضها الأفقي 8 سم وارتفاعها 6 سم. رُسم مثلث رؤوسه الركن السفلي الأيسر، ونقطة على الحافة العلوية تبعد 3 سم عن اليسار، ونقطة على الحافة اليمنى ترتفع 2 سم عن الأسفل. ما مساحة المثلث؟",
+        "En": "A rectangular card is 8 cm wide and 6 cm high. A triangle joins the bottom-left corner, a point on the top edge 3 cm from the left, and a point on the right edge 2 cm above the bottom. What is the area of this triangle?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "card",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 60,
+                  "y": 45
+                },
+                {
+                  "x": 300,
+                  "y": 45
+                },
+                {
+                  "x": 300,
+                  "y": 225
+                },
+                {
+                  "x": 60,
+                  "y": 225
+                }
+              ]
+            },
+            {
+              "id": "triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 60,
+                  "y": 225
+                },
+                {
+                  "x": 150,
+                  "y": 45
+                },
+                {
+                  "x": 300,
+                  "y": 165
+                }
+              ]
+            },
+            {
+              "id": "width-dimension",
+              "type": "segment",
+              "x1": 60,
+              "y1": 250,
+              "x2": 300,
+              "y2": 250,
+              "label": "8 cm"
+            },
+            {
+              "id": "height-dimension",
+              "type": "segment",
+              "x1": 20,
+              "y1": 225,
+              "x2": 20,
+              "y2": 45,
+              "label": "6 cm"
+            },
+            {
+              "id": "top-dimension",
+              "type": "segment",
+              "x1": 60,
+              "y1": 24,
+              "x2": 150,
+              "y2": 24,
+              "label": "3 cm"
+            },
+            {
+              "id": "right-dimension",
+              "type": "segment",
+              "x1": 310,
+              "y1": 225,
+              "x2": 310,
+              "y2": 165,
+              "label": "2 cm"
+            }
+          ],
+          "altTextAr": "بطاقة مستطيلة 8 × 6 سم، ورؤوس المثلث عند الركن السفلي الأيسر، وعلى الحافة العليا على بعد 3 سم من اليسار، وعلى الحافة اليمنى على ارتفاع 2 سم من الأسفل.",
+          "altTextEn": "An 8 by 6 cm card with triangle vertices at the bottom-left corner, 3 cm from the left on the top edge, and 2 cm above the bottom on the right edge."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2944,
+      "sourceGuard": "f647ad3975d63c12210884f63e8ae274",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11765,
+          "value": "40"
+        },
+        {
+          "correct": false,
+          "id": 11766,
+          "value": "20"
+        },
+        {
+          "correct": true,
+          "id": 11767,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 11768,
+          "value": "70"
+        }
+      ],
+      "correctOptionId": 11767,
+      "correctValue": "60",
+      "originalStems": {
+        "Ar": "في مثلث مساحته 80 سم²، تصل قطعة مستقيمة بين منتصفي ضلعين. ما مساحة شبه المنحرف بين هذه القطعة والضلع الثالث بالسنتيمتر المربع؟",
+        "En": "A triangle has area 80 square cm. A segment joins the midpoints of two sides. Find the area of the trapezoid between this segment and the third side, in square cm."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "whole-triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 180,
+                  "y": 25
+                },
+                {
+                  "x": 70,
+                  "y": 205
+                },
+                {
+                  "x": 290,
+                  "y": 205
+                }
+              ]
+            },
+            {
+              "id": "mid-segment",
+              "type": "segment",
+              "x1": 125,
+              "y1": 115,
+              "x2": 235,
+              "y2": 115
+            }
+          ],
+          "altTextAr": "مثلث مساحته 80 سم²، وقطعة تصل منتصفي الضلعين المائلين، وتفصل مثلثاً صغيراً أعلى شبه منحرف.",
+          "altTextEn": "Triangle of area 80 square cm with a segment joining the midpoints of the sloping sides, separating a smaller triangle above a trapezoid."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2966,
+      "sourceGuard": "5153f21857681495ebeddd4b1bb3d520",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 11853,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 11854,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 11855,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 11856,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 11855,
+      "correctValue": "5",
+      "originalStems": {
+        "Ar": "نلصق مثلثاً متساوي الأضلاع خارج مربع، على ضلع كامل مشترك. كم ضلعاً يظهر في الحد الخارجي للشكل الناتج؟",
+        "En": "Attach an equilateral triangle outside a square along one complete shared side. How many sides appear on the outside boundary?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 130,
+                  "y": 105
+                },
+                {
+                  "x": 230,
+                  "y": 105
+                },
+                {
+                  "x": 230,
+                  "y": 205
+                },
+                {
+                  "x": 130,
+                  "y": 205
+                }
+              ]
+            },
+            {
+              "id": "triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 130,
+                  "y": 105
+                },
+                {
+                  "x": 230,
+                  "y": 105
+                },
+                {
+                  "x": 180,
+                  "y": 18.397459621556138
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مربع ومثلث متساوي الأضلاع خارجه يتشاركان ضلعاً كاملاً.",
+          "altTextEn": "Square and external equilateral triangle sharing one full side."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3014,
+      "sourceGuard": "c304922fb5c92081c84d09e9155384f4",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12045,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 12046,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 12047,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 12048,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 12047,
+      "correctValue": "5",
+      "originalStems": {
+        "Ar": "نقص زاوية واحدة من مستطيل بقطعة مستقيمة تصل نقطتين داخل ضلعين متجاورين، ثم نزيل الجزء المثلث الصغير. كم ضلعاً للشكل المتبقي؟",
+        "En": "Clip one corner off a rectangle with a straight cut joining interior points of adjacent sides, then remove the small triangle. How many sides remain on the new shape?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 180
+          },
+          "objects": [
+            {
+              "id": "remaining",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 80,
+                  "y": 35
+                },
+                {
+                  "x": 240,
+                  "y": 35
+                },
+                {
+                  "x": 280,
+                  "y": 75
+                },
+                {
+                  "x": 280,
+                  "y": 145
+                },
+                {
+                  "x": 80,
+                  "y": 145
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مستطيل أزيلت زاويته العلوية اليمنى بقطع مائل بين ضلعين متجاورين.",
+          "altTextEn": "Rectangle with its upper-right corner removed by an oblique cut between adjacent sides."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3139,
+      "sourceGuard": "e97e06d6199fc705503131b56a5d7675",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12545,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 12546,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 12547,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12548,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12547,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "رُسم مستطيل ليس مربعاً. الضلع العلوي أطول من الضلع الأيسر. أي ضلع يساوي الضلع العلوي في الطول؟ A: الأيسر، B: الأيمن، C: السفلي، D: لا يوجد.",
+        "En": "A non-square rectangle is drawn. Its top side is longer than its left side. Which side has the same length as the top side? A: left; B: right; C: bottom; D: none."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 180
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 70,
+                  "y": 40
+                },
+                {
+                  "x": 290,
+                  "y": 40
+                },
+                {
+                  "x": 290,
+                  "y": 140
+                },
+                {
+                  "x": 70,
+                  "y": 140
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مستطيل أفقي، ضلعه العلوي أطول من الضلع الأيسر.",
+          "altTextEn": "Horizontal rectangle with top side longer than left side."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3140,
+      "sourceGuard": "a06f5e1ee32617f364011d19873891f1",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12549,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 12550,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 12551,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 12552,
+          "value": "5"
+        }
+      ],
+      "correctOptionId": 12550,
+      "correctValue": "2",
+      "originalStems": {
+        "Ar": "لدينا مثلثان ومربع ومستطيل ليس مربعاً ودائرة. كم شكلاً من هذه الأشكال له أربعة أضلاع مستقيمة؟",
+        "En": "There are two triangles, one square, one non-square rectangle and one circle. How many of these shapes have four straight sides?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 450,
+            "height": 170
+          },
+          "objects": [
+            {
+              "id": "triangle-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 47.5,
+                  "y": 40
+                },
+                {
+                  "x": 15,
+                  "y": 105
+                },
+                {
+                  "x": 80,
+                  "y": 105
+                }
+              ]
+            },
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 103,
+                  "y": 40
+                },
+                {
+                  "x": 168,
+                  "y": 40
+                },
+                {
+                  "x": 168,
+                  "y": 105
+                },
+                {
+                  "x": 103,
+                  "y": 105
+                }
+              ]
+            },
+            {
+              "id": "circle",
+              "type": "circle",
+              "cx": 215,
+              "cy": 72.5,
+              "r": 32.5
+            },
+            {
+              "id": "triangle-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 294.5,
+                  "y": 40
+                },
+                {
+                  "x": 262,
+                  "y": 105
+                },
+                {
+                  "x": 327,
+                  "y": 105
+                }
+              ]
+            },
+            {
+              "id": "rectangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 350,
+                  "y": 50
+                },
+                {
+                  "x": 435,
+                  "y": 50
+                },
+                {
+                  "x": 435,
+                  "y": 95
+                },
+                {
+                  "x": 350,
+                  "y": 95
+                }
+              ]
+            }
+          ],
+          "altTextAr": "خمسة أشكال منفصلة: مثلث ومربع ودائرة ومثلث ومستطيل غير مربع.",
+          "altTextEn": "Five separate shapes: triangle, square, circle, triangle and non-square rectangle."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3156,
+      "sourceGuard": "efb2af18ae0f90c1c1b6e2204c05af66",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12613,
+          "value": "(0,1)"
+        },
+        {
+          "correct": false,
+          "id": 12614,
+          "value": "(1,0)"
+        },
+        {
+          "correct": true,
+          "id": 12615,
+          "value": "(1,1)"
+        },
+        {
+          "correct": false,
+          "id": 12616,
+          "value": "(2,1)"
+        }
+      ],
+      "correctOptionId": 12615,
+      "correctValue": "(1,1)",
+      "originalStems": {
+        "Ar": "قصّ طفل دائرة ورقية إلى نصفين متساويين بخط مستقيم يمر بمركزها. في إحدى القطعتين، كم جزءاً مستقيماً وكم جزءاً منحنياً يشكّلان الحد الخارجي؟ اختر الزوج بالترتيب: مستقيم، منحني.",
+        "En": "A child cuts a paper circle into two equal halves along a straight line through its center. For one piece, how many straight and curved portions form the boundary? Choose the pair in the order: straight, curved."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 180
+          },
+          "objects": [
+            {
+              "id": "semicircle",
+              "type": "angle",
+              "cx": 180,
+              "cy": 135,
+              "radius": 100,
+              "startDegrees": 0,
+              "endDegrees": 180
+            },
+            {
+              "id": "diameter",
+              "type": "segment",
+              "x1": 80,
+              "y1": 135,
+              "x2": 280,
+              "y2": 135
+            }
+          ],
+          "altTextAr": "نصف دائرة بحد مستقيم على القطر وقوس نصف دائري.",
+          "altTextEn": "Semicircle with a straight diameter and a semicircular arc."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
