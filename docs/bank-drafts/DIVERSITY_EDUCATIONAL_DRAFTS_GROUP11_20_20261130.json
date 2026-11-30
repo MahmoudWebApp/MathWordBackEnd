@@ -30,91 +30,100 @@
         "category": 2
       },
       "title": {
-        "Ar": "تعويض عدد سالب",
-        "En": "Substituting a negative number"
+        "Ar": "التعويض في مقام وتعبير جمع",
+        "En": "Substitution in a denominator and a sum"
       },
       "question": {
-        "Ar": "إذا كان $x=-3$، فما قيمة $2x-4$؟",
-        "En": "If $x=-3$, evaluate $2x-4$."
+        "Ar": "إذا كان $n=4$، فما قيمة $\\frac{24}{n+2}+n$؟",
+        "En": "If $n=4$, what is the value of $\\frac{24}{n+2}+n$?"
       },
-      "lawLatex": "ax+b\\big|_{x=c}=ac+b",
+      "lawLatex": "\\left.\\left(\\frac{a}{n+b}+n\\right)\\right|_{n=c}=\\frac{a}{c+b}+c\\quad(c+b\\ne0)",
       "idea": {
-        "Ar": "نعوض ثم نضرب قبل الطرح.",
-        "En": "Substitute, then multiply before subtracting."
+        "Ar": "نعوض عن كل ظهور للمتغير بالقيمة نفسها، ثم نحسب المقام قبل القسمة والجمع.",
+        "En": "Replace every occurrence of the variable by the same value, evaluate the denominator, then divide and add."
       },
       "hints": [
         {
-          "Ar": "ضع العدد السالب بين قوسين.",
-          "En": "Put the negative input in parentheses."
+          "Ar": "عوّض عن المتغير في المقام وخارج الكسر.",
+          "En": "Substitute for the variable both in the denominator and outside the fraction."
         },
         {
-          "Ar": "احسب الضرب أولاً.",
-          "En": "Multiply first."
+          "Ar": "احسب المقام كاملاً قبل القسمة.",
+          "En": "Evaluate the entire denominator before dividing."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "$2(-3)-4=-6-4$.",
-            "En": "$2(-3)-4=-6-4$."
+            "Ar": "بالتعويض نحصل على $\\frac{24}{4+2}+4$.",
+            "En": "Substitution gives $\\frac{24}{4+2}+4$."
           },
           {
-            "Ar": "الناتج $-10$.",
-            "En": "The result is $-10$."
+            "Ar": "المقام $4+2=6$، والكسر $24/6=4$.",
+            "En": "The denominator is $4+2=6$, and the fraction equals $24/6=4$."
+          },
+          {
+            "Ar": "الناتج $4+4=8$.",
+            "En": "The result is $4+4=8$."
           }
         ],
         "result": {
-          "Ar": "-10",
-          "En": "-10"
+          "Ar": "8",
+          "En": "8"
         },
         "verification": {
-          "Ar": "على خط الأعداد، أربع وحدات يسار $-6$ تعطي $-10$.",
-          "En": "Four units left of $-6$ on the number line gives $-10$."
+          "Ar": "المقام $6$ غير صفري، وطرح $4$ من الناتج يعطي $4$، ثم $4\\times6=24$.",
+          "En": "The denominator is nonzero. Subtracting $4$ from the result gives $4$, and $4\\times6=24$."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "تجاهل إشارة المتغير السالبة.",
-          "En": "Ignores the negative input."
+          "Ar": "إجراء القسمة قبل حساب مجموع المقام.",
+          "En": "Dividing before evaluating the denominator sum."
         }
       },
       "options": [
         {
-          "value": "-10",
+          "value": "8",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "2",
+          "value": "12",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عوّض عن $x$ بالعدد 3 بدلاً من $-3$، فحصل على $2(3)-4=2$.",
-            "En": "Substitutes 3 instead of $-3$, obtaining $2(3)-4=2$."
+            "Ar": "قرأ الكسر على أنه $24/4+2+4=12$.",
+            "En": "Reads the fraction as $24/4+2+4=12$."
           }
         },
         {
-          "value": "-2",
+          "value": "4",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "جمع 4 بدلاً من طرحها: $-6+4=-2$.",
-            "En": "Adds 4 instead of subtracting it: $-6+4=-2$."
+            "Ar": "حسب $24/(4+2)=4$ وأهمل الحد الأخير.",
+            "En": "Computes $24/(4+2)=4$ but omits the final term."
           }
         },
         {
           "value": "10",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أخذ القيمة المطلقة للناتج.",
-            "En": "Takes the absolute value of the result."
+            "Ar": "أهمل العدد 2 في المقام، فحسب $24/4+4=10$.",
+            "En": "Omits 2 from the denominator and computes $24/4+4=10$."
           }
         }
       ],
       "candidateChanges": [
-        "Make sign and operation distractors explicit."
+        "Make sign and operation distractors explicit.",
+        "SUPERSEDING CURRICULUM REDESIGN: Preserve grade 5 skill 11 with nonnegative input, repeated substitution, grouped denominator and final addition; distinct from #3283 (numerator sum) and #3308 (ungrouped denominator)."
       ],
-      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
+      "sourceHolds": [
+        "Fresh global and addition cross-screen required after content redesign; placement proposal remains offline."
+      ],
+      "visualRecommendation": null
     },
     {
       "draftKey": "diversity-g12",
@@ -1049,28 +1058,28 @@
       "optionsReviewed": 40,
       "wrongReasonsReviewedBilingually": 30,
       "rowsCorrected": 7,
-      "answerKeysChanged": 0
+      "answerKeysChanged": 1
     },
     "entries": [
       {
         "group": 11,
         "draftKey": "diversity-g11",
-        "derivation": "2*(-3)-4=-10",
-        "correctKey": "-10",
+        "derivation": "24/(4+2)+4=4+4=8",
+        "correctKey": "8",
         "wrongOptionEvidence": [
           {
-            "value": "2",
-            "derivation": "2*3-4=2",
+            "value": "12",
+            "derivation": "24/4+2+4=12",
             "bilingual": true
           },
           {
-            "value": "-2",
-            "derivation": "-6+4=-2",
+            "value": "4",
+            "derivation": "24/(4+2)=4; final term omitted",
             "bilingual": true
           },
           {
             "value": "10",
-            "derivation": "abs(-10)=10",
+            "derivation": "24/4+4=10",
             "bilingual": true
           }
         ],
@@ -1080,7 +1089,11 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Make sign and operation distractors explicit."
+          "Superseding curriculum redesign and independent option review: Preserve grade 5 skill 11 with nonnegative input, repeated substitution, grouped denominator and final addition; distinct from #3283 (numerator sum) and #3308 (ungrouped denominator)."
+        ],
+        "keyMatches": true,
+        "sourceHolds": [
+          "Fresh global and addition cross-screen required after content redesign; placement proposal remains offline."
         ]
       },
       {
@@ -1362,6 +1375,14 @@
       "Grade/category mapping, semantic overlap and import contract remain unverified.",
       "Rebuild unified index once all content-QA batches are complete.",
       "No production writes."
-    ]
+    ],
+    "curriculumRedesign": {
+      "group": 11,
+      "previousBlob": "d5c631c7baaafb69b9b020c68c5422f3d06fdb07",
+      "priorKey": "-10",
+      "newKey": "8",
+      "reason": "Preserve grade 5 skill 11 with nonnegative input, repeated substitution, grouped denominator and final addition; distinct from #3283 (numerator sum) and #3308 (ungrouped denominator).",
+      "screen": "35 live primary skill examples and V118/V124 log additions inspected; full rescreen pending."
+    }
   }
 }
