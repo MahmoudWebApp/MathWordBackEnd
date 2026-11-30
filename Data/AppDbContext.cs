@@ -223,6 +223,8 @@ namespace MathWorldAPI.Data
             modelBuilder.Entity<AppUser>().HasOne<LearningTrack>().WithMany()
                 .HasForeignKey(x => x.CurrentTrackId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<AppUser>().Property(x => x.StaffPermissions).HasDefaultValue(0);
+            modelBuilder.Entity<AppUser>().Property(x => x.AvatarKey).HasMaxLength(24);
+            modelBuilder.Entity<AppUser>().Property(x => x.DisplayName).HasMaxLength(60);
             modelBuilder.Entity<AppUser>().Property(x => x.ShareLeaderboardFullName).HasDefaultValue(false);
             modelBuilder.Entity<AppUser>().Property(x => x.StaffSetupPending).HasDefaultValue(false);
             modelBuilder.Entity<AppUser>().Property(x => x.VerifiedNotificationEmail).HasMaxLength(256);
@@ -631,6 +633,21 @@ namespace MathWorldAPI.Data
             // Older consumers deliberately retain the legacy stage projection.
             // Scoped learning endpoints explicitly select a track cycle.
             modelBuilder.Entity<UserProgress>().HasQueryFilter(p=>p.PracticeScopeId==0);
+            // Report and error-notebook access paths: narrow by learner and
+            // grade-cycle before sorting/filtering attempts or review dates.
+            modelBuilder.Entity<UserProgress>()
+                .HasIndex(p => new { p.UserId, p.PracticeScopeId, p.IsErrorNotebookArchived, p.NextReviewAt, p.ProblemId })
+                .HasDatabaseName("IX_UserProgresses_NotebookScopeReview")
+                .HasFilter("\"IsInErrorNotebook\"");
+            modelBuilder.Entity<ProblemAttempt>()
+                .HasIndex(p => new { p.UserId, p.PracticeScopeId, p.SubmittedAt })
+                .HasDatabaseName("IX_ProblemAttempts_UserScopeSubmitted");
+            modelBuilder.Entity<LearningSession>()
+                .HasIndex(p => new { p.UserId, p.TrackId, p.Id })
+                .HasDatabaseName("IX_LearningSessions_UserTrackId");
+            modelBuilder.Entity<LearningSessionAttempt>()
+                .HasIndex(p => new { p.SessionId, p.ProblemId, p.SubmittedAtUtc })
+                .HasDatabaseName("IX_LearningSessionAttempts_SessionProblemSubmitted");
             modelBuilder.Entity<UserProgress>().Property(p=>p.PracticeScopeId).HasDefaultValue(0);
             modelBuilder.Entity<UserProgress>().ToTable(t=>t.HasCheckConstraint("CK_UserProgresses_PracticeScope","\"PracticeScopeId\" >= 0 AND (\"PracticeScopeId\" = 0 OR NOT \"IsFavorite\")"));
             modelBuilder.Entity<ProblemAttempt>().Property(p=>p.PracticeScopeId).HasDefaultValue(0);

@@ -17,6 +17,24 @@ def main():
     expect("PUT", "/api/users/learning-stage", 200, {"StageId": 1}, learner1)
     expect("PUT", "/api/users/learning-stage", 200, {"StageId": 2}, learner2)
 
+    # Customization must never mutate account identity or other learners.
+    custom = "/api/users/customization"
+    assert api("GET", custom)[0] == 401
+    assert api("GET", custom, token=admin)[0] == 403
+    original = expect("GET", "/api/users/profile", 200, token=learner1)
+    assert expect("GET", custom, 200, token=learner1).get("AvatarKey") is None
+    assert api("PUT", custom, {"DisplayName":"Math Hero","AvatarKey":"https://invalid.example/a.svg"}, learner1)[0] == 400
+    assert api("PUT", custom, {"DisplayName":"<bad>","AvatarKey":"pi"}, learner1)[0] == 400
+    saved = expect("PUT", custom, 200, {"DisplayName":"بطل الرياضيات","AvatarKey":"pi"}, learner1)
+    assert saved["AvatarKey"] == "pi" and saved["DisplayName"] == "بطل الرياضيات", saved
+    assert expect("GET", custom, 200, token=learner1) == saved
+    assert expect("GET", custom, 200, token=learner2).get("AvatarKey") is None
+    profile = expect("GET", "/api/users/profile", 200, token=learner1)
+    assert all(profile[k] == original[k] for k in ("Id","FullName","Email","Role","CurrentStageId"))
+    expect("PUT", custom, 200, {"DisplayName":None,"AvatarKey":None}, learner1)
+    assert expect("GET", custom, 200, token=learner1).get("AvatarKey") is None
+    print("PASS: isolated learner customization, allowlist, validation and identity preservation")
+
     # Persistent notifications: no cross-learner visibility, private unread
     # state, Admin-only creation and optional stage-scoped announcements.
     assert api("GET", "/api/notifications")[0] == 401
@@ -335,7 +353,44 @@ def main():
     expect("GET", route, 404, token=admin)
     assert api("GET", "/api/users/profile", token=disposable)[0] in (401,403,404)
     expect("GET", f"/api/admin/learners/{first['Id']}", 200, token=admin)
-    student(73)  # same test email is reusable after permanent deletion
+    gift_student = student(73)  # same test email is reusable after permanent deletion
+    gift_student_id = expect("GET", "/api/users/profile", 200, token=gift_student)["Id"]
+    codes_route = "/api/admin/premium-codes"
+    cleanup_route = codes_route + "/delete"
+    def gift(label, test):
+        return expect("POST", codes_route, 200, {
+            "Label": label, "PremiumDays": 30, "ExpiresInDays": 30, "IsTestCode": test
+        }, admin)
+    normal = gift("v7 normal code", False)
+    unused = gift("v7 disposable unused code", True)
+    used = gift("v7 disposable redeemed code", True)
+    test_codes = expect("GET", codes_route + "?status=Test", 200, token=admin)["Codes"]
+    assert {unused["Id"], used["Id"]}.issubset({c["Id"] for c in test_codes})
+    assert normal["Id"] not in {c["Id"] for c in test_codes}
+    assert all("Code" not in c and "CodeHash" not in c for c in test_codes)
+    expect("POST", "/api/users/premium-codes/redeem", 200, {"Code": used["Code"]}, gift_student)
+    expect("POST", cleanup_route, 403, {"Ids": [unused["Id"]], "Confirm": True}, gift_student)
+    expect("POST", cleanup_route, 400, {"Ids": [unused["Id"]], "Confirm": False}, admin)
+    expect("POST", cleanup_route, 409, {"Ids": [unused["Id"], used["Id"]], "Confirm": True}, admin)
+    # A rejected bulk delete rolls back the eligible deletion as well.
+    codes = expect("GET", codes_route + "?status=Test", 200, token=admin)["Codes"]
+    assert next(c for c in codes if c["Id"] == unused["Id"])["CanDelete"]
+    assert not next(c for c in codes if c["Id"] == used["Id"])["CanDelete"]
+    expect("POST", cleanup_route, 200, {"CleanupTest": True, "Confirm": True}, admin)
+    codes = expect("GET", codes_route + "?status=Test", 200, token=admin)["Codes"]
+    assert {c["Id"] for c in codes} == {used["Id"]}, codes
+    all_codes = expect("GET", codes_route, 200, token=admin)["Codes"]
+    assert normal["Id"] in {c["Id"] for c in all_codes}
+    expect("DELETE", f"/api/admin/learners/{gift_student_id}?confirm=true", 200, token=admin)
+    orphaned = expect("GET", codes_route + "?status=Orphaned", 200, token=admin)["Codes"]
+    orphan = next(c for c in orphaned if c["Id"] == used["Id"])
+    assert orphan.get("RedeemedByUserId") is None and orphan["RedeemedAtUtc"] and orphan["CanDelete"], orphan
+    assert api("POST", "/api/users/premium-codes/redeem", {"Code": used["Code"]}, learner1)[0] == 400
+    expect("POST", cleanup_route, 200, {"CleanupExpired": True, "Confirm": True}, admin)
+    assert not any(c["Id"] == used["Id"] for c in expect("GET", codes_route, 200, token=admin)["Codes"])
+    expect("POST", cleanup_route, 200, {"Ids": [normal["Id"]], "Confirm": True}, admin)
+    # Email reuse was already verified before the gift-code scenarios.
+    print("PASS: v7 gift code filtering, atomic deletion, active grant protection, orphan cleanup and no reuse")
     print("PASS: admin learner directory, role privacy, manual Premium grants and revocation, stage history and attempts")
 
 if __name__ == "__main__":

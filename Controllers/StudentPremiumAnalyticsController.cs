@@ -271,7 +271,9 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
                 ErrorNotebook = g.Count(x => x.IsInErrorNotebook && !x.IsErrorNotebookArchived)
             }).ToListAsync(ct);
 
-        var categories = await _db.Categories.AsNoTracking().Select(c => new
+        var categories = await _db.Categories.AsNoTracking()
+            .Where(c=>(!filter.StageId.HasValue||c.StageId==filter.StageId)&&(!filter.CategoryId.HasValue||c.Id==filter.CategoryId))
+            .Select(c => new
         {
             c.Id, c.StageId, c.NameAr, c.NameEn,
             StageAr = c.Stage.NameAr, StageEn = c.Stage.NameEn
@@ -328,28 +330,27 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         var ordinary=_db.ProblemAttempts.AsNoTracking().Where(a=>a.UserId==userId&&
             (!filter.TrackId.HasValue||a.PracticeScopeId==filter.TrackId.Value)&&
             (!cutoff.HasValue||a.SubmittedAt>=cutoff)&&scope.Any(p=>p.Id==a.ProblemId))
-            .Select(a=>new{a.ProblemId,a.Problem.StageId,a.Problem.CategoryId,a.IsCorrect,Seconds=(long)a.TimeSpentSeconds});
+            .Select(a=>new{a.ProblemId,a.Problem.StageId,a.Problem.CategoryId,a.IsCorrect,Seconds=(long)a.TimeSpentSeconds,Guided=false});
         var guided=from a in _db.LearningSessionAttempts.AsNoTracking()
                    join s in _db.LearningSessions.AsNoTracking() on a.SessionId equals s.Id
                    join p in _db.Problems.AsNoTracking() on a.ProblemId equals p.Id
                    where s.UserId==userId&&s.StageId==p.StageId&&p.Category.StageId==s.StageId&&
                        (!filter.TrackId.HasValue||s.TrackId==filter.TrackId)&&
                        (!cutoff.HasValue||a.SubmittedAtUtc>=cutoff)&&scope.Any(q=>q.Id==a.ProblemId)
-                   select new{a.ProblemId,s.StageId,p.CategoryId,a.IsCorrect,Seconds=0L};
+                   select new{a.ProblemId,s.StageId,p.CategoryId,a.IsCorrect,Seconds=0L,Guided=true};
         var answers=ordinary.Concat(guided);
         var attempts=await answers.GroupBy(a=>new{a.StageId,a.CategoryId})
             .Select(g=>new{g.Key.StageId,g.Key.CategoryId,Attempts=g.Count(),Correct=g.Count(a=>a.IsCorrect),
-                Incorrect=g.Count(a=>!a.IsCorrect),Seconds=g.Sum(a=>a.Seconds)}).ToListAsync(ct);
+                Incorrect=g.Count(a=>!a.IsCorrect),Seconds=g.Sum(a=>a.Seconds),Guided=g.Count(a=>a.Guided)}).ToListAsync(ct);
         var credits=_db.PermanentProblemAchievements.AsNoTracking().Where(a=>a.UserId==userId&&
             (!cutoff.HasValue||a.EarnedAtUtc>=cutoff)&&scope.Any(p=>p.Id==a.ProblemId)&&(!filter.StageId.HasValue||a.StageId==filter.StageId)&&
             (!filter.CategoryId.HasValue||a.CategoryId==filter.CategoryId)&&(!filter.TrackId.HasValue||
-                (scope.Any(p=>p.Id==a.ProblemId)&&
-                 (_db.ProblemAttempts.Any(p=>p.UserId==a.UserId&&p.ProblemId==a.ProblemId&&p.PracticeScopeId==filter.TrackId.Value&&
+                (_db.ProblemAttempts.Any(p=>p.UserId==a.UserId&&p.ProblemId==a.ProblemId&&p.PracticeScopeId==filter.TrackId.Value&&
                      p.IsCorrect&&p.SubmittedAt==a.EarnedAtUtc)||
                   (from sa in _db.LearningSessionAttempts
                    join session in _db.LearningSessions on sa.SessionId equals session.Id
                    where session.UserId==a.UserId&&session.TrackId==filter.TrackId&&sa.ProblemId==a.ProblemId&&
-                         sa.IsCorrect&&sa.SubmittedAtUtc==a.EarnedAtUtc select sa).Any()))));
+                         sa.IsCorrect&&sa.SubmittedAtUtc==a.EarnedAtUtc select sa).Any())));
         var earned=await credits.GroupBy(a=>new{a.StageId,a.CategoryId}).Select(g=>new{
             g.Key.StageId,g.Key.CategoryId,Solved=g.Count(),Points=g.Sum(a=>a.Points),
             First=g.Count(a=>_db.ProblemAttempts.Any(p=>p.UserId==userId&&p.ProblemId==a.ProblemId&&p.IsCorrect&&
@@ -378,7 +379,9 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         var mastery=await TrackPractice.For(_db,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),filter.TrackId))
             .AsNoTracking().Where(p=>p.UserId==userId&&p.MasteryStatus=="Mastered"&&scope.Any(q=>q.Id==p.ProblemId))
             .GroupBy(p=>p.Problem.CategoryId).Select(g=>new{CategoryId=g.Key,Count=g.Count()}).ToListAsync(ct);
-        var categories=await _db.Categories.AsNoTracking().Select(c=>new{c.Id,c.StageId,c.NameAr,c.NameEn,
+        var categories=await _db.Categories.AsNoTracking()
+            .Where(c=>(!filter.StageId.HasValue||c.StageId==filter.StageId)&&(!filter.CategoryId.HasValue||c.Id==filter.CategoryId))
+            .Select(c=>new{c.Id,c.StageId,c.NameAr,c.NameEn,
             StageAr=c.Stage.NameAr,StageEn=c.Stage.NameEn}).ToListAsync(ct);
         var rows=new List<CategoryStatistics>();
         foreach(var c in categories)
@@ -402,7 +405,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
             rows.Sum(x=>x.Attempts),rows.Sum(x=>x.CorrectAttempts),rows.Sum(x=>x.IncorrectAttempts),rows.Sum(x=>x.FirstTryCorrect),
             rows.Sum(x=>x.AwardedPoints),rows.Sum(x=>x.TimeSpentSeconds),rows)
         {TotalProblems=rows.Sum(x=>x.TotalProblems),RecentAttempts=await Recent(userId,filter,scope,cutoff,true,ct),
-            ScoreBasis="PermanentAchievements",GuidedAttempts=await guided.CountAsync(ct),GuidedTimeMeasured=false,
+            ScoreBasis="PermanentAchievements",GuidedAttempts=attempts.Sum(a=>a.Guided),GuidedTimeMeasured=false,
             FilterStageId=filter.StageId,FilterCategoryId=filter.CategoryId,FilterTrackId=filter.TrackId,WindowDays=filter.Days,WindowStartUtc=cutoff,
             FilterStageNameAr=stageName?.NameAr,FilterStageNameEn=stageName?.NameEn,
             FilterCategoryNameAr=categoryName?.NameAr,FilterCategoryNameEn=categoryName?.NameEn,
