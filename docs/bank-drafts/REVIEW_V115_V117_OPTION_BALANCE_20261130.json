@@ -1,0 +1,3155 @@
+{
+  "status": "OFFLINE_REVIEW_PROPOSAL_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseCommit": "6e372d665a53f0b603117921e08e2ed2a5a1b907",
+  "previousReviewCommit": "153f4452b128e1aea5af4243869b4c7f678e5484",
+  "scope": "V115–V117; 27 offline candidates only",
+  "checks": {
+    "uniqueKeys": 27,
+    "uniqueArabicStems": 27,
+    "uniqueEnglishStems": 27,
+    "fourDistinctOptionStringsAndOneKey": 27,
+    "scopeAndStructuredMetadataConsistency": 27,
+    "correctAnswerPreservedInProposedReordering": 27,
+    "optionPositionCountsBefore": [
+      3,
+      7,
+      11,
+      6
+    ],
+    "optionPositionCountsAfter": [
+      6,
+      7,
+      7,
+      7
+    ],
+    "cumulativeReviewBefore": [
+      8,
+      46,
+      60,
+      16
+    ],
+    "cumulativeReviewAfter": [
+      32,
+      32,
+      33,
+      33
+    ],
+    "byBatch": [
+      {
+        "batch": "V115",
+        "before": [
+          1,
+          3,
+          3,
+          2
+        ],
+        "after": [
+          2,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "batch": "V116",
+        "before": [
+          1,
+          2,
+          4,
+          2
+        ],
+        "after": [
+          2,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "batch": "V117",
+        "before": [
+          1,
+          2,
+          4,
+          2
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
+    "wordingChanges": 8,
+    "changes": 19
+  },
+  "reviewNotes": [
+    "All 27 marked keys recomputed from stems; no key changes. V116 moving-origin clarifies parallel axes also have same orientation in both languages. V115 baseline-index removes extra Arabic day restriction not stated in English.",
+    "Stored order only; runtime shuffling not verified.",
+    "No full semantic comparison against live bank or other branches.",
+    "No renderer or CI execution.",
+    "Patch proposal only; original files unchanged. Revalidate source blobs and full review before use. No production writes."
+  ],
+  "changes": [
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "متوسط القراءات الست الأولى من قائمة هو $11$، ومتوسط القراءات الخمس الأخيرة $14$. تشترك المجموعتان في قراءة واحدة قيمتها $16$ وتغطيان القائمة كلها. ما متوسط القائمة؟",
+          "En": "The first six readings average $11$ and the last five average $14$. They share just one reading, valued at $16$, and together cover the list. What is the overall mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "LatexCode": "13.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "LatexCode": "10.9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "متوسط القراءات الست الأولى من قائمة هو $11$، ومتوسط القراءات الخمس الأخيرة $14$. تشترك المجموعتان في قراءة واحدة قيمتها $16$ وتغطيان القائمة كلها. ما متوسط القائمة؟",
+          "En": "The first six readings average $11$ and the last five average $14$. They share just one reading, valued at $16$, and together cover the list. What is the overall mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "LatexCode": "13.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "10.9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+              "En": "Corrects the count but double-counts the shared reading."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+              "En": "Divides the corrected total by eleven and rounds."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "متوسط قياسات خمسة أيام متتالية $18$. في نافذة الأيام الخمسة التالية المزاحة يوماً واحداً خرج القياس $14$ ودخل قياس جديد، فصار المتوسط $19.2$. ما القياس الجديد؟",
+          "En": "Five consecutive daily readings average $18$. Moving the five-day window forward one day removes $14$ and adds a new reading, raising the mean to $19.2$. What reading entered?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "LatexCode": "15.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "متوسط قياسات خمسة أيام متتالية هو $18$. عند حساب متوسط الأيام الخمسة ابتداءً من اليوم التالي، حُذف القياس $14$ وأضيف قياس جديد، فارتفع المتوسط إلى $19.2$. ما قيمة القياس الجديد؟",
+          "En": "Five consecutive daily readings average $18$. Moving the five-day window forward one day removes $14$ and adds a new reading, raising the mean to $19.2$. What reading entered?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "LatexCode": "15.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا تغير المجموع فقط.",
+              "En": "This is just the change in total."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+              "En": "Adds the mean change to the leaving reading."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-repeated-observation",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "لثماني مشاهدات متوسط $15$. نُسخت إحداها مرة إضافية فأصبح متوسط القيم التسع $16$. ما القيمة التي نُسخت؟",
+          "En": "Eight observations have mean $15$. One is copied once more, making the mean of the nine values $16$. Which value was copied?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لثماني مشاهدات متوسط $15$. نُسخت إحداها مرة إضافية فأصبح متوسط القيم التسع $16$. ما القيمة التي نُسخت؟",
+          "En": "Eight observations have mean $15$. One is copied once more, making the mean of the nine values $16$. Which value was copied?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح المتوسطين فقط.",
+              "En": "Subtracts only the means."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار المتوسط الجديد نفسه.",
+              "En": "Chooses the new mean itself."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب تغير المتوسط في العدد الأصلي فقط.",
+              "En": "Multiplies the mean change only by the original count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-baseline-index",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "حُوّلت درجات حرارة يوم كامل من السلسيوس إلى الفهرنهايت بالعلاقة $F=1.8C+32$. إذا كان متوسط القراءات بالفهرنهايت $68$، فما متوسط القراءات الأصلية بالسلسيوس؟",
+          "En": "Every temperature reading was converted from Celsius using $F=1.8C+32$. If the mean in Fahrenheit is $68$, what was the original Celsius mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "36",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "64.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "LatexCode": "154.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "حُوِّلت جميع قراءات درجة الحرارة من الدرجة المئوية إلى الفهرنهايت بالعلاقة $F=1.8C+32$. إذا كان متوسط القراءات بالفهرنهايت $68$، فما متوسط القراءات الأصلية بالدرجة المئوية؟",
+          "En": "Every temperature reading was converted from Celsius using $F=1.8C+32$. If the mean in Fahrenheit is $68$, what was the original Celsius mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "36",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "LatexCode": "64.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "LatexCode": "154.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الثابت فقط.",
+              "En": "Subtracts the constant only."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+              "En": "Multiplies by the scale factor instead of dividing."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحوّل بالاتجاه المعاكس للمطلوب.",
+              "En": "Converts in the opposite direction."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-rounding-feasible-total",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "سُجّلت ست درجات صحيحة. قُرِّب متوسطها إلى أقرب عُشر فظهر $7.3$. ما مجموع الدرجات؟",
+          "En": "Six integer scores have a mean displayed as $7.3$ after rounding to the nearest tenth. What is their sum?"
+        },
+        "Options": [
+          {
+            "LatexCode": "43",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "LatexCode": "43.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "LatexCode": "44",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "سُجّلت ست درجات صحيحة. قُرِّب متوسطها إلى أقرب عُشر فظهر $7.3$. ما مجموع الدرجات؟",
+          "En": "Six integer scores have a mean displayed as $7.3$ after rounding to the nearest tenth. What is their sum?"
+        },
+        "Options": [
+          {
+            "LatexCode": "43",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "LatexCode": "43.8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          },
+          {
+            "LatexCode": "44",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه يقرّب إلى $7.2$.",
+              "En": "Its mean rounds to $7.2$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ضرب متوسطاً مقرّباً وعدّه دقيقاً.",
+              "En": "Treats the rounded mean as exact."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متوسطه $7.5$.",
+              "En": "Its mean is $7.5$."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v115-grade-10-row-column-means",
+      "sourceFile": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "before": {
+        "Question": {
+          "Ar": "في جدول من ثلاثة صفوف وعمودين، متوسطات الصفوف بالترتيب $8,12,16$. متوسط العمود الأول $9$. ما متوسط العمود الثاني؟",
+          "En": "A three-row, two-column table has row means $8,12,16$, each taken over both cells in its row. The first column averages $9$. What is the second column mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "في جدول من ثلاثة صفوف وعمودين، المتوسط الحسابي لقيمتي كل صف هو $8$ أو $12$ أو $16$ على الترتيب. إذا كان متوسط قيم العمود الأول $9$، فما متوسط قيم العمود الثاني؟",
+          "En": "A three-row, two-column table has row means $8,12,16$, each taken over both cells in its row. The first column averages $9$. What is the second column mean?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي متوسط الجدول كله.",
+              "En": "Gives the overall table mean."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموع العمود فقط.",
+              "En": "Gives only the column total."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق بين متوسط الجدول ومتوسط العمود الأول.",
+              "En": "Gives the difference between the overall and first-column means."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-moving-origin",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "بالنسبة إلى الأرض تتحرك عربة بالسرعة $(5,-1)$ ومركبة تصوير بالسرعة $(2,3)$ بالمتر في الثانية. ما سرعة العربة المتجهة كما تقيسها مركبة التصوير، بمحورين موازيين لمحوري الأرض؟",
+          "En": "Relative to the ground, a cart has velocity $(5,-1)$ and a camera vehicle has velocity $(2,3)$ in metres per second. What is the cart's velocity relative to the camera, in parallel axes?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(7,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "LatexCode": "(3,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "بالنسبة إلى الأرض، متجه سرعة عربة هو $(5,-1)$ ومتجه سرعة مركبة تصوير هو $(2,3)$ بالمتر في الثانية. ما متجه سرعة العربة بالنسبة إلى مركبة التصوير، إذا كانت محاور الإحداثيات متوازية مع محاور الأرض وفي الاتجاهات نفسها؟",
+          "En": "Relative to the ground, a cart has velocity $(5,-1)$ and a camera vehicle has velocity $(2,3)$ in metres per second. What is the cart's velocity relative to the camera, with axes parallel to and oriented the same way as the ground axes?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(7,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "LatexCode": "(3,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع السرعتين.",
+              "En": "Adds the velocities."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+              "En": "Computes the camera velocity relative to the cart."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع المركبتين الرأسيتين.",
+              "En": "Adds the vertical components."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "إزاحة مركبتاها شرقاً وشمالاً $(4,-3)$. اختير محور أول موجب نحو الشمال ومحور ثانٍ موجب نحو الغرب. ما مركبتا الإزاحة وفق الترتيب الجديد؟",
+          "En": "A displacement has east and north components $(4,-3)$. New positive axes point north first and west second. What are the displacement components in the new order?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "LatexCode": "(-3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(4,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إزاحة مركبتاها شرقاً وشمالاً $(4,-3)$. اختير محور أول موجب نحو الشمال ومحور ثانٍ موجب نحو الغرب. ما مركبتا الإزاحة وفق الترتيب الجديد؟",
+          "En": "A displacement has east and north components $(4,-3)$. New positive axes point north first and west second. What are the displacement components in the new order?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(-3,4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "LatexCode": "(3,-4)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "LatexCode": "(4,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          },
+          {
+            "LatexCode": "(-3,-4)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+              "En": "Swaps order without reversing east."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الشمال أيضاً.",
+              "En": "Reverses north as well."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "يسير روبوت $6$ م شرقاً ثم $8$ م شمالاً ثم $6$ م غرباً. ما نسبة مقدار الإزاحة النهائية إلى طول المسار المقطوع؟",
+          "En": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          },
+          {
+            "LatexCode": "2/5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يسير روبوت $6$ م شرقاً ثم $8$ م شمالاً ثم $6$ م غرباً. ما نسبة مقدار الإزاحة النهائية إلى طول المسار المقطوع؟",
+          "En": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "LatexCode": "2/5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي بين الإزاحة وطول المسار.",
+              "En": "Equates displacement and path length."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+              "En": "Uses the displacement magnitude after only two legs."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "تقع $P$ على القطعة من $A=(-2,1)$ إلى $B=(10,9)$ بحيث $AP:PB=3:1$. ما إحداثيا $P$؟",
+          "En": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates."
+        },
+        "Options": [
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "LatexCode": "(1,3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "LatexCode": "(7,7)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(4,5)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تقع $P$ على القطعة من $A=(-2,1)$ إلى $B=(10,9)$ بحيث $AP:PB=3:1$. ما إحداثيا $P$؟",
+          "En": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates."
+        },
+        "Options": [
+          {
+            "LatexCode": "(7,7)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "LatexCode": "(1,3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "LatexCode": "(4,5)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+              "En": "Gives the displacement instead of the point."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ ربع القطعة من البداية.",
+              "En": "Takes one quarter from the start."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-grid-calibration",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "تمثّل خانة أفقية واحدة $3$ م شرقاً وخانة رأسية واحدة $2$ م شمالاً. تحركت علامة من موضع الشبكة $(1,5)$ إلى $(4,2)$. ما مركبتا الإزاحة بالمتر؟",
+          "En": "One horizontal grid unit represents $3$ m east and one vertical unit represents $2$ m north. A marker moves from grid position $(1,5)$ to $(4,2)$. What are its displacement components in metres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(9,-6)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(3,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "LatexCode": "(6,-9)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تمثّل كل وحدة أفقية على شبكة الإحداثيات $3$ أمتار نحو الشرق، وكل وحدة رأسية $2$ متر نحو الشمال. تحركت علامة من الموضع $(1,5)$ إلى الموضع $(4,2)$. ما مركبتا إزاحتها بالمتر؟",
+          "En": "One horizontal grid unit represents $3$ m east and one vertical unit represents $2$ m north. A marker moves from grid position $(1,5)$ to $(4,2)$. What are its displacement components in metres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(3,-3)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "LatexCode": "(6,-9)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "LatexCode": "(9,-6)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(9,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتبادل مقياسي المحورين.",
+              "En": "Swaps the axis scales."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد اتجاه الحركة جنوباً.",
+              "En": "Loses the southward direction."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-scale-time-speed",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "يتحرك جسم بخط مستقيم بسرعة متجهة ثابتة. عند الثانية $2$ كان موضعه $(1,-1)$ م، وعند الثانية $6$ صار $(13,4)$ م. ما مقدار سرعته بالمتر في الثانية؟",
+          "En": "An object moves with constant velocity. Its position at second $2$ is $(1,-1)$ m and at second $6$ is $(13,4)$ m. What is its speed in metres per second?"
+        },
+        "Options": [
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "LatexCode": "3.25",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "LatexCode": "4.25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يتحرك جسم بخط مستقيم بسرعة متجهة ثابتة. عند الثانية $2$ كان موضعه $(1,-1)$ م، وعند الثانية $6$ صار $(13,4)$ م. ما مقدار سرعته بالمتر في الثانية؟",
+          "En": "An object moves with constant velocity. Its position at second $2$ is $(1,-1)$ m and at second $6$ is $(13,4)$ m. What is its speed in metres per second?"
+        },
+        "Options": [
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "LatexCode": "2.6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "LatexCode": "3.25",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4.25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المسافة فقط.",
+              "En": "Gives only distance."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+              "En": "Adds the component magnitudes instead of finding vector length."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "sourceFile": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+          "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+          "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "LatexCode": "-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل الاتجاه الأول.",
+              "En": "Gives the first direction's coefficient."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف قبل القسمة على اثنين.",
+              "En": "Stops before dividing by two."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-axis-reflected-line",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "ينعكس المستقيم $y=2x-5$ في محور $y$. ما معادلة صورته؟",
+          "En": "The line $y=2x-5$ is reflected across the $y$-axis. What is the equation of its image?"
+        },
+        "Options": [
+          {
+            "LatexCode": "y=-2x+5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+              "En": "Reflects across the horizontal axis."
+            }
+          },
+          {
+            "LatexCode": "y=2x+5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارتي الإحداثيين.",
+              "En": "Reverses both coordinates."
+            }
+          },
+          {
+            "LatexCode": "y=-2x-5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "y=2x-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+              "En": "Reflects across the horizontal axis."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارتي الإحداثيين.",
+              "En": "Reverses both coordinates."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ينعكس المستقيم $y=2x-5$ في محور $y$. ما معادلة صورته؟",
+          "En": "The line $y=2x-5$ is reflected across the $y$-axis. What is the equation of its image?"
+        },
+        "Options": [
+          {
+            "LatexCode": "y=-2x-5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "y=-2x+5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+              "En": "Reflects across the horizontal axis."
+            }
+          },
+          {
+            "LatexCode": "y=2x+5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارتي الإحداثيين.",
+              "En": "Reverses both coordinates."
+            }
+          },
+          {
+            "LatexCode": "y=2x-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+              "En": "Reflects across the horizontal axis."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارتي الإحداثيين.",
+              "En": "Reverses both coordinates."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-translated-standard-form",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "نُقل كل موضع على المستقيم $3x-2y=6$ بمقدار وحدتين يميناً ووحدة واحدة إلى الأسفل. ما معادلة المستقيم الناتج؟",
+          "En": "Every point on $3x-2y=6$ moves two units right and one unit down. What equation describes the resulting line?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3x-2y=14",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3x-2y=-2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم النقل المعاكس.",
+              "En": "Uses the inverse translation."
+            }
+          },
+          {
+            "LatexCode": "3x-2y=10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس أثر الإزاحة الرأسية فقط.",
+              "En": "Reverses only the vertical contribution."
+            }
+          },
+          {
+            "LatexCode": "3x-2y=6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل النقل كله.",
+              "En": "Ignores the translation."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم النقل المعاكس.",
+              "En": "Uses the inverse translation."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس أثر الإزاحة الرأسية فقط.",
+              "En": "Reverses only the vertical contribution."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل النقل كله.",
+              "En": "Ignores the translation."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نُقلت كل نقطة على المستقيم $3x-2y=6$ وحدتين إلى اليمين ووحدة واحدة إلى الأسفل. ما معادلة المستقيم الناتج؟",
+          "En": "Every point on $3x-2y=6$ moves two units right and one unit down. What equation describes the resulting line?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3x-2y=-2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم النقل المعاكس.",
+              "En": "Uses the inverse translation."
+            }
+          },
+          {
+            "LatexCode": "3x-2y=10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس أثر الإزاحة الرأسية فقط.",
+              "En": "Reverses only the vertical contribution."
+            }
+          },
+          {
+            "LatexCode": "3x-2y=6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل النقل كله.",
+              "En": "Ignores the translation."
+            }
+          },
+          {
+            "LatexCode": "3x-2y=14",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم النقل المعاكس.",
+              "En": "Uses the inverse translation."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس أثر الإزاحة الرأسية فقط.",
+              "En": "Reverses only the vertical contribution."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل النقل كله.",
+              "En": "Ignores the translation."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-parametric-line-member",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "تُعطى نقاط مسار مستقيم بالعلاقتين $x=1+3t$ و$y=4-2t$ لكل $t$ حقيقي. أي نقطة تقع عليه؟",
+          "En": "A straight path is given by $x=1+3t$ and $y=4-2t$ for real $t$. Which point lies on it?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(4,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يزيد الإحداثي الرأسي بدلاً من إنقاصه عند $t=1$.",
+              "En": "Increases the vertical coordinate instead of decreasing it at $t=1$."
+            }
+          },
+          {
+            "LatexCode": "(7,0)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(7,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+              "En": "Uses different parameter values for the coordinates."
+            }
+          },
+          {
+            "LatexCode": "(-2,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإزاحة الأفقية فقط عند $t=1$.",
+              "En": "Reverses only the horizontal displacement at $t=1$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يزيد الإحداثي الرأسي بدلاً من إنقاصه عند $t=1$.",
+              "En": "Increases the vertical coordinate instead of decreasing it at $t=1$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+              "En": "Uses different parameter values for the coordinates."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإزاحة الأفقية فقط عند $t=1$.",
+              "En": "Reverses only the horizontal displacement at $t=1$."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تُعطى نقاط مسار مستقيم بالعلاقتين $x=1+3t$ و$y=4-2t$ لكل $t$ حقيقي. أي نقطة تقع عليه؟",
+          "En": "A straight path is given by $x=1+3t$ and $y=4-2t$ for real $t$. Which point lies on it?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(7,0)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(4,6)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يزيد الإحداثي الرأسي بدلاً من إنقاصه عند $t=1$.",
+              "En": "Increases the vertical coordinate instead of decreasing it at $t=1$."
+            }
+          },
+          {
+            "LatexCode": "(7,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+              "En": "Uses different parameter values for the coordinates."
+            }
+          },
+          {
+            "LatexCode": "(-2,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإزاحة الأفقية فقط عند $t=1$.",
+              "En": "Reverses only the horizontal displacement at $t=1$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يزيد الإحداثي الرأسي بدلاً من إنقاصه عند $t=1$.",
+              "En": "Increases the vertical coordinate instead of decreasing it at $t=1$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+              "En": "Uses different parameter values for the coordinates."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإزاحة الأفقية فقط عند $t=1$.",
+              "En": "Reverses only the horizontal displacement at $t=1$."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-intercept-ratio",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "يقطع مستقيم المحورين الموجبين عند $(a,0)$ و$(0,2a)$ ويمر بالنقطة $(3,4)$. فما قيمة $a$؟",
+          "En": "A line meets the positive axes at $(a,0)$ and $(0,2a)$ and passes through $(3,4)$. Find $a$."
+        },
+        "Options": [
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المقطعين متساويين.",
+              "En": "Treats the intercepts as equal."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المقطع الرأسي.",
+              "En": "Gives the vertical intercept."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+              "En": "Doubles the vertical coordinate instead of halving it."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المقطعين متساويين.",
+              "En": "Treats the intercepts as equal."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المقطع الرأسي.",
+              "En": "Gives the vertical intercept."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+              "En": "Doubles the vertical coordinate instead of halving it."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يقطع مستقيم الجزأين الموجبين من محوري الإحداثيات عند $(a,0)$ و$(0,2a)$ ويمر بالنقطة $(3,4)$. ما قيمة $a$؟",
+          "En": "A line meets the positive axes at $(a,0)$ and $(0,2a)$ and passes through $(3,4)$. Find $a$."
+        },
+        "Options": [
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المقطعين متساويين.",
+              "En": "Treats the intercepts as equal."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المقطع الرأسي.",
+              "En": "Gives the vertical intercept."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+              "En": "Doubles the vertical coordinate instead of halving it."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المقطعين متساويين.",
+              "En": "Treats the intercepts as equal."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المقطع الرأسي.",
+              "En": "Gives the vertical intercept."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+              "En": "Doubles the vertical coordinate instead of halving it."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-fixed-pencil-point",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "تتغير قيمة $m$ في المعادلة $y=m(x-3)+2$. أي نقطة تقع على المستقيم لكل قيمة حقيقية لـ $m$؟",
+          "En": "In $y=m(x-3)+2$, the parameter $m$ varies. Which point lies on the line for every real $m$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(0,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تصلح عند الميل صفر فقط.",
+              "En": "Works only for zero slope."
+            }
+          },
+          {
+            "LatexCode": "(3,0)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الثابت الرأسي.",
+              "En": "Omits the vertical constant."
+            }
+          },
+          {
+            "LatexCode": "(-3,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم إشارة خاطئة لحل $x-3=0$.",
+              "En": "Uses the wrong sign when solving $x-3=0$."
+            }
+          },
+          {
+            "LatexCode": "(3,2)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تصلح عند الميل صفر فقط.",
+              "En": "Works only for zero slope."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الثابت الرأسي.",
+              "En": "Omits the vertical constant."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم إشارة خاطئة لحل $x-3=0$.",
+              "En": "Uses the wrong sign when solving $x-3=0$."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تتغير قيمة $m$ في المعادلة $y=m(x-3)+2$. أي نقطة تقع على المستقيم لكل قيمة حقيقية لـ $m$؟",
+          "En": "In $y=m(x-3)+2$, the parameter $m$ varies. Which point lies on the line for every real $m$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "(0,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تصلح عند الميل صفر فقط.",
+              "En": "Works only for zero slope."
+            }
+          },
+          {
+            "LatexCode": "(3,2)",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(3,0)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الثابت الرأسي.",
+              "En": "Omits the vertical constant."
+            }
+          },
+          {
+            "LatexCode": "(-3,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم إشارة خاطئة لحل $x-3=0$.",
+              "En": "Uses the wrong sign when solving $x-3=0$."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تصلح عند الميل صفر فقط.",
+              "En": "Works only for zero slope."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الثابت الرأسي.",
+              "En": "Omits the vertical constant."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم إشارة خاطئة لحل $x-3=0$.",
+              "En": "Uses the wrong sign when solving $x-3=0$."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v117-grade-10-clip-line-square",
+      "sourceFile": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "before": {
+        "Question": {
+          "Ar": "داخل المربع $0\\le x\\le4$ و$0\\le y\\le4$، ما طول الجزء من المستقيم $y=x+1$؟",
+          "En": "Inside the square $0\\le x\\le4$, $0\\le y\\le4$, what is the length of the part of $y=x+1$ inside the square?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطول الأفقي فقط.",
+              "En": "Gives horizontal length only."
+            }
+          },
+          {
+            "LatexCode": "4\\sqrt2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب قطر المربع كله.",
+              "En": "Gives the whole square's diagonal."
+            }
+          },
+          {
+            "LatexCode": "3\\sqrt2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+              "En": "Adds coordinate differences instead of measuring straight-line distance."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطول الأفقي فقط.",
+              "En": "Gives horizontal length only."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب قطر المربع كله.",
+              "En": "Gives the whole square's diagonal."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+              "En": "Adds coordinate differences instead of measuring straight-line distance."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ما طول الجزء من المستقيم $y=x+1$ الواقع داخل المربع المحدد بالشرطين $0\\le x\\le4$ و$0\\le y\\le4$؟",
+          "En": "Inside the square $0\\le x\\le4$, $0\\le y\\le4$, what is the length of the part of $y=x+1$ inside the square?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطول الأفقي فقط.",
+              "En": "Gives horizontal length only."
+            }
+          },
+          {
+            "LatexCode": "4\\sqrt2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب قطر المربع كله.",
+              "En": "Gives the whole square's diagonal."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+              "En": "Adds coordinate differences instead of measuring straight-line distance."
+            }
+          },
+          {
+            "LatexCode": "3\\sqrt2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الطول الأفقي فقط.",
+              "En": "Gives horizontal length only."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب قطر المربع كله.",
+              "En": "Gives the whole square's diagonal."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+              "En": "Adds coordinate differences instead of measuring straight-line distance."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
