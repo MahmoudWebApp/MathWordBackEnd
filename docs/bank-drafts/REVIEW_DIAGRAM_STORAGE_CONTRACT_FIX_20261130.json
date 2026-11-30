@@ -1,0 +1,79 @@
+{
+  "status": "SOURCE_LOCKED_PATCH_PROPOSAL_NOT_APPLIED",
+  "baseCommit": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "scope": "Fix stored diagram validation on student read, premium export and offline export audit; preserve admin input contract and existing storage format.",
+  "checks": {
+    "sourceReplacementsUnique": 6,
+    "files": 5,
+    "buildExecuted": false,
+    "clientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "changes": [
+    {
+      "path": "Services/GeometrySceneValidator.cs",
+      "sourceBlob": "9d86de2eb4280a7fd7913fb02d2960b4c321e0af",
+      "replacements": [
+        {
+          "before": "        public static bool TryParse(string json, out JsonElement scene)\n        {",
+          "after": "        // The authoring API accepts a full scene with bilingual alt text.\n        public static bool TryParse(string json, out JsonElement scene) =>\n            TryParseCore(json, true, out scene);\n\n        // Database records store geometry and localized descriptions separately.\n        // Validate the authoritative description columns without relaxing authoring validation.\n        public static bool TryParseStored(string json, string? altTextAr, string? altTextEn,\n            out JsonElement scene)\n        {\n            scene = default;\n            if (string.IsNullOrWhiteSpace(altTextAr) || altTextAr.Length > 500 ||\n                string.IsNullOrWhiteSpace(altTextEn) || altTextEn.Length > 500)\n                return false;\n            return TryParseCore(json, false, out scene);\n        }\n\n        private static bool TryParseCore(string json, bool requireEmbeddedAlt, out JsonElement scene)\n        {"
+        },
+        {
+          "before": "                    objects.GetArrayLength() > 100 ||\n                    !root.TryGetProperty(\"altTextAr\", out var altAr) ||\n                    altAr.ValueKind != JsonValueKind.String ||\n                    string.IsNullOrWhiteSpace(altAr.GetString()) ||\n                    altAr.GetString()!.Length > 500 ||\n                    !root.TryGetProperty(\"altTextEn\", out var altEn) ||\n                    altEn.ValueKind != JsonValueKind.String ||\n                    string.IsNullOrWhiteSpace(altEn.GetString()) ||\n                    altEn.GetString()!.Length > 500) return false;",
+          "after": "                    objects.GetArrayLength() > 100) return false;\n\n                if (requireEmbeddedAlt &&\n                    (!root.TryGetProperty(\"altTextAr\", out var altAr) ||\n                     altAr.ValueKind != JsonValueKind.String ||\n                     string.IsNullOrWhiteSpace(altAr.GetString()) ||\n                     altAr.GetString()!.Length > 500 ||\n                     !root.TryGetProperty(\"altTextEn\", out var altEn) ||\n                     altEn.ValueKind != JsonValueKind.String ||\n                     string.IsNullOrWhiteSpace(altEn.GetString()) ||\n                     altEn.GetString()!.Length > 500)) return false;"
+        }
+      ],
+      "afterLength": 7360
+    },
+    {
+      "path": "Controllers/ProblemDiagramsController.cs",
+      "sourceBlob": "c66e2d89a2a1de22e0c0c5d2337a7a2b04a60f88",
+      "replacements": [
+        {
+          "before": "GeometrySceneValidator.TryParse(record.DiagramJson, out var parsed)",
+          "after": "GeometrySceneValidator.TryParseStored(record.DiagramJson, record.AltTextAr, record.AltTextEn, out var parsed)"
+        }
+      ],
+      "afterLength": 2933
+    },
+    {
+      "path": "Controllers/PremiumProblemExportController.cs",
+      "sourceBlob": "3a2bba73218d37a9d6361869a4e454084b9e8df0",
+      "replacements": [
+        {
+          "before": "GeometrySceneValidator.TryParse(diagram.DiagramJson, out var parsed)",
+          "after": "GeometrySceneValidator.TryParseStored(diagram.DiagramJson, diagram.AltTextAr, diagram.AltTextEn, out var parsed)"
+        }
+      ],
+      "afterLength": 7294
+    },
+    {
+      "path": "tests/MathWorld.PolicySmoke/BankExportAudit.cs",
+      "sourceBlob": "66113da7446dec03d7754250795f660dfea3610b",
+      "replacements": [
+        {
+          "before": "GeometrySceneValidator.TryParse(Text(13),out var scene)",
+          "after": "GeometrySceneValidator.TryParseStored(Text(13),Text(14),Text(15),out var scene)"
+        }
+      ],
+      "afterLength": 5797
+    },
+    {
+      "path": "tests/MathWorld.PolicySmoke/Program.cs",
+      "sourceBlob": "0c59956bdf4184428fc135a707486b977ba62c73",
+      "replacements": [
+        {
+          "before": "Console.WriteLine(\"PASS: geometry bilingual alt text, bounded coordinates and signed arc validation.\");",
+          "after": "// Reproduce the exact persistence shape emitted by AdminProblemDiagramsController.\nvar fullSceneJson = DiagramJson(signedArc);\nAssert(GeometrySceneValidator.TryParse(fullSceneJson, out var fullScene),\n    \"Full authoring scene must validate.\");\nvar storedGeometryJson = JsonSerializer.Serialize(new\n{\n    schemaVersion = 1,\n    viewport = fullScene.GetProperty(\"viewport\"),\n    objects = fullScene.GetProperty(\"objects\")\n});\nAssert(!GeometrySceneValidator.TryParse(storedGeometryJson, out _),\n    \"Authoring must still reject scenes lacking embedded bilingual descriptions.\");\nAssert(GeometrySceneValidator.TryParseStored(storedGeometryJson, \"رسم هندسي\", \"Geometry figure\", out var storedScene)\n    && storedScene.GetProperty(\"objects\").GetArrayLength() == 1,\n    \"Stored geometry must validate with separate bilingual description columns.\");\nAssert(!GeometrySceneValidator.TryParseStored(storedGeometryJson, \"\", \"Geometry figure\", out _),\n    \"Stored geometry must reject blank Arabic description.\");\nAssert(!GeometrySceneValidator.TryParseStored(storedGeometryJson, \"رسم هندسي\", new string('a', 501), out _),\n    \"Stored geometry must reject an overlong English description.\");\nAssert(!GeometrySceneValidator.TryParseStored(\n    storedGeometryJson.Replace(\"\\\"radius\\\":30\", \"\\\"radius\\\":-30\"),\n    \"رسم هندسي\", \"Geometry figure\", out _),\n    \"Stored geometry must still reject invalid primitives.\");\nConsole.WriteLine(\"PASS: geometry authoring and persistence contracts, bilingual alt text, bounded coordinates and signed arc validation.\");"
+        }
+      ],
+      "afterLength": 52741
+    }
+  ],
+  "notes": [
+    "Admin persists schemaVersion, viewport, objects only plus authoritative separate bilingual alt columns. Keep this design; no new DB migration.",
+    "Validate separate alt columns and reuse all existing primitive constraints. Do not remove alt requirement on authoring API.",
+    "Before approval check main source blobs, apply all changes together, build and run regression tests, verify GET and exports with a locally inserted diagram in isolated test DB. No production import.",
+    "Number line requires explicit renderer contract verification, including filled vs hollow endpoints, labels, rays, clipping and RTL. Do not assume arbitrary raw SVG or unsupported fields will work."
+  ]
+}
