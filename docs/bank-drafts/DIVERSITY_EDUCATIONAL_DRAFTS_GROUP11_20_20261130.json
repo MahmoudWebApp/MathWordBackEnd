@@ -90,16 +90,16 @@
           "value": "2",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "تجاهل إشارة المتغير السالبة.",
-            "En": "Ignores the negative input."
+            "Ar": "عوّض عن $x$ بالعدد 3 بدلاً من $-3$، فحصل على $2(3)-4=2$.",
+            "En": "Substitutes 3 instead of $-3$, obtaining $2(3)-4=2$."
           }
         },
         {
           "value": "-2",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "جمع 4 بدلاً من طرحها.",
-            "En": "Adds 4 rather than subtracting it."
+            "Ar": "جمع 4 بدلاً من طرحها: $-6+4=-2$.",
+            "En": "Adds 4 instead of subtracting it: $-6+4=-2$."
           }
         },
         {
@@ -111,7 +111,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Make sign and operation distractors explicit."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -285,8 +287,8 @@
           "value": "-1",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أخطأ في إشارة حاصل الضرب.",
-            "En": "Uses the wrong sign for the product."
+            "Ar": "اعتبر حاصل ضرب السالبين سالباً، فحسب $-6+5=-1$.",
+            "En": "Treats the product of two negatives as negative: $-6+5=-1$."
           }
         },
         {
@@ -298,8 +300,8 @@
           "value": "6",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أهمل الحد الثابت.",
-            "En": "Omits the constant term."
+            "Ar": "حسب حاصل الضرب $(-2)(-3)=6$ ولم يضف الثابت 5.",
+            "En": "Computes $(-2)(-3)=6$ but omits the constant 5."
           }
         },
         {
@@ -311,7 +313,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Explain both arithmetic pathways explicitly."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -337,7 +341,7 @@
         "Ar": "إذا كانت $f(x,y)=x^2y+4xy^2$، فما قيمة $\\frac{\\partial f}{\\partial x}$ عند $(1,2)$؟",
         "En": "For $f(x,y)=x^2y+4xy^2$, find $\\frac{\\partial f}{\\partial x}$ at $(1,2)$."
       },
-      "lawLatex": "\\frac{\\partial}{\\partial x}(x^2y+4xy^2)=2xy+4y^2",
+      "lawLatex": "\\frac{\\partial}{\\partial x}(A x^m)=mAx^{m-1}\\quad(A\\text{ independent of }x)",
       "idea": {
         "Ar": "نثبت المتغير الآخر عند الاشتقاق.",
         "En": "Hold the other variable constant when differentiating."
@@ -390,16 +394,16 @@
           "value": "17",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب المشتقة بالنسبة إلى y.",
-            "En": "Computes the y partial instead."
+            "Ar": "حسب المشتقة بالنسبة إلى $y$ بدلاً من $x$: $x^2+8xy=1+16=17$.",
+            "En": "Computes the y partial rather than the x partial: $x^2+8xy=1+16=17$."
           }
         },
         {
           "value": "18",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب قيمة الدالة.",
-            "En": "Evaluates the original function."
+            "Ar": "عوّض في الدالة الأصلية: $1^2(2)+4(1)(2^2)=18$.",
+            "En": "Evaluates the original function: $1^2(2)+4(1)(2^2)=18$."
           }
         },
         {
@@ -411,7 +415,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Generalize the law to avoid exposing the exact derivative and derive two distractors."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -636,7 +642,7 @@
         "En": "Regrouping addition and subtraction"
       },
       "question": {
-        "Ar": "أي تعبير له القيمة نفسها مثل $(28+16)-9$؟",
+        "Ar": "أيٌّ من التعبيرات التالية يساوي $(28+16)-9$ في القيمة؟",
         "En": "Which expression has the same value as $(28+16)-9$?"
       },
       "lawLatex": "(a+b)-c=a+(b-c)",
@@ -670,8 +676,8 @@
           "En": "28+(16-9)"
         },
         "verification": {
-          "Ar": "التعبيرات الأخرى قيمها 3 و53 و21، فلا تساوي 35.",
-          "En": "The other expressions evaluate to 3, 53 and 21, not 35."
+          "Ar": "بالتعويض في البدائل الخاطئة نحصل على $28-(16+9)=3$، و$28+(16+9)=53$، و$(28-16)+9=21$؛ ولا يساوي أيٌّ منها 35.",
+          "En": "The wrong alternatives give $28-(16+9)=3$, $28+(16+9)=53$, and $(28-16)+9=21$; none equals 35."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
@@ -713,7 +719,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Improve Arabic wording and verify each wrong expression explicitly."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -792,11 +800,11 @@
           }
         },
         {
-          "value": "72",
+          "value": "63",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "استخدم خارج قسمة 12.",
-            "En": "Uses quotient 12."
+            "Ar": "وزّع الضرب على العشرات فقط: $6\\times10+3=63$.",
+            "En": "Distributes multiplication over the tens only: $6\\times10+3=63$."
           }
         },
         {
@@ -805,15 +813,17 @@
           "distractorReason": null
         },
         {
-          "value": "84",
+          "value": "18",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "استخدم خارج قسمة 14.",
-            "En": "Uses quotient 14."
+            "Ar": "ضرب في رقم الآحاد فقط وأهمل العشرات: $6\\times3=18$.",
+            "En": "Multiplies by the ones digit only, omitting the tens: $6\\times3=18$."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Replace adjacent-quotient guesses 72 and 84 with reproducible place-value errors 63 and 18."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -908,15 +918,20 @@
           "value": "84",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "نسي القسمة على 2 عند التكامل.",
-            "En": "Forgets to divide by 2 when integrating."
+            "Ar": "استعمل $4t^2$ بدلاً من $2t^2$، فحسب $4(25-4)=84$.",
+            "En": "Uses $4t^2$ instead of $2t^2$, obtaining $4(25-4)=84$."
           }
         }
       ],
       "candidateChanges": [
-        "Corrected diagnostic explanation for 18."
+        "Corrected diagnostic explanation for 18.",
+        "Derive omitted integration divisor error and recommend question-safe graph (not rendered)."
       ],
-      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
+      "visualRecommendation": {
+        "Ar": "رسم اختياري للمستقيم $y=4t$ وتظليل المنطقة بين الحدين 2 و5 ومحور الأفاصيل، دون كتابة المساحة أو الناتج.",
+        "En": "Optional graph of $y=4t$ with the region between 2, 5 and the horizontal axis shaded; do not label the area or answer."
+      }
     },
     {
       "draftKey": "diversity-g20",
@@ -934,7 +949,7 @@
         "category": 11
       },
       "title": {
-        "Ar": "تكامل مجموع حدود كثيرة حدود",
+        "Ar": "تكامل كثيرة حدود حدّاً حدّاً",
         "En": "Integrating a polynomial term by term"
       },
       "question": {
@@ -994,16 +1009,16 @@
           "value": "6x^3-4x^2+3x+C",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "رفع الأس دون القسمة على الأس الجديد.",
-            "En": "Raises powers without dividing by the new powers."
+            "Ar": "زاد الأس في كل حد دون القسمة على الأس الجديد، فحصل على $6x^3-4x^2+3x+C$. مشتقته $18x^2-8x+3$ لا تساوي التعبير تحت التكامل.",
+            "En": "Raises each exponent without dividing by the new exponent; the resulting derivative $18x^2-8x+3$ differs from the integrand."
           }
         },
         {
           "value": "12x-4+C",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "اشتق بدلاً من التكامل.",
-            "En": "Differentiates instead of integrating."
+            "Ar": "اشتق التعبير بدلاً من تكامله، فحصل على $12x-4$، ثم أضاف ثابتاً دون مبرر.",
+            "En": "Differentiates the integrand to obtain $12x-4$, then adds an unnecessary arbitrary constant."
           }
         },
         {
@@ -1015,12 +1030,338 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Fix Arabic title and verify integration-error distractors by differentiation."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     }
   ],
   "holds": [
     "Stage and category inherited, not yet verified against track/skill mapping. Educational draft schema is not an importer payload.",
     "Full semantic duplicate review, independent final QA, Web/Flutter rendering and production import remain pending. No production writes."
-  ]
+  ],
+  "independentContentQA": {
+    "status": "REVIEWED_CORRECTED_OFFLINE_IMPORT_HOLD",
+    "sourceHead": "f985fd49a490e96a55d9824521b644604a9cb956",
+    "originalBlob": "ae4ee0e3161487a59fdfca4e5497c32fce48b865",
+    "summary": {
+      "rowsReviewed": 10,
+      "optionsReviewed": 40,
+      "wrongReasonsReviewedBilingually": 30,
+      "rowsCorrected": 7,
+      "answerKeysChanged": 0
+    },
+    "entries": [
+      {
+        "group": 11,
+        "draftKey": "diversity-g11",
+        "derivation": "2*(-3)-4=-10",
+        "correctKey": "-10",
+        "wrongOptionEvidence": [
+          {
+            "value": "2",
+            "derivation": "2*3-4=2",
+            "bilingual": true
+          },
+          {
+            "value": "-2",
+            "derivation": "-6+4=-2",
+            "bilingual": true
+          },
+          {
+            "value": "10",
+            "derivation": "abs(-10)=10",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Make sign and operation distractors explicit."
+        ]
+      },
+      {
+        "group": 12,
+        "draftKey": "diversity-g12",
+        "derivation": "f'(x)=6x-4; f'(0)=-4",
+        "correctKey": "-4",
+        "wrongOptionEvidence": [
+          {
+            "value": "7",
+            "derivation": "f(0)=7",
+            "bilingual": true
+          },
+          {
+            "value": "0",
+            "derivation": "6*0=0 after dropping -4",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "abs(-4)=4",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 13,
+        "draftKey": "diversity-g13",
+        "derivation": "(-2)*(-3)+5=11",
+        "correctKey": "11",
+        "wrongOptionEvidence": [
+          {
+            "value": "-1",
+            "derivation": "-6+5=-1",
+            "bilingual": true
+          },
+          {
+            "value": "6",
+            "derivation": "(-2)*(-3)=6",
+            "bilingual": true
+          },
+          {
+            "value": "-11",
+            "derivation": "negate 11",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Explain both arithmetic pathways explicitly."
+        ]
+      },
+      {
+        "group": 14,
+        "draftKey": "diversity-g14",
+        "derivation": "f_x=2xy+4y²; f_x(1,2)=4+16=20",
+        "correctKey": "20",
+        "wrongOptionEvidence": [
+          {
+            "value": "17",
+            "derivation": "f_y= x²+8xy=1+16",
+            "bilingual": true
+          },
+          {
+            "value": "18",
+            "derivation": "f(1,2)=2+16",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "2*1*2; omit second term",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Generalize the law to avoid exposing the exact derivative and derive two distractors."
+        ]
+      },
+      {
+        "group": 15,
+        "draftKey": "diversity-g15",
+        "derivation": "3*4-2=10",
+        "correctKey": "10",
+        "wrongOptionEvidence": [
+          {
+            "value": "-14",
+            "derivation": "3*(-4)-2=-14",
+            "bilingual": true
+          },
+          {
+            "value": "14",
+            "derivation": "3*4+2=14",
+            "bilingual": true
+          },
+          {
+            "value": "34",
+            "derivation": "(3*(-2))²-2=34",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 16,
+        "draftKey": "diversity-g16",
+        "derivation": "unit cost 18/4=4.5; 27/4.5=6",
+        "correctKey": "6",
+        "wrongOptionEvidence": [
+          {
+            "value": "4",
+            "derivation": "reuse original quantity",
+            "bilingual": true
+          },
+          {
+            "value": "9",
+            "derivation": "27-18=9 monetary units, not notebooks",
+            "bilingual": true
+          },
+          {
+            "value": "108",
+            "derivation": "27*4=108; omits /18",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 17,
+        "draftKey": "diversity-g17",
+        "derivation": "(28+16)-9=35; 28+(16-9)=35",
+        "correctKey": "28+(16-9)",
+        "wrongOptionEvidence": [
+          {
+            "value": "28-(16+9)",
+            "derivation": "28-25=3",
+            "bilingual": true
+          },
+          {
+            "value": "28+(16+9)",
+            "derivation": "28+25=53",
+            "bilingual": true
+          },
+          {
+            "value": "(28-16)+9",
+            "derivation": "12+9=21",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Improve Arabic wording and verify each wrong expression explicitly."
+        ]
+      },
+      {
+        "group": 18,
+        "draftKey": "diversity-g18",
+        "derivation": "6*13=78; 78/6=13",
+        "correctKey": "78",
+        "wrongOptionEvidence": [
+          {
+            "value": "19",
+            "derivation": "6+13=19",
+            "bilingual": true
+          },
+          {
+            "value": "63",
+            "derivation": "6*10+3=63",
+            "bilingual": true
+          },
+          {
+            "value": "18",
+            "derivation": "6*3=18",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Replace adjacent-quotient guesses 72 and 84 with reproducible place-value errors 63 and 18."
+        ]
+      },
+      {
+        "group": 19,
+        "draftKey": "diversity-g19",
+        "derivation": "F=2t²; 2*25-2*4=42; trapezoid (8+20)*3/2=42",
+        "correctKey": "42",
+        "wrongOptionEvidence": [
+          {
+            "value": "18",
+            "derivation": "2*(5-2)²=18",
+            "bilingual": true
+          },
+          {
+            "value": "50",
+            "derivation": "2*25=50",
+            "bilingual": true
+          },
+          {
+            "value": "84",
+            "derivation": "4*(25-4)=84",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Derive omitted integration divisor error and recommend question-safe graph (not rendered)."
+        ]
+      },
+      {
+        "group": 20,
+        "draftKey": "diversity-g20",
+        "derivation": "Derivative of 2x³-2x²+3x+C is 6x²-4x+3",
+        "correctKey": "2x^3-2x^2+3x+C",
+        "wrongOptionEvidence": [
+          {
+            "value": "6x^3-4x^2+3x+C",
+            "derivation": "wrong antiderivative derivative 18x²-8x+3",
+            "bilingual": true
+          },
+          {
+            "value": "12x-4+C",
+            "derivation": "differentiate original then append C; derivative of option 12",
+            "bilingual": true
+          },
+          {
+            "value": "2x^3-2x^2+3+C",
+            "derivation": "constant 3 absorbed into C; derivative 6x²-4x lacks 3",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Fix Arabic title and verify integration-error distractors by differentiation."
+        ]
+      }
+    ],
+    "holds": [
+      "No visual LaTeX or graph rendering executed.",
+      "Grade/category mapping, semantic overlap and import contract remain unverified.",
+      "Rebuild unified index once all content-QA batches are complete.",
+      "No production writes."
+    ]
+  }
 }
