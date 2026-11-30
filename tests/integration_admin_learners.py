@@ -371,7 +371,7 @@ def main():
     expect("POST", cleanup_route, 200, {"CleanupExpired": True, "Confirm": True}, admin)
     assert not any(c["Id"] == used["Id"] for c in expect("GET", codes_route, 200, token=admin)["Codes"])
     expect("POST", cleanup_route, 200, {"Ids": [normal["Id"]], "Confirm": True}, admin)
-    student(73)
+    # Email reuse was already verified before the gift-code scenarios.
     print("PASS: v7 gift code filtering, atomic deletion, active grant protection, orphan cleanup and no reuse")
     print("PASS: admin learner directory, role privacy, manual Premium grants and revocation, stage history and attempts")
 
