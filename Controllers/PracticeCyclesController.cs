@@ -11,7 +11,7 @@ namespace MathWorldAPI.Controllers;
 
 /// <summary>
 /// Reset the learner's ACTIVE practice cycle, never their immutable attempt
-/// audit or favorites. Scope is exactly one selected stage or one of its topics.
+/// audit or favorites. Scope is one selected stage, topic, solved problem, or accessible solved list.
 /// </summary>
 [ApiController]
 [Route("api/users/practice")]
@@ -26,6 +26,8 @@ public sealed class PracticeCyclesController : ControllerBase
         public int StageId { get; set; }
         public int? CategoryId { get; set; }
         public int? TrackId { get; set; }
+        public int? ProblemId { get; set; }
+        public bool SolvedOnly { get; set; }
     }
 
     [HttpPost("reset")]
@@ -37,7 +39,9 @@ public sealed class PracticeCyclesController : ControllerBase
             || userId <= 0) return Unauthorized();
 
         if (request is null || request.StageId <= 0 ||
-            (request.CategoryId.HasValue && request.CategoryId.Value <= 0) || request.TrackId is <=0)
+            (request.CategoryId.HasValue && request.CategoryId.Value <= 0) || request.TrackId is <=0 ||
+            request.ProblemId is <=0 || (request.SolvedOnly && request.CategoryId.HasValue) ||
+            (request.ProblemId.HasValue && !request.SolvedOnly))
             return BadRequest(new { Message = "InvalidPracticeScope" });
 
         var learner = await _db.Users.AsNoTracking()
@@ -86,27 +90,44 @@ public sealed class PracticeCyclesController : ControllerBase
         if (request.CategoryId.HasValue)
             scope = scope.Where(p => p.Problem.CategoryId == request.CategoryId.Value);
 
-        var rows = await scope.AsNoTracking().Select(p=>new{p.Id,p.ProblemId,p.IsSolved,p.Attempts}).ToListAsync(ct);
-        var solvedIds = rows.Where(p => p.IsSolved).Select(p => p.ProblemId).ToArray();
-        var attemptedCount = rows.Count(p => p.Attempts > 0);
-
-        // Restart is available only after completing the entire selected
-        // category or grade. Never treat inaccessible questions as completed.
         var target = request.CategoryId.HasValue
             ? eligible.Where(p => p.CategoryId == request.CategoryId.Value)
             : eligible;
+        int[]? freeCategoryIds = null;
         if (!PremiumEntitlement.IsActive(latest.SubscriptionType, latest.PremiumExpiresAtUtc))
         {
             var access = HttpContext.RequestServices.GetRequiredService<ProblemCategoryAccessService>();
-            var free = track == null
+            freeCategoryIds = (track == null
                 ? await access.GetFreeCategoryIdsAsync(request.StageId, ct)
-                : await access.GetTrackFreeCategoryIdsAsync(track.Id, request.StageId, ct: ct);
-            if (await target.AnyAsync(p => !free.Contains(p.CategoryId), ct))
+                : await access.GetTrackFreeCategoryIdsAsync(track.Id, request.StageId, ct: ct)).ToArray();
+            if (!request.SolvedOnly && await target.AnyAsync(p => !freeCategoryIds.Contains(p.CategoryId), ct))
                 return StatusCode(StatusCodes.Status403Forbidden, new { Message = "PracticeScopeLocked" });
         }
-        var total = await target.CountAsync(ct);
-        if (total == 0 || solvedIds.Distinct().Count() != total)
-            return Conflict(new { Message = "PracticeScopeIncomplete" });
+        // Solved-list reset is deliberately limited to currently accessible,
+        // solved items in the active grade. Unsolved attempts are untouched.
+        if (request.SolvedOnly)
+        {
+            if (freeCategoryIds != null)
+                target = target.Where(p => freeCategoryIds.Contains(p.CategoryId));
+            if (request.ProblemId.HasValue)
+                target = target.Where(p => p.Id == request.ProblemId.Value);
+            scope = scope.Where(p => p.IsSolved && target.Any(q => q.Id == p.ProblemId));
+        }
+        var rows = await scope.AsNoTracking().Select(p=>new{p.Id,p.ProblemId,p.IsSolved,p.Attempts}).ToListAsync(ct);
+        var solvedIds = rows.Where(p => p.IsSolved).Select(p => p.ProblemId).ToArray();
+        var attemptedCount = rows.Count(p => p.Attempts > 0);
+        if (request.SolvedOnly)
+        {
+            if (request.ProblemId.HasValue && rows.Count == 0)
+                return NotFound(new { Message = "SolvedProblemNotInScope" });
+        }
+        else
+        {
+            // Keep the existing completion gate for full category/grade resets.
+            var total = await target.CountAsync(ct);
+            if (total == 0 || solvedIds.Distinct().Count() != total)
+                return Conflict(new { Message = "PracticeScopeIncomplete" });
+        }
 
         // Update only the selected cycle rows in SQL under the learner lock.
         // Explicit tracking is not necessary and no global favorite/audit
@@ -146,7 +167,7 @@ public sealed class PracticeCyclesController : ControllerBase
                 .ExecuteUpdateAsync(set => set.SetProperty(p => p.SolvedCount,
                     p => p.SolvedCount > 0 ? p.SolvedCount - 1 : 0), ct);
 
-        var preservedFavorites=await _db.UserProgresses.CountAsync(p=>p.UserId==userId&&p.IsFavorite&&eligible.Any(q=>q.Id==p.ProblemId)&&(!request.CategoryId.HasValue||p.Problem.CategoryId==request.CategoryId),ct);
+        var preservedFavorites=await _db.UserProgresses.CountAsync(p=>p.UserId==userId&&p.IsFavorite&&target.Any(q=>q.Id==p.ProblemId)&&(!request.SolvedOnly||solvedIds.Contains(p.ProblemId)),ct);
         await PracticeCycleVersions.RotateAsync(_db,userId,request.StageId,practiceScope,request.CategoryId??0,ct);
         await transaction.CommitAsync(ct);
 
@@ -155,6 +176,8 @@ public sealed class PracticeCyclesController : ControllerBase
             request.StageId,
             request.CategoryId,
             request.TrackId,
+            request.ProblemId,
+            request.SolvedOnly,
             ResetProblems = attemptedCount,
             ResetSolved = solvedIds.Length,
             PreservedFavorites = preservedFavorites,
