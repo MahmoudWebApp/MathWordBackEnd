@@ -397,6 +397,23 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     assert ("صحيحة" if language=="ar" else "Correct") in options[1]
                     assert len(doc.findall(".//w:shd[@w:fill='ECFDF5']",ns))==1
                     assert ("الإجابة الصحيحة" if language=="ar" else "Correct answer") not in text
+    # Expiry must revoke both document metadata and actual file access even
+    # when a solved attempt and a previously issued Student token still exist.
+    # The database mutation is confined to the disposable CI fixture by sql().
+    sql(f"""UPDATE "Users" SET "PremiumExpiresAtUtc"=now()-interval '1 day' WHERE "Id"={uid}""")
+    try:
+        for denied_route in (
+            export_route+"?language=en",
+            f"/api/problems/{pid}/export?language=ar&format=pdf",
+            f"/api/problems/{pid}/export?language=en&format=docx",
+        ):
+            denied=expect("GET",denied_route,403,token=student)
+            assert denied["Message"]=="PremiumRequired",denied
+        assert list_page("solved",1,1,[pid])[0]["IsSolved"]
+    finally:
+        sql(f"""UPDATE "Users" SET "PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    assert expect("GET",export_route+"?language=en",200,token=student)["Solution"]
+    print("PASS expired Premium blocks export metadata, PDF and DOCX while preserving solved progress",flush=True)
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]
