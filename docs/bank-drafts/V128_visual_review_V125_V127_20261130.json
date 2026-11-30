@@ -1,0 +1,809 @@
+{
+  "status": "OFFLINE_REVIEW_ONLY_NO_IMPORT",
+  "sourceHead": "f6b7f1f92646ca1f32f116959edf0399f8e77881",
+  "sourceBlobs": {
+    "V125": "359f5d90817e83c0592422d3cf1984ec834773de",
+    "V126": "d3600c2576875e809feb53d6dea8098080c49595",
+    "V127": "7cb71ced0a64f74a75af8527f908c73b3d0e813b"
+  },
+  "contract": "docs/GEOMETRY_AUTHORING_API_V1.md and Services/GeometrySceneValidator.cs at 2d4142a01bb461818ac1470fc108fee8afa88972",
+  "summary": {
+    "screened": 27,
+    "correctKeys": 27,
+    "visualHelpful": 17,
+    "textSufficient": 10,
+    "visualRequired": 0,
+    "sceneProposals": 14
+  },
+  "rows": [
+    {
+      "draftKey": "growth-v125-grade-12-three-points",
+      "answer": "5",
+      "visualClassification": "visual_helpful",
+      "reason": "Coordinate construction; only label supplied points, no radius or centre.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "محوران إحداثيان وثلاث نقاط معطاة على محيط دائرة.",
+        "altTextEn": "Coordinate axes with the three given points on a circle.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 80,
+            "originY": 210,
+            "xLength": 245,
+            "yLength": 175
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 140,
+            "cy": 130,
+            "r": 100
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 80,
+            "y": 210,
+            "label": "(0,0)"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 200,
+            "y": 210,
+            "label": "(6,0)"
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "x": 80,
+            "y": 50,
+            "label": "(0,8)"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested",
+      "editorialProposal": "Show why h=6/2 and k=8/2 from perpendicular bisectors in both languages."
+    },
+    {
+      "draftKey": "growth-v125-grade-12-tangent-parameter",
+      "answer": "10",
+      "visualClassification": "visual_helpful",
+      "reason": "Generic tangent construction; avoid a plotted solved intercept.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "رسم تخطيطي لدائرة ومستقيم مماس لها، دون قيم محسوبة.",
+        "altTextEn": "Schematic circle and tangent line, without computed values.",
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 156,
+            "cy": 138,
+            "r": 65
+          },
+          {
+            "id": "tangent",
+            "type": "segment",
+            "x1": 221,
+            "y1": 40,
+            "x2": 221,
+            "y2": 236,
+            "label": "l"
+          },
+          {
+            "id": "centre",
+            "type": "point",
+            "x": 156,
+            "y": 138,
+            "label": "O"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v125-grade-12-no-real-circle",
+      "answer": "14",
+      "visualClassification": "text_sufficient",
+      "reason": "Completing the square is self-contained."
+    },
+    {
+      "draftKey": "growth-v125-grade-12-circle-intercepts",
+      "answer": "(0,-1)",
+      "visualClassification": "visual_helpful",
+      "reason": "Schematic chord; no computed midpoint.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرة تقطع المحور الرأسي في نقطتين، دون تحديد إحداثيات التقاطع.",
+        "altTextEn": "Circle intersecting the vertical axis twice, without computed intersection coordinates.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 145,
+            "originY": 180,
+            "xLength": 185,
+            "yLength": 150
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 190,
+            "cy": 145,
+            "r": 75
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v125-grade-12-diameter-opposite",
+      "answer": "(7,-3)",
+      "visualClassification": "visual_helpful",
+      "reason": "Schematic diameter concept, no solved opposite coordinates.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "رسم تخطيطي لدائرة ونقطة على المحيط، دون تحديد النقطة المقابلة.",
+        "altTextEn": "Schematic circle and a point on its circumference, without locating the opposite point.",
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 126,
+            "y": 58,
+            "label": "A"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v125-grade-12-homothety",
+      "answer": "36",
+      "visualClassification": "visual_helpful",
+      "reason": "Concept of uniform dilation, no numeric scale output.",
+      "editorialProposal": "Prepare a dilation about the origin, not concentric circles at the original centre; avoid revealing the new radius."
+    },
+    {
+      "draftKey": "growth-v125-grade-12-tangent-axis-centre",
+      "answer": "(x+4)^2+(y-4)^2=16",
+      "visualClassification": "visual_helpful",
+      "reason": "Schematic quadrant II circle touching axes; no centre coordinate.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرة في الربع الثاني تمس المحورين، دون إحداثيات محسوبة.",
+        "altTextEn": "A circle in quadrant II tangent to both axes, without computed coordinates.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 195,
+            "originY": 205,
+            "xLength": 125,
+            "yLength": 180
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 130,
+            "cy": 140,
+            "r": 65
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v125-grade-12-outer-distance",
+      "answer": "9",
+      "visualClassification": "visual_helpful",
+      "reason": "External point and circle without the farthest-point marker.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرة ونقطة خارجها على يمينها، دون تحديد المسافة القصوى.",
+        "altTextEn": "A circle with an external point to its right, without marking the greatest distance.",
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 125,
+            "cy": 130,
+            "r": 60
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 245,
+            "y": 130,
+            "label": "P"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v125-grade-12-family-common-axis",
+      "answer": "2x+y=10",
+      "visualClassification": "visual_helpful",
+      "reason": "Two overlapping circles; no radical axis or solved intersection labels.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرتان متقاطعتان في نقطتين دون رسم المستقيم المطلوب.",
+        "altTextEn": "Two intersecting circles without the requested line.",
+        "objects": [
+          {
+            "id": "circle-a",
+            "type": "circle",
+            "cx": 140,
+            "cy": 135,
+            "r": 90
+          },
+          {
+            "id": "circle-b",
+            "type": "circle",
+            "cx": 176,
+            "cy": 117,
+            "r": 56.92099788303083
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested",
+      "editorialProposal": "Show both intersection points satisfy both circle equations, not only the derived line."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-unit-parameter",
+      "answer": "-3/5",
+      "visualClassification": "visual_helpful",
+      "reason": "Circle and given anchor; line omitted to avoid revealing unknown coordinate.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرة وحدة ومحوران والنقطة المعطاة على الطرف الأيسر.",
+        "altTextEn": "Unit circle, coordinate axes, and the supplied leftmost point.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 180,
+            "originY": 130,
+            "xLength": 125,
+            "yLength": 115
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          },
+          {
+            "id": "anchor",
+            "type": "point",
+            "x": 90,
+            "y": 130,
+            "label": "(-1,0)"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested",
+      "editorialProposal": "Define c=cos(t) explicitly, and reject c=-1 because it is the given intersection."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-orthogonal-mix",
+      "answer": "5",
+      "visualClassification": "text_sufficient",
+      "reason": "Algebraic maximum.",
+      "editorialProposal": "Explicitly derive |3c+4s|≤5 from the sum of squares, then show equality at c=3/5,s=4/5."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-csc-minus-cot",
+      "answer": "4",
+      "visualClassification": "text_sufficient",
+      "reason": "Conjugate identity."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-symmetric-phases",
+      "answer": "3/5",
+      "visualClassification": "text_sufficient",
+      "reason": "Addition identity."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-forbidden-cancellation",
+      "answer": "2\\pi",
+      "visualClassification": "text_sufficient",
+      "reason": "Domain check.",
+      "editorialProposal": "Replace CommonError with AR: اختزال العامل دون التحقق من أن المقام الأصلي لا يساوي صفراً. EN: Cancelling a factor without checking that the original denominator is nonzero."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-solution-count",
+      "answer": "2",
+      "visualClassification": "visual_helpful",
+      "reason": "Generic unit circle, no actual solutions marked.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "دائرة وحدة مع محورين، دون تحديد نقاط الحل.",
+        "altTextEn": "Unit circle with coordinate axes and no marked solutions.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 180,
+            "originY": 130,
+            "xLength": 125,
+            "yLength": 115
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested",
+      "editorialProposal": "Explain that a sine value strictly between 0 and 1 occurs once in each of quadrants I and II in the given interval."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-double-angle-pair",
+      "answer": "(7/25,-24/25)",
+      "visualClassification": "text_sufficient",
+      "reason": "Double-angle identity."
+    },
+    {
+      "draftKey": "growth-v126-grade-12-half-angle-sign",
+      "answer": "-3/5",
+      "visualClassification": "visual_helpful",
+      "reason": "Quadrant reference, no computed cosine.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "محوران ودائرة وحدة لتحديد ربع نصف الزاوية.",
+        "altTextEn": "Axes and a unit circle for locating the half-angle quadrant.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 180,
+            "originY": 130,
+            "xLength": 125,
+            "yLength": 115
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v126-grade-12-normalised-slope",
+      "answer": "-3/5",
+      "visualClassification": "text_sufficient",
+      "reason": "Algebraic normalization."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-orthogonal-sums",
+      "answer": "9/4",
+      "visualClassification": "text_sufficient",
+      "reason": "Dot-product expansion.",
+      "editorialProposal": "Explain that the coordinate verification chooses an orthonormal basis aligned to u and v."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-balanced-unit-vectors",
+      "answer": "-1/2",
+      "visualClassification": "visual_helpful",
+      "reason": "Generic vector chain could leak angle if equal lengths drawn; solution-only schematic proposed.",
+      "editorialProposal": "Use a triangle chain only after answering, or omit until a non-spoiling schematic is approved."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-mirror-law",
+      "answer": "(-1,-3)",
+      "visualClassification": "visual_helpful",
+      "reason": "Given reflection axis and vector; no reflected arrow.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "محوران ومستقيم انعكاس ومتجه معطى، دون المتجه الناتج.",
+        "altTextEn": "Axes, the reflection line, and the given vector without the reflected vector.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 180,
+            "originY": 130,
+            "xLength": 125,
+            "yLength": 115
+          },
+          {
+            "id": "mirror",
+            "type": "segment",
+            "x1": 80,
+            "y1": 30,
+            "x2": 280,
+            "y2": 230
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 180,
+            "y1": 130,
+            "x2": 252,
+            "y2": 106,
+            "label": "v"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested",
+      "editorialProposal": "Use an arrow from the origin; axis has normal (1,1)."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-discrete-angle",
+      "answer": "0",
+      "visualClassification": "visual_helpful",
+      "reason": "Plot supplied vertices without right-angle marker.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "النقاط المعطاة A وB وC على محاور إحداثية دون ترميز نوع الزاوية.",
+        "altTextEn": "The given points A, B and C on coordinate axes without an angle-type marker.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 60,
+            "originY": 210,
+            "xLength": 245,
+            "yLength": 175
+          },
+          {
+            "id": "BA",
+            "type": "segment",
+            "x1": 150,
+            "y1": 120,
+            "x2": 120,
+            "y2": 180
+          },
+          {
+            "id": "BC",
+            "type": "segment",
+            "x1": 150,
+            "y1": 120,
+            "x2": 210,
+            "y2": 150
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 120,
+            "y": 180,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 150,
+            "y": 120,
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "x": 210,
+            "y": 150,
+            "label": "C"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v127-grade-12-symmetry-cross-terms",
+      "answer": "9",
+      "visualClassification": "visual_helpful",
+      "reason": "Generic reflection across horizontal axis with symbolic points.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "متجهان متناظران بالنسبة للمحور الأفقي دون إحداثيات عددية.",
+        "altTextEn": "Two vectors reflected across the horizontal axis, with no numerical coordinates.",
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 140,
+            "originY": 130,
+            "xLength": 170,
+            "yLength": 115
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 80,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 180,
+            "label": "v"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    },
+    {
+      "draftKey": "growth-v127-grade-12-angle-threshold",
+      "answer": "3",
+      "visualClassification": "text_sufficient",
+      "reason": "Sign condition."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-dot-gram",
+      "answer": "5",
+      "visualClassification": "text_sufficient",
+      "reason": "Dot-product expansion."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-perp-plane",
+      "answer": "1/2",
+      "visualClassification": "visual_helpful",
+      "reason": "3D diagram needs separate coordinate projection design; not present in the v1 2D primitive set.",
+      "editorialProposal": "Verify both dot products, not just the second."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-origin-moment",
+      "answer": "6",
+      "visualClassification": "visual_helpful",
+      "reason": "Midpoint schematic without computed dot product.",
+      "proposedScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "altTextAr": "نقطتان A وB ومنتصف القطعة M مع الأصل O، دون قيم عددية.",
+        "altTextEn": "Points A and B, their midpoint M, and origin O without numerical values.",
+        "objects": [
+          {
+            "id": "O",
+            "type": "point",
+            "x": 100,
+            "y": 210,
+            "label": "O"
+          },
+          {
+            "id": "OA",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 100,
+            "y2": 70
+          },
+          {
+            "id": "OB",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 290,
+            "y2": 150
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "x1": 100,
+            "y1": 70,
+            "x2": 290,
+            "y2": 150
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 100,
+            "y": 70,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 290,
+            "y": 150,
+            "label": "B"
+          },
+          {
+            "id": "M",
+            "type": "point",
+            "x": 195,
+            "y": 110,
+            "label": "M"
+          }
+        ]
+      },
+      "sceneStatus": "offline_not_renderer_tested"
+    }
+  ],
+  "ownerReportedNumberLine": {
+    "status": "SOURCE_ID_UNVERIFIED_RENDERER_UNVERIFIED_NOT_IMPORTABLE",
+    "originalKey": "x <= 4",
+    "prompt": {
+      "Ar": "ما المتباينة التي يمثلها خط الأعداد الآتي؟",
+      "En": "Which inequality is represented by the following number line?"
+    },
+    "proposedScene": {
+      "schemaVersion": 1,
+      "viewport": {
+        "width": 360,
+        "height": 260
+      },
+      "altTextAr": "خط أعداد عليه نقطة مغلقة عند 4 وشعاع يتجه إلى اليسار.",
+      "altTextEn": "Number line with a closed point at 4 and a ray pointing left.",
+      "objects": [
+        {
+          "id": "axis",
+          "type": "segment",
+          "x1": 30,
+          "y1": 130,
+          "x2": 330,
+          "y2": 130
+        },
+        {
+          "id": "tick0",
+          "type": "segment",
+          "x1": 60,
+          "y1": 124,
+          "x2": 60,
+          "y2": 136,
+          "label": "0"
+        },
+        {
+          "id": "tick1",
+          "type": "segment",
+          "x1": 100,
+          "y1": 124,
+          "x2": 100,
+          "y2": 136,
+          "label": "1"
+        },
+        {
+          "id": "tick2",
+          "type": "segment",
+          "x1": 140,
+          "y1": 124,
+          "x2": 140,
+          "y2": 136,
+          "label": "2"
+        },
+        {
+          "id": "tick3",
+          "type": "segment",
+          "x1": 180,
+          "y1": 124,
+          "x2": 180,
+          "y2": 136,
+          "label": "3"
+        },
+        {
+          "id": "tick4",
+          "type": "segment",
+          "x1": 220,
+          "y1": 124,
+          "x2": 220,
+          "y2": 136,
+          "label": "4"
+        },
+        {
+          "id": "tick5",
+          "type": "segment",
+          "x1": 260,
+          "y1": 124,
+          "x2": 260,
+          "y2": 136,
+          "label": "5"
+        },
+        {
+          "id": "tick6",
+          "type": "segment",
+          "x1": 300,
+          "y1": 124,
+          "x2": 300,
+          "y2": 136,
+          "label": "6"
+        },
+        {
+          "id": "left-ray",
+          "type": "ray",
+          "x1": 220,
+          "y1": 130,
+          "x2": 35,
+          "y2": 130
+        },
+        {
+          "id": "closed",
+          "type": "point",
+          "x": 220,
+          "y": 130,
+          "label": "4"
+        }
+      ]
+    },
+    "hold": "Ray styling, tick label placement, closed point and horizontal orientation must be verified on all clients. Do not apply without identifying exact production source and checking existing scene."
+  },
+  "holds": [
+    "No cross-branch semantic deduplication or fresh database inspection in this pass",
+    "No actual web, Flutter, PDF or Word render tests",
+    "No production writes or import",
+    "Schematic illustrations must not reveal answer; do not treat a scene as approved before review",
+    "Scene JSON is a separate offline review companion, not an existing import payload."
+  ],
+  "structuralCheck": {
+    "method": "JS mirror of applicable primitive coordinate/id/type/positive-size checks; not .NET validator execution",
+    "passed": 15
+  }
+}
