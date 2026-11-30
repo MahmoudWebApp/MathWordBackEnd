@@ -1,5 +1,5 @@
 {
-  "status": "LIVE_RESCREEN_COMPLETE_ADJUDICATION_PENDING",
+  "status": "LIVE_RESCREEN_AND_FLAGGED_PAIR_REVIEW_COMPLETE_IMPORT_HOLD",
   "sourceHead": "11e36892a3edb2e915e637dc46cfb1327dbea6c6",
   "summary": {
     "liveRows": 1617,
@@ -100,7 +100,9 @@
           "question": {
             "Ar": "ما القيمة الدقيقة لجيب الزاوية 0°؟",
             "En": "Find the exact sine of angle 0°."
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live problem gives a specific standard angle with sine 0; G53 gives two legs, requires identifying the larger acute angle and calculating irrational hypotenuse; sine 3/sqrt(13), square 9/13, differs from all listed standard-angle values. Different required reasoning and result."
         },
         {
           "id": 286,
@@ -114,7 +116,9 @@
           "question": {
             "Ar": "ما القيمة الدقيقة لجيب الزاوية 30°؟",
             "En": "Find the exact sine of angle 30°."
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live problem gives a specific standard angle with sine 1/2; G53 gives two legs, requires identifying the larger acute angle and calculating irrational hypotenuse; sine 3/sqrt(13), square 9/13, differs from all listed standard-angle values. Different required reasoning and result."
         },
         {
           "id": 298,
@@ -128,7 +132,9 @@
           "question": {
             "Ar": "ما القيمة الدقيقة لجيب الزاوية 45°؟",
             "En": "Find the exact sine of angle 45°."
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live problem gives a specific standard angle with sine sqrt(2)/2; G53 gives two legs, requires identifying the larger acute angle and calculating irrational hypotenuse; sine 3/sqrt(13), square 9/13, differs from all listed standard-angle values. Different required reasoning and result."
         },
         {
           "id": 310,
@@ -142,7 +148,9 @@
           "question": {
             "Ar": "ما القيمة الدقيقة لجيب الزاوية 60°؟",
             "En": "Find the exact sine of angle 60°."
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live problem gives a specific standard angle with sine sqrt(3)/2; G53 gives two legs, requires identifying the larger acute angle and calculating irrational hypotenuse; sine 3/sqrt(13), square 9/13, differs from all listed standard-angle values. Different required reasoning and result."
         },
         {
           "id": 322,
@@ -156,7 +164,9 @@
           "question": {
             "Ar": "ما القيمة الدقيقة لجيب الزاوية 90°؟",
             "En": "Find the exact sine of angle 90°."
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live problem gives a specific standard angle with sine 1; G53 gives two legs, requires identifying the larger acute angle and calculating irrational hypotenuse; sine 3/sqrt(13), square 9/13, differs from all listed standard-angle values. Different required reasoning and result."
         }
       ]
     },
@@ -185,6 +195,12 @@
   ],
   "method": "Bilingual normalized exact, number-masked template, trigram Dice >=0.5. Not universal semantic proof.",
   "holds": [
-    "Manual adjudication and separate internal/addition rescreen pending. No production writes."
-  ]
+    "Separate addition and internal rescreen, mapping and allocation synchronization, and visual rendering remain. No production writes."
+  ],
+  "adjudication": {
+    "reviewed": 5,
+    "distinctTargets": 5,
+    "relatedPractice": 0,
+    "confirmedEquivalences": 0
+  }
 }
