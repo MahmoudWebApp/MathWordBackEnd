@@ -1,0 +1,1053 @@
+{
+  "status": "OFFLINE_VECTOR_SOLIDS_ANGLE_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 5,
+    "optionsRead": 20,
+    "uniqueCorrectOptionVerified": 5,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Ellipse outlines are polygon/segment approximations, not true ellipse primitives. Actual visibility and smoothness require visual review. 2407 reference line and projection are collinear. 2521 labels need actual position verification. No numeric unknown answer shown."
+  ],
+  "rows": [
+    {
+      "problemId": 2407,
+      "sourceGuard": "e7d1a8977e21daebe7a74a2a4231c727",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9617,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9618,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 9619,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 9620,
+          "order": 4,
+          "value": "18"
+        }
+      ],
+      "correctOptionId": 9619,
+      "correctValue": "12",
+      "originalStems": {
+        "Ar": "متجه معياره 13. طول إسقاطه العمودي على مستقيم يساوي 5. ما معيار المركبة العمودية على المستقيم؟",
+        "En": "A vector has norm 13 and the length of its orthogonal projection onto a line is 5. What is the norm of its component perpendicular to the line?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 320,
+            "height": 310
+          },
+          "objects": [
+            {
+              "id": "vector",
+              "type": "vector",
+              "x1": 65,
+              "y1": 260,
+              "x2": 145,
+              "y2": 68
+            },
+            {
+              "id": "reference",
+              "type": "segment",
+              "x1": 25,
+              "y1": 260,
+              "x2": 280,
+              "y2": 260
+            },
+            {
+              "id": "projection",
+              "type": "segment",
+              "x1": 65,
+              "y1": 260,
+              "x2": 145,
+              "y2": 260
+            },
+            {
+              "id": "component",
+              "type": "segment",
+              "x1": 145,
+              "y1": 68,
+              "x2": 145,
+              "y2": 260
+            },
+            {
+              "id": "right-angle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 131,
+                  "y": 260
+                },
+                {
+                  "x": 131,
+                  "y": 246
+                },
+                {
+                  "x": 145,
+                  "y": 246
+                },
+                {
+                  "x": 145,
+                  "y": 260
+                }
+              ]
+            },
+            {
+              "id": "norm",
+              "type": "segment",
+              "x1": 61,
+              "y1": 152,
+              "x2": 61.25,
+              "y2": 152,
+              "label": "13"
+            },
+            {
+              "id": "known",
+              "type": "segment",
+              "x1": 88,
+              "y1": 284,
+              "x2": 88.25,
+              "y2": 284,
+              "label": "5"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 155,
+              "y1": 168,
+              "x2": 155.25,
+              "y2": 168,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "متجه طوله 13 وإسقاطه على مستقيم طوله 5، والمركبة العمودية مجهولة.",
+          "altTextEn": "Vector of length 13, projection on a line of length 5, and unknown perpendicular component."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2420,
+      "sourceGuard": "538bded57dfecfc39bb683df7b5c1953",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9669,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9670,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 9671,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9672,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 9671,
+      "correctValue": "5",
+      "originalStems": {
+        "Ar": "شكل مغلق مكوّن من خمسة أضلاع مستقيمة، تلتقي الأضلاع عند زواياه فقط. كم رأساً له؟",
+        "En": "A closed simple shape has five straight sides meeting only at its corners. How many vertices does it have?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 320,
+            "height": 240
+          },
+          "objects": [
+            {
+              "id": "shape",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 160,
+                  "y": 30
+                },
+                {
+                  "x": 265,
+                  "y": 110
+                },
+                {
+                  "x": 225,
+                  "y": 205
+                },
+                {
+                  "x": 95,
+                  "y": 205
+                },
+                {
+                  "x": 55,
+                  "y": 110
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مضلع مغلق بسيط ذو أضلاع مستقيمة، دون ترقيم الرؤوس.",
+          "altTextEn": "Simple closed polygon with straight sides and no numbered vertices."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2461,
+      "sourceGuard": "e36a6c6f502af6169d83fd75dc557220",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9833,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 9834,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 9835,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9836,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 9835,
+      "correctValue": "3",
+      "originalStems": {
+        "Ar": "لدينا أسطوانة مغلقة ومخروط ذو قاعدة مستوية. كم وجهاً دائرياً مستوياً لهما معاً؟",
+        "En": "A closed cylinder and a cone with a flat base are given. How many flat circular faces do they have altogether?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 350,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "cylinder-top",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 145,
+                  "y": 70
+                },
+                {
+                  "x": 143.87175604818208,
+                  "y": 73.11529307538841
+                },
+                {
+                  "x": 140.54359905560887,
+                  "y": 76.07437234764582
+                },
+                {
+                  "x": 135.18241671106134,
+                  "y": 78.72885722602227
+                },
+                {
+                  "x": 128.057041083643,
+                  "y": 80.94564075455241
+                },
+                {
+                  "x": 119.52476826029012,
+                  "y": 82.61356415063386
+                },
+                {
+                  "x": 110.01344202803415,
+                  "y": 83.64899077054554
+                },
+                {
+                  "x": 100,
+                  "y": 84
+                },
+                {
+                  "x": 89.98655797196585,
+                  "y": 83.64899077054554
+                },
+                {
+                  "x": 80.47523173970988,
+                  "y": 82.61356415063386
+                },
+                {
+                  "x": 71.94295891635699,
+                  "y": 80.94564075455241
+                },
+                {
+                  "x": 64.81758328893866,
+                  "y": 78.72885722602227
+                },
+                {
+                  "x": 59.45640094439114,
+                  "y": 76.07437234764582
+                },
+                {
+                  "x": 56.12824395181793,
+                  "y": 73.1152930753884
+                },
+                {
+                  "x": 55,
+                  "y": 70
+                },
+                {
+                  "x": 56.12824395181793,
+                  "y": 66.8847069246116
+                },
+                {
+                  "x": 59.45640094439114,
+                  "y": 63.92562765235419
+                },
+                {
+                  "x": 64.81758328893866,
+                  "y": 61.27114277397773
+                },
+                {
+                  "x": 71.94295891635699,
+                  "y": 59.054359245447586
+                },
+                {
+                  "x": 80.47523173970987,
+                  "y": 57.38643584936614
+                },
+                {
+                  "x": 89.98655797196585,
+                  "y": 56.35100922945447
+                },
+                {
+                  "x": 99.99999999999999,
+                  "y": 56
+                },
+                {
+                  "x": 110.0134420280341,
+                  "y": 56.35100922945446
+                },
+                {
+                  "x": 119.5247682602901,
+                  "y": 57.38643584936613
+                },
+                {
+                  "x": 128.057041083643,
+                  "y": 59.054359245447586
+                },
+                {
+                  "x": 135.18241671106134,
+                  "y": 61.27114277397773
+                },
+                {
+                  "x": 140.54359905560887,
+                  "y": 63.925627652354194
+                },
+                {
+                  "x": 143.87175604818205,
+                  "y": 66.88470692461159
+                }
+              ]
+            },
+            {
+              "id": "cylinder-left",
+              "type": "segment",
+              "x1": 55,
+              "y1": 70,
+              "x2": 55,
+              "y2": 205
+            },
+            {
+              "id": "cylinder-right",
+              "type": "segment",
+              "x1": 145,
+              "y1": 70,
+              "x2": 145,
+              "y2": 205
+            },
+            {
+              "id": "cylinder-front-0",
+              "type": "segment",
+              "x1": 145,
+              "y1": 205,
+              "x2": 143.87175604818208,
+              "y2": 208.1152930753884
+            },
+            {
+              "id": "cylinder-front-1",
+              "type": "segment",
+              "x1": 143.87175604818208,
+              "y1": 208.1152930753884,
+              "x2": 140.54359905560887,
+              "y2": 211.0743723476458
+            },
+            {
+              "id": "cylinder-front-2",
+              "type": "segment",
+              "x1": 140.54359905560887,
+              "y1": 211.0743723476458,
+              "x2": 135.18241671106134,
+              "y2": 213.72885722602226
+            },
+            {
+              "id": "cylinder-front-3",
+              "type": "segment",
+              "x1": 135.18241671106134,
+              "y1": 213.72885722602226,
+              "x2": 128.057041083643,
+              "y2": 215.94564075455241
+            },
+            {
+              "id": "cylinder-front-4",
+              "type": "segment",
+              "x1": 128.057041083643,
+              "y1": 215.94564075455241,
+              "x2": 119.52476826029012,
+              "y2": 217.61356415063386
+            },
+            {
+              "id": "cylinder-front-5",
+              "type": "segment",
+              "x1": 119.52476826029012,
+              "y1": 217.61356415063386,
+              "x2": 110.01344202803415,
+              "y2": 218.64899077054554
+            },
+            {
+              "id": "cylinder-front-6",
+              "type": "segment",
+              "x1": 110.01344202803415,
+              "y1": 218.64899077054554,
+              "x2": 100,
+              "y2": 219
+            },
+            {
+              "id": "cylinder-front-7",
+              "type": "segment",
+              "x1": 100,
+              "y1": 219,
+              "x2": 89.98655797196585,
+              "y2": 218.64899077054554
+            },
+            {
+              "id": "cylinder-front-8",
+              "type": "segment",
+              "x1": 89.98655797196585,
+              "y1": 218.64899077054554,
+              "x2": 80.47523173970988,
+              "y2": 217.61356415063386
+            },
+            {
+              "id": "cylinder-front-9",
+              "type": "segment",
+              "x1": 80.47523173970988,
+              "y1": 217.61356415063386,
+              "x2": 71.94295891635699,
+              "y2": 215.94564075455241
+            },
+            {
+              "id": "cylinder-front-10",
+              "type": "segment",
+              "x1": 71.94295891635699,
+              "y1": 215.94564075455241,
+              "x2": 64.81758328893866,
+              "y2": 213.72885722602228
+            },
+            {
+              "id": "cylinder-front-11",
+              "type": "segment",
+              "x1": 64.81758328893866,
+              "y1": 213.72885722602228,
+              "x2": 59.45640094439114,
+              "y2": 211.0743723476458
+            },
+            {
+              "id": "cylinder-front-12",
+              "type": "segment",
+              "x1": 59.45640094439114,
+              "y1": 211.0743723476458,
+              "x2": 56.12824395181793,
+              "y2": 208.1152930753884
+            },
+            {
+              "id": "cylinder-front-13",
+              "type": "segment",
+              "x1": 56.12824395181793,
+              "y1": 208.1152930753884,
+              "x2": 55,
+              "y2": 205
+            },
+            {
+              "id": "cylinder-hidden-0",
+              "type": "segment",
+              "x1": 55,
+              "y1": 205,
+              "x2": 55.56412197590896,
+              "y2": 203.4423534623058
+            },
+            {
+              "id": "cylinder-hidden-1",
+              "type": "segment",
+              "x1": 56.12824395181793,
+              "y1": 201.8847069246116,
+              "x2": 57.792322448104535,
+              "y2": 200.40516728848291
+            },
+            {
+              "id": "cylinder-hidden-2",
+              "type": "segment",
+              "x1": 59.45640094439114,
+              "y1": 198.9256276523542,
+              "x2": 62.1369921166649,
+              "y2": 197.59838521316595
+            },
+            {
+              "id": "cylinder-hidden-3",
+              "type": "segment",
+              "x1": 64.81758328893866,
+              "y1": 196.27114277397772,
+              "x2": 68.38027110264782,
+              "y2": 195.16275100971265
+            },
+            {
+              "id": "cylinder-hidden-4",
+              "type": "segment",
+              "x1": 71.94295891635699,
+              "y1": 194.05435924544759,
+              "x2": 76.20909532803343,
+              "y2": 193.22039754740686
+            },
+            {
+              "id": "cylinder-hidden-5",
+              "type": "segment",
+              "x1": 80.47523173970987,
+              "y1": 192.38643584936614,
+              "x2": 85.23089485583786,
+              "y2": 191.8687225394103
+            },
+            {
+              "id": "cylinder-hidden-6",
+              "type": "segment",
+              "x1": 89.98655797196585,
+              "y1": 191.35100922945446,
+              "x2": 94.99327898598293,
+              "y2": 191.17550461472723
+            },
+            {
+              "id": "cylinder-hidden-7",
+              "type": "segment",
+              "x1": 99.99999999999999,
+              "y1": 191,
+              "x2": 105.00672101401705,
+              "y2": 191.17550461472723
+            },
+            {
+              "id": "cylinder-hidden-8",
+              "type": "segment",
+              "x1": 110.0134420280341,
+              "y1": 191.35100922945446,
+              "x2": 114.7691051441621,
+              "y2": 191.8687225394103
+            },
+            {
+              "id": "cylinder-hidden-9",
+              "type": "segment",
+              "x1": 119.5247682602901,
+              "y1": 192.38643584936614,
+              "x2": 123.79090467196656,
+              "y2": 193.22039754740686
+            },
+            {
+              "id": "cylinder-hidden-10",
+              "type": "segment",
+              "x1": 128.057041083643,
+              "y1": 194.05435924544759,
+              "x2": 131.61972889735216,
+              "y2": 195.16275100971265
+            },
+            {
+              "id": "cylinder-hidden-11",
+              "type": "segment",
+              "x1": 135.18241671106134,
+              "y1": 196.27114277397772,
+              "x2": 137.86300788333511,
+              "y2": 197.59838521316595
+            },
+            {
+              "id": "cylinder-hidden-12",
+              "type": "segment",
+              "x1": 140.54359905560887,
+              "y1": 198.9256276523542,
+              "x2": 142.20767755189547,
+              "y2": 200.40516728848291
+            },
+            {
+              "id": "cylinder-hidden-13",
+              "type": "segment",
+              "x1": 143.87175604818205,
+              "y1": 201.8847069246116,
+              "x2": 144.43587802409104,
+              "y2": 203.4423534623058
+            },
+            {
+              "id": "cone-left",
+              "type": "segment",
+              "x1": 250,
+              "y1": 48,
+              "x2": 205,
+              "y2": 205
+            },
+            {
+              "id": "cone-right",
+              "type": "segment",
+              "x1": 250,
+              "y1": 48,
+              "x2": 295,
+              "y2": 205
+            },
+            {
+              "id": "cone-front-0",
+              "type": "segment",
+              "x1": 295,
+              "y1": 205,
+              "x2": 293.8717560481821,
+              "y2": 208.1152930753884
+            },
+            {
+              "id": "cone-front-1",
+              "type": "segment",
+              "x1": 293.8717560481821,
+              "y1": 208.1152930753884,
+              "x2": 290.54359905560887,
+              "y2": 211.0743723476458
+            },
+            {
+              "id": "cone-front-2",
+              "type": "segment",
+              "x1": 290.54359905560887,
+              "y1": 211.0743723476458,
+              "x2": 285.18241671106136,
+              "y2": 213.72885722602226
+            },
+            {
+              "id": "cone-front-3",
+              "type": "segment",
+              "x1": 285.18241671106136,
+              "y1": 213.72885722602226,
+              "x2": 278.057041083643,
+              "y2": 215.94564075455241
+            },
+            {
+              "id": "cone-front-4",
+              "type": "segment",
+              "x1": 278.057041083643,
+              "y1": 215.94564075455241,
+              "x2": 269.5247682602901,
+              "y2": 217.61356415063386
+            },
+            {
+              "id": "cone-front-5",
+              "type": "segment",
+              "x1": 269.5247682602901,
+              "y1": 217.61356415063386,
+              "x2": 260.01344202803415,
+              "y2": 218.64899077054554
+            },
+            {
+              "id": "cone-front-6",
+              "type": "segment",
+              "x1": 260.01344202803415,
+              "y1": 218.64899077054554,
+              "x2": 250,
+              "y2": 219
+            },
+            {
+              "id": "cone-front-7",
+              "type": "segment",
+              "x1": 250,
+              "y1": 219,
+              "x2": 239.98655797196585,
+              "y2": 218.64899077054554
+            },
+            {
+              "id": "cone-front-8",
+              "type": "segment",
+              "x1": 239.98655797196585,
+              "y1": 218.64899077054554,
+              "x2": 230.4752317397099,
+              "y2": 217.61356415063386
+            },
+            {
+              "id": "cone-front-9",
+              "type": "segment",
+              "x1": 230.4752317397099,
+              "y1": 217.61356415063386,
+              "x2": 221.942958916357,
+              "y2": 215.94564075455241
+            },
+            {
+              "id": "cone-front-10",
+              "type": "segment",
+              "x1": 221.942958916357,
+              "y1": 215.94564075455241,
+              "x2": 214.81758328893866,
+              "y2": 213.72885722602228
+            },
+            {
+              "id": "cone-front-11",
+              "type": "segment",
+              "x1": 214.81758328893866,
+              "y1": 213.72885722602228,
+              "x2": 209.45640094439113,
+              "y2": 211.0743723476458
+            },
+            {
+              "id": "cone-front-12",
+              "type": "segment",
+              "x1": 209.45640094439113,
+              "y1": 211.0743723476458,
+              "x2": 206.12824395181792,
+              "y2": 208.1152930753884
+            },
+            {
+              "id": "cone-front-13",
+              "type": "segment",
+              "x1": 206.12824395181792,
+              "y1": 208.1152930753884,
+              "x2": 205,
+              "y2": 205
+            },
+            {
+              "id": "cone-hidden-0",
+              "type": "segment",
+              "x1": 205,
+              "y1": 205,
+              "x2": 205.56412197590896,
+              "y2": 203.4423534623058
+            },
+            {
+              "id": "cone-hidden-1",
+              "type": "segment",
+              "x1": 206.12824395181792,
+              "y1": 201.8847069246116,
+              "x2": 207.79232244810453,
+              "y2": 200.40516728848291
+            },
+            {
+              "id": "cone-hidden-2",
+              "type": "segment",
+              "x1": 209.45640094439113,
+              "y1": 198.9256276523542,
+              "x2": 212.13699211666489,
+              "y2": 197.59838521316595
+            },
+            {
+              "id": "cone-hidden-3",
+              "type": "segment",
+              "x1": 214.81758328893866,
+              "y1": 196.27114277397772,
+              "x2": 218.38027110264784,
+              "y2": 195.16275100971265
+            },
+            {
+              "id": "cone-hidden-4",
+              "type": "segment",
+              "x1": 221.942958916357,
+              "y1": 194.05435924544759,
+              "x2": 226.2090953280334,
+              "y2": 193.22039754740686
+            },
+            {
+              "id": "cone-hidden-5",
+              "type": "segment",
+              "x1": 230.47523173970987,
+              "y1": 192.38643584936614,
+              "x2": 235.23089485583785,
+              "y2": 191.8687225394103
+            },
+            {
+              "id": "cone-hidden-6",
+              "type": "segment",
+              "x1": 239.98655797196585,
+              "y1": 191.35100922945446,
+              "x2": 244.99327898598293,
+              "y2": 191.17550461472723
+            },
+            {
+              "id": "cone-hidden-7",
+              "type": "segment",
+              "x1": 250,
+              "y1": 191,
+              "x2": 255.00672101401705,
+              "y2": 191.17550461472723
+            },
+            {
+              "id": "cone-hidden-8",
+              "type": "segment",
+              "x1": 260.0134420280341,
+              "y1": 191.35100922945446,
+              "x2": 264.7691051441621,
+              "y2": 191.8687225394103
+            },
+            {
+              "id": "cone-hidden-9",
+              "type": "segment",
+              "x1": 269.5247682602901,
+              "y1": 192.38643584936614,
+              "x2": 273.7909046719666,
+              "y2": 193.22039754740686
+            },
+            {
+              "id": "cone-hidden-10",
+              "type": "segment",
+              "x1": 278.057041083643,
+              "y1": 194.05435924544759,
+              "x2": 281.61972889735216,
+              "y2": 195.16275100971265
+            },
+            {
+              "id": "cone-hidden-11",
+              "type": "segment",
+              "x1": 285.18241671106136,
+              "y1": 196.27114277397772,
+              "x2": 287.8630078833351,
+              "y2": 197.59838521316595
+            },
+            {
+              "id": "cone-hidden-12",
+              "type": "segment",
+              "x1": 290.54359905560887,
+              "y1": 198.9256276523542,
+              "x2": 292.2076775518955,
+              "y2": 200.40516728848291
+            },
+            {
+              "id": "cone-hidden-13",
+              "type": "segment",
+              "x1": 293.8717560481821,
+              "y1": 201.8847069246116,
+              "x2": 294.43587802409104,
+              "y2": 203.4423534623058
+            }
+          ],
+          "altTextAr": "أسطوانة مغلقة ومخروط بقاعدة مستوية، بمنظور يظهر الحدود المرئية والمتقطعة للحواف المخفية.",
+          "altTextEn": "Closed cylinder and flat-base cone in perspective, with dashed hidden rims."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2521,
+      "sourceGuard": "d399a82206fdb38ed21cbc8d4c2ee250",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 10073,
+          "order": 1,
+          "value": "120"
+        },
+        {
+          "correct": false,
+          "id": 10074,
+          "order": 2,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 10075,
+          "order": 3,
+          "value": "90"
+        },
+        {
+          "correct": false,
+          "id": 10076,
+          "order": 4,
+          "value": "180"
+        }
+      ],
+      "correctOptionId": 10073,
+      "correctValue": "120",
+      "originalStems": {
+        "Ar": "يتقاطع مستقيمان. إحدى الزوايا ضعف الزاوية المجاورة لها. ما قياس الزاوية المقابلة بالرأس للزاوية الأكبر بالدرجات؟",
+        "En": "Two lines intersect. One angle is twice its adjacent angle. What is the vertically opposite angle to the larger angle, in degrees?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 340,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "line-a",
+              "type": "segment",
+              "x1": 35,
+              "y1": 125,
+              "x2": 305,
+              "y2": 125
+            },
+            {
+              "id": "line-b",
+              "type": "segment",
+              "x1": 115,
+              "y1": 220,
+              "x2": 225,
+              "y2": 30
+            },
+            {
+              "id": "small",
+              "type": "segment",
+              "x1": 195,
+              "y1": 105,
+              "x2": 195.25,
+              "y2": 105,
+              "label": "x°"
+            },
+            {
+              "id": "large",
+              "type": "segment",
+              "x1": 95,
+              "y1": 82,
+              "x2": 95.25,
+              "y2": 82,
+              "label": "2x°"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 210,
+              "y1": 175,
+              "x2": 210.25,
+              "y2": 175,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "مستقيمان متقاطعان، زاويتان متجاورتان معلّمتان x و2x بالدرجات، والزاوية المقابلة للثانية مجهولة.",
+          "altTextEn": "Intersecting lines with adjacent angles x and 2x in degrees, and the angle opposite 2x unknown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2523,
+      "sourceGuard": "e268d72aab2bec1d5904197bfd6e767d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 10081,
+          "order": 1,
+          "value": "20"
+        },
+        {
+          "correct": true,
+          "id": 10082,
+          "order": 2,
+          "value": "100"
+        },
+        {
+          "correct": false,
+          "id": 10083,
+          "order": 3,
+          "value": "50"
+        },
+        {
+          "correct": false,
+          "id": 10084,
+          "order": 4,
+          "value": "200"
+        }
+      ],
+      "correctOptionId": 10082,
+      "correctValue": "100",
+      "originalStems": {
+        "Ar": "قطر مربع طوله $10\\sqrt2$. ما مساحة المربع؟",
+        "En": "A square has diagonal $10\\sqrt2$. What is its area?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 320,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 60,
+                  "y": 40
+                },
+                {
+                  "x": 250,
+                  "y": 40
+                },
+                {
+                  "x": 250,
+                  "y": 230
+                },
+                {
+                  "x": 60,
+                  "y": 230
+                }
+              ]
+            },
+            {
+              "id": "diagonal",
+              "type": "segment",
+              "x1": 60,
+              "y1": 230,
+              "x2": 250,
+              "y2": 40
+            },
+            {
+              "id": "diagonal-label",
+              "type": "segment",
+              "x1": 132,
+              "y1": 117,
+              "x2": 132.25,
+              "y2": 117,
+              "label": "10√2"
+            }
+          ],
+          "altTextAr": "مربع مرسوم مع قطر واحد طوله 10 جذر 2.",
+          "altTextEn": "Square with one diagonal labeled 10√2."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
