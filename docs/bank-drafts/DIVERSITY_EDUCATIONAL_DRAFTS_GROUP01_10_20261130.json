@@ -172,8 +172,8 @@
           "En": "$6\\times4=24$ and $6\\times7=42$; no larger common divisor exists."
         },
         "unit": {
-          "Ar": "بلا وحدة قياس",
-          "En": "Dimensionless"
+          "Ar": "حقيبة",
+          "En": "bag"
         },
         "commonError": {
           "Ar": "3 قاسم مشترك لكنه ليس الأكبر.",
@@ -212,7 +212,8 @@
         }
       ],
       "candidateChanges": [
-        "Changed counts from 18 and 30 (exact numbers of existing GCD item #257) to 24 and 42; still requires global semantic screening."
+        "Changed counts from 18 and 30 (exact numbers of existing GCD item #257) to 24 and 42; still requires global semantic screening.",
+        "Specify count unit bags rather than dimensionless."
       ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -297,11 +298,11 @@
           "distractorReason": null
         },
         {
-          "value": "9",
+          "value": "8.5",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "9 يعطي مجموعاً مفترضاً $27$ لا $24$.",
-            "En": "9 implies a total of 27 rather than 24."
+            "Ar": "حسب متوسط أصغر قيمة وأكبر قيمة فقط: $\\frac{4+13}{2}=8.5$، وأهمل القيمة الوسطى.",
+            "En": "Averages only the minimum and maximum: $\\frac{4+13}{2}=8.5$, ignoring the middle value."
           }
         },
         {
@@ -313,7 +314,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Replace non-diagnostic 9 with midrange 8.5; exact incorrect calculation in both languages."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -441,8 +444,8 @@
       },
       "lawLatex": "\\lim_{n\\to\\infty}\\frac{an+b}{cn+d}=\\frac{a}{c}\\quad(c\\ne0)",
       "idea": {
-        "Ar": "نقسم البسط والمقام على أكبر قوة مشتركة للمتغير.",
-        "En": "Divide numerator and denominator by the highest shared power of the variable."
+        "Ar": "نقسم البسط والمقام على أعلى قوة للمتغير في المقام، وهي هنا أيضاً أعلى قوة في البسط.",
+        "En": "Divide numerator and denominator by the highest power in the denominator, which is also the highest in the numerator here."
       },
       "hints": [
         {
@@ -461,8 +464,8 @@
             "En": "$a_n=\\frac{3+2/n}{1+4/n}$."
           },
           {
-            "Ar": "عند $n\\to\\infty$ تختفي الحدود التي تحتوي على $1/n$، فيبقى $3/1=3$.",
-            "En": "As $n\\to\\infty$, terms containing $1/n$ vanish, leaving $3/1=3$."
+            "Ar": "عند $n\\to\\infty$ تؤول الحدود التي تحتوي على $1/n$ إلى الصفر، وتؤول النسبة إلى $3/1=3$.",
+            "En": "As $n\\to\\infty$, the terms containing $1/n$ tend to zero, and the quotient tends to $3/1=3$."
           }
         ],
         "result": {
@@ -487,16 +490,16 @@
           "value": "0",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "0 ينتج من تجاهل الحد الخطي في البسط.",
-            "En": "0 ignores the leading numerator term."
+            "Ar": "أهمل الحد $3n$ فحسب نهاية $\\frac{2}{n+4}$، وهي صفر.",
+            "En": "Drops $3n$ and computes the limit of $\\frac{2}{n+4}$, which is zero."
           }
         },
         {
           "value": "2",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "2 هو الحد الثابت في البسط وليس معامل الحد الرئيسي.",
-            "En": "2 is the numerator constant, not its leading coefficient."
+            "Ar": "قرأ الحد الثابت 2 في البسط باعتباره الجواب، بدلاً من قسمة معاملي الحدين الرئيسيين.",
+            "En": "Reports the numerator constant 2 instead of dividing the leading coefficients."
           }
         },
         {
@@ -508,12 +511,14 @@
           "value": "4",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "4 هو الحد الثابت في المقام ولا يحدد النهاية.",
-            "En": "4 is the denominator constant, not the limit."
+            "Ar": "قرأ الحد الثابت 4 في المقام باعتباره الجواب، بدلاً من قسمة معاملي الحدين الرئيسيين.",
+            "En": "Reports the denominator constant 4 instead of dividing the leading coefficients."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Clarify limit language and explicitly derive zero distractor."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -539,7 +544,7 @@
         "Ar": "إذا كانت $f(x,y)=x^2y+3xy^2$، فما قيمة $\\frac{\\partial f}{\\partial y}$ عند $(2,1)$؟",
         "En": "For $f(x,y)=x^2y+3xy^2$, evaluate $\\frac{\\partial f}{\\partial y}$ at $(2,1)$."
       },
-      "lawLatex": "\\frac{\\partial}{\\partial y}(x^2y+3xy^2)=x^2+6xy",
+      "lawLatex": "\\frac{\\partial}{\\partial y}(A y^m)=mAy^{m-1}\\quad(A\\text{ independent of }y)",
       "idea": {
         "Ar": "نعامل $x$ كثابت عند الاشتقاق بالنسبة إلى $y$.",
         "En": "Treat $x$ as constant when differentiating with respect to $y$."
@@ -608,13 +613,14 @@
           "value": "28",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "28 ينتج من التعويض عن $y$ بالعدد 2 بدلاً من 1.",
-            "En": "28 results from substituting 2 for $y$ instead of 1."
+            "Ar": "$4+6\\times2\\times2=28$؛ عوّض عن $y$ بالعدد 2 بدلاً من 1.",
+            "En": "$4+6\\times2\\times2=28$: substitutes 2 for $y$ instead of 1."
           }
         }
       ],
       "candidateChanges": [
-        "Corrected fourth option from 20 to 28 per earlier superseding QA note."
+        "Corrected fourth option from 20 to 28 per earlier superseding QA note.",
+        "Use general derivative law instead of revealing intermediate expression; make wrong coordinate substitution explicit."
       ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -997,16 +1003,16 @@
           "value": "12%",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "12 هو مقدار الزيادة بوحدات نقدية وليس نسبة مئوية.",
-            "En": "12 is the monetary increase, not a percentage."
+            "Ar": "حسب الفرق 12 وحدة نقدية وألحق به علامة النسبة المئوية دون القسمة على السعر الأصلي.",
+            "En": "Computes the difference of 12 currency units and appends a percent sign without dividing by the original price."
           }
         },
         {
           "value": "13.04%",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "13.04% تقريب ناتج القسمة على السعر الجديد بدلاً من الأصلي.",
-            "En": "13.04% is the approximate result of dividing by the new price rather than the original."
+            "Ar": "$\\frac{12}{92}\\times100\\%\\approx13.04\\%$؛ استعمل السعر الجديد مقاماً.",
+            "En": "$\\frac{12}{92}\\times100\\%\\approx13.04\\%$: uses the new price as denominator."
           }
         },
         {
@@ -1023,12 +1029,334 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Make percent distractor calculations explicit; percent escaping/rendering remains an integration check."
+      ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     }
   ],
   "holds": [
     "Stage and category inherited from source examples; track and skill IDs still require verification. Internal educational schema is not a validated importer payload.",
     "No full global semantic duplicate comparison, Web/Flutter renderer validation or production changes. Existing questions remain untouched."
-  ]
+  ],
+  "independentContentQA": {
+    "status": "REVIEWED_CORRECTED_OFFLINE_IMPORT_HOLD",
+    "sourceHead": "887cfe4500009b7c00361e24b6830ae9ce77dac1",
+    "originalBlob": "6a7a0ad2a61f8542d2009a78f57a68c2532ca7eb",
+    "summary": {
+      "rowsReviewed": 10,
+      "optionsReviewed": 40,
+      "wrongReasonsReviewedBilingually": 30,
+      "rowsCorrected": 5,
+      "answerKeysChanged": 0
+    },
+    "entries": [
+      {
+        "group": 1,
+        "draftKey": "diversity-g01",
+        "derivation": "3a(2^2)=60 gives a=5",
+        "correctKey": "5",
+        "wrongOptionEvidence": [
+          {
+            "value": "10",
+            "derivation": "60/6",
+            "bilingual": true
+          },
+          {
+            "value": "15",
+            "derivation": "60/4",
+            "bilingual": true
+          },
+          {
+            "value": "20",
+            "derivation": "60/3",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 2,
+        "draftKey": "diversity-g02",
+        "derivation": "24=2^3*3, 42=2*3*7; gcd=6",
+        "correctKey": "6",
+        "wrongOptionEvidence": [
+          {
+            "value": "3",
+            "derivation": "common but smaller than 6",
+            "bilingual": true
+          },
+          {
+            "value": "12",
+            "derivation": "24/12=2; 42/12=3.5",
+            "bilingual": true
+          },
+          {
+            "value": "14",
+            "derivation": "42/14=3; 24/14 not integer",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Specify count unit bags rather than dimensionless."
+        ]
+      },
+      {
+        "group": 3,
+        "draftKey": "diversity-g03",
+        "derivation": "24/3=8; deviations -4,-1,5 sum to zero",
+        "correctKey": "8",
+        "wrongOptionEvidence": [
+          {
+            "value": "7",
+            "derivation": "median of 4,7,13",
+            "bilingual": true
+          },
+          {
+            "value": "8.5",
+            "derivation": "(4+13)/2",
+            "bilingual": true
+          },
+          {
+            "value": "24",
+            "derivation": "4+7+13",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Replace non-diagnostic 9 with midrange 8.5; exact incorrect calculation in both languages."
+        ]
+      },
+      {
+        "group": 4,
+        "draftKey": "diversity-g04",
+        "derivation": "positive multiples intersect first at 36",
+        "correctKey": "36",
+        "wrongOptionEvidence": [
+          {
+            "value": "6",
+            "derivation": "gcd(12,18)",
+            "bilingual": true
+          },
+          {
+            "value": "30",
+            "derivation": "12+18",
+            "bilingual": true
+          },
+          {
+            "value": "216",
+            "derivation": "12*18; common but not least",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 5,
+        "draftKey": "diversity-g05",
+        "derivation": "(3+2/n)/(1+4/n) tends to 3; difference -10/(n+4)",
+        "correctKey": "3",
+        "wrongOptionEvidence": [
+          {
+            "value": "0",
+            "derivation": "lim 2/(n+4)=0",
+            "bilingual": true
+          },
+          {
+            "value": "2",
+            "derivation": "numerator constant",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "denominator constant",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Clarify limit language and explicitly derive zero distractor."
+        ]
+      },
+      {
+        "group": 6,
+        "draftKey": "diversity-g06",
+        "derivation": "f_y=x^2+6xy; 4+12=16",
+        "correctKey": "16",
+        "wrongOptionEvidence": [
+          {
+            "value": "7",
+            "derivation": "f_x=2xy+3y^2=4+3",
+            "bilingual": true
+          },
+          {
+            "value": "10",
+            "derivation": "f(2,1)=4+6",
+            "bilingual": true
+          },
+          {
+            "value": "28",
+            "derivation": "f_y(2,2)=4+24",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Use general derivative law instead of revealing intermediate expression; make wrong coordinate substitution explicit."
+        ]
+      },
+      {
+        "group": 7,
+        "draftKey": "diversity-g07",
+        "derivation": "y=3x^2+1; y(3)=28",
+        "correctKey": "28",
+        "wrongOptionEvidence": [
+          {
+            "value": "15",
+            "derivation": "3*(9-4)",
+            "bilingual": true
+          },
+          {
+            "value": "27",
+            "derivation": "3*9",
+            "bilingual": true
+          },
+          {
+            "value": "40",
+            "derivation": "3*9+13",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 8,
+        "draftKey": "diversity-g08",
+        "derivation": "y=4x-1; y(1)=3",
+        "correctKey": "3",
+        "wrongOptionEvidence": [
+          {
+            "value": "7",
+            "derivation": "11-4",
+            "bilingual": true
+          },
+          {
+            "value": "15",
+            "derivation": "11+4",
+            "bilingual": true
+          },
+          {
+            "value": "19",
+            "derivation": "11+8",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 9,
+        "draftKey": "diversity-g09",
+        "derivation": "y=x^2+3x+1; y(2)=11",
+        "correctKey": "11",
+        "wrongOptionEvidence": [
+          {
+            "value": "7",
+            "derivation": "6+1",
+            "bilingual": true
+          },
+          {
+            "value": "5",
+            "derivation": "4+1",
+            "bilingual": true
+          },
+          {
+            "value": "15",
+            "derivation": "2*4+6+1",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": []
+      },
+      {
+        "group": 10,
+        "draftKey": "diversity-g10",
+        "derivation": "100*(92-80)/80=15",
+        "correctKey": "15%",
+        "wrongOptionEvidence": [
+          {
+            "value": "12%",
+            "derivation": "92-80 with incorrect percent label",
+            "bilingual": true
+          },
+          {
+            "value": "13.04%",
+            "derivation": "round(100*12/92,2)",
+            "bilingual": true
+          },
+          {
+            "value": "115%",
+            "derivation": "100*92/80",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Make percent distractor calculations explicit; percent escaping/rendering remains an integration check."
+        ]
+      }
+    ],
+    "holds": [
+      "No visual LaTeX rendering executed; structural delimiter parity is not renderer validation.",
+      "Grade/category mapping, semantic overlap and import contract remain unverified.",
+      "The unified index at prior commit references historical blobs; rebuild after all content-QA batches.",
+      "No production writes."
+    ]
+  }
 }
