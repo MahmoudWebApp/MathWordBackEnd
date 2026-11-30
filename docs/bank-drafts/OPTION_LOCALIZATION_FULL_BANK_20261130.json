@@ -1,0 +1,1337 @@
+{
+  "status": "OFFLINE_LOCALIZED_OPTION_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "problems": 30,
+    "originalOptions": 120,
+    "localizedOptions": 110,
+    "unchangedMathOptions": 10,
+    "distinctOptionsPerLocale": 4,
+    "correctOptionIdsPreserved": 30,
+    "productionWrites": false
+  },
+  "notes": [
+    "Whole-bank Arabic-script scan returned 30 problems, including 27 from missing-editorial work plus 31,34,35. Current QuestionOptions storage and WizardOption contract expose one LatexCode; proposed fields are illustrative, not supported import payload. Preserve option ID, order and correctness. Localize by explicit bilingual fields, never split translated text at runtime with regex. Use plain localized text spans and math spans in UI and export where needed; Arabic inside math text requires visual and RTL shaping tests. 31 needs scalar field explicit (real vectors); 35 one-sided derivative wording needs clarity; 482 zero-range ambiguity; 783 finite-terms distractor original is ambiguous: proposed reading 'finitely many terms' is a semantic clarification requiring approval; 789 and 796 were previously held, do not release automatically. 791 a=0,b=1 localized as math only. 507 stem identifiers align via editorial batch06. Other options preserve source meaning. No database or application changes."
+  ],
+  "rows": [
+    {
+      "problemId": 31,
+      "sourceGuard": "805c7921fa16ab2dcabe518a0241a3e9",
+      "correctOptionId": 113,
+      "options": [
+        {
+          "optionId": 113,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{لا (No)}",
+          "proposedLatexCodeAr": "\\text{لا}",
+          "proposedLatexCodeEn": "\\text{No}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 114,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{نعم (Yes)}",
+          "proposedLatexCodeAr": "\\text{نعم}",
+          "proposedLatexCodeEn": "\\text{Yes}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 115,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يعتمد على المجال (Depends on field)}",
+          "proposedLatexCodeAr": "\\text{يعتمد على المجال}",
+          "proposedLatexCodeEn": "\\text{Depends on field}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 116,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{غير معرّف (Undefined)}",
+          "proposedLatexCodeAr": "\\text{غير معرّف}",
+          "proposedLatexCodeEn": "\\text{Undefined}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 34,
+      "sourceGuard": "863d3c17711f4e3f5853578553e833f9",
+      "correctOptionId": 125,
+      "options": [
+        {
+          "optionId": 125,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "4",
+          "proposedLatexCodeAr": "4",
+          "proposedLatexCodeEn": "4",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 126,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "2",
+          "proposedLatexCodeAr": "2",
+          "proposedLatexCodeEn": "2",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 127,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "0",
+          "proposedLatexCodeAr": "0",
+          "proposedLatexCodeEn": "0",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 128,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{غير موجودة (Does not exist)}",
+          "proposedLatexCodeAr": "\\text{غير موجودة}",
+          "proposedLatexCodeEn": "\\text{Does not exist}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 35,
+      "sourceGuard": "d305f5d234cecbd51d2acb82989eef8d",
+      "correctOptionId": 129,
+      "options": [
+        {
+          "optionId": 129,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{لا (No)}",
+          "proposedLatexCodeAr": "\\text{لا}",
+          "proposedLatexCodeEn": "\\text{No}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 130,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{نعم (Yes)}",
+          "proposedLatexCodeAr": "\\text{نعم}",
+          "proposedLatexCodeEn": "\\text{Yes}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 131,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{فقط من اليمين (Right only)}",
+          "proposedLatexCodeAr": "\\text{فقط من اليمين}",
+          "proposedLatexCodeEn": "\\text{Right only}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 132,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{فقط من اليسار (Left only)}",
+          "proposedLatexCodeAr": "\\text{فقط من اليسار}",
+          "proposedLatexCodeEn": "\\text{Left only}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 145,
+      "sourceGuard": "674cd27faca6df4d4020eb8b3ff18d73",
+      "correctOptionId": 572,
+      "options": [
+        {
+          "optionId": 569,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "f'(1)=0",
+          "proposedLatexCodeAr": "f'(1)=0",
+          "proposedLatexCodeEn": "f'(1)=0",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 570,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "f(1)=0",
+          "proposedLatexCodeAr": "f(1)=0",
+          "proposedLatexCodeEn": "f(1)=0",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 571,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{للدالة قيمة عظمى محلية عند 1 (Local maximum at 1)}",
+          "proposedLatexCodeAr": "\\text{للدالة قيمة عظمى محلية عند 1}",
+          "proposedLatexCodeEn": "\\text{Local maximum at 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 572,
+          "order": 4,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة عند 1 (Continuous at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة عند 1}",
+          "proposedLatexCodeEn": "\\text{Continuous at 1}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 147,
+      "sourceGuard": "86d3e1b65d4cdb3ca4c9bd8b2c42c9c5",
+      "correctOptionId": 578,
+      "options": [
+        {
+          "optionId": 577,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتذبذب (Oscillates)}",
+          "proposedLatexCodeAr": "\\text{تتذبذب}",
+          "proposedLatexCodeEn": "\\text{Oscillates}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 578,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{تتقارب (Converges)}",
+          "proposedLatexCodeAr": "\\text{تتقارب}",
+          "proposedLatexCodeEn": "\\text{Converges}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 579,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتباعد (Diverges)}",
+          "proposedLatexCodeAr": "\\text{تتباعد}",
+          "proposedLatexCodeEn": "\\text{Diverges}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 580,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تصبح ثابتة لاحقاً (Eventually constant)}",
+          "proposedLatexCodeAr": "\\text{تصبح ثابتة لاحقاً}",
+          "proposedLatexCodeEn": "\\text{Eventually constant}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 340,
+      "sourceGuard": "09116392a3e9ff46c73e1ca4013492f1",
+      "correctOptionId": 1350,
+      "options": [
+        {
+          "optionId": 1349,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة قابلة للاشتقاق عند 1 فقط}",
+          "proposedLatexCodeEn": "\\text{Differentiable only at 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1350,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة على [0,1]}",
+          "proposedLatexCodeEn": "\\text{Continuous on [0,1]}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1351,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}",
+          "proposedLatexCodeAr": "\\text{الدالة معرّفة عند 0 فقط}",
+          "proposedLatexCodeEn": "\\text{Defined only at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1352,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}",
+          "proposedLatexCodeAr": "\\text{قيمة الدالة عند 0 منتهية}",
+          "proposedLatexCodeEn": "\\text{Finite value at 0}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 352,
+      "sourceGuard": "22613e8f429f4357cd2a49b1a86f9579",
+      "correctOptionId": 1397,
+      "options": [
+        {
+          "optionId": 1397,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة على [0,1]}",
+          "proposedLatexCodeEn": "\\text{Continuous on [0,1]}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1398,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}",
+          "proposedLatexCodeAr": "\\text{الدالة معرّفة عند 0 فقط}",
+          "proposedLatexCodeEn": "\\text{Defined only at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1399,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}",
+          "proposedLatexCodeAr": "\\text{قيمة الدالة عند 0 منتهية}",
+          "proposedLatexCodeEn": "\\text{Finite value at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1400,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة قابلة للاشتقاق عند 1 فقط}",
+          "proposedLatexCodeEn": "\\text{Differentiable only at 1}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 364,
+      "sourceGuard": "ec7e6ec3abcc1f57ee048159d8deb299",
+      "correctOptionId": 1448,
+      "options": [
+        {
+          "optionId": 1445,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}",
+          "proposedLatexCodeAr": "\\text{الدالة معرّفة عند 0 فقط}",
+          "proposedLatexCodeEn": "\\text{Defined only at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1446,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}",
+          "proposedLatexCodeAr": "\\text{قيمة الدالة عند 0 منتهية}",
+          "proposedLatexCodeEn": "\\text{Finite value at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1447,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة قابلة للاشتقاق عند 1 فقط}",
+          "proposedLatexCodeEn": "\\text{Differentiable only at 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1448,
+          "order": 4,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة على [0,1]}",
+          "proposedLatexCodeEn": "\\text{Continuous on [0,1]}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 376,
+      "sourceGuard": "b8e3fa1829f4808267f2f0ad17623027",
+      "correctOptionId": 1495,
+      "options": [
+        {
+          "optionId": 1493,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}",
+          "proposedLatexCodeAr": "\\text{قيمة الدالة عند 0 منتهية}",
+          "proposedLatexCodeEn": "\\text{Finite value at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1494,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة قابلة للاشتقاق عند 1 فقط}",
+          "proposedLatexCodeEn": "\\text{Differentiable only at 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1495,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة على [0,1]}",
+          "proposedLatexCodeEn": "\\text{Continuous on [0,1]}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1496,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}",
+          "proposedLatexCodeAr": "\\text{الدالة معرّفة عند 0 فقط}",
+          "proposedLatexCodeEn": "\\text{Defined only at 0}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 388,
+      "sourceGuard": "55343e047a3373b4cc2aa89fe05ee762",
+      "correctOptionId": 1542,
+      "options": [
+        {
+          "optionId": 1541,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}",
+          "proposedLatexCodeAr": "\\text{الدالة قابلة للاشتقاق عند 1 فقط}",
+          "proposedLatexCodeEn": "\\text{Differentiable only at 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1542,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "proposedLatexCodeAr": "\\text{الدالة متصلة على [0,1]}",
+          "proposedLatexCodeEn": "\\text{Continuous on [0,1]}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1543,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}",
+          "proposedLatexCodeAr": "\\text{الدالة معرّفة عند 0 فقط}",
+          "proposedLatexCodeEn": "\\text{Defined only at 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1544,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}",
+          "proposedLatexCodeAr": "\\text{قيمة الدالة عند 0 منتهية}",
+          "proposedLatexCodeEn": "\\text{Finite value at 0}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 479,
+      "sourceGuard": "fb0b3decd4bd2323561ab8974d7fc58d",
+      "correctOptionId": 1906,
+      "options": [
+        {
+          "optionId": 1905,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{المتوسط (Mean)}",
+          "proposedLatexCodeAr": "\\text{المتوسط}",
+          "proposedLatexCodeEn": "\\text{Mean}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1906,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الوسيط (Median)}",
+          "proposedLatexCodeAr": "\\text{الوسيط}",
+          "proposedLatexCodeEn": "\\text{Median}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1907,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{المدى (Range)}",
+          "proposedLatexCodeAr": "\\text{المدى}",
+          "proposedLatexCodeEn": "\\text{Range}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1908,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الانحراف المعياري (Std. deviation)}",
+          "proposedLatexCodeAr": "\\text{الانحراف المعياري}",
+          "proposedLatexCodeEn": "\\text{Std. deviation}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 480,
+      "sourceGuard": "571d1606d05ece8b3bce6ca49129cef4",
+      "correctOptionId": 1909,
+      "options": [
+        {
+          "optionId": 1909,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الصف أ (Class A)}",
+          "proposedLatexCodeAr": "\\text{الصف أ}",
+          "proposedLatexCodeEn": "\\text{Class A}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1910,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الصف ب (Class B)}",
+          "proposedLatexCodeAr": "\\text{الصف ب}",
+          "proposedLatexCodeEn": "\\text{Class B}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1911,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{النسب متساوية (Equal proportions)}",
+          "proposedLatexCodeAr": "\\text{النسب متساوية}",
+          "proposedLatexCodeEn": "\\text{Equal proportions}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1912,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لا يمكن التحديد (Cannot determine)}",
+          "proposedLatexCodeAr": "\\text{لا يمكن التحديد}",
+          "proposedLatexCodeEn": "\\text{Cannot determine}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 482,
+      "sourceGuard": "517d3125d336dcf7b61fa5b719039c8f",
+      "correctOptionId": 1919,
+      "options": [
+        {
+          "optionId": 1917,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يزيد بمقدار 5 (Increases by 5)}",
+          "proposedLatexCodeAr": "\\text{يزيد بمقدار 5}",
+          "proposedLatexCodeEn": "\\text{Increases by 5}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1918,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{ينقص بمقدار 5 (Decreases by 5)}",
+          "proposedLatexCodeAr": "\\text{ينقص بمقدار 5}",
+          "proposedLatexCodeEn": "\\text{Decreases by 5}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1919,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{لا يتغير (Unchanged)}",
+          "proposedLatexCodeAr": "\\text{لا يتغير}",
+          "proposedLatexCodeEn": "\\text{Unchanged}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1920,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتضاعف (Doubles)}",
+          "proposedLatexCodeAr": "\\text{يتضاعف}",
+          "proposedLatexCodeEn": "\\text{Doubles}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 487,
+      "sourceGuard": "cf40d65c01886555657990560ae4175b",
+      "correctOptionId": 1938,
+      "options": [
+        {
+          "optionId": 1937,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 4 (Converges to 4)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 4}",
+          "proposedLatexCodeEn": "\\text{Converges to 4}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1938,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{يتباعد إلى ما لا نهاية (+infinity)}",
+          "proposedLatexCodeAr": "\\text{تتجه المجاميع إلى }+\\infty",
+          "proposedLatexCodeEn": "\\text{Partial sums tend to }+\\infty",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1939,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 2 (Converges to 2)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 2}",
+          "proposedLatexCodeEn": "\\text{Converges to 2}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1940,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتذبذب (Oscillates)}",
+          "proposedLatexCodeAr": "\\text{يتذبذب}",
+          "proposedLatexCodeEn": "\\text{Oscillates}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 488,
+      "sourceGuard": "bf5158820db13d31a647635a4bbcdaf2",
+      "correctOptionId": 1941,
+      "options": [
+        {
+          "optionId": 1941,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{صحيحة (True)}",
+          "proposedLatexCodeAr": "\\text{صحيحة}",
+          "proposedLatexCodeEn": "\\text{True}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1942,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{خاطئة (False)}",
+          "proposedLatexCodeAr": "\\text{خاطئة}",
+          "proposedLatexCodeEn": "\\text{False}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1943,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{غير معرّفة (Undefined)}",
+          "proposedLatexCodeAr": "\\text{غير معرّفة}",
+          "proposedLatexCodeEn": "\\text{Undefined}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1944,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تعتمد على Q (Depends on Q)}",
+          "proposedLatexCodeAr": "\\text{تعتمد على }Q",
+          "proposedLatexCodeEn": "\\text{Depends on }Q",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 492,
+      "sourceGuard": "220fc25530b391bd9f67b7e98f81b058",
+      "correctOptionId": 1957,
+      "options": [
+        {
+          "optionId": 1957,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{نعم (Yes)}",
+          "proposedLatexCodeAr": "\\text{نعم}",
+          "proposedLatexCodeEn": "\\text{Yes}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1958,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لا (No)}",
+          "proposedLatexCodeAr": "\\text{لا}",
+          "proposedLatexCodeEn": "\\text{No}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1959,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{فقط إذا اختيرت الأربعة (Only all 4)}",
+          "proposedLatexCodeAr": "\\text{فقط إذا اختيرت الأربعة}",
+          "proposedLatexCodeEn": "\\text{Only all 4}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 1960,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{فقط إذا اختير اثنان (Only 2)}",
+          "proposedLatexCodeAr": "\\text{فقط إذا اختير اثنان}",
+          "proposedLatexCodeEn": "\\text{Only 2}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 504,
+      "sourceGuard": "9efb4d4ecd423bc94b05a423653d8f6d",
+      "correctOptionId": 2005,
+      "options": [
+        {
+          "optionId": 2005,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\frac79",
+          "proposedLatexCodeAr": "\\frac79",
+          "proposedLatexCodeEn": "\\frac79",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 2006,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\frac7{11}",
+          "proposedLatexCodeAr": "\\frac7{11}",
+          "proposedLatexCodeEn": "\\frac7{11}",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 2007,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{متساويان (Both equal)}",
+          "proposedLatexCodeAr": "\\text{متساويان}",
+          "proposedLatexCodeEn": "\\text{Both equal}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2008,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{المعطيات غير كافية (Insufficient info)}",
+          "proposedLatexCodeAr": "\\text{المعطيات غير كافية}",
+          "proposedLatexCodeEn": "\\text{Insufficient info}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 507,
+      "sourceGuard": "833e239122d810b651437a2f29e40f9e",
+      "correctOptionId": 2018,
+      "options": [
+        {
+          "optionId": 2017,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الصف أ (Class A)}",
+          "proposedLatexCodeAr": "\\text{الصف أ}",
+          "proposedLatexCodeEn": "\\text{Class A}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2018,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{الصف ب (Class B)}",
+          "proposedLatexCodeAr": "\\text{الصف ب}",
+          "proposedLatexCodeEn": "\\text{Class B}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2019,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{النسب متساوية (Equal shares)}",
+          "proposedLatexCodeAr": "\\text{النسب متساوية}",
+          "proposedLatexCodeEn": "\\text{Equal shares}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2020,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لا يمكن المقارنة (Cannot compare)}",
+          "proposedLatexCodeAr": "\\text{لا يمكن المقارنة}",
+          "proposedLatexCodeEn": "\\text{Cannot compare}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 510,
+      "sourceGuard": "812b3f4ad1836bb965b6671f0ed2a0bd",
+      "correctOptionId": 2031,
+      "options": [
+        {
+          "optionId": 2029,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 0 (Converges to 0)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 0}",
+          "proposedLatexCodeEn": "\\text{Converges to 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2030,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى نصف (Converges to 1/2)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى نصف}",
+          "proposedLatexCodeEn": "\\text{Converges to 1/2}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2031,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{لا يتقارب (Does not converge)}",
+          "proposedLatexCodeAr": "\\text{لا يتقارب}",
+          "proposedLatexCodeEn": "\\text{Does not converge}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2032,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 1 (Converges to 1)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 1}",
+          "proposedLatexCodeEn": "\\text{Converges to 1}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 511,
+      "sourceGuard": "384a7d9c6b379a337b465b7c6f84fed3",
+      "correctOptionId": 2035,
+      "options": [
+        {
+          "optionId": 2033,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى سالب ثلث (Converges to -1/3)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى سالب ثلث}",
+          "proposedLatexCodeEn": "\\text{Converges to -1/3}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2034,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 0 (Converges to 0)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 0}",
+          "proposedLatexCodeEn": "\\text{Converges to 0}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2035,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{يتباعد (Diverges)}",
+          "proposedLatexCodeAr": "\\text{يتباعد}",
+          "proposedLatexCodeEn": "\\text{Diverges}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2036,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{يتقارب إلى 1 (Converges to 1)}",
+          "proposedLatexCodeAr": "\\text{يتقارب إلى 1}",
+          "proposedLatexCodeEn": "\\text{Converges to 1}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 512,
+      "sourceGuard": "84ff78df0141d92d5e96a696a029b437",
+      "correctOptionId": 2038,
+      "options": [
+        {
+          "optionId": 2037,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الحدود إلى صفر إذن تتقارب (Terms to zero, converge)}",
+          "proposedLatexCodeAr": "\\text{الحدود إلى صفر إذن تتقارب}",
+          "proposedLatexCodeEn": "\\text{Terms to zero, converge}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2038,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{كل كتلة مضاعفة تضيف نصفاً على الأقل (Each block adds at least 1/2)}",
+          "proposedLatexCodeAr": "\\text{كل كتلة مضاعفة تضيف نصفاً على الأقل}",
+          "proposedLatexCodeEn": "\\text{Each block adds at least 1/2}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2039,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{كل الحدود نسبية إذن تتقارب (All rational, converge)}",
+          "proposedLatexCodeAr": "\\text{كل الحدود نسبية إذن تتقارب}",
+          "proposedLatexCodeEn": "\\text{All rational, converge}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 2040,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{الحدود المتناوبة تتلاشى (Alternation cancels)}",
+          "proposedLatexCodeAr": "\\text{الحدود المتناوبة تتلاشى}",
+          "proposedLatexCodeEn": "\\text{Alternation cancels}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 782,
+      "sourceGuard": "e576e2b26fae17a7343387be128a6b57",
+      "correctOptionId": 3118,
+      "options": [
+        {
+          "optionId": 3117,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتقارب مطلقاً (Absolutely convergent)}",
+          "proposedLatexCodeAr": "\\text{تتقارب مطلقاً}",
+          "proposedLatexCodeEn": "\\text{Absolutely convergent}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3118,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{تتباعد (Diverges)}",
+          "proposedLatexCodeAr": "\\text{تتباعد}",
+          "proposedLatexCodeEn": "\\text{Diverges}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3119,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتقارب إلى 1 (Converges to 1)}",
+          "proposedLatexCodeAr": "\\text{تتقارب إلى 1}",
+          "proposedLatexCodeEn": "\\text{Converges to 1}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3120,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتقارب إلى 0 (Converges to 0)}",
+          "proposedLatexCodeAr": "\\text{تتقارب إلى 0}",
+          "proposedLatexCodeEn": "\\text{Converges to 0}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 783,
+      "sourceGuard": "4eaaf7fa9097865d3dfa797a9b77612f",
+      "correctOptionId": 3123,
+      "options": [
+        {
+          "optionId": 3121,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتباعد (Diverges)}",
+          "proposedLatexCodeAr": "\\text{تتباعد}",
+          "proposedLatexCodeEn": "\\text{Diverges}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3122,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{تتقارب مطلقاً (Absolutely convergent)}",
+          "proposedLatexCodeAr": "\\text{تتقارب مطلقاً}",
+          "proposedLatexCodeEn": "\\text{Absolutely convergent}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3123,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{تتقارب شرطياً (Conditionally convergent)}",
+          "proposedLatexCodeAr": "\\text{تتقارب شرطياً}",
+          "proposedLatexCodeEn": "\\text{Conditionally convergent}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3124,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{حدودها منتهية (Finite terms)}",
+          "proposedLatexCodeAr": "\\text{عدد حدودها منتهٍ}",
+          "proposedLatexCodeEn": "\\text{Has finitely many terms}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 789,
+      "sourceGuard": "b34be4e7f30b0e76c5955b892cef61fd",
+      "correctOptionId": 3145,
+      "options": [
+        {
+          "optionId": 3145,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}",
+          "proposedLatexCodeAr": "\\text{إذا كان }n\\text{ فردياً فإن مربعه فردي}",
+          "proposedLatexCodeEn": "\\text{If }n\\text{ is odd, its square is odd}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3146,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}",
+          "proposedLatexCodeAr": "\\text{إذا كان }n\\text{ زوجياً فإن مربعه فردي}",
+          "proposedLatexCodeEn": "\\text{If }n\\text{ is even, its square is odd}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3147,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}",
+          "proposedLatexCodeAr": "\\text{إذا كان مربع }n\\text{ زوجياً فإن }n\\text{ فردي}",
+          "proposedLatexCodeEn": "\\text{If }n^2\\text{ is even, }n\\text{ is odd}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3148,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}",
+          "proposedLatexCodeAr": "\\text{إذا كان مربع }n\\text{ فردياً فإن }n\\text{ زوجي}",
+          "proposedLatexCodeEn": "\\text{If }n^2\\text{ is odd, }n\\text{ is even}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 791,
+      "sourceGuard": "51902a03ccbd47378ca2d0c3003ae28a",
+      "correctOptionId": 3153,
+      "options": [
+        {
+          "optionId": 3153,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{a وb زوجيان (Both even)}",
+          "proposedLatexCodeAr": "\\text{العددان زوجيان}",
+          "proposedLatexCodeEn": "\\text{Both are even}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3154,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{a وb فرديان (Both odd)}",
+          "proposedLatexCodeAr": "\\text{العددان فرديان}",
+          "proposedLatexCodeEn": "\\text{Both are odd}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3155,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{a=0 وb=1}",
+          "proposedLatexCodeAr": "\\text{ }a=0,\\ b=1",
+          "proposedLatexCodeEn": "a=0,\\ b=1",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3156,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{a وb متساويان (Equal)}",
+          "proposedLatexCodeAr": "\\text{العددان متساويان}",
+          "proposedLatexCodeEn": "\\text{The two integers are equal}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 796,
+      "sourceGuard": "3cfce7e287ad8e75cdd240438298b9ba",
+      "correctOptionId": 3175,
+      "options": [
+        {
+          "optionId": 3173,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{علاقة تكافؤ (Equivalence)}",
+          "proposedLatexCodeAr": "\\text{علاقة تكافؤ}",
+          "proposedLatexCodeEn": "\\text{Equivalence}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3174,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{ترتيب كلي (Total order)}",
+          "proposedLatexCodeAr": "\\text{ترتيب كلي}",
+          "proposedLatexCodeEn": "\\text{Total order}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3175,
+          "order": 3,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{ترتيب جزئي غير كلي (Partial, not total)}",
+          "proposedLatexCodeAr": "\\text{ترتيب جزئي غير كلي}",
+          "proposedLatexCodeEn": "\\text{Partial, not total}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3176,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً (Neither)}",
+          "proposedLatexCodeAr": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً}",
+          "proposedLatexCodeEn": "\\text{Neither}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "SEMANTIC_REVIEW_HOLD"
+    },
+    {
+      "problemId": 798,
+      "sourceGuard": "a28842a4b87d6faa404cdfe235dce1cf",
+      "correctOptionId": 3182,
+      "options": [
+        {
+          "optionId": 3181,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "-1",
+          "proposedLatexCodeAr": "-1",
+          "proposedLatexCodeEn": "-1",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 3182,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "0",
+          "proposedLatexCodeAr": "0",
+          "proposedLatexCodeEn": "0",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 3183,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "1",
+          "proposedLatexCodeAr": "1",
+          "proposedLatexCodeEn": "1",
+          "needsLocalization": false
+        },
+        {
+          "optionId": 3184,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{غير موجودة (Does not exist)}",
+          "proposedLatexCodeAr": "\\text{غير موجودة}",
+          "proposedLatexCodeEn": "\\text{Does not exist}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 800,
+      "sourceGuard": "7bc79fab4ec98df220f5482c1a061141",
+      "correctOptionId": 3189,
+      "options": [
+        {
+          "optionId": 3189,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{متصلة وغير قابلة للاشتقاق (Continuous, not differentiable)}",
+          "proposedLatexCodeAr": "\\text{متصلة وغير قابلة للاشتقاق}",
+          "proposedLatexCodeEn": "\\text{Continuous, not differentiable}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3190,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{قابلة للاشتقاق وغير متصلة (Differentiable, discontinuous)}",
+          "proposedLatexCodeAr": "\\text{قابلة للاشتقاق وغير متصلة}",
+          "proposedLatexCodeEn": "\\text{Differentiable, discontinuous}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3191,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{متصلة وقابلة للاشتقاق (Continuous and differentiable)}",
+          "proposedLatexCodeAr": "\\text{متصلة وقابلة للاشتقاق}",
+          "proposedLatexCodeEn": "\\text{Continuous and differentiable}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3192,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{غير متصلة وغير قابلة للاشتقاق (Neither)}",
+          "proposedLatexCodeAr": "\\text{غير متصلة وغير قابلة للاشتقاق}",
+          "proposedLatexCodeEn": "\\text{Neither}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 851,
+      "sourceGuard": "851bf291798db8be7a4b679c39375525",
+      "correctOptionId": 3398,
+      "options": [
+        {
+          "optionId": 3397,
+          "order": 1,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لكل طالب 12، والباقي 12 (12 each, 12 left)}",
+          "proposedLatexCodeAr": "\\text{لكل طالب 12، والباقي 12}",
+          "proposedLatexCodeEn": "\\text{12 each, 12 left}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3398,
+          "order": 2,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{لكل طالب 13، والباقي 5 (13 each, 5 left)}",
+          "proposedLatexCodeAr": "\\text{لكل طالب 13، والباقي 5}",
+          "proposedLatexCodeEn": "\\text{13 each, 5 left}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3399,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لكل طالب 14، والباقي 2 (14 each, 2 left)}",
+          "proposedLatexCodeAr": "\\text{لكل طالب 14، والباقي 2}",
+          "proposedLatexCodeEn": "\\text{14 each, 2 left}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3400,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{لكل طالب 13، والباقي 4 (13 each, 4 left)}",
+          "proposedLatexCodeAr": "\\text{لكل طالب 13، والباقي 4}",
+          "proposedLatexCodeEn": "\\text{13 each, 4 left}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    },
+    {
+      "problemId": 858,
+      "sourceGuard": "71212c36111ee6c3e50052d65f5d5c27",
+      "correctOptionId": 3425,
+      "options": [
+        {
+          "optionId": 3425,
+          "order": 1,
+          "isCorrect": true,
+          "originalLatexCode": "\\text{مثلث قائم (Right triangle)}",
+          "proposedLatexCodeAr": "\\text{مثلث قائم}",
+          "proposedLatexCodeEn": "\\text{Right triangle}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3426,
+          "order": 2,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{مثلث حاد (Acute triangle)}",
+          "proposedLatexCodeAr": "\\text{مثلث حاد}",
+          "proposedLatexCodeEn": "\\text{Acute triangle}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3427,
+          "order": 3,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{مثلث منفرج (Obtuse triangle)}",
+          "proposedLatexCodeAr": "\\text{مثلث منفرج}",
+          "proposedLatexCodeEn": "\\text{Obtuse triangle}",
+          "needsLocalization": true
+        },
+        {
+          "optionId": 3428,
+          "order": 4,
+          "isCorrect": false,
+          "originalLatexCode": "\\text{ليس مثلثاً (Not a triangle)}",
+          "proposedLatexCodeAr": "\\text{ليس مثلثاً}",
+          "proposedLatexCodeEn": "\\text{Not a triangle}",
+          "needsLocalization": true
+        }
+      ],
+      "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD"
+    }
+  ]
+}
