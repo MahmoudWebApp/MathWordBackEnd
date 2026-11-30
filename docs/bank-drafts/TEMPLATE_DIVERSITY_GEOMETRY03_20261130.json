@@ -1,0 +1,426 @@
+{
+  "status": "OFFLINE_GEOMETRY_DIVERSITY_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "revisedCandidate": 1,
+    "newCandidates": 2,
+    "nearestMatches": 12,
+    "checkedLearnerRecords": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "204 supersedes the ratio-angle proposal in TEMPLATE_DIVERSITY_REVISIONS; bounds with an attainable maximum replace a duplicated ratio task. 244 is only a modest variation of direct scaling and must not be treated as accepted diversity improvement; hold pending stronger task. 268 targets invariance of ratios. English token screening is heuristic; math and visual/grade/schema checks still required. No production changes."
+  ],
+  "rows": [
+    {
+      "problemId": 204,
+      "source": {
+        "CategoryId": 3,
+        "Id": 204,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 805,
+            "order": 1,
+            "value": "31"
+          },
+          {
+            "correct": false,
+            "id": 806,
+            "order": 2,
+            "value": "33"
+          },
+          {
+            "correct": false,
+            "id": 807,
+            "order": 3,
+            "value": "28"
+          },
+          {
+            "correct": true,
+            "id": 808,
+            "order": 4,
+            "value": "30"
+          }
+        ],
+        "skills": [
+          {
+            "id": 15,
+            "primary": true
+          }
+        ],
+        "solution_hash": "bdf1ff01d4e3deec892d4bc245a1906d",
+        "source_hash": "a01220c9d69423bce12c5b46b6634503",
+        "title_hash": "a01220c9d69423bce12c5b46b6634503",
+        "tracks": [
+          5
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "حدّ أعلى لزاوية المثلث",
+          "En": "Upper bound on a triangle angle"
+        },
+        "question": {
+          "Ar": "مثلث كل زاوية من زواياه الداخلية لا تقل عن $50^\\circ$. ما أكبر قياس ممكن لإحدى زواياه بالدرجات؟",
+          "En": "Every interior angle of a triangle is at least $50^\\circ$. What is the greatest possible measure of one of its angles, in degrees?"
+        },
+        "options": [
+          "60",
+          "70",
+          "80",
+          "100"
+        ],
+        "key": "80",
+        "hints": [
+          {
+            "Ar": "لجعل زاوية كبيرة، اجعل الزاويتين الأخريين أصغر ما يمكن.",
+            "En": "To maximize one angle, minimize the other two."
+          },
+          {
+            "Ar": "اطرح مجموع أصغر قياسين مسموحين من 180 درجة.",
+            "En": "Subtract the two minimum allowed measures from 180 degrees."
+          }
+        ],
+        "idea": {
+          "Ar": "مجموع الزوايا ثابت، وأصغر مجموع للزاويتين الأخريين هو 100 درجة.",
+          "En": "The angle sum is fixed; the smallest possible sum of the other angles is 100 degrees."
+        },
+        "formula": "A+B+C=180^\\circ",
+        "steps": [
+          {
+            "Ar": "بما أن $B,C\\ge50^\\circ$، فإن $B+C\\ge100^\\circ$.",
+            "En": "Since $B,C\\ge50^\\circ$, their sum is at least $100^\\circ$."
+          },
+          {
+            "Ar": "إذن $A\\le80^\\circ$، ويمكن تحقيق المساواة عندما تكون الزاويتان الأخريان 50 درجة لكل منهما.",
+            "En": "Thus $A\\le80^\\circ$, and equality is attainable when both other angles are 50 degrees."
+          }
+        ],
+        "sub": "180^\\circ-2(50^\\circ)=80^\\circ",
+        "verification": "80^\\circ+50^\\circ+50^\\circ=180^\\circ",
+        "common": {
+          "Ar": "لا تفترض تساوي الزوايا الثلاث؛ الشرط يحدد حداً أدنى فقط.",
+          "En": "Do not assume all three angles are equal; the condition only sets a lower bound."
+        },
+        "reasons": [
+          {
+            "Ar": "60 قياس ممكن لكنه ليس الأكبر.",
+            "En": "60 is possible but not maximal."
+          },
+          {
+            "Ar": "70 ممكن مع 50 و60، لكن 80 ممكن أيضاً.",
+            "En": "70 is possible with 50 and 60, but 80 is also possible."
+          },
+          null,
+          {
+            "Ar": "تبقى 80 درجة للزاويتين الأخريين، وهذا أقل من الحد الأدنى لمجموعهما.",
+            "En": "Only 80 degrees would remain for the other two, below their minimum total."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 204,
+          "existing": 18,
+          "similarity": "0.333",
+          "stem": "In triangle $ABC$, angle $A = 50^\\circ$ and angle $B = 60^\\circ$. What is the measure of angle $C$?"
+        },
+        {
+          "candidate": 204,
+          "existing": 3292,
+          "similarity": "0.294",
+          "stem": "A triangle has two equal angles and a third angle of 40 degrees. What is the measure of each equal angle in degrees?"
+        },
+        {
+          "candidate": 204,
+          "existing": 2866,
+          "similarity": "0.267",
+          "stem": "In a triangle, angle A equals the sum of angles B and C. Find angle A in degrees."
+        },
+        {
+          "candidate": 204,
+          "existing": 3314,
+          "similarity": "0.263",
+          "stem": "One angle of a triangle is $60^{\\circ}$. Of the other two angles, one is twice the other. What is the smaller of those two angles?"
+        }
+      ],
+      "reviewStatus": "DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 244,
+      "source": {
+        "CategoryId": 34,
+        "Id": 244,
+        "StageId": 2,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 965,
+            "order": 1,
+            "value": "21"
+          },
+          {
+            "correct": false,
+            "id": 966,
+            "order": 2,
+            "value": "23"
+          },
+          {
+            "correct": false,
+            "id": 967,
+            "order": 3,
+            "value": "18"
+          },
+          {
+            "correct": true,
+            "id": 968,
+            "order": 4,
+            "value": "20"
+          }
+        ],
+        "skills": [
+          {
+            "id": 40,
+            "primary": true
+          }
+        ],
+        "solution_hash": "a8e4ce6c0aefe9b8a12be25b09aae454",
+        "source_hash": "678a4e1ab00f07fc4ad25a16c65176c0",
+        "title_hash": "1fc9b39930ed600001e71473ab1c0a14",
+        "tracks": [
+          8
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "اختبار اتساق أضلاع متناظرة",
+          "En": "Check consistency of corresponding sides"
+        },
+        "question": {
+          "Ar": "في مثلثين متشابهين، يقابل ضلع طوله 6 سم ضلعاً طوله 9 سم، ويقابل ضلع آخر طوله 10 سم ضلعاً طوله $x$ في المثلث الثاني. أي قيمة لـ $x$ تجعل نسبة الضلع الثاني إلى نظيره مساوية لنسبة الضلع الأول إلى نظيره؟",
+          "En": "In two similar triangles, a 6 cm side corresponds to a 9 cm side, and a 10 cm side corresponds to a side of length $x$ in the second triangle. Which value of $x$ makes the second-to-first length ratios agree?"
+        },
+        "options": [
+          "12",
+          "13",
+          "15",
+          "16"
+        ],
+        "key": "15",
+        "hints": [
+          {
+            "Ar": "استخرج معامل التشابه من الزوج الأول.",
+            "En": "Find the scale factor from the first pair."
+          },
+          {
+            "Ar": "طبّق المعامل نفسه على 10.",
+            "En": "Apply that factor to 10."
+          }
+        ],
+        "idea": {
+          "Ar": "نسب الأضلاع المتناظرة ثابتة في المثلثات المتشابهة.",
+          "En": "Corresponding side ratios are constant for similar triangles."
+        },
+        "formula": "\\frac96=\\frac{x}{10}",
+        "steps": [
+          {
+            "Ar": "معامل التشابه $9/6=3/2$.",
+            "En": "The scale factor is $9/6=3/2$."
+          },
+          {
+            "Ar": "نضرب طول الضلع 10 في المعامل.",
+            "En": "Multiply the side length 10 by the scale factor."
+          }
+        ],
+        "sub": "x=10\\cdot\\frac32=15",
+        "verification": "6\\times15=9\\times10=90",
+        "common": {
+          "Ar": "لا تضف الفرق 3 إلى طول الضلع؛ التشابه يحافظ على النسبة لا الفرق.",
+          "En": "Do not add the difference 3; similarity preserves ratios, not differences."
+        },
+        "reasons": [
+          {
+            "Ar": "النسبة 12/10 لا تساوي 9/6.",
+            "En": "12/10 differs from 9/6."
+          },
+          {
+            "Ar": "هذا يضيف الفرق 3 بدلاً من تطبيق النسبة.",
+            "En": "This adds 3 instead of applying the ratio."
+          },
+          null,
+          {
+            "Ar": "النسبة 16/10 لا تساوي 9/6.",
+            "En": "16/10 differs from 9/6."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 244,
+          "existing": 2986,
+          "similarity": "0.316",
+          "stem": "Three triangles are similar. The length scale from first to second is $3/2$, and from second to third is $4/3$. If a side of the first is 7, find its counterpart in the third."
+        },
+        {
+          "candidate": 244,
+          "existing": 2401,
+          "similarity": "0.273",
+          "stem": "Two triangles are similar with scale factor 3/2 from the smaller to the larger. A side of the larger is 4 cm longer than its corresponding smaller side. What is the smaller side length?"
+        },
+        {
+          "candidate": 244,
+          "existing": 220,
+          "similarity": "0.263",
+          "stem": "Triangles A and B are similar. A side of triangle A has length 3 units, and the length scale factor from A to B is 2. What is the corresponding side length in B?"
+        },
+        {
+          "candidate": 244,
+          "existing": 232,
+          "similarity": "0.263",
+          "stem": "Triangles A and B are similar. A side of triangle A has length 4 units, and the length scale factor from A to B is 3. What is the corresponding side length in B?"
+        }
+      ],
+      "reviewStatus": "HOLD_LOW_DIVERSITY_DIRECT_SCALE_TASK"
+    },
+    {
+      "problemId": 268,
+      "source": {
+        "CategoryId": 34,
+        "Id": 268,
+        "StageId": 2,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 1061,
+            "order": 1,
+            "value": "40"
+          },
+          {
+            "correct": true,
+            "id": 1062,
+            "order": 2,
+            "value": "42"
+          },
+          {
+            "correct": false,
+            "id": 1063,
+            "order": 3,
+            "value": "43"
+          },
+          {
+            "correct": false,
+            "id": 1064,
+            "order": 4,
+            "value": "45"
+          }
+        ],
+        "skills": [
+          {
+            "id": 40,
+            "primary": true
+          }
+        ],
+        "solution_hash": "7c97d56710ae6d8d387d2d841ada9732",
+        "source_hash": "8298b3e57ee58ec7a4e76daf43273e75",
+        "title_hash": "1fc9b39930ed600001e71473ab1c0a14",
+        "tracks": [
+          8
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "مقارنة نسبة المحيط إلى ضلع متناظر",
+          "En": "Compare perimeter-to-side ratios"
+        },
+        "question": {
+          "Ar": "مثلثان متشابهان. محيط الأول 24 سم وطول أحد أضلاعه 6 سم. ما قيمة نسبة محيط المثلث الثاني إلى طول الضلع المناظر فيه؟",
+          "En": "Two triangles are similar. The first has perimeter 24 cm and one side of length 6 cm. What is the ratio of the second triangle's perimeter to its corresponding side length?"
+        },
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "key": "4",
+        "hints": [
+          {
+            "Ar": "المحيط والضلع المناظر يتغيران بمعامل التشابه نفسه.",
+            "En": "Perimeter and corresponding side scale by the same factor."
+          },
+          {
+            "Ar": "اقسم محيط المثلث الأول على طول ضلعه المعطى.",
+            "En": "Divide the first triangle's perimeter by its given side length."
+          }
+        ],
+        "idea": {
+          "Ar": "عند قسمة مقدارين طوليين يتغيران بالمعامل نفسه، يُختصر المعامل.",
+          "En": "The common scale factor cancels when dividing two lengths scaled together."
+        },
+        "formula": "\\frac{P_2}{s_2}=\\frac{kP_1}{ks_1}=\\frac{P_1}{s_1}\\quad(k>0)",
+        "steps": [
+          {
+            "Ar": "إذا كان معامل التشابه $k$ فالمحيط الثاني $24k$ والضلع المناظر $6k$.",
+            "En": "With scale factor $k$, the second perimeter is $24k$ and the side is $6k$."
+          },
+          {
+            "Ar": "نقسم ونختصر المعامل المشترك.",
+            "En": "Divide and cancel the common factor."
+          }
+        ],
+        "sub": "\\frac{24k}{6k}=4",
+        "verification": "\\frac{48}{12}=4\\quad(k=2)",
+        "common": {
+          "Ar": "لا تفترض أن المثلث متساوي الأضلاع؛ النسبة لا تعتمد على ذلك.",
+          "En": "Do not assume the triangle is equilateral; the ratio does not depend on that."
+        },
+        "reasons": [
+          {
+            "Ar": "24 لا يساوي ضعفي 6.",
+            "En": "24 is not twice 6."
+          },
+          {
+            "Ar": "هذه النسبة تصح لمثلث متساوي الأضلاع، وليس بالضرورة هنا.",
+            "En": "This ratio holds for an equilateral triangle, not necessarily here."
+          },
+          null,
+          {
+            "Ar": "هذا طول الضلع الأول، وليس نسبة المحيط إليه.",
+            "En": "This is the first side length, not the perimeter-to-side ratio."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 268,
+          "existing": 2556,
+          "similarity": "0.381",
+          "stem": "Two triangles have bases of the same length. Their areas are 24 cm² and 36 cm² respectively. What is the ratio of the second height to the first?"
+        },
+        {
+          "candidate": 268,
+          "existing": 1802,
+          "similarity": "0.368",
+          "stem": "Two similar triangles have areas 16 and 100 cm². What is the ratio of a larger side to its corresponding smaller side?"
+        },
+        {
+          "candidate": 268,
+          "existing": 220,
+          "similarity": "0.353",
+          "stem": "Triangles A and B are similar. A side of triangle A has length 3 units, and the length scale factor from A to B is 2. What is the corresponding side length in B?"
+        },
+        {
+          "candidate": 268,
+          "existing": 232,
+          "similarity": "0.353",
+          "stem": "Triangles A and B are similar. A side of triangle A has length 4 units, and the length scale factor from A to B is 3. What is the corresponding side length in B?"
+        }
+      ],
+      "reviewStatus": "DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    }
+  ]
+}
