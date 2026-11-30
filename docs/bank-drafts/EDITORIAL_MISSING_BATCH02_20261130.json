@@ -1,0 +1,1282 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 10,
+    "originalOptions": 40,
+    "correctKeysVerified": 10,
+    "structuredBilingualProposals": 10,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "145 and 147 retain mixed Arabic/English option strings as immutable source data; block approval until locale-specific option contract is reviewed. 153,165,177,189 and 159,171,183 are numerical template families, require diversity review. 143 normalized math delimiters; 159/171 correct Arabic number agreement and all three bag questions explicitly require uniform sampling. No grade/category links, choice values, positions or keys changed. Difficulty levels proposed, not authoritative. Official amendment fingerprint, schema and actual rendering validation pending."
+  ],
+  "rows": [
+    {
+      "problemId": 143,
+      "sourceGuard": "7438d1cc17adfdf5a774420f56e60ae3",
+      "solutionGuard": "eff327fbe9885b2d44fe36c1fabc922c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 561,
+          "order": 1,
+          "value": "6+5x"
+        },
+        {
+          "correct": true,
+          "id": 562,
+          "order": 2,
+          "value": "6e^{5x}"
+        },
+        {
+          "correct": false,
+          "id": 563,
+          "order": 3,
+          "value": "6e^{-5x}"
+        },
+        {
+          "correct": false,
+          "id": 564,
+          "order": 4,
+          "value": "e^{5x}"
+        }
+      ],
+      "correctOptionId": 562,
+      "originalStems": {
+        "Ar": "حل المعادلة التفاضلية \\(y'=5y\\) مع الشرط \\(y(0)=6\\).",
+        "En": "Solve \\(y'=5y\\) with \\(y(0)=6\\)."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة التفاضلية $y'=5y$ مع الشرط الابتدائي $y(0)=6$.",
+        "QuestionTextEn": "Solve the initial-value problem $y'=5y$, $y(0)=6$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "استعمل عامل التكامل $e^{-5x}$.",
+              "En": "Use the integrating factor $e^{-5x}$."
+            },
+            {
+              "Ar": "طبّق الشرط الابتدائي بعد إيجاد الحل العام.",
+              "En": "Apply the initial condition after obtaining the general solution."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحوّل المعادلة إلى مشتقة حاصل ضرب تساوي صفراً.",
+              "En": "Rewrite the equation as the derivative of a product equal to zero."
+            },
+            "FormulaLatex": "(e^{-5x}y)'=e^{-5x}(y'-5y)",
+            "Steps": [
+              {
+                "Ar": "بما أن $y'-5y=0$، فإن $e^{-5x}y=C$.",
+                "En": "Since $y'-5y=0$, we have $e^{-5x}y=C$."
+              },
+              {
+                "Ar": "إذن $y=Ce^{5x}$، ومن $y(0)=6$ نجد $C=6$.",
+                "En": "Thus $y=Ce^{5x}$, and $y(0)=6$ gives $C=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$6=Ce^0=C$",
+              "En": "$6=Ce^0=C$"
+            },
+            "Result": {
+              "Ar": "$y=6e^{5x}$",
+              "En": "$y=6e^{5x}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$y'=30e^{5x}=5y,\\quad y(0)=6$",
+              "En": "$y'=30e^{5x}=5y,\\quad y(0)=6$"
+            },
+            "CommonError": {
+              "Ar": "لا تعكس إشارة الأس، ولا تهمل الشرط الابتدائي.",
+              "En": "Do not reverse the exponent sign or omit the initial condition."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مشتقته 5 ثابتة، وليست خمسة أمثال الدالة لكل x.",
+                "En": "Its derivative is the constant 5, not five times the function for all x."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مشتقته تساوي $-5y$ لا $5y$.",
+                "En": "Its derivative is $-5y$, not $5y$."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي $y(0)=1$ بدلاً من 6.",
+                "En": "It gives $y(0)=1$ rather than 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحوّل المعادلة إلى مشتقة حاصل ضرب تساوي صفراً.\n\n$(e^{-5x}y)'=e^{-5x}(y'-5y)$\n\n1. بما أن $y'-5y=0$، فإن $e^{-5x}y=C$.\n\n2. إذن $y=Ce^{5x}$، ومن $y(0)=6$ نجد $C=6$.\n\n$6=Ce^0=C$\n\n$y=6e^{5x}$\n\n$y'=30e^{5x}=5y,\\quad y(0)=6$\n\nلا تعكس إشارة الأس، ولا تهمل الشرط الابتدائي.",
+        "DetailedSolutionEn": "Rewrite the equation as the derivative of a product equal to zero.\n\n$(e^{-5x}y)'=e^{-5x}(y'-5y)$\n\n1. Since $y'-5y=0$, we have $e^{-5x}y=C$.\n\n2. Thus $y=Ce^{5x}$, and $y(0)=6$ gives $C=6$.\n\n$6=Ce^0=C$\n\n$y=6e^{5x}$\n\n$y'=30e^{5x}=5y,\\quad y(0)=6$\n\nDo not reverse the exponent sign or omit the initial condition."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 145,
+      "sourceGuard": "674cd27faca6df4d4020eb8b3ff18d73",
+      "solutionGuard": "1d7064004c12fd2494183d60263c848c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 569,
+          "order": 1,
+          "value": "f'(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 570,
+          "order": 2,
+          "value": "f(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 571,
+          "order": 3,
+          "value": "\\text{للدالة قيمة عظمى محلية عند 1 (Local maximum at 1)}"
+        },
+        {
+          "correct": true,
+          "id": 572,
+          "order": 4,
+          "value": "\\text{الدالة متصلة عند 1 (Continuous at 1)}"
+        }
+      ],
+      "correctOptionId": 572,
+      "originalStems": {
+        "Ar": "إذا كانت $f$ قابلة للاشتقاق عند $x=1$، فما النتيجة اللازمة؟",
+        "En": "If $f$ is differentiable at $x=1$, what must hold?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب تعريف المشتقة عند 1.",
+              "En": "Write the derivative definition at 1."
+            },
+            {
+              "Ar": "اكتب فرق قيمتي الدالة على هيئة حاصل ضرب.",
+              "En": "Express the difference of function values as a product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "وجود مشتقة منتهية يستلزم اتصال الدالة عند النقطة نفسها.",
+              "En": "A finite derivative implies continuity at the same point."
+            },
+            "FormulaLatex": "f(1+h)-f(1)=h\\frac{f(1+h)-f(1)}{h}\\quad(h\\ne0)",
+            "Steps": [
+              {
+                "Ar": "عندما $h\\to0$، يقترب خارج الفرق من $f'(1)$ المنتهي.",
+                "En": "As $h\\to0$, the difference quotient approaches the finite value $f'(1)$."
+              },
+              {
+                "Ar": "حاصل ضربه في $h$ يقترب من الصفر.",
+                "En": "Its product with $h$ approaches zero."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\lim_{h\\to0}[f(1+h)-f(1)]=0$",
+              "En": "$\\lim_{h\\to0}[f(1+h)-f(1)]=0$"
+            },
+            "Result": {
+              "Ar": "$\\lim_{x\\to1}f(x)=f(1)$",
+              "En": "$\\lim_{x\\to1}f(x)=f(1)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\lim_{h\\to0}f(1+h)=f(1)$",
+              "En": "$\\lim_{h\\to0}f(1+h)=f(1)$"
+            },
+            "CommonError": {
+              "Ar": "الاتصال وحده لا يضمن قابلية الاشتقاق.",
+              "En": "Continuity alone does not imply differentiability."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدالة $f(x)=x$ قابلة للاشتقاق ومشتقتها 1.",
+                "En": "The differentiable function $f(x)=x$ has derivative 1."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدالة $f(x)=x$ تحقق $f(1)=1$.",
+                "En": "The function $f(x)=x$ gives $f(1)=1$."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدالة $f(x)=x$ متزايدة ولا تحقق عظمى محلية عند 1.",
+                "En": "The function $f(x)=x$ increases and has no local maximum at 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "وجود مشتقة منتهية يستلزم اتصال الدالة عند النقطة نفسها.\n\n$f(1+h)-f(1)=h\\frac{f(1+h)-f(1)}{h}\\quad(h\\ne0)$\n\n1. عندما $h\\to0$، يقترب خارج الفرق من $f'(1)$ المنتهي.\n\n2. حاصل ضربه في $h$ يقترب من الصفر.\n\n$\\lim_{h\\to0}[f(1+h)-f(1)]=0$\n\n$\\lim_{x\\to1}f(x)=f(1)$\n\n$\\lim_{h\\to0}f(1+h)=f(1)$\n\nالاتصال وحده لا يضمن قابلية الاشتقاق.",
+        "DetailedSolutionEn": "A finite derivative implies continuity at the same point.\n\n$f(1+h)-f(1)=h\\frac{f(1+h)-f(1)}{h}\\quad(h\\ne0)$\n\n1. As $h\\to0$, the difference quotient approaches the finite value $f'(1)$.\n\n2. Its product with $h$ approaches zero.\n\n$\\lim_{h\\to0}[f(1+h)-f(1)]=0$\n\n$\\lim_{x\\to1}f(x)=f(1)$\n\n$\\lim_{h\\to0}f(1+h)=f(1)$\n\nContinuity alone does not imply differentiability."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 147,
+      "sourceGuard": "86d3e1b65d4cdb3ca4c9bd8b2c42c9c5",
+      "solutionGuard": "4c807a49d4aedf5eadfc26fed970ea57",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 577,
+          "order": 1,
+          "value": "\\text{تتذبذب (Oscillates)}"
+        },
+        {
+          "correct": true,
+          "id": 578,
+          "order": 2,
+          "value": "\\text{تتقارب (Converges)}"
+        },
+        {
+          "correct": false,
+          "id": 579,
+          "order": 3,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 580,
+          "order": 4,
+          "value": "\\text{تصبح ثابتة لاحقاً (Eventually constant)}"
+        }
+      ],
+      "correctOptionId": 578,
+      "originalStems": {
+        "Ar": "متتالية حقيقية رتيبة ومحدودة. أي عبارة صحيحة دائماً؟",
+        "En": "A real sequence is monotone and bounded. Which statement always holds?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "تذكّر مبرهنة تقارب المتتاليات الرتيبة.",
+              "En": "Recall the monotone convergence theorem."
+            },
+            {
+              "Ar": "ميّز بين التقارب والثبات ابتداءً من حد معين.",
+              "En": "Distinguish convergence from eventual constancy."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتتالية الحقيقية الرتيبة والمحدودة تتقارب إلى عدد حقيقي.",
+              "En": "Every bounded monotone real sequence converges to a real number."
+            },
+            "FormulaLatex": "a_n\\nearrow\\Rightarrow\\lim_{n\\to\\infty}a_n=\\sup\\{a_n:n\\ge1\\}",
+            "Steps": [
+              {
+                "Ar": "إذا كانت غير متناقصة ومحدودة من الأعلى، فإن حدها هو أصغر حد علوي.",
+                "En": "If nondecreasing and bounded above, its limit is its supremum."
+              },
+              {
+                "Ar": "وإذا كانت غير متزايدة ومحدودة من الأسفل، فإن حدها هو أكبر حد سفلي.",
+                "En": "If nonincreasing and bounded below, its limit is its infimum."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\exists L\\in\\mathbb R:\\ \\lim_{n\\to\\infty}a_n=L$",
+              "En": "$\\exists L\\in\\mathbb R:\\ \\lim_{n\\to\\infty}a_n=L$"
+            },
+            "Result": {
+              "Ar": "$\\lim_{n\\to\\infty}a_n=L\\in\\mathbb R$",
+              "En": "$\\lim_{n\\to\\infty}a_n=L\\in\\mathbb R$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$a_n=\\frac1n\\to0$",
+              "En": "$a_n=\\frac1n\\to0$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط بين التقارب وبين أن تصبح الحدود ثابتة بعد عدد من الخطوات.",
+              "En": "Do not confuse convergence with eventual constancy."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الرتابة تمنع التناوب المتكرر بين ارتفاع وانخفاض.",
+                "En": "Monotonicity rules out repeated alternating increases and decreases."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مبرهنة التقارب الرتيب تضمن التقارب هنا.",
+                "En": "Monotone convergence guarantees convergence here."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتتالية $1/n$ تتقارب دون أن تصبح ثابتة.",
+                "En": "The sequence $1/n$ converges without becoming constant."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتتالية الحقيقية الرتيبة والمحدودة تتقارب إلى عدد حقيقي.\n\n$a_n\\nearrow\\Rightarrow\\lim_{n\\to\\infty}a_n=\\sup\\{a_n:n\\ge1\\}$\n\n1. إذا كانت غير متناقصة ومحدودة من الأعلى، فإن حدها هو أصغر حد علوي.\n\n2. وإذا كانت غير متزايدة ومحدودة من الأسفل، فإن حدها هو أكبر حد سفلي.\n\n$\\exists L\\in\\mathbb R:\\ \\lim_{n\\to\\infty}a_n=L$\n\n$\\lim_{n\\to\\infty}a_n=L\\in\\mathbb R$\n\n$a_n=\\frac1n\\to0$\n\nلا تخلط بين التقارب وبين أن تصبح الحدود ثابتة بعد عدد من الخطوات.",
+        "DetailedSolutionEn": "Every bounded monotone real sequence converges to a real number.\n\n$a_n\\nearrow\\Rightarrow\\lim_{n\\to\\infty}a_n=\\sup\\{a_n:n\\ge1\\}$\n\n1. If nondecreasing and bounded above, its limit is its supremum.\n\n2. If nonincreasing and bounded below, its limit is its infimum.\n\n$\\exists L\\in\\mathbb R:\\ \\lim_{n\\to\\infty}a_n=L$\n\n$\\lim_{n\\to\\infty}a_n=L\\in\\mathbb R$\n\n$a_n=\\frac1n\\to0$\n\nDo not confuse convergence with eventual constancy."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 153,
+      "sourceGuard": "2cf665ef0c25d1356f4cf28cfbf87357",
+      "solutionGuard": "3cfba0a6f18b1d2931726e04b9abf6e0",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 601,
+          "order": 1,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 602,
+          "order": 2,
+          "value": "15"
+        },
+        {
+          "correct": false,
+          "id": 603,
+          "order": 3,
+          "value": "17"
+        },
+        {
+          "correct": false,
+          "id": 604,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 601,
+      "originalStems": {
+        "Ar": "المتتالية 2، 5، 8، 11؛ ما الحد الخامس؟",
+        "En": "Sequence 2, 5, 8, 11; find the fifth term."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "أكمل النمط بإضافة المقدار نفسه في كل مرة: $2,5,8,11,?$",
+        "QuestionTextEn": "Complete the pattern by adding the same amount each time: $2,5,8,11,?$",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اطرح كل حد من الحد الذي يليه.",
+              "En": "Subtract each term from the following term."
+            },
+            {
+              "Ar": "أضف الفرق نفسه إلى الحد الأخير.",
+              "En": "Add the same difference to the final term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في النمط الحسابي تكون الزيادة ثابتة.",
+              "En": "An arithmetic pattern has a constant increment."
+            },
+            "FormulaLatex": "a_{n+1}=a_n+d",
+            "Steps": [
+              {
+                "Ar": "الفرق المشترك هو $5-2=3$.",
+                "En": "The common difference is $5-2=3$."
+              },
+              {
+                "Ar": "نضيف 3 إلى 11 لإيجاد الحد الخامس.",
+                "En": "Add 3 to 11 to find the fifth term."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$11+3=14$",
+              "En": "$11+3=14$"
+            },
+            "Result": {
+              "Ar": "$14$",
+              "En": "$14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2+4\\times3=14$",
+              "En": "$2+4\\times3=14$"
+            },
+            "CommonError": {
+              "Ar": "لا تغيّر مقدار الزيادة بين الحدود.",
+              "En": "Keep the increment constant."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 4 وليس 3.",
+                "En": "This differs from the preceding term by 4, not 3."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 6 وليس 3.",
+                "En": "This differs from the preceding term by 6, not 3."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 1 وليس 3.",
+                "En": "This differs from the preceding term by 1, not 3."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في النمط الحسابي تكون الزيادة ثابتة.\n\n$a_{n+1}=a_n+d$\n\n1. الفرق المشترك هو $5-2=3$.\n\n2. نضيف 3 إلى 11 لإيجاد الحد الخامس.\n\n$11+3=14$\n\n$14$\n\n$2+4\\times3=14$\n\nلا تغيّر مقدار الزيادة بين الحدود.",
+        "DetailedSolutionEn": "An arithmetic pattern has a constant increment.\n\n$a_{n+1}=a_n+d$\n\n1. The common difference is $5-2=3$.\n\n2. Add 3 to 11 to find the fifth term.\n\n$11+3=14$\n\n$14$\n\n$2+4\\times3=14$\n\nKeep the increment constant."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 159,
+      "sourceGuard": "b71a221ba015f11993decce17c7ff956",
+      "solutionGuard": "52162cfa54f10756d119aaf7c6c5eef9",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 625,
+          "order": 1,
+          "value": "\\frac{2}{7}"
+        },
+        {
+          "correct": false,
+          "id": 626,
+          "order": 2,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": true,
+          "id": 627,
+          "order": 3,
+          "value": "\\frac{1}{7}"
+        },
+        {
+          "correct": false,
+          "id": 628,
+          "order": 4,
+          "value": "\\frac{6}{7}"
+        }
+      ],
+      "correctOptionId": 627,
+      "originalStems": {
+        "Ar": "في كيس 1 كرات حمراء و6 زرقاء. ما احتمال سحب حمراء؟",
+        "En": "A bag has 1 red and 6 blue balls. Find the probability of red."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في كيس كرة حمراء واحدة وست كرات زرقاء. نسحب كرة واحدة عشوائياً بحيث تكون فرص سحب جميع الكرات متساوية. ما احتمال سحب كرة حمراء؟",
+        "QuestionTextEn": "A bag contains 1 red and 6 blue balls. One ball is drawn uniformly at random. What is the probability of drawing a red ball?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب عدد الكرات كلها.",
+              "En": "Count all the balls."
+            },
+            {
+              "Ar": "ضع عدد الكرات الحمراء في البسط والعدد الكلي في المقام.",
+              "En": "Use the red count as numerator and total count as denominator."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.",
+              "En": "For equally likely draws, divide favorable count by total count."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "العدد الكلي $1+6=7$.",
+                "En": "Total count is $1+6=7$."
+              },
+              {
+                "Ar": "عدد الكرات الحمراء 1.",
+                "En": "There are 1 red balls."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{1}{7}$",
+              "En": "$\\frac{1}{7}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{7}$",
+              "En": "$\\frac{1}{7}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{1}{7}+\\frac{6}{7}=1$",
+              "En": "$\\frac{1}{7}+\\frac{6}{7}=1$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+              "En": "Do not use the blue count alone as denominator."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 1 كرة حمراء من أصل 7 كرة.",
+                "En": "This fraction does not represent 1 red balls out of 7 total balls."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 1 كرة حمراء من أصل 7 كرة.",
+                "En": "This fraction does not represent 1 red balls out of 7 total balls."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 1 كرة حمراء من أصل 7 كرة.",
+                "En": "This fraction does not represent 1 red balls out of 7 total balls."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. العدد الكلي $1+6=7$.\n\n2. عدد الكرات الحمراء 1.\n\n$\\frac{1}{7}$\n\n$\\frac{1}{7}$\n\n$\\frac{1}{7}+\\frac{6}{7}=1$\n\nلا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+        "DetailedSolutionEn": "For equally likely draws, divide favorable count by total count.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. Total count is $1+6=7$.\n\n2. There are 1 red balls.\n\n$\\frac{1}{7}$\n\n$\\frac{1}{7}$\n\n$\\frac{1}{7}+\\frac{6}{7}=1$\n\nDo not use the blue count alone as denominator."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 165,
+      "sourceGuard": "c5aa38e119859571d01e6322a186fbd5",
+      "solutionGuard": "b9f1be4c8b929eb78842910ca040be37",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 649,
+          "order": 1,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 650,
+          "order": 2,
+          "value": "22"
+        },
+        {
+          "correct": false,
+          "id": 651,
+          "order": 3,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 652,
+          "order": 4,
+          "value": "19"
+        }
+      ],
+      "correctOptionId": 652,
+      "originalStems": {
+        "Ar": "المتتالية 3، 7، 11، 15؛ ما الحد الخامس؟",
+        "En": "Sequence 3, 7, 11, 15; find the fifth term."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "أكمل النمط بإضافة المقدار نفسه في كل مرة: $3,7,11,15,?$",
+        "QuestionTextEn": "Complete the pattern by adding the same amount each time: $3,7,11,15,?$",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اطرح كل حد من الحد الذي يليه.",
+              "En": "Subtract each term from the following term."
+            },
+            {
+              "Ar": "أضف الفرق نفسه إلى الحد الأخير.",
+              "En": "Add the same difference to the final term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في النمط الحسابي تكون الزيادة ثابتة.",
+              "En": "An arithmetic pattern has a constant increment."
+            },
+            "FormulaLatex": "a_{n+1}=a_n+d",
+            "Steps": [
+              {
+                "Ar": "الفرق المشترك هو $7-3=4$.",
+                "En": "The common difference is $7-3=4$."
+              },
+              {
+                "Ar": "نضيف 4 إلى 15 لإيجاد الحد الخامس.",
+                "En": "Add 4 to 15 to find the fifth term."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$15+4=19$",
+              "En": "$15+4=19$"
+            },
+            "Result": {
+              "Ar": "$19$",
+              "En": "$19$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3+4\\times4=19$",
+              "En": "$3+4\\times4=19$"
+            },
+            "CommonError": {
+              "Ar": "لا تغيّر مقدار الزيادة بين الحدود.",
+              "En": "Keep the increment constant."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 5 وليس 4.",
+                "En": "This differs from the preceding term by 5, not 4."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 7 وليس 4.",
+                "En": "This differs from the preceding term by 7, not 4."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 2 وليس 4.",
+                "En": "This differs from the preceding term by 2, not 4."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في النمط الحسابي تكون الزيادة ثابتة.\n\n$a_{n+1}=a_n+d$\n\n1. الفرق المشترك هو $7-3=4$.\n\n2. نضيف 4 إلى 15 لإيجاد الحد الخامس.\n\n$15+4=19$\n\n$19$\n\n$3+4\\times4=19$\n\nلا تغيّر مقدار الزيادة بين الحدود.",
+        "DetailedSolutionEn": "An arithmetic pattern has a constant increment.\n\n$a_{n+1}=a_n+d$\n\n1. The common difference is $7-3=4$.\n\n2. Add 4 to 15 to find the fifth term.\n\n$15+4=19$\n\n$19$\n\n$3+4\\times4=19$\n\nKeep the increment constant."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 171,
+      "sourceGuard": "4013e765ee589aa7d0cd517f483db733",
+      "solutionGuard": "76afeaf103696ac628a1aa0d138ff408",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 673,
+          "order": 1,
+          "value": "\\frac{2}{10}"
+        },
+        {
+          "correct": true,
+          "id": 674,
+          "order": 2,
+          "value": "\\frac{2}{9}"
+        },
+        {
+          "correct": false,
+          "id": 675,
+          "order": 3,
+          "value": "\\frac{7}{9}"
+        },
+        {
+          "correct": false,
+          "id": 676,
+          "order": 4,
+          "value": "\\frac{3}{9}"
+        }
+      ],
+      "correctOptionId": 674,
+      "originalStems": {
+        "Ar": "في كيس 2 كرات حمراء و7 زرقاء. ما احتمال سحب حمراء؟",
+        "En": "A bag has 2 red and 7 blue balls. Find the probability of red."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في كيس كرتان حمراوان وسبع كرات زرقاء. نسحب كرة واحدة عشوائياً بحيث تكون فرص سحب جميع الكرات متساوية. ما احتمال سحب كرة حمراء؟",
+        "QuestionTextEn": "A bag contains 2 red and 7 blue balls. One ball is drawn uniformly at random. What is the probability of drawing a red ball?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب عدد الكرات كلها.",
+              "En": "Count all the balls."
+            },
+            {
+              "Ar": "ضع عدد الكرات الحمراء في البسط والعدد الكلي في المقام.",
+              "En": "Use the red count as numerator and total count as denominator."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.",
+              "En": "For equally likely draws, divide favorable count by total count."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "العدد الكلي $2+7=9$.",
+                "En": "Total count is $2+7=9$."
+              },
+              {
+                "Ar": "عدد الكرات الحمراء 2.",
+                "En": "There are 2 red balls."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{2}{9}$",
+              "En": "$\\frac{2}{9}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{2}{9}$",
+              "En": "$\\frac{2}{9}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{2}{9}+\\frac{7}{9}=1$",
+              "En": "$\\frac{2}{9}+\\frac{7}{9}=1$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+              "En": "Do not use the blue count alone as denominator."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 2 كرة حمراء من أصل 9 كرة.",
+                "En": "This fraction does not represent 2 red balls out of 9 total balls."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 2 كرة حمراء من أصل 9 كرة.",
+                "En": "This fraction does not represent 2 red balls out of 9 total balls."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 2 كرة حمراء من أصل 9 كرة.",
+                "En": "This fraction does not represent 2 red balls out of 9 total balls."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. العدد الكلي $2+7=9$.\n\n2. عدد الكرات الحمراء 2.\n\n$\\frac{2}{9}$\n\n$\\frac{2}{9}$\n\n$\\frac{2}{9}+\\frac{7}{9}=1$\n\nلا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+        "DetailedSolutionEn": "For equally likely draws, divide favorable count by total count.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. Total count is $2+7=9$.\n\n2. There are 2 red balls.\n\n$\\frac{2}{9}$\n\n$\\frac{2}{9}$\n\n$\\frac{2}{9}+\\frac{7}{9}=1$\n\nDo not use the blue count alone as denominator."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 177,
+      "sourceGuard": "695bf4d438f630737b571f6945928d59",
+      "solutionGuard": "e4194908e2475e6f92ec77bf0040a466",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 697,
+          "order": 1,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 698,
+          "order": 2,
+          "value": "22"
+        },
+        {
+          "correct": true,
+          "id": 699,
+          "order": 3,
+          "value": "24"
+        },
+        {
+          "correct": false,
+          "id": 700,
+          "order": 4,
+          "value": "25"
+        }
+      ],
+      "correctOptionId": 699,
+      "originalStems": {
+        "Ar": "المتتالية 4، 9، 14، 19؛ ما الحد الخامس؟",
+        "En": "Sequence 4, 9, 14, 19; find the fifth term."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "أكمل النمط بإضافة المقدار نفسه في كل مرة: $4,9,14,19,?$",
+        "QuestionTextEn": "Complete the pattern by adding the same amount each time: $4,9,14,19,?$",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اطرح كل حد من الحد الذي يليه.",
+              "En": "Subtract each term from the following term."
+            },
+            {
+              "Ar": "أضف الفرق نفسه إلى الحد الأخير.",
+              "En": "Add the same difference to the final term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في النمط الحسابي تكون الزيادة ثابتة.",
+              "En": "An arithmetic pattern has a constant increment."
+            },
+            "FormulaLatex": "a_{n+1}=a_n+d",
+            "Steps": [
+              {
+                "Ar": "الفرق المشترك هو $9-4=5$.",
+                "En": "The common difference is $9-4=5$."
+              },
+              {
+                "Ar": "نضيف 5 إلى 19 لإيجاد الحد الخامس.",
+                "En": "Add 5 to 19 to find the fifth term."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$19+5=24$",
+              "En": "$19+5=24$"
+            },
+            "Result": {
+              "Ar": "$24$",
+              "En": "$24$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4+4\\times5=24$",
+              "En": "$4+4\\times5=24$"
+            },
+            "CommonError": {
+              "Ar": "لا تغيّر مقدار الزيادة بين الحدود.",
+              "En": "Keep the increment constant."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 8 وليس 5.",
+                "En": "This differs from the preceding term by 8, not 5."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 3 وليس 5.",
+                "En": "This differs from the preceding term by 3, not 5."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 6 وليس 5.",
+                "En": "This differs from the preceding term by 6, not 5."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في النمط الحسابي تكون الزيادة ثابتة.\n\n$a_{n+1}=a_n+d$\n\n1. الفرق المشترك هو $9-4=5$.\n\n2. نضيف 5 إلى 19 لإيجاد الحد الخامس.\n\n$19+5=24$\n\n$24$\n\n$4+4\\times5=24$\n\nلا تغيّر مقدار الزيادة بين الحدود.",
+        "DetailedSolutionEn": "An arithmetic pattern has a constant increment.\n\n$a_{n+1}=a_n+d$\n\n1. The common difference is $9-4=5$.\n\n2. Add 5 to 19 to find the fifth term.\n\n$19+5=24$\n\n$24$\n\n$4+4\\times5=24$\n\nKeep the increment constant."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 183,
+      "sourceGuard": "981e94d4f807e5d1b7745027e1193332",
+      "solutionGuard": "b2866ca6928d175b98a01a2db85d2a11",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 721,
+          "order": 1,
+          "value": "\\frac{3}{11}"
+        },
+        {
+          "correct": false,
+          "id": 722,
+          "order": 2,
+          "value": "\\frac{8}{11}"
+        },
+        {
+          "correct": false,
+          "id": 723,
+          "order": 3,
+          "value": "\\frac{4}{11}"
+        },
+        {
+          "correct": false,
+          "id": 724,
+          "order": 4,
+          "value": "\\frac{3}{12}"
+        }
+      ],
+      "correctOptionId": 721,
+      "originalStems": {
+        "Ar": "في كيس 3 كرات حمراء و8 زرقاء. ما احتمال سحب حمراء؟",
+        "En": "A bag has 3 red and 8 blue balls. Find the probability of red."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في كيس ثلاث كرات حمراء وثماني كرات زرقاء. نسحب كرة واحدة عشوائياً بحيث تكون فرص سحب جميع الكرات متساوية. ما احتمال سحب كرة حمراء؟",
+        "QuestionTextEn": "A bag contains 3 red and 8 blue balls. One ball is drawn uniformly at random. What is the probability of drawing a red ball?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب عدد الكرات كلها.",
+              "En": "Count all the balls."
+            },
+            {
+              "Ar": "ضع عدد الكرات الحمراء في البسط والعدد الكلي في المقام.",
+              "En": "Use the red count as numerator and total count as denominator."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.",
+              "En": "For equally likely draws, divide favorable count by total count."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "العدد الكلي $3+8=11$.",
+                "En": "Total count is $3+8=11$."
+              },
+              {
+                "Ar": "عدد الكرات الحمراء 3.",
+                "En": "There are 3 red balls."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{3}{11}$",
+              "En": "$\\frac{3}{11}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{3}{11}$",
+              "En": "$\\frac{3}{11}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{3}{11}+\\frac{8}{11}=1$",
+              "En": "$\\frac{3}{11}+\\frac{8}{11}=1$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+              "En": "Do not use the blue count alone as denominator."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 3 كرة حمراء من أصل 11 كرة.",
+                "En": "This fraction does not represent 3 red balls out of 11 total balls."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 3 كرة حمراء من أصل 11 كرة.",
+                "En": "This fraction does not represent 3 red balls out of 11 total balls."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الكسر لا يطابق 3 كرة حمراء من أصل 11 كرة.",
+                "En": "This fraction does not represent 3 red balls out of 11 total balls."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند تساوي فرص السحب، نقسم عدد الكرات المطلوبة على العدد الكلي.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. العدد الكلي $3+8=11$.\n\n2. عدد الكرات الحمراء 3.\n\n$\\frac{3}{11}$\n\n$\\frac{3}{11}$\n\n$\\frac{3}{11}+\\frac{8}{11}=1$\n\nلا تستخدم عدد الكرات الزرقاء وحده مقاماً.",
+        "DetailedSolutionEn": "For equally likely draws, divide favorable count by total count.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. Total count is $3+8=11$.\n\n2. There are 3 red balls.\n\n$\\frac{3}{11}$\n\n$\\frac{3}{11}$\n\n$\\frac{3}{11}+\\frac{8}{11}=1$\n\nDo not use the blue count alone as denominator."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 189,
+      "sourceGuard": "960d6b2aa0bb7b048c69458341bd1f60",
+      "solutionGuard": "c3c34c6b694206d11465a6ccc125a9d9",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 745,
+          "order": 1,
+          "value": "27"
+        },
+        {
+          "correct": true,
+          "id": 746,
+          "order": 2,
+          "value": "29"
+        },
+        {
+          "correct": false,
+          "id": 747,
+          "order": 3,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 748,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "correctOptionId": 746,
+      "originalStems": {
+        "Ar": "المتتالية 5، 11، 17، 23؛ ما الحد الخامس؟",
+        "En": "Sequence 5, 11, 17, 23; find the fifth term."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "أكمل النمط بإضافة المقدار نفسه في كل مرة: $5,11,17,23,?$",
+        "QuestionTextEn": "Complete the pattern by adding the same amount each time: $5,11,17,23,?$",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اطرح كل حد من الحد الذي يليه.",
+              "En": "Subtract each term from the following term."
+            },
+            {
+              "Ar": "أضف الفرق نفسه إلى الحد الأخير.",
+              "En": "Add the same difference to the final term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في النمط الحسابي تكون الزيادة ثابتة.",
+              "En": "An arithmetic pattern has a constant increment."
+            },
+            "FormulaLatex": "a_{n+1}=a_n+d",
+            "Steps": [
+              {
+                "Ar": "الفرق المشترك هو $11-5=6$.",
+                "En": "The common difference is $11-5=6$."
+              },
+              {
+                "Ar": "نضيف 6 إلى 23 لإيجاد الحد الخامس.",
+                "En": "Add 6 to 23 to find the fifth term."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$23+6=29$",
+              "En": "$23+6=29$"
+            },
+            "Result": {
+              "Ar": "$29$",
+              "En": "$29$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$5+4\\times6=29$",
+              "En": "$5+4\\times6=29$"
+            },
+            "CommonError": {
+              "Ar": "لا تغيّر مقدار الزيادة بين الحدود.",
+              "En": "Keep the increment constant."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 4 وليس 6.",
+                "En": "This differs from the preceding term by 4, not 6."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 7 وليس 6.",
+                "En": "This differs from the preceding term by 7, not 6."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد يختلف عن الحد السابق بمقدار 9 وليس 6.",
+                "En": "This differs from the preceding term by 9, not 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في النمط الحسابي تكون الزيادة ثابتة.\n\n$a_{n+1}=a_n+d$\n\n1. الفرق المشترك هو $11-5=6$.\n\n2. نضيف 6 إلى 23 لإيجاد الحد الخامس.\n\n$23+6=29$\n\n$29$\n\n$5+4\\times6=29$\n\nلا تغيّر مقدار الزيادة بين الحدود.",
+        "DetailedSolutionEn": "An arithmetic pattern has a constant increment.\n\n$a_{n+1}=a_n+d$\n\n1. The common difference is $11-5=6$.\n\n2. Add 6 to 23 to find the fifth term.\n\n$23+6=29$\n\n$29$\n\n$5+4\\times6=29$\n\nKeep the increment constant."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    }
+  ]
+}
