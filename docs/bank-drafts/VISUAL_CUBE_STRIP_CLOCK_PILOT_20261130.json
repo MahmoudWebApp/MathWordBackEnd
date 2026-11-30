@@ -1,0 +1,1621 @@
+{
+  "status": "OFFLINE_CUBE_STRIP_CLOCK_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 6,
+    "colorSpecifications": 1,
+    "optionsRead": 28,
+    "uniqueCorrectOptionVerified": 7,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "2374 layout intentionally compares methods and needs rendered review to ensure overlap/gap distinctions; option C spans exactly 240 units. 2265 and 2322 require hidden edge and mark QA. 2376 is a semantic specification only. No actual rendered visual approval."
+  ],
+  "rows": [
+    {
+      "problemId": 2265,
+      "sourceGuard": "c58c5acc5f06d163b7279bbbe70cf5aa",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9049,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 9050,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 9051,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 9052,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 9050,
+      "correctValue": "6",
+      "originalStems": {
+        "Ar": "اختير وجهان متجاوران من مكعب يشتركان في حرف كامل. نضع نقطة عند كل رأس للوجهين، دون تكرار النقطة المشتركة. كم نقطة مختلفة نضع؟",
+        "En": "Two adjacent faces of a cube share an entire edge. Mark every vertex of both faces, without marking a shared vertex twice. How many distinct points are marked?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 220,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 220,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 90,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 90,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 270,
+              "y1": 40,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 140,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "hidden-0-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 140,
+              "y2": 53.43333333333334
+            },
+            {
+              "id": "hidden-0-1",
+              "type": "segment",
+              "x1": 140,
+              "y1": 61.666666666666664,
+              "x2": 140,
+              "y2": 75.1
+            },
+            {
+              "id": "hidden-0-2",
+              "type": "segment",
+              "x1": 140,
+              "y1": 83.33333333333333,
+              "x2": 140,
+              "y2": 96.76666666666668
+            },
+            {
+              "id": "hidden-0-3",
+              "type": "segment",
+              "x1": 140,
+              "y1": 105,
+              "x2": 140,
+              "y2": 118.43333333333334
+            },
+            {
+              "id": "hidden-0-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 126.66666666666666,
+              "x2": 140,
+              "y2": 140.10000000000002
+            },
+            {
+              "id": "hidden-0-5",
+              "type": "segment",
+              "x1": 140,
+              "y1": 148.33333333333334,
+              "x2": 140,
+              "y2": 161.76666666666665
+            },
+            {
+              "id": "hidden-1-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 170,
+              "x2": 153.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-1",
+              "type": "segment",
+              "x1": 161.66666666666666,
+              "y1": 170,
+              "x2": 175.1,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-2",
+              "type": "segment",
+              "x1": 183.33333333333331,
+              "y1": 170,
+              "x2": 196.76666666666668,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-3",
+              "type": "segment",
+              "x1": 205,
+              "y1": 170,
+              "x2": 218.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-4",
+              "type": "segment",
+              "x1": 226.66666666666666,
+              "y1": 170,
+              "x2": 240.10000000000002,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-5",
+              "type": "segment",
+              "x1": 248.33333333333334,
+              "y1": 170,
+              "x2": 261.76666666666665,
+              "y2": 170
+            },
+            {
+              "id": "hidden-2-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 95.16666666666667,
+              "y2": 210.35
+            },
+            {
+              "id": "hidden-2-1",
+              "type": "segment",
+              "x1": 98.33333333333333,
+              "y1": 207.5,
+              "x2": 103.5,
+              "y2": 202.85
+            },
+            {
+              "id": "hidden-2-2",
+              "type": "segment",
+              "x1": 106.66666666666666,
+              "y1": 200,
+              "x2": 111.83333333333334,
+              "y2": 195.35
+            },
+            {
+              "id": "hidden-2-3",
+              "type": "segment",
+              "x1": 115,
+              "y1": 192.5,
+              "x2": 120.16666666666667,
+              "y2": 187.85
+            },
+            {
+              "id": "hidden-2-4",
+              "type": "segment",
+              "x1": 123.33333333333333,
+              "y1": 185,
+              "x2": 128.5,
+              "y2": 180.35
+            },
+            {
+              "id": "hidden-2-5",
+              "type": "segment",
+              "x1": 131.66666666666669,
+              "y1": 177.5,
+              "x2": 136.83333333333334,
+              "y2": 172.85
+            },
+            {
+              "id": "vertex-0",
+              "type": "point",
+              "x": 90,
+              "y": 85
+            },
+            {
+              "id": "vertex-1",
+              "type": "point",
+              "x": 220,
+              "y": 85
+            },
+            {
+              "id": "vertex-2",
+              "type": "point",
+              "x": 220,
+              "y": 215
+            },
+            {
+              "id": "vertex-3",
+              "type": "point",
+              "x": 90,
+              "y": 215
+            },
+            {
+              "id": "vertex-4",
+              "type": "point",
+              "x": 140,
+              "y": 40
+            },
+            {
+              "id": "vertex-5",
+              "type": "point",
+              "x": 270,
+              "y": 40
+            }
+          ],
+          "altTextAr": "مكعب بمنظور، ونقاط على رؤوس الوجه الأمامي والعلوي المتجاورين، مع حواف مخفية متقطعة.",
+          "altTextEn": "Perspective cube with dots at the vertices of the adjacent front and top faces, and dashed hidden edges."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2268,
+      "sourceGuard": "9e550fec97a6d190d41c1bd750c9ac89",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9061,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 9062,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9063,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 9064,
+          "order": 4,
+          "value": "11"
+        }
+      ],
+      "correctOptionId": 9062,
+      "correctValue": "5",
+      "originalStems": {
+        "Ar": "ثلاث قطع متطابقة تمثل معاً ثلاثة أثمان شريط كامل. كم قطعة أخرى من النوع نفسه نحتاج لإكمال الشريط؟",
+        "En": "Three identical pieces together represent three eighths of a full strip. How many more identical pieces are needed to complete the strip?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 390,
+            "height": 180
+          },
+          "objects": [
+            {
+              "id": "whole",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 30
+                },
+                {
+                  "x": 355,
+                  "y": 30
+                },
+                {
+                  "x": 355,
+                  "y": 66
+                },
+                {
+                  "x": 35,
+                  "y": 66
+                }
+              ]
+            },
+            {
+              "id": "piece-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 105
+                },
+                {
+                  "x": 75,
+                  "y": 105
+                },
+                {
+                  "x": 75,
+                  "y": 141
+                },
+                {
+                  "x": 35,
+                  "y": 141
+                }
+              ]
+            },
+            {
+              "id": "piece-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 75,
+                  "y": 105
+                },
+                {
+                  "x": 115,
+                  "y": 105
+                },
+                {
+                  "x": 115,
+                  "y": 141
+                },
+                {
+                  "x": 75,
+                  "y": 141
+                }
+              ]
+            },
+            {
+              "id": "piece-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 115,
+                  "y": 105
+                },
+                {
+                  "x": 155,
+                  "y": 105
+                },
+                {
+                  "x": 155,
+                  "y": 141
+                },
+                {
+                  "x": 115,
+                  "y": 141
+                }
+              ]
+            },
+            {
+              "id": "known",
+              "type": "segment",
+              "x1": 38,
+              "y1": 96,
+              "x2": 38.25,
+              "y2": 96,
+              "label": "3/8"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 200,
+              "y1": 140,
+              "x2": 200.25,
+              "y2": 140,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "شريط كامل غير مقسم، وتحته ثلاث قطع متطابقة تمثل ثلاثة أثمان طوله. الجزء المطلوب إكماله غير مقسم.",
+          "altTextEn": "An undivided full strip, with three identical pieces beneath it representing three eighths of its length. The remaining length is not partitioned."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2322,
+      "sourceGuard": "4a8c45229f299c57b1a77afe38f22e31",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9277,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9278,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 9279,
+          "order": 3,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 9280,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 9279,
+      "correctValue": "11",
+      "originalStems": {
+        "Ar": "اختير حرف واحد من مكعب. كم حرفاً آخر في المكعب له الطول نفسه؟",
+        "En": "One edge of a cube is selected. How many other edges of the cube have the same length?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 220,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 220,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 90,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 90,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 270,
+              "y1": 40,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 140,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "hidden-0-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 140,
+              "y2": 53.43333333333334
+            },
+            {
+              "id": "hidden-0-1",
+              "type": "segment",
+              "x1": 140,
+              "y1": 61.666666666666664,
+              "x2": 140,
+              "y2": 75.1
+            },
+            {
+              "id": "hidden-0-2",
+              "type": "segment",
+              "x1": 140,
+              "y1": 83.33333333333333,
+              "x2": 140,
+              "y2": 96.76666666666668
+            },
+            {
+              "id": "hidden-0-3",
+              "type": "segment",
+              "x1": 140,
+              "y1": 105,
+              "x2": 140,
+              "y2": 118.43333333333334
+            },
+            {
+              "id": "hidden-0-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 126.66666666666666,
+              "x2": 140,
+              "y2": 140.10000000000002
+            },
+            {
+              "id": "hidden-0-5",
+              "type": "segment",
+              "x1": 140,
+              "y1": 148.33333333333334,
+              "x2": 140,
+              "y2": 161.76666666666665
+            },
+            {
+              "id": "hidden-1-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 170,
+              "x2": 153.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-1",
+              "type": "segment",
+              "x1": 161.66666666666666,
+              "y1": 170,
+              "x2": 175.1,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-2",
+              "type": "segment",
+              "x1": 183.33333333333331,
+              "y1": 170,
+              "x2": 196.76666666666668,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-3",
+              "type": "segment",
+              "x1": 205,
+              "y1": 170,
+              "x2": 218.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-4",
+              "type": "segment",
+              "x1": 226.66666666666666,
+              "y1": 170,
+              "x2": 240.10000000000002,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-5",
+              "type": "segment",
+              "x1": 248.33333333333334,
+              "y1": 170,
+              "x2": 261.76666666666665,
+              "y2": 170
+            },
+            {
+              "id": "hidden-2-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 95.16666666666667,
+              "y2": 210.35
+            },
+            {
+              "id": "hidden-2-1",
+              "type": "segment",
+              "x1": 98.33333333333333,
+              "y1": 207.5,
+              "x2": 103.5,
+              "y2": 202.85
+            },
+            {
+              "id": "hidden-2-2",
+              "type": "segment",
+              "x1": 106.66666666666666,
+              "y1": 200,
+              "x2": 111.83333333333334,
+              "y2": 195.35
+            },
+            {
+              "id": "hidden-2-3",
+              "type": "segment",
+              "x1": 115,
+              "y1": 192.5,
+              "x2": 120.16666666666667,
+              "y2": 187.85
+            },
+            {
+              "id": "hidden-2-4",
+              "type": "segment",
+              "x1": 123.33333333333333,
+              "y1": 185,
+              "x2": 128.5,
+              "y2": 180.35
+            },
+            {
+              "id": "hidden-2-5",
+              "type": "segment",
+              "x1": 131.66666666666669,
+              "y1": 177.5,
+              "x2": 136.83333333333334,
+              "y2": 172.85
+            },
+            {
+              "id": "selected",
+              "type": "segment",
+              "x1": 140,
+              "y1": 232,
+              "x2": 140.25,
+              "y2": 232,
+              "label": "e"
+            },
+            {
+              "id": "selection-guide",
+              "type": "segment",
+              "x1": 155,
+              "y1": 224,
+              "x2": 155,
+              "y2": 215
+            }
+          ],
+          "altTextAr": "مكعب بمنظور مع حواف مخفية متقطعة، والحرف الأمامي السفلي محدد بالرمز e.",
+          "altTextEn": "Perspective cube with dashed hidden edges; the lower front edge is marked e."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2374,
+      "sourceGuard": "c90cdfbf2ce2cc3f13a2958b65371014",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9485,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 9486,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 9487,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 9488,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 9487,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "نريد قياس طول قلم باستعمال عيدان متساوية. أي طريقة صحيحة؟ A: عيدان متداخلة؛ B: عيدان بينها فراغات؛ C: عيدان متجاورة من طرف القلم إلى طرفه دون فراغات؛ D: عيدان بأطوال مختلفة.",
+        "En": "To measure a pencil using equal sticks, which method is valid? A: overlapping sticks; B: sticks with gaps; C: end-to-end sticks covering the pencil with no gaps; D: sticks of different lengths."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 340,
+            "height": 325
+          },
+          "objects": [
+            {
+              "id": "choice-0",
+              "type": "segment",
+              "x1": 10,
+              "y1": 55,
+              "x2": 10.25,
+              "y2": 55,
+              "label": "A"
+            },
+            {
+              "id": "pencil-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 35
+                },
+                {
+                  "x": 255,
+                  "y": 35
+                },
+                {
+                  "x": 285,
+                  "y": 44
+                },
+                {
+                  "x": 255,
+                  "y": 53
+                },
+                {
+                  "x": 45,
+                  "y": 53
+                }
+              ]
+            },
+            {
+              "id": "stick-0-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 64
+                },
+                {
+                  "x": 135,
+                  "y": 64
+                },
+                {
+                  "x": 135,
+                  "y": 75
+                },
+                {
+                  "x": 45,
+                  "y": 75
+                }
+              ]
+            },
+            {
+              "id": "stick-0-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 115,
+                  "y": 69
+                },
+                {
+                  "x": 205,
+                  "y": 69
+                },
+                {
+                  "x": 205,
+                  "y": 80
+                },
+                {
+                  "x": 115,
+                  "y": 80
+                }
+              ]
+            },
+            {
+              "id": "stick-0-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 195,
+                  "y": 64
+                },
+                {
+                  "x": 285,
+                  "y": 64
+                },
+                {
+                  "x": 285,
+                  "y": 75
+                },
+                {
+                  "x": 195,
+                  "y": 75
+                }
+              ]
+            },
+            {
+              "id": "choice-1",
+              "type": "segment",
+              "x1": 10,
+              "y1": 125,
+              "x2": 10.25,
+              "y2": 125,
+              "label": "B"
+            },
+            {
+              "id": "pencil-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 105
+                },
+                {
+                  "x": 255,
+                  "y": 105
+                },
+                {
+                  "x": 285,
+                  "y": 114
+                },
+                {
+                  "x": 255,
+                  "y": 123
+                },
+                {
+                  "x": 45,
+                  "y": 123
+                }
+              ]
+            },
+            {
+              "id": "stick-1-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 134
+                },
+                {
+                  "x": 115,
+                  "y": 134
+                },
+                {
+                  "x": 115,
+                  "y": 145
+                },
+                {
+                  "x": 45,
+                  "y": 145
+                }
+              ]
+            },
+            {
+              "id": "stick-1-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 130,
+                  "y": 134
+                },
+                {
+                  "x": 200,
+                  "y": 134
+                },
+                {
+                  "x": 200,
+                  "y": 145
+                },
+                {
+                  "x": 130,
+                  "y": 145
+                }
+              ]
+            },
+            {
+              "id": "stick-1-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 215,
+                  "y": 134
+                },
+                {
+                  "x": 285,
+                  "y": 134
+                },
+                {
+                  "x": 285,
+                  "y": 145
+                },
+                {
+                  "x": 215,
+                  "y": 145
+                }
+              ]
+            },
+            {
+              "id": "choice-2",
+              "type": "segment",
+              "x1": 10,
+              "y1": 195,
+              "x2": 10.25,
+              "y2": 195,
+              "label": "C"
+            },
+            {
+              "id": "pencil-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 175
+                },
+                {
+                  "x": 255,
+                  "y": 175
+                },
+                {
+                  "x": 285,
+                  "y": 184
+                },
+                {
+                  "x": 255,
+                  "y": 193
+                },
+                {
+                  "x": 45,
+                  "y": 193
+                }
+              ]
+            },
+            {
+              "id": "stick-2-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 204
+                },
+                {
+                  "x": 125,
+                  "y": 204
+                },
+                {
+                  "x": 125,
+                  "y": 215
+                },
+                {
+                  "x": 45,
+                  "y": 215
+                }
+              ]
+            },
+            {
+              "id": "stick-2-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 125,
+                  "y": 204
+                },
+                {
+                  "x": 205,
+                  "y": 204
+                },
+                {
+                  "x": 205,
+                  "y": 215
+                },
+                {
+                  "x": 125,
+                  "y": 215
+                }
+              ]
+            },
+            {
+              "id": "stick-2-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 205,
+                  "y": 204
+                },
+                {
+                  "x": 285,
+                  "y": 204
+                },
+                {
+                  "x": 285,
+                  "y": 215
+                },
+                {
+                  "x": 205,
+                  "y": 215
+                }
+              ]
+            },
+            {
+              "id": "choice-3",
+              "type": "segment",
+              "x1": 10,
+              "y1": 265,
+              "x2": 10.25,
+              "y2": 265,
+              "label": "D"
+            },
+            {
+              "id": "pencil-3",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 245
+                },
+                {
+                  "x": 255,
+                  "y": 245
+                },
+                {
+                  "x": 285,
+                  "y": 254
+                },
+                {
+                  "x": 255,
+                  "y": 263
+                },
+                {
+                  "x": 45,
+                  "y": 263
+                }
+              ]
+            },
+            {
+              "id": "stick-3-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 45,
+                  "y": 274
+                },
+                {
+                  "x": 95,
+                  "y": 274
+                },
+                {
+                  "x": 95,
+                  "y": 285
+                },
+                {
+                  "x": 45,
+                  "y": 285
+                }
+              ]
+            },
+            {
+              "id": "stick-3-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 95,
+                  "y": 274
+                },
+                {
+                  "x": 205,
+                  "y": 274
+                },
+                {
+                  "x": 205,
+                  "y": 285
+                },
+                {
+                  "x": 95,
+                  "y": 285
+                }
+              ]
+            },
+            {
+              "id": "stick-3-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 205,
+                  "y": 274
+                },
+                {
+                  "x": 285,
+                  "y": 274
+                },
+                {
+                  "x": 285,
+                  "y": 285
+                },
+                {
+                  "x": 205,
+                  "y": 285
+                }
+              ]
+            }
+          ],
+          "altTextAr": "أربع طرق لقياس قلم: A عيدان متداخلة، B عيدان بينها فراغات، C عيدان متساوية متلامسة تغطي القلم، D عيدان غير متساوية.",
+          "altTextEn": "Four measurement methods: A overlapping sticks, B gaps, C equal end-to-end sticks spanning the pencil, D unequal sticks."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2377,
+      "sourceGuard": "d5856b722d1377d7fd75d296924c6d15",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9497,
+          "order": 1,
+          "value": "15"
+        },
+        {
+          "correct": true,
+          "id": 9498,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 9499,
+          "order": 3,
+          "value": "45"
+        },
+        {
+          "correct": false,
+          "id": 9500,
+          "order": 4,
+          "value": "60"
+        }
+      ],
+      "correctOptionId": 9498,
+      "correctValue": "30",
+      "originalStems": {
+        "Ar": "يشير عقرب الدقائق إلى 12. كم دقيقة تمر حتى يدور نصف دورة كاملة للمرة الأولى؟",
+        "En": "The minute hand points to 12. How many minutes pass before it first completes half a full turn?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 320,
+            "height": 300
+          },
+          "objects": [
+            {
+              "id": "dial",
+              "type": "circle",
+              "cx": 160,
+              "cy": 150,
+              "r": 110
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 160,
+              "y1": 51,
+              "x2": 160,
+              "y2": 40
+            },
+            {
+              "id": "n-0",
+              "type": "segment",
+              "x1": 148,
+              "y1": 83,
+              "x2": 148.25,
+              "y2": 83,
+              "label": "12"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 209.5,
+              "y1": 64.26348502534059,
+              "x2": 215,
+              "y2": 54.737205583711756
+            },
+            {
+              "id": "n-1",
+              "type": "segment",
+              "x1": 188,
+              "y1": 93.71796769724492,
+              "x2": 188.25,
+              "y2": 93.71796769724492,
+              "label": "1"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 245.73651497465943,
+              "y1": 100.5,
+              "x2": 255.26279441628827,
+              "y2": 95
+            },
+            {
+              "id": "n-2",
+              "type": "segment",
+              "x1": 217.2820323027551,
+              "y1": 123,
+              "x2": 217.5320323027551,
+              "y2": 123,
+              "label": "2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 259,
+              "y1": 150,
+              "x2": 270,
+              "y2": 150
+            },
+            {
+              "id": "n-3",
+              "type": "segment",
+              "x1": 228,
+              "y1": 163,
+              "x2": 228.25,
+              "y2": 163,
+              "label": "3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 245.73651497465943,
+              "y1": 199.5,
+              "x2": 255.26279441628827,
+              "y2": 205
+            },
+            {
+              "id": "n-4",
+              "type": "segment",
+              "x1": 217.2820323027551,
+              "y1": 203,
+              "x2": 217.5320323027551,
+              "y2": 203,
+              "label": "4"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 209.5,
+              "y1": 235.73651497465943,
+              "x2": 215,
+              "y2": 245.26279441628824
+            },
+            {
+              "id": "n-5",
+              "type": "segment",
+              "x1": 188,
+              "y1": 232.28203230275508,
+              "x2": 188.25,
+              "y2": 232.28203230275508,
+              "label": "5"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 160,
+              "y1": 249,
+              "x2": 160,
+              "y2": 260
+            },
+            {
+              "id": "n-6",
+              "type": "segment",
+              "x1": 148,
+              "y1": 243,
+              "x2": 148.25,
+              "y2": 243,
+              "label": "6"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 110.50000000000003,
+              "y1": 235.73651497465943,
+              "x2": 105.00000000000003,
+              "y2": 245.26279441628827
+            },
+            {
+              "id": "n-7",
+              "type": "segment",
+              "x1": 108.00000000000001,
+              "y1": 232.2820323027551,
+              "x2": 108.25000000000001,
+              "y2": 232.2820323027551,
+              "label": "7"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 74.26348502534057,
+              "y1": 199.5,
+              "x2": 64.73720558371174,
+              "y2": 205
+            },
+            {
+              "id": "n-8",
+              "type": "segment",
+              "x1": 78.7179676972449,
+              "y1": 203,
+              "x2": 78.9679676972449,
+              "y2": 203,
+              "label": "8"
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 61,
+              "y1": 150,
+              "x2": 50,
+              "y2": 150
+            },
+            {
+              "id": "n-9",
+              "type": "segment",
+              "x1": 68,
+              "y1": 163,
+              "x2": 68.25,
+              "y2": 163,
+              "label": "9"
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 74.26348502534059,
+              "y1": 100.49999999999999,
+              "x2": 64.73720558371176,
+              "y2": 94.99999999999999
+            },
+            {
+              "id": "n-10",
+              "type": "segment",
+              "x1": 78.71796769724492,
+              "y1": 123,
+              "x2": 78.96796769724492,
+              "y2": 123,
+              "label": "10"
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 110.49999999999996,
+              "y1": 64.2634850253406,
+              "x2": 104.99999999999994,
+              "y2": 54.737205583711784
+            },
+            {
+              "id": "n-11",
+              "type": "segment",
+              "x1": 107.99999999999997,
+              "y1": 93.71796769724493,
+              "x2": 108.24999999999997,
+              "y2": 93.71796769724493,
+              "label": "11"
+            },
+            {
+              "id": "minute",
+              "type": "vector",
+              "x1": 160,
+              "y1": 150,
+              "x2": 160,
+              "y2": 58
+            },
+            {
+              "id": "center",
+              "type": "point",
+              "x": 160,
+              "y": 150
+            }
+          ],
+          "altTextAr": "قرص ساعة مرقم من 1 إلى 12، وعقرب الدقائق فقط يشير إلى 12. لا يظهر موضعه النهائي.",
+          "altTextEn": "Clock face numbered 1 to 12, with only the minute hand pointing at 12. Its final position is not shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2379,
+      "sourceGuard": "e82248d60a3cc8194299de4e1e13cd42",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9505,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 9506,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 9507,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": true,
+          "id": 9508,
+          "order": 4,
+          "value": "120"
+        }
+      ],
+      "correctOptionId": 9508,
+      "correctValue": "120",
+      "originalStems": {
+        "Ar": "طول ضلع مربع 3 سم. ما محيطه بالمليمتر؟",
+        "En": "A square has side length 3 cm. What is its perimeter in millimetres?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 300,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 75,
+                  "y": 35
+                },
+                {
+                  "x": 225,
+                  "y": 35
+                },
+                {
+                  "x": 225,
+                  "y": 185
+                },
+                {
+                  "x": 75,
+                  "y": 185
+                }
+              ]
+            },
+            {
+              "id": "side",
+              "type": "segment",
+              "x1": 118,
+              "y1": 210,
+              "x2": 118.25,
+              "y2": 210,
+              "label": "3 cm"
+            }
+          ],
+          "altTextAr": "مربع طول ضلعه 3 سم.",
+          "altTextEn": "Square with side length 3 cm."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ],
+  "blockedColorSpecifications": [
+    {
+      "problemId": 2376,
+      "sourceGuard": "c630b7130cd22403b249b56cb35fe89f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9493,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 9494,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 9495,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9496,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 9495,
+      "correctValue": "3",
+      "originalStems": {
+        "Ar": "شريطان متساويا الطول. قُسّم الأول إلى نصفين ولُوّن نصف، وقُسّم الثاني إلى ستة أجزاء متساوية. كم جزءاً من الثاني يجب تلوينه ليطابق طول الجزء الملون من الأول؟",
+        "En": "Two strips have equal length. The first is divided into halves and one half is coloured. The second is divided into six equal parts. How many parts of the second must be coloured to match the coloured length of the first?"
+      },
+      "semanticModel": {
+        "kind": "equalBars",
+        "first": {
+          "segments": 2,
+          "coloredIndices": [
+            0
+          ]
+        },
+        "second": {
+          "segments": 6,
+          "coloredIndices": []
+        },
+        "equalTotalLength": true
+      },
+      "status": "BLOCKED_UNTIL_COLOR_RENDERER_CONTRACT_SUPPORTED"
+    }
+  ]
+}
