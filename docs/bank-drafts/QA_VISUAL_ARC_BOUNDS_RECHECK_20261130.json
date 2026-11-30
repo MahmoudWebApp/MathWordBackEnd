@@ -1,0 +1,71 @@
+{
+  "status": "OFFLINE_ARC_BOUNDS_REVIEW_ONLY",
+  "sourceHead": "d766283617621df128fd8c4a5608eac0c70f086a",
+  "summary": {
+    "reviewed": 2,
+    "analyticArcBoundsPassed": 2,
+    "staticScenesTotal": 132,
+    "staticObjectsTotal": 2009
+  },
+  "rows": [
+    {
+      "problemId": 3156,
+      "sourcePath": "docs/bank-drafts/VISUAL_COMPOUND_GEOMETRY_PILOT_20261130.json",
+      "sourceBlob": "16535ac65d7bfc00feb2bc125834b1d40b2d5e91",
+      "sourceGuard": "efb2af18ae0f90c1c1b6e2204c05af66",
+      "arc": {
+        "id": "semicircle",
+        "type": "angle",
+        "cx": 180,
+        "cy": 135,
+        "radius": 100,
+        "startDegrees": 0,
+        "endDegrees": 180
+      },
+      "viewport": {
+        "width": 360,
+        "height": 180
+      },
+      "actualArcBounds": {
+        "minX": 80,
+        "maxX": 280,
+        "minY": 35,
+        "maxY": 135
+      },
+      "minMargin": 35,
+      "status": "ANALYTIC_ARC_BOUNDS_PASS",
+      "note": "Signed sweep follows web anglePoint y=cy-r*sin(theta) and Flutter negative start/sweep. Stroke width 2; actual runtime render still pending."
+    },
+    {
+      "problemId": 3086,
+      "sourcePath": "docs/bank-drafts/VISUAL_BALANCE_MEASUREMENT_PILOT_20261130.json",
+      "sourceBlob": "c10d70c6b49147cc90a879c6888d888be947e7bf",
+      "sourceGuard": "45ef0b0173367d70bfd03eb75ee41900",
+      "arc": {
+        "id": "curved-line",
+        "type": "angle",
+        "cx": 180,
+        "cy": 150,
+        "radius": 115,
+        "startDegrees": 20,
+        "endDegrees": 160
+      },
+      "viewport": {
+        "width": 360,
+        "height": 190
+      },
+      "actualArcBounds": {
+        "minX": 71.93534860962055,
+        "maxX": 288.0646513903795,
+        "minY": 35,
+        "maxY": 110.6676835175481
+      },
+      "minMargin": 35,
+      "status": "ANALYTIC_ARC_BOUNDS_PASS",
+      "note": "Signed sweep follows web anglePoint y=cy-r*sin(theta) and Flutter negative start/sweep. Stroke width 2; actual runtime render still pending."
+    }
+  ],
+  "limitations": [
+    "No runtime rendering, live guard refresh, import or production writes. Static pass is not visual certification."
+  ]
+}
