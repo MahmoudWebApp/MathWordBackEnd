@@ -223,6 +223,8 @@ namespace MathWorldAPI.Data
             modelBuilder.Entity<AppUser>().HasOne<LearningTrack>().WithMany()
                 .HasForeignKey(x => x.CurrentTrackId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<AppUser>().Property(x => x.StaffPermissions).HasDefaultValue(0);
+            modelBuilder.Entity<AppUser>().Property(x => x.AvatarKey).HasMaxLength(24);
+            modelBuilder.Entity<AppUser>().Property(x => x.DisplayName).HasMaxLength(60);
             modelBuilder.Entity<AppUser>().Property(x => x.ShareLeaderboardFullName).HasDefaultValue(false);
             modelBuilder.Entity<AppUser>().Property(x => x.StaffSetupPending).HasDefaultValue(false);
             modelBuilder.Entity<AppUser>().Property(x => x.VerifiedNotificationEmail).HasMaxLength(256);
