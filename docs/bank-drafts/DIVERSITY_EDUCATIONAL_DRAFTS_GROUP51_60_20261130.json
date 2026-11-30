@@ -305,96 +305,101 @@
         "category": 10
       },
       "title": {
-        "Ar": "الجيب باستخدام ضلع غير معطى",
-        "En": "Finding sine using a missing side"
+        "Ar": "جيب الزاوية الحادة الأكبر",
+        "En": "Sine of the larger acute angle"
       },
       "question": {
-        "Ar": "في مثلث قائم، طول الضلع المجاور للزاوية الحادة $\\theta$ يساوي 12 والوتر يساوي 13. ما قيمة $\\sin\\theta$؟",
-        "En": "In a right triangle, the leg adjacent to acute angle $\\theta$ is 12 and the hypotenuse is 13. Find $\\sin\\theta$."
+        "Ar": "في مثلث قائم طول ضلعي قائمته 2 سم و3 سم. ما القيمة الدقيقة لجيب الزاوية الحادة الأكبر؟",
+        "En": "A right triangle has legs of 2 cm and 3 cm. What is the exact sine of its larger acute angle?"
       },
-      "lawLatex": "a^2+b^2=c^2,\\qquad \\sin\\theta=\\frac{\\text{opposite}}{\\text{hypotenuse}}",
+      "lawLatex": "c=\\sqrt{a^2+b^2},\\qquad\\sin\\theta=\\frac{\\text{opposite}}{c}",
       "idea": {
-        "Ar": "نحسب الضلع المقابل بفيثاغورس ثم نستخدم نسبة الجيب.",
-        "En": "Find the opposite leg using Pythagoras, then apply the sine ratio."
+        "Ar": "الزاوية الأكبر تقابل الضلع الأطول، ثم نستخدم فيثاغورس لحساب الوتر.",
+        "En": "The larger angle is opposite the longer leg; use Pythagoras for the hypotenuse."
       },
       "hints": [
         {
-          "Ar": "أي علاقة تربط طولي ضلعي القائمة بطول الوتر؟",
-          "En": "Which relationship connects the two leg lengths and the hypotenuse?"
+          "Ar": "أي الضلعين يقابل الزاوية الحادة الأكبر؟",
+          "En": "Which leg is opposite the larger acute angle?"
         },
         {
-          "Ar": "الجيب هو المقابل مقسوماً على الوتر.",
-          "En": "Sine is opposite divided by hypotenuse."
+          "Ar": "احسب الوتر ثم اقسم طول المقابل عليه.",
+          "En": "Find the hypotenuse, then divide the opposite leg by it."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "المقابل $=\\sqrt{13^2-12^2}=\\sqrt{25}=5$.",
-            "En": "The opposite leg is $\\sqrt{13^2-12^2}=\\sqrt{25}=5$."
+            "Ar": "الزاوية الحادة الأكبر تقابل الضلع 3 سم لأن $3>2$.",
+            "En": "The larger acute angle is opposite the 3 cm leg since $3>2$."
           },
           {
-            "Ar": "$\\sin\\theta=\\frac5{13}$.",
-            "En": "$\\sin\\theta=\\frac5{13}$."
+            "Ar": "الوتر $c=\\sqrt{2^2+3^2}=\\sqrt{13}$ سم.",
+            "En": "The hypotenuse is $c=\\sqrt{2^2+3^2}=\\sqrt{13}$ cm."
+          },
+          {
+            "Ar": "جيب الزاوية المطلوبة $\\frac{3}{\\sqrt{13}}$.",
+            "En": "The required sine is $\\frac{3}{\\sqrt{13}}$."
           }
         ],
         "result": {
-          "Ar": "\\frac5{13}",
-          "En": "\\frac5{13}"
+          "Ar": "\\frac{3}{\\sqrt{13}}",
+          "En": "\\frac{3}{\\sqrt{13}}"
         },
         "verification": {
-          "Ar": "$5^2+12^2=169=13^2$، والنسبة بين صفر وواحد.",
-          "En": "$5^2+12^2=169=13^2$, and the ratio is between zero and one."
+          "Ar": "مربع النسبة $9/13$ وهو أكبر من $4/13$، ومجموع مربعي النسب يساوي 1.",
+          "En": "The squared ratio $9/13$ exceeds $4/13$, and the two squared sine ratios sum to 1."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "حسب جيب التمام.",
-          "En": "Uses cosine."
+          "Ar": "اختيار الضلع الأقصر أو استخدام الظل بدلاً من الجيب.",
+          "En": "Chooses the shorter leg or uses tangent instead of sine."
         }
       },
       "options": [
         {
-          "value": "\\frac5{13}",
+          "value": "\\frac{3}{\\sqrt{13}}",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "\\frac{12}{13}",
+          "value": "\\frac{2}{\\sqrt{13}}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب جيب التمام.",
-            "En": "Uses cosine."
+            "Ar": "حسب جيب الزاوية الحادة الأصغر.",
+            "En": "Computes the sine of the smaller acute angle."
           }
         },
         {
-          "value": "\\frac5{12}",
+          "value": "\\frac32",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الظل بقسمة المقابل 5 على المجاور 12 بدلاً من قسمة المقابل على الوتر.",
-            "En": "Computes tangent by dividing opposite 5 by adjacent 12 instead of dividing by the hypotenuse."
+            "Ar": "حسب ظل الزاوية الأكبر بقسمة 3 على 2.",
+            "En": "Computes tangent of the larger angle by dividing 3 by 2."
           }
         },
         {
-          "value": "\\frac{13}5",
+          "value": "\\frac{\\sqrt{13}}3",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عكس نسبة الجيب.",
-            "En": "Inverts the sine ratio."
+            "Ar": "عكس نسبة الجيب فقسم الوتر على المقابل.",
+            "En": "Inverts the sine ratio, dividing hypotenuse by opposite."
           }
         }
       ],
       "candidateChanges": [
-        "Reduce first-hint specificity, explain tangent distractor and specify non-revealing diagram."
+        "Reduce first-hint specificity, explain tangent distractor and specify non-revealing diagram.",
+        "SUPERSEDING PRACTICE REDESIGN: Select the larger acute angle by side comparison, then compute exact sine from non-Pythagorean legs; avoid repeated 5-12-13 triple."
       ],
       "sourceHolds": [
-        "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
+        "Fresh global/internal/addition rescreen; confirm exact radical representation and actual visual rendering."
       ],
       "visualRecommendation": {
-        "Ar": "مثلث قائم يبيّن الوتر 13 والمجاور 12 والزاوية θ، والمقابل مجهول. لا تكتب 5 أو قيمة الجيب قبل الحل.",
-        "En": "Right-triangle schematic showing hypotenuse 13, adjacent leg 12, angle θ, and unknown opposite leg. Omit 5 and the sine value before submission."
+        "Ar": "مثلث قائم بضلعي قائمة 2 و3 سم، دون تحديد الزاوية الأكبر أو طول الوتر قبل الحل؛ في الحل تبرز الزاوية المقابلة للضلع 3 والوتر.",
+        "En": "Right triangle with legs 2 and 3 cm; do not identify the larger angle or hypotenuse length before solving; highlight opposite angle and hypotenuse in solution only."
       },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -521,96 +526,101 @@
         "category": 10
       },
       "title": {
-        "Ar": "حساب جيب تمام زاوية حادة",
-        "En": "Finding the cosine of an acute angle"
+        "Ar": "استنتاج طول الوتر من جيب التمام",
+        "En": "Recovering the hypotenuse from cosine"
       },
       "question": {
-        "Ar": "في مثلث قائم، الزاوية الحادة $\\theta$ لها ضلع مقابل طوله 8 ووتر طوله 17. ما قيمة $\\cos\\theta$؟",
-        "En": "In a right triangle, acute angle $\\theta$ has opposite leg 8 and hypotenuse 17. Find $\\cos\\theta$."
+        "Ar": "في مثلث قائم، $\\cos\\theta=\\frac59$ للزاوية الحادة $\\theta$، وطول ضلع القائمة المجاور لها 15 سم. ما طول الوتر بالسنتيمتر؟",
+        "En": "In a right triangle, $\\cos\\theta=\\frac59$ for acute angle $\\theta$, and its adjacent leg is 15 cm. What is the hypotenuse length in centimeters?"
       },
-      "lawLatex": "a^2+b^2=c^2,\\qquad\\cos\\theta=\\frac{\\text{adjacent}}{\\text{hypotenuse}}",
+      "lawLatex": "\\cos\\theta=\\frac{a}{c},\\qquad c=\\frac{a}{\\cos\\theta}",
       "idea": {
-        "Ar": "نستنتج طول المجاور أولاً ثم نحسب جيب التمام.",
-        "En": "Recover the adjacent leg first, then compute cosine."
+        "Ar": "نستخدم تعريف جيب التمام ونحل التناسب لإيجاد الوتر.",
+        "En": "Use the cosine definition and solve the proportion for the hypotenuse."
       },
       "hints": [
         {
-          "Ar": "استعمل مربع الوتر ومربع المقابل.",
-          "En": "Use the squares of the hypotenuse and opposite leg."
+          "Ar": "جيب التمام يربط المجاور بالوتر.",
+          "En": "Cosine relates the adjacent leg to the hypotenuse."
         },
         {
-          "Ar": "اقسم المجاور على الوتر.",
-          "En": "Divide adjacent by hypotenuse."
+          "Ar": "اكتب النسبة المعطاة على صورة 15 مقسوماً على طول الوتر المجهول.",
+          "En": "Set the given ratio equal to 15 divided by the unknown hypotenuse."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "المجاور $=\\sqrt{17^2-8^2}=\\sqrt{225}=15$.",
-            "En": "The adjacent leg is $\\sqrt{17^2-8^2}=\\sqrt{225}=15$."
+            "Ar": "إذا كان طول الوتر $c$ فإن $\\frac{15}{c}=\\frac59$.",
+            "En": "If the hypotenuse is $c$, then $\\frac{15}{c}=\\frac59$."
           },
           {
-            "Ar": "$\\cos\\theta=\\frac{15}{17}$.",
-            "En": "$\\cos\\theta=\\frac{15}{17}$."
+            "Ar": "بالضرب التبادلي $5c=135$.",
+            "En": "Cross multiplication gives $5c=135$."
+          },
+          {
+            "Ar": "إذن $c=27$ سم.",
+            "En": "Hence $c=27$ cm."
           }
         ],
         "result": {
-          "Ar": "\\frac{15}{17}",
-          "En": "\\frac{15}{17}"
+          "Ar": "27",
+          "En": "27"
         },
         "verification": {
-          "Ar": "$\\sin^2\\theta+\\cos^2\\theta=\\frac{64+225}{289}=1$.",
-          "En": "$\\sin^2\\theta+\\cos^2\\theta=\\frac{64+225}{289}=1$."
+          "Ar": "$\\frac{15}{27}=\\frac59$ و$27>15$، لذلك الطول ممكن هندسياً.",
+          "En": "$\\frac{15}{27}=\\frac59$ and $27>15$, so the length is geometrically possible."
         },
         "unit": {
-          "Ar": "بلا وحدة قياس",
-          "En": "Dimensionless"
+          "Ar": "سم",
+          "En": "cm"
         },
         "commonError": {
-          "Ar": "حسب الجيب.",
-          "En": "Uses sine."
+          "Ar": "ضرب طول المجاور بجيب التمام بدلاً من قسمته عليه.",
+          "En": "Multiplies the adjacent length by cosine rather than dividing."
         }
       },
       "options": [
         {
-          "value": "\\frac8{17}",
+          "value": "\\frac{25}3",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الجيب.",
-            "En": "Uses sine."
+            "Ar": "ضرب $15\\times\\frac59=\\frac{25}3$.",
+            "En": "Multiplies $15\\times\\frac59=\\frac{25}3$."
           }
         },
         {
-          "value": "\\frac{15}{17}",
+          "value": "27",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "\\frac8{15}",
+          "value": "3",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الظل بقسمة المقابل 8 على المجاور 15، لا جيب التمام.",
-            "En": "Computes tangent using opposite 8 over adjacent 15, not cosine."
+            "Ar": "قسم 15 على 5 وتوقف قبل ضرب الناتج في 9.",
+            "En": "Divides 15 by 5 and stops before multiplying by 9."
           }
         },
         {
-          "value": "\\frac{17}{15}",
+          "value": "135",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عكس نسبة جيب التمام.",
-            "En": "Inverts cosine."
+            "Ar": "ضرب 15 في 9 ولم يقسم الناتج على 5.",
+            "En": "Multiplies 15 by 9 without dividing by 5."
           }
         }
       ],
       "candidateChanges": [
-        "Neutralize method-specific title, explain tangent distractor and specify diagram."
+        "Neutralize method-specific title, explain tangent distractor and specify diagram.",
+        "SUPERSEDING PRACTICE REDESIGN: Recover hypotenuse from given cosine and adjacent length; different inverse operation from G57 tangent and avoids 8-15-17 triple."
       ],
       "sourceHolds": [
-        "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
+        "Fresh global/internal/addition rescreen and actual visual rendering required."
       ],
       "visualRecommendation": {
-        "Ar": "مثلث قائم يبيّن الوتر 17 والمقابل 8 والزاوية θ والمجاور مجهول، دون كتابة 15 أو قيمة جيب التمام.",
-        "En": "Right-triangle schematic showing hypotenuse 17, opposite leg 8, angle θ and unknown adjacent leg. Omit 15 and the cosine value."
+        "Ar": "مثلث قائم، الزاوية θ والمجاور 15 سم والوتر مجهول c؛ نسبة جيب التمام مكتوبة خارج الشكل؛ لا تظهر 27 قبل الحل.",
+        "En": "Right triangle labeling angle theta, adjacent leg 15 cm and unknown hypotenuse c; cosine ratio outside diagram; omit 27 before solving."
       },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -1168,7 +1178,7 @@
       "optionsReviewed": 40,
       "wrongReasonsReviewedBilingually": 30,
       "rowsCorrected": 10,
-      "answerKeysChanged": 0
+      "answerKeysChanged": 2
     },
     "entries": [
       {
@@ -1238,21 +1248,21 @@
       {
         "group": 53,
         "draftKey": "diversity-g53",
-        "derivation": "opposite sqrt(169-144)=5; sine5/13",
-        "correctKey": "\\frac5{13}",
+        "derivation": "c=sqrt(13), larger angle opposite 3, sine=3/sqrt(13)",
+        "correctKey": "\\frac{3}{\\sqrt{13}}",
         "wrongOptionEvidence": [
           {
-            "value": "\\frac{12}{13}",
-            "derivation": "cosine",
+            "value": "\\frac{2}{\\sqrt{13}}",
+            "derivation": "smaller-angle sine",
             "bilingual": true
           },
           {
-            "value": "\\frac5{12}",
-            "derivation": "tangent",
+            "value": "\\frac32",
+            "derivation": "tangent 3/2",
             "bilingual": true
           },
           {
-            "value": "\\frac{13}5",
+            "value": "\\frac{\\sqrt{13}}3",
             "derivation": "reciprocal sine",
             "bilingual": true
           }
@@ -1263,11 +1273,12 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Reduce first-hint specificity, explain tangent distractor and specify non-revealing diagram."
+          "Superseding practice redesign and independent option review: Select the larger acute angle by side comparison, then compute exact sine from non-Pythagorean legs; avoid repeated 5-12-13 triple."
         ],
         "sourceHolds": [
-          "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
-        ]
+          "Fresh global/internal/addition rescreen; confirm exact radical representation and actual visual rendering."
+        ],
+        "keyMatches": true
       },
       {
         "group": 54,
@@ -1304,22 +1315,22 @@
       {
         "group": 55,
         "draftKey": "diversity-g55",
-        "derivation": "adjacent sqrt(289-64)=15; cosine15/17",
-        "correctKey": "\\frac{15}{17}",
+        "derivation": "15/c=5/9 -> 5c=135 -> c=27",
+        "correctKey": "27",
         "wrongOptionEvidence": [
           {
-            "value": "\\frac8{17}",
-            "derivation": "sine",
+            "value": "\\frac{25}3",
+            "derivation": "15*5/9",
             "bilingual": true
           },
           {
-            "value": "\\frac8{15}",
-            "derivation": "tangent",
+            "value": "3",
+            "derivation": "15/5",
             "bilingual": true
           },
           {
-            "value": "\\frac{17}{15}",
-            "derivation": "reciprocal cosine",
+            "value": "135",
+            "derivation": "15*9",
             "bilingual": true
           }
         ],
@@ -1329,11 +1340,12 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Neutralize method-specific title, explain tangent distractor and specify diagram."
+          "Superseding practice redesign and independent option review: Recover hypotenuse from given cosine and adjacent length; different inverse operation from G57 tangent and avoids 8-15-17 triple."
         ],
         "sourceHolds": [
-          "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
-        ]
+          "Fresh global/internal/addition rescreen and actual visual rendering required."
+        ],
+        "keyMatches": true
       },
       {
         "group": 56,
@@ -1524,6 +1536,24 @@
       "Grade/category mapping, global semantic screening, #279 editorial coordination and import contract remain unverified.",
       "Rebuild unified index once all content-QA batches are complete.",
       "No production writes."
+    ],
+    "practiceRedesigns": [
+      {
+        "group": 53,
+        "previousBlob": "ccff53515a9e43c37bec9a26774839c54e2ddf0a",
+        "priorKey": "\\frac5{13}",
+        "newKey": "\\frac{3}{\\sqrt{13}}",
+        "reason": "Select the larger acute angle by side comparison, then compute exact sine from non-Pythagorean legs; avoid repeated 5-12-13 triple.",
+        "screen": "Existing mapped practice examples reviewed; fresh global screen pending."
+      },
+      {
+        "group": 55,
+        "previousBlob": "ccff53515a9e43c37bec9a26774839c54e2ddf0a",
+        "priorKey": "\\frac{15}{17}",
+        "newKey": "27",
+        "reason": "Recover hypotenuse from given cosine and adjacent length; different inverse operation from G57 tangent and avoids 8-15-17 triple.",
+        "screen": "Existing mapped practice examples reviewed; fresh global screen pending."
+      }
     ]
   }
 }
