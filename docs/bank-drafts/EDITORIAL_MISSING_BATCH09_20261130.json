@@ -1,0 +1,2161 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 17,
+    "originalOptions": 68,
+    "correctKeysVerified": 17,
+    "structuredBilingualProposals": 17,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "1684 matches the mathematical task of 26 (sum seven on two fair dice), different stage/category; review cross-stage reinforcement. 1697 matches 857 exactly by coordinates, and 1613 by displacement. 1650 candidate duplicate 446 requires source verification. 1659 and 1697 proposed stem edits change existing scene source guards; synchronize only after approval. 1659 remains blocked on named-color renderer. 1698 source stem unchanged, existing diagram guard still needs refresh if editorial changes approved. 1655 uses rounding notation defined in explanation. 1679 aligns currency labels. Difficulty levels provisional. No schema/import or actual visual validation."
+  ],
+  "rows": [
+    {
+      "problemId": 1643,
+      "sourceGuard": "4118e867b63835b5bbb49c218b8de76d",
+      "solutionGuard": "abf48601a18e28e5ae07994819d6d093",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6561,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6562,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 6563,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 6564,
+          "order": 4,
+          "value": "9"
+        }
+      ],
+      "correctOptionId": 6563,
+      "originalStems": {
+        "Ar": "ما مجموع $3+\\frac32+\\frac34+\\cdots$ إلى ما لا نهاية؟",
+        "En": "Find the infinite sum $3+\\frac32+\\frac34+\\cdots$."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما مجموع المتسلسلة الهندسية اللانهائية $3+\\frac32+\\frac34+\\cdots$؟",
+        "QuestionTextEn": "Find the sum of the infinite geometric series $3+\\frac32+\\frac34+\\cdots$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدد الحد الأول.",
+              "En": "Identify the first term."
+            },
+            {
+              "Ar": "احسب النسبة المشتركة وتحقق من شرط التقارب.",
+              "En": "Find the common ratio and check convergence."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "متسلسلة هندسية متقاربة لأن قيمة النسبة المطلقة أصغر من 1.",
+              "En": "A geometric series converges because the ratio magnitude is less than 1."
+            },
+            "FormulaLatex": "S_\\infty=\\frac a{1-r}\\quad(|r|<1)",
+            "Steps": [
+              {
+                "Ar": "الحد الأول 3 والنسبة $1/2$.",
+                "En": "The first term is 3 and the ratio is $1/2$."
+              },
+              {
+                "Ar": "نطبق صيغة مجموع المتسلسلة الهندسية اللانهائية.",
+                "En": "Apply the infinite geometric sum formula."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac3{1-\\frac12}=6$",
+              "En": "$\\frac3{1-\\frac12}=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$6(1-\\tfrac12)=3$",
+              "En": "$6(1-\\tfrac12)=3$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم صيغة المجموع دون التحقق من شرط التقارب.",
+              "En": "Do not apply the sum formula without checking convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الحد الأول فقط.",
+                "En": "This is only the first term."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجموع يتجاوز مجموع أول حدين، وهو 4.5.",
+                "En": "The sum exceeds the first two terms, totaling 4.5."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الصيغة تعطي 6 لا 9.",
+                "En": "The formula gives 6, not 9."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "متسلسلة هندسية متقاربة لأن قيمة النسبة المطلقة أصغر من 1.\n\n$S_\\infty=\\frac a{1-r}\\quad(|r|<1)$\n\n1. الحد الأول 3 والنسبة $1/2$.\n\n2. نطبق صيغة مجموع المتسلسلة الهندسية اللانهائية.\n\n$\\frac3{1-\\frac12}=6$\n\n$6$\n\n$6(1-\\tfrac12)=3$\n\nلا تستخدم صيغة المجموع دون التحقق من شرط التقارب.",
+        "DetailedSolutionEn": "A geometric series converges because the ratio magnitude is less than 1.\n\n$S_\\infty=\\frac a{1-r}\\quad(|r|<1)$\n\n1. The first term is 3 and the ratio is $1/2$.\n\n2. Apply the infinite geometric sum formula.\n\n$\\frac3{1-\\frac12}=6$\n\n$6$\n\n$6(1-\\tfrac12)=3$\n\nDo not apply the sum formula without checking convergence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1645,
+      "sourceGuard": "853ba1b906008cea74eabcee2b9d48b7",
+      "solutionGuard": "2d2a3d053dd15248d4c388f8e1a1fd42",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6569,
+          "order": 1,
+          "value": "\\frac12"
+        },
+        {
+          "correct": true,
+          "id": 6570,
+          "order": 2,
+          "value": "\\frac23"
+        },
+        {
+          "correct": false,
+          "id": 6571,
+          "order": 3,
+          "value": "\\frac32"
+        },
+        {
+          "correct": false,
+          "id": 6572,
+          "order": 4,
+          "value": "-\\frac23"
+        }
+      ],
+      "correctOptionId": 6570,
+      "originalStems": {
+        "Ar": "احسب $\\sum_{n=0}^{\\infty}(-\\frac12)^n$.",
+        "En": "Evaluate $\\sum_{n=0}^{\\infty}(-\\frac12)^n$."
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "انتبه إلى بدء الفهرس من صفر.",
+              "En": "Notice the index begins at zero."
+            },
+            {
+              "Ar": "عوّض عن النسبة السالبة مع الحفاظ على إشارتها.",
+              "En": "Substitute the negative ratio with its sign."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "النسبة سالبة وقيمتها المطلقة أصغر من 1، لذلك يوجد مجموع عادي.",
+              "En": "The negative ratio has magnitude less than 1, so the ordinary sum exists."
+            },
+            "FormulaLatex": "S_\\infty=\\frac a{1-r}\\quad(|r|<1)",
+            "Steps": [
+              {
+                "Ar": "الحد الأول $(-1/2)^0=1$.",
+                "En": "The first term is $(-1/2)^0=1$."
+              },
+              {
+                "Ar": "النسبة $-1/2$ تحقق شرط التقارب.",
+                "En": "The ratio $-1/2$ satisfies the convergence condition."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac1{1-(-\\frac12)}=\\frac23$",
+              "En": "$\\frac1{1-(-\\frac12)}=\\frac23$"
+            },
+            "Result": {
+              "Ar": "$\\frac23$",
+              "En": "$\\frac23$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac23\\cdot\\frac32=1$",
+              "En": "$\\frac23\\cdot\\frac32=1$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط بين النسبة السالبة ومقدارها.",
+              "En": "Do not confuse the negative ratio with its magnitude."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النصف هو مقدار النسبة، وليس المجموع.",
+                "En": "One half is the ratio magnitude, not the sum."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مقام الكسر قبل أخذ المقلوب.",
+                "En": "This is the denominator before taking its reciprocal."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المقام موجب والحد الأول موجب.",
+                "En": "The denominator and first term are positive."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "النسبة سالبة وقيمتها المطلقة أصغر من 1، لذلك يوجد مجموع عادي.\n\n$S_\\infty=\\frac a{1-r}\\quad(|r|<1)$\n\n1. الحد الأول $(-1/2)^0=1$.\n\n2. النسبة $-1/2$ تحقق شرط التقارب.\n\n$\\frac1{1-(-\\frac12)}=\\frac23$\n\n$\\frac23$\n\n$\\frac23\\cdot\\frac32=1$\n\nلا تخلط بين النسبة السالبة ومقدارها.",
+        "DetailedSolutionEn": "The negative ratio has magnitude less than 1, so the ordinary sum exists.\n\n$S_\\infty=\\frac a{1-r}\\quad(|r|<1)$\n\n1. The first term is $(-1/2)^0=1$.\n\n2. The ratio $-1/2$ satisfies the convergence condition.\n\n$\\frac1{1-(-\\frac12)}=\\frac23$\n\n$\\frac23$\n\n$\\frac23\\cdot\\frac32=1$\n\nDo not confuse the negative ratio with its magnitude."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1649,
+      "sourceGuard": "fe941e777745bc0573e1f25a6309c645",
+      "solutionGuard": "a85e00f952e46c0a1a2a309762137e73",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6585,
+          "order": 1,
+          "value": "\\neg Q\\Rightarrow\\neg P"
+        },
+        {
+          "correct": false,
+          "id": 6586,
+          "order": 2,
+          "value": "Q\\Rightarrow P"
+        },
+        {
+          "correct": false,
+          "id": 6587,
+          "order": 3,
+          "value": "\\neg P\\Rightarrow\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 6588,
+          "order": 4,
+          "value": "P\\Rightarrow\\neg Q"
+        }
+      ],
+      "correctOptionId": 6585,
+      "originalStems": {
+        "Ar": "ما العكس النقيض للعبارة $P\\Rightarrow Q$؟",
+        "En": "What is the contrapositive of $P\\Rightarrow Q$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "بدّل موضعي المقدمة والنتيجة.",
+              "En": "Swap antecedent and consequent."
+            },
+            {
+              "Ar": "انفِ كلا العبارتين.",
+              "En": "Negate both statements."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عكس النقيض يكافئ الاستلزام الأصلي.",
+              "En": "The contrapositive is equivalent to the original implication."
+            },
+            "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+            "Steps": [
+              {
+                "Ar": "تصبح المقدمة نفي Q.",
+                "En": "The new antecedent is not Q."
+              },
+              {
+                "Ar": "تصبح النتيجة نفي P.",
+                "En": "The new consequent is not P."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\neg Q\\Rightarrow\\neg P$",
+              "En": "$\\neg Q\\Rightarrow\\neg P$"
+            },
+            "Result": {
+              "Ar": "$\\neg Q\\Rightarrow\\neg P$",
+              "En": "$\\neg Q\\Rightarrow\\neg P$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\neg Q\\Rightarrow\\neg P\\equiv Q\\lor\\neg P$",
+              "En": "$\\neg Q\\Rightarrow\\neg P\\equiv Q\\lor\\neg P$"
+            },
+            "CommonError": {
+              "Ar": "العكس وحده ليس عكس النقيض.",
+              "En": "The converse alone is not the contrapositive."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العكس دون نفي.",
+                "En": "This is the converse without negation."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نفي الطرفين دون تبديلهما.",
+                "En": "This negates both without swapping."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نُفيت النتيجة فقط.",
+                "En": "Only the consequent is negated."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عكس النقيض يكافئ الاستلزام الأصلي.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. تصبح المقدمة نفي Q.\n\n2. تصبح النتيجة نفي P.\n\n$\\neg Q\\Rightarrow\\neg P$\n\n$\\neg Q\\Rightarrow\\neg P$\n\n$\\neg Q\\Rightarrow\\neg P\\equiv Q\\lor\\neg P$\n\nالعكس وحده ليس عكس النقيض.",
+        "DetailedSolutionEn": "The contrapositive is equivalent to the original implication.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. The new antecedent is not Q.\n\n2. The new consequent is not P.\n\n$\\neg Q\\Rightarrow\\neg P$\n\n$\\neg Q\\Rightarrow\\neg P$\n\n$\\neg Q\\Rightarrow\\neg P\\equiv Q\\lor\\neg P$\n\nThe converse alone is not the contrapositive."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1650,
+      "sourceGuard": "09b80571d14b495bd554fb2ae0dcef23",
+      "solutionGuard": "0818780d7ed18dfcc95d25d30646f864",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6589,
+          "order": 1,
+          "value": "\\neg P\\land\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 6590,
+          "order": 2,
+          "value": "P\\lor Q"
+        },
+        {
+          "correct": false,
+          "id": 6591,
+          "order": 3,
+          "value": "P\\land Q"
+        },
+        {
+          "correct": true,
+          "id": 6592,
+          "order": 4,
+          "value": "\\neg P\\lor\\neg Q"
+        }
+      ],
+      "correctOptionId": 6592,
+      "originalStems": {
+        "Ar": "أي عبارة مكافئة منطقياً لـ $\\neg(P\\land Q)$؟",
+        "En": "Which expression is equivalent to $\\neg(P\\land Q)$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "استخدم قانون دي مورغان.",
+              "En": "Use De Morgan's law."
+            },
+            {
+              "Ar": "بدّل الاقتران إلى الفصل عند توزيع النفي.",
+              "En": "Change conjunction to disjunction when distributing negation."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نفي تحقق الشرطين معاً يعني أن أحدهما على الأقل خاطئ.",
+              "En": "Negating both being true means at least one is false."
+            },
+            "FormulaLatex": "\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q",
+            "Steps": [
+              {
+                "Ar": "ننفي كل قضية على حدة.",
+                "En": "Negate each proposition."
+              },
+              {
+                "Ar": "نربط النفيين بالفصل المنطقي.",
+                "En": "Join the negations with disjunction."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$",
+              "En": "$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$"
+            },
+            "Result": {
+              "Ar": "$\\neg P\\lor\\neg Q$",
+              "En": "$\\neg P\\lor\\neg Q$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند صدق P وكذب Q يكون الطرفان صحيحين، وعند صدقهما معاً يكون الطرفان خاطئين.",
+              "En": "With P true and Q false, both sides are true; with both true, both sides are false."
+            },
+            "CommonError": {
+              "Ar": "لا تبقِ رمز الاقتران بعد توزيع النفي.",
+              "En": "Do not retain AND after distributing negation."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يشترط كذب القضيتين معاً، وهو أقوى من المطلوب.",
+                "En": "This requires both to be false, which is stronger."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عند صدق القضيتين يصبح هذا صحيحاً بينما المطلوب خاطئ.",
+                "En": "When both are true, this is true but the target is false."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الاقتران الأصلي دون نفي.",
+                "En": "This is the original conjunction without negation."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نفي تحقق الشرطين معاً يعني أن أحدهما على الأقل خاطئ.\n\n$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$\n\n1. ننفي كل قضية على حدة.\n\n2. نربط النفيين بالفصل المنطقي.\n\n$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$\n\n$\\neg P\\lor\\neg Q$\n\nعند صدق P وكذب Q يكون الطرفان صحيحين، وعند صدقهما معاً يكون الطرفان خاطئين.\n\nلا تبقِ رمز الاقتران بعد توزيع النفي.",
+        "DetailedSolutionEn": "Negating both being true means at least one is false.\n\n$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$\n\n1. Negate each proposition.\n\n2. Join the negations with disjunction.\n\n$\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q$\n\n$\\neg P\\lor\\neg Q$\n\nWith P true and Q false, both sides are true; with both true, both sides are false.\n\nDo not retain AND after distributing negation."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_DUPLICATE_OR_FAMILY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1655,
+      "sourceGuard": "894be100818a694df97b69bb0024ec3f",
+      "solutionGuard": "e5abb394808ddde1eded585493afb3ba",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6609,
+          "order": 1,
+          "value": "400"
+        },
+        {
+          "correct": true,
+          "id": 6610,
+          "order": 2,
+          "value": "500"
+        },
+        {
+          "correct": false,
+          "id": 6611,
+          "order": 3,
+          "value": "502"
+        },
+        {
+          "correct": false,
+          "id": 6612,
+          "order": 4,
+          "value": "600"
+        }
+      ],
+      "correctOptionId": 6610,
+      "originalStems": {
+        "Ar": "قدّر ناتج جمع 198 و304 بتقريب كل عدد إلى أقرب مئة أولاً.",
+        "En": "Estimate 198 + 304 by first rounding each number to the nearest hundred."
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدد أقرب مئة لكل عدد.",
+              "En": "Find the nearest hundred for each number."
+            },
+            {
+              "Ar": "اجمع العددين المقرّبين.",
+              "En": "Add the rounded numbers."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نقرّب كل عدد أولاً ثم نجمع.",
+              "En": "Round each addend first, then add."
+            },
+            "FormulaLatex": "E=R_{100}(a)+R_{100}(b)",
+            "Steps": [
+              {
+                "Ar": "198 أقرب إلى 200.",
+                "En": "198 is closer to 200."
+              },
+              {
+                "Ar": "304 أقرب إلى 300.",
+                "En": "304 is closer to 300."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$200+300=500$",
+              "En": "$200+300=500$"
+            },
+            "Result": {
+              "Ar": "$500$",
+              "En": "$500$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$198+304=502$",
+              "En": "$198+304=502$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط الناتج الدقيق بالتقدير المطلوب.",
+              "En": "Do not confuse the exact sum with the requested estimate."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينتج من تقريب أحد العددين إلى مئة غير صحيحة.",
+                "En": "This requires an incorrect rounding of an addend."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا المجموع الدقيق لا التقدير.",
+                "En": "This is the exact sum, not the estimate."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "200 و300 لا يساوي مجموعهما 600.",
+                "En": "200 and 300 do not total 600."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نقرّب كل عدد أولاً ثم نجمع.\n\n$E=R_{100}(a)+R_{100}(b)$\n\n1. 198 أقرب إلى 200.\n\n2. 304 أقرب إلى 300.\n\n$200+300=500$\n\n$500$\n\n$198+304=502$\n\nلا تخلط الناتج الدقيق بالتقدير المطلوب.",
+        "DetailedSolutionEn": "Round each addend first, then add.\n\n$E=R_{100}(a)+R_{100}(b)$\n\n1. 198 is closer to 200.\n\n2. 304 is closer to 300.\n\n$200+300=500$\n\n$500$\n\n$198+304=502$\n\nDo not confuse the exact sum with the requested estimate."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1658,
+      "sourceGuard": "9d33b7a6d1068e525196aa16393e8bdf",
+      "solutionGuard": "3743497a1e1390fa3a3e2c8c662a9b5f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6621,
+          "order": 1,
+          "value": "\\frac{1}{5}"
+        },
+        {
+          "correct": false,
+          "id": 6622,
+          "order": 2,
+          "value": "\\frac{2}{5}"
+        },
+        {
+          "correct": true,
+          "id": 6623,
+          "order": 3,
+          "value": "\\frac{1}{10}"
+        },
+        {
+          "correct": false,
+          "id": 6624,
+          "order": 4,
+          "value": "\\frac{1}{4}"
+        }
+      ],
+      "correctOptionId": 6623,
+      "originalStems": {
+        "Ar": "كيس فيه كرتان حمراوان وثلاث زرقاء. نسحب كرتين تباعاً دون إرجاع. ما احتمال أن تكونا حمراوين؟",
+        "En": "A bag has 2 red and 3 blue balls. Two are drawn without replacement. What is the probability both are red?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "كيس فيه كرتان حمراوان وثلاث كرات زرقاء. نسحب كرتين تباعاً دون إرجاع، مع تساوي فرص اختيار كل كرة متبقية. ما احتمال أن تكونا حمراوين؟",
+        "QuestionTextEn": "A bag has two red and three blue balls. Draw two sequentially without replacement, choosing uniformly from the remaining balls each time. What is the probability both are red?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب احتمال الحمراء في السحب الأول.",
+              "En": "Find the first red-draw probability."
+            },
+            {
+              "Ar": "بعد سحب حمراء، كم حمراء وكم كرة تبقى؟",
+              "En": "After drawing red, how many red and total balls remain?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "السحب دون إرجاع يغيّر عدد الكرات المتاحة واحتمال السحب الثاني.",
+              "En": "Without replacement, the available balls and second-draw probability change."
+            },
+            "FormulaLatex": "P(A\\cap B)=P(A)P(B\\mid A)",
+            "Steps": [
+              {
+                "Ar": "في البداية كرتان حمراوان من خمس.",
+                "En": "Initially two of five balls are red."
+              },
+              {
+                "Ar": "بعد سحب حمراء، تبقى حمراء واحدة من أربع.",
+                "En": "After drawing red, one of four balls is red."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac25\\cdot\\frac14=\\frac1{10}$",
+              "En": "$\\frac25\\cdot\\frac14=\\frac1{10}$"
+            },
+            "Result": {
+              "Ar": "$\\frac1{10}$",
+              "En": "$\\frac1{10}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{\\binom22}{\\binom52}=\\frac1{10}$",
+              "En": "$\\frac{\\binom22}{\\binom52}=\\frac1{10}$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم احتمال السحب الأول نفسه بعد إزالة كرة.",
+              "En": "Do not reuse the initial probability after a ball is removed."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا لا يساوي حاصل ضرب الاحتمالين الشرطيين.",
+                "En": "This is not the product of the required probabilities."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال السحب الأول فقط.",
+                "En": "This is only the first-draw probability."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال الثانية بشرط حمراء أولى فقط.",
+                "En": "This is only the second-draw probability conditional on first red."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "السحب دون إرجاع يغيّر عدد الكرات المتاحة واحتمال السحب الثاني.\n\n$P(A\\cap B)=P(A)P(B\\mid A)$\n\n1. في البداية كرتان حمراوان من خمس.\n\n2. بعد سحب حمراء، تبقى حمراء واحدة من أربع.\n\n$\\frac25\\cdot\\frac14=\\frac1{10}$\n\n$\\frac1{10}$\n\n$\\frac{\\binom22}{\\binom52}=\\frac1{10}$\n\nلا تستخدم احتمال السحب الأول نفسه بعد إزالة كرة.",
+        "DetailedSolutionEn": "Without replacement, the available balls and second-draw probability change.\n\n$P(A\\cap B)=P(A)P(B\\mid A)$\n\n1. Initially two of five balls are red.\n\n2. After drawing red, one of four balls is red.\n\n$\\frac25\\cdot\\frac14=\\frac1{10}$\n\n$\\frac1{10}$\n\n$\\frac{\\binom22}{\\binom52}=\\frac1{10}$\n\nDo not reuse the initial probability after a ball is removed."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1659,
+      "sourceGuard": "6936662b2811681018e4e50b22285020",
+      "solutionGuard": "89e65ba26be1aa7d9dac3f106a6dd26c",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6625,
+          "order": 1,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 6626,
+          "order": 2,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6627,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6628,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "correctOptionId": 6625,
+      "originalStems": {
+        "Ar": "قرص من أربعة أقسام متساوية أحدها أزرق، ومعه قطعة نقود عادلة. ما احتمال ظهور الأزرق ووجه الصورة معاً؟",
+        "En": "A spinner has four equal sectors, one blue. A fair coin is flipped. What is the chance of blue and heads together?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "قرص ذو أربعة قطاعات متساوية أحدها أزرق، ومؤشره يتوقف باتجاه عشوائي منتظم. ندير القرص ونرمي قطعة نقد عادلة بصورة مستقلة. ما احتمال ظهور الأزرق ووجه الصورة معاً؟",
+        "QuestionTextEn": "A spinner has four equal sectors, one blue, and a uniformly random stopping direction. Independently spin it and toss a fair coin. What is the probability of blue and heads together?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب احتمال القطاع الأزرق.",
+              "En": "Find the blue-sector probability."
+            },
+            {
+              "Ar": "احسب احتمال الصورة ثم اضرب الاحتمالين.",
+              "En": "Find the heads probability, then multiply."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند استقلال دوران القرص ورمية العملة نضرب الاحتمالين.",
+              "En": "For independent spinner and coin trials, multiply their probabilities."
+            },
+            "FormulaLatex": "P(A\\cap B)=P(A)P(B)",
+            "Steps": [
+              {
+                "Ar": "الأزرق قطاع واحد من أربعة متساوية.",
+                "En": "Blue is one of four equal sectors."
+              },
+              {
+                "Ar": "الصورة وجه واحد من وجهين متساويي الاحتمال.",
+                "En": "Heads is one of two equally likely faces."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac14\\cdot\\frac12=\\frac18$",
+              "En": "$\\frac14\\cdot\\frac12=\\frac18$"
+            },
+            "Result": {
+              "Ar": "$\\frac18$",
+              "En": "$\\frac18$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\times2=8$",
+              "En": "$4\\times2=8$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم احتمال تجربة واحدة فقط.",
+              "En": "Do not use the probability of just one trial."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال الأزرق وحده.",
+                "En": "This is the probability of blue alone."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يوجد ثمانية نواتج مشتركة متساوية الاحتمال لا ستة.",
+                "En": "There are eight equally likely joint outcomes, not six."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال الصورة وحدها.",
+                "En": "This is the probability of heads alone."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند استقلال دوران القرص ورمية العملة نضرب الاحتمالين.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. الأزرق قطاع واحد من أربعة متساوية.\n\n2. الصورة وجه واحد من وجهين متساويي الاحتمال.\n\n$\\frac14\\cdot\\frac12=\\frac18$\n\n$\\frac18$\n\n$4\\times2=8$\n\nلا تستخدم احتمال تجربة واحدة فقط.",
+        "DetailedSolutionEn": "For independent spinner and coin trials, multiply their probabilities.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. Blue is one of four equal sectors.\n\n2. Heads is one of two equally likely faces.\n\n$\\frac14\\cdot\\frac12=\\frac18$\n\n$\\frac18$\n\n$4\\times2=8$\n\nDo not use the probability of just one trial."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_COLOR_DIAGRAM_AND_SOURCE_GUARD_HOLD"
+    },
+    {
+      "problemId": 1668,
+      "sourceGuard": "739d7823f2da2b0cc90917d038636856",
+      "solutionGuard": "1231be66b5340ca51be1f144c233ddbd",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6661,
+          "order": 1,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 6662,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6663,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 6664,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6663,
+      "originalStems": {
+        "Ar": "متجهان (3,2) و(x,-6) متعامدان. ما قيمة x التي تجعل ضربهما القياسي صفراً؟",
+        "En": "Vectors (3,2) and (x,-6) are perpendicular. What value of x makes their dot product zero?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "المتجهان $(3,2)$ و$(x,-6)$ متعامدان. ما قيمة $x$؟",
+        "QuestionTextEn": "Vectors $(3,2)$ and $(x,-6)$ are perpendicular. Find $x$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اضرب المركبات المتناظرة.",
+              "En": "Multiply corresponding components."
+            },
+            {
+              "Ar": "ساوِ المجموع بالصفر وحل المعادلة.",
+              "En": "Set the sum to zero and solve."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتجهان غير الصفريين المتعامدان حاصل ضربهما القياسي صفر.",
+              "En": "Perpendicular nonzero vectors have zero dot product."
+            },
+            "FormulaLatex": "\\mathbf a\\cdot\\mathbf b=a_xb_x+a_yb_y=0",
+            "Steps": [
+              {
+                "Ar": "حاصل الضرب القياسي $3x+2(-6)$.",
+                "En": "The dot product is $3x+2(-6)$."
+              },
+              {
+                "Ar": "نضيف 12 إلى الطرفين ثم نقسم على 3.",
+                "En": "Add 12 to both sides, then divide by 3."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3x-12=0\\Rightarrow x=4$",
+              "En": "$3x-12=0\\Rightarrow x=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3(4)+2(-6)=0$",
+              "En": "$3(4)+2(-6)=0$"
+            },
+            "CommonError": {
+              "Ar": "حافظ على الإشارة السالبة للمركبة الثانية.",
+              "En": "Preserve the negative sign of the second component."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي حاصل ضرب قياسي -24.",
+                "En": "This gives dot product -24."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي حاصل ضرب قياسي -6.",
+                "En": "This gives dot product -6."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي حاصل ضرب قياسي 6.",
+                "En": "This gives dot product 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتجهان غير الصفريين المتعامدان حاصل ضربهما القياسي صفر.\n\n$\\mathbf a\\cdot\\mathbf b=a_xb_x+a_yb_y=0$\n\n1. حاصل الضرب القياسي $3x+2(-6)$.\n\n2. نضيف 12 إلى الطرفين ثم نقسم على 3.\n\n$3x-12=0\\Rightarrow x=4$\n\n$4$\n\n$3(4)+2(-6)=0$\n\nحافظ على الإشارة السالبة للمركبة الثانية.",
+        "DetailedSolutionEn": "Perpendicular nonzero vectors have zero dot product.\n\n$\\mathbf a\\cdot\\mathbf b=a_xb_x+a_yb_y=0$\n\n1. The dot product is $3x+2(-6)$.\n\n2. Add 12 to both sides, then divide by 3.\n\n$3x-12=0\\Rightarrow x=4$\n\n$4$\n\n$3(4)+2(-6)=0$\n\nPreserve the negative sign of the second component."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1673,
+      "sourceGuard": "a068694d161ebd729a3d010e6cdfbbe5",
+      "solutionGuard": "3acd0e57693305f3b3aabe0159559227",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6681,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6682,
+          "order": 2,
+          "value": "14"
+        },
+        {
+          "correct": true,
+          "id": 6683,
+          "order": 3,
+          "value": "18"
+        },
+        {
+          "correct": false,
+          "id": 6684,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6683,
+      "originalStems": {
+        "Ar": "للدالة $f(x)=x^4+3x^2$، ما قيمة $f''(1)$؟",
+        "En": "For $f(x)=x^4+3x^2$, what is $f''(1)$?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "أوجد المشتقة الأولى.",
+              "En": "Find the first derivative."
+            },
+            {
+              "Ar": "اشتق مرة أخرى ثم عوّض عند 1.",
+              "En": "Differentiate again, then substitute 1."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نشتق الدالة مرتين قبل التعويض.",
+              "En": "Differentiate twice before substitution."
+            },
+            "FormulaLatex": "\\frac{d}{dx}x^n=nx^{n-1}",
+            "Steps": [
+              {
+                "Ar": "$f'(x)=4x^3+6x$.",
+                "En": "$f'(x)=4x^3+6x$."
+              },
+              {
+                "Ar": "$f''(x)=12x^2+6$.",
+                "En": "$f''(x)=12x^2+6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f''(1)=12+6=18$",
+              "En": "$f''(1)=12+6=18$"
+            },
+            "Result": {
+              "Ar": "$18$",
+              "En": "$18$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(4x^3+6x)'=12x^2+6$",
+              "En": "$(4x^3+6x)'=12x^2+6$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل مشتقة الحد التربيعي الثانية.",
+              "En": "Do not omit the second derivative of the quadratic term."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا إسهام الحد الرابع فقط.",
+                "En": "This is only the quartic term's contribution."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي مجموع 12 و6.",
+                "En": "This does not equal 12 plus 6."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المشتقة الثانية للحد التربيعي هي 6 لا 12.",
+                "En": "The quadratic term's second derivative is 6, not 12."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نشتق الدالة مرتين قبل التعويض.\n\n$\\frac{d}{dx}x^n=nx^{n-1}$\n\n1. $f'(x)=4x^3+6x$.\n\n2. $f''(x)=12x^2+6$.\n\n$f''(1)=12+6=18$\n\n$18$\n\n$(4x^3+6x)'=12x^2+6$\n\nلا تهمل مشتقة الحد التربيعي الثانية.",
+        "DetailedSolutionEn": "Differentiate twice before substitution.\n\n$\\frac{d}{dx}x^n=nx^{n-1}$\n\n1. $f'(x)=4x^3+6x$.\n\n2. $f''(x)=12x^2+6$.\n\n$f''(1)=12+6=18$\n\n$18$\n\n$(4x^3+6x)'=12x^2+6$\n\nDo not omit the second derivative of the quadratic term."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1679,
+      "sourceGuard": "2402d286f6e8a69439daae0b7d1d8286",
+      "solutionGuard": "2ce4615f8269651864385add51d554a1",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6705,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 6706,
+          "order": 2,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6707,
+          "order": 3,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 6708,
+          "order": 4,
+          "value": "110"
+        }
+      ],
+      "correctOptionId": 6706,
+      "originalStems": {
+        "Ar": "مع النادي 1500 ليرة واشترى أدوات بمبالغ 490 و390 و610 ليرات. كم ليرة تبقّت؟",
+        "En": "A club has 1,500 units of currency and buys supplies costing 490, 390 and 610. How much is left?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "مع النادي 1500 ليرة، واشترى أدوات بمبالغ 490 و390 و610 ليرات. كم ليرة تبقّت؟",
+        "QuestionTextEn": "A club has 1,500 liras and buys supplies costing 490, 390 and 610 liras. How many liras remain?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اجمع مبالغ المشتريات الثلاثة.",
+              "En": "Add all three expenses."
+            },
+            {
+              "Ar": "اطرح المجموع من الميزانية.",
+              "En": "Subtract the total from the budget."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نطرح مجموع المصروفات من الميزانية.",
+              "En": "Subtract total expenditure from the budget."
+            },
+            "FormulaLatex": "B_{\\mathrm{left}}=B_{\\mathrm{initial}}-\\sum_i c_i",
+            "Steps": [
+              {
+                "Ar": "مجموع 490 و390 هو 880.",
+                "En": "490 plus 390 is 880."
+              },
+              {
+                "Ar": "بإضافة 610 يصبح المجموع 1490.",
+                "En": "Adding 610 gives 1490."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1500-1490=10$",
+              "En": "$1500-1490=10$"
+            },
+            "Result": {
+              "Ar": "$10$ ليرات.",
+              "En": "$10$ liras."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1490+10=1500$",
+              "En": "$1490+10=1500$"
+            },
+            "CommonError": {
+              "Ar": "لا تطرح مصروفاً واحداً وتنسَ الباقي.",
+              "En": "Do not subtract only one expense."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المصروفات أقل من الميزانية بعشرة.",
+                "En": "Expenses are ten below the budget."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "1490+20 يتجاوز الميزانية.",
+                "En": "1490+20 exceeds the budget."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "1490+110 يتجاوز الميزانية.",
+                "En": "1490+110 exceeds the budget."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نطرح مجموع المصروفات من الميزانية.\n\n$B_{\\mathrm{left}}=B_{\\mathrm{initial}}-\\sum_i c_i$\n\n1. مجموع 490 و390 هو 880.\n\n2. بإضافة 610 يصبح المجموع 1490.\n\n$1500-1490=10$\n\n$10$ ليرات.\n\n$1490+10=1500$\n\nلا تطرح مصروفاً واحداً وتنسَ الباقي.",
+        "DetailedSolutionEn": "Subtract total expenditure from the budget.\n\n$B_{\\mathrm{left}}=B_{\\mathrm{initial}}-\\sum_i c_i$\n\n1. 490 plus 390 is 880.\n\n2. Adding 610 gives 1490.\n\n$1500-1490=10$\n\n$10$ liras.\n\n$1490+10=1500$\n\nDo not subtract only one expense."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1684,
+      "sourceGuard": "47cca21e66a7d1fdc94f63f4e95c3cfb",
+      "solutionGuard": "77fc6e02e23177ea398e921ddecf3c04",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6725,
+          "order": 1,
+          "value": "\\frac{1}{12}"
+        },
+        {
+          "correct": false,
+          "id": 6726,
+          "order": 2,
+          "value": "\\frac{1}{9}"
+        },
+        {
+          "correct": true,
+          "id": 6727,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6728,
+          "order": 4,
+          "value": "\\frac{1}{3}"
+        }
+      ],
+      "correctOptionId": 6727,
+      "originalStems": {
+        "Ar": "إذا رمينا حجرَي نرد عادلين مميزين، فما احتمال أن يكون مجموع العددين الظاهرين سبعة؟",
+        "En": "Two distinguishable fair dice are rolled. What is the probability that the sum of the two faces is seven?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي حجرَي نرد عادلين سداسيي الأوجه ومميزين بصورة مستقلة. ما احتمال أن يكون مجموع الرقمين الظاهرين 7؟",
+        "QuestionTextEn": "Two distinguishable fair six-sided dice are rolled independently. What is the probability their sum is 7?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب عدد الأزواج الممكنة.",
+              "En": "Count possible ordered pairs."
+            },
+            {
+              "Ar": "لكل رقم على الحجر الأول أوجد مكمله إلى 7.",
+              "En": "For each first-die face, find its complement to 7."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الأزواج المرتبة متساوية الاحتمال عند استقلال حجرَي النرد العادلين.",
+              "En": "Ordered pairs are equally likely for independent fair dice."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "هناك $6\\times6=36$ زوجاً مرتباً.",
+                "En": "There are $6\\times6=36$ ordered pairs."
+              },
+              {
+                "Ar": "الأزواج هي $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$.",
+                "En": "The pairs are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac6{36}=\\frac16$",
+              "En": "$\\frac6{36}=\\frac16$"
+            },
+            "Result": {
+              "Ar": "$\\frac16$",
+              "En": "$\\frac16$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$36\\cdot\\frac16=6$",
+              "En": "$36\\cdot\\frac16=6$"
+            },
+            "CommonError": {
+              "Ar": "لا تدمج الأزواج المعكوسة.",
+              "En": "Do not merge reversed ordered pairs."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يعد ثلاثة أزواج فقط.",
+                "En": "This counts only three pairs."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يعد أربعة أزواج فقط.",
+                "En": "This counts only four pairs."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يعد اثني عشر زوجاً بدلاً من ستة.",
+                "En": "This counts twelve pairs instead of six."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الأزواج المرتبة متساوية الاحتمال عند استقلال حجرَي النرد العادلين.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. هناك $6\\times6=36$ زوجاً مرتباً.\n\n2. الأزواج هي $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$.\n\n$\\frac6{36}=\\frac16$\n\n$\\frac16$\n\n$36\\cdot\\frac16=6$\n\nلا تدمج الأزواج المعكوسة.",
+        "DetailedSolutionEn": "Ordered pairs are equally likely for independent fair dice.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. There are $6\\times6=36$ ordered pairs.\n\n2. The pairs are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$.\n\n$\\frac6{36}=\\frac16$\n\n$\\frac16$\n\n$36\\cdot\\frac16=6$\n\nDo not merge reversed ordered pairs."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_DUPLICATE_OR_FAMILY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1687,
+      "sourceGuard": "50160e9566d6669d1480bab1d2d031db",
+      "solutionGuard": "9d9465528fb9dbe44e90c11905af1205",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6737,
+          "order": 1,
+          "value": "\\frac{2}{25}"
+        },
+        {
+          "correct": true,
+          "id": 6738,
+          "order": 2,
+          "value": "\\frac{4}{25}"
+        },
+        {
+          "correct": false,
+          "id": 6739,
+          "order": 3,
+          "value": "\\frac{2}{5}"
+        },
+        {
+          "correct": false,
+          "id": 6740,
+          "order": 4,
+          "value": "\\frac{1}{5}"
+        }
+      ],
+      "correctOptionId": 6738,
+      "originalStems": {
+        "Ar": "كيس يحوي 3 كرات حمراء و2 زرقاء. نسحب كرة ونعيدها ثم نسحب ثانية. ما احتمال ظهور الأزرق مرتين؟",
+        "En": "A bag holds three red and two blue balls. A ball is drawn, replaced, then another drawn. What is the chance of blue twice?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "كيس يحوي ثلاث كرات حمراء وكرتين زرقاوين. نسحب كرة عشوائياً ونعيدها، ثم نخلط الكرات ونسحب ثانية بصورة مستقلة. ما احتمال ظهور الأزرق مرتين؟",
+        "QuestionTextEn": "A bag holds three red and two blue balls. Draw uniformly at random, replace and mix the balls, then independently draw again uniformly. What is the probability of blue twice?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب احتمال الأزرق في سحب واحد.",
+              "En": "Find blue probability on one draw."
+            },
+            {
+              "Ar": "مع الإرجاع، استخدم الاحتمال نفسه للسحب الثاني.",
+              "En": "With replacement, use the same probability for the second draw."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مع الإرجاع والسحب العشوائي المستقل يبقى احتمال اللون نفسه ثابتاً.",
+              "En": "Replacement and independent uniform draws keep the color probability constant."
+            },
+            "FormulaLatex": "P(A\\cap B)=P(A)P(B)",
+            "Steps": [
+              {
+                "Ar": "هناك كرتان زرقاوان من خمس.",
+                "En": "Two of five balls are blue."
+              },
+              {
+                "Ar": "بعد الإرجاع تعود تركيبة الكيس إلى حالتها الأولى.",
+                "En": "After replacement the bag composition is restored."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac25\\cdot\\frac25=\\frac4{25}$",
+              "En": "$\\frac25\\cdot\\frac25=\\frac4{25}$"
+            },
+            "Result": {
+              "Ar": "$\\frac4{25}$",
+              "En": "$\\frac4{25}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$25\\cdot\\frac4{25}=4$",
+              "En": "$25\\cdot\\frac4{25}=4$"
+            },
+            "CommonError": {
+              "Ar": "لا تقلّل عدد الكرات بعد الإرجاع.",
+              "En": "Do not reduce the ball count after replacement."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "البسط الصحيح 4 لأن لكل سحب خيارين أزرقين.",
+                "En": "The numerator is four because each draw has two blue choices."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال سحب أزرق مرة واحدة.",
+                "En": "This is blue probability on one draw."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا لا يساوي مربع 2/5.",
+                "En": "This is not the square of 2/5."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مع الإرجاع والسحب العشوائي المستقل يبقى احتمال اللون نفسه ثابتاً.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. هناك كرتان زرقاوان من خمس.\n\n2. بعد الإرجاع تعود تركيبة الكيس إلى حالتها الأولى.\n\n$\\frac25\\cdot\\frac25=\\frac4{25}$\n\n$\\frac4{25}$\n\n$25\\cdot\\frac4{25}=4$\n\nلا تقلّل عدد الكرات بعد الإرجاع.",
+        "DetailedSolutionEn": "Replacement and independent uniform draws keep the color probability constant.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. Two of five balls are blue.\n\n2. After replacement the bag composition is restored.\n\n$\\frac25\\cdot\\frac25=\\frac4{25}$\n\n$\\frac4{25}$\n\n$25\\cdot\\frac4{25}=4$\n\nDo not reduce the ball count after replacement."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1688,
+      "sourceGuard": "d9fec3dead1f52a94c24aee6ae809029",
+      "solutionGuard": "86d84d25cdb5e5ad02f31d78a1818fd8",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6741,
+          "order": 1,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6742,
+          "order": 2,
+          "value": "\\frac{1}{3}"
+        },
+        {
+          "correct": true,
+          "id": 6743,
+          "order": 3,
+          "value": "\\frac{1}{2}"
+        },
+        {
+          "correct": false,
+          "id": 6744,
+          "order": 4,
+          "value": "\\frac{3}{4}"
+        }
+      ],
+      "correctOptionId": 6743,
+      "originalStems": {
+        "Ar": "نرمي قطعتين نقديتين عادلتين. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "En": "Two fair coins are tossed. What is the probability of obtaining exactly one head?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعتين نقديتين عادلتين بصورة مستقلة. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "QuestionTextEn": "Two fair coins are tossed independently. What is the probability of exactly one head?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اكتب النواتج الأربعة للعملتين.",
+              "En": "List the four coin outcomes."
+            },
+            {
+              "Ar": "عدّ النواتج التي تحتوي صورة واحدة فقط.",
+              "En": "Count outcomes containing exactly one head."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الصورة مرة واحدة تعني صورتين محتملتين لترتيب الوجهين.",
+              "En": "Exactly one head occurs in two possible ordered outcomes."
+            },
+            "FormulaLatex": "P(A)=\\frac{N_A}{N}",
+            "Steps": [
+              {
+                "Ar": "النواتج: صورة-صورة، صورة-كتابة، كتابة-صورة، كتابة-كتابة.",
+                "En": "Outcomes: HH, HT, TH, TT."
+              },
+              {
+                "Ar": "النتيجتان الوسطيتان فقط تحققان المطلوب.",
+                "En": "Only the two middle outcomes are favorable."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac24=\\frac12$",
+              "En": "$\\frac24=\\frac12$"
+            },
+            "Result": {
+              "Ar": "$\\frac12$",
+              "En": "$\\frac12$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac14+\\frac14=\\frac12$",
+              "En": "$\\frac14+\\frac14=\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط مرة واحدة بالضبط مع مرة واحدة على الأقل.",
+              "En": "Do not confuse exactly one with at least one."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يحسب ترتيباً واحداً فقط.",
+                "En": "This counts only one ordering."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النواتج الأربعة المرتبة هي المتساوية الاحتمال.",
+                "En": "The four ordered outcomes are equally likely."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال صورة واحدة على الأقل.",
+                "En": "This is the probability of at least one head."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الصورة مرة واحدة تعني صورتين محتملتين لترتيب الوجهين.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. النواتج: صورة-صورة، صورة-كتابة، كتابة-صورة، كتابة-كتابة.\n\n2. النتيجتان الوسطيتان فقط تحققان المطلوب.\n\n$\\frac24=\\frac12$\n\n$\\frac12$\n\n$\\frac14+\\frac14=\\frac12$\n\nلا تخلط مرة واحدة بالضبط مع مرة واحدة على الأقل.",
+        "DetailedSolutionEn": "Exactly one head occurs in two possible ordered outcomes.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. Outcomes: HH, HT, TH, TT.\n\n2. Only the two middle outcomes are favorable.\n\n$\\frac24=\\frac12$\n\n$\\frac12$\n\n$\\frac14+\\frac14=\\frac12$\n\nDo not confuse exactly one with at least one."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1696,
+      "sourceGuard": "60b764d356e439efc423981b106e282d",
+      "solutionGuard": "c08d596f4de6e2bcaa196cd49b77d3e6",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6773,
+          "order": 1,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 6774,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 6775,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6776,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6773,
+      "originalStems": {
+        "Ar": "متجهان من رأس مثلث هما $(3,0)$ و$(0,4)$. ما مساحة هذا المثلث بوحدات المساحة؟",
+        "En": "Two side vectors from one vertex of a triangle are $(3,0)$ and $(0,4)$. What is the triangle's area?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب محدد المتجهين.",
+              "En": "Compute the two-vector determinant."
+            },
+            {
+              "Ar": "خذ القيمة المطلقة واقسم على اثنين.",
+              "En": "Take the absolute value and halve it."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مقدار محدد متجهي الضلعين المنطلقين من الرأس نفسه.",
+              "En": "Triangle area is half the magnitude of the determinant of its two side vectors."
+            },
+            "FormulaLatex": "A=\\frac12|a_xb_y-a_yb_x|",
+            "Steps": [
+              {
+                "Ar": "المحدد $3\\cdot4-0\\cdot0=12$.",
+                "En": "The determinant is $3\\cdot4-0\\cdot0=12$."
+              },
+              {
+                "Ar": "نقسم مساحة متوازي الأضلاع على 2.",
+                "En": "Halve the parallelogram area."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$A=\\frac{12}{2}=6$",
+              "En": "$A=\\frac{12}{2}=6$"
+            },
+            "Result": {
+              "Ar": "$6$ وحدات مربعة.",
+              "En": "$6$ square units."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac12\\cdot3\\cdot4=6$",
+              "En": "$\\frac12\\cdot3\\cdot4=6$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس عامل النصف عند حساب مساحة المثلث.",
+              "En": "Do not omit the factor of one half for a triangle."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع طولَي الضلعين القائمين، لا المساحة.",
+                "En": "This adds the perpendicular lengths instead of finding area."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه مساحة متوازي الأضلاع قبل التنصيف.",
+                "En": "This is the parallelogram area before halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ضعف مساحة متوازي الأضلاع.",
+                "En": "This is twice the parallelogram area."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مقدار محدد متجهي الضلعين المنطلقين من الرأس نفسه.\n\n$A=\\frac12|a_xb_y-a_yb_x|$\n\n1. المحدد $3\\cdot4-0\\cdot0=12$.\n\n2. نقسم مساحة متوازي الأضلاع على 2.\n\n$A=\\frac{12}{2}=6$\n\n$6$ وحدات مربعة.\n\n$\\frac12\\cdot3\\cdot4=6$\n\nلا تنس عامل النصف عند حساب مساحة المثلث.",
+        "DetailedSolutionEn": "Triangle area is half the magnitude of the determinant of its two side vectors.\n\n$A=\\frac12|a_xb_y-a_yb_x|$\n\n1. The determinant is $3\\cdot4-0\\cdot0=12$.\n\n2. Halve the parallelogram area.\n\n$A=\\frac{12}{2}=6$\n\n$6$ square units.\n\n$\\frac12\\cdot3\\cdot4=6$\n\nDo not omit the factor of one half for a triangle."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1697,
+      "sourceGuard": "fa61d7c0815488af340398926cbb1cef",
+      "solutionGuard": "1eca20f37763b2bb5d71212f28d55693",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6777,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6778,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": true,
+          "id": 6779,
+          "order": 3,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6780,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 6779,
+      "originalStems": {
+        "Ar": "أوجد المسافة بين النقطتين A(1,2) وB(7,10) في المستوى الديكارتي.",
+        "En": "Find the straight-line distance between A(1,2) and B(7,10) in the Cartesian plane."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد المسافة بين النقطتين $A(1,2)$ و$B(7,10)$ في المستوى الديكارتي.",
+        "QuestionTextEn": "Find the straight-line distance between $A(1,2)$ and $B(7,10)$ in the Cartesian plane.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "احسب فرق كل إحداثي.",
+              "En": "Find each coordinate difference."
+            },
+            {
+              "Ar": "ربّع الفرقين واجمع ثم خذ الجذر غير السالب.",
+              "En": "Square, add, then take the nonnegative square root."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المسافة المستقيمة هي طول متجه الإزاحة.",
+              "En": "Straight-line distance is the displacement vector's length."
+            },
+            "FormulaLatex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+            "Steps": [
+              {
+                "Ar": "فرق الإحداثيين الأفقي 6 والرأسي 8.",
+                "En": "Horizontal change is 6 and vertical change is 8."
+              },
+              {
+                "Ar": "مجموع المربعين $36+64=100$.",
+                "En": "The sum of squares is $36+64=100$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$d=\\sqrt{100}=10$",
+              "En": "$d=\\sqrt{100}=10$"
+            },
+            "Result": {
+              "Ar": "$10$ وحدات طول.",
+              "En": "$10$ length units."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$10^2=6^2+8^2$",
+              "En": "$10^2=6^2+8^2$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع فروق الإحداثيات مباشرة.",
+              "En": "Do not add coordinate differences directly."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الفرق الرأسي فقط.",
+                "En": "This is only the vertical difference."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع 9 يساوي 81 لا 100.",
+                "En": "9 squared is 81, not 100."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الفرقين وليس المسافة المستقيمة.",
+                "En": "This adds the differences rather than finding straight-line distance."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المسافة المستقيمة هي طول متجه الإزاحة.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. فرق الإحداثيين الأفقي 6 والرأسي 8.\n\n2. مجموع المربعين $36+64=100$.\n\n$d=\\sqrt{100}=10$\n\n$10$ وحدات طول.\n\n$10^2=6^2+8^2$\n\nلا تجمع فروق الإحداثيات مباشرة.",
+        "DetailedSolutionEn": "Straight-line distance is the displacement vector's length.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. Horizontal change is 6 and vertical change is 8.\n\n2. The sum of squares is $36+64=100$.\n\n$d=\\sqrt{100}=10$\n\n$10$ length units.\n\n$10^2=6^2+8^2$\n\nDo not add coordinate differences directly."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_DUPLICATE_OR_FAMILY_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1698,
+      "sourceGuard": "7022488dc60c41ab17ef454b4b79e12d",
+      "solutionGuard": "de3d28147d7bc6f2bd88b72102e28659",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6781,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6782,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 6783,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6784,
+          "order": 4,
+          "value": "7"
+        }
+      ],
+      "correctOptionId": 6783,
+      "originalStems": {
+        "Ar": "متوازي أضلاع ضلعاه المتجاوران ممثلان بالمتجهين (2,1) و(1,3). ما مساحته؟",
+        "En": "A parallelogram has adjacent side vectors (2,1) and (1,3). What is its area?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اضرب المركبة الأولى من كل متجه في الثانية من الآخر.",
+              "En": "Form the two cross products of components."
+            },
+            {
+              "Ar": "اطرح ثم خذ القيمة المطلقة.",
+              "En": "Subtract and take the absolute value."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة متوازي الأضلاع تساوي القيمة المطلقة لمحدد متجهي ضلعين متجاورين.",
+              "En": "Parallelogram area equals the absolute determinant of adjacent side vectors."
+            },
+            "FormulaLatex": "A=|a_xb_y-a_yb_x|",
+            "Steps": [
+              {
+                "Ar": "حاصل الضرب الأول $2\\cdot3=6$.",
+                "En": "The first product is $2\\cdot3=6$."
+              },
+              {
+                "Ar": "حاصل الضرب الثاني $1\\cdot1=1$.",
+                "En": "The second product is $1\\cdot1=1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$A=|6-1|=5$",
+              "En": "$A=|6-1|=5$"
+            },
+            "Result": {
+              "Ar": "$5$ وحدات مربعة.",
+              "En": "$5$ square units."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\sqrt{(2^2+1^2)(1^2+3^2)-(2+3)^2}=5$",
+              "En": "$\\sqrt{(2^2+1^2)(1^2+3^2)-(2+3)^2}=5$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع حاصلَي الضرب أو تقسم على اثنين؛ الشكل متوازي أضلاع.",
+              "En": "Do not add the products or halve the result; the shape is a parallelogram."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي فرق حاصلَي الضرب 6 و1.",
+                "En": "This is not the difference between 6 and 1."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي المحدد المعطى.",
+                "En": "This does not equal the determinant."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع حاصلَي الضرب لا الفرق.",
+                "En": "This adds the products instead of subtracting."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة متوازي الأضلاع تساوي القيمة المطلقة لمحدد متجهي ضلعين متجاورين.\n\n$A=|a_xb_y-a_yb_x|$\n\n1. حاصل الضرب الأول $2\\cdot3=6$.\n\n2. حاصل الضرب الثاني $1\\cdot1=1$.\n\n$A=|6-1|=5$\n\n$5$ وحدات مربعة.\n\n$\\sqrt{(2^2+1^2)(1^2+3^2)-(2+3)^2}=5$\n\nلا تجمع حاصلَي الضرب أو تقسم على اثنين؛ الشكل متوازي أضلاع.",
+        "DetailedSolutionEn": "Parallelogram area equals the absolute determinant of adjacent side vectors.\n\n$A=|a_xb_y-a_yb_x|$\n\n1. The first product is $2\\cdot3=6$.\n\n2. The second product is $1\\cdot1=1$.\n\n$A=|6-1|=5$\n\n$5$ square units.\n\n$\\sqrt{(2^2+1^2)(1^2+3^2)-(2+3)^2}=5$\n\nDo not add the products or halve the result; the shape is a parallelogram."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1703,
+      "sourceGuard": "c18585de9c9063db095053ef5a138d04",
+      "solutionGuard": "431f80a9cdf495984c0812016cf9727b",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6801,
+          "order": 1,
+          "value": "(2,-4)"
+        },
+        {
+          "correct": false,
+          "id": 6802,
+          "order": 2,
+          "value": "(2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6803,
+          "order": 3,
+          "value": "(-2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6804,
+          "order": 4,
+          "value": "(1,-2)"
+        }
+      ],
+      "correctOptionId": 6801,
+      "originalStems": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2y^2$، فما متجه التدرج $\\nabla f$ عند النقطة $(1,-1)$؟",
+        "QuestionTextEn": "If $f(x,y)=x^2+2y^2$, find $\\nabla f$ at $(1,-1)$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اشتق بالنسبة إلى x مع تثبيت y.",
+              "En": "Differentiate with respect to x holding y fixed."
+            },
+            {
+              "Ar": "اشتق بالنسبة إلى y ثم عوّض في المركبتين.",
+              "En": "Differentiate with respect to y and evaluate both components."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "التدرج متجه مركبتاه المشتقتان الجزئيتان.",
+              "En": "The gradient vector consists of the two partial derivatives."
+            },
+            "FormulaLatex": "\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)",
+            "Steps": [
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى x هي $2x$.",
+                "En": "The x-partial is $2x$."
+              },
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى y هي $4y$.",
+                "En": "The y-partial is $4y$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$",
+              "En": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$"
+            },
+            "Result": {
+              "Ar": "$(2,-4)$",
+              "En": "$(2,-4)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$",
+              "En": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+              "En": "Do not omit the sign of y or the coefficient in the second partial."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أهمل الإشارة السالبة للإحداثي y.",
+                "En": "This omits the negative sign of y."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارتَي مركبتي التدرج.",
+                "En": "This reverses both gradient-component signs."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه نصف المركبتين الصحيحتين.",
+                "En": "These are half the correct components."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "التدرج متجه مركبتاه المشتقتان الجزئيتان.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. المشتقة الجزئية بالنسبة إلى x هي $2x$.\n\n2. المشتقة الجزئية بالنسبة إلى y هي $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nلا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+        "DetailedSolutionEn": "The gradient vector consists of the two partial derivatives.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. The x-partial is $2x$.\n\n2. The y-partial is $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nDo not omit the sign of y or the coefficient in the second partial."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    }
+  ]
+}
