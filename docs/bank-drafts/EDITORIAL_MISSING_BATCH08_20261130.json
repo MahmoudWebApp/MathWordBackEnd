@@ -1,0 +1,1535 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 12,
+    "originalOptions": 48,
+    "correctKeysVerified": 12,
+    "structuredBilingualProposals": 12,
+    "mixedLanguageOptionHolds": 1,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "1580,1582,1583,1584 clarify sampling/model assumptions for standard errors and normal intervals; 1582 Arabic proposed wording should also explicitly include identically distributed observations to match English before approval. 1578 explicitly identifies geometric sequence. 1587 clarifies no overlap or loss. 1613 is same displacement 6,8 as 857/1697, a near-equivalent skill family, not identical coordinates; hold for diversity review. Raw percent and fraction options remain immutable pending renderer checks. Difficulty levels provisional. Schema/import, visual validation and official fingerprint conversion pending."
+  ],
+  "rows": [
+    {
+      "problemId": 858,
+      "sourceGuard": "71212c36111ee6c3e50052d65f5d5c27",
+      "solutionGuard": "79a940015ff3260ec225d00551b61c3f",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3425,
+          "order": 1,
+          "value": "\\text{مثلث قائم (Right triangle)}"
+        },
+        {
+          "correct": false,
+          "id": 3426,
+          "order": 2,
+          "value": "\\text{مثلث حاد (Acute triangle)}"
+        },
+        {
+          "correct": false,
+          "id": 3427,
+          "order": 3,
+          "value": "\\text{مثلث منفرج (Obtuse triangle)}"
+        },
+        {
+          "correct": false,
+          "id": 3428,
+          "order": 4,
+          "value": "\\text{ليس مثلثاً (Not a triangle)}"
+        }
+      ],
+      "correctOptionId": 3425,
+      "originalStems": {
+        "Ar": "مثلث أطوال أضلاعه 8 سم و15 سم و17 سم. ما نوعه وفق الزوايا؟",
+        "En": "A triangle has side lengths 8, 15, and 17 cm. How is it classified by its angles?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد أطول ضلع.",
+              "En": "Identify the longest side."
+            },
+            {
+              "Ar": "قارن مربع الضلع الأطول بمجموع مربعي الضلعين الآخرين.",
+              "En": "Compare its square with the sum of the squares of the other sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم عكس نظرية فيثاغورس لتصنيف المثلث.",
+              "En": "Use the converse of the Pythagorean theorem."
+            },
+            "FormulaLatex": "a^2+b^2=c^2",
+            "Steps": [
+              {
+                "Ar": "$8+15>17$، لذا تحقق الأطوال متباينة المثلث.",
+                "En": "$8+15>17$, so the lengths satisfy the triangle inequality."
+              },
+              {
+                "Ar": "نحسب مربعي الضلعين الأقصر ومربع الأطول.",
+                "En": "Square the two shorter sides and the longest side."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$8^2+15^2=64+225=289=17^2$",
+              "En": "$8^2+15^2=64+225=289=17^2$"
+            },
+            "Result": {
+              "Ar": "مثلث قائم الزاوية.",
+              "En": "Right triangle."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$17^2-15^2=64=8^2$",
+              "En": "$17^2-15^2=64=8^2$"
+            },
+            "CommonError": {
+              "Ar": "لا تقارن مجموع الأطوال بمربع أطول ضلع.",
+              "En": "Do not compare a sum of lengths with a squared length."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "في المثلث الحاد يكون مربع أطول ضلع أصغر من مجموع المربعين الآخرين.",
+                "En": "For an acute triangle, the longest squared side is less than the sum of the other squares."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "في المثلث المنفرج يكون مربع أطول ضلع أكبر من مجموع المربعين الآخرين.",
+                "En": "For an obtuse triangle, the longest squared side exceeds the sum of the other squares."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الأطوال تحقق متباينة المثلث لأن 8+15>17.",
+                "En": "The lengths satisfy the triangle inequality since 8+15>17."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نستخدم عكس نظرية فيثاغورس لتصنيف المثلث.\n\n$a^2+b^2=c^2$\n\n1. $8+15>17$، لذا تحقق الأطوال متباينة المثلث.\n\n2. نحسب مربعي الضلعين الأقصر ومربع الأطول.\n\n$8^2+15^2=64+225=289=17^2$\n\nمثلث قائم الزاوية.\n\n$17^2-15^2=64=8^2$\n\nلا تقارن مجموع الأطوال بمربع أطول ضلع.",
+        "DetailedSolutionEn": "Use the converse of the Pythagorean theorem.\n\n$a^2+b^2=c^2$\n\n1. $8+15>17$, so the lengths satisfy the triangle inequality.\n\n2. Square the two shorter sides and the longest side.\n\n$8^2+15^2=64+225=289=17^2$\n\nRight triangle.\n\n$17^2-15^2=64=8^2$\n\nDo not compare a sum of lengths with a squared length."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 1576,
+      "sourceGuard": "b20fa7865b9599a9af24083a07712d59",
+      "solutionGuard": "e1792609910afc5e8209901e2ed935f7",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6293,
+          "order": 1,
+          "value": "70%"
+        },
+        {
+          "correct": false,
+          "id": 6294,
+          "order": 2,
+          "value": "20%"
+        },
+        {
+          "correct": false,
+          "id": 6295,
+          "order": 3,
+          "value": "7%"
+        },
+        {
+          "correct": true,
+          "id": 6296,
+          "order": 4,
+          "value": "30%"
+        }
+      ],
+      "correctOptionId": 6296,
+      "originalStems": {
+        "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $Q(t)=200(0.7)^t$، فما نسبة النقص في كل فترة زمنية واحدة؟",
+        "QuestionTextEn": "For $Q(t)=200(0.7)^t$, what is the percentage decrease per unit time period?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "عامل التناقص يحدد الجزء المتبقي.",
+              "En": "The decay factor gives the retained fraction."
+            },
+            {
+              "Ar": "اطرح الجزء المتبقي من الواحد.",
+              "En": "Subtract the retained fraction from one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل التناقص هو واحد ناقص معدل النقص النسبي.",
+              "En": "The decay factor is one minus the fractional decay rate."
+            },
+            "FormulaLatex": "Q(t)=Q_0(1-r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل التناقص هو 0.7، أي يبقى 70% كل فترة.",
+                "En": "The factor is 0.7, so 70% remains each period."
+              },
+              {
+                "Ar": "نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.",
+                "En": "Subtract 0.7 from 1 and convert to a percentage."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1-0.7=0.3$",
+              "En": "$r=1-0.7=0.3$"
+            },
+            "Result": {
+              "Ar": "$30\\%$",
+              "En": "$30\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$",
+              "En": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط النسبة المتبقية بنسبة النقص.",
+              "En": "Do not confuse retention with loss."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه النسبة المتبقية، وليست المفقودة.",
+                "En": "This is the retained percentage, not the loss."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "20% تعني عامل تناقص 0.8.",
+                "En": "A 20% decrease gives factor 0.8."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "7% تعني عامل تناقص 0.93.",
+                "En": "A 7% decrease gives factor 0.93."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل التناقص هو واحد ناقص معدل النقص النسبي.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. عامل التناقص هو 0.7، أي يبقى 70% كل فترة.\n\n2. نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nلا تخلط النسبة المتبقية بنسبة النقص.",
+        "DetailedSolutionEn": "The decay factor is one minus the fractional decay rate.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. The factor is 0.7, so 70% remains each period.\n\n2. Subtract 0.7 from 1 and convert to a percentage.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nDo not confuse retention with loss."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1577,
+      "sourceGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "solutionGuard": "0df7bfdadccdf42112033a228996ac3e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6297,
+          "order": 1,
+          "value": "0.3%"
+        },
+        {
+          "correct": false,
+          "id": 6298,
+          "order": 2,
+          "value": "30%"
+        },
+        {
+          "correct": true,
+          "id": 6299,
+          "order": 3,
+          "value": "3%"
+        },
+        {
+          "correct": false,
+          "id": 6300,
+          "order": 4,
+          "value": "103%"
+        }
+      ],
+      "correctOptionId": 6299,
+      "originalStems": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما نسبة النمو لكل فترة زمنية واحدة في النموذج $N(t)=450(1.03)^t$؟",
+        "QuestionTextEn": "What is the growth rate per unit time period in $N(t)=450(1.03)^t$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد عامل النمو الأسّي.",
+              "En": "Identify the exponential growth factor."
+            },
+            {
+              "Ar": "اطرح 1 من هذا العامل.",
+              "En": "Subtract 1 from this factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.",
+              "En": "The growth factor equals one plus the fractional growth rate."
+            },
+            "FormulaLatex": "N(t)=N_0(1+r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل النمو هو 1.03.",
+                "En": "The growth factor is 1.03."
+              },
+              {
+                "Ar": "معدل النمو هو الفرق بين العامل والواحد.",
+                "En": "The growth rate is the factor minus one."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1.03-1=0.03$",
+              "En": "$r=1.03-1=0.03$"
+            },
+            "Result": {
+              "Ar": "$3\\%$",
+              "En": "$3\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$",
+              "En": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر عامل النمو نفسه نسبة الزيادة.",
+              "En": "Do not treat the growth factor itself as the percentage increase."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.3% تعطي العامل 1.003.",
+                "En": "0.3% gives factor 1.003."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "30% تعطي العامل 1.3.",
+                "En": "30% gives factor 1.3."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "103% تمثل الكمية الجديدة بالنسبة للقديمة، لا الزيادة.",
+                "En": "103% is the new amount relative to the old, not the increase."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.\n\n$N(t)=N_0(1+r)^t$\n\n1. عامل النمو هو 1.03.\n\n2. معدل النمو هو الفرق بين العامل والواحد.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nلا تعتبر عامل النمو نفسه نسبة الزيادة.",
+        "DetailedSolutionEn": "The growth factor equals one plus the fractional growth rate.\n\n$N(t)=N_0(1+r)^t$\n\n1. The growth factor is 1.03.\n\n2. The growth rate is the factor minus one.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nDo not treat the growth factor itself as the percentage increase."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1578,
+      "sourceGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "solutionGuard": "ec4399c574185c9e2f59fb3a51a6550a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6301,
+          "order": 1,
+          "value": "a_n=2+3(n-1)"
+        },
+        {
+          "correct": true,
+          "id": 6302,
+          "order": 2,
+          "value": "a_n=2\\cdot3^{n-1}"
+        },
+        {
+          "correct": false,
+          "id": 6303,
+          "order": 3,
+          "value": "a_n=3n"
+        },
+        {
+          "correct": false,
+          "id": 6304,
+          "order": 4,
+          "value": "a_n=2\\cdot2^{n-1}"
+        }
+      ],
+      "correctOptionId": 6302,
+      "originalStems": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما صيغة الحد العام للمتتالية الهندسية $2,6,18,54,\\ldots$، إذا بدأ الترقيم من $n=1$؟",
+        "QuestionTextEn": "Which nth-term formula describes the geometric sequence $2,6,18,54,\\ldots$, indexed from $n=1$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اقسم كل حد على الحد السابق.",
+              "En": "Divide each term by the previous term."
+            },
+            {
+              "Ar": "استخدم الحد الأول والنسبة المشتركة.",
+              "En": "Use the first term and common ratio."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.",
+              "En": "A geometric sequence multiplies each term by a constant common ratio."
+            },
+            "FormulaLatex": "a_n=a_1r^{n-1}",
+            "Steps": [
+              {
+                "Ar": "الحد الأول 2 والنسبة المشتركة $6/2=3$.",
+                "En": "The first term is 2 and the common ratio is $6/2=3$."
+              },
+              {
+                "Ar": "نعوّض في صيغة الحد العام.",
+                "En": "Substitute into the nth-term formula."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Result": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$",
+              "En": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$"
+            },
+            "CommonError": {
+              "Ar": "عند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+              "En": "When indexing starts at 1, use exponent $n-1$, not $n$."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه صيغة حسابية تعطي الحد الثاني 5.",
+                "En": "This arithmetic formula gives second term 5."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الأول 3 بدلاً من 2.",
+                "En": "This gives first term 3 instead of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الثاني 4 بدلاً من 6.",
+                "En": "This gives second term 4 instead of 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.\n\n$a_n=a_1r^{n-1}$\n\n1. الحد الأول 2 والنسبة المشتركة $6/2=3$.\n\n2. نعوّض في صيغة الحد العام.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nعند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+        "DetailedSolutionEn": "A geometric sequence multiplies each term by a constant common ratio.\n\n$a_n=a_1r^{n-1}$\n\n1. The first term is 2 and the common ratio is $6/2=3$.\n\n2. Substitute into the nth-term formula.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nWhen indexing starts at 1, use exponent $n-1$, not $n$."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1579,
+      "sourceGuard": "91f47582efc4239852f5af3f20065473",
+      "solutionGuard": "0cf2d316b59a821aed1f614b5342a14b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6305,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 6306,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6307,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6308,
+          "order": 4,
+          "value": "−2"
+        }
+      ],
+      "correctOptionId": 6306,
+      "originalStems": {
+        "Ar": "في مجتمع متوسطه 70 وانحرافه المعياري 6، ما الدرجة المعيارية للقيمة 82؟",
+        "En": "For a population with mean 70 and standard deviation 6, find the z-score of 82."
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اطرح متوسط المجتمع من القيمة.",
+              "En": "Subtract the population mean from the observation."
+            },
+            {
+              "Ar": "اقسم الفرق على الانحراف المعياري.",
+              "En": "Divide the difference by the standard deviation."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الدرجة المعيارية تقيس البعد عن المتوسط بوحدات الانحراف المعياري.",
+              "En": "A z-score measures distance from the mean in standard-deviation units."
+            },
+            "FormulaLatex": "z=\\frac{x-\\mu}{\\sigma}\\quad(\\sigma>0)",
+            "Steps": [
+              {
+                "Ar": "الفرق بين القيمة والمتوسط هو $82-70=12$.",
+                "En": "The observation exceeds the mean by $82-70=12$."
+              },
+              {
+                "Ar": "نقسم الفرق على 6.",
+                "En": "Divide the difference by 6."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$z=\\frac{82-70}{6}=2$",
+              "En": "$z=\\frac{82-70}{6}=2$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$70+2\\times6=82$",
+              "En": "$70+2\\times6=82$"
+            },
+            "CommonError": {
+              "Ar": "حافظ على إشارة الفرق؛ القيمة أعلى من المتوسط.",
+              "En": "Preserve the sign: the observation is above the mean."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "انحراف معياري واحد يعطي القيمة 76.",
+                "En": "One standard deviation gives 76."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ثلاثة انحرافات معيارية تعطي 88.",
+                "En": "Three standard deviations give 88."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدرجة السالبة هنا تعني قيمة أدنى من المتوسط.",
+                "En": "A negative score here corresponds to a value below the mean."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الدرجة المعيارية تقيس البعد عن المتوسط بوحدات الانحراف المعياري.\n\n$z=\\frac{x-\\mu}{\\sigma}\\quad(\\sigma>0)$\n\n1. الفرق بين القيمة والمتوسط هو $82-70=12$.\n\n2. نقسم الفرق على 6.\n\n$z=\\frac{82-70}{6}=2$\n\n$2$\n\n$70+2\\times6=82$\n\nحافظ على إشارة الفرق؛ القيمة أعلى من المتوسط.",
+        "DetailedSolutionEn": "A z-score measures distance from the mean in standard-deviation units.\n\n$z=\\frac{x-\\mu}{\\sigma}\\quad(\\sigma>0)$\n\n1. The observation exceeds the mean by $82-70=12$.\n\n2. Divide the difference by 6.\n\n$z=\\frac{82-70}{6}=2$\n\n$2$\n\n$70+2\\times6=82$\n\nPreserve the sign: the observation is above the mean."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1580,
+      "sourceGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "solutionGuard": "a650df5a26ee286af875d9d6b6910d95",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6309,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6310,
+          "order": 2,
+          "value": "0.6"
+        },
+        {
+          "correct": true,
+          "id": 6311,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 6311,
+      "originalStems": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "لعينة من $n=25$ مشاهدة مستقلة ومتطابقة التوزيع، والانحراف المعياري للمجتمع $\\sigma=15$، ما الخطأ المعياري لمتوسط العينة؟",
+        "QuestionTextEn": "For a sample of $n=25$ independent identically distributed observations from a population with $\\sigma=15$, what is the standard error of the sample mean?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "الخطأ المعياري للمتوسط يختلف عن الانحراف المعياري للأفراد.",
+              "En": "The mean's standard error differs from individual standard deviation."
+            },
+            {
+              "Ar": "اقسم على الجذر التربيعي لحجم العينة.",
+              "En": "Divide by the square root of the sample size."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.",
+              "En": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size."
+            },
+            "FormulaLatex": "\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "نحسب $\\sqrt{25}=5$.",
+                "En": "Compute $\\sqrt{25}=5$."
+              },
+              {
+                "Ar": "نقسم 15 على 5.",
+                "En": "Divide 15 by 5."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{15}{\\sqrt{25}}=3$",
+              "En": "$\\frac{15}{\\sqrt{25}}=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$",
+              "En": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$"
+            },
+            "CommonError": {
+              "Ar": "لا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+              "En": "Do not divide the standard deviation directly by the sample size."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا جذر حجم العينة فقط.",
+                "En": "This is only the square root of the sample size."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج القسمة على 25 بدلاً من جذرها.",
+                "En": "This divides by 25 rather than its square root."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. نحسب $\\sqrt{25}=5$.\n\n2. نقسم 15 على 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nلا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+        "DetailedSolutionEn": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. Compute $\\sqrt{25}=5$.\n\n2. Divide 15 by 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nDo not divide the standard deviation directly by the sample size."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1581,
+      "sourceGuard": "ae33fcffd8e9b35dc432d07c4e164d5e",
+      "solutionGuard": "d68cfee40b379f4413954ce249b015d9",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6313,
+          "order": 1,
+          "value": "0.18"
+        },
+        {
+          "correct": false,
+          "id": 6314,
+          "order": 2,
+          "value": "0.3"
+        },
+        {
+          "correct": true,
+          "id": 6315,
+          "order": 3,
+          "value": "0.6"
+        },
+        {
+          "correct": false,
+          "id": 6316,
+          "order": 4,
+          "value": "0.8"
+        }
+      ],
+      "correctOptionId": 6315,
+      "originalStems": {
+        "Ar": "نجح 18 طالباً من عينة حجمها 30. ما النسبة المشاهدة للنجاح؟",
+        "En": "18 out of 30 sampled students passed. What is the observed success proportion?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد عدد الناجحين وحجم العينة.",
+              "En": "Identify the success count and sample size."
+            },
+            {
+              "Ar": "اقسم عدد الناجحين على العدد الكلي.",
+              "En": "Divide successes by total observations."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نسبة النجاح المشاهدة هي نسبة الحالات الناجحة في العينة نفسها.",
+              "En": "The observed success proportion is the fraction of successes in the sample."
+            },
+            "FormulaLatex": "\\hat p=\\frac{x}{n}",
+            "Steps": [
+              {
+                "Ar": "عدد الناجحين 18 وحجم العينة 30.",
+                "En": "There are 18 successes among 30 observations."
+              },
+              {
+                "Ar": "نقسم 18 على 30 ونبسط.",
+                "En": "Divide 18 by 30 and simplify."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{18}{30}=\\frac35=0.6$",
+              "En": "$\\frac{18}{30}=\\frac35=0.6$"
+            },
+            "Result": {
+              "Ar": "$0.6$",
+              "En": "$0.6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.6\\times30=18$",
+              "En": "$0.6\\times30=18$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر نسبة العينة ضماناً لنسبة النجاح في المجتمع.",
+              "En": "Do not treat the sample proportion as a guaranteed population proportion."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.18 من 30 تساوي 5.4 لا 18.",
+                "En": "0.18 times 30 is 5.4, not 18."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.3 من 30 تساوي 9.",
+                "En": "0.3 times 30 is 9."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.8 من 30 تساوي 24.",
+                "En": "0.8 times 30 is 24."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نسبة النجاح المشاهدة هي نسبة الحالات الناجحة في العينة نفسها.\n\n$\\hat p=\\frac{x}{n}$\n\n1. عدد الناجحين 18 وحجم العينة 30.\n\n2. نقسم 18 على 30 ونبسط.\n\n$\\frac{18}{30}=\\frac35=0.6$\n\n$0.6$\n\n$0.6\\times30=18$\n\nلا تعتبر نسبة العينة ضماناً لنسبة النجاح في المجتمع.",
+        "DetailedSolutionEn": "The observed success proportion is the fraction of successes in the sample.\n\n$\\hat p=\\frac{x}{n}$\n\n1. There are 18 successes among 30 observations.\n\n2. Divide 18 by 30 and simplify.\n\n$\\frac{18}{30}=\\frac35=0.6$\n\n$0.6$\n\n$0.6\\times30=18$\n\nDo not treat the sample proportion as a guaranteed population proportion."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1582,
+      "sourceGuard": "81ff52f117121594af9a103e493e5108",
+      "solutionGuard": "f836f619728453e7b6521c4a3bff025e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6317,
+          "order": 1,
+          "value": "[90,110]"
+        },
+        {
+          "correct": true,
+          "id": 6318,
+          "order": 2,
+          "value": "[98.04,101.96]"
+        },
+        {
+          "correct": false,
+          "id": 6319,
+          "order": 3,
+          "value": "[99.04,100.96]"
+        },
+        {
+          "correct": false,
+          "id": 6320,
+          "order": 4,
+          "value": "[96,104]"
+        }
+      ],
+      "correctOptionId": 6318,
+      "originalStems": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "متوسط عينة مستقلة من 100 مشاهدة يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+        "QuestionTextEn": "An independent identically distributed sample of 100 observations has mean 100, with known population standard deviation 10. Assuming the normal approximation to the sampling distribution is valid, find the 95% confidence interval for the population mean using $z=1.96$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري للمتوسط أولاً.",
+              "En": "Compute the standard error first."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة ثم أضف الهامش واطرحه من المتوسط.",
+              "En": "Multiply by the critical value and add/subtract the margin from the mean."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.",
+              "En": "A normal confidence interval with known population standard deviation is centered at the sample mean."
+            },
+            "FormulaLatex": "\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "الخطأ المعياري $10/\\sqrt{100}=1$.",
+                "En": "The standard error is $10/\\sqrt{100}=1$."
+              },
+              {
+                "Ar": "هامش الخطأ $1.96\\times1=1.96$.",
+                "En": "The margin is $1.96\\times1=1.96$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$100\\pm1.96$",
+              "En": "$100\\pm1.96$"
+            },
+            "Result": {
+              "Ar": "$[98.04,101.96]$",
+              "En": "$[98.04,101.96]$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{101.96+98.04}{2}=100$",
+              "En": "$\\frac{101.96+98.04}{2}=100$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+              "En": "Do not use the individual standard deviation instead of the mean's standard error."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 10 وليس 1.96.",
+                "En": "This interval has margin 10, not 1.96."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 0.96، وليس 1.96.",
+                "En": "This interval has margin 0.96, not 1.96."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 4، وليس 1.96.",
+                "En": "This interval has margin 4, not 1.96."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. الخطأ المعياري $10/\\sqrt{100}=1$.\n\n2. هامش الخطأ $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100$\n\nلا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+        "DetailedSolutionEn": "A normal confidence interval with known population standard deviation is centered at the sample mean.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. The standard error is $10/\\sqrt{100}=1$.\n\n2. The margin is $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100$\n\nDo not use the individual standard deviation instead of the mean's standard error."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1583,
+      "sourceGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "solutionGuard": "9cd2936860f440884926f9ce726c52bf",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6321,
+          "order": 1,
+          "value": "0.98"
+        },
+        {
+          "correct": true,
+          "id": 6322,
+          "order": 2,
+          "value": "1.96"
+        },
+        {
+          "correct": false,
+          "id": 6323,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6324,
+          "order": 4,
+          "value": "15.68"
+        }
+      ],
+      "correctOptionId": 6322,
+      "originalStems": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في فترة ثقة طبيعية لمتوسط مجتمع من عينة مستقلة متطابقة التوزيع، إذا كان $\\sigma=8$ و$n=64$ و$z=1.96$، فما هامش الخطأ؟",
+        "QuestionTextEn": "For a normal confidence interval for a population mean based on independent identically distributed observations, with $\\sigma=8$, $n=64$, and $z=1.96$, find the margin of error.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري من الانحراف المعياري وحجم العينة.",
+              "En": "Calculate the standard error from the standard deviation and sample size."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة.",
+              "En": "Multiply it by the critical value."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.",
+              "En": "The margin of error is half the normal confidence-interval width."
+            },
+            "FormulaLatex": "E=z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "$\\sqrt{64}=8$، والخطأ المعياري يساوي 1.",
+                "En": "$\\sqrt{64}=8$, so the standard error is 1."
+              },
+              {
+                "Ar": "نضرب 1 في 1.96.",
+                "En": "Multiply 1 by 1.96."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$E=1.96\\frac8{\\sqrt{64}}=1.96$",
+              "En": "$E=1.96\\frac8{\\sqrt{64}}=1.96$"
+            },
+            "Result": {
+              "Ar": "$1.96$",
+              "En": "$1.96$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2E=3.92$",
+              "En": "$2E=3.92$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+              "En": "Do not confuse the margin with the full width or half the margin."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف الهامش الصحيح.",
+                "En": "This is half the correct margin."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب القيمة الحرجة بالانحراف دون القسمة على جذر حجم العينة.",
+                "En": "This multiplies the critical value by the standard deviation without dividing by the square root of n."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$، والخطأ المعياري يساوي 1.\n\n2. نضرب 1 في 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nلا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+        "DetailedSolutionEn": "The margin of error is half the normal confidence-interval width.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$, so the standard error is 1.\n\n2. Multiply 1 by 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nDo not confuse the margin with the full width or half the margin."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1584,
+      "sourceGuard": "451fc67dbcca1eb9f915abaed09f3142",
+      "solutionGuard": "b38029e0f8bb9982844c4ba8a5092940",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6325,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6326,
+          "order": 2,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 6327,
+          "order": 3,
+          "value": "1/2"
+        },
+        {
+          "correct": false,
+          "id": 6328,
+          "order": 4,
+          "value": "1/4"
+        }
+      ],
+      "correctOptionId": 6327,
+      "originalStems": {
+        "Ar": "مع ثبات الانحراف المعياري ومستوى الثقة، إذا ضُرب حجم العينة في 4، فبأي عامل يُضرب عرض فترة الثقة؟",
+        "En": "With fixed standard deviation and confidence level, if the sample size is multiplied by 4, what factor multiplies the confidence-interval width?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "لفترة ثقة طبيعية لمتوسط مجتمع بانحراف معياري معلوم موجب، ومع ثبات مستوى الثقة وافتراض استقلال المشاهدات، إذا أصبح حجم العينة $4n$ بدلاً من $n$، فما عامل تغير عرض الفترة؟",
+        "QuestionTextEn": "For a normal confidence interval for a population mean with known positive standard deviation, fixed confidence level, and independent observations, if sample size increases from $n$ to $4n$, what factor multiplies the interval width?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب عرض الفترة بدلالة حجم العينة.",
+              "En": "Express the interval width in terms of sample size."
+            },
+            {
+              "Ar": "قارن العرض عند $4n$ بالعرض عند $n$.",
+              "En": "Compare the width at $4n$ with the width at $n$."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند ثبات القيمة الحرجة والانحراف المعياري، يتناسب عرض الفترة عكسياً مع جذر حجم العينة.",
+              "En": "With fixed critical value and standard deviation, interval width is inversely proportional to the square root of sample size."
+            },
+            "FormulaLatex": "W(n)=2z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "نعوّض عن حجم العينة الجديد بـ$4n$.",
+                "En": "Substitute the new sample size $4n$."
+              },
+              {
+                "Ar": "نقسم العرض الجديد على القديم ونختصر العوامل الثابتة.",
+                "En": "Divide the new width by the old width and cancel the fixed factors."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{W(4n)}{W(n)}=\\frac{\\sqrt n}{\\sqrt{4n}}=\\frac12$",
+              "En": "$\\frac{W(4n)}{W(n)}=\\frac{\\sqrt n}{\\sqrt{4n}}=\\frac12$"
+            },
+            "Result": {
+              "Ar": "$\\frac12$",
+              "En": "$\\frac12$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\sqrt{4n}=2\\sqrt n$",
+              "En": "$\\sqrt{4n}=2\\sqrt n$"
+            },
+            "CommonError": {
+              "Ar": "العرض يتناسب مع مقلوب الجذر، لا مع مقلوب حجم العينة مباشرة.",
+              "En": "Width depends on the reciprocal square root, not directly on the reciprocal sample size."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العرض ينخفض لا يتضاعف.",
+                "En": "The width decreases, rather than doubles."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العرض يتغير لأن الخطأ المعياري يتغير.",
+                "En": "The width changes because the standard error changes."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يفترض تناسباً عكسياً مباشراً مع حجم العينة.",
+                "En": "This assumes direct inverse proportionality to sample size."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عند ثبات القيمة الحرجة والانحراف المعياري، يتناسب عرض الفترة عكسياً مع جذر حجم العينة.\n\n$W(n)=2z\\frac{\\sigma}{\\sqrt n}$\n\n1. نعوّض عن حجم العينة الجديد بـ$4n$.\n\n2. نقسم العرض الجديد على القديم ونختصر العوامل الثابتة.\n\n$\\frac{W(4n)}{W(n)}=\\frac{\\sqrt n}{\\sqrt{4n}}=\\frac12$\n\n$\\frac12$\n\n$\\sqrt{4n}=2\\sqrt n$\n\nالعرض يتناسب مع مقلوب الجذر، لا مع مقلوب حجم العينة مباشرة.",
+        "DetailedSolutionEn": "With fixed critical value and standard deviation, interval width is inversely proportional to the square root of sample size.\n\n$W(n)=2z\\frac{\\sigma}{\\sqrt n}$\n\n1. Substitute the new sample size $4n$.\n\n2. Divide the new width by the old width and cancel the fixed factors.\n\n$\\frac{W(4n)}{W(n)}=\\frac{\\sqrt n}{\\sqrt{4n}}=\\frac12$\n\n$\\frac12$\n\n$\\sqrt{4n}=2\\sqrt n$\n\nWidth depends on the reciprocal square root, not directly on the reciprocal sample size."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1587,
+      "sourceGuard": "75ba2d5e22e37c5c5dd3776b9a104ec5",
+      "solutionGuard": "740617fb6fd63386d676ea7da2566d02",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6337,
+          "order": 1,
+          "value": "310"
+        },
+        {
+          "correct": true,
+          "id": 6338,
+          "order": 2,
+          "value": "320"
+        },
+        {
+          "correct": false,
+          "id": 6339,
+          "order": 3,
+          "value": "300"
+        },
+        {
+          "correct": false,
+          "id": 6340,
+          "order": 4,
+          "value": "420"
+        }
+      ],
+      "correctOptionId": 6338,
+      "originalStems": {
+        "Ar": "حبل طوله 235 سم وصلناه بحبل آخر طوله 85 سم. كم صار الطول الكلي بالسنتيمتر؟",
+        "En": "A 235 cm rope is joined to an 85 cm rope. What is the total length in centimeters?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "وُصل حبل طوله 235 سم بحبل طوله 85 سم طرفاً بطرف، دون فقد أو تداخل في الطول. ما الطول الكلي بالسنتيمتر؟",
+        "QuestionTextEn": "A 235 cm rope is joined end to end to an 85 cm rope, with no loss or overlap. What is the total length in centimeters?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "تحقق من وحدة الطولين.",
+              "En": "Check the unit of both lengths."
+            },
+            {
+              "Ar": "اجمع الطولين لأنهما بالوحدة نفسها.",
+              "En": "Add the lengths because the units match."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نجمع الأطوال المتتابعة بعد توحيد الوحدات.",
+              "En": "Add successive lengths after ensuring consistent units."
+            },
+            "FormulaLatex": "L=L_1+L_2",
+            "Steps": [
+              {
+                "Ar": "كلا الطولين بالسنتيمتر.",
+                "En": "Both lengths are in centimeters."
+              },
+              {
+                "Ar": "نجمع 235 و85.",
+                "En": "Add 235 and 85."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$235+85=320$",
+              "En": "$235+85=320$"
+            },
+            "Result": {
+              "Ar": "$320$ سم.",
+              "En": "$320$ cm."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$320-85=235$",
+              "En": "$320-85=235$"
+            },
+            "CommonError": {
+              "Ar": "لا تحوّل وحدة أحد الطولين فقط قبل الجمع.",
+              "En": "Do not convert only one length before addition."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "310 ناقص 85 يساوي 225.",
+                "En": "310 minus 85 equals 225."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "300 ناقص 85 يساوي 215.",
+                "En": "300 minus 85 equals 215."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "420 ناقص 85 يساوي 335.",
+                "En": "420 minus 85 equals 335."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نجمع الأطوال المتتابعة بعد توحيد الوحدات.\n\n$L=L_1+L_2$\n\n1. كلا الطولين بالسنتيمتر.\n\n2. نجمع 235 و85.\n\n$235+85=320$\n\n$320$ سم.\n\n$320-85=235$\n\nلا تحوّل وحدة أحد الطولين فقط قبل الجمع.",
+        "DetailedSolutionEn": "Add successive lengths after ensuring consistent units.\n\n$L=L_1+L_2$\n\n1. Both lengths are in centimeters.\n\n2. Add 235 and 85.\n\n$235+85=320$\n\n$320$ cm.\n\n$320-85=235$\n\nDo not convert only one length before addition."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 1613,
+      "sourceGuard": "dacac3458972dc4552109d6b2db45d63",
+      "solutionGuard": "6b3129cd443aedd6cbe6d125dee01141",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6441,
+          "order": 1,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6442,
+          "order": 2,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 6443,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6444,
+          "order": 4,
+          "value": "7"
+        }
+      ],
+      "correctOptionId": 6441,
+      "originalStems": {
+        "Ar": "احسب المسافة بين النقطتين (0,0) و(6,8).",
+        "En": "Find the distance between (0,0) and (6,8)."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "احسب المسافة بين النقطتين $(0,0)$ و$(6,8)$ في المستوى الإحداثي.",
+        "QuestionTextEn": "Find the distance between $(0,0)$ and $(6,8)$ in the coordinate plane.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "أوجد فرق الإحداثيين الأفقي والرأسي.",
+              "En": "Find the horizontal and vertical coordinate differences."
+            },
+            {
+              "Ar": "استخدم نظرية فيثاغورس.",
+              "En": "Use the Pythagorean theorem."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المسافة المستقيمة هي وتر مثلث قائم ضلعاه فرقا الإحداثيات.",
+              "En": "Straight-line distance is the hypotenuse of a right triangle formed by the coordinate differences."
+            },
+            "FormulaLatex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+            "Steps": [
+              {
+                "Ar": "الفرق الأفقي 6 والفرق الرأسي 8.",
+                "En": "The horizontal difference is 6 and the vertical difference is 8."
+              },
+              {
+                "Ar": "نربع الفرقين ونجمعهما ثم نأخذ الجذر غير السالب.",
+                "En": "Square the differences, add them, and take the nonnegative square root."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$d=\\sqrt{6^2+8^2}=\\sqrt{100}=10$",
+              "En": "$d=\\sqrt{6^2+8^2}=\\sqrt{100}=10$"
+            },
+            "Result": {
+              "Ar": "$10$ وحدات طول.",
+              "En": "$10$ length units."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$10^2=6^2+8^2$",
+              "En": "$10^2=6^2+8^2$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع المسافتين الأفقية والرأسية مباشرة لحساب المسافة المستقيمة.",
+              "En": "Do not add horizontal and vertical distances directly for straight-line distance."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الفرقين 6 و8، لا طول الوتر.",
+                "En": "This adds the differences 6 and 8 instead of finding the hypotenuse."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع 12 يساوي 144 لا 100.",
+                "En": "The square of 12 is 144, not 100."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع 7 يساوي 49 لا 100.",
+                "En": "The square of 7 is 49, not 100."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المسافة المستقيمة هي وتر مثلث قائم ضلعاه فرقا الإحداثيات.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. الفرق الأفقي 6 والفرق الرأسي 8.\n\n2. نربع الفرقين ونجمعهما ثم نأخذ الجذر غير السالب.\n\n$d=\\sqrt{6^2+8^2}=\\sqrt{100}=10$\n\n$10$ وحدات طول.\n\n$10^2=6^2+8^2$\n\nلا تجمع المسافتين الأفقية والرأسية مباشرة لحساب المسافة المستقيمة.",
+        "DetailedSolutionEn": "Straight-line distance is the hypotenuse of a right triangle formed by the coordinate differences.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. The horizontal difference is 6 and the vertical difference is 8.\n\n2. Square the differences, add them, and take the nonnegative square root.\n\n$d=\\sqrt{6^2+8^2}=\\sqrt{100}=10$\n\n$10$ length units.\n\n$10^2=6^2+8^2$\n\nDo not add horizontal and vertical distances directly for straight-line distance."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_REVIEW_REQUIRED"
+    }
+  ]
+}
