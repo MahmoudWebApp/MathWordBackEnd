@@ -366,7 +366,7 @@ def main():
     expect("DELETE", f"/api/admin/learners/{gift_student_id}?confirm=true", 200, token=admin)
     orphaned = expect("GET", codes_route + "?status=Orphaned", 200, token=admin)["Codes"]
     orphan = next(c for c in orphaned if c["Id"] == used["Id"])
-    assert orphan["RedeemedByUserId"] is None and orphan["RedeemedAtUtc"] and orphan["CanDelete"], orphan
+    assert orphan.get("RedeemedByUserId") is None and orphan["RedeemedAtUtc"] and orphan["CanDelete"], orphan
     assert api("POST", "/api/users/premium-codes/redeem", {"Code": used["Code"]}, learner1)[0] == 400
     expect("POST", cleanup_route, 200, {"CleanupExpired": True, "Confirm": True}, admin)
     assert not any(c["Id"] == used["Id"] for c in expect("GET", codes_route, 200, token=admin)["Codes"])
