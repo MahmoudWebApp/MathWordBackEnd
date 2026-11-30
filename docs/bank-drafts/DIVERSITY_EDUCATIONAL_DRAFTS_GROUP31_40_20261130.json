@@ -1,0 +1,1110 @@
+{
+  "status": "OFFLINE_EDUCATIONAL_DRAFTS_NO_IMPORT",
+  "sourceHead": "05f9e21f6f45cea845255455dcbcf7514072a4c8",
+  "conceptSource": {
+    "path": "docs/bank-drafts/QA_TEMPLATE_DIVERSITY_GROUP31_40_20261130.json",
+    "blob": "9a45e332e4db4d468a1bc5835f4786d00db78d73"
+  },
+  "summary": {
+    "completeEducationalDrafts": 10,
+    "bilingualHints": 20,
+    "distractorExplanations": 30,
+    "structuralChecksPassed": true,
+    "cumulativeComplete": 40,
+    "remainingConcepts": 25
+  },
+  "checks": [
+    {
+      "group": 31,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 32,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 33,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 34,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 35,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 36,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 37,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 38,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 39,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 40,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    }
+  ],
+  "rows": [
+    {
+      "draftKey": "diversity-g31",
+      "groupIndex": 31,
+      "sourceProblemIds": [
+        83,
+        98,
+        113,
+        128,
+        143
+      ],
+      "sourceExample": {
+        "id": 98,
+        "stage": 4,
+        "category": 15
+      },
+      "title": {
+        "Ar": "تناقص أسي بشرط ابتدائي غير صفري",
+        "En": "Exponential decay with a nonzero initial point"
+      },
+      "question": {
+        "Ar": "إذا كانت $y'=-2y$ و$y(1)=3$، فما الحل؟",
+        "En": "Given $y'=-2y$ and $y(1)=3$, find the solution."
+      },
+      "lawLatex": "y'=ky\\Rightarrow y(x)=y(x_0)e^{k(x-x_0)}",
+      "idea": {
+        "Ar": "يتناسب معدل التغير مع قيمة الدالة نفسها؛ نحدد الثابت من الشرط الابتدائي.",
+        "En": "The rate is proportional to the function itself; use the initial condition to determine the constant."
+      },
+      "hints": [
+        {
+          "Ar": "الحل العام للمعادلة $y'=-2y$ أسي.",
+          "En": "The general solution of $y'=-2y$ is exponential."
+        },
+        {
+          "Ar": "استعمل الشرط عند $x=1$ وليس عند الصفر.",
+          "En": "Apply the condition at $x=1$, not at zero."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$y=Ce^{-2x}$.",
+            "En": "$y=Ce^{-2x}$."
+          },
+          {
+            "Ar": "$3=Ce^{-2}$، إذن $C=3e^2$.",
+            "En": "$3=Ce^{-2}$, hence $C=3e^2$."
+          },
+          {
+            "Ar": "$y=3e^{-2(x-1)}$.",
+            "En": "$y=3e^{-2(x-1)}$."
+          }
+        ],
+        "result": {
+          "Ar": "3e^{-2(x-1)}",
+          "En": "3e^{-2(x-1)}"
+        },
+        "verification": {
+          "Ar": "بالاشتقاق نحصل على $y'=-2y$، وعند $x=1$ تصبح القيمة $3e^0=3$.",
+          "En": "Differentiation gives $y'=-2y$, and at $x=1$ the value is $3e^0=3$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "لم يراعِ الشرط عند x=1.",
+          "En": "Ignores the initial condition at x=1."
+        }
+      },
+      "options": [
+        {
+          "value": "3e^{-2(x-1)}",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "3e^{-2x}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "لم يراعِ الشرط عند x=1.",
+            "En": "Ignores the initial condition at x=1."
+          }
+        },
+        {
+          "value": "3e^{2(x-1)}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "عكس إشارة معامل المعادلة.",
+            "En": "Reverses the differential coefficient's sign."
+          }
+        },
+        {
+          "value": "3-2(x-1)",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "افترض معدل تغير ثابتاً بدلاً من تناسبه مع y.",
+            "En": "Assumes a constant derivative instead of one proportional to y."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [
+        "Coordinate #83 with SEMANTIC_DUPLICATE_REMEDIATION_20261130.json; candidate is an independent concept, not a competing patch."
+      ],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g32",
+      "groupIndex": 32,
+      "sourceProblemIds": [
+        271,
+        283,
+        295,
+        307,
+        319
+      ],
+      "sourceExample": {
+        "id": 271,
+        "stage": 3,
+        "category": 9
+      },
+      "title": {
+        "Ar": "تحليل ثلاثي حدود بمعامل رئيسي غير واحد",
+        "En": "Factoring a nonmonic quadratic"
+      },
+      "question": {
+        "Ar": "حلّل $2x^2+x-6$ إلى عوامل.",
+        "En": "Factor $2x^2+x-6$."
+      },
+      "lawLatex": "ax^2+bx+c=ax^2+px+qx+c\\quad(p+q=b,\\ pq=ac)",
+      "idea": {
+        "Ar": "نفكك الحد الأوسط إلى حدين ثم نحلل بالتجميع.",
+        "En": "Split the middle term and factor by grouping."
+      },
+      "hints": [
+        {
+          "Ar": "ابحث عن عددين حاصل ضربهما $-12$ ومجموعهما 1.",
+          "En": "Find two numbers whose product is $-12$ and sum is 1."
+        },
+        {
+          "Ar": "استعمل 4 و$-3$ لتجميع الحدود.",
+          "En": "Use 4 and $-3$ to group the terms."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$2x^2+x-6=2x^2+4x-3x-6$.",
+            "En": "$2x^2+x-6=2x^2+4x-3x-6$."
+          },
+          {
+            "Ar": "$2x(x+2)-3(x+2)=(2x-3)(x+2)$.",
+            "En": "$2x(x+2)-3(x+2)=(2x-3)(x+2)$."
+          }
+        ],
+        "result": {
+          "Ar": "(2x-3)(x+2)",
+          "En": "(2x-3)(x+2)"
+        },
+        "verification": {
+          "Ar": "بنشر العاملين نحصل على $2x^2+4x-3x-6=2x^2+x-6$.",
+          "En": "Expanding the factors gives $2x^2+4x-3x-6=2x^2+x-6$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "ينتج الحد الخطي -x.",
+          "En": "Produces linear term -x."
+        }
+      },
+      "options": [
+        {
+          "value": "(2x-3)(x+2)",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "(2x+3)(x-2)",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ينتج الحد الخطي -x.",
+            "En": "Produces linear term -x."
+          }
+        },
+        {
+          "value": "(2x-2)(x+3)",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ينتج الحد الخطي 4x.",
+            "En": "Produces linear term 4x."
+          }
+        },
+        {
+          "value": "(2x+3)(x+2)",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ينتج ثابتاً موجباً.",
+            "En": "Produces a positive constant term."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g33",
+      "groupIndex": 33,
+      "sourceProblemIds": [
+        215,
+        227,
+        239,
+        251,
+        263
+      ],
+      "sourceExample": {
+        "id": 215,
+        "stage": 2,
+        "category": 7
+      },
+      "title": {
+        "Ar": "استنتاج السعر الأصلي من مقدار الخصم",
+        "En": "Recovering the original price from the discount"
+      },
+      "question": {
+        "Ar": "خُفّض ثمن سلعة بنسبة $15\\%$ فبلغ مقدار الخصم 18 وحدة نقدية. ما الثمن قبل الخصم؟",
+        "En": "A 15% discount amounts to 18 currency units. What was the original price?"
+      },
+      "lawLatex": "D=rP\\Rightarrow P=\\frac{D}{r}\\quad(r>0)",
+      "idea": {
+        "Ar": "مقدار الخصم يساوي النسبة العشرية مضروبة في السعر الأصلي.",
+        "En": "The discount equals the decimal rate times the original price."
+      },
+      "hints": [
+        {
+          "Ar": "حوّل $15\\%$ إلى عدد عشري.",
+          "En": "Convert $15\\%$ to a decimal."
+        },
+        {
+          "Ar": "اقسم مقدار الخصم على النسبة العشرية.",
+          "En": "Divide the discount amount by the decimal rate."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "إذا رمزنا للسعر الأصلي بـ $P$ فإن $0.15P=18$.",
+            "En": "Let $P$ be the original price; then $0.15P=18$."
+          },
+          {
+            "Ar": "$P=18/0.15=120$ وحدة نقدية.",
+            "En": "$P=18/0.15=120$ currency units."
+          }
+        ],
+        "result": {
+          "Ar": "120",
+          "En": "120"
+        },
+        "verification": {
+          "Ar": "$120\\times0.15=18$، والسعر بعد الخصم 102 وحدة.",
+          "En": "$120\\times0.15=18$, and the discounted price is 102 units."
+        },
+        "unit": {
+          "Ar": "وحدة نقدية",
+          "En": "currency units"
+        },
+        "commonError": {
+          "Ar": "حسب الثمن بعد الخصم بدلاً من الأصلي.",
+          "En": "Gives the discounted price rather than the original."
+        }
+      },
+      "options": [
+        {
+          "value": "102",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب الثمن بعد الخصم بدلاً من الأصلي.",
+            "En": "Gives the discounted price rather than the original."
+          }
+        },
+        {
+          "value": "120",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "138",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أضاف مقدار الخصم إلى الثمن الأصلي الصحيح.",
+            "En": "Adds the discount to the correct original price."
+          }
+        },
+        {
+          "value": "270",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ضرب 18 في 15 بدلاً من القسمة على 0.15.",
+            "En": "Multiplies 18 by 15 rather than dividing by 0.15."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g34",
+      "groupIndex": 34,
+      "sourceProblemIds": [
+        156,
+        168,
+        180,
+        192,
+        204
+      ],
+      "sourceExample": {
+        "id": 156,
+        "stage": 1,
+        "category": 3
+      },
+      "title": {
+        "Ar": "زاويتان متساويتان في مثلث",
+        "En": "Equal angles in a triangle"
+      },
+      "question": {
+        "Ar": "في مثلث، قياس زاويتين متساوٍ، وقياس الزاوية الثالثة $40^\\circ$. ما قياس كل زاوية من الزاويتين المتساويتين؟",
+        "En": "Two angles of a triangle are equal and the third is 40°. What is the measure of each equal angle?"
+      },
+      "lawLatex": "A+B+C=180^\\circ",
+      "idea": {
+        "Ar": "نطرح الزاوية المعطاة من مجموع الزوايا ونقسم الباقي بالتساوي.",
+        "En": "Subtract the given angle from the total and divide the remainder equally."
+      },
+      "hints": [
+        {
+          "Ar": "ما مجموع الزوايا الداخلية للمثلث؟",
+          "En": "What is the sum of a triangle's interior angles?"
+        },
+        {
+          "Ar": "الباقي موزع على زاويتين متساويتين.",
+          "En": "The remainder is shared by two equal angles."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "مجموع الزاويتين المتساويتين $180^\\circ-40^\\circ=140^\\circ$.",
+            "En": "The equal angles sum to $180^\\circ-40^\\circ=140^\\circ$."
+          },
+          {
+            "Ar": "قياس كل منهما $140^\\circ/2=70^\\circ$.",
+            "En": "Each measures $140^\\circ/2=70^\\circ$."
+          }
+        ],
+        "result": {
+          "Ar": "70",
+          "En": "70"
+        },
+        "verification": {
+          "Ar": "$70^\\circ+70^\\circ+40^\\circ=180^\\circ$ وكل الزوايا موجبة.",
+          "En": "$70^\\circ+70^\\circ+40^\\circ=180^\\circ$, and all angles are positive."
+        },
+        "unit": {
+          "Ar": "درجة",
+          "En": "degrees"
+        },
+        "commonError": {
+          "Ar": "كرر الزاوية المعطاة.",
+          "En": "Repeats the given angle."
+        }
+      },
+      "options": [
+        {
+          "value": "40",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "كرر الزاوية المعطاة.",
+            "En": "Repeats the given angle."
+          }
+        },
+        {
+          "value": "70",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "50",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "قسم 180 على 2 ثم طرح 40، بدلاً من طرح 40 قبل القسمة.",
+            "En": "Halves 180 before subtracting 40 instead of subtracting 40 first."
+          }
+        },
+        {
+          "value": "140",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "لم يقسم مجموع الزاويتين على 2.",
+            "En": "Does not halve the remaining angle sum."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Replaced weak 80 distractor with mathematically traceable 50."
+      ],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g35",
+      "groupIndex": 35,
+      "sourceProblemIds": [
+        159,
+        171,
+        183,
+        195,
+        207
+      ],
+      "sourceExample": {
+        "id": 159,
+        "stage": 1,
+        "category": 4
+      },
+      "title": {
+        "Ar": "موازنة عدد الكرات لتحقيق احتمال محدد",
+        "En": "Balancing ball counts for a target probability"
+      },
+      "question": {
+        "Ar": "في كيس 3 كرات حمراء و5 كرات زرقاء متماثلة عدا اللون. كم كرة حمراء يجب إضافتها ليصبح احتمال سحب كرة حمراء واحدة، عند تساوي فرص سحب جميع الكرات، $\\frac12$؟",
+        "En": "A bag contains 3 red and 5 blue balls identical except for color. How many red balls must be added so that a uniformly random draw of one ball is red with probability $\\frac12$?"
+      },
+      "lawLatex": "P(R)=\\frac{N_R}{N_R+N_B}",
+      "idea": {
+        "Ar": "عند السحب المتساوي الاحتمال يكون احتمال الأحمر نصفاً إذا تساوى عدد الكرات الحمراء والزرقاء.",
+        "En": "With a uniform draw, red has probability one half when red and blue counts are equal."
+      },
+      "hints": [
+        {
+          "Ar": "عدد الكرات الزرقاء يبقى 5.",
+          "En": "The blue count remains 5."
+        },
+        {
+          "Ar": "كم كرة حمراء تنقص للوصول إلى العدد نفسه؟",
+          "En": "How many red balls are needed to reach the same count?"
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "نحتاج إلى 5 كرات حمراء حتى تتساوى مع الزرقاء.",
+            "En": "We need 5 red balls to match the blue count."
+          },
+          {
+            "Ar": "عدد الكرات المضافة $5-3=2$.",
+            "En": "The number to add is $5-3=2$."
+          }
+        ],
+        "result": {
+          "Ar": "2",
+          "En": "2"
+        },
+        "verification": {
+          "Ar": "بعد الإضافة يصبح الاحتمال $5/10=1/2$.",
+          "En": "After adding the balls, the probability is $5/10=1/2$."
+        },
+        "unit": {
+          "Ar": "كرات",
+          "En": "balls"
+        },
+        "commonError": {
+          "Ar": "إضافة واحدة تجعل العددين 4 و5.",
+          "En": "One addition leaves counts 4 and 5."
+        }
+      },
+      "options": [
+        {
+          "value": "1",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "إضافة واحدة تجعل العددين 4 و5.",
+            "En": "One addition leaves counts 4 and 5."
+          }
+        },
+        {
+          "value": "2",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "3",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "إضافة ثلاث تجعل العددين 6 و5.",
+            "En": "Three additions leave counts 6 and 5."
+          }
+        },
+        {
+          "value": "5",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "خلط عدد الكرات الزرقاء بعدد الكرات المضافة.",
+            "En": "Confuses blue count with the number to add."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Explicit uniform single draw in both languages."
+      ],
+      "sourceHolds": [
+        "Specify uniformly random draw; reconcile Arabic count grammar and prior #159 editorial repair."
+      ],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g36",
+      "groupIndex": 36,
+      "sourceProblemIds": [
+        278,
+        290,
+        302,
+        314,
+        326
+      ],
+      "sourceExample": {
+        "id": 278,
+        "stage": 3,
+        "category": 12
+      },
+      "title": {
+        "Ar": "عد الأزواج مع استبعاد زوج محدد",
+        "En": "Counting pairs with one forbidden pair"
+      },
+      "question": {
+        "Ar": "من بين 6 طلاب، لا يجوز اختيار الطالبين أحمد وسامي معاً في زوج واحد. كم زوجاً غير مرتب يمكن اختياره؟",
+        "En": "Among 6 students, Ahmed and Sami may not be selected together in one pair. How many unordered pairs are possible?"
+      },
+      "lawLatex": "\\binom{n}{2}=\\frac{n(n-1)}{2}",
+      "idea": {
+        "Ar": "نحسب جميع الأزواج غير المرتبة ثم نستبعد الزوج الممنوع فقط.",
+        "En": "Count all unordered pairs, then remove only the forbidden pair."
+      },
+      "hints": [
+        {
+          "Ar": "احسب عدد طرق اختيار اثنين من ستة دون ترتيب.",
+          "En": "Find the number of ways to choose two of six without order."
+        },
+        {
+          "Ar": "الممنوع زوج واحد، وليس اختيار أحد الطالبين منفرداً.",
+          "En": "Only one pair is forbidden, not either student individually."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$\\binom62=\\frac{6\\times5}{2}=15$.",
+            "En": "$\\binom62=\\frac{6\\times5}{2}=15$."
+          },
+          {
+            "Ar": "نستبعد زوج أحمد وسامي: $15-1=14$.",
+            "En": "Remove the Ahmed–Sami pair: $15-1=14$."
+          }
+        ],
+        "result": {
+          "Ar": "14",
+          "En": "14"
+        },
+        "verification": {
+          "Ar": "من الطلاب الأربعة الآخرين نختار زوجاً بـ6 طرق، ومع أحد الطالبين المسمّيين بـ8 طرق؛ المجموع $6+8=14$.",
+          "En": "There are 6 pairs among the other four students and 8 pairs with exactly one named student, totaling $6+8=14$."
+        },
+        "unit": {
+          "Ar": "أزواج",
+          "En": "pairs"
+        },
+        "commonError": {
+          "Ar": "استبعد أحد الطالبين تماماً.",
+          "En": "Excludes one student entirely."
+        }
+      },
+      "options": [
+        {
+          "value": "10",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "استبعد أحد الطالبين تماماً.",
+            "En": "Excludes one student entirely."
+          }
+        },
+        {
+          "value": "14",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "15",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "لم يستبعد الزوج الممنوع.",
+            "En": "Does not remove the forbidden pair."
+          }
+        },
+        {
+          "value": "28",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "عدّ كل زوج صالح بترتيبين.",
+            "En": "Counts each valid pair in two orders."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g37",
+      "groupIndex": 37,
+      "sourceProblemIds": [
+        212,
+        224,
+        236,
+        248,
+        260
+      ],
+      "sourceExample": {
+        "id": 212,
+        "stage": 2,
+        "category": 6
+      },
+      "title": {
+        "Ar": "استنتاج مدخل دالة خطية متناقصة",
+        "En": "Recovering the input of a decreasing linear function"
+      },
+      "question": {
+        "Ar": "إذا كانت $f(x)=5-2x$ و$f(x)=11$، فما قيمة $x$؟",
+        "En": "If $f(x)=5-2x$ and $f(x)=11$, find x."
+      },
+      "lawLatex": "f(x)=mx+b\\Rightarrow x=\\frac{f(x)-b}{m}\\quad(m\\ne0)",
+      "idea": {
+        "Ar": "نساوي تعبير الدالة بالقيمة المطلوبة ثم نعزل المدخل.",
+        "En": "Set the function expression equal to the desired value and isolate its input."
+      },
+      "hints": [
+        {
+          "Ar": "اكتب المعادلة $5-2x=11$.",
+          "En": "Write $5-2x=11$."
+        },
+        {
+          "Ar": "اطرح 5 ثم اقسم على $-2$.",
+          "En": "Subtract 5, then divide by $-2$."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$-2x=11-5=6$.",
+            "En": "$-2x=11-5=6$."
+          },
+          {
+            "Ar": "$x=6/(-2)=-3$.",
+            "En": "$x=6/(-2)=-3$."
+          }
+        ],
+        "result": {
+          "Ar": "-3",
+          "En": "-3"
+        },
+        "verification": {
+          "Ar": "$f(-3)=5-2(-3)=11$.",
+          "En": "$f(-3)=5-2(-3)=11$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "أهمل إشارة المعامل السالبة.",
+          "En": "Ignores the negative coefficient."
+        }
+      },
+      "options": [
+        {
+          "value": "-3",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "3",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أهمل إشارة المعامل السالبة.",
+            "En": "Ignores the negative coefficient."
+          }
+        },
+        {
+          "value": "-8",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "جمع 5 و11 ثم قسم على -2.",
+            "En": "Adds 5 and 11 before dividing by -2."
+          }
+        },
+        {
+          "value": "6",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "لم يقسم على المعامل.",
+            "En": "Does not divide by the coefficient."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g38",
+      "groupIndex": 38,
+      "sourceProblemIds": [
+        331,
+        343,
+        355,
+        367,
+        379
+      ],
+      "sourceExample": {
+        "id": 331,
+        "stage": 4,
+        "category": 13
+      },
+      "title": {
+        "Ar": "المشتقة الاتجاهية على اتجاه مائل",
+        "En": "Directional derivative along an oblique direction"
+      },
+      "question": {
+        "Ar": "إذا كانت $f(x,y)=x^2+3y^2$، فما مشتقتها الاتجاهية عند $(1,2)$ في اتجاه متجه الوحدة $(\\frac35,\\frac45)$؟",
+        "En": "For $f(x,y)=x^2+3y^2$, find the directional derivative at $(1,2)$ along unit vector $(3/5,4/5)$."
+      },
+      "lawLatex": "D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u\\quad(\\|\\mathbf u\\|=1)",
+      "idea": {
+        "Ar": "نحسب التدرج عند النقطة ثم الضرب النقطي بمتجه الوحدة.",
+        "En": "Evaluate the gradient at the point and take its dot product with the unit vector."
+      },
+      "hints": [
+        {
+          "Ar": "احسب المشتقتين الجزئيتين.",
+          "En": "Compute both partial derivatives."
+        },
+        {
+          "Ar": "اضرب كل مركبة من التدرج في المركبة المناظرة من متجه الوحدة ثم اجمع.",
+          "En": "Multiply corresponding gradient and direction components, then add."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$\\nabla f=(2x,6y)$، وعند $(1,2)$ يصبح $(2,12)$.",
+            "En": "$\\nabla f=(2x,6y)$, which at $(1,2)$ becomes $(2,12)$."
+          },
+          {
+            "Ar": "$D_{\\mathbf u}f=2(3/5)+12(4/5)=54/5$.",
+            "En": "$D_{\\mathbf u}f=2(3/5)+12(4/5)=54/5$."
+          }
+        ],
+        "result": {
+          "Ar": "\\frac{54}{5}",
+          "En": "\\frac{54}{5}"
+        },
+        "verification": {
+          "Ar": "متجه الاتجاه وحدي لأن $9/25+16/25=1$. وباشتقاق $f(1+3t/5,2+4t/5)$ عند $t=0$ نحصل على $54/5$.",
+          "En": "The direction is unit length since $9/25+16/25=1$. Differentiating $f(1+3t/5,2+4t/5)$ at $t=0$ also gives $54/5$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "حسب المشتقة الجزئية بالنسبة إلى x فقط.",
+          "En": "Uses only the x partial."
+        }
+      },
+      "options": [
+        {
+          "value": "2",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب المشتقة الجزئية بالنسبة إلى x فقط.",
+            "En": "Uses only the x partial."
+          }
+        },
+        {
+          "value": "12",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب المشتقة الجزئية بالنسبة إلى y فقط.",
+            "En": "Uses only the y partial."
+          }
+        },
+        {
+          "value": "\\frac{54}{5}",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "14",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "جمع مركبتي التدرج دون الأوزان الاتجاهية.",
+            "En": "Adds gradient components without directional weights."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g39",
+      "groupIndex": 39,
+      "sourceProblemIds": [
+        340,
+        352,
+        364,
+        376,
+        388
+      ],
+      "sourceExample": {
+        "id": 340,
+        "stage": 4,
+        "category": 16
+      },
+      "title": {
+        "Ar": "ضمان بلوغ قيمة وسطية",
+        "En": "Guaranteeing an intermediate value"
+      },
+      "question": {
+        "Ar": "دالة متصلة على $[0,2]$ تحقق $f(0)=1$ و$f(2)=5$. أي عبارة تضمنها نظرية القيمة الوسيطة؟",
+        "En": "A continuous function on [0,2] satisfies f(0)=1 and f(2)=5. Which statement is guaranteed by the intermediate value theorem?"
+      },
+      "lawLatex": "f\\in C([a,b]),\\quad f(a)<L<f(b)\\Rightarrow\\exists c\\in(a,b):f(c)=L",
+      "idea": {
+        "Ar": "الاتصال يضمن بلوغ كل قيمة تقع بين قيمتي الطرفين دون تحديد موضعها.",
+        "En": "Continuity guarantees every value between the endpoint values is attained, without fixing its location."
+      },
+      "hints": [
+        {
+          "Ar": "قارن 3 بقيمتي الطرفين 1 و5.",
+          "En": "Compare 3 with the endpoint values 1 and 5."
+        },
+        {
+          "Ar": "نظرية القيمة الوسيطة لا تفترض الاشتقاق ولا تحدد المنتصف.",
+          "En": "The intermediate value theorem neither assumes differentiability nor fixes the midpoint."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "الدالة متصلة على $[0,2]$، ولدينا $1<3<5$.",
+            "En": "The function is continuous on $[0,2]$, with $1<3<5$."
+          },
+          {
+            "Ar": "إذن توجد نقطة $c\\in(0,2)$ تحقق $f(c)=3$.",
+            "En": "Thus there is some $c\\in(0,2)$ such that $f(c)=3$."
+          }
+        ],
+        "result": {
+          "Ar": "\\exists c\\in(0,2): f(c)=3",
+          "En": "\\exists c\\in(0,2): f(c)=3"
+        },
+        "verification": {
+          "Ar": "بتطبيق النظرية على $g(x)=f(x)-3$ نجد $g(0)=-2$ و$g(2)=2$؛ لذا يوجد جذر داخلي لـ $g$.",
+          "En": "Apply the theorem to $g(x)=f(x)-3$: $g(0)=-2$ and $g(2)=2$, so $g$ has an interior zero."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "مثلاً الدالة $f(x)=1+x^2$ تحقق الشرطين لكن $f(1)=2$ لا 3.",
+          "En": "For example, $f(x)=1+x^2$ meets the conditions but $f(1)=2$, not 3."
+        }
+      },
+      "options": [
+        {
+          "value": "\\exists c\\in(0,2): f(c)=3",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "f(1)=3",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "مثلاً الدالة $f(x)=1+x^2$ تحقق الشرطين لكن $f(1)=2$ لا 3.",
+            "En": "For example, $f(x)=1+x^2$ meets the conditions but $f(1)=2$, not 3."
+          }
+        },
+        {
+          "value": "f'(1)=2",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "الاتصال لا يضمن الاشتقاق، وحتى الدالة $1+x^3/2$ تحقق الشرطين ومشتقتها عند 1 تساوي $3/2$ لا 2.",
+            "En": "Continuity does not guarantee differentiability; even $1+x^3/2$ meets the endpoint conditions and has derivative $3/2$ at 1, not 2."
+          }
+        },
+        {
+          "value": "f(x)>0\\;\\forall x\\in[0,2]",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "الدالة $f(x)=1+2x-4x(2-x)$ تحقق الشرطين ولكن $f(1)=-1$.",
+            "En": "The function $f(x)=1+2x-4x(2-x)$ meets the endpoint conditions but $f(1)=-1$."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Added counterexamples to all three nonguaranteed statements."
+      ],
+      "sourceHolds": [
+        "Localize bilingual options using established option contract; coordinate #68/#144 IVT cluster and existing editorial proposals."
+      ],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g40",
+      "groupIndex": 40,
+      "sourceProblemIds": [
+        332,
+        344,
+        356,
+        368,
+        380
+      ],
+      "sourceExample": {
+        "id": 332,
+        "stage": 4,
+        "category": 14
+      },
+      "title": {
+        "Ar": "أثر مصفوفة بعناصر غير قطرية",
+        "En": "Trace of a matrix with off-diagonal entries"
+      },
+      "question": {
+        "Ar": "ما أثر المصفوفة $\\begin{pmatrix}4&7\\\\2&-3\\end{pmatrix}$؟",
+        "En": "Find the trace of $\\begin{pmatrix}4&7\\\\2&-3\\end{pmatrix}$."
+      },
+      "lawLatex": "\\operatorname{tr}(A)=\\sum_{i=1}^{n}a_{ii}",
+      "idea": {
+        "Ar": "الأثر هو مجموع عناصر القطر الرئيسي فقط.",
+        "En": "The trace is the sum of the main-diagonal entries only."
+      },
+      "hints": [
+        {
+          "Ar": "حدد العنصرين في الموضعين $(1,1)$ و$(2,2)$.",
+          "En": "Identify entries in positions $(1,1)$ and $(2,2)$."
+        },
+        {
+          "Ar": "لا تدخل العنصرين غير القطريين في الجمع.",
+          "En": "Exclude the off-diagonal entries from the sum."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "عنصرا القطر الرئيسي هما 4 و$-3$.",
+            "En": "The main-diagonal entries are 4 and $-3$."
+          },
+          {
+            "Ar": "$\\operatorname{tr}(A)=4+(-3)=1$.",
+            "En": "$\\operatorname{tr}(A)=4+(-3)=1$."
+          }
+        ],
+        "result": {
+          "Ar": "1",
+          "En": "1"
+        },
+        "verification": {
+          "Ar": "الأثر لا يتغير بتغيير العنصرين غير القطريين؛ ويختلف هنا عن المحدد $-26$.",
+          "En": "Changing off-diagonal entries does not change the trace; here it differs from the determinant $-26$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "جمع جميع عناصر المصفوفة.",
+          "En": "Sums all matrix entries."
+        }
+      },
+      "options": [
+        {
+          "value": "1",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "10",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "جمع جميع عناصر المصفوفة.",
+            "En": "Sums all matrix entries."
+          }
+        },
+        {
+          "value": "9",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "جمع عناصر القطر الآخر.",
+            "En": "Sums off-diagonal entries."
+          }
+        },
+        {
+          "value": "-26",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب المحدد بدلاً من الأثر.",
+            "En": "Computes determinant instead of trace."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "sourceHolds": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    }
+  ],
+  "holds": [
+    "Stage/category inherited; exact grade, skill and difficulty mapping require review. No full semantic duplicate screening or independent final verification yet.",
+    "No actual client renderer or importer validation; production remains unchanged."
+  ]
+}
