@@ -208,8 +208,8 @@
       }
     },
     {
-      "key": "growth-v127-grade-12-least-squares",
-      "family": "least-squares",
+      "key": "growth-v127-grade-12-balanced-unit-vectors",
+      "family": "balanced-unit-vectors",
       "skill_key": "dot-product",
       "track_code": "grade-12",
       "track": 12,
@@ -227,25 +227,25 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "تقريب متجه بمضاعف متجه آخر",
-          "En": "Best scalar approximation"
+          "Ar": "ثلاثة متجهات وحدة متوازنة",
+          "En": "Three balanced unit vectors"
         },
         "Question": {
-          "Ar": "اختر $k$ بحيث يكون $\\lVert(4,1)-k(1,2)\\rVert$ أصغر ما يمكن. ما قيمة $k$؟",
-          "En": "Choose $k$ to minimise $\\lVert(4,1)-k(1,2)\\rVert$. Find $k$."
+          "Ar": "ثلاثة متجهات وحدة $u,v,w$ تحقق $u+v+w=0$. ما قيمة $u\\cdot v$؟",
+          "En": "Three unit vectors $u,v,w$ satisfy $u+v+w=0$. Find $u\\cdot v$."
         },
         "Options": [
           {
-            "LatexCode": "6",
+            "LatexCode": "0",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي البسط فقط.",
-              "En": "Gives the numerator alone."
+              "Ar": "يفترض التعامد دون دليل.",
+              "En": "Assumes perpendicularity."
             }
           },
           {
-            "LatexCode": "6/5",
+            "LatexCode": "-1/2",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
@@ -254,121 +254,121 @@
             }
           },
           {
-            "LatexCode": "5/6",
+            "LatexCode": "1/2",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقلب النسبة.",
-              "En": "Inverts the ratio."
+              "Ar": "يقلب إشارة الحد المتقاطع.",
+              "En": "Reverses the cross-term sign."
             }
           },
           {
-            "LatexCode": "3",
+            "LatexCode": "-1",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقسم على عدد المركبات.",
-              "En": "Divides by the component count."
+              "Ar": "يفترض تعاكس المتجهين تماماً.",
+              "En": "Assumes opposite directions."
             }
           }
         ],
         "Hints": [
           {
-            "Ar": "الباقي عند أفضل تقريب عمودي على اتجاه التقريب.",
-            "En": "At the best approximation the residual is perpendicular to the approximation direction."
+            "Ar": "اعزل مجموع المتجهين الأولين.",
+            "En": "Isolate the sum of the first two vectors."
           },
           {
-            "Ar": "اقسم جداء المتجهين على مربع طول اتجاه التقريب.",
-            "En": "Divide their dot product by the squared direction length."
+            "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+            "En": "Expand the squared sum and use the three unit lengths."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "الباقي عند أفضل تقريب عمودي على اتجاه التقريب.",
-            "En": "At the best approximation the residual is perpendicular to the approximation direction."
+            "Ar": "اعزل مجموع المتجهين الأولين.",
+            "En": "Isolate the sum of the first two vectors."
           },
-          "FormulaLatex": "(a-kb)\\cdot b=0",
+          "FormulaLatex": "\\lVert u+v\\rVert^2=\\lVert-w\\rVert^2",
           "Steps": [
             {
-              "Ar": "اقسم جداء المتجهين على مربع طول اتجاه التقريب.",
-              "En": "Divide their dot product by the squared direction length."
+              "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+              "En": "Expand the squared sum and use the three unit lengths."
             },
             {
-              "Ar": "$k=(4+2)/(1+4)=6/5$",
-              "En": "$k=(4+2)/(1+4)=6/5$"
+              "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+              "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
             }
           ],
           "Substitution": {
-            "Ar": "$k=(4+2)/(1+4)=6/5$",
-            "En": "$k=(4+2)/(1+4)=6/5$"
+            "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+            "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
           },
           "Result": {
-            "Ar": "$6/5$",
-            "En": "$6/5$"
+            "Ar": "$-1/2$",
+            "En": "$-1/2$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$(14/5,-7/5)\\cdot(1,2)=0$",
-            "En": "$(14/5,-7/5)\\cdot(1,2)=0$"
+            "Ar": "$1+1+2(-1/2)=1$",
+            "En": "$1+1+2(-1/2)=1$"
           },
           "CommonError": {
-            "Ar": "يعطي البسط فقط.",
-            "En": "Gives the numerator alone."
+            "Ar": "يفترض التعامد دون دليل.",
+            "En": "Assumes perpendicularity."
           }
         }
       },
-      "flat_ar": "الباقي عند أفضل تقريب عمودي على اتجاه التقريب.\n\n$(a-kb)\\cdot b=0$\n\nاقسم جداء المتجهين على مربع طول اتجاه التقريب.\n\n$k=(4+2)/(1+4)=6/5$\n\n$6/5$\n\n$(14/5,-7/5)\\cdot(1,2)=0$\n\nيعطي البسط فقط.",
-      "flat_en": "At the best approximation the residual is perpendicular to the approximation direction.\n\n$(a-kb)\\cdot b=0$\n\nDivide their dot product by the squared direction length.\n\n$k=(4+2)/(1+4)=6/5$\n\n$6/5$\n\n$(14/5,-7/5)\\cdot(1,2)=0$\n\nGives the numerator alone.",
+      "flat_ar": "اعزل مجموع المتجهين الأولين.\n\n$\\lVert u+v\\rVert^2=\\lVert-w\\rVert^2$\n\nوسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.\n\n$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$\n\n$-1/2$\n\n$1+1+2(-1/2)=1$\n\nيفترض التعامد دون دليل.",
+      "flat_en": "Isolate the sum of the first two vectors.\n\n$\\lVert u+v\\rVert^2=\\lVert-w\\rVert^2$\n\nExpand the squared sum and use the three unit lengths.\n\n$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$\n\n$-1/2$\n\n$1+1+2(-1/2)=1$\n\nAssumes perpendicularity.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "الباقي عند أفضل تقريب عمودي على اتجاه التقريب.",
-            "En": "At the best approximation the residual is perpendicular to the approximation direction."
+            "Ar": "اعزل مجموع المتجهين الأولين.",
+            "En": "Isolate the sum of the first two vectors."
           },
           {
-            "Ar": "اقسم جداء المتجهين على مربع طول اتجاه التقريب.",
-            "En": "Divide their dot product by the squared direction length."
+            "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+            "En": "Expand the squared sum and use the three unit lengths."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "الباقي عند أفضل تقريب عمودي على اتجاه التقريب.",
-            "En": "At the best approximation the residual is perpendicular to the approximation direction."
+            "Ar": "اعزل مجموع المتجهين الأولين.",
+            "En": "Isolate the sum of the first two vectors."
           },
-          "FormulaLatex": "(a-kb)\\cdot b=0",
+          "FormulaLatex": "\\lVert u+v\\rVert^2=\\lVert-w\\rVert^2",
           "Steps": [
             {
-              "Ar": "اقسم جداء المتجهين على مربع طول اتجاه التقريب.",
-              "En": "Divide their dot product by the squared direction length."
+              "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+              "En": "Expand the squared sum and use the three unit lengths."
             },
             {
-              "Ar": "$k=(4+2)/(1+4)=6/5$",
-              "En": "$k=(4+2)/(1+4)=6/5$"
+              "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+              "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
             }
           ],
           "Substitution": {
-            "Ar": "$k=(4+2)/(1+4)=6/5$",
-            "En": "$k=(4+2)/(1+4)=6/5$"
+            "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+            "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
           },
           "Result": {
-            "Ar": "$6/5$",
-            "En": "$6/5$"
+            "Ar": "$-1/2$",
+            "En": "$-1/2$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$(14/5,-7/5)\\cdot(1,2)=0$",
-            "En": "$(14/5,-7/5)\\cdot(1,2)=0$"
+            "Ar": "$1+1+2(-1/2)=1$",
+            "En": "$1+1+2(-1/2)=1$"
           },
           "CommonError": {
-            "Ar": "يعطي البسط فقط.",
-            "En": "Gives the numerator alone."
+            "Ar": "يفترض التعامد دون دليل.",
+            "En": "Assumes perpendicularity."
           }
         },
         "Distractors": [
@@ -376,8 +376,8 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي البسط فقط.",
-              "En": "Gives the numerator alone."
+              "Ar": "يفترض التعامد دون دليل.",
+              "En": "Assumes perpendicularity."
             }
           },
           {
@@ -392,24 +392,24 @@
             "Order": 3,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقلب النسبة.",
-              "En": "Inverts the ratio."
+              "Ar": "يقلب إشارة الحد المتقاطع.",
+              "En": "Reverses the cross-term sign."
             }
           },
           {
             "Order": 4,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقسم على عدد المركبات.",
-              "En": "Divides by the component count."
+              "Ar": "يفترض تعاكس المتجهين تماماً.",
+              "En": "Assumes opposite directions."
             }
           }
         ]
       }
     },
     {
-      "key": "growth-v127-grade-12-recover-work-components",
-      "family": "recover-work-components",
+      "key": "growth-v127-grade-12-mirror-law",
+      "family": "mirror-law",
       "skill_key": "dot-product",
       "track_code": "grade-12",
       "track": 12,
@@ -427,25 +427,25 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "شغل على مسار منكسر",
-          "En": "Work along a broken path"
+          "Ar": "متجه بعد انعكاس مرآوي",
+          "En": "Vector after a mirror reflection"
         },
         "Question": {
-          "Ar": "تؤثر القوة الثابتة $F=(2,-3)$ نيوتن في جسم خلال إزاحتين $(4,1)$ ثم $(-1,3)$ بالمتر. ما الشغل الكلي بالجول؟",
-          "En": "A constant force $F=(2,-3)$ N acts through displacements $(4,1)$ then $(-1,3)$ m. Find total work in joules."
+          "Ar": "ينعكس متجه $v=(3,1)$ عن مستقيم متجهُه العمودي الوحدي $n=(1,1)/\\sqrt2$. تبقى المركبة الموازية للمستقيم كما هي وتنعكس المركبة العمودية. ما المتجه الناتج؟",
+          "En": "Reflect $v=(3,1)$ in a line with unit normal $n=(1,1)/\\sqrt2$. The parallel component stays fixed and the normal component reverses. Find the reflected vector."
         },
         "Options": [
           {
-            "LatexCode": "6",
+            "LatexCode": "(1,-1)",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يهمل إشارة الشغل.",
-              "En": "Drops the sign."
+              "Ar": "يعطي المركبة المماسية وحدها.",
+              "En": "Gives the tangential component only."
             }
           },
           {
-            "LatexCode": "-6",
+            "LatexCode": "(-1,-3)",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
@@ -454,121 +454,121 @@
             }
           },
           {
-            "LatexCode": "16",
+            "LatexCode": "(-3,-1)",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع مقداري شغلي المرحلتين.",
-              "En": "Adds absolute stage works."
+              "Ar": "يعكس المتجه بكامله.",
+              "En": "Negates the entire vector."
             }
           },
           {
-            "LatexCode": "-11",
+            "LatexCode": "(2,2)",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يحسب المرحلة الثانية فقط.",
-              "En": "Uses only the second stage."
+              "Ar": "يعطي المركبة العمودية وحدها.",
+              "En": "Gives the normal projection only."
             }
           }
         ],
         "Hints": [
           {
-            "Ar": "اجمع الإزاحتين مع الإشارات.",
-            "En": "Add signed displacement vectors."
+            "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+            "En": "Find the projection onto the normal."
           },
           {
-            "Ar": "اضرب القوة سلمياً في الإزاحة الصافية.",
-            "En": "Dot the force with the net displacement."
+            "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+            "En": "Subtract the normal component twice to reverse its sign."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "اجمع الإزاحتين مع الإشارات.",
-            "En": "Add signed displacement vectors."
+            "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+            "En": "Find the projection onto the normal."
           },
-          "FormulaLatex": "W=F\\cdot(d_1+d_2)",
+          "FormulaLatex": "v'=v-2(v\\cdot n)n",
           "Steps": [
             {
-              "Ar": "اضرب القوة سلمياً في الإزاحة الصافية.",
-              "En": "Dot the force with the net displacement."
+              "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+              "En": "Subtract the normal component twice to reverse its sign."
             },
             {
-              "Ar": "$W=(2,-3)\\cdot(3,4)=6-12=-6$",
-              "En": "$W=(2,-3)\\cdot(3,4)=6-12=-6$"
+              "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+              "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
             }
           ],
           "Substitution": {
-            "Ar": "$W=(2,-3)\\cdot(3,4)=6-12=-6$",
-            "En": "$W=(2,-3)\\cdot(3,4)=6-12=-6$"
+            "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+            "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
           },
           "Result": {
-            "Ar": "$-6$",
-            "En": "$-6$"
+            "Ar": "$(-1,-3)$",
+            "En": "$(-1,-3)$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$5+(-11)=-6$",
-            "En": "$5+(-11)=-6$"
+            "Ar": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$",
+            "En": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$"
           },
           "CommonError": {
-            "Ar": "يهمل إشارة الشغل.",
-            "En": "Drops the sign."
+            "Ar": "يعطي المركبة المماسية وحدها.",
+            "En": "Gives the tangential component only."
           }
         }
       },
-      "flat_ar": "اجمع الإزاحتين مع الإشارات.\n\n$W=F\\cdot(d_1+d_2)$\n\nاضرب القوة سلمياً في الإزاحة الصافية.\n\n$W=(2,-3)\\cdot(3,4)=6-12=-6$\n\n$-6$\n\n$5+(-11)=-6$\n\nيهمل إشارة الشغل.",
-      "flat_en": "Add signed displacement vectors.\n\n$W=F\\cdot(d_1+d_2)$\n\nDot the force with the net displacement.\n\n$W=(2,-3)\\cdot(3,4)=6-12=-6$\n\n$-6$\n\n$5+(-11)=-6$\n\nDrops the sign.",
+      "flat_ar": "استخرج مركبة المتجه في اتجاه العمودي.\n\n$v'=v-2(v\\cdot n)n$\n\nاطرح ضعف المركبة العمودية لعكس إشارتها.\n\n$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$\n\n$(-1,-3)$\n\n$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$\n\nيعطي المركبة المماسية وحدها.",
+      "flat_en": "Find the projection onto the normal.\n\n$v'=v-2(v\\cdot n)n$\n\nSubtract the normal component twice to reverse its sign.\n\n$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$\n\n$(-1,-3)$\n\n$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$\n\nGives the tangential component only.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "اجمع الإزاحتين مع الإشارات.",
-            "En": "Add signed displacement vectors."
+            "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+            "En": "Find the projection onto the normal."
           },
           {
-            "Ar": "اضرب القوة سلمياً في الإزاحة الصافية.",
-            "En": "Dot the force with the net displacement."
+            "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+            "En": "Subtract the normal component twice to reverse its sign."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "اجمع الإزاحتين مع الإشارات.",
-            "En": "Add signed displacement vectors."
+            "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+            "En": "Find the projection onto the normal."
           },
-          "FormulaLatex": "W=F\\cdot(d_1+d_2)",
+          "FormulaLatex": "v'=v-2(v\\cdot n)n",
           "Steps": [
             {
-              "Ar": "اضرب القوة سلمياً في الإزاحة الصافية.",
-              "En": "Dot the force with the net displacement."
+              "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+              "En": "Subtract the normal component twice to reverse its sign."
             },
             {
-              "Ar": "$W=(2,-3)\\cdot(3,4)=6-12=-6$",
-              "En": "$W=(2,-3)\\cdot(3,4)=6-12=-6$"
+              "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+              "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
             }
           ],
           "Substitution": {
-            "Ar": "$W=(2,-3)\\cdot(3,4)=6-12=-6$",
-            "En": "$W=(2,-3)\\cdot(3,4)=6-12=-6$"
+            "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+            "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
           },
           "Result": {
-            "Ar": "$-6$",
-            "En": "$-6$"
+            "Ar": "$(-1,-3)$",
+            "En": "$(-1,-3)$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$5+(-11)=-6$",
-            "En": "$5+(-11)=-6$"
+            "Ar": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$",
+            "En": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$"
           },
           "CommonError": {
-            "Ar": "يهمل إشارة الشغل.",
-            "En": "Drops the sign."
+            "Ar": "يعطي المركبة المماسية وحدها.",
+            "En": "Gives the tangential component only."
           }
         },
         "Distractors": [
@@ -576,8 +576,8 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يهمل إشارة الشغل.",
-              "En": "Drops the sign."
+              "Ar": "يعطي المركبة المماسية وحدها.",
+              "En": "Gives the tangential component only."
             }
           },
           {
@@ -592,16 +592,16 @@
             "Order": 3,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع مقداري شغلي المرحلتين.",
-              "En": "Adds absolute stage works."
+              "Ar": "يعكس المتجه بكامله.",
+              "En": "Negates the entire vector."
             }
           },
           {
             "Order": 4,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يحسب المرحلة الثانية فقط.",
-              "En": "Uses only the second stage."
+              "Ar": "يعطي المركبة العمودية وحدها.",
+              "En": "Gives the normal projection only."
             }
           }
         ]
@@ -1812,8 +1812,8 @@
   "review": {
     "testedKeys": [
       "9/4",
-      "6/5",
-      "-6",
+      "-1/2",
+      "(-1,-3)",
       "0",
       "9",
       "3",
