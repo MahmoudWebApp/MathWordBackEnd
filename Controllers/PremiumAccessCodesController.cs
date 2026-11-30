@@ -181,7 +181,7 @@ public sealed class PremiumAccessCodesController : ControllerBase
         _db.PlatformActivityEvents.Add(new PlatformActivityEvent
         {
             ActorUserId = admin.Value, ActorRole = "Admin", Action = "PremiumCodesDeleted",
-            Resource = "PremiumAccessCode", ResourceId = input.CleanupExpired ? "expired" : string.Join(",", ids),
+            Resource = "PremiumAccessCode", ResourceId = input.CleanupExpired ? $"expired:{deleted}" : $"selected:{deleted}",
             Origin = "api"
         });
         await _db.SaveChangesAsync(ct);
