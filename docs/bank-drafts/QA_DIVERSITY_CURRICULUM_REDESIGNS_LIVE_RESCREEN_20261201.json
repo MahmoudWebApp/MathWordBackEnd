@@ -1,5 +1,5 @@
 {
-  "status": "LIVE_RESCREEN_COMPLETE_ADJUDICATION_PENDING",
+  "status": "LIVE_RESCREEN_AND_FLAGGED_PAIR_REVIEW_COMPLETE_IMPORT_HOLD",
   "sourceHead": "72d220e9b1df37d8b423faf2c176a95fcc3bd0ed",
   "summary": {
     "liveRows": 1617,
@@ -89,7 +89,9 @@
           "question": {
             "Ar": "إذا كان $t=24$، فما قيمة $\\frac34t-5$؟",
             "En": "If $t=24$, what is the value of $\\frac34t-5$?"
-          }
+          },
+          "decision": "RELATED_PRACTICE_CURRICULUM_HOLD",
+          "rationale": "Both substitute nonnegative values into expressions involving fractions; live multiplies by a constant fraction then subtracts, draft substitutes into grouped denominator and repeated variable, distinct operations but same substitution skill."
         },
         {
           "id": 3283,
@@ -103,7 +105,9 @@
           "question": {
             "Ar": "إذا كان $m=10$، فما قيمة $\\frac{m+8}{3}$؟",
             "En": "If $m=10$, what is the value of $\\frac{m+8}{3}$?"
-          }
+          },
+          "decision": "RELATED_PRACTICE_CURRICULUM_HOLD",
+          "rationale": "Live adds in numerator before division; draft adds in denominator and substitutes again outside fraction. Deliberate order-of-operations variation."
         },
         {
           "id": 3288,
@@ -117,7 +121,9 @@
           "question": {
             "Ar": "إذا كان $n=5$، فما قيمة $n^2+2n$؟",
             "En": "If $n=5$, what is the value of $n^2+2n$?"
-          }
+          },
+          "decision": "RELATED_PRACTICE_CURRICULUM_HOLD",
+          "rationale": "Live polynomial substitution with repeated variable and square; draft grouped denominator and addition. Same skill with distinct operation."
         },
         {
           "id": 3308,
@@ -131,7 +137,9 @@
           "question": {
             "Ar": "إذا كان $d=4$، فما قيمة $36/d+3$؟",
             "En": "If $d=4$, what is the value of $36/d+3$?"
-          }
+          },
+          "decision": "RELATED_PRACTICE_CURRICULUM_HOLD",
+          "rationale": "Live divides by variable then adds a constant; draft divides by grouped sum and adds variable. Review deliberate progression."
         },
         {
           "id": 765,
@@ -145,7 +153,9 @@
           "question": {
             "Ar": "ما قيمة (−4)³؟",
             "En": "What is the value of (−4)³?"
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live evaluates negative cube, no substitution."
         },
         {
           "id": 6,
@@ -159,7 +169,9 @@
           "question": {
             "Ar": "إذا كان $x + 7 = 15$، فما قيمة $x$؟",
             "En": "If $x + 7 = 15$, what is the value of $x$?"
-          }
+          },
+          "decision": "DISTINCT_TARGET",
+          "rationale": "Live solves one-step equation for unknown; draft evaluates expression at given input."
         }
       ]
     },
@@ -185,13 +197,21 @@
           "question": {
             "Ar": "حل $\\log_2(x)+\\log_2(x-2)=3$ في الأعداد الحقيقية.",
             "En": "Solve $\\log_2(x)+\\log_2(x-2)=3$ over the reals."
-          }
+          },
+          "decision": "RELATED_PRACTICE_CURRICULUM_HOLD",
+          "rationale": "Live sums logs with base 2, leading to quadratic product equation; draft subtracts logs with reciprocal base, leading to linear ratio equation and distinct domain. Same logarithmic-equation skill; not equivalent."
         }
       ]
     }
   ],
   "method": "Bilingual normalized exact, number-masked template, trigram Dice >=0.5. Not universal semantic proof.",
   "holds": [
-    "Manual adjudication and separate internal/addition rescreen pending. No production writes."
-  ]
+    "Practice allocation pending for five pairs. Separate addition and internal rescreen pending. No production writes."
+  ],
+  "adjudication": {
+    "reviewed": 7,
+    "distinctTargets": 2,
+    "relatedPractice": 5,
+    "confirmedEquivalences": 0
+  }
 }
