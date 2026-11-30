@@ -644,6 +644,8 @@ namespace MathWorldAPI.Migrations
 
                     b.Property<string>("ProfilePicture")
                         .HasColumnType("text");
+                    b.Property<string>("AvatarKey").HasMaxLength(24).HasColumnType("character varying(24)");
+                    b.Property<string>("DisplayName").HasMaxLength(60).HasColumnType("character varying(60)");
 
                     b.Property<string>("Role")
                         .IsRequired()
