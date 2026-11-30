@@ -299,107 +299,111 @@
       },
       "classificationProposal": {
         "skill": {
-          "Ar": "حل متباينة لوغاريتمية بأساس كسري",
-          "En": "Logarithmic inequality with reciprocal base"
+          "Ar": "حل معادلات لوغاريتمية بالعلاقة العكسية وقانون خارج القسمة",
+          "En": "Solving logarithmic equations using inverse forms and the quotient law"
         },
         "difficulty": "medium",
-        "gradeProposal": "Upper-secondary candidate; verify logarithm, monotonicity and inequality prerequisites. Category 86 candidate, not approved.",
-        "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
+        "gradeProposal": "Grade 12, category 86, skill 313; quotient law skill 315 supports prerequisite; offline proposal only.",
+        "status": "PROVISIONAL_SCOPE_MATCH_IMPORT_HOLD"
       },
       "title": {
-        "Ar": "حل متباينة لوغاريتمية",
-        "En": "Solving a logarithmic inequality"
+        "Ar": "معادلة لوغاريتمية بأساس كسري",
+        "En": "Logarithmic equation with a reciprocal base"
       },
       "question": {
-        "Ar": "ما مجموعة حلول المتباينة $\\log_{\\frac13}(x-2)\\ge -2$ في مجموعة الأعداد الحقيقية؟",
-        "En": "What is the real solution set of $\\log_{\\frac13}(x-2)\\ge -2$?"
+        "Ar": "حل المعادلة $\\log_{\\frac12}(x+3)=1+\\log_{\\frac12}(3x-1)$ في مجموعة الأعداد الحقيقية.",
+        "En": "Solve $\\log_{\\frac12}(x+3)=1+\\log_{\\frac12}(3x-1)$ over the reals."
       },
-      "lawLatex": "\\log_b u\\ge c\\iff 0<u\\le b^c\\quad(0<b<1)",
+      "lawLatex": "\\log_b u-\\log_b v=c\\iff \\frac{u}{v}=b^c\\quad(u,v>0,\\ b>0,\\ b\\ne1)",
       "idea": {
-        "Ar": "نحدد المجال ثم نراعي تناقص اللوغاريتم ذي الأساس الواقع بين صفر وواحد.",
-        "En": "Determine the domain, then use the decreasing behavior of a logarithm with base between zero and one."
+        "Ar": "نحدد المجال، ثم نحول فرق اللوغاريتمين إلى لوغاريتم خارج القسمة ونستعمل العلاقة العكسية بين اللوغاريتم والقوة.",
+        "En": "Determine the domain, combine the difference of logarithms using the quotient rule, then use the inverse exponential relationship."
       },
       "hints": [
         {
-          "Ar": "ما شرط تعريف اللوغاريتم بالنسبة إلى مدخله؟",
-          "En": "What condition must the logarithm's argument satisfy?"
+          "Ar": "يجب أن يكون مدخلا اللوغاريتمين موجبين معاً.",
+          "En": "Both logarithm arguments must be positive."
         },
         {
-          "Ar": "هل الدالة اللوغاريتمية بهذا الأساس متزايدة أم متناقصة؟",
-          "En": "Is the logarithmic function with this base increasing or decreasing?"
+          "Ar": "انقل اللوغاريتم الثاني إلى الطرف الأيسر، ثم استعمل قانون خارج القسمة.",
+          "En": "Move the second logarithm to the left and apply the quotient law."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "يجب أن يكون $x-2>0$، أي $x>2$.",
-            "En": "The argument must satisfy $x-2>0$, so $x>2$."
+            "Ar": "شرط المجال $x+3>0$ و$3x-1>0$، أي $x>\\frac13$.",
+            "En": "The domain requires $x+3>0$ and $3x-1>0$, hence $x>\\frac13$."
           },
           {
-            "Ar": "الأساس بين صفر وواحد؛ لذا نعكس اتجاه المتباينة: $x-2\\le(\\frac13)^{-2}=9$.",
-            "En": "The base lies between zero and one, so reverse the inequality: $x-2\\le(\\frac13)^{-2}=9$."
+            "Ar": "ننقل الحد اللوغاريتمي الثاني: $\\log_{\\frac12}\\left(\\frac{x+3}{3x-1}\\right)=1$.",
+            "En": "Move the second logarithm: $\\log_{\\frac12}\\left(\\frac{x+3}{3x-1}\\right)=1$."
           },
           {
-            "Ar": "بالتقاطع مع المجال نحصل على $2<x\\le11$.",
-            "En": "Intersecting with the domain gives $2<x\\le11$."
+            "Ar": "إذن $\\frac{x+3}{3x-1}=\\frac12$، ومنه $2(x+3)=3x-1$.",
+            "En": "Thus $\\frac{x+3}{3x-1}=\\frac12$, giving $2(x+3)=3x-1$."
+          },
+          {
+            "Ar": "بالتبسيط $2x+6=3x-1$، ومنه $x=7$، وهو ضمن المجال.",
+            "En": "Simplifying gives $2x+6=3x-1$, so $x=7$, in the domain."
           }
         ],
         "result": {
-          "Ar": "(2,11]",
-          "En": "(2,11]"
+          "Ar": "7",
+          "En": "7"
         },
         "verification": {
-          "Ar": "عند $x=11$، $\\log_{1/3}9=-2$ فتتحقق المساواة. عند $x=3$ قيمة اللوغاريتم صفر، وعند $x=2$ لا يكون معرّفاً. ولكل $x>11$ يكون أصغر من $-2$ بالتناقص.",
-          "En": "At $x=11$, $\\log_{1/3}9=-2$, so equality holds. At $x=3$ the logarithm is zero; at $x=2$ it is undefined. For every $x>11$ it is less than $-2$ by monotonicity."
+          "Ar": "عند $x=7$، المدخلان 10 و20 موجبان، والنسبة $\\frac{10}{20}=\\frac12$؛ إذن فرق اللوغاريتمين يساوي 1. والتحويلات السابقة تكافؤية ضمن المجال.",
+          "En": "At $x=7$, both arguments 10 and 20 are positive, and $\\frac{10}{20}=\\frac12$, so the logarithm difference is 1. The preceding transformations are equivalent on the domain."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "عدم عكس اتجاه المتباينة للأساس الواقع بين صفر وواحد.",
-          "En": "Failing to reverse the inequality for a base between zero and one."
+          "Ar": "قلب قيمة القوة عند تحويل المعادلة اللوغاريتمية إلى أسية.",
+          "En": "Inverting the exponential value when converting the logarithmic equation."
         }
       },
       "options": [
         {
-          "value": "(2,11)",
+          "value": "1",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "استبعد 11 كأن المتباينة صارمة، رغم أن المساواة تتحقق عندها.",
-            "En": "Excludes 11 as though the inequality were strict, despite equality there."
+            "Ar": "استعمل النسبة 2 بدلاً من $\\frac12$، فحل $x+3=2(3x-1)$ وحصل على 1.",
+            "En": "Uses ratio 2 instead of $\\frac12$, solving $x+3=2(3x-1)$ to obtain 1."
           }
         },
         {
-          "value": "(2,11]",
+          "value": "7",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "[2,11]",
+          "value": "2",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "ضمّ 2 رغم أن اللوغاريتم عندها غير معرّف لأن مدخله صفر.",
-            "En": "Includes 2 although its logarithm is undefined because the argument is zero."
+            "Ar": "أهمل الثابت 1 وساوى المدخلين: $x+3=3x-1$.",
+            "En": "Drops the constant 1 and equates the arguments: $x+3=3x-1$."
           }
         },
         {
-          "value": "[11,\\infty)",
+          "value": "5",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أبقى اتجاه المتباينة فاستنتج $x-2\\ge9$، رغم تناقص الدالة.",
-            "En": "Keeps the inequality direction and obtains $x-2\\ge9$, despite the function being decreasing."
+            "Ar": "غيّر إشارة الثابت في الطرف الأيمن عند الضرب التبادلي، فكتب $2x+6=3x+1$.",
+            "En": "Changes the sign of the right-hand constant during cross multiplication, writing $2x+6=3x+1$."
           }
         }
       ],
       "candidateChanges": [
         "Clarified -4 as reporting negative base magnitude; retained prerequisite hold.",
         "Clarify first hint and derive the -4 misconception with a countercheck.",
-        "SUPERSEDING REDESIGN: reciprocal-power evaluation duplicated #637 in pedagogical structure; replace with reciprocal-base inequality requiring domain, monotonicity and boundary reasoning. Source IDs retained only for provenance."
+        "SUPERSEDING REDESIGN: reciprocal-power evaluation duplicated #637 in pedagogical structure; replace with reciprocal-base inequality requiring domain, monotonicity and boundary reasoning. Source IDs retained only for provenance.",
+        "SUPERSEDING CURRICULUM REDESIGN: Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments."
       ],
       "sourceHolds": [
-        "Verify prerequisite coverage and actual taxonomy mapping (category 86 candidate, inherited category 9 unapproved).",
-        "Refresh global screen against all 1617 live stems and 254 additions."
+        "Fresh global and addition cross-screen required after second redesign; exact equation scope fits eligible skill 313, subject to verification and allocation."
       ],
       "visualRecommendation": null,
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
@@ -723,23 +727,23 @@
       {
         "group": 64,
         "draftKey": "diversity-g64",
-        "derivation": "Domain x>2; base 1/3 decreasing, so x-2 <= 3^2=9; intersection (2,11].",
-        "correctKey": "(2,11]",
+        "derivation": "x>1/3; log base 1/2 of (x+3)/(3x-1)=1; 2x+6=3x-1; x=7; both arguments positive; equivalence on domain.",
+        "correctKey": "7",
         "keyMatches": true,
         "wrongOptionEvidence": [
           {
-            "value": "(2,11)",
-            "derivation": "excludes equality at 11",
+            "value": "1",
+            "derivation": "(x+3)/(3x-1)=2 -> x=1",
             "bilingual": true
           },
           {
-            "value": "[2,11]",
-            "derivation": "includes undefined log(0)",
+            "value": "2",
+            "derivation": "x+3=3x-1 -> x=2",
             "bilingual": true
           },
           {
-            "value": "[11,\\infty)",
-            "derivation": "fails to reverse inequality; x=12 violates it",
+            "value": "5",
+            "derivation": "2x+6=3x+1 -> x=5",
             "bilingual": true
           }
         ],
@@ -749,11 +753,10 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Superseding redesign and independent key/option review."
+          "Superseding curriculum redesign and independent option review: Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments."
         ],
         "sourceHolds": [
-          "Verify prerequisite coverage and actual taxonomy mapping (category 86 candidate, inherited category 9 unapproved).",
-          "Refresh global screen against all 1617 live stems and 254 additions."
+          "Fresh global and addition cross-screen required after second redesign; exact equation scope fits eligible skill 313, subject to verification and allocation."
         ]
       },
       {
@@ -849,6 +852,14 @@
         "finding": "No equivalent reciprocal-base logarithmic inequality in targeted keyword results or V118. #1723 evaluates reciprocal-base log; #1720/#2630 solve log equations."
       },
       "hold": "Refresh unified index and global comparison; taxonomy and rendering pending."
+    },
+    "curriculumRedesign": {
+      "group": 64,
+      "previousBlob": "816b8ff4b4739a93df8befd7b379d278bc70d857",
+      "priorKey": "(2,11]",
+      "newKey": "7",
+      "reason": "Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments.",
+      "screen": "35 live primary skill examples and V118/V124 log additions inspected; full rescreen pending."
     }
   }
 }
