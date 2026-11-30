@@ -1,0 +1,391 @@
+{
+  "status": "OFFLINE_DUPLICATE_QA_NO_REPLACEMENT_AUTHORIZATION",
+  "sourceHead": "b01741ef11ee6bbffd3c2ad9432bb118bc199300",
+  "sourcePath": "docs/bank-drafts/SEMANTIC_DUPLICATE_REMEDIATION_20261130.json",
+  "sourceBlob": "c71cce54093d017d6402d2a7a6ab9c0181b6cc81",
+  "summary": {
+    "groups": 6,
+    "sourceProblems": 13,
+    "replacementCandidates": 4,
+    "mathVerified": 4,
+    "patchFields": 5,
+    "retainedCrossStageGroups": 2,
+    "truthTablePass": true,
+    "wrongOptionCounterexamples": [
+      2,
+      4,
+      4
+    ]
+  },
+  "rows": [
+    {
+      "problemId": 83,
+      "sourceGuard": "f4786e10e8c9c37e2ae554a0f0bde01d",
+      "sourceSolutionGuard": "3613fe47042e734d4d9ba4ac45dccb54",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 321,
+          "order": 1,
+          "value": "2+1x"
+        },
+        {
+          "correct": true,
+          "id": 322,
+          "order": 2,
+          "value": "2e^{1x}"
+        },
+        {
+          "correct": false,
+          "id": 323,
+          "order": 3,
+          "value": "2e^{-1x}"
+        },
+        {
+          "correct": false,
+          "id": 324,
+          "order": 4,
+          "value": "e^{1x}"
+        }
+      ],
+      "originalTracks": [
+        15,
+        21
+      ],
+      "originalSkills": [
+        {
+          "id": 66,
+          "primary": true
+        }
+      ],
+      "derived": "ln(3)/2",
+      "proof": "y(2)/y(0)=exp(2k)=3; positive growth gives unique real k.",
+      "decision": "CANDIDATE_VALID",
+      "patches": [
+        {
+          "field": "formula",
+          "old": "y(x)=y(0)e^{kx}",
+          "new": "y(t)=y(0)e^{kt}"
+        },
+        {
+          "field": "question.Ar",
+          "old": "لدالة موجبة $y$ تحقق $y'=ky$ حيث $k$ ثابت حقيقي. إذا كان $y(0)=4$ و$y(2)=12$، فما قيمة $k$؟",
+          "new": "لدالة موجبة $y(t)$ تحقق $y'=ky$ حيث $k$ ثابت حقيقي. إذا كان $y(0)=4$ و$y(2)=12$، فما قيمة $k$؟"
+        },
+        {
+          "field": "question.En",
+          "old": "A positive function $y$ satisfies $y'=ky$ for a real constant $k$. Given $y(0)=4$ and $y(2)=12$, find $k$.",
+          "new": "A positive function $y(t)$ satisfies $y'=ky$ for a real constant $k$. Given $y(0)=4$ and $y(2)=12$, find $k$."
+        }
+      ],
+      "keyUnique": true,
+      "optionsDistinct": true
+    },
+    {
+      "problemId": 291,
+      "sourceGuard": "5842477b096414c8b03c1359b399a9d6",
+      "sourceSolutionGuard": "b7ea3096529ce5e39b8bdb8bb1dcb014",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1153,
+          "order": 1,
+          "value": "\\frac{3}{8}"
+        },
+        {
+          "correct": true,
+          "id": 1154,
+          "order": 2,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 1155,
+          "order": 3,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 1156,
+          "order": 4,
+          "value": "\\frac{1}{9}"
+        }
+      ],
+      "originalTracks": null,
+      "originalSkills": [
+        {
+          "id": 55,
+          "primary": true
+        }
+      ],
+      "derived": "3/7",
+      "proof": "Seven equiprobable ordered outcomes excluding TTT; HHT, HTH and THH are favorable.",
+      "decision": "CANDIDATE_VALID_CURRICULUM_HOLD",
+      "patches": [
+        {
+          "field": "steps[1].Ar",
+          "old": "حالات صورتين هي HHT وHTH وTHH، وعددها ثلاث.",
+          "new": "لنرمز للصورة بـ $H$ وللكتابة بـ $T$. حالات ظهور صورتين بالضبط هي $HHT$ و$HTH$ و$THH$، وعددها ثلاث."
+        }
+      ],
+      "keyUnique": true,
+      "optionsDistinct": true
+    },
+    {
+      "problemId": 654,
+      "sourceGuard": "4af6a096b070cb232172f7e6635ebb84",
+      "sourceSolutionGuard": "594b26c4b444d14626f9bcef3f258381",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 2605,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 2606,
+          "order": 2,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2607,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2608,
+          "order": 4,
+          "value": "\\infty"
+        }
+      ],
+      "originalTracks": [
+        13,
+        20
+      ],
+      "originalSkills": [
+        {
+          "id": 74,
+          "primary": true
+        }
+      ],
+      "derived": "limit 2; not monotone",
+      "proof": "Absolute error 1/n tends to zero; first three terms 1, 5/2, 5/3 exclude both monotonic directions.",
+      "decision": "CANDIDATE_VALID_LOCALIZATION_HOLD",
+      "patches": [],
+      "alternative": "If localized option contract cannot be supported, use a separately reviewed symbolic pair (L,m), explicitly define m=1 for monotone and m=0 otherwise; do not silently substitute.",
+      "keyUnique": true,
+      "optionsDistinct": true
+    },
+    {
+      "problemId": 1650,
+      "sourceGuard": "09b80571d14b495bd554fb2ae0dcef23",
+      "sourceSolutionGuard": "0818780d7ed18dfcc95d25d30646f864",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6589,
+          "order": 1,
+          "value": "\\neg P\\land\\neg Q"
+        },
+        {
+          "correct": false,
+          "id": 6590,
+          "order": 2,
+          "value": "P\\lor Q"
+        },
+        {
+          "correct": false,
+          "id": 6591,
+          "order": 3,
+          "value": "P\\land Q"
+        },
+        {
+          "correct": true,
+          "id": 6592,
+          "order": 4,
+          "value": "\\neg P\\lor\\neg Q"
+        }
+      ],
+      "originalTracks": [
+        17,
+        20
+      ],
+      "originalSkills": [
+        {
+          "id": 301,
+          "primary": true
+        }
+      ],
+      "derived": "(not P and not Q) or not R",
+      "proof": "Truth-table equivalence in all eight assignments.",
+      "decision": "CANDIDATE_VALID",
+      "patches": [
+        {
+          "field": "reasons[1].Ar",
+          "old": "لم يُنفَ الاقتران الداخلي بالشكل الصحيح.",
+          "new": "لم يُنفَ الفصل الداخلي بين $P$ و$Q$ بالشكل الصحيح."
+        }
+      ],
+      "keyUnique": true,
+      "optionsDistinct": true
+    }
+  ],
+  "truthTable1650": [
+    {
+      "P": false,
+      "Q": false,
+      "R": false,
+      "original": true,
+      "correct": true,
+      "otherOptions": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "P": false,
+      "Q": false,
+      "R": true,
+      "original": true,
+      "correct": true,
+      "otherOptions": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "P": false,
+      "Q": true,
+      "R": false,
+      "original": true,
+      "correct": true,
+      "otherOptions": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "P": false,
+      "Q": true,
+      "R": true,
+      "original": false,
+      "correct": false,
+      "otherOptions": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "P": true,
+      "Q": false,
+      "R": false,
+      "original": true,
+      "correct": true,
+      "otherOptions": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "P": true,
+      "Q": false,
+      "R": true,
+      "original": false,
+      "correct": false,
+      "otherOptions": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "P": true,
+      "Q": true,
+      "R": false,
+      "original": true,
+      "correct": true,
+      "otherOptions": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "P": true,
+      "Q": true,
+      "R": true,
+      "original": false,
+      "correct": false,
+      "otherOptions": [
+        false,
+        true,
+        false
+      ]
+    }
+  ],
+  "groupDecisions": [
+    {
+      "ids": [
+        67,
+        83
+      ],
+      "finding": "Same initial value problem, stage/category/skill/tracks.",
+      "decision": "retain 67; propose distinct 83 task"
+    },
+    {
+      "ids": [
+        64,
+        291
+      ],
+      "finding": "Same three-heads task, same skill; both have no track links.",
+      "decision": "retain 64; propose conditional task for 291; review track placement separately"
+    },
+    {
+      "ids": [
+        339,
+        654
+      ],
+      "finding": "Same geometric limit; same tracks, different primary skills 72 and 74.",
+      "decision": "retain 339; candidate 654 tests monotonicity versus convergence"
+    },
+    {
+      "ids": [
+        446,
+        1650
+      ],
+      "finding": "Same De Morgan task; same tracks, different primary skills 109 and 301.",
+      "decision": "retain 446; propose nested expression for 1650"
+    },
+    {
+      "ids": [
+        26,
+        1684
+      ],
+      "finding": "Same dice sum seven across different stages and skills; neither linked to a track.",
+      "decision": "retain pending curriculum placement; no automatic deletion"
+    },
+    {
+      "ids": [
+        857,
+        1613,
+        1697
+      ],
+      "finding": "857 and 1697 same coordinates across grades 9 and 10; 1613 same displacement in grade 10 but different category/skill.",
+      "decision": "retain pending cross-stage reinforcement review; 1697 diagram and editorial guards must be coordinated"
+    }
+  ],
+  "holds": [
+    "Recheck fresh learner attempts, favorites, exam and certificate references before any retirement or replacement. Snapshot says zero learner records but this is not a fresh audit.",
+    "Never overwrite question identity for materially different mathematical task; approved replacement needs identity and mapping policy.",
+    "291 curriculum mapping and 654 localized option contract remain unresolved.",
+    "No global duplicate search, production writes, deletion or import."
+  ]
+}
