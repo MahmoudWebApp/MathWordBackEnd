@@ -25,7 +25,23 @@ namespace MathWorldAPI.Services
         private static bool Coordinates(JsonElement obj, params string[] names) =>
             names.All(name => Finite(obj, name));
 
-        public static bool TryParse(string json, out JsonElement scene)
+        // The authoring API accepts a full scene with bilingual alt text.
+        public static bool TryParse(string json, out JsonElement scene) =>
+            TryParseCore(json, true, out scene);
+
+        // Database records store geometry and localized descriptions separately.
+        // Validate the authoritative description columns without relaxing authoring validation.
+        public static bool TryParseStored(string json, string? altTextAr, string? altTextEn,
+            out JsonElement scene)
+        {
+            scene = default;
+            if (string.IsNullOrWhiteSpace(altTextAr) || altTextAr.Length > 500 ||
+                string.IsNullOrWhiteSpace(altTextEn) || altTextEn.Length > 500)
+                return false;
+            return TryParseCore(json, false, out scene);
+        }
+
+        private static bool TryParseCore(string json, bool requireEmbeddedAlt, out JsonElement scene)
         {
             scene = default;
             if (string.IsNullOrWhiteSpace(json) || json.Length > 30000) return false;
@@ -48,15 +64,17 @@ namespace MathWorldAPI.Services
                     !Finite(viewport, "height", true) ||
                     !root.TryGetProperty("objects", out var objects) ||
                     objects.ValueKind != JsonValueKind.Array ||
-                    objects.GetArrayLength() > 100 ||
-                    !root.TryGetProperty("altTextAr", out var altAr) ||
-                    altAr.ValueKind != JsonValueKind.String ||
-                    string.IsNullOrWhiteSpace(altAr.GetString()) ||
-                    altAr.GetString()!.Length > 500 ||
-                    !root.TryGetProperty("altTextEn", out var altEn) ||
-                    altEn.ValueKind != JsonValueKind.String ||
-                    string.IsNullOrWhiteSpace(altEn.GetString()) ||
-                    altEn.GetString()!.Length > 500) return false;
+                    objects.GetArrayLength() > 100) return false;
+
+                if (requireEmbeddedAlt &&
+                    (!root.TryGetProperty("altTextAr", out var altAr) ||
+                     altAr.ValueKind != JsonValueKind.String ||
+                     string.IsNullOrWhiteSpace(altAr.GetString()) ||
+                     altAr.GetString()!.Length > 500 ||
+                     !root.TryGetProperty("altTextEn", out var altEn) ||
+                     altEn.ValueKind != JsonValueKind.String ||
+                     string.IsNullOrWhiteSpace(altEn.GetString()) ||
+                     altEn.GetString()!.Length > 500)) return false;
 
                 var ids = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var obj in objects.EnumerateArray())
