@@ -1,6 +1,6 @@
 {
-  "status": "TARGETED_ALLOCATION_RECONCILED_25_OTHER_DRAFTS_PENDING_IMPORT_HOLD",
-  "sourceHead": "e19254ca279df16ef22d5fa1a2c5f140df960f99",
+  "status": "ALL_65_ALLOCATION_PROPOSALS_REVIEWED_REFERENCE_AND_REPAIR_AUDIT_IMPORT_HOLD",
+  "sourceHead": "df19fbfdd02ff824d6f9fee863ca03d1158b6248",
   "sources": [
     {
       "path": "docs/bank-drafts/QA_DIVERSITY_CURRICULUM_MAPPING_UNIFIED_20261201.json",
@@ -25,19 +25,24 @@
   ],
   "summary": {
     "allDiversityDrafts": 65,
-    "allocationReviewed": 40,
-    "allocationRemaining": 25,
+    "allocationReviewed": 65,
+    "allocationRemaining": 0,
     "decisionCounts": {
-      "REPLACEMENT_CANDIDATE": 28,
+      "REPLACEMENT_CANDIDATE": 53,
       "CROSS_GRADE_ADDITION_RESERVE": 10,
       "CROSS_GRADE_REMEDIAL_RESERVE": 1,
       "SAME_GRADE_ADDITION_RESERVE": 1
     },
-    "uniqueReplacementTargets": 28,
+    "uniqueReplacementTargets": 53,
     "currentRelatedPracticeDrafts": 28,
     "relatedPracticeDraftsCovered": 28,
     "reclassificationProposalsCovered": 11,
-    "redesignHoldsRemaining": 0
+    "redesignHoldsRemaining": 0,
+    "finalBatch": {
+      "drafts": 25,
+      "uniqueExistingExamples": 212,
+      "skillTrackPairs": 24
+    }
   },
   "rows": [
     {
@@ -93,6 +98,48 @@
       ]
     },
     {
+      "draftKey": "diversity-g02",
+      "group": 2,
+      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP01_10_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 5,
+        "primarySkillId": 22,
+        "skillKey": "middle-gcd",
+        "skillName": "Greatest common divisor",
+        "trackId": 7,
+        "trackCode": "grade-7",
+        "trackRevision": 143,
+        "existingPrimarySkillProblems": 10
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "أوجد القاسم المشترك الأكبر لـ9 و15.",
+        "en": "Find gcd(9,15).",
+        "id": 221,
+        "skill": 22,
+        "track": 7
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "GCD as maximum number of identical groups, rather than direct computation; retain other numerical examples.",
+      "verifiedPracticeIds": [
+        13,
+        57,
+        209,
+        221,
+        233,
+        245,
+        257,
+        1733,
+        1903,
+        2626
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g03",
       "group": 3,
       "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
@@ -139,6 +186,88 @@
       "holds": [
         "Proposed allocation only; replacement ID is a candidate, not an authorized mutation.",
         "Check existing historical repair conflicts, problem references/progress and source fingerprint before any replacement decision. Preserve learning history."
+      ]
+    },
+    {
+      "draftKey": "diversity-g04",
+      "group": 4,
+      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP01_10_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 5,
+        "primarySkillId": 24,
+        "skillKey": "middle-lcm",
+        "skillName": "Least common multiple",
+        "trackId": 7,
+        "trackCode": "grade-7",
+        "trackRevision": 143,
+        "existingPrimarySkillProblems": 6
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 12 و15.",
+        "en": "Find the least common multiple of 12 and 15.",
+        "id": 223,
+        "skill": 24,
+        "track": 7
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "LCM in synchronized periodic events with common starting time; complements offset-start #1828.",
+      "verifiedPracticeIds": [
+        211,
+        223,
+        235,
+        247,
+        259,
+        1828
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g05",
+      "group": 5,
+      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP01_10_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 36,
+        "primarySkillId": 72,
+        "skillKey": "university-sequence-limits",
+        "skillName": "Limits of sequences",
+        "trackId": 20,
+        "trackCode": "university-level-1",
+        "trackRevision": 79,
+        "existingPrimarySkillProblems": 12
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "أوجد نهاية \\(a_n=\\frac{3}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{3}{n+1}\\) as n tends to infinity.",
+        "id": 350,
+        "skill": 72,
+        "track": 20
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Nonzero rational sequence limit by equal leading degrees replaces repetitive reciprocal sequence tending to zero.",
+      "verifiedPracticeIds": [
+        52,
+        146,
+        338,
+        339,
+        350,
+        351,
+        362,
+        363,
+        374,
+        375,
+        386,
+        387
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -281,6 +410,46 @@
       "holds": [
         "Proposed allocation only; replacement ID is a candidate, not an authorized mutation.",
         "Check existing historical repair conflicts, problem references/progress and source fingerprint before any replacement decision. Preserve learning history."
+      ]
+    },
+    {
+      "draftKey": "diversity-g09",
+      "group": 9,
+      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP01_10_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 15,
+        "primarySkillId": 69,
+        "skillKey": "university-second-order-ivp",
+        "skillName": "Second-order initial-value problems",
+        "trackId": 21,
+        "trackCode": "university-level-2",
+        "trackRevision": 78,
+        "existingPrimarySkillProblems": 8
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=3\\) و\\(y(0)=4\\)، أوجد \\(y(4)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=3\\), \\(y(0)=4\\), find \\(y(4)\\).",
+        "id": 348,
+        "skill": 69,
+        "track": 21
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Nonzero second derivative requires two integrations; replace zero-second-derivative template.",
+      "verifiedPracticeIds": [
+        336,
+        348,
+        360,
+        372,
+        384,
+        865,
+        1770,
+        1781
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -580,6 +749,248 @@
       ]
     },
     {
+      "draftKey": "diversity-g16",
+      "group": 16,
+      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP11_20_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 7,
+        "primarySkillId": 31,
+        "skillKey": "middle-unit-rates",
+        "skillName": "Unit rates and proportional pricing",
+        "trackId": 7,
+        "trackCode": "grade-7",
+        "trackRevision": 143,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "إذا كان ثمن 3 دفاتر 18، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 18, how much do five cost at the same price per notebook?",
+        "id": 105,
+        "skill": 31,
+        "track": 7
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Recover quantity from budget and fractional unit price instead of direct price for fixed quantity.",
+      "verifiedPracticeIds": [
+        17,
+        59,
+        75,
+        90,
+        105,
+        120,
+        135,
+        1740,
+        1943
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g17",
+      "group": 17,
+      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP11_20_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 1,
+        "primarySkillId": 3,
+        "skillKey": "primary-multistep-arithmetic",
+        "skillName": "Multi-step arithmetic",
+        "trackId": 2,
+        "trackCode": "grade-2",
+        "trackRevision": 101,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "احسب (21+12)-5.",
+        "en": "Calculate (21+12)-5.",
+        "id": 84,
+        "skill": 3,
+        "track": 2
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Identify equivalent regrouping rather than compute one given expression; preserve basic examples.",
+      "verifiedPracticeIds": [
+        69,
+        84,
+        99,
+        114,
+        129,
+        1758,
+        1918,
+        2018,
+        2619
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g18",
+      "group": 18,
+      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP11_20_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 33,
+        "primarySkillId": 5,
+        "skillKey": "primary-division",
+        "skillName": "Division",
+        "trackId": 3,
+        "trackCode": "grade-3",
+        "trackRevision": 120,
+        "existingPrimarySkillProblems": 7
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "احسب $56\\div 4$.",
+        "en": "Calculate $56\\div 4$.",
+        "id": 162,
+        "skill": 5,
+        "track": 3
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Recover dividend through inverse multiplication, complementary to contextual #2737.",
+      "verifiedPracticeIds": [
+        150,
+        162,
+        174,
+        1880,
+        2719,
+        2737,
+        2757
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g19",
+      "group": 19,
+      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP11_20_20261130.json",
+      "mapping": {
+        "stage": 3,
+        "category": 11,
+        "primarySkillId": 51,
+        "skillKey": "secondary-definite-integrals",
+        "skillName": "Definite integrals",
+        "trackId": 12,
+        "trackCode": "grade-12",
+        "trackRevision": 80,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "احسب \\(\\int_0^{4} 6t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{4} 6t\\,dt\\).",
+        "id": 289,
+        "skill": 51,
+        "track": 12
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Two nonzero bounds require subtracting both antiderivative evaluations; retain zero-lower-bound practice.",
+      "verifiedPracticeIds": [
+        277,
+        289,
+        301,
+        313,
+        325,
+        862,
+        1738,
+        1848,
+        1924
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g20",
+      "group": 20,
+      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP11_20_20261130.json",
+      "mapping": {
+        "stage": 3,
+        "category": 11,
+        "primarySkillId": 50,
+        "skillKey": "secondary-indefinite-integrals",
+        "skillName": "Indefinite integrals",
+        "trackId": 12,
+        "trackCode": "grade-12",
+        "trackRevision": 80,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "احسب \\(\\int 9x^{2}\\,dx\\).",
+        "en": "Compute \\(\\int 9x^{2}\\,dx\\).",
+        "id": 288,
+        "skill": 50,
+        "track": 12
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Integrate polynomial with negative and constant terms; retain other direct monomials; #861 lacks constant term.",
+      "verifiedPracticeIds": [
+        25,
+        63,
+        276,
+        288,
+        300,
+        312,
+        324,
+        861,
+        2631
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g21",
+      "group": 21,
+      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP21_30_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 33,
+        "primarySkillId": 4,
+        "skillKey": "primary-multiplication",
+        "skillName": "Multiplication",
+        "trackId": 3,
+        "trackCode": "grade-3",
+        "trackRevision": 120,
+        "existingPrimarySkillProblems": 7
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "احسب $15\\times 5$.",
+        "en": "Compute $15\\times 5$.",
+        "id": 161,
+        "skill": 4,
+        "track": 3
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Explicit tens-and-ones decomposition replaces direct multiplication, complementary to #2720 and #2758.",
+      "verifiedPracticeIds": [
+        5,
+        53,
+        149,
+        161,
+        173,
+        2720,
+        2758
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g22",
       "group": 22,
       "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
@@ -673,6 +1084,43 @@
       "holds": [
         "Proposed allocation only; replacement ID is a candidate, not an authorized mutation.",
         "Check existing historical repair conflicts, problem references/progress and source fingerprint before any replacement decision. Preserve learning history."
+      ]
+    },
+    {
+      "draftKey": "diversity-g24",
+      "group": 24,
+      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP21_30_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 14,
+        "primarySkillId": 65,
+        "skillKey": "university-vector-scaling",
+        "skillName": "Scalar multiplication of vectors",
+        "trackId": 20,
+        "trackCode": "university-level-1",
+        "trackRevision": 79,
+        "existingPrimarySkillProblems": 5
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "اضرب المتجه (4،5) بالعدد 3.",
+        "en": "Multiply vector (4,5) by scalar 3.",
+        "id": 345,
+        "skill": 65,
+        "track": 20
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Negative scalar and mixed-sign vector replace positive-only template; retain positive scaling practice.",
+      "verifiedPracticeIds": [
+        333,
+        345,
+        357,
+        369,
+        381
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -819,6 +1267,49 @@
       ]
     },
     {
+      "draftKey": "diversity-g28",
+      "group": 28,
+      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP21_30_20261130.json",
+      "mapping": {
+        "stage": 3,
+        "category": 35,
+        "primarySkillId": 53,
+        "skillKey": "secondary-arithmetic-mean",
+        "skillName": "Arithmetic mean of data",
+        "trackId": 10,
+        "trackCode": "grade-10",
+        "trackRevision": 95,
+        "existingPrimarySkillProblems": 11
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "تكررت القيمة 3 عدد 4 مرات والقيمة 9 عدد 4 مرات، أوجد المتوسط.",
+        "en": "Value 3 appears 4 times and 9 appears 4 times. Find the mean.",
+        "id": 292,
+        "skill": 53,
+        "track": 10
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Unequal frequencies require weighted mean rather than midpoint shortcut; complements unknown-frequency #2444.",
+      "verifiedPracticeIds": [
+        27,
+        280,
+        292,
+        304,
+        316,
+        328,
+        1956,
+        2350,
+        2403,
+        2444,
+        2576
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g29",
       "group": 29,
       "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
@@ -909,6 +1400,122 @@
       ]
     },
     {
+      "draftKey": "diversity-g31",
+      "group": 31,
+      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP31_40_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 15,
+        "primarySkillId": 66,
+        "skillKey": "university-exponential-ode",
+        "skillName": "Exponential first-order ODEs",
+        "trackId": 21,
+        "trackCode": "university-level-2",
+        "trackRevision": 78,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "حل المعادلة التفاضلية \\(y'=2y\\) مع الشرط \\(y(0)=3\\).",
+        "en": "Solve \\(y'=2y\\) with \\(y(0)=3\\).",
+        "id": 98,
+        "skill": 66,
+        "track": 21
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Exponential decay with nonzero initial abscissa replaces a growth template; do not compete with historical #83 repair; audit #98 references.",
+      "verifiedPracticeIds": [
+        32,
+        67,
+        83,
+        98,
+        113,
+        128,
+        143,
+        864,
+        1769
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item.",
+        "Historical semantic repair coordination"
+      ]
+    },
+    {
+      "draftKey": "diversity-g32",
+      "group": 32,
+      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP31_40_20261130.json",
+      "mapping": {
+        "stage": 3,
+        "category": 9,
+        "primarySkillId": 45,
+        "skillKey": "secondary-factor-quadratics",
+        "skillName": "Factoring quadratics",
+        "trackId": 10,
+        "trackCode": "grade-10",
+        "trackRevision": 95,
+        "existingPrimarySkillProblems": 5
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "حلّل \\(x^2+7x+12\\) إلى عوامل.",
+        "en": "Factor \\(x^2+7x+12\\).",
+        "id": 283,
+        "skill": 45,
+        "track": 10
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Nonmonic quadratic with mixed-sign factors extends positive monic templates.",
+      "verifiedPracticeIds": [
+        271,
+        283,
+        295,
+        307,
+        319
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g33",
+      "group": 33,
+      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP31_40_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 7,
+        "primarySkillId": 32,
+        "skillKey": "middle-percent-discounts",
+        "skillName": "Percentage discounts",
+        "trackId": 7,
+        "trackCode": "grade-7",
+        "trackRevision": 143,
+        "existingPrimarySkillProblems": 5
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "خصم متجر 20% من ثمن 120، ما قيمة الخصم؟",
+        "en": "A store discounts 20% from a price of 120. Find the discount amount.",
+        "id": 227,
+        "skill": 32,
+        "track": 7
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Recover original price from discount amount, inverse of five direct-discount tasks.",
+      "verifiedPracticeIds": [
+        215,
+        227,
+        239,
+        251,
+        263
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g34",
       "group": 34,
       "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
@@ -976,6 +1583,90 @@
       "holds": [
         "Allocation proposal only; no authorized mutation.",
         "Audit historical repair conflicts, references/progress and fingerprints before replacement or import."
+      ]
+    },
+    {
+      "draftKey": "diversity-g36",
+      "group": 36,
+      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP31_40_20261130.json",
+      "mapping": {
+        "stage": 3,
+        "category": 12,
+        "primarySkillId": 56,
+        "skillKey": "secondary-combinations",
+        "skillName": "Combinations and selections",
+        "trackId": 11,
+        "trackCode": "grade-11",
+        "trackRevision": 142,
+        "existingPrimarySkillProblems": 11
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "كم طريقة لاختيار طالبين من 6 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 6 students?",
+        "id": 302,
+        "skill": 56,
+        "track": 11
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Exclude one forbidden pair from six students; introductory constrained selection complements harder three-person #1737.",
+      "verifiedPracticeIds": [
+        278,
+        290,
+        302,
+        314,
+        326,
+        1737,
+        1845,
+        1865,
+        1921,
+        2352,
+        2529
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g37",
+      "group": 37,
+      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP31_40_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 6,
+        "primarySkillId": 28,
+        "skillKey": "middle-inverse-function-evaluation",
+        "skillName": "Finding inputs from function values",
+        "trackId": 9,
+        "trackCode": "grade-9",
+        "trackRevision": 82,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "لتكن \\(f(x)=4x+7\\)، إذا كانت \\(f(x)=27\\) فأوجد x.",
+        "en": "Given \\(f(x)=4x+7\\), solve f(x)=27.",
+        "id": 236,
+        "skill": 28,
+        "track": 9
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Negative slope and negative input extend positive-only inverse evaluation.",
+      "verifiedPracticeIds": [
+        212,
+        224,
+        236,
+        248,
+        260,
+        1735,
+        2731,
+        2751,
+        2783
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -1207,6 +1898,45 @@
       ]
     },
     {
+      "draftKey": "diversity-g43",
+      "group": 43,
+      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP41_50_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 13,
+        "primarySkillId": 59,
+        "skillKey": "university-gradient",
+        "skillName": "Gradient vectors",
+        "trackId": 21,
+        "trackCode": "university-level-2",
+        "trackRevision": 78,
+        "existingPrimarySkillProblems": 7
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (3،4)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (3,4).",
+        "id": 342,
+        "skill": 59,
+        "track": 21
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Mixed term and signed coordinates require both gradient components rather than repeated radial polynomial.",
+      "verifiedPracticeIds": [
+        65,
+        330,
+        342,
+        354,
+        366,
+        378,
+        1746
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g44",
       "group": 44,
       "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
@@ -1253,6 +1983,48 @@
       "holds": [
         "Allocation proposal only; no authorized mutation.",
         "Audit historical repair conflicts, references/progress and fingerprints before replacement or import."
+      ]
+    },
+    {
+      "draftKey": "diversity-g45",
+      "group": 45,
+      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP41_50_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 8,
+        "primarySkillId": 39,
+        "skillKey": "middle-polygon-angles",
+        "skillName": "Angles in polygons",
+        "trackId": 8,
+        "trackCode": "grade-8",
+        "trackRevision": 136,
+        "existingPrimarySkillProblems": 10
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 6؟",
+        "en": "Find the sum of interior angles of a polygon with 6 sides.",
+        "id": 230,
+        "skill": 39,
+        "track": 8
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Deduce equal unknown interior angles from total and given unequal angle; retain direct sum examples and complementary #2847.",
+      "verifiedPracticeIds": [
+        218,
+        230,
+        242,
+        254,
+        266,
+        1734,
+        2573,
+        2847,
+        2865,
+        2876
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -1457,6 +2229,129 @@
       ]
     },
     {
+      "draftKey": "diversity-g50",
+      "group": 50,
+      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP41_50_20261130.json",
+      "mapping": {
+        "stage": 4,
+        "category": 36,
+        "primarySkillId": 72,
+        "skillKey": "university-sequence-limits",
+        "skillName": "Limits of sequences",
+        "trackId": 20,
+        "trackCode": "university-level-1",
+        "trackRevision": 79,
+        "existingPrimarySkillProblems": 12
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{3})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{3})^n\\) as n tends to infinity.",
+        "id": 351,
+        "skill": 72,
+        "track": 20
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Select parameter for geometric convergence rather than evaluate fixed positive ratio; separate from rational-limit G05 and historical #654.",
+      "verifiedPracticeIds": [
+        52,
+        146,
+        338,
+        339,
+        350,
+        351,
+        362,
+        363,
+        374,
+        375,
+        386,
+        387
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item.",
+        "Historical semantic repair coordination"
+      ]
+    },
+    {
+      "draftKey": "diversity-g51",
+      "group": 51,
+      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP51_60_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 4,
+        "primarySkillId": 18,
+        "skillKey": "primary-median",
+        "skillName": "Median",
+        "trackId": 5,
+        "trackCode": "grade-5",
+        "trackRevision": 108,
+        "existingPrimarySkillProblems": 8
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "ما وسيط القيم المرتبة 9، 12، 13، 16، 20؟",
+        "en": "What is the median of ordered values 9, 12, 13, 16, 20?",
+        "id": 172,
+        "skill": 18,
+        "track": 5
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Unsorted even sample requires ordering and averaging central pair; retain odd sample practice.",
+      "verifiedPracticeIds": [
+        11,
+        160,
+        172,
+        184,
+        196,
+        208,
+        1898,
+        2673
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
+      "draftKey": "diversity-g52",
+      "group": 52,
+      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP51_60_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 34,
+        "primarySkillId": 40,
+        "skillKey": "middle-similar-triangles",
+        "skillName": "Similar triangles",
+        "trackId": 8,
+        "trackCode": "grade-8",
+        "trackRevision": 136,
+        "existingPrimarySkillProblems": 6
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 4 وحدات طول، ومعامل التكبير من A إلى B يساوي 3. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 4 units, and the length scale factor from A to B is 3. What is the corresponding side length in B?",
+        "id": 232,
+        "skill": 40,
+        "track": 8
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Recover original length under fractional scale instead of forward integer multiplication.",
+      "verifiedPracticeIds": [
+        220,
+        232,
+        244,
+        256,
+        268,
+        1830
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g53",
       "group": 53,
       "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
@@ -1610,6 +2505,47 @@
       "previousDecision": "REDESIGN_BEFORE_REPLACEMENT"
     },
     {
+      "draftKey": "diversity-g56",
+      "group": 56,
+      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP51_60_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 3,
+        "primarySkillId": 13,
+        "skillKey": "primary-rectangle-area",
+        "skillName": "Area of rectangles",
+        "trackId": 3,
+        "trackCode": "grade-3",
+        "trackRevision": 120,
+        "existingPrimarySkillProblems": 9
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "مستطيل طوله 8 سم وعرضه 5 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 8 cm by 5 cm. Find its area in square centimetres.",
+        "id": 101,
+        "skill": 13,
+        "track": 3
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Area after doubling one dimension adds scaling reasoning; intentionally retain other direct area examples.",
+      "verifiedPracticeIds": [
+        9,
+        71,
+        86,
+        101,
+        116,
+        131,
+        1824,
+        1920,
+        2622
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
+      ]
+    },
+    {
       "draftKey": "diversity-g57",
       "group": 57,
       "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
@@ -1655,6 +2591,49 @@
       "holds": [
         "Allocation proposal only; no authorized mutation.",
         "Audit historical repair conflicts, references/progress and fingerprints before replacement or import."
+      ]
+    },
+    {
+      "draftKey": "diversity-g58",
+      "group": 58,
+      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP51_60_20261130.json",
+      "mapping": {
+        "stage": 2,
+        "category": 7,
+        "primarySkillId": 33,
+        "skillKey": "middle-map-scale",
+        "skillName": "Map scales",
+        "trackId": 8,
+        "trackCode": "grade-8",
+        "trackRevision": 136,
+        "existingPrimarySkillProblems": 11
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "مقياس خريطة: 1 سم يمثل 4 كم. كم يمثل 5 سم؟",
+        "en": "Map scale: 1 cm represents 4 km. What distance is 5 cm?",
+        "id": 240,
+        "skill": 33,
+        "track": 8
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Reverse map-scale direction with noninteger map distance; complements ratio-format #2825.",
+      "verifiedPracticeIds": [
+        216,
+        228,
+        240,
+        252,
+        264,
+        1862,
+        1904,
+        2825,
+        2840,
+        2857,
+        2875
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item."
       ]
     },
     {
@@ -1842,6 +2821,59 @@
       ]
     },
     {
+      "draftKey": "diversity-g66",
+      "group": 66,
+      "sourceBlob": "e28cc83d68d3eb8301817985e57811d95d1f4760",
+      "sourceFile": "docs/bank-drafts/DIVERSITY_EDUCATIONAL_DRAFTS_GROUP61_68_20261130.json",
+      "mapping": {
+        "stage": 1,
+        "category": 3,
+        "primarySkillId": 16,
+        "skillKey": "primary-unit-conversions",
+        "skillName": "Length-unit conversions",
+        "trackId": 4,
+        "trackCode": "grade-4",
+        "trackRevision": 157,
+        "existingPrimarySkillProblems": 20
+      },
+      "decision": "REPLACEMENT_CANDIDATE",
+      "candidateLiveReplacement": {
+        "ar": "حوّل 3 متر إلى سنتيمترات.",
+        "en": "Convert 3 metres to centimetres.",
+        "id": 169,
+        "skill": 16,
+        "track": 4
+      },
+      "relatedPracticeLiveIds": [],
+      "rationale": "Mixed metres and centimetres conversion extends pure metre template; historical grammar repair may overlap and must be reconciled before approval.",
+      "verifiedPracticeIds": [
+        157,
+        169,
+        181,
+        193,
+        205,
+        2197,
+        2271,
+        2293,
+        2379,
+        2490,
+        2491,
+        3177,
+        3193,
+        3194,
+        3195,
+        3196,
+        3213,
+        3214,
+        3239,
+        3240
+      ],
+      "holds": [
+        "Candidate only. Audit historical repairs, student references/progress and full source fingerprint; never silently overwrite a solved item.",
+        "Historical Arabic grammar repair coordination"
+      ]
+    },
+    {
       "draftKey": "diversity-g68",
       "group": 68,
       "sourceBlob": "e28cc83d68d3eb8301817985e57811d95d1f4760",
@@ -1873,437 +2905,1500 @@
       ]
     }
   ],
-  "remaining": [
-    {
-      "draftKey": "diversity-g02",
-      "group": 2,
-      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
-      "mapping": {
-        "stage": 2,
-        "category": 5,
-        "primarySkillId": 22,
-        "skillKey": "middle-gcd",
-        "skillName": "Greatest common divisor",
-        "trackId": 7,
-        "trackCode": "grade-7",
-        "trackRevision": 143,
-        "existingPrimarySkillProblems": 10
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g04",
-      "group": 4,
-      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
-      "mapping": {
-        "stage": 2,
-        "category": 5,
-        "primarySkillId": 24,
-        "skillKey": "middle-lcm",
-        "skillName": "Least common multiple",
-        "trackId": 7,
-        "trackCode": "grade-7",
-        "trackRevision": 143,
-        "existingPrimarySkillProblems": 6
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g05",
-      "group": 5,
-      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
-      "mapping": {
-        "stage": 4,
-        "category": 36,
-        "primarySkillId": 72,
-        "skillKey": "university-sequence-limits",
-        "skillName": "Limits of sequences",
-        "trackId": 20,
-        "trackCode": "university-level-1",
-        "trackRevision": 79,
-        "existingPrimarySkillProblems": 12
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g09",
-      "group": 9,
-      "sourceBlob": "cff84bfc63159ea2b0f992e22dca04e2ff8bb57a",
-      "mapping": {
-        "stage": 4,
-        "category": 15,
-        "primarySkillId": 69,
-        "skillKey": "university-second-order-ivp",
-        "skillName": "Second-order initial-value problems",
-        "trackId": 21,
-        "trackCode": "university-level-2",
-        "trackRevision": 78,
-        "existingPrimarySkillProblems": 8
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g16",
-      "group": 16,
-      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
-      "mapping": {
-        "stage": 2,
-        "category": 7,
-        "primarySkillId": 31,
-        "skillKey": "middle-unit-rates",
-        "skillName": "Unit rates and proportional pricing",
-        "trackId": 7,
-        "trackCode": "grade-7",
-        "trackRevision": 143,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g17",
-      "group": 17,
-      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
-      "mapping": {
-        "stage": 1,
-        "category": 1,
-        "primarySkillId": 3,
-        "skillKey": "primary-multistep-arithmetic",
-        "skillName": "Multi-step arithmetic",
-        "trackId": 2,
-        "trackCode": "grade-2",
-        "trackRevision": 101,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g18",
-      "group": 18,
-      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
-      "mapping": {
-        "stage": 1,
-        "category": 33,
-        "primarySkillId": 5,
-        "skillKey": "primary-division",
-        "skillName": "Division",
-        "trackId": 3,
-        "trackCode": "grade-3",
-        "trackRevision": 120,
-        "existingPrimarySkillProblems": 7
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g19",
-      "group": 19,
-      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
-      "mapping": {
-        "stage": 3,
-        "category": 11,
-        "primarySkillId": 51,
-        "skillKey": "secondary-definite-integrals",
-        "skillName": "Definite integrals",
-        "trackId": 12,
-        "trackCode": "grade-12",
-        "trackRevision": 80,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g20",
-      "group": 20,
-      "sourceBlob": "193961ae84c93e7652669cb34f6d96e362f13748",
-      "mapping": {
-        "stage": 3,
-        "category": 11,
-        "primarySkillId": 50,
-        "skillKey": "secondary-indefinite-integrals",
-        "skillName": "Indefinite integrals",
-        "trackId": 12,
-        "trackCode": "grade-12",
-        "trackRevision": 80,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g21",
-      "group": 21,
-      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
-      "mapping": {
-        "stage": 1,
-        "category": 33,
-        "primarySkillId": 4,
-        "skillKey": "primary-multiplication",
-        "skillName": "Multiplication",
-        "trackId": 3,
-        "trackCode": "grade-3",
-        "trackRevision": 120,
-        "existingPrimarySkillProblems": 7
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g24",
-      "group": 24,
-      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
-      "mapping": {
-        "stage": 4,
-        "category": 14,
-        "primarySkillId": 65,
-        "skillKey": "university-vector-scaling",
-        "skillName": "Scalar multiplication of vectors",
-        "trackId": 20,
-        "trackCode": "university-level-1",
-        "trackRevision": 79,
-        "existingPrimarySkillProblems": 5
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g28",
-      "group": 28,
-      "sourceBlob": "3f0804eb4370974a3b2a7714059a71c12db73551",
-      "mapping": {
-        "stage": 3,
-        "category": 35,
-        "primarySkillId": 53,
-        "skillKey": "secondary-arithmetic-mean",
-        "skillName": "Arithmetic mean of data",
-        "trackId": 10,
-        "trackCode": "grade-10",
-        "trackRevision": 95,
-        "existingPrimarySkillProblems": 11
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g31",
-      "group": 31,
-      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
-      "mapping": {
-        "stage": 4,
-        "category": 15,
-        "primarySkillId": 66,
-        "skillKey": "university-exponential-ode",
-        "skillName": "Exponential first-order ODEs",
-        "trackId": 21,
-        "trackCode": "university-level-2",
-        "trackRevision": 78,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g32",
-      "group": 32,
-      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
-      "mapping": {
-        "stage": 3,
-        "category": 9,
-        "primarySkillId": 45,
-        "skillKey": "secondary-factor-quadratics",
-        "skillName": "Factoring quadratics",
-        "trackId": 10,
-        "trackCode": "grade-10",
-        "trackRevision": 95,
-        "existingPrimarySkillProblems": 5
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g33",
-      "group": 33,
-      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
-      "mapping": {
-        "stage": 2,
-        "category": 7,
-        "primarySkillId": 32,
-        "skillKey": "middle-percent-discounts",
-        "skillName": "Percentage discounts",
-        "trackId": 7,
-        "trackCode": "grade-7",
-        "trackRevision": 143,
-        "existingPrimarySkillProblems": 5
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g36",
-      "group": 36,
-      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
-      "mapping": {
-        "stage": 3,
-        "category": 12,
-        "primarySkillId": 56,
-        "skillKey": "secondary-combinations",
-        "skillName": "Combinations and selections",
-        "trackId": 11,
-        "trackCode": "grade-11",
-        "trackRevision": 142,
-        "existingPrimarySkillProblems": 11
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g37",
-      "group": 37,
-      "sourceBlob": "f9f8758585f295b3bd3f4c872711153a9dec7b19",
-      "mapping": {
-        "stage": 2,
-        "category": 6,
-        "primarySkillId": 28,
-        "skillKey": "middle-inverse-function-evaluation",
-        "skillName": "Finding inputs from function values",
-        "trackId": 9,
-        "trackCode": "grade-9",
-        "trackRevision": 82,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g43",
-      "group": 43,
-      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
-      "mapping": {
-        "stage": 4,
-        "category": 13,
-        "primarySkillId": 59,
-        "skillKey": "university-gradient",
-        "skillName": "Gradient vectors",
-        "trackId": 21,
-        "trackCode": "university-level-2",
-        "trackRevision": 78,
-        "existingPrimarySkillProblems": 7
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g45",
-      "group": 45,
-      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
-      "mapping": {
-        "stage": 2,
-        "category": 8,
-        "primarySkillId": 39,
-        "skillKey": "middle-polygon-angles",
-        "skillName": "Angles in polygons",
-        "trackId": 8,
-        "trackCode": "grade-8",
-        "trackRevision": 136,
-        "existingPrimarySkillProblems": 10
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g50",
-      "group": 50,
-      "sourceBlob": "988938baf20250b14c85df69a52d215d54780e40",
-      "mapping": {
-        "stage": 4,
-        "category": 36,
-        "primarySkillId": 72,
-        "skillKey": "university-sequence-limits",
-        "skillName": "Limits of sequences",
-        "trackId": 20,
-        "trackCode": "university-level-1",
-        "trackRevision": 79,
-        "existingPrimarySkillProblems": 12
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g51",
-      "group": 51,
-      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
-      "mapping": {
-        "stage": 1,
-        "category": 4,
-        "primarySkillId": 18,
-        "skillKey": "primary-median",
-        "skillName": "Median",
-        "trackId": 5,
-        "trackCode": "grade-5",
-        "trackRevision": 108,
-        "existingPrimarySkillProblems": 8
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g52",
-      "group": 52,
-      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
-      "mapping": {
-        "stage": 2,
-        "category": 34,
-        "primarySkillId": 40,
-        "skillKey": "middle-similar-triangles",
-        "skillName": "Similar triangles",
-        "trackId": 8,
-        "trackCode": "grade-8",
-        "trackRevision": 136,
-        "existingPrimarySkillProblems": 6
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g56",
-      "group": 56,
-      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
-      "mapping": {
-        "stage": 1,
-        "category": 3,
-        "primarySkillId": 13,
-        "skillKey": "primary-rectangle-area",
-        "skillName": "Area of rectangles",
-        "trackId": 3,
-        "trackCode": "grade-3",
-        "trackRevision": 120,
-        "existingPrimarySkillProblems": 9
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g58",
-      "group": 58,
-      "sourceBlob": "7d5955199ebbb506b56de2be37348c4a86ace0dd",
-      "mapping": {
-        "stage": 2,
-        "category": 7,
-        "primarySkillId": 33,
-        "skillKey": "middle-map-scale",
-        "skillName": "Map scales",
-        "trackId": 8,
-        "trackCode": "grade-8",
-        "trackRevision": 136,
-        "existingPrimarySkillProblems": 11
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    },
-    {
-      "draftKey": "diversity-g66",
-      "group": 66,
-      "sourceBlob": "e28cc83d68d3eb8301817985e57811d95d1f4760",
-      "mapping": {
-        "stage": 1,
-        "category": 3,
-        "primarySkillId": 16,
-        "skillKey": "primary-unit-conversions",
-        "skillName": "Length-unit conversions",
-        "trackId": 4,
-        "trackCode": "grade-4",
-        "trackRevision": 157,
-        "existingPrimarySkillProblems": 20
-      },
-      "status": "ALLOCATION_NOT_YET_INDIVIDUALLY_REVIEWED"
-    }
-  ],
+  "remaining": [],
   "holds": [
-    "All decisions provisional; no production mutations. 25 other diversity drafts still require individual allocation review.",
-    "28 distinct replacement IDs must be audited against historical repairs and student progress/references. Never silently replace a solved question.",
-    "Reserve additions excluded from 254 gap-fill additions; no change to live counts.",
-    "Visual, import contract and rollback checks pending."
-  ]
+    "All allocation decisions are provisional; no production mutations.",
+    "53 distinct replacement IDs require historical repair conflict and student progress/reference audit, full source fingerprints and explicit owner approval.",
+    "12 reserve drafts excluded from the 254 gap-fill additions; no change to live counts.",
+    "Actual rendering, import contract and rollback checks pending."
+  ],
+  "finalBatchEvidence": {
+    "mappingBlob": "cd39b820071806a9dc12da299ff3ec5016d8778d",
+    "examples": [
+      {
+        "ar": "احسب (17+9)-4.",
+        "en": "Calculate (17+9)-4.",
+        "id": 69,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "احسب (21+12)-5.",
+        "en": "Calculate (21+12)-5.",
+        "id": 84,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "احسب (25+15)-6.",
+        "en": "Calculate (25+15)-6.",
+        "id": 99,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "احسب (29+18)-7.",
+        "en": "Calculate (29+18)-7.",
+        "id": 114,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "احسب (33+21)-8.",
+        "en": "Calculate (33+21)-8.",
+        "id": 129,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "مع هدى 28 ملصقاً ومع سلمى 34. حصلت هدى على 9 ملصقات وأعطت سلمى 4 ملصقات لطفل ثالث. بكم يزيد عدد ملصقات هدى الآن على ملصقات سلمى؟",
+        "en": "Huda has 28 stickers and Salma has 34. Huda receives 9 stickers and Salma gives 4 stickers to a third child. How many more stickers does Huda now have than Salma?",
+        "id": 1758,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "على رفّين معاً 19 كتاباً. أُخذت ثلاثة كتب من الرف العلوي، ثم أُضيفت خمسة كتب من خارج الرفّين إلى الرف السفلي. إذا بقي على الرف العلوي 7 كتب، فكم كتاباً صار على الرف السفلي؟",
+        "en": "Two shelves hold 19 books in all. Three books are removed from the upper shelf, and five books from elsewhere are added to the lower shelf. If seven books stay on the upper shelf, how many are now on the lower shelf?",
+        "id": 1918,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "في صندوق 47 مكعباً. أضاف طفل إليه 16 مكعباً ثم أخرج 16 مكعباً منه. كم مكعباً في الصندوق الآن؟",
+        "en": "A box holds 47 cubes. A child adds 16 cubes to it and then removes 16 cubes. How many cubes are in the box now?",
+        "id": 2018,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "صندوق فيه 18 كرة وآخر فيه 12 كرة. نُقلت 4 كرات من الأول إلى الثاني، ثم أُزيلت 3 كرات من الثاني. كم كرة بقيت في الصندوقين معاً؟",
+        "en": "One box has 18 balls and another has 12. Four balls move from the first to the second, then three balls are removed from the second. How many remain in both boxes altogether?",
+        "id": 2619,
+        "skill": 3,
+        "track": 2
+      },
+      {
+        "ar": "ما القاسم المشترك الأكبر (GCD) للعددين $24$ و $36$؟",
+        "en": "What is the greatest common divisor (GCD) of $24$ and $36$?",
+        "id": 13,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "ما القاسم المشترك الأكبر للعددين 48 و60؟",
+        "en": "What is the greatest common divisor of 48 and 60?",
+        "id": 57,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد القاسم المشترك الأكبر لـ6 و10.",
+        "en": "Find gcd(6,10).",
+        "id": 209,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد القاسم المشترك الأكبر لـ9 و15.",
+        "en": "Find gcd(9,15).",
+        "id": 221,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد القاسم المشترك الأكبر لـ12 و20.",
+        "en": "Find gcd(12,20).",
+        "id": 233,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد القاسم المشترك الأكبر لـ15 و25.",
+        "en": "Find gcd(15,25).",
+        "id": 245,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد القاسم المشترك الأكبر لـ18 و30.",
+        "en": "Find gcd(18,30).",
+        "id": 257,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "مستطيل أبعاده 84 سم و60 سم سيُغطى ببلاطات مربعة متطابقة، في صفوف وأعمدة موازية للأضلاع، من غير قص أو فراغات. ما أكبر طول ممكن لضلع البلاطة بالسنتيمتر؟",
+        "en": "An 84 cm by 60 cm rectangle is to be tiled by identical squares in rows and columns parallel to its sides, without gaps or cutting. What is the largest possible tile side in centimetres?",
+        "id": 1733,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "لعجلة 18 موضعاً مرقّماً من 0 إلى 17. يبدأ المؤشّر عند 0، وفي كل نقلة يتقدّم ستة مواضع في الاتجاه نفسه. كم موضعاً مختلفاً يزوره، بما في ذلك البداية، قبل أن يعيد زيارة موضع سبق أن زاره؟",
+        "en": "A wheel has 18 positions numbered 0 through 17. A pointer starts at 0 and advances six positions in the same direction each turn. How many distinct positions, including the start, does it visit before its first repeat?",
+        "id": 1903,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "نسبة عددَي كتابين في مجموعتين هي 84:126. ما أبسط صورة للنسبة؟",
+        "en": "The numbers of books in two groups are in the ratio 84:126. What is the ratio in simplest form?",
+        "id": 2626,
+        "skill": 22,
+        "track": 7
+      },
+      {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 8 و10.",
+        "en": "Find the least common multiple of 8 and 10.",
+        "id": 211,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 12 و15.",
+        "en": "Find the least common multiple of 12 and 15.",
+        "id": 223,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 16 و20.",
+        "en": "Find the least common multiple of 16 and 20.",
+        "id": 235,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 20 و25.",
+        "en": "Find the least common multiple of 20 and 25.",
+        "id": 247,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "أوجد المضاعف المشترك الأصغر للعددين 24 و30.",
+        "en": "Find the least common multiple of 24 and 30.",
+        "id": 259,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "يصدر المنبّه الأول إشارة بعد 4 ثوانٍ من البدء ثم كل 6 ثوانٍ. يصدر الثاني إشارة بعد ثانيتين من البدء ثم كل 4 ثوانٍ. عند أي ثانية يتزامنان لأول مرة؟",
+        "en": "One alarm first beeps 4 seconds after startup and then every 6 seconds. Another first beeps at 2 seconds and then every 4 seconds. At which second do they first beep together?",
+        "id": 1828,
+        "skill": 24,
+        "track": 7
+      },
+      {
+        "ar": "إذا قطع قطار مسافة $240$ كم في $3$ ساعات، فما سرعته المتوسطة؟",
+        "en": "If a train travels $240$ km in $3$ hours, what is its average speed?",
+        "id": 17,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "ثمن أربعة أقلام 12، فكم ثمن سبعة أقلام بالسعر نفسه؟",
+        "en": "Four identical pens cost 12 units. How much do seven cost at the same rate?",
+        "id": 59,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا كان ثمن 3 دفاتر 12، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 12, how much do five cost at the same price per notebook?",
+        "id": 75,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا كان ثمن 3 دفاتر 15، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 15, how much do five cost at the same price per notebook?",
+        "id": 90,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا كان ثمن 3 دفاتر 18، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 18, how much do five cost at the same price per notebook?",
+        "id": 105,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا كان ثمن 3 دفاتر 21، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 21, how much do five cost at the same price per notebook?",
+        "id": 120,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا كان ثمن 3 دفاتر 24، فما ثمن 5 دفاتر بالسعر نفسه؟",
+        "en": "If three notebooks cost 24, how much do five cost at the same price per notebook?",
+        "id": 135,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "قطع درّاج 12 كم بسرعة 12 كم/ساعة ثم 12 كم أخرى بسرعة 6 كم/ساعة دون توقف. ما سرعته المتوسطة للرحلة؟",
+        "en": "A cyclist rides 12 km at 12 km/h and then another 12 km at 6 km/h without stopping. What is the average speed for the trip?",
+        "id": 1740,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "عبّأت آلتان 84 صندوقاً. عملت الأولى وحدها مدة 6 دقائق ثم عملت الثانية وحدها مدة 6 دقائق. تعبّئ الأولى 5 صناديق في الدقيقة. كم صندوقاً تعبّئ الثانية في الدقيقة؟",
+        "en": "Two machines pack 84 boxes altogether. The first works alone for 6 minutes, then the second works alone for 6 minutes. The first packs 5 boxes per minute. How many boxes per minute does the second pack?",
+        "id": 1943,
+        "skill": 31,
+        "track": 7
+      },
+      {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=2\\) و\\(y(0)=3\\)، أوجد \\(y(3)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=2\\), \\(y(0)=3\\), find \\(y(3)\\).",
+        "id": 336,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=3\\) و\\(y(0)=4\\)، أوجد \\(y(4)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=3\\), \\(y(0)=4\\), find \\(y(4)\\).",
+        "id": 348,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=4\\) و\\(y(0)=5\\)، أوجد \\(y(5)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=4\\), \\(y(0)=5\\), find \\(y(5)\\).",
+        "id": 360,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=5\\) و\\(y(0)=6\\)، أوجد \\(y(6)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=5\\), \\(y(0)=6\\), find \\(y(6)\\).",
+        "id": 372,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "إذا \\(y''=0\\) و\\(y'(0)=6\\) و\\(y(0)=7\\)، أوجد \\(y(7)\\).",
+        "en": "Given \\(y''=0\\), \\(y'(0)=6\\), \\(y(0)=7\\), find \\(y(7)\\).",
+        "id": 384,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "حل y''+y=0 مع y(0)=0 وy'(0)=2. ما قيمة y(π/2)؟",
+        "en": "Solve y''+y=0 with y(0)=0 and y'(0)=2. What is y(π/2)?",
+        "id": 865,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "موضع جسم $x(t)$ بالأمتار يحقق $x''+4x'+3x=10$. عند $t=0$ ثانية، $x(0)=2$ و$x'(0)=-1$. ما تسارعه الابتدائي بالمتر لكل ثانية مربعة؟",
+        "en": "A position $x(t)$ in metres satisfies $x''+4x'+3x=10$. At $t=0$ seconds, $x(0)=2$ and $x'(0)=-1$. What is the initial acceleration in metres per second squared?",
+        "id": 1770,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "يحقق الإزاحة y(t) بالسنتيمتر المعادلة y″ + 4y = 0 حيث الزمن بالثواني. إذا كانت y(0) = 3 وy′(0) = −8، فما معامل sin(2t) في الحل؟",
+        "en": "Displacement y(t) in cm satisfies y″ + 4y = 0 with time in seconds. Given y(0) = 3 and y′(0) = −8, what is the coefficient of sin(2t) in the solution?",
+        "id": 1781,
+        "skill": 69,
+        "track": 21
+      },
+      {
+        "ar": "ما نهاية المتتالية 1/n عندما n تؤول إلى ما لا نهاية؟",
+        "en": "What is the limit of the sequence 1/n as n tends to infinity?",
+        "id": 52,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية المتتالية \\(a_n=\\frac{3}{n}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find the limit of \\(a_n=\\frac{3}{n}\\) as \\(n\\to\\infty\\).",
+        "id": 146,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية \\(a_n=\\frac{2}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{2}{n+1}\\) as n tends to infinity.",
+        "id": 338,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{2})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{2})^n\\) as n tends to infinity.",
+        "id": 339,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية \\(a_n=\\frac{3}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{3}{n+1}\\) as n tends to infinity.",
+        "id": 350,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{3})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{3})^n\\) as n tends to infinity.",
+        "id": 351,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية \\(a_n=\\frac{4}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{4}{n+1}\\) as n tends to infinity.",
+        "id": 362,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{4})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{4})^n\\) as n tends to infinity.",
+        "id": 363,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية \\(a_n=\\frac{5}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{5}{n+1}\\) as n tends to infinity.",
+        "id": 374,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{5})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{5})^n\\) as n tends to infinity.",
+        "id": 375,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "أوجد نهاية \\(a_n=\\frac{6}{n+1}\\) عندما \\(n\\to\\infty\\).",
+        "en": "Find limit of \\(a_n=\\frac{6}{n+1}\\) as n tends to infinity.",
+        "id": 386,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما نهاية \\(a_n=(\\frac{1}{6})^n\\) عندما \\(n\\to\\infty\\)؟",
+        "en": "Find the limit of \\(a_n=(\\frac{1}{6})^n\\) as n tends to infinity.",
+        "id": 387,
+        "skill": 72,
+        "track": 20
+      },
+      {
+        "ar": "ما ناتج ضرب $7 \\times 8$؟",
+        "en": "What is the result of $7 \\times 8$?",
+        "id": 5,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "كم يساوي 9 × 6؟",
+        "en": "What is 9 multiplied by 6?",
+        "id": 53,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "احسب $12\\times 4$.",
+        "en": "Compute $12\\times 4$.",
+        "id": 149,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "احسب $15\\times 5$.",
+        "en": "Compute $15\\times 5$.",
+        "id": 161,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "احسب $18\\times 6$.",
+        "en": "Compute $18\\times 6$.",
+        "id": 173,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "نعلم أن $8\\times7=56$. ما حاصل $8\\times9$ باستعمال النتيجة المعطاة؟",
+        "en": "Given $8\\times7=56$, find $8\\times9$ using that result.",
+        "id": 2720,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "أي حاصل ضرب يساوي $6\\times8$ ويستخدم العدد 4 عاملاً؟",
+        "en": "Which product equals $6\\times8$ and uses four as a factor?",
+        "id": 2758,
+        "skill": 4,
+        "track": 3
+      },
+      {
+        "ar": "احسب $36\\div 3$.",
+        "en": "Calculate $36\\div 3$.",
+        "id": 150,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "احسب $56\\div 4$.",
+        "en": "Calculate $56\\div 4$.",
+        "id": 162,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "احسب $80\\div 5$.",
+        "en": "Calculate $80\\div 5$.",
+        "id": 174,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "توزّع هناء 26 بطاقة، واحدة تلو الأخرى، على أربعة أطباق مرقّمة. تبدأ بالطبق 1 ثم 2 ثم 3 ثم 4 وتعود إلى 1، وتكرّر ذلك حتى تنتهي البطاقات. ما رقم الطبق الذي يستقبل البطاقة الأخيرة؟",
+        "en": "Hana deals 26 cards one at a time into four numbered trays. She visits trays 1, 2, 3 and 4 in order, returns to 1, and repeats until the cards run out. Which tray number receives the last card?",
+        "id": 1880,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "أي كتابة تمثل قسمة 29 على 4 مع خارج قسمة صحيح وباقٍ غير سالب وأصغر من 4؟",
+        "en": "Which expression represents division of 29 by 4 with an integer quotient and a nonnegative remainder less than four?",
+        "id": 2719,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "وُزعت جميع الأقلام بالتساوي على سبعة أطفال، فأخذ كل طفل 6 أقلام. كم قلماً كان لدينا قبل التوزيع؟",
+        "en": "All pencils are shared equally among seven children, each receiving six pencils. How many pencils were there before sharing?",
+        "id": 2737,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "لدينا 34 ملصقاً. نريد تقسيمها إلى مجموعات من 6 ملصقات دون باقٍ. ما أقل عدد من الملصقات يجب إضافته؟",
+        "en": "There are 34 stickers. They must be divided into groups of six with none left over. What is the fewest stickers to add?",
+        "id": 2757,
+        "skill": 5,
+        "track": 3
+      },
+      {
+        "ar": "أوجد التكامل $\\int (2x + 3) \\, dx$.",
+        "en": "Find the integral $\\int (2x + 3) \\, dx$.",
+        "id": 25,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "أوجد التكامل غير المحدد للدالة $6x^2$ بالنسبة إلى $x$.",
+        "en": "Find the indefinite integral of $6x^2$ with respect to $x$.",
+        "id": 63,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int 4x^{1}\\,dx\\).",
+        "en": "Compute \\(\\int 4x^{1}\\,dx\\).",
+        "id": 276,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int 9x^{2}\\,dx\\).",
+        "en": "Compute \\(\\int 9x^{2}\\,dx\\).",
+        "id": 288,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int 16x^{3}\\,dx\\).",
+        "en": "Compute \\(\\int 16x^{3}\\,dx\\).",
+        "id": 300,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int 25x^{4}\\,dx\\).",
+        "en": "Compute \\(\\int 25x^{4}\\,dx\\).",
+        "id": 312,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int 36x^{5}\\,dx\\).",
+        "en": "Compute \\(\\int 36x^{5}\\,dx\\).",
+        "id": 324,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب التكامل غير المحدد ∫(6x²−4x)dx.",
+        "en": "Compute the indefinite integral ∫(6x²−4x) dx.",
+        "id": 861,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "إذا كان $F'(x)=6x-4$ و$F(2)=7$، فما قيمة ثابت التكامل C في $F(x)=3x^2-4x+C$؟",
+        "en": "If $F'(x)=6x-4$ and $F(2)=7$, what is the integration constant C in $F(x)=3x^2-4x+C$?",
+        "id": 2631,
+        "skill": 50,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int_0^{3} 4t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{3} 4t\\,dt\\).",
+        "id": 277,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int_0^{4} 6t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{4} 6t\\,dt\\).",
+        "id": 289,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int_0^{5} 8t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{5} 8t\\,dt\\).",
+        "id": 301,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int_0^{6} 10t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{6} 10t\\,dt\\).",
+        "id": 313,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "احسب \\(\\int_0^{7} 12t\\,dt\\).",
+        "en": "Evaluate \\(\\int_0^{7} 12t\\,dt\\).",
+        "id": 325,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "ما قيمة التكامل المحدد من 0 إلى 2 للدالة 3x²+1؟",
+        "en": "Evaluate the definite integral of 3x²+1 from x=0 to x=2.",
+        "id": 862,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "على فترة معينة، تبلغ المساحة الهندسية بين منحنى دالة مستمرة ومحور x فوق المحور 13 وحدة مربعة. التكامل المحدد للدالة على الفترة كلها يساوي 5. ما المساحة الهندسية للجزء تحت المحور؟",
+        "en": "On an interval the geometric area between a continuous function's graph and the x-axis above the axis is 13 square units. Its definite integral over the whole interval equals 5. What is the geometric area below the axis?",
+        "id": 1738,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "يمثل $r(t)$ المعدل الصافي لتغيّر مخزون خزان باللتر في الساعة. إذا كانت $\\int_0^6 r(t)\\,dt=11$ و$\\int_2^0 r(t)\\,dt=-4$ و$\\int_6^5 r(t)\\,dt=3$، فما صافي تغيّر المخزون من الساعة 2 إلى الساعة 5؟",
+        "en": "The function $r(t)$ is the net rate of change of tank inventory in litres per hour. If $\\int_0^6 r(t)\\,dt=11$, $\\int_2^0 r(t)\\,dt=-4$, and $\\int_6^5 r(t)\\,dt=3$, what is the net inventory change from hour 2 to hour 5?",
+        "id": 1848,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "معدل التدفق $q(t)$ باللتر في الساعة دوريّ بفترة 3 ساعات. يمرّ 8 لترات في الساعات الثلاث الأولى ولتران في الساعة الأولى. كم لتراً يمرّ من الزمن $t=3$ إلى $t=10$ ساعات؟",
+        "en": "A flow rate $q(t)$ in litres per hour is periodic with period 3 hours. Eight litres pass during the first three hours and two litres during the first hour. How many litres pass from $t=3$ to $t=10$ hours?",
+        "id": 1924,
+        "skill": 51,
+        "track": 12
+      },
+      {
+        "ar": "أوجد الوسط الحسابي للأعداد: $5, 8, 12, 15, 20$.",
+        "en": "Find the arithmetic mean of the numbers: $5, 8, 12, 15, 20$.",
+        "id": 27,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تكررت القيمة 2 عدد 3 مرات والقيمة 8 عدد 3 مرات، أوجد المتوسط.",
+        "en": "Value 2 appears 3 times and 8 appears 3 times. Find the mean.",
+        "id": 280,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تكررت القيمة 3 عدد 4 مرات والقيمة 9 عدد 4 مرات، أوجد المتوسط.",
+        "en": "Value 3 appears 4 times and 9 appears 4 times. Find the mean.",
+        "id": 292,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تكررت القيمة 4 عدد 5 مرات والقيمة 10 عدد 5 مرات، أوجد المتوسط.",
+        "en": "Value 4 appears 5 times and 10 appears 5 times. Find the mean.",
+        "id": 304,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تكررت القيمة 5 عدد 6 مرات والقيمة 11 عدد 6 مرات، أوجد المتوسط.",
+        "en": "Value 5 appears 6 times and 11 appears 6 times. Find the mean.",
+        "id": 316,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تكررت القيمة 6 عدد 7 مرات والقيمة 12 عدد 7 مرات، أوجد المتوسط.",
+        "en": "Value 6 appears 7 times and 12 appears 7 times. Find the mean.",
+        "id": 328,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "متوسط نتائج ستة اختبارات ١٢ نقطة. حُذفت نتيجتان متوسطهما ٨ نقاط، وأُضيفت نتيجة اختبار واحد. إذا بقي متوسط النتائج الخمس ١٢، فما النتيجة المضافة؟",
+        "en": "The mean of six quiz scores is 12 points. Two scores with mean 8 are removed and one score is added. If the mean of the resulting five scores is still 12, what score was added?",
+        "id": 1956,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "متوسط 10 قراءات يساوي 18. اكتُشف أن قراءة سجلت أكبر من قيمتها الصحيحة بمقدار 7، وأخرى سجلت أصغر من قيمتها الصحيحة بمقدار 3. ما المتوسط الصحيح؟",
+        "en": "Ten readings have mean 18. One was recorded 7 above its true value, and another 3 below its true value. What is the corrected mean?",
+        "id": 2350,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "أربع قيم متوسطها الحسابي 15. انحرافات ثلاث قيم عن المتوسط هي −4 و2 و5. ما انحراف القيمة الرابعة عن المتوسط؟",
+        "en": "Four observations have arithmetic mean 15. Three signed deviations from the mean are −4, 2 and 5. What is the fourth deviation?",
+        "id": 2403,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "تظهر القيمة 4 ثلاث مرات، وتظهر القيمة 10 عدداً مجهولاً n من المرات. إذا كان المتوسط الحسابي 8، فما n؟",
+        "en": "The value 4 occurs three times and the value 10 occurs an unknown number n of times. If the arithmetic mean is 8, find n.",
+        "id": 2444,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "متوسط 12 قراءة هو 14. متوسط أول 8 قراءات هو 11. ما متوسط القراءات الأربع الباقية؟",
+        "en": "Twelve readings have mean 14. The first eight have mean 11. Find the mean of the remaining four.",
+        "id": 2576,
+        "skill": 53,
+        "track": 10
+      },
+      {
+        "ar": "اضرب المتجه (3،4) بالعدد 2.",
+        "en": "Multiply vector (3,4) by scalar 2.",
+        "id": 333,
+        "skill": 65,
+        "track": 20
+      },
+      {
+        "ar": "اضرب المتجه (4،5) بالعدد 3.",
+        "en": "Multiply vector (4,5) by scalar 3.",
+        "id": 345,
+        "skill": 65,
+        "track": 20
+      },
+      {
+        "ar": "اضرب المتجه (5،6) بالعدد 4.",
+        "en": "Multiply vector (5,6) by scalar 4.",
+        "id": 357,
+        "skill": 65,
+        "track": 20
+      },
+      {
+        "ar": "اضرب المتجه (6،7) بالعدد 5.",
+        "en": "Multiply vector (6,7) by scalar 5.",
+        "id": 369,
+        "skill": 65,
+        "track": 20
+      },
+      {
+        "ar": "اضرب المتجه (7،8) بالعدد 6.",
+        "en": "Multiply vector (7,8) by scalar 6.",
+        "id": 381,
+        "skill": 65,
+        "track": 20
+      },
+      {
+        "ar": "لتكن \\(f(x)=2x+5\\)، إذا كانت \\(f(x)=11\\) فأوجد x.",
+        "en": "Given \\(f(x)=2x+5\\), solve f(x)=11.",
+        "id": 212,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لتكن \\(f(x)=3x+6\\)، إذا كانت \\(f(x)=18\\) فأوجد x.",
+        "en": "Given \\(f(x)=3x+6\\), solve f(x)=18.",
+        "id": 224,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لتكن \\(f(x)=4x+7\\)، إذا كانت \\(f(x)=27\\) فأوجد x.",
+        "en": "Given \\(f(x)=4x+7\\), solve f(x)=27.",
+        "id": 236,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لتكن \\(f(x)=5x+8\\)، إذا كانت \\(f(x)=38\\) فأوجد x.",
+        "en": "Given \\(f(x)=5x+8\\), solve f(x)=38.",
+        "id": 248,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لتكن \\(f(x)=6x+9\\)، إذا كانت \\(f(x)=51\\) فأوجد x.",
+        "en": "Given \\(f(x)=6x+9\\), solve f(x)=51.",
+        "id": 260,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "يضاعف جهاز القياس قراءة الإدخال ثم يضيف 3. يمرّر الفني القراءة الناتجة عبر الجهاز نفسه مرة ثانية فيحصل على 49. ما قراءة الإدخال الأولى؟",
+        "en": "A device doubles its input and then adds 3. A technician feeds its output through the same device a second time and obtains 49. What was the original input?",
+        "id": 1735,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "إذا كانت $f(x)=x^2-7$، فأي مجموعة تضم جميع المدخلات الحقيقية التي تحقق $f(x)=18$؟",
+        "en": "If $f(x)=x^2-7$, which set contains all real inputs satisfying $f(x)=18$?",
+        "id": 2731,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لدينا $f(x)=4x-9$. إذا كان $f(a)=7$ و$f(b)=27$، فما قيمة $b-a$؟",
+        "en": "Let $f(x)=4x-9$. If $f(a)=7$ and $f(b)=27$, find $b-a$.",
+        "id": 2751,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "لدالة $f(x)=x^2+4$، أي قيمة من الخيارات لا يمكن أن تكون ناتجاً لأي مدخل حقيقي؟",
+        "en": "For $f(x)=x^2+4$, which listed value cannot be an output for any real input?",
+        "id": 2783,
+        "skill": 28,
+        "track": 9
+      },
+      {
+        "ar": "خصم متجر 10% من ثمن 100، ما قيمة الخصم؟",
+        "en": "A store discounts 10% from a price of 100. Find the discount amount.",
+        "id": 215,
+        "skill": 32,
+        "track": 7
+      },
+      {
+        "ar": "خصم متجر 20% من ثمن 120، ما قيمة الخصم؟",
+        "en": "A store discounts 20% from a price of 120. Find the discount amount.",
+        "id": 227,
+        "skill": 32,
+        "track": 7
+      },
+      {
+        "ar": "خصم متجر 25% من ثمن 140، ما قيمة الخصم؟",
+        "en": "A store discounts 25% from a price of 140. Find the discount amount.",
+        "id": 239,
+        "skill": 32,
+        "track": 7
+      },
+      {
+        "ar": "خصم متجر 40% من ثمن 160، ما قيمة الخصم؟",
+        "en": "A store discounts 40% from a price of 160. Find the discount amount.",
+        "id": 251,
+        "skill": 32,
+        "track": 7
+      },
+      {
+        "ar": "خصم متجر 50% من ثمن 180، ما قيمة الخصم؟",
+        "en": "A store discounts 50% from a price of 180. Find the discount amount.",
+        "id": 263,
+        "skill": 32,
+        "track": 7
+      },
+      {
+        "ar": "حلّل \\(x^2+5x+6\\) إلى عوامل.",
+        "en": "Factor \\(x^2+5x+6\\).",
+        "id": 271,
+        "skill": 45,
+        "track": 10
+      },
+      {
+        "ar": "حلّل \\(x^2+7x+12\\) إلى عوامل.",
+        "en": "Factor \\(x^2+7x+12\\).",
+        "id": 283,
+        "skill": 45,
+        "track": 10
+      },
+      {
+        "ar": "حلّل \\(x^2+9x+20\\) إلى عوامل.",
+        "en": "Factor \\(x^2+9x+20\\).",
+        "id": 295,
+        "skill": 45,
+        "track": 10
+      },
+      {
+        "ar": "حلّل \\(x^2+11x+30\\) إلى عوامل.",
+        "en": "Factor \\(x^2+11x+30\\).",
+        "id": 307,
+        "skill": 45,
+        "track": 10
+      },
+      {
+        "ar": "حلّل \\(x^2+13x+42\\) إلى عوامل.",
+        "en": "Factor \\(x^2+13x+42\\).",
+        "id": 319,
+        "skill": 45,
+        "track": 10
+      },
+      {
+        "ar": "كم طريقة لاختيار طالبين من 4 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 4 students?",
+        "id": 278,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "كم طريقة لاختيار طالبين من 5 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 5 students?",
+        "id": 290,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "كم طريقة لاختيار طالبين من 6 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 6 students?",
+        "id": 302,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "كم طريقة لاختيار طالبين من 7 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 7 students?",
+        "id": 314,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "كم طريقة لاختيار طالبين من 8 طلاب دون ترتيب؟",
+        "en": "How many unordered pairs can be selected from 8 students?",
+        "id": 326,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "نختار لجنة من ثلاثة أشخاص من بين سبعة، من دون مناصب مميزة. لا يجوز أن يجتمع شخصان محددان في اللجنة. كم لجنة ممكنة؟",
+        "en": "A committee of three is chosen from seven people, with no distinct roles. Two particular people cannot serve together. How many committees are possible?",
+        "id": 1737,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "لدى متجر 4 علب نعناع و3 علب ليمون وعلبتا توت. العلب مميزة بأرقامها، ونختار علبتين دون ترتيب. كم زوجاً يضم نكهتين مختلفتين؟",
+        "en": "A shop has four mint tins, three lemon tins and two berry tins. Tins are individually numbered, and a selection of two is unordered. How many pairs contain different flavours?",
+        "id": 1845,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "يختار النادي فريقاً من ثلاثة أشخاص من ثلاث مجموعات منفصلة، في كل مجموعة شخصان. ترتيب أعضاء الفريق غير مهم. كم فريقاً يضم شخصين على الأقل من المجموعة نفسها؟",
+        "en": "A club chooses a team of three from three disjoint groups of two people each. Team order does not matter. How many teams include at least two people from the same group?",
+        "id": 1865,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "في صف مستقيم سبعة مواضع مرقّمة من 1 إلى 7. نختار ثلاثة مواضع للوحات متطابقة بحيث لا يتجاور موضعان مختاران. كم مجموعة مواضع تحقق الشرط؟",
+        "en": "Seven spaces numbered 1 through 7 form a straight row. Three spaces are chosen for identical panels, with no two chosen spaces adjacent. How many sets of spaces are possible?",
+        "id": 1921,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "تضم مجموعة 5 معلمين و4 طلاب متميزين. كم لجنة غير مرتبة من أربعة أشخاص تتكون من معلمين اثنين وطالبين اثنين؟",
+        "en": "A group has 5 distinct teachers and 4 distinct students. How many unordered four-person committees contain exactly two teachers and two students?",
+        "id": 2352,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "من 9 أشخاص مختلفين نختار لجنة من 7 دون ترتيب. كم لجنة ممكنة؟",
+        "en": "From nine distinct people, choose an unordered committee of seven. How many committees are possible?",
+        "id": 2529,
+        "skill": 56,
+        "track": 11
+      },
+      {
+        "ar": "إذا كانت $f(x,y)=x^2+y^2$، فما متجه التدرج عند النقطة $(1,2)$؟",
+        "en": "For $f(x,y)=x^2+y^2$, what is its gradient at $(1,2)$?",
+        "id": 65,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (2،3)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (2,3).",
+        "id": 330,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (3،4)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (3,4).",
+        "id": 342,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (4،5)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (4,5).",
+        "id": 354,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (5،6)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (5,6).",
+        "id": 366,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "ما تدرج \\(f(x,y)=x^2+y^2\\) عند النقطة (6،7)؟",
+        "en": "Find gradient of \\(f(x,y)=x^2+y^2\\) at (6,7).",
+        "id": 378,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "لتكن f(x,y) = x² + 2y². أيٌّ من المتجهات الآتية عمودي على منحنى المستوى f = 6 عند (2، 1)؟",
+        "en": "Let f(x,y) = x² + 2y². Which listed vector is normal to the level curve f = 6 at (2, 1)?",
+        "id": 1746,
+        "skill": 59,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية: $\\frac{dy}{dx} = 3y$.",
+        "en": "Solve the differential equation: $\\frac{dy}{dx} = 3y$.",
+        "id": 32,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "en": "Solve the initial-value problem y' = y with y(0) = 2.",
+        "id": 67,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية \\(y'=1y\\) مع الشرط \\(y(0)=2\\).",
+        "en": "Solve \\(y'=1y\\) with \\(y(0)=2\\).",
+        "id": 83,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية \\(y'=2y\\) مع الشرط \\(y(0)=3\\).",
+        "en": "Solve \\(y'=2y\\) with \\(y(0)=3\\).",
+        "id": 98,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية \\(y'=3y\\) مع الشرط \\(y(0)=4\\).",
+        "en": "Solve \\(y'=3y\\) with \\(y(0)=4\\).",
+        "id": 113,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية \\(y'=4y\\) مع الشرط \\(y(0)=5\\).",
+        "en": "Solve \\(y'=4y\\) with \\(y(0)=5\\).",
+        "id": 128,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "حل المعادلة التفاضلية \\(y'=5y\\) مع الشرط \\(y(0)=6\\).",
+        "en": "Solve \\(y'=5y\\) with \\(y(0)=6\\).",
+        "id": 143,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "إذا كان y'=2y وy(0)=3، فما y(1)؟",
+        "en": "For y'=2y and y(0)=3, what is y(1)?",
+        "id": 864,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "تحقق درجة الحرارة T المعادلة T′ = −(ln 2)(T − 20)، وT(0) = 44، والزمن بالساعات. ما درجة الحرارة بعد ساعتين بالمقياس نفسه؟",
+        "en": "A temperature T satisfies T′ = −(ln 2)(T − 20), with T(0) = 44 and time in hours. What is the temperature after two hours on the same scale?",
+        "id": 1769,
+        "skill": 66,
+        "track": 21
+      },
+      {
+        "ar": "مستطيل طوله $8$ متر وعرضه $3$ متر. ما مساحته؟",
+        "en": "A rectangle has length $8$ m and width $3$ m. What is its area?",
+        "id": 9,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "مستطيل طوله 6 سم وعرضه 3 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 6 cm by 3 cm. Find its area in square centimetres.",
+        "id": 71,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "مستطيل طوله 7 سم وعرضه 4 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 7 cm by 4 cm. Find its area in square centimetres.",
+        "id": 86,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "مستطيل طوله 8 سم وعرضه 5 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 8 cm by 5 cm. Find its area in square centimetres.",
+        "id": 101,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "مستطيل طوله 9 سم وعرضه 6 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 9 cm by 6 cm. Find its area in square centimetres.",
+        "id": 116,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "مستطيل طوله 10 سم وعرضه 7 سم. ما مساحته بالسم المربع؟",
+        "en": "A rectangle is 10 cm by 7 cm. Find its area in square centimetres.",
+        "id": 131,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "عرض مستطيل 4 أمتار. زاد عرضه إلى 7 أمتار وبقي طوله ثابتاً. ازدادت مساحته بمقدار 18 متراً مربعاً. ما طول المستطيل؟",
+        "en": "A rectangle is 4 metres wide. Its width grows to 7 metres while its length stays fixed. Its area increases by 18 square metres. What is its length?",
+        "id": 1824,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "تغطي بلاطات مربّعة طول ضلعها متر واحد أرضية مستطيلة طولها 8 أمتار وعرضها 6 أمتار. إن طُلِي صفّ واحد من البلاطات على طول كل حافة، فكم بلاطة تُطلى؟",
+        "en": "One-metre square tiles cover a rectangular floor measuring 8 m by 6 m. A single row of tiles along each edge is painted. How many tiles are painted?",
+        "id": 1920,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "تغطي 24 بلاطة مربعة متساوية مستطيلاً من 4 صفوف. إذا رُتبت البلاطات نفسها في 3 صفوف دون فراغات أو تداخل، فكم بلاطة في الصف الواحد؟",
+        "en": "Twenty-four equal square tiles cover a rectangle in four rows. If the same tiles are rearranged into three rows without gaps or overlap, how many tiles are in each row?",
+        "id": 2622,
+        "skill": 13,
+        "track": 3
+      },
+      {
+        "ar": "حوّل 2 متر إلى سنتيمترات.",
+        "en": "Convert 2 metres to centimetres.",
+        "id": 157,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "حوّل 3 متر إلى سنتيمترات.",
+        "en": "Convert 3 metres to centimetres.",
+        "id": 169,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "حوّل 4 متر إلى سنتيمترات.",
+        "en": "Convert 4 metres to centimetres.",
+        "id": 181,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "حوّل 5 أمتار إلى سنتيمترات.",
+        "en": "Convert 5 metres to centimetres.",
+        "id": 193,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "حوّل 6 أمتار إلى سنتيمترات.",
+        "en": "Convert 6 metres to centimetres.",
+        "id": 205,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "طول شريط 407 سم. ما الزوج المرتب الذي يمثل عدد الأمتار الكاملة ثم السنتيمترات المتبقية؟",
+        "en": "A strip is 407 cm long. Which ordered pair gives the number of whole metres followed by the remaining centimetres?",
+        "id": 2197,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "سار شخص 2 كيلومتر و350 متراً. كم متراً سار إجمالاً؟",
+        "en": "A person walks 2 kilometres and 350 metres. How many metres is that in total?",
+        "id": 2271,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "أي طول يساوي 68 ملم بالضبط؟",
+        "en": "Which length is exactly equal to 68 mm?",
+        "id": 2293,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "طول ضلع مربع 3 سم. ما محيطه بالمليمتر؟",
+        "en": "A square has side length 3 cm. What is its perimeter in millimetres?",
+        "id": 2379,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "حبل طوله 2 م، قُص منه 75 سم. كم سنتيمتراً بقي؟",
+        "en": "A rope is 2 m long. A 75 cm piece is cut off. How many centimetres remain?",
+        "id": 2490,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "أي الأطوال التالية هو الأكبر: 98 سم، 1 م، 1050 ملم، 99 سم؟",
+        "en": "Which length is greatest: 98 cm, 1 m, 1050 mm or 99 cm?",
+        "id": 2491,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "طول شريط 3 m و8 cm، وطول شريط آخر 92 cm. إذا وضعناهما طرفاً إلى طرف، فكم متراً يساوي طولهما الكلي؟",
+        "en": "One strip is 3 m 8 cm long, and another is 92 cm long. Placed end to end, what is their total length in metres?",
+        "id": 3177,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "كتب طالب أن 6 km تساوي 600 m. كم متراً يجب أن يضيف إلى العدد 600 ليصبح التحويل صحيحاً؟",
+        "en": "A pupil writes that 6 km equals 600 m. How many metres must be added to 600 to make the conversion correct?",
+        "id": 3193,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "يمشي طفل إلى حديقة تبعد 450 m عن منزله، ثم يعود من الطريق نفسه. كم سنتيمتراً يقطع في الرحلة كاملة؟",
+        "en": "A child walks to a park 450 m from home and returns along the same route. How many centimetres does the entire trip cover?",
+        "id": 3194,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "مسار طوله 1 km مقسم إلى أربعة أجزاء متساوية. كم متراً يبلغ طول كل جزء؟",
+        "en": "A 1 km path is divided into four equal segments. How many metres long is each segment?",
+        "id": 3195,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "يعلم طالب أن 1 km يساوي 1000 m وأن 1 m يساوي 100 cm. أي عملية تعطي عدد السنتيمترات في 1 km مباشرة؟",
+        "en": "A pupil knows 1 km equals 1000 m and 1 m equals 100 cm. Which calculation directly gives the number of centimetres in 1 km?",
+        "id": 3196,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "كتب طالب طول المسار نفسه بطريقتين: 4 km و4000 من وحدة لم يكتب رمزها. أي رمز يجعل القياسين متساويين؟ A: km؛ B: m؛ C: cm؛ D: mm.",
+        "en": "A pupil writes the same route length in two forms: 4 km and 4000 of an unspecified unit. Which symbol makes the measurements equal? A: km; B: m; C: cm; D: mm.",
+        "id": 3213,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "طول قطعة مستقيمة مكتوب بالسنتيمتر بعدد صحيح موجب. عند كتابة الطول نفسه بالمليمتر دون تغيير القطعة، ماذا يحدث للعدد؟ A: يصبح عشرة أمثاله؛ B: يصبح مئة مثله؛ C: يبقى كما هو؛ D: يصبح عُشره.",
+        "en": "A straight piece has a positive whole-number length in centimetres. When the same length is expressed in millimetres without changing the piece, what happens to the numerical count? A: becomes ten times as large; B: becomes one hundred times as large; C: stays the same; D: becomes one tenth as large.",
+        "id": 3214,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "طول مسار مستقيم 1 km. توضع علامة عند البداية ثم كل 100 m حتى النهاية، بما في ذلك علامة النهاية. كم علامة توضع؟",
+        "en": "A straight route is 1 km long. A marker is placed at the start and every 100 m through the finish, including the finish marker. How many markers are placed?",
+        "id": 3239,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "يبلغ طول شريط 365 cm. بين أي عددين صحيحين متتاليين من الأمتار يقع طوله؟",
+        "en": "A strip is 365 cm long. Between which two consecutive whole numbers of metres does its length lie?",
+        "id": 3240,
+        "skill": 16,
+        "track": 4
+      },
+      {
+        "ar": "أوجد الوسيط (Median) للأعداد التالية: $3, 7, 9, 5, 4$",
+        "en": "Find the median of the following numbers: $3, 7, 9, 5, 4$",
+        "id": 11,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "ما وسيط القيم المرتبة 6، 9، 10، 13، 17؟",
+        "en": "What is the median of ordered values 6, 9, 10, 13, 17?",
+        "id": 160,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "ما وسيط القيم المرتبة 9، 12، 13، 16، 20؟",
+        "en": "What is the median of ordered values 9, 12, 13, 16, 20?",
+        "id": 172,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "ما وسيط القيم المرتبة 12، 15، 16، 19، 23؟",
+        "en": "What is the median of ordered values 12, 15, 16, 19, 23?",
+        "id": 184,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "ما وسيط القيم المرتبة 15، 18، 19، 22، 26؟",
+        "en": "What is the median of ordered values 15, 18, 19, 22, 26?",
+        "id": 196,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "ما وسيط القيم المرتبة 18، 21، 22، 25، 29؟",
+        "en": "What is the median of ordered values 18, 21, 22, 25, 29?",
+        "id": 208,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "على كل بطاقة عدد صحيح من 0 إلى 20، ويُسمح بالتكرار. في مجموعة من خمس بطاقات ظهرت الأعداد 4 و9 و15 وبقيت بطاقتان مقلوبتين. ما أكبر وسيط ممكن للأعداد الخمسة؟",
+        "en": "Each card shows a whole number from 0 to 20, and repeats are allowed. In a set of five cards, 4, 9 and 15 are visible and two cards are face down. What is the greatest possible median of all five numbers?",
+        "id": 1898,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "القيم المرتبة هي 2،5،8،9،14. حُذفت أصغر قيمة وأكبر قيمة. ما وسيط القيم الباقية؟",
+        "en": "The ordered values are 2,5,8,9,14. The smallest and largest are removed. What is the median of the remaining values?",
+        "id": 2673,
+        "skill": 18,
+        "track": 5
+      },
+      {
+        "ar": "مقياس خريطة: 1 سم يمثل 2 كم. كم يمثل 3 سم؟",
+        "en": "Map scale: 1 cm represents 2 km. What distance is 3 cm?",
+        "id": 216,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة: 1 سم يمثل 3 كم. كم يمثل 4 سم؟",
+        "en": "Map scale: 1 cm represents 3 km. What distance is 4 cm?",
+        "id": 228,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة: 1 سم يمثل 4 كم. كم يمثل 5 سم؟",
+        "en": "Map scale: 1 cm represents 4 km. What distance is 5 cm?",
+        "id": 240,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة: 1 سم يمثل 5 كم. كم يمثل 6 سم؟",
+        "en": "Map scale: 1 cm represents 5 km. What distance is 6 cm?",
+        "id": 252,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة: 1 سم يمثل 6 كم. كم يمثل 7 سم؟",
+        "en": "Map scale: 1 cm represents 6 km. What distance is 7 cm?",
+        "id": 264,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "يمثّل كل ١ سم على خريطة مسافة ٢٠٠ م على الأرض. تظهر حديقة مستطيلة على الخريطة بطول ٣ سم وعرض ٢ سم. ما مساحتها الحقيقية بالكيلومتر المربع؟",
+        "en": "Each 1 cm on a map represents 200 m on the ground. A rectangular park measures 3 cm by 2 cm on the map. What is its actual area in square kilometres?",
+        "id": 1862,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة هو 1 : 60,000. كُبّرت على آلة تصوير حتى صار خطّ طوله 4 سم على الأصل بطول 6 سم على النسخة. إذا كان مقياس النسخة 1 : n، فما قيمة n؟",
+        "en": "A map has scale 1 : 60,000. A copier enlarges it so that a 4 cm line on the original is 6 cm on the copy. If the copy has scale 1 : n, what is n?",
+        "id": 1904,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "مقياس خريطة هو 1:25000. كم سنتيمتراً تمثل مسافة حقيقية طولها 1.5 كم؟",
+        "en": "A map has scale 1:25000. How many centimetres on the map represent a real distance of 1.5 km?",
+        "id": 2825,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "على خريطة بمقياس 1:50000، يتألف طريق من مقطعين طولهما على الخريطة 2.4 سم و3.6 سم. ما طول الطريق الحقيقي بالكيلومترات؟",
+        "en": "On a 1:50000 map, a route has two segments of map lengths 2.4 cm and 3.6 cm. What is the actual route length in kilometres?",
+        "id": 2840,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "تمثل مسافة 4 سم على خريطة بمقياس 1:30000 المسافة الحقيقية نفسها التي يمثلها خط على خريطة بمقياس 1:60000. كم طول الخط الثاني بالسنتيمتر؟",
+        "en": "A 4 cm line on a 1:30000 map represents the same ground distance as a line on a 1:60000 map. How long is the second line in centimetres?",
+        "id": 2857,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "يمثل خط طوله 8 سم على خريطة مسافة حقيقية 2 كم. إذا كان مقياسها 1:n، فما n؟",
+        "en": "An 8 cm map line represents a real distance of 2 km. If its scale is 1:n, find n.",
+        "id": 2875,
+        "skill": 33,
+        "track": 8
+      },
+      {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 5؟",
+        "en": "Find the sum of interior angles of a polygon with 5 sides.",
+        "id": 218,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 6؟",
+        "en": "Find the sum of interior angles of a polygon with 6 sides.",
+        "id": 230,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 7؟",
+        "en": "Find the sum of interior angles of a polygon with 7 sides.",
+        "id": 242,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 8؟",
+        "en": "Find the sum of interior angles of a polygon with 8 sides.",
+        "id": 254,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 9؟",
+        "en": "Find the sum of interior angles of a polygon with 9 sides.",
+        "id": 266,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "نُلصق مثلثاً متساوي الأضلاع خارج خماسي منتظم بحيث يشتركان في ضلع كامل فقط. ما مجموع الزوايا الداخلية للشكل الذي يرسمه الحد الخارجي؟",
+        "en": "An equilateral triangle is attached outside a regular pentagon so that they share exactly one full side. What is the sum of the interior angles of the polygon traced by the outer boundary?",
+        "id": 1734,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "مجموع الزوايا الداخلية لمضلع بسيط يساوي 1440°. كم ضلعاً له؟",
+        "en": "A simple polygon has interior angle sum 1440°. How many sides does it have?",
+        "id": 2573,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "في مضلع خماسي، قياسات أربع زوايا داخلية هي 90° و110° و120° و100°. ما قياس الزاوية الخامسة؟",
+        "en": "Four interior angles of a pentagon are 90°, 110°, 120° and 100°. Find the fifth angle in degrees.",
+        "id": 2847,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "مضلع بسيط له n من الأضلاع حيث n لا يقل عن 3. بكم درجة يزيد مجموع الزوايا الداخلية لمضلع بسيط له n+2 ضلعاً؟",
+        "en": "A simple polygon has n sides, where n is at least three. By how many degrees does the interior angle sum of a simple polygon with n+2 sides exceed it?",
+        "id": 2865,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "أي مجموع لا يمكن أن يكون مجموع الزوايا الداخلية لمضلع بسيط؟",
+        "en": "Which sum cannot be the interior angle sum of a simple polygon?",
+        "id": 2876,
+        "skill": 39,
+        "track": 8
+      },
+      {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 3 وحدات طول، ومعامل التكبير من A إلى B يساوي 2. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 3 units, and the length scale factor from A to B is 2. What is the corresponding side length in B?",
+        "id": 220,
+        "skill": 40,
+        "track": 8
+      },
+      {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 4 وحدات طول، ومعامل التكبير من A إلى B يساوي 3. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 4 units, and the length scale factor from A to B is 3. What is the corresponding side length in B?",
+        "id": 232,
+        "skill": 40,
+        "track": 8
+      },
+      {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 5 وحدات طول، ومعامل التكبير من A إلى B يساوي 4. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 5 units, and the length scale factor from A to B is 4. What is the corresponding side length in B?",
+        "id": 244,
+        "skill": 40,
+        "track": 8
+      },
+      {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 6 وحدات طول، ومعامل التكبير من A إلى B يساوي 5. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 6 units, and the length scale factor from A to B is 5. What is the corresponding side length in B?",
+        "id": 256,
+        "skill": 40,
+        "track": 8
+      },
+      {
+        "ar": "مثلثان متشابهان A وB. طول أحد أضلاع المثلث A يساوي 7 وحدات طول، ومعامل التكبير من A إلى B يساوي 6. ما طول الضلع المناظر في B؟",
+        "en": "Triangles A and B are similar. A side of triangle A has length 7 units, and the length scale factor from A to B is 6. What is the corresponding side length in B?",
+        "id": 268,
+        "skill": 40,
+        "track": 8
+      },
+      {
+        "ar": "في وقت واحد وعلى أرض أفقية، يلقي عمود رأسي ارتفاعه 2 م ظلاً طوله 3 م. في اتجاه الظل نفسه تبدأ حافة منطقة مبلطة على بعد 7 م من قاعدة شجرة رأسية ارتفاعها 6 م. كم متراً يمتد ظل الشجرة بعد تلك الحافة؟",
+        "en": "At the same time on level ground, a 2 m vertical post casts a 3 m shadow. In the shadow direction, the edge of a paved area begins 7 m from the base of a 6 m vertical tree. How far does the tree’s shadow extend past that edge?",
+        "id": 1830,
+        "skill": 40,
+        "track": 8
+      }
+    ]
+  }
 }
