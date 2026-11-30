@@ -1,0 +1,1034 @@
+{
+  "status": "OFFLINE_EDUCATIONAL_DRAFTS_NO_IMPORT",
+  "sourceHead": "f7d90899d7088151c373f0b41fff8b6f475502b0",
+  "conceptSource": {
+    "path": "docs/bank-drafts/QA_TEMPLATE_DIVERSITY_GROUP01_10_20261130.json",
+    "blob": "687ae80da42dfd6bd60486860b541918e0c61e05"
+  },
+  "summary": {
+    "completeEducationalDrafts": 10,
+    "correctOptions": 10,
+    "distractorExplanations": 30,
+    "bilingualHints": 20,
+    "structuralChecksPassed": true,
+    "remainingConcepts": 55
+  },
+  "rows": [
+    {
+      "draftKey": "diversity-g01",
+      "groupIndex": 1,
+      "sourceProblemIds": [
+        275,
+        287,
+        299,
+        311,
+        323
+      ],
+      "sourceExample": {
+        "id": 275,
+        "stage": 3,
+        "category": 11
+      },
+      "title": {
+        "Ar": "استنتاج معامل من المشتقة",
+        "En": "Recovering a coefficient from a derivative"
+      },
+      "question": {
+        "Ar": "إذا كانت $f(x)=ax^3$ و$f'(2)=60$، فما قيمة $a$؟",
+        "En": "If $f(x)=ax^3$ and $f'(2)=60$, find $a$."
+      },
+      "lawLatex": "\\frac{d}{dx}(ax^n)=anx^{n-1}",
+      "idea": {
+        "Ar": "اشتق الدالة ثم استعمل القيمة المعطاة للمشتقة لتحديد المعامل.",
+        "En": "Differentiate first, then use the given derivative value to determine the coefficient."
+      },
+      "hints": [
+        {
+          "Ar": "استعمل قاعدة اشتقاق القوى.",
+          "En": "Use the power rule."
+        },
+        {
+          "Ar": "عوّض عن $x$ في المشتقة وليس في الدالة الأصلية.",
+          "En": "Substitute into the derivative, not the original function."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$f'(x)=3ax^2$.",
+            "En": "$f'(x)=3ax^2$."
+          },
+          {
+            "Ar": "$f'(2)=12a=60$، ومنه $a=5$.",
+            "En": "$f'(2)=12a=60$, so $a=5$."
+          }
+        ],
+        "result": {
+          "Ar": "5",
+          "En": "5"
+        },
+        "verification": {
+          "Ar": "عند $a=5$ نحصل على $f'(2)=15\\times4=60$.",
+          "En": "With $a=5$, $f'(2)=15\\times4=60$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "استعمل $6a$ بدلاً من $12a$ فأهمل تربيع 2.",
+          "En": "Uses $6a$ instead of $12a$, omitting the square of 2."
+        }
+      },
+      "options": [
+        {
+          "value": "5",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "10",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "استعمل $6a$ بدلاً من $12a$ فأهمل تربيع 2.",
+            "En": "Uses $6a$ instead of $12a$, omitting the square of 2."
+          }
+        },
+        {
+          "value": "15",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أهمل معامل الاشتقاق 3 فحل $4a=60$.",
+            "En": "Omits the derivative coefficient 3 and solves $4a=60$."
+          }
+        },
+        {
+          "value": "20",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أهمل التعويض عن $x^2$ فحل $3a=60$.",
+            "En": "Omits substitution into $x^2$ and solves $3a=60$."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g02",
+      "groupIndex": 2,
+      "sourceProblemIds": [
+        209,
+        221,
+        233,
+        245,
+        257
+      ],
+      "sourceExample": {
+        "id": 209,
+        "stage": 2,
+        "category": 5
+      },
+      "title": {
+        "Ar": "توزيع الأدوات في حقائب متطابقة",
+        "En": "Packing supplies into identical bags"
+      },
+      "question": {
+        "Ar": "نريد توزيع 24 قلماً و42 دفتراً على أكبر عدد ممكن من الحقائب المتطابقة في المحتويات، دون بقايا. كم حقيبة نكوّن؟",
+        "En": "Pack 24 pens and 42 notebooks into the greatest possible number of bags with identical contents and no leftovers. How many bags can be made?"
+      },
+      "lawLatex": "\\gcd(a,b)=\\max\\{d\\in\\mathbb{Z}_{>0}:d\\mid a,\\ d\\mid b\\}",
+      "idea": {
+        "Ar": "عدد الحقائب يجب أن يقسم العددين دون باقٍ، فنبحث عن أكبر قاسم مشترك.",
+        "En": "The bag count must divide both totals exactly; find their greatest common divisor."
+      },
+      "hints": [
+        {
+          "Ar": "ما الأعداد التي تقسم 24 و42 معاً؟",
+          "En": "Which numbers divide both 24 and 42?"
+        },
+        {
+          "Ar": "اختر أكبر قاسم مشترك، وليس أكبر قاسم لأحد العددين وحده.",
+          "En": "Choose the greatest common divisor, not the greatest divisor of only one total."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "القواسم المشتركة للعددين هي $1,2,3,6$.",
+            "En": "The common divisors are $1,2,3,6$."
+          },
+          {
+            "Ar": "أكبرها 6؛ في كل حقيبة 4 أقلام و7 دفاتر.",
+            "En": "The greatest is 6; each bag contains 4 pens and 7 notebooks."
+          }
+        ],
+        "result": {
+          "Ar": "6",
+          "En": "6"
+        },
+        "verification": {
+          "Ar": "$6\\times4=24$ و$6\\times7=42$، ولا يوجد قاسم مشترك أكبر.",
+          "En": "$6\\times4=24$ and $6\\times7=42$; no larger common divisor exists."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "3 قاسم مشترك لكنه ليس الأكبر.",
+          "En": "3 is common but not greatest."
+        }
+      },
+      "options": [
+        {
+          "value": "3",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "3 قاسم مشترك لكنه ليس الأكبر.",
+            "En": "3 is common but not greatest."
+          }
+        },
+        {
+          "value": "6",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "12",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "12 يقسم 24 ولا يقسم 42.",
+            "En": "12 divides 24 but not 42."
+          }
+        },
+        {
+          "value": "14",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "14 يقسم 42 ولا يقسم 24.",
+            "En": "14 divides 42 but not 24."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Changed counts from 18 and 30 (exact numbers of existing GCD item #257) to 24 and 42; still requires global semantic screening."
+      ],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g03",
+      "groupIndex": 3,
+      "sourceProblemIds": [
+        72,
+        87,
+        102,
+        117,
+        132
+      ],
+      "sourceExample": {
+        "id": 72,
+        "stage": 1,
+        "category": 4
+      },
+      "title": {
+        "Ar": "متوسط قيم غير متناظرة",
+        "En": "Mean of asymmetric values"
+      },
+      "question": {
+        "Ar": "ما المتوسط الحسابي للقيم $4,7,13$؟",
+        "En": "Find the arithmetic mean of $4,7,13$."
+      },
+      "lawLatex": "\\bar{x}=\\frac{x_1+\\cdots+x_n}{n}",
+      "idea": {
+        "Ar": "نجمع كل القيم ثم نقسم المجموع على عددها.",
+        "En": "Add every value and divide the sum by the number of values."
+      },
+      "hints": [
+        {
+          "Ar": "احسب مجموع القيم الثلاث.",
+          "En": "Find the sum of the three values."
+        },
+        {
+          "Ar": "اقسم المجموع على عدد القيم.",
+          "En": "Divide the sum by the number of values."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$4+7+13=24$.",
+            "En": "$4+7+13=24$."
+          },
+          {
+            "Ar": "$\\bar{x}=\\frac{24}{3}=8$.",
+            "En": "$\\bar{x}=\\frac{24}{3}=8$."
+          }
+        ],
+        "result": {
+          "Ar": "8",
+          "En": "8"
+        },
+        "verification": {
+          "Ar": "الفروق عن المتوسط هي $-4,-1,5$ ومجموعها صفر.",
+          "En": "Deviations from the mean are $-4,-1,5$, whose sum is zero."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "7 هو الوسيط وليس المتوسط.",
+          "En": "7 is the median, not the mean."
+        }
+      },
+      "options": [
+        {
+          "value": "7",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "7 هو الوسيط وليس المتوسط.",
+            "En": "7 is the median, not the mean."
+          }
+        },
+        {
+          "value": "8",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "9",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "9 يعطي مجموعاً مفترضاً $27$ لا $24$.",
+            "En": "9 implies a total of 27 rather than 24."
+          }
+        },
+        {
+          "value": "24",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "24 هو المجموع دون القسمة.",
+            "En": "24 is the sum before division."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g04",
+      "groupIndex": 4,
+      "sourceProblemIds": [
+        211,
+        223,
+        235,
+        247,
+        259
+      ],
+      "sourceExample": {
+        "id": 211,
+        "stage": 2,
+        "category": 5
+      },
+      "title": {
+        "Ar": "تزامن ومضات مصباحين",
+        "En": "Synchronizing two flashing lights"
+      },
+      "question": {
+        "Ar": "يومض مصباح كل 12 ثانية وآخر كل 18 ثانية. إذا ومضا معاً الآن، فبعد كم ثانية يومضان معاً لأول مرة؟",
+        "En": "One light flashes every 12 seconds and another every 18 seconds. If both flash now, when will they first flash together again?"
+      },
+      "lawLatex": "\\operatorname{lcm}(a,b)=\\frac{ab}{\\gcd(a,b)}",
+      "idea": {
+        "Ar": "نبحث عن أول زمن موجب يكون مضاعفاً للفترتين.",
+        "En": "Find the first positive time that is a multiple of both periods."
+      },
+      "hints": [
+        {
+          "Ar": "اكتب أزمنة الومضات التالية لكل مصباح.",
+          "En": "List future flash times for each light."
+        },
+        {
+          "Ar": "ابحث عن أول زمن مشترك بعد اللحظة الحالية.",
+          "En": "Find the earliest shared time after now."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "مضاعفات 12 الأولى: $12,24,36$. ومضاعفات 18 الأولى: $18,36$.",
+            "En": "Early multiples of 12: $12,24,36$. Early multiples of 18: $18,36$."
+          },
+          {
+            "Ar": "أول مضاعف مشترك موجب هو 36 ثانية.",
+            "En": "The first positive common multiple is 36 seconds."
+          }
+        ],
+        "result": {
+          "Ar": "36",
+          "En": "36"
+        },
+        "verification": {
+          "Ar": "$36=3\\times12=2\\times18$، ولا يوجد مضاعف مشترك موجب أصغر.",
+          "En": "$36=3\\times12=2\\times18$, with no smaller positive common multiple."
+        },
+        "unit": {
+          "Ar": "ثانية",
+          "En": "seconds"
+        },
+        "commonError": {
+          "Ar": "6 هو القاسم المشترك الأكبر وليس المضاعف المشترك الأصغر.",
+          "En": "6 is the GCD, not the LCM."
+        }
+      },
+      "options": [
+        {
+          "value": "6",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "6 هو القاسم المشترك الأكبر وليس المضاعف المشترك الأصغر.",
+            "En": "6 is the GCD, not the LCM."
+          }
+        },
+        {
+          "value": "30",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "30 مجموع الفترتين وليس مضاعفاً مشتركاً لهما.",
+            "En": "30 is the sum of the periods, not a common multiple."
+          }
+        },
+        {
+          "value": "36",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "216",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "216 مضاعف مشترك لكنه ليس الأول.",
+            "En": "216 is a common multiple but not the earliest."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g05",
+      "groupIndex": 5,
+      "sourceProblemIds": [
+        338,
+        350,
+        362,
+        374,
+        386
+      ],
+      "sourceExample": {
+        "id": 338,
+        "stage": 4,
+        "category": 36
+      },
+      "title": {
+        "Ar": "نهاية متتالية كسرية من الدرجة نفسها",
+        "En": "Limit of a rational sequence with equal degrees"
+      },
+      "question": {
+        "Ar": "ما نهاية المتتالية $a_n=\\frac{3n+2}{n+4}$ عندما $n\\to\\infty$؟",
+        "En": "Find the limit of $a_n=\\frac{3n+2}{n+4}$ as $n\\to\\infty$."
+      },
+      "lawLatex": "\\lim_{n\\to\\infty}\\frac{an+b}{cn+d}=\\frac{a}{c}\\quad(c\\ne0)",
+      "idea": {
+        "Ar": "نقسم البسط والمقام على أكبر قوة مشتركة للمتغير.",
+        "En": "Divide numerator and denominator by the highest shared power of the variable."
+      },
+      "hints": [
+        {
+          "Ar": "ما أعلى درجة للمتغير في البسط والمقام؟",
+          "En": "What is the highest degree in numerator and denominator?"
+        },
+        {
+          "Ar": "اقسم كل حد على $n$ وتذكر أن $1/n$ يقترب من الصفر.",
+          "En": "Divide each term by $n$ and recall that $1/n$ tends to zero."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$a_n=\\frac{3+2/n}{1+4/n}$.",
+            "En": "$a_n=\\frac{3+2/n}{1+4/n}$."
+          },
+          {
+            "Ar": "عند $n\\to\\infty$ تختفي الحدود التي تحتوي على $1/n$، فيبقى $3/1=3$.",
+            "En": "As $n\\to\\infty$, terms containing $1/n$ vanish, leaving $3/1=3$."
+          }
+        ],
+        "result": {
+          "Ar": "3",
+          "En": "3"
+        },
+        "verification": {
+          "Ar": "$a_n-3=\\frac{-10}{n+4}\\to0$.",
+          "En": "$a_n-3=\\frac{-10}{n+4}\\to0$."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "0 ينتج من تجاهل الحد الخطي في البسط.",
+          "En": "0 ignores the leading numerator term."
+        }
+      },
+      "options": [
+        {
+          "value": "0",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "0 ينتج من تجاهل الحد الخطي في البسط.",
+            "En": "0 ignores the leading numerator term."
+          }
+        },
+        {
+          "value": "2",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "2 هو الحد الثابت في البسط وليس معامل الحد الرئيسي.",
+            "En": "2 is the numerator constant, not its leading coefficient."
+          }
+        },
+        {
+          "value": "3",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "4",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "4 هو الحد الثابت في المقام ولا يحدد النهاية.",
+            "En": "4 is the denominator constant, not the limit."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g06",
+      "groupIndex": 6,
+      "sourceProblemIds": [
+        329,
+        341,
+        353,
+        365,
+        377
+      ],
+      "sourceExample": {
+        "id": 329,
+        "stage": 4,
+        "category": 13
+      },
+      "title": {
+        "Ar": "اشتقاق جزئي مع تثبيت المتغير الآخر",
+        "En": "Partial differentiation with the other variable fixed"
+      },
+      "question": {
+        "Ar": "إذا كانت $f(x,y)=x^2y+3xy^2$، فما قيمة $\\frac{\\partial f}{\\partial y}$ عند $(2,1)$؟",
+        "En": "For $f(x,y)=x^2y+3xy^2$, evaluate $\\frac{\\partial f}{\\partial y}$ at $(2,1)$."
+      },
+      "lawLatex": "\\frac{\\partial}{\\partial y}(x^2y+3xy^2)=x^2+6xy",
+      "idea": {
+        "Ar": "نعامل $x$ كثابت عند الاشتقاق بالنسبة إلى $y$.",
+        "En": "Treat $x$ as constant when differentiating with respect to $y$."
+      },
+      "hints": [
+        {
+          "Ar": "أي متغير يبقى ثابتاً؟",
+          "En": "Which variable is held constant?"
+        },
+        {
+          "Ar": "اشتق الحدين أولاً ثم عوّض الإحداثيات.",
+          "En": "Differentiate both terms before substituting the coordinates."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$f_y=x^2+6xy$.",
+            "En": "$f_y=x^2+6xy$."
+          },
+          {
+            "Ar": "$f_y(2,1)=4+12=16$.",
+            "En": "$f_y(2,1)=4+12=16$."
+          }
+        ],
+        "result": {
+          "Ar": "16",
+          "En": "16"
+        },
+        "verification": {
+          "Ar": "إذا ثبتنا $x=2$ تصبح $f(2,y)=4y+6y^2$، ومشتقتها عند $y=1$ هي 16.",
+          "En": "Fixing $x=2$ gives $f(2,y)=4y+6y^2$, whose derivative at $y=1$ is 16."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "$f_x(2,1)=4+3=7$؛ هذه مشتقة بالنسبة إلى المتغير الآخر.",
+          "En": "$f_x(2,1)=4+3=7$; this differentiates with respect to the other variable."
+        }
+      },
+      "options": [
+        {
+          "value": "7",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$f_x(2,1)=4+3=7$؛ هذه مشتقة بالنسبة إلى المتغير الآخر.",
+            "En": "$f_x(2,1)=4+3=7$; this differentiates with respect to the other variable."
+          }
+        },
+        {
+          "value": "10",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$f(2,1)=10$؛ هذه قيمة الدالة لا المشتقة.",
+            "En": "$f(2,1)=10$ is the function value, not its derivative."
+          }
+        },
+        {
+          "value": "16",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "28",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "28 ينتج من التعويض عن $y$ بالعدد 2 بدلاً من 1.",
+            "En": "28 results from substituting 2 for $y$ instead of 1."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Corrected fourth option from 20 to 28 per earlier superseding QA note."
+      ],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g07",
+      "groupIndex": 7,
+      "sourceProblemIds": [
+        337,
+        349,
+        361,
+        373,
+        385
+      ],
+      "sourceExample": {
+        "id": 337,
+        "stage": 4,
+        "category": 15
+      },
+      "title": {
+        "Ar": "تحديد ثابت التكامل من شرط غير صفري",
+        "En": "Recovering the integration constant from a nonzero initial point"
+      },
+      "question": {
+        "Ar": "إذا كانت $y'=6x$ و$y(2)=13$، فما قيمة $y(3)$؟",
+        "En": "Given $y'=6x$ and $y(2)=13$, find $y(3)$."
+      },
+      "lawLatex": "y(x)=\\int 6x\\,dx=3x^2+C",
+      "idea": {
+        "Ar": "نوجد الدالة الأصلية ثم نستعمل الشرط المعطى لتحديد الثابت.",
+        "En": "Find the antiderivative and use the given condition to determine its constant."
+      },
+      "hints": [
+        {
+          "Ar": "كامل $6x$ بالنسبة إلى $x$.",
+          "En": "Integrate $6x$ with respect to $x$."
+        },
+        {
+          "Ar": "استعمل $y(2)=13$ لتحديد ثابت التكامل.",
+          "En": "Use $y(2)=13$ to determine the integration constant."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$y=3x^2+C$.",
+            "En": "$y=3x^2+C$."
+          },
+          {
+            "Ar": "$13=12+C$، إذن $C=1$.",
+            "En": "$13=12+C$, hence $C=1$."
+          },
+          {
+            "Ar": "$y(3)=27+1=28$.",
+            "En": "$y(3)=27+1=28$."
+          }
+        ],
+        "result": {
+          "Ar": "28",
+          "En": "28"
+        },
+        "verification": {
+          "Ar": "مشتقة $3x^2+1$ هي $6x$، وقيمتها عند 2 هي 13.",
+          "En": "The derivative of $3x^2+1$ is $6x$, and its value at 2 is 13."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "15 هو مقدار التغير فقط بين 2 و3.",
+          "En": "15 is only the change between 2 and 3."
+        }
+      },
+      "options": [
+        {
+          "value": "15",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "15 هو مقدار التغير فقط بين 2 و3.",
+            "En": "15 is only the change between 2 and 3."
+          }
+        },
+        {
+          "value": "27",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "27 ينتج من إهمال ثابت التكامل.",
+            "En": "27 omits the integration constant."
+          }
+        },
+        {
+          "value": "28",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "40",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "40 ينتج من استعمال 13 مباشرة كثابت للتكامل.",
+            "En": "40 uses 13 directly as the integration constant."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g08",
+      "groupIndex": 8,
+      "sourceProblemIds": [
+        335,
+        347,
+        359,
+        371,
+        383
+      ],
+      "sourceExample": {
+        "id": 335,
+        "stage": 4,
+        "category": 15
+      },
+      "title": {
+        "Ar": "الرجوع إلى قيمة سابقة بمعدل تغير ثابت",
+        "En": "Recovering an earlier value at a constant rate"
+      },
+      "question": {
+        "Ar": "إذا كانت $y'=4$ و$y(3)=11$، فما قيمة $y(1)$؟",
+        "En": "Given $y'=4$ and $y(3)=11$, find $y(1)$."
+      },
+      "lawLatex": "y(b)=y(a)+k(b-a)\\quad(y'=k)",
+      "idea": {
+        "Ar": "معدل التغير ثابت، ويمكن حساب التغير عند الرجوع أو التقدم.",
+        "En": "The rate is constant, so calculate the signed change when moving backward or forward."
+      },
+      "hints": [
+        {
+          "Ar": "ما الفرق بين 1 و3 مع مراعاة الإشارة؟",
+          "En": "What is the signed difference between 1 and 3?"
+        },
+        {
+          "Ar": "اضرب فرق المدخلات في معدل التغير.",
+          "En": "Multiply the input difference by the rate of change."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$1-3=-2$.",
+            "En": "$1-3=-2$."
+          },
+          {
+            "Ar": "$y(1)=11+4(-2)=3$.",
+            "En": "$y(1)=11+4(-2)=3$."
+          }
+        ],
+        "result": {
+          "Ar": "3",
+          "En": "3"
+        },
+        "verification": {
+          "Ar": "$y=4x-1$ يحقق $y'=4$ و$y(3)=11$؛ وعند 1 تكون القيمة 3.",
+          "En": "$y=4x-1$ satisfies $y'=4$ and $y(3)=11$; at 1 its value is 3."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "7 ينتج من الرجوع وحدة واحدة فقط.",
+          "En": "7 moves backward only one unit."
+        }
+      },
+      "options": [
+        {
+          "value": "3",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "7",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "7 ينتج من الرجوع وحدة واحدة فقط.",
+            "En": "7 moves backward only one unit."
+          }
+        },
+        {
+          "value": "15",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "15 ينتج من التقدم وحدة واحدة.",
+            "En": "15 moves forward one unit."
+          }
+        },
+        {
+          "value": "19",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "19 ينتج من التقدم وحدتين بدلاً من الرجوع.",
+            "En": "19 moves forward two units rather than backward."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g09",
+      "groupIndex": 9,
+      "sourceProblemIds": [
+        336,
+        348,
+        360,
+        372,
+        384
+      ],
+      "sourceExample": {
+        "id": 336,
+        "stage": 4,
+        "category": 15
+      },
+      "title": {
+        "Ar": "تكامل معادلة تفاضلية من الرتبة الثانية",
+        "En": "Integrating a second-order differential equation"
+      },
+      "question": {
+        "Ar": "إذا كانت $y''=2$ و$y'(0)=3$ و$y(0)=1$، فما قيمة $y(2)$؟",
+        "En": "Given $y''=2$, $y'(0)=3$ and $y(0)=1$, find $y(2)$."
+      },
+      "lawLatex": "y''=k\\Rightarrow y'=kx+C_1\\Rightarrow y=\\frac{k}{2}x^2+C_1x+C_2",
+      "idea": {
+        "Ar": "نكامل مرتين ونستخدم الشرطين الابتدائيين لتحديد الثابتين.",
+        "En": "Integrate twice and use both initial conditions to determine the constants."
+      },
+      "hints": [
+        {
+          "Ar": "استعمل شرط $y'(0)$ بعد التكامل الأول.",
+          "En": "Use $y'(0)$ after the first integration."
+        },
+        {
+          "Ar": "استعمل شرط $y(0)$ بعد التكامل الثاني.",
+          "En": "Use $y(0)$ after the second integration."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$y'=2x+C_1$ وبالتعويض $C_1=3$.",
+            "En": "$y'=2x+C_1$; substitution gives $C_1=3$."
+          },
+          {
+            "Ar": "$y=x^2+3x+C_2$ ومن الشرط الثاني $C_2=1$.",
+            "En": "$y=x^2+3x+C_2$; the second condition gives $C_2=1$."
+          },
+          {
+            "Ar": "$y(2)=4+6+1=11$.",
+            "En": "$y(2)=4+6+1=11$."
+          }
+        ],
+        "result": {
+          "Ar": "11",
+          "En": "11"
+        },
+        "verification": {
+          "Ar": "$y'=2x+3$ و$y''=2$؛ ويتحقق الشرطان عند الصفر.",
+          "En": "$y'=2x+3$ and $y''=2$; both conditions at zero hold."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "7 ينتج من إهمال الحد التربيعي.",
+          "En": "7 omits the quadratic term."
+        }
+      },
+      "options": [
+        {
+          "value": "7",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "7 ينتج من إهمال الحد التربيعي.",
+            "En": "7 omits the quadratic term."
+          }
+        },
+        {
+          "value": "5",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "5 ينتج من إهمال الحد الخطي.",
+            "En": "5 omits the linear term."
+          }
+        },
+        {
+          "value": "11",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "15",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "15 ينتج من استعمال $2x^2$ بدلاً من $x^2$.",
+            "En": "15 uses $2x^2$ instead of $x^2$."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g10",
+      "groupIndex": 10,
+      "sourceProblemIds": [
+        217,
+        229,
+        241,
+        253,
+        265
+      ],
+      "sourceExample": {
+        "id": 217,
+        "stage": 2,
+        "category": 7
+      },
+      "title": {
+        "Ar": "حساب نسبة الزيادة من السعرين",
+        "En": "Percentage increase from two prices"
+      },
+      "question": {
+        "Ar": "ارتفع سعر سلعة من 80 إلى 92 وحدة نقدية. ما نسبة الزيادة المئوية؟",
+        "En": "A price rises from 80 to 92 currency units. What is the percentage increase?"
+      },
+      "lawLatex": "r=\\frac{P_{new}-P_{old}}{P_{old}}\\times100\\%",
+      "idea": {
+        "Ar": "نقيس مقدار الزيادة نسبةً إلى السعر الأصلي.",
+        "En": "Measure the increase relative to the original price."
+      },
+      "hints": [
+        {
+          "Ar": "اطرح السعر الأصلي من السعر الجديد.",
+          "En": "Subtract the original price from the new price."
+        },
+        {
+          "Ar": "ما السعر الذي يجب استخدامه مقاماً لحساب نسبة الزيادة؟",
+          "En": "Which price belongs in the denominator of a percentage increase?"
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "الزيادة المطلقة هي $92-80=12$.",
+            "En": "The absolute increase is $92-80=12$."
+          },
+          {
+            "Ar": "النسبة هي $\\frac{12}{80}\\times100\\%=15\\%$.",
+            "En": "The percentage is $\\frac{12}{80}\\times100\\%=15\\%$."
+          }
+        ],
+        "result": {
+          "Ar": "15%",
+          "En": "15%"
+        },
+        "verification": {
+          "Ar": "$80(1+0.15)=92$.",
+          "En": "$80(1+0.15)=92$."
+        },
+        "unit": {
+          "Ar": "نسبة مئوية",
+          "En": "percent"
+        },
+        "commonError": {
+          "Ar": "12 هو مقدار الزيادة بوحدات نقدية وليس نسبة مئوية.",
+          "En": "12 is the monetary increase, not a percentage."
+        }
+      },
+      "options": [
+        {
+          "value": "12%",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "12 هو مقدار الزيادة بوحدات نقدية وليس نسبة مئوية.",
+            "En": "12 is the monetary increase, not a percentage."
+          }
+        },
+        {
+          "value": "13.04%",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "13.04% تقريب ناتج القسمة على السعر الجديد بدلاً من الأصلي.",
+            "En": "13.04% is the approximate result of dividing by the new price rather than the original."
+          }
+        },
+        {
+          "value": "15%",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "115%",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "115% هي نسبة السعر الجديد إلى الأصلي، وليست نسبة الزيادة.",
+            "En": "115% is the new price as a percentage of the original, not the increase."
+          }
+        }
+      ],
+      "candidateChanges": [],
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    }
+  ],
+  "holds": [
+    "Stage and category inherited from source examples; track and skill IDs still require verification. Internal educational schema is not a validated importer payload.",
+    "No full global semantic duplicate comparison, Web/Flutter renderer validation or production changes. Existing questions remain untouched."
+  ]
+}
