@@ -184,104 +184,107 @@
       },
       "classificationProposal": {
         "skill": {
-          "Ar": "مقارنة تكاليف باستخدام الضرب والطرح",
-          "En": "Cost comparison using multiplication and subtraction"
+          "Ar": "مسائل ضرب متعددة الخطوات مع قيد على العدد والتكلفة",
+          "En": "Multistep multiplicative word problems with count and cost constraints"
         },
         "difficulty": "medium",
-        "gradeProposal": "Grade 4 candidate; verify actual grade and category",
-        "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
+        "gradeProposal": "Grade 4, skill 6; arithmetic baseline strategy, no formal algebra required.",
+        "status": "PROVISIONAL_SCOPE_MATCH_IMPORT_HOLD"
       },
       "title": {
-        "Ar": "مقارنة إجمالي تكلفتين",
-        "En": "Comparing two total costs"
+        "Ar": "توزيع المشتريات وفق مبلغ محدد",
+        "En": "Allocating purchases under an exact budget"
       },
       "question": {
-        "Ar": "اشترت ليلى 5 أقلام، ثمن القلم الواحد 6 وحدات نقدية، واشترى عمر 4 أقلام، ثمن القلم الواحد 11 وحدة نقدية. بكم يزيد إجمالي ما دفعه عمر على إجمالي ما دفعته ليلى؟",
-        "En": "Layla buys 5 pens at 6 currency units each. Omar buys 4 pens at 11 currency units each. How much more does Omar pay?"
+        "Ar": "اشترت ليلى 8 دفاتر من نوعين فقط. ثمن الدفتر العادي 4 وحدات نقدية، وثمن الدفتر المزخرف 7 وحدات نقدية. دفعت 41 وحدة نقدية بالضبط دون رسوم إضافية. كم دفتراً مزخرفاً اشترت؟",
+        "En": "Layla bought 8 notebooks of only two types. A plain notebook costs 4 currency units and a decorated notebook costs 7. She paid exactly 41 currency units with no additional fees. How many decorated notebooks did she buy?"
       },
-      "lawLatex": "C=n\\times p,\\qquad D=C_2-C_1",
+      "lawLatex": "C=np+k(q-p),\\qquad k=\\frac{C-np}{q-p}",
       "idea": {
-        "Ar": "نحسب إجمالي ثمن كل عملية شراء ثم نقارن الإجماليين.",
-        "En": "Compute each total purchase cost, then compare the totals."
+        "Ar": "نفترض أن جميع الدفاتر عادية، ثم نحسب الزيادة في الثمن لكل دفتر مزخرف.",
+        "En": "Start with all plain notebooks, then count the extra cost for each decorated notebook."
       },
       "hints": [
         {
-          "Ar": "عدد الأقلام وحده لا يكفي للمقارنة؛ انتبه إلى ثمن القلم الواحد.",
-          "En": "The number of pens alone is not enough; consider each unit price."
+          "Ar": "كم تدفع لو كانت الدفاتر الثمانية كلها عادية؟",
+          "En": "What would all eight notebooks cost if they were plain?"
         },
         {
-          "Ar": "احسب إجمالي ثمن الأقلام لكل شخص ثم اطرح إجمالي ليلى من إجمالي عمر.",
-          "En": "Calculate each person's total cost, then subtract Layla's total from Omar's."
+          "Ar": "كم تزيد تكلفة استبدال دفتر عادي بآخر مزخرف؟",
+          "En": "How much extra does replacing one plain notebook with a decorated one cost?"
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "ثمن مشتريات ليلى $5\\times6=30$.",
-            "En": "Layla's total is $5\\times6=30$."
+            "Ar": "لو كانت كلها عادية لدُفع $8\\times4=32$ وحدة نقدية.",
+            "En": "If all were plain, the cost would be $8\\times4=32$ currency units."
           },
           {
-            "Ar": "ثمن مشتريات عمر $4\\times11=44$.",
-            "En": "Omar's total is $4\\times11=44$."
+            "Ar": "الزيادة الكلية $41-32=9$، والزيادة لكل دفتر مزخرف $7-4=3$.",
+            "En": "Total extra cost is $41-32=9$, and extra cost per decorated notebook is $7-4=3$."
           },
           {
-            "Ar": "الفرق $44-30=14$ وحدة نقدية.",
-            "En": "The difference is $44-30=14$ currency units."
+            "Ar": "عدد الدفاتر المزخرفة $9/3=3$.",
+            "En": "The number of decorated notebooks is $9/3=3$."
           }
         ],
         "result": {
-          "Ar": "14",
-          "En": "14"
+          "Ar": "3",
+          "En": "3"
         },
         "verification": {
-          "Ar": "$30+14=44$، وهو المبلغ الذي دفعه عمر.",
-          "En": "$30+14=44$, which equals Omar's total."
+          "Ar": "خمسة عادية وثلاثة مزخرفة: $5+3=8$ و$5\\times4+3\\times7=41$.",
+          "En": "Five plain and three decorated: $5+3=8$ and $5\\times4+3\\times7=41$."
         },
         "unit": {
-          "Ar": "وحدة نقدية",
-          "En": "currency unit"
+          "Ar": "دفاتر",
+          "En": "notebooks"
         },
         "commonError": {
-          "Ar": "طرح سعري القلم الواحد بدلاً من طرح إجمالي التكلفتين.",
-          "En": "Subtracts the unit prices instead of the total costs."
+          "Ar": "اعتبار الزيادة الكلية عدداً للدفاتر بدلاً من قسمتها على الزيادة لكل دفتر.",
+          "En": "Treats the total extra cost as a notebook count instead of dividing by the per-item increment."
         }
       },
       "options": [
         {
-          "value": "1",
-          "isCorrect": false,
-          "distractorReason": {
-            "Ar": "$5-4=1$؛ قارن عدد الأقلام فقط.",
-            "En": "$5-4=1$: compares pen counts only."
-          }
-        },
-        {
           "value": "5",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "طرح سعري القلم الواحد $11-6=5$ بدلاً من طرح الإجماليين.",
-            "En": "Subtracts the unit prices $11-6=5$ rather than the two total costs."
+            "Ar": "حسب عدد الدفاتر العادية، وهو 8 ناقص 3.",
+            "En": "Reports the plain notebook count, 8 minus 3."
           }
         },
         {
-          "value": "14",
+          "value": "9",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب الزيادة النقدية 41 ناقص 32، ولم يقسمها على فرق السعر.",
+            "En": "Computes the extra cost 41 minus 32 without dividing by the price difference."
+          }
+        },
+        {
+          "value": "3",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "74",
+          "value": "8",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "$30+44=74$؛ جمع الإجماليين.",
-            "En": "$30+44=74$: adds the totals."
+            "Ar": "اعتبر جميع الدفاتر مزخرفة، وهذا يكلف 56 لا 41.",
+            "En": "Assumes all notebooks are decorated, which costs 56 rather than 41."
           }
         }
       ],
       "candidateChanges": [
         "Changed Omar's unit price from 8 to 11; original total difference 2 also equaled the unit-price difference, allowing a wrong method to yield the correct answer. New total difference 14 differs from quantity gap 1 and unit-price gap 5; adjusted distractors and solution.",
-        "Make total-cost comparison explicit in Arabic; generalize formula and verify wrong shortcuts cannot equal the key."
+        "Make total-cost comparison explicit in Arabic; generalize formula and verify wrong shortcuts cannot equal the key.",
+        "SUPERSEDING PRACTICE REDESIGN: Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729."
       ],
-      "sourceHolds": [],
+      "sourceHolds": [
+        "Fresh global/internal/addition rescreen and grade 4 reserve allocation pending."
+      ],
       "visualRecommendation": null,
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -655,7 +658,7 @@
       "optionsReviewed": 20,
       "wrongReasonsReviewedBilingually": 15,
       "rowsCorrected": 5,
-      "answerKeysChanged": 1
+      "answerKeysChanged": 2
     },
     "entries": [
       {
@@ -694,23 +697,23 @@
       {
         "group": 62,
         "draftKey": "diversity-g62",
-        "derivation": "5*6=30; 4*11=44; 44-30=14",
-        "correctKey": "14",
+        "derivation": "(41-8*4)/(7-4)=3; 5*4+3*7=41",
+        "correctKey": "3",
         "keyMatches": true,
         "wrongOptionEvidence": [
           {
-            "value": "1",
-            "derivation": "5-4=1",
-            "bilingual": true
-          },
-          {
             "value": "5",
-            "derivation": "11-6=5",
+            "derivation": "plain count 8-3",
             "bilingual": true
           },
           {
-            "value": "74",
-            "derivation": "30+44=74",
+            "value": "9",
+            "derivation": "41-32",
+            "bilingual": true
+          },
+          {
+            "value": "8",
+            "derivation": "all decorated costs 56",
             "bilingual": true
           }
         ],
@@ -720,9 +723,11 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Make total-cost comparison explicit in Arabic; generalize formula and verify wrong shortcuts cannot equal the key."
+          "Superseding practice redesign and independent option review: Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729."
         ],
-        "sourceHolds": []
+        "sourceHolds": [
+          "Fresh global/internal/addition rescreen and grade 4 reserve allocation pending."
+        ]
       },
       {
         "group": 64,
@@ -860,6 +865,16 @@
       "newKey": "7",
       "reason": "Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments.",
       "screen": "35 live primary skill examples and V118/V124 log additions inspected; full rescreen pending."
-    }
+    },
+    "practiceRedesigns": [
+      {
+        "group": 62,
+        "previousBlob": "a38ab4c072e2d8deb7d53ace508cb3be18d498b4",
+        "priorKey": "14",
+        "newKey": "3",
+        "reason": "Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729.",
+        "screen": "Existing mapped practice examples reviewed; fresh global screen pending."
+      }
+    ]
   }
 }
