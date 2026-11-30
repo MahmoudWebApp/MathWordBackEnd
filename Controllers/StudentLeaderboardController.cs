@@ -139,7 +139,7 @@ public sealed class StudentLeaderboardController : ControllerBase
         var ids = pageScores.Select(x => x.UserId).ToList();
         var names = await _db.Users.AsNoTracking()
             .Where(u => ids.Contains(u.Id))
-            .Select(u => new { u.Id, u.FullName, u.ShareLeaderboardFullName })
+            .Select(u => new { u.Id, u.FullName, u.ShareLeaderboardFullName, u.DisplayName, u.AvatarKey })
             .ToDictionaryAsync(x => x.Id, ct);
         var arabic = LanguageHelper.GetLanguageFromRequest(Request) != "en";
         var entries = pageScores
@@ -147,7 +147,8 @@ public sealed class StudentLeaderboardController : ControllerBase
             {
                 Rank = (page - 1) * pageSize + offset + 1,
                 // Full names are opt-in; abbreviated names remain the default.
-                DisplayName = names.GetValueOrDefault(x.UserId) is { ShareLeaderboardFullName: true } profile && !string.IsNullOrWhiteSpace(profile.FullName) ? profile.FullName.Trim() : AbbreviatedName(names.GetValueOrDefault(x.UserId)?.FullName, arabic),
+                AvatarKey = names.GetValueOrDefault(x.UserId)?.AvatarKey,
+                DisplayName = names.GetValueOrDefault(x.UserId) is { DisplayName: { Length: > 0 } } custom ? custom.DisplayName : names.GetValueOrDefault(x.UserId) is { ShareLeaderboardFullName: true } profile && !string.IsNullOrWhiteSpace(profile.FullName) ? profile.FullName.Trim() : AbbreviatedName(names.GetValueOrDefault(x.UserId)?.FullName, arabic),
                 x.SolvedProblems,
                 x.Points,
                 x.FirstTryCorrect,
