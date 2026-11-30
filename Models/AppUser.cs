@@ -40,6 +40,8 @@ namespace MathWorldAPI.Models
         public List<SocialLogin> SocialLogins { get; set; } = new();
 
         public string? ProfilePicture { get; set; }
+        [JsonIgnore] public string? AvatarKey { get; set; }
+        [JsonIgnore] public string? DisplayName { get; set; }
         public DateTime? LastLoginAt { get; set; }
     }
 }
