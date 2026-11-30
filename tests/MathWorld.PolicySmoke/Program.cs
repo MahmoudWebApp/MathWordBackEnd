@@ -444,7 +444,30 @@ Assert(!GeometrySceneValidator.TryParse(
 Assert(!GeometrySceneValidator.TryParse(
         DiagramJson("""{"id":"out","type":"point","x":10001,"y":0}"""), out _),
     "Primitive coordinates must respect shared +/-10000 bounds.");
-Console.WriteLine("PASS: geometry bilingual alt text, bounded coordinates and signed arc validation.");
+// Reproduce the exact persistence shape emitted by AdminProblemDiagramsController.
+var fullSceneJson = DiagramJson(signedArc);
+Assert(GeometrySceneValidator.TryParse(fullSceneJson, out var fullScene),
+    "Full authoring scene must validate.");
+var storedGeometryJson = JsonSerializer.Serialize(new
+{
+    schemaVersion = 1,
+    viewport = fullScene.GetProperty("viewport"),
+    objects = fullScene.GetProperty("objects")
+});
+Assert(!GeometrySceneValidator.TryParse(storedGeometryJson, out _),
+    "Authoring must still reject scenes lacking embedded bilingual descriptions.");
+Assert(GeometrySceneValidator.TryParseStored(storedGeometryJson, "رسم هندسي", "Geometry figure", out var storedScene)
+    && storedScene.GetProperty("objects").GetArrayLength() == 1,
+    "Stored geometry must validate with separate bilingual description columns.");
+Assert(!GeometrySceneValidator.TryParseStored(storedGeometryJson, "", "Geometry figure", out _),
+    "Stored geometry must reject blank Arabic description.");
+Assert(!GeometrySceneValidator.TryParseStored(storedGeometryJson, "رسم هندسي", new string('a', 501), out _),
+    "Stored geometry must reject an overlong English description.");
+Assert(!GeometrySceneValidator.TryParseStored(
+    storedGeometryJson.Replace("\"radius\":30", "\"radius\":-30"),
+    "رسم هندسي", "Geometry figure", out _),
+    "Stored geometry must still reject invalid primitives.");
+Console.WriteLine("PASS: geometry authoring and persistence contracts, bilingual alt text, bounded coordinates and signed arc validation.");
 
 
 var discountStart = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
