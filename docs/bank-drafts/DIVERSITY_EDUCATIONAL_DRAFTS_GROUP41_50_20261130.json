@@ -829,97 +829,103 @@
         "category": 3
       },
       "title": {
-        "Ar": "استنتاج العرض من المحيط",
-        "En": "Recovering width from perimeter"
+        "Ar": "محيط شكل مكوّن من مستطيلين",
+        "En": "Perimeter of a shape made of two rectangles"
       },
       "question": {
-        "Ar": "محيط مستطيل $30$ سم وطوله $9$ سم. ما عرضه بالسنتيمتر؟",
-        "En": "A rectangle has perimeter 30 cm and length 9 cm. What is its width in centimeters?"
+        "Ar": "وُضع مستطيلان متطابقان جنباً إلى جنب دون تداخل، بحيث يتطابق ضلع قصير من الأول مع ضلع قصير من الثاني تماماً. طول الضلع الطويل لكل منهما 8 سم، ومحيط الشكل المستطيل الناتج 42 سم. ما طول الضلع القصير لكل مستطيل بالسنتيمتر؟",
+        "En": "Two identical rectangles are placed side by side without overlap, sharing one complete short side. Each long side is 8 cm, and the resulting rectangle has perimeter 42 cm. What is the length of each short side in centimeters?"
       },
-      "lawLatex": "P=2(l+w)",
+      "lawLatex": "P=2(L+w),\\qquad L=2l",
       "idea": {
-        "Ar": "نقسم المحيط على اثنين للحصول على مجموع الطول والعرض.",
-        "En": "Halve the perimeter to obtain the sum of length and width."
+        "Ar": "نحسب طول الشكل الناتج من جمع الطولين، ولا نحسب الحد المشترك ضمن المحيط الخارجي.",
+        "En": "Combine the two lengths; the shared edge is not part of the outer perimeter."
       },
       "hints": [
         {
-          "Ar": "نصف المحيط يساوي مجموع بعدين.",
-          "En": "Half the perimeter equals the sum of the two dimensions."
+          "Ar": "كم يبلغ طول الشكل الناتج من وضع المستطيلين جنباً إلى جنب؟",
+          "En": "What is the length of the combined rectangle?"
         },
         {
-          "Ar": "اطرح الطول من نصف المحيط.",
-          "En": "Subtract the length from half the perimeter."
+          "Ar": "اقسم المحيط على اثنين ثم اطرح الطول الكلي.",
+          "En": "Halve the perimeter, then subtract the combined length."
         }
       ],
       "solution": {
         "steps": [
           {
-            "Ar": "$30=2(9+w)$.",
-            "En": "$30=2(9+w)$."
+            "Ar": "طول الشكل الناتج $8+8=16$ سم.",
+            "En": "The combined length is $8+8=16$ cm."
           },
           {
-            "Ar": "$15=9+w$، ومنه $w=6$ سم.",
-            "En": "$15=9+w$, hence $w=6$ cm."
+            "Ar": "نصف المحيط $42/2=21$ سم، وهو مجموع الطول والعرض.",
+            "En": "Half the perimeter is $42/2=21$ cm, the sum of length and width."
+          },
+          {
+            "Ar": "طول الضلع القصير $21-16=5$ سم.",
+            "En": "The short side is $21-16=5$ cm."
           }
         ],
         "result": {
-          "Ar": "6",
-          "En": "6"
+          "Ar": "5",
+          "En": "5"
         },
         "verification": {
-          "Ar": "$2(9+6)=30$ سم.",
-          "En": "$2(9+6)=30$ cm."
+          "Ar": "المحيط الخارجي $16+5+16+5=42$ سم.",
+          "En": "The outer perimeter is $16+5+16+5=42$ cm."
         },
         "unit": {
           "Ar": "سم",
           "En": "cm"
         },
         "commonError": {
-          "Ar": "طرح الطولين من المحيط دون قسمة الباقي على 2.",
-          "En": "Subtracts both lengths but does not halve the remainder."
+          "Ar": "استخدام طول مستطيل واحد بدلاً من طول الشكل الناتج.",
+          "En": "Uses the length of one rectangle rather than the combined length."
         }
       },
       "options": [
         {
-          "value": "6",
+          "value": "5",
           "isCorrect": true,
           "distractorReason": null
         },
         {
-          "value": "12",
+          "value": "13",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "طرح مجموع الطولين من المحيط: $30-2(9)=12$، لكنه لم يقسم الناتج على 2.",
-            "En": "Subtracts the two lengths from the perimeter: $30-2(9)=12$, but fails to halve the result."
+            "Ar": "حسب $21-8=13$ مستخدماً طول مستطيل واحد.",
+            "En": "Computes $21-8=13$ using only one rectangle's length."
+          }
+        },
+        {
+          "value": "10",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "طرح الطولين الخارجيين: $42-32=10$، ولم يقسم الباقي على اثنين.",
+            "En": "Subtracts the two outer long sides: $42-32=10$, but fails to halve the remainder."
           }
         },
         {
           "value": "21",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "طرح طولاً واحداً من المحيط الكامل.",
-            "En": "Subtracts one length from the full perimeter."
-          }
-        },
-        {
-          "value": "15",
-          "isCorrect": false,
-          "distractorReason": {
-            "Ar": "حسب نصف المحيط دون طرح الطول.",
-            "En": "Uses half the perimeter without subtracting the length."
+            "Ar": "اكتفى بنصف المحيط دون طرح الطول الكلي.",
+            "En": "Stops at half the perimeter without subtracting the combined length."
           }
         }
       ],
       "candidateChanges": [
-        "Make perimeter distractor reproducible and recommend a question-safe schematic without scale disclosure."
+        "Make perimeter distractor reproducible and recommend a question-safe schematic without scale disclosure.",
+        "SUPERSEDING PRACTICE REDESIGN: Composite perimeter of two identical rectangles joined along one short side; differs from a single rectangle inverse perimeter and #1882 cut-boundary increase."
       ],
       "sourceHolds": [
-        "Group 67 is subset; count unique questions only."
+        "Group 67 is subset; count unique questions only.",
+        "Fresh global/internal/addition rescreen and visual rendering required."
       ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
       "visualRecommendation": {
-        "Ar": "مستطيل تخطيطي يبيّن طول 9 سم والمحيط 30 سم، والعرض مجهول برمز w دون كتابة قيمته؛ لا يرسم بمقياس يكشف العرض.",
-        "En": "Schematic rectangle labeled length 9 cm, perimeter 30 cm, and unknown width w; avoid a scale or annotation revealing the width."
+        "Ar": "مستطيلان متطابقان يشتركان في ضلع قصير، خط داخلي متقطع، طول كل منهما 8 سم والمحيط الخارجي 42 سم؛ الضلع القصير مجهول دون إظهار 5 أو مقياس كاشف.",
+        "En": "Two congruent rectangles sharing a short side, dashed internal edge, each length 8 cm and outer perimeter 42 cm; label unknown short side without 5 or a revealing scale."
       }
     },
     {
@@ -1150,7 +1156,7 @@
       "optionsReviewed": 40,
       "wrongReasonsReviewedBilingually": 30,
       "rowsCorrected": 10,
-      "answerKeysChanged": 1
+      "answerKeysChanged": 2
     },
     "entries": [
       {
@@ -1386,22 +1392,22 @@
       {
         "group": 48,
         "draftKey": "diversity-g48",
-        "derivation": "30/2-9=6",
-        "correctKey": "6",
+        "derivation": "42/2 - 2*8=5",
+        "correctKey": "5",
         "wrongOptionEvidence": [
           {
-            "value": "12",
-            "derivation": "30-2*9",
+            "value": "13",
+            "derivation": "21-8",
+            "bilingual": true
+          },
+          {
+            "value": "10",
+            "derivation": "42-32",
             "bilingual": true
           },
           {
             "value": "21",
-            "derivation": "30-9",
-            "bilingual": true
-          },
-          {
-            "value": "15",
-            "derivation": "30/2",
+            "derivation": "42/2",
             "bilingual": true
           }
         ],
@@ -1411,11 +1417,13 @@
         "delimiterParity": true,
         "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
         "changes": [
-          "Make perimeter distractor reproducible and recommend a question-safe schematic without scale disclosure."
+          "Superseding practice redesign and independent option review: Composite perimeter of two identical rectangles joined along one short side; differs from a single rectangle inverse perimeter and #1882 cut-boundary increase."
         ],
         "sourceHolds": [
-          "Group 67 is subset; count unique questions only."
-        ]
+          "Group 67 is subset; count unique questions only.",
+          "Fresh global/internal/addition rescreen and visual rendering required."
+        ],
+        "keyMatches": true
       },
       {
         "group": 49,
@@ -1508,6 +1516,16 @@
       "liveDuplicateId": 2573,
       "reason": "Replaces identical #2573 inverse side count with nonregular convex hexagon angle allocation; #2865 instead compares angle sums of polygons with differing side counts.",
       "screen": "Targeted geometry search: 109 live keyword hits inspected, including #3292/#2573; additional category3/8 keyword search returned #698/#1734/#3292. Full rescreen pending."
-    }
+    },
+    "practiceRedesigns": [
+      {
+        "group": 48,
+        "previousBlob": "b9dae2dc2623e98287e882d2e10ad2192f24ef80",
+        "priorKey": "6",
+        "newKey": "5",
+        "reason": "Composite perimeter of two identical rectangles joined along one short side; differs from a single rectangle inverse perimeter and #1882 cut-boundary increase.",
+        "screen": "Existing mapped practice examples reviewed; fresh global screen pending."
+      }
+    ]
   }
 }
