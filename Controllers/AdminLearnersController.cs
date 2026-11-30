@@ -54,9 +54,13 @@ namespace MathWorldAPI.Controllers
                     $@"SELECT * FROM ""Users"" WHERE ""Id""={learnerId} FOR UPDATE")
                     .SingleOrDefaultAsync(ct);
                 if (student is null || student.Role != "Student") return NotFound(new { Message = "UserNotFound" });
-                if (await _db.PremiumCheckoutOrders.AnyAsync(x => x.StudentId == learnerId, ct) ||
-                    await _db.PremiumAccessCodes.AnyAsync(x => x.RedeemedByUserId == learnerId, ct))
+                if (await _db.PremiumCheckoutOrders.AnyAsync(x => x.StudentId == learnerId, ct))
                     return Conflict(new { Message = "LearnerHasProtectedBillingHistory" });
+
+                // Gift codes are free, single-use grants, not paid checkout records.
+                // Keep redemption time so an unlinked code can never be reused.
+                await _db.PremiumAccessCodes.Where(x => x.RedeemedByUserId == learnerId && x.RedeemedAtUtc != null)
+                    .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.RedeemedByUserId, (int?)null), ct);
 
                 // User-owned audit events and manual grants are restrictive FKs.
                 // Delete only this learner's data, not other learners or staff logs.

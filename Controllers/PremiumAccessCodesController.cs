@@ -36,6 +36,7 @@ public sealed class PremiumAccessCodesController : ControllerBase
     public sealed class CreateCodeRequest
     {
         public string Label { get; set; } = "";
+        public bool IsTestCode { get; set; }
         public int PremiumDays { get; set; } = 365;
         public int ExpiresInDays { get; set; } = 30;
     }
@@ -75,6 +76,7 @@ public sealed class PremiumAccessCodesController : ControllerBase
             CodeHash = Digest(normalized),
             Label = label,
             PremiumDays = request.PremiumDays,
+            IsTestCode = request.IsTestCode,
             CreatedByAdminId = admin.Value,
             CreatedAtUtc = now,
             ExpiresAtUtc = now.AddDays(request.ExpiresInDays)
@@ -86,7 +88,7 @@ public sealed class PremiumAccessCodesController : ControllerBase
         Response.Headers.CacheControl = "no-store";
         return Ok(new
         {
-            code.Id, Code = display, code.Label, code.PremiumDays,
+            code.Id, Code = display, code.Label, code.PremiumDays, code.IsTestCode,
             code.CreatedAtUtc, code.ExpiresAtUtc, SingleUse = true,
             DiscountType = "Gift100Percent", PaymentRequired = false
         });
@@ -96,7 +98,7 @@ public sealed class PremiumAccessCodesController : ControllerBase
     [Authorize(Roles = "Admin")]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> List([FromQuery] int page = 1,
-        [FromQuery] int pageSize = 20, CancellationToken ct = default)
+        [FromQuery] int pageSize = 20, [FromQuery] string? status = null, CancellationToken ct = default)
     {
         if (await ActiveUserId("Admin", ct) is null) return Forbid();
         if (page < 1 || pageSize is < 1 or > 50 ||
@@ -104,15 +106,29 @@ public sealed class PremiumAccessCodesController : ControllerBase
             return BadRequest(new { Message = "InvalidPagination" });
 
         var now = DateTime.UtcNow;
-        var total = await _db.PremiumAccessCodes.CountAsync(ct);
-        var rows = await _db.PremiumAccessCodes.AsNoTracking()
+        var query = _db.PremiumAccessCodes.AsNoTracking();
+        switch (status)
+        {
+            case null: case "All": break;
+            case "Available": query = query.Where(x => x.RedeemedAtUtc == null && x.RevokedAtUtc == null && x.ExpiresAtUtc > now); break;
+            case "Redeemed": query = query.Where(x => x.RedeemedAtUtc != null && x.RedeemedByUserId != null); break;
+            case "Expired": query = query.Where(x => x.RedeemedAtUtc == null && x.RevokedAtUtc == null && x.ExpiresAtUtc <= now); break;
+            case "Revoked": query = query.Where(x => x.RevokedAtUtc != null); break;
+            case "Test": query = query.Where(x => x.IsTestCode); break;
+            case "Orphaned": query = query.Where(x => x.RedeemedAtUtc != null && x.RedeemedByUserId == null); break;
+            default: return BadRequest(new { Message = "InvalidPremiumCodeFilter" });
+        }
+        var deletable = DeletableCodes(now);
+        var total = await query.CountAsync(ct);
+        var rows = await query
             .OrderByDescending(x => x.CreatedAtUtc).ThenByDescending(x => x.Id)
             .Skip((page - 1) * pageSize).Take(pageSize)
             .Select(x => new
             {
-                x.Id, x.Label, x.PremiumDays, x.CreatedByAdminId,
+                x.Id, x.Label, x.PremiumDays, x.IsTestCode, x.CreatedByAdminId,
                 x.CreatedAtUtc, x.ExpiresAtUtc, x.RedeemedByUserId,
-                x.RedeemedAtUtc, x.RevokedAtUtc
+                x.RedeemedAtUtc, x.RevokedAtUtc,
+                CanDelete = deletable.Any(d => d.Id == x.Id)
             }).ToListAsync(ct);
 
         return Ok(new
@@ -120,14 +136,62 @@ public sealed class PremiumAccessCodesController : ControllerBase
             Total = total, Page = page, PageSize = pageSize,
             Codes = rows.Select(x => new
             {
-                x.Id, x.Label, x.PremiumDays, x.CreatedByAdminId,
+                x.Id, x.Label, x.PremiumDays, x.IsTestCode, x.CreatedByAdminId,
                 x.CreatedAtUtc, x.ExpiresAtUtc, x.RedeemedByUserId,
-                x.RedeemedAtUtc, x.RevokedAtUtc,
-                Status = x.RedeemedAtUtc.HasValue ? "Redeemed" :
+                x.RedeemedAtUtc, x.RevokedAtUtc, x.CanDelete,
+                Status = x.RedeemedAtUtc.HasValue && !x.RedeemedByUserId.HasValue ? "Orphaned" :
+                    x.RedeemedAtUtc.HasValue ? "Redeemed" :
                     x.RevokedAtUtc.HasValue ? "Revoked" :
                     x.ExpiresAtUtc <= now ? "Expired" : "Available"
             }).ToList()
         });
+    }
+
+    // Never delete a redeemed code still attached to a learner with active Premium.
+    // The subscription grant and notifications remain independent audit records.
+    private IQueryable<PremiumAccessCode> DeletableCodes(DateTime now) =>
+        _db.PremiumAccessCodes.Where(x => x.RedeemedAtUtc == null ||
+            x.RedeemedByUserId == null ||
+            (x.ExpiresAtUtc <= now &&
+             !_db.Users.Any(u => u.Id == x.RedeemedByUserId &&
+                u.SubscriptionType.ToLower() == "premium" &&
+                (u.PremiumExpiresAtUtc == null || u.PremiumExpiresAtUtc > now))));
+
+    public sealed record DeleteCodesRequest(long[]? Ids, bool Confirm = false, bool CleanupExpired = false, bool CleanupTest = false);
+
+    [HttpPost("admin/premium-codes/delete")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> DeleteCodes(DeleteCodesRequest input, CancellationToken ct)
+    {
+        var admin = await ActiveUserId("Admin", ct);
+        if (admin is null) return Forbid();
+        var ids = input.Ids?.Distinct().ToArray() ?? Array.Empty<long>();
+        if (!input.Confirm || (input.CleanupExpired && input.CleanupTest) ||
+            ((input.CleanupExpired || input.CleanupTest) && ids.Length != 0) ||
+            (!input.CleanupExpired && !input.CleanupTest && (ids.Length == 0 || ids.Length > 100 || ids.Any(x => x <= 0))))
+            return BadRequest(new { Message = "DeletionConfirmationRequired" });
+
+        var now = DateTime.UtcNow;
+        await using var tx = await _db.Database.BeginTransactionAsync(ct);
+        var candidates = DeletableCodes(now);
+        candidates = input.CleanupExpired
+            ? candidates.Where(x => x.ExpiresAtUtc <= now ||
+                (x.RedeemedAtUtc != null && x.RedeemedByUserId == null))
+            : input.CleanupTest ? candidates.Where(x => x.IsTestCode)
+            : candidates.Where(x => ids.Contains(x.Id));
+        // A single conditional SQL DELETE keeps eligibility enforcement on the server.
+        var deleted = await candidates.ExecuteDeleteAsync(ct);
+        if (!input.CleanupExpired && !input.CleanupTest && deleted != ids.Length)
+            return Conflict(new { Message = "PremiumCodeDeletionNotAllowed" });
+        _db.PlatformActivityEvents.Add(new PlatformActivityEvent
+        {
+            ActorUserId = admin.Value, ActorRole = "Admin", Action = "PremiumCodesDeleted",
+            Resource = "PremiumAccessCode", ResourceId = input.CleanupExpired ? $"expired:{deleted}" : input.CleanupTest ? $"test:{deleted}" : $"selected:{deleted}",
+            Origin = "api"
+        });
+        await _db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
+        return Ok(new { Deleted = deleted });
     }
 
     [HttpPut("admin/premium-codes/{id:long}/revoke")]

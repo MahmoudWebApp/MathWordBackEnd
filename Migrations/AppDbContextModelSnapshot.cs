@@ -118,6 +118,7 @@ namespace MathWorldAPI.Migrations
                     b.HasKey("Id");
                     b.HasIndex("UserId", "StartRequestId").IsUnique();
                     b.HasIndex("UserId", "ScopeKey").IsUnique().HasFilter("\"Kind\" = 'daily' OR (\"CompletedAtUtc\" IS NULL AND \"AbandonedAtUtc\" IS NULL)");
+                    b.HasIndex("UserId", "TrackId", "Id").HasDatabaseName("IX_LearningSessions_UserTrackId");
                     b.ToTable("LearningSessions", t =>
                     {
                         t.HasCheckConstraint("CK_LearningSessions_Abandoned", "\"AbandonedAtUtc\" IS NULL OR (\"Kind\" = 'practice' AND \"CompletedAtUtc\" IS NULL AND \"HintsRevealed\" = 0)");
@@ -142,6 +143,7 @@ namespace MathWorldAPI.Migrations
                     b.HasKey("SessionId", "RequestId");
                     b.HasIndex("SessionId", "Position", "AttemptNumber").IsUnique();
                     b.HasIndex("SessionId", "Position").IsUnique().HasFilter("\"IsCorrect\"");
+                    b.HasIndex("SessionId", "ProblemId", "SubmittedAtUtc").HasDatabaseName("IX_LearningSessionAttempts_SessionProblemSubmitted");
                     b.ToTable("LearningSessionAttempts", t => t.HasCheckConstraint("CK_LearningSessionAttempts_Position", "\"Position\" BETWEEN 0 AND 9 AND \"AttemptNumber\" > 0 AND \"ProblemId\" > 0 AND \"SelectedOptionId\" > 0"));
                 });
 
@@ -534,6 +536,7 @@ namespace MathWorldAPI.Migrations
                         .IsRequired()
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)");
+                    b.Property<bool>("IsTestCode").HasColumnType("boolean");
                     b.Property<int>("PremiumDays").HasColumnType("integer");
                     b.Property<int>("CreatedByAdminId").HasColumnType("integer");
                     b.Property<DateTime>("CreatedAtUtc").HasColumnType("timestamp with time zone");
@@ -1131,6 +1134,7 @@ namespace MathWorldAPI.Migrations
                     b.HasIndex("UserId", "SubmittedAt");
 
                     b.Property<int>("PracticeScopeId").ValueGeneratedOnAdd().HasColumnType("integer").HasDefaultValue(0);
+                    b.HasIndex("UserId", "PracticeScopeId", "SubmittedAt").HasDatabaseName("IX_ProblemAttempts_UserScopeSubmitted");
                     b.ToTable("ProblemAttempts",t=>t.HasCheckConstraint("CK_ProblemAttempts_PracticeScope","\"PracticeScopeId\" >= 0"));
                 });
 
@@ -1380,6 +1384,7 @@ namespace MathWorldAPI.Migrations
                         .IsUnique().HasFilter("\"PracticeScopeId\" = 0");
                     b.HasIndex("UserId","ProblemId","PracticeScopeId").IsUnique();
 
+                    b.HasIndex("UserId", "PracticeScopeId", "IsErrorNotebookArchived", "NextReviewAt", "ProblemId").HasDatabaseName("IX_UserProgresses_NotebookScopeReview").HasFilter("\"IsInErrorNotebook\"");
                     b.ToTable("UserProgresses",t=>t.HasCheckConstraint("CK_UserProgresses_PracticeScope","\"PracticeScopeId\" >= 0 AND (\"PracticeScopeId\" = 0 OR NOT \"IsFavorite\")"));
                 });
 

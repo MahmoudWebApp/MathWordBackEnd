@@ -9,6 +9,7 @@ public sealed class PremiumAccessCode
     public long Id { get; set; }
     public string CodeHash { get; set; } = string.Empty;
     public string Label { get; set; } = string.Empty;
+    public bool IsTestCode { get; set; }
     public int PremiumDays { get; set; } = 365;
     public int CreatedByAdminId { get; set; }
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
