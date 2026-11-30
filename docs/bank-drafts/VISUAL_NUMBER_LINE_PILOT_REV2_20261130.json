@@ -1,0 +1,1300 @@
+{
+  "status": "OFFLINE_PILOT_REV2_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "sourceAuditCommit": "713d684182f1e454a42cf3b97563b7c37b2ebd90",
+  "prerequisiteFix": "0d09af30bf3838614916627378a821f69aa46d9b",
+  "endpoint": "PUT /api/admin/problems/{problemId}/diagram",
+  "checks": {
+    "scenes": 8,
+    "uniqueProblemIds": 8,
+    "primitiveContractStaticCheck": true,
+    "actualDotnetValidatorExecuted": false,
+    "visualWebVerified": false,
+    "visualFlutterVerified": false,
+    "visualPdfVerified": false,
+    "visualWordVerified": false,
+    "productionWrites": false,
+    "liveSourceGuardsMatched": 8,
+    "allOptionRecordsRead": 32,
+    "uniqueCorrectKeyVerified": 8,
+    "geometryMathVerified": 8,
+    "exporterLabelAnchorApproximationChecked": 8
+  },
+  "notes": [
+    "Existing primitives only, not a new numberLine type. Rays drawn separately above baseline so hollow marker remains unfilled and shading distinguishable in monochrome; endpoint aligned with tick. Fraction markers use points and only whole-number tick labels. Exact label placement, clipping and contrast require rendered tests; current exporter labels anchor x+7,y-8. These are draft scenes, not approval of final rendering.",
+    "Source guard refers to original read-only query fields, not official SourceFingerprint. Recheck all live options and stem before authorized changes. Update title/preview/hints if needed and reconcile preexisting repairs. No production writes.",
+    "Revision 2: lower labelled tick start to reserve clearance for the current exporter's x+7,y-8 label anchor, shorten unlabelled ticks, extend 2236 axis to include every offered value. These are geometric estimates, not actual text measurement or client rendering. Labels may still require centered placement and actual renderer adaptation. Source rechecked read-only; all eight diagrams still absent."
+  ],
+  "rows": [
+    {
+      "problemId": 477,
+      "sourceGuard": "d562074eda752eb2a62799bf0ae35b37",
+      "correctOptionId": 1898,
+      "correctValue": "\\frac58",
+      "originalStemPreserved": true,
+      "semantic": {
+        "kind": "fraction-ticks",
+        "min": 0,
+        "max": 1,
+        "intervalCount": 8,
+        "markedTickIndices": [
+          5
+        ]
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 32,
+              "y1": 82,
+              "x2": 328,
+              "y2": 82
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 108,
+              "x2": 32,
+              "y2": 74,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 69,
+              "y1": 90,
+              "x2": 69,
+              "y2": 74
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 106,
+              "y1": 90,
+              "x2": 106,
+              "y2": 74
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 143,
+              "y1": 90,
+              "x2": 143,
+              "y2": 74
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 90,
+              "x2": 180,
+              "y2": 74
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 217,
+              "y1": 90,
+              "x2": 217,
+              "y2": 74
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 254,
+              "y1": 90,
+              "x2": 254,
+              "y2": 74
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 291,
+              "y1": 90,
+              "x2": 291,
+              "y2": 74
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 328,
+              "y1": 108,
+              "x2": 328,
+              "y2": 74,
+              "label": "1"
+            },
+            {
+              "id": "marked-5",
+              "type": "point",
+              "x": 217,
+              "y": 82
+            }
+          ],
+          "altTextAr": "خط أعداد من 0 إلى 1 مقسم إلى ثمانية أجزاء متساوية، مع علامة مميزة عند التدريجة الخامسة بعد الصفر.",
+          "altTextEn": "Number line from 0 to 1 in eight equal intervals, with the fifth tick after zero marked."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1897,
+          "value": "\\frac38"
+        },
+        {
+          "correct": true,
+          "id": 1898,
+          "value": "\\frac58"
+        },
+        {
+          "correct": false,
+          "id": 1899,
+          "value": "\\frac57"
+        },
+        {
+          "correct": false,
+          "id": 1900,
+          "value": "\\frac85"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1603,
+      "sourceGuard": "6237a281b80d75affdb0b190ee9a5ec9",
+      "correctOptionId": 6401,
+      "correctValue": "x>-3",
+      "originalStemPreserved": false,
+      "proposedQuestion": {
+        "Ar": "ما المتباينة التي يمثلها خط الأعداد الآتي؟",
+        "En": "Which inequality is represented by the following number line?"
+      },
+      "semantic": {
+        "kind": "inequality-ray",
+        "boundary": -3,
+        "direction": "right",
+        "closed": false,
+        "axisMin": -6,
+        "axisMax": 0
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 336,
+              "y2": 94
+            },
+            {
+              "id": "axis-left-a",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 89
+            },
+            {
+              "id": "axis-left-b",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 99
+            },
+            {
+              "id": "axis-right-a",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 89
+            },
+            {
+              "id": "axis-right-b",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 99
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 120,
+              "x2": 32,
+              "y2": 86,
+              "label": "-6"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 81.33333333333334,
+              "y1": 120,
+              "x2": 81.33333333333334,
+              "y2": 86,
+              "label": "-5"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 130.66666666666669,
+              "y1": 120,
+              "x2": 130.66666666666669,
+              "y2": 86,
+              "label": "-4"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 180,
+              "y1": 120,
+              "x2": 180,
+              "y2": 86,
+              "label": "-3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 229.33333333333334,
+              "y1": 120,
+              "x2": 229.33333333333334,
+              "y2": 86,
+              "label": "-2"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 278.66666666666663,
+              "y1": 120,
+              "x2": 278.66666666666663,
+              "y2": 86,
+              "label": "-1"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 328,
+              "y1": 120,
+              "x2": 328,
+              "y2": 86,
+              "label": "0"
+            },
+            {
+              "id": "solution-ray",
+              "type": "ray",
+              "x1": 185,
+              "y1": 45,
+              "x2": 336,
+              "y2": 45
+            },
+            {
+              "id": "endpoint",
+              "type": "circle",
+              "cx": 180,
+              "cy": 45,
+              "r": 5
+            }
+          ],
+          "altTextAr": "خط أعداد يزداد نحو اليمين، وفوقه شعاع يبدأ عند -3 بدائرة مفتوحة ويمتد نحو اليمين.",
+          "altTextEn": "Number line increasing to the right, with a ray above it starting at -3 with a hollow circle and extending right."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6401,
+          "value": "x>-3"
+        },
+        {
+          "correct": false,
+          "id": 6402,
+          "value": "x\\ge-3"
+        },
+        {
+          "correct": false,
+          "id": 6403,
+          "value": "x<-3"
+        },
+        {
+          "correct": false,
+          "id": 6404,
+          "value": "x\\le-3"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1604,
+      "sourceGuard": "dbf619075de331fd62997a69738bf129",
+      "correctOptionId": 6406,
+      "correctValue": "x\\le4",
+      "originalStemPreserved": false,
+      "proposedQuestion": {
+        "Ar": "ما المتباينة التي يمثلها خط الأعداد الآتي؟",
+        "En": "Which inequality is represented by the following number line?"
+      },
+      "semantic": {
+        "kind": "inequality-ray",
+        "boundary": 4,
+        "direction": "left",
+        "closed": true,
+        "axisMin": 1,
+        "axisMax": 7
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 336,
+              "y2": 94
+            },
+            {
+              "id": "axis-left-a",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 89
+            },
+            {
+              "id": "axis-left-b",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 99
+            },
+            {
+              "id": "axis-right-a",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 89
+            },
+            {
+              "id": "axis-right-b",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 99
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 120,
+              "x2": 32,
+              "y2": 86,
+              "label": "1"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 81.33333333333334,
+              "y1": 120,
+              "x2": 81.33333333333334,
+              "y2": 86,
+              "label": "2"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 130.66666666666669,
+              "y1": 120,
+              "x2": 130.66666666666669,
+              "y2": 86,
+              "label": "3"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 180,
+              "y1": 120,
+              "x2": 180,
+              "y2": 86,
+              "label": "4"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 229.33333333333334,
+              "y1": 120,
+              "x2": 229.33333333333334,
+              "y2": 86,
+              "label": "5"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 278.66666666666663,
+              "y1": 120,
+              "x2": 278.66666666666663,
+              "y2": 86,
+              "label": "6"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 328,
+              "y1": 120,
+              "x2": 328,
+              "y2": 86,
+              "label": "7"
+            },
+            {
+              "id": "solution-ray",
+              "type": "ray",
+              "x1": 180,
+              "y1": 45,
+              "x2": 24,
+              "y2": 45
+            },
+            {
+              "id": "endpoint",
+              "type": "point",
+              "x": 180,
+              "y": 45
+            }
+          ],
+          "altTextAr": "خط أعداد يزداد نحو اليمين، وفوقه شعاع يبدأ عند 4 بدائرة مغلقة ويمتد نحو اليسار.",
+          "altTextEn": "Number line increasing to the right, with a ray above it starting at 4 with a filled circle and extending left."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6405,
+          "value": "x<4"
+        },
+        {
+          "correct": true,
+          "id": 6406,
+          "value": "x\\le4"
+        },
+        {
+          "correct": false,
+          "id": 6407,
+          "value": "x\\ge4"
+        },
+        {
+          "correct": false,
+          "id": 6408,
+          "value": "x>4"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2176,
+      "sourceGuard": "c4dd43312c62abf80d7abf4bd7abc41c",
+      "correctOptionId": 8695,
+      "correctValue": "\\frac36",
+      "originalStemPreserved": true,
+      "semantic": {
+        "kind": "fraction-ticks",
+        "min": 0,
+        "max": 1,
+        "intervalCount": 6,
+        "markedTickIndices": [
+          2,
+          5
+        ]
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 32,
+              "y1": 82,
+              "x2": 328,
+              "y2": 82
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 108,
+              "x2": 32,
+              "y2": 74,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 81.33333333333334,
+              "y1": 90,
+              "x2": 81.33333333333334,
+              "y2": 74
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 130.66666666666669,
+              "y1": 90,
+              "x2": 130.66666666666669,
+              "y2": 74
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 180,
+              "y1": 90,
+              "x2": 180,
+              "y2": 74
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 229.33333333333334,
+              "y1": 90,
+              "x2": 229.33333333333334,
+              "y2": 74
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 278.66666666666663,
+              "y1": 90,
+              "x2": 278.66666666666663,
+              "y2": 74
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 328,
+              "y1": 108,
+              "x2": 328,
+              "y2": 74,
+              "label": "1"
+            },
+            {
+              "id": "marked-2",
+              "type": "point",
+              "x": 130.66666666666669,
+              "y": 82
+            },
+            {
+              "id": "marked-5",
+              "type": "point",
+              "x": 278.66666666666663,
+              "y": 82
+            }
+          ],
+          "altTextAr": "خط أعداد من 0 إلى 1 مقسم إلى ستة أجزاء متساوية، مع تمييز التدريجتين الثانية والخامسة بعد الصفر.",
+          "altTextEn": "Number line from 0 to 1 in six equal intervals, with the second and fifth ticks after zero marked."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8693,
+          "value": "\\frac16"
+        },
+        {
+          "correct": false,
+          "id": 8694,
+          "value": "\\frac26"
+        },
+        {
+          "correct": true,
+          "id": 8695,
+          "value": "\\frac36"
+        },
+        {
+          "correct": false,
+          "id": 8696,
+          "value": "\\frac56"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2236,
+      "sourceGuard": "7f6abe1f44265b426e671ab3142128b9",
+      "correctOptionId": 8933,
+      "correctValue": "-2",
+      "originalStemPreserved": true,
+      "proposedQuestion": null,
+      "semantic": {
+        "kind": "inequality-ray",
+        "boundary": -2,
+        "direction": "right",
+        "closed": false,
+        "axisMin": -4,
+        "axisMax": 4
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 336,
+              "y2": 94
+            },
+            {
+              "id": "axis-left-a",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 89
+            },
+            {
+              "id": "axis-left-b",
+              "type": "segment",
+              "x1": 24,
+              "y1": 94,
+              "x2": 31,
+              "y2": 99
+            },
+            {
+              "id": "axis-right-a",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 89
+            },
+            {
+              "id": "axis-right-b",
+              "type": "segment",
+              "x1": 336,
+              "y1": 94,
+              "x2": 329,
+              "y2": 99
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 120,
+              "x2": 32,
+              "y2": 86,
+              "label": "-4"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 69,
+              "y1": 120,
+              "x2": 69,
+              "y2": 86,
+              "label": "-3"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 106,
+              "y1": 120,
+              "x2": 106,
+              "y2": 86,
+              "label": "-2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 143,
+              "y1": 120,
+              "x2": 143,
+              "y2": 86,
+              "label": "-1"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 120,
+              "x2": 180,
+              "y2": 86,
+              "label": "0"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 217,
+              "y1": 120,
+              "x2": 217,
+              "y2": 86,
+              "label": "1"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 254,
+              "y1": 120,
+              "x2": 254,
+              "y2": 86,
+              "label": "2"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 291,
+              "y1": 120,
+              "x2": 291,
+              "y2": 86,
+              "label": "3"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 328,
+              "y1": 120,
+              "x2": 328,
+              "y2": 86,
+              "label": "4"
+            },
+            {
+              "id": "solution-ray",
+              "type": "ray",
+              "x1": 111,
+              "y1": 45,
+              "x2": 336,
+              "y2": 45
+            },
+            {
+              "id": "endpoint",
+              "type": "circle",
+              "cx": 106,
+              "cy": 45,
+              "r": 5
+            }
+          ],
+          "altTextAr": "خط أعداد يزداد نحو اليمين، وفوقه شعاع يبدأ عند -2 بدائرة مفتوحة ويمتد نحو اليمين.",
+          "altTextEn": "Number line increasing to the right, with a ray above it starting at -2 with a hollow circle and extending right."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 8933,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 8934,
+          "value": "-1.9"
+        },
+        {
+          "correct": false,
+          "id": 8935,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 8936,
+          "value": "3"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2267,
+      "sourceGuard": "e4f3bf36f22f8de94c8df61699ad675a",
+      "correctOptionId": 9060,
+      "correctValue": "\\frac54",
+      "originalStemPreserved": true,
+      "semantic": {
+        "kind": "fraction-ticks",
+        "min": 0,
+        "max": 2,
+        "intervalCount": 8,
+        "markedTickIndices": [
+          5
+        ]
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 32,
+              "y1": 82,
+              "x2": 328,
+              "y2": 82
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 108,
+              "x2": 32,
+              "y2": 74,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 69,
+              "y1": 90,
+              "x2": 69,
+              "y2": 74
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 106,
+              "y1": 90,
+              "x2": 106,
+              "y2": 74
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 143,
+              "y1": 90,
+              "x2": 143,
+              "y2": 74
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 108,
+              "x2": 180,
+              "y2": 74,
+              "label": "1"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 217,
+              "y1": 90,
+              "x2": 217,
+              "y2": 74
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 254,
+              "y1": 90,
+              "x2": 254,
+              "y2": 74
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 291,
+              "y1": 90,
+              "x2": 291,
+              "y2": 74
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 328,
+              "y1": 108,
+              "x2": 328,
+              "y2": 74,
+              "label": "2"
+            },
+            {
+              "id": "marked-5",
+              "type": "point",
+              "x": 217,
+              "y": 82
+            }
+          ],
+          "altTextAr": "خط أعداد من 0 إلى 2، كل وحدة مقسمة إلى أربعة أجزاء متساوية، مع تمييز أول تدريجة بعد 1.",
+          "altTextEn": "Number line from 0 to 2 with four equal intervals per unit; the first tick after 1 is marked."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9057,
+          "value": "\\frac14"
+        },
+        {
+          "correct": false,
+          "id": 9058,
+          "value": "\\frac34"
+        },
+        {
+          "correct": false,
+          "id": 9059,
+          "value": "\\frac44"
+        },
+        {
+          "correct": true,
+          "id": 9060,
+          "value": "\\frac54"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3128,
+      "sourceGuard": "67e4794349484e2cd83512e62d7c3f7b",
+      "correctOptionId": 12503,
+      "correctValue": "\\frac{1}{5}",
+      "originalStemPreserved": true,
+      "semantic": {
+        "kind": "fraction-ticks",
+        "min": 0,
+        "max": 1,
+        "intervalCount": 5,
+        "markedTickIndices": [
+          1
+        ]
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 32,
+              "y1": 82,
+              "x2": 328,
+              "y2": 82
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 108,
+              "x2": 32,
+              "y2": 74,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 91.2,
+              "y1": 90,
+              "x2": 91.2,
+              "y2": 74
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 150.4,
+              "y1": 90,
+              "x2": 150.4,
+              "y2": 74
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 209.6,
+              "y1": 90,
+              "x2": 209.6,
+              "y2": 74
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 268.8,
+              "y1": 90,
+              "x2": 268.8,
+              "y2": 74
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 328,
+              "y1": 108,
+              "x2": 328,
+              "y2": 74,
+              "label": "1"
+            },
+            {
+              "id": "marked-1",
+              "type": "point",
+              "x": 91.2,
+              "y": 82
+            }
+          ],
+          "altTextAr": "خط أعداد من 0 إلى 1 عليه ست تدريجات متساوية التباعد، تشمل الطرفين، مع تمييز أول تدريجة داخلية.",
+          "altTextEn": "Number line from 0 to 1 with six equally spaced ticks including both endpoints; the first interior tick is marked."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12501,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 12502,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": true,
+          "id": 12503,
+          "value": "\\frac{1}{5}"
+        },
+        {
+          "correct": false,
+          "id": 12504,
+          "value": "\\frac{2}{5}"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3129,
+      "sourceGuard": "62f9486c0d6cc89ea45093dd2aff352a",
+      "correctOptionId": 12506,
+      "correctValue": "\\frac{3}{4}",
+      "originalStemPreserved": true,
+      "semantic": {
+        "kind": "fraction-ticks",
+        "min": 0,
+        "max": 2,
+        "intervalCount": 8,
+        "markedTickIndices": [
+          3
+        ]
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 150
+          },
+          "objects": [
+            {
+              "id": "axis",
+              "type": "segment",
+              "x1": 32,
+              "y1": 82,
+              "x2": 328,
+              "y2": 82
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 32,
+              "y1": 108,
+              "x2": 32,
+              "y2": 74,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 69,
+              "y1": 90,
+              "x2": 69,
+              "y2": 74
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 106,
+              "y1": 90,
+              "x2": 106,
+              "y2": 74
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 143,
+              "y1": 90,
+              "x2": 143,
+              "y2": 74
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 108,
+              "x2": 180,
+              "y2": 74,
+              "label": "1"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 217,
+              "y1": 90,
+              "x2": 217,
+              "y2": 74
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 254,
+              "y1": 90,
+              "x2": 254,
+              "y2": 74
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 291,
+              "y1": 90,
+              "x2": 291,
+              "y2": 74
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 328,
+              "y1": 108,
+              "x2": 328,
+              "y2": 74,
+              "label": "2"
+            },
+            {
+              "id": "marked-3",
+              "type": "point",
+              "x": 143,
+              "y": 82
+            }
+          ],
+          "altTextAr": "خط أعداد من 0 إلى 2 مقسم إلى ثمانية أجزاء متساوية، مع تمييز التدريجة الثالثة بعد الصفر.",
+          "altTextEn": "Number line from 0 to 2 in eight equal intervals; the third tick after zero is marked."
+        }
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12505,
+          "value": "\\frac{3}{8}"
+        },
+        {
+          "correct": true,
+          "id": 12506,
+          "value": "\\frac{3}{4}"
+        },
+        {
+          "correct": false,
+          "id": 12507,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 12508,
+          "value": "\\frac{3}{2}"
+        }
+      ],
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ],
+  "previousPilotCommit": "5befd3a6d48e4497db1fd462601971f7b5ed3397",
+  "previousPilotBlob": "130ae2aa9239843c27ee4b09b5b512531e493b41",
+  "review": [
+    {
+      "problemId": 477,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 1603,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 1604,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 2176,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 2236,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 2267,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 3128,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    },
+    {
+      "problemId": 3129,
+      "sourceGuardMatched": true,
+      "optionsVerified": 4,
+      "uniqueCorrectOption": true,
+      "labelClearanceStaticCheck": true,
+      "mathGeometryCheck": true
+    }
+  ]
+}
