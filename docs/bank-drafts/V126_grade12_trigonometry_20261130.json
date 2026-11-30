@@ -8,8 +8,8 @@
   ],
   "rows": [
     {
-      "key": "growth-v126-grade-12-identity-branch",
-      "family": "identity-branch",
+      "key": "growth-v126-grade-12-unit-parameter",
+      "family": "unit-parameter",
       "skill_key": "secondary-pythagorean-trig-identity",
       "track_code": "grade-12",
       "track": 12,
@@ -27,25 +27,25 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "إشارة فرع بعد اختزال",
-          "En": "Sign after simplifying a radical"
+          "Ar": "تمثيل نسبي لنقطة على الدائرة",
+          "En": "Rational unit-circle parametrisation"
         },
         "Question": {
-          "Ar": "إذا كان $\\pi/2<t<\\pi$، فبسّط $\\sqrt{1+\\tan^2t}\\cos t$.",
-          "En": "For $\\pi/2<t<\\pi$, simplify $\\sqrt{1+\\tan^2t}\\cos t$."
+          "Ar": "يمر مستقيم بالنقطة $(-1,0)$ على دائرة الوحدة وميله $2$. ما الإحداثي الأفقي لنقطة التقاطع الأخرى؟",
+          "En": "A line of slope $2$ passes through $(-1,0)$ on the unit circle. What is the horizontal coordinate of its other intersection?"
         },
         "Options": [
           {
-            "LatexCode": "1",
+            "LatexCode": "-1",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يهمل إشارة جيب التمام.",
-              "En": "Ignores the cosine sign."
+              "Ar": "يعطي نقطة التقاطع المعروفة.",
+              "En": "Returns the given intersection."
             }
           },
           {
-            "LatexCode": "-1",
+            "LatexCode": "-3/5",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
@@ -54,121 +54,121 @@
             }
           },
           {
-            "LatexCode": "0",
+            "LatexCode": "3/5",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يفترض أن العاملين يتلاشيان.",
-              "En": "Assumes the factors cancel to zero."
+              "Ar": "يعكس إشارة الإحداثي.",
+              "En": "Reverses the coordinate sign."
             }
           },
           {
-            "LatexCode": "\\cos^2t",
+            "LatexCode": "4/5",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقلب الهوية بطريقة خاطئة.",
-              "En": "Inverts the identity incorrectly."
+              "Ar": "يعطي الإحداثي الرأسي.",
+              "En": "Gives the vertical coordinate."
             }
           }
         ],
         "Hints": [
           {
-            "Ar": "حوّل المقدار تحت الجذر إلى مقلوب مربع.",
-            "En": "Rewrite the radicand as a reciprocal square."
+            "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+            "En": "Use cosine and sine as the two coordinates."
           },
           {
-            "Ar": "الجذر الرئيسي موجب بينما جيب التمام سالب.",
-            "En": "The principal root is positive while cosine is negative."
+            "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+            "En": "Substitute in the Pythagorean identity and factor."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "حوّل المقدار تحت الجذر إلى مقلوب مربع.",
-            "En": "Rewrite the radicand as a reciprocal square."
+            "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+            "En": "Use cosine and sine as the two coordinates."
           },
-          "FormulaLatex": "1+\\tan^2t=1/\\cos^2t",
+          "FormulaLatex": "\\sin t=2(1+\\cos t)",
           "Steps": [
             {
-              "Ar": "الجذر الرئيسي موجب بينما جيب التمام سالب.",
-              "En": "The principal root is positive while cosine is negative."
+              "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+              "En": "Substitute in the Pythagorean identity and factor."
             },
             {
-              "Ar": "$\\cos t/\\lvert\\cos t\\rvert=-1$",
-              "En": "$\\cos t/\\lvert\\cos t\\rvert=-1$"
+              "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+              "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
             }
           ],
           "Substitution": {
-            "Ar": "$\\cos t/\\lvert\\cos t\\rvert=-1$",
-            "En": "$\\cos t/\\lvert\\cos t\\rvert=-1$"
+            "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+            "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
           },
           "Result": {
-            "Ar": "$-1$",
-            "En": "$-1$"
+            "Ar": "$-3/5$",
+            "En": "$-3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$",
-            "En": "$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$"
+            "Ar": "$(-3/5)^2+(4/5)^2=1$",
+            "En": "$(-3/5)^2+(4/5)^2=1$"
           },
           "CommonError": {
-            "Ar": "يهمل إشارة جيب التمام.",
-            "En": "Ignores the cosine sign."
+            "Ar": "يعطي نقطة التقاطع المعروفة.",
+            "En": "Returns the given intersection."
           }
         }
       },
-      "flat_ar": "حوّل المقدار تحت الجذر إلى مقلوب مربع.\n\n$1+\\tan^2t=1/\\cos^2t$\n\nالجذر الرئيسي موجب بينما جيب التمام سالب.\n\n$\\cos t/\\lvert\\cos t\\rvert=-1$\n\n$-1$\n\n$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$\n\nيهمل إشارة جيب التمام.",
-      "flat_en": "Rewrite the radicand as a reciprocal square.\n\n$1+\\tan^2t=1/\\cos^2t$\n\nThe principal root is positive while cosine is negative.\n\n$\\cos t/\\lvert\\cos t\\rvert=-1$\n\n$-1$\n\n$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$\n\nIgnores the cosine sign.",
+      "flat_ar": "عبّر عن الإحداثيين بجيب التمام والجيب.\n\n$\\sin t=2(1+\\cos t)$\n\nعوّض في متطابقة فيثاغورس وحلّل المعادلة.\n\n$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$\n\n$-3/5$\n\n$(-3/5)^2+(4/5)^2=1$\n\nيعطي نقطة التقاطع المعروفة.",
+      "flat_en": "Use cosine and sine as the two coordinates.\n\n$\\sin t=2(1+\\cos t)$\n\nSubstitute in the Pythagorean identity and factor.\n\n$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$\n\n$-3/5$\n\n$(-3/5)^2+(4/5)^2=1$\n\nReturns the given intersection.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "حوّل المقدار تحت الجذر إلى مقلوب مربع.",
-            "En": "Rewrite the radicand as a reciprocal square."
+            "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+            "En": "Use cosine and sine as the two coordinates."
           },
           {
-            "Ar": "الجذر الرئيسي موجب بينما جيب التمام سالب.",
-            "En": "The principal root is positive while cosine is negative."
+            "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+            "En": "Substitute in the Pythagorean identity and factor."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "حوّل المقدار تحت الجذر إلى مقلوب مربع.",
-            "En": "Rewrite the radicand as a reciprocal square."
+            "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+            "En": "Use cosine and sine as the two coordinates."
           },
-          "FormulaLatex": "1+\\tan^2t=1/\\cos^2t",
+          "FormulaLatex": "\\sin t=2(1+\\cos t)",
           "Steps": [
             {
-              "Ar": "الجذر الرئيسي موجب بينما جيب التمام سالب.",
-              "En": "The principal root is positive while cosine is negative."
+              "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+              "En": "Substitute in the Pythagorean identity and factor."
             },
             {
-              "Ar": "$\\cos t/\\lvert\\cos t\\rvert=-1$",
-              "En": "$\\cos t/\\lvert\\cos t\\rvert=-1$"
+              "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+              "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
             }
           ],
           "Substitution": {
-            "Ar": "$\\cos t/\\lvert\\cos t\\rvert=-1$",
-            "En": "$\\cos t/\\lvert\\cos t\\rvert=-1$"
+            "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+            "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
           },
           "Result": {
-            "Ar": "$-1$",
-            "En": "$-1$"
+            "Ar": "$-3/5$",
+            "En": "$-3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$",
-            "En": "$t=2\\pi/3\\Rightarrow 2(-1/2)=-1$"
+            "Ar": "$(-3/5)^2+(4/5)^2=1$",
+            "En": "$(-3/5)^2+(4/5)^2=1$"
           },
           "CommonError": {
-            "Ar": "يهمل إشارة جيب التمام.",
-            "En": "Ignores the cosine sign."
+            "Ar": "يعطي نقطة التقاطع المعروفة.",
+            "En": "Returns the given intersection."
           }
         },
         "Distractors": [
@@ -176,8 +176,8 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يهمل إشارة جيب التمام.",
-              "En": "Ignores the cosine sign."
+              "Ar": "يعطي نقطة التقاطع المعروفة.",
+              "En": "Returns the given intersection."
             }
           },
           {
@@ -192,24 +192,24 @@
             "Order": 3,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يفترض أن العاملين يتلاشيان.",
-              "En": "Assumes the factors cancel to zero."
+              "Ar": "يعكس إشارة الإحداثي.",
+              "En": "Reverses the coordinate sign."
             }
           },
           {
             "Order": 4,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يقلب الهوية بطريقة خاطئة.",
-              "En": "Inverts the identity incorrectly."
+              "Ar": "يعطي الإحداثي الرأسي.",
+              "En": "Gives the vertical coordinate."
             }
           }
         ]
       }
     },
     {
-      "key": "growth-v126-grade-12-weighted-extreme",
-      "family": "weighted-extreme",
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "family": "orthogonal-mix",
       "skill_key": "secondary-pythagorean-trig-identity",
       "track_code": "grade-12",
       "track": 12,
@@ -227,25 +227,34 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "أدنى مجموع موزون",
-          "En": "Minimum weighted sum"
+          "Ar": "أكبر قراءة لإشارتين",
+          "En": "Largest combined signal"
         },
         "Question": {
-          "Ar": "ما أدنى قيمة لـ $7\\sin^2t-2\\cos^2t$ على جميع الزوايا الحقيقية؟",
-          "En": "Find the minimum of $7\\sin^2t-2\\cos^2t$ over real angles."
+          "Ar": "ما القيمة العظمى لـ $3\\cos t+4\\sin t$ لجميع قيم $t$؟",
+          "En": "What is the maximum of $3\\cos t+4\\sin t$ over real $t$?"
         },
         "Options": [
           {
-            "LatexCode": "-9",
+            "LatexCode": "7",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعامل مربع الجيب كقيمة سالبة.",
-              "En": "Allows sine squared to be negative."
+              "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+              "En": "Sets sine and cosine to one simultaneously."
             }
           },
           {
-            "LatexCode": "-2",
+            "LatexCode": "25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع القيمة العظمى.",
+              "En": "Gives the squared maximum."
+            }
+          },
+          {
+            "LatexCode": "5",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
@@ -254,121 +263,112 @@
             }
           },
           {
-            "LatexCode": "5",
+            "LatexCode": "4",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يضع المربعين مساويين للواحد.",
-              "En": "Sets both squares to one."
-            }
-          },
-          {
-            "LatexCode": "7",
-            "IsCorrect": false,
-            "ErrorType": "misconception",
-            "Reason": {
-              "Ar": "يعطي القيمة العظمى.",
-              "En": "Gives the maximum."
+              "Ar": "يتجاهل إسهام جيب التمام.",
+              "En": "Omits the cosine contribution."
             }
           }
         ],
         "Hints": [
           {
-            "Ar": "اكتب التعبير بدلالة مربع واحد.",
-            "En": "Use a single squared function."
+            "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+            "En": "Treat cosine and sine as unit-vector components."
           },
           {
-            "Ar": "أصغر قيمة لمربع الجيب صفر وهي قابلة للتحقق.",
-            "En": "The smallest sine squared is zero and is attained."
+            "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+            "En": "The second square is nonnegative and can vanish while the first term has positive sign."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "اكتب التعبير بدلالة مربع واحد.",
-            "En": "Use a single squared function."
+            "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+            "En": "Treat cosine and sine as unit-vector components."
           },
-          "FormulaLatex": "7\\sin^2t-2\\cos^2t=9\\sin^2t-2",
+          "FormulaLatex": "(3c+4s)^2+(4c-3s)^2=25(c^2+s^2)",
           "Steps": [
             {
-              "Ar": "أصغر قيمة لمربع الجيب صفر وهي قابلة للتحقق.",
-              "En": "The smallest sine squared is zero and is attained."
+              "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+              "En": "The second square is nonnegative and can vanish while the first term has positive sign."
             },
             {
-              "Ar": "$9(0)-2=-2$",
-              "En": "$9(0)-2=-2$"
+              "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+              "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
             }
           ],
           "Substitution": {
-            "Ar": "$9(0)-2=-2$",
-            "En": "$9(0)-2=-2$"
+            "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+            "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
           },
           "Result": {
-            "Ar": "$-2$",
-            "En": "$-2$"
+            "Ar": "$5$",
+            "En": "$5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$t=0\\Rightarrow 7(0)-2(1)=-2$",
-            "En": "$t=0\\Rightarrow 7(0)-2(1)=-2$"
+            "Ar": "$(3/5)^2+(4/5)^2=1$",
+            "En": "$(3/5)^2+(4/5)^2=1$"
           },
           "CommonError": {
-            "Ar": "يعامل مربع الجيب كقيمة سالبة.",
-            "En": "Allows sine squared to be negative."
+            "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+            "En": "Sets sine and cosine to one simultaneously."
           }
         }
       },
-      "flat_ar": "اكتب التعبير بدلالة مربع واحد.\n\n$7\\sin^2t-2\\cos^2t=9\\sin^2t-2$\n\nأصغر قيمة لمربع الجيب صفر وهي قابلة للتحقق.\n\n$9(0)-2=-2$\n\n$-2$\n\n$t=0\\Rightarrow 7(0)-2(1)=-2$\n\nيعامل مربع الجيب كقيمة سالبة.",
-      "flat_en": "Use a single squared function.\n\n$7\\sin^2t-2\\cos^2t=9\\sin^2t-2$\n\nThe smallest sine squared is zero and is attained.\n\n$9(0)-2=-2$\n\n$-2$\n\n$t=0\\Rightarrow 7(0)-2(1)=-2$\n\nAllows sine squared to be negative.",
+      "flat_ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.\n\n$(3c+4s)^2+(4c-3s)^2=25(c^2+s^2)$\n\nالمربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.\n\n$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$\n\n$5$\n\n$(3/5)^2+(4/5)^2=1$\n\nيجعل الجيب وجيب التمام يساويان واحداً معاً.",
+      "flat_en": "Treat cosine and sine as unit-vector components.\n\n$(3c+4s)^2+(4c-3s)^2=25(c^2+s^2)$\n\nThe second square is nonnegative and can vanish while the first term has positive sign.\n\n$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$\n\n$5$\n\n$(3/5)^2+(4/5)^2=1$\n\nSets sine and cosine to one simultaneously.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "اكتب التعبير بدلالة مربع واحد.",
-            "En": "Use a single squared function."
+            "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+            "En": "Treat cosine and sine as unit-vector components."
           },
           {
-            "Ar": "أصغر قيمة لمربع الجيب صفر وهي قابلة للتحقق.",
-            "En": "The smallest sine squared is zero and is attained."
+            "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+            "En": "The second square is nonnegative and can vanish while the first term has positive sign."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "اكتب التعبير بدلالة مربع واحد.",
-            "En": "Use a single squared function."
+            "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+            "En": "Treat cosine and sine as unit-vector components."
           },
-          "FormulaLatex": "7\\sin^2t-2\\cos^2t=9\\sin^2t-2",
+          "FormulaLatex": "(3c+4s)^2+(4c-3s)^2=25(c^2+s^2)",
           "Steps": [
             {
-              "Ar": "أصغر قيمة لمربع الجيب صفر وهي قابلة للتحقق.",
-              "En": "The smallest sine squared is zero and is attained."
+              "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+              "En": "The second square is nonnegative and can vanish while the first term has positive sign."
             },
             {
-              "Ar": "$9(0)-2=-2$",
-              "En": "$9(0)-2=-2$"
+              "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+              "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
             }
           ],
           "Substitution": {
-            "Ar": "$9(0)-2=-2$",
-            "En": "$9(0)-2=-2$"
+            "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+            "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
           },
           "Result": {
-            "Ar": "$-2$",
-            "En": "$-2$"
+            "Ar": "$5$",
+            "En": "$5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$t=0\\Rightarrow 7(0)-2(1)=-2$",
-            "En": "$t=0\\Rightarrow 7(0)-2(1)=-2$"
+            "Ar": "$(3/5)^2+(4/5)^2=1$",
+            "En": "$(3/5)^2+(4/5)^2=1$"
           },
           "CommonError": {
-            "Ar": "يعامل مربع الجيب كقيمة سالبة.",
-            "En": "Allows sine squared to be negative."
+            "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+            "En": "Sets sine and cosine to one simultaneously."
           }
         },
         "Distractors": [
@@ -376,12 +376,20 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعامل مربع الجيب كقيمة سالبة.",
-              "En": "Allows sine squared to be negative."
+              "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+              "En": "Sets sine and cosine to one simultaneously."
             }
           },
           {
             "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع القيمة العظمى.",
+              "En": "Gives the squared maximum."
+            }
+          },
+          {
+            "Order": 3,
             "ErrorType": "",
             "Reason": {
               "Ar": "",
@@ -389,19 +397,11 @@
             }
           },
           {
-            "Order": 3,
-            "ErrorType": "misconception",
-            "Reason": {
-              "Ar": "يضع المربعين مساويين للواحد.",
-              "En": "Sets both squares to one."
-            }
-          },
-          {
             "Order": 4,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي القيمة العظمى.",
-              "En": "Gives the maximum."
+              "Ar": "يتجاهل إسهام جيب التمام.",
+              "En": "Omits the cosine contribution."
             }
           }
         ]
@@ -608,8 +608,8 @@
       }
     },
     {
-      "key": "growth-v126-grade-12-sum-reciprocal-squares",
-      "family": "sum-reciprocal-squares",
+      "key": "growth-v126-grade-12-symmetric-phases",
+      "family": "symmetric-phases",
       "skill_key": "secondary-pythagorean-trig-identity",
       "track_code": "grade-12",
       "track": 12,
@@ -627,34 +627,34 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "مجموع مقلوبي مربعين",
-          "En": "Sum of reciprocal squares"
+          "Ar": "جمع إشارتين متناظرتين",
+          "En": "Adding symmetrically shifted signals"
         },
         "Question": {
-          "Ar": "إذا كان $\\sin t\\cos t=1/3$، فما $1/\\sin^2t+1/\\cos^2t$؟",
-          "En": "If $\\sin t\\cos t=1/3$, evaluate $1/\\sin^2t+1/\\cos^2t$."
+          "Ar": "إذا كان $\\sin t=3/5$ فما قيمة $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$؟",
+          "En": "If $\\sin t=3/5$, find $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$."
         },
         "Options": [
           {
-            "LatexCode": "3",
+            "LatexCode": "6/5",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "لا يربّع حاصل الضرب.",
-              "En": "Does not square the product."
+              "Ar": "يهمل جيب تمام الإزاحة.",
+              "En": "Drops the phase cosine."
             }
           },
           {
-            "LatexCode": "6",
+            "LatexCode": "3/10",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع مقلوبَي حاصل الضرب.",
-              "En": "Doubles its reciprocal."
+              "Ar": "يحتفظ بحد واحد فقط.",
+              "En": "Keeps only one surviving term."
             }
           },
           {
-            "LatexCode": "9",
+            "LatexCode": "3/5",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
@@ -663,112 +663,112 @@
             }
           },
           {
-            "LatexCode": "1/9",
+            "LatexCode": "0",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي المقام وحده.",
-              "En": "Gives just the denominator."
+              "Ar": "يلغي الحدود كلها.",
+              "En": "Cancels every term."
             }
           }
         ],
         "Hints": [
           {
-            "Ar": "وحّد المقام.",
-            "En": "Use a common denominator."
+            "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+            "En": "Expand both sines before adding."
           },
           {
-            "Ar": "البسط واحد والمقام مربع المعطى.",
-            "En": "The numerator is one and the denominator is the squared given product."
+            "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+            "En": "The terms containing cosine of the original angle cancel."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "وحّد المقام.",
-            "En": "Use a common denominator."
+            "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+            "En": "Expand both sines before adding."
           },
-          "FormulaLatex": "\\frac{\\sin^2t+\\cos^2t}{(\\sin t\\cos t)^2}",
+          "FormulaLatex": "\\sin(t+h)+\\sin(t-h)=2\\sin t\\cos h",
           "Steps": [
             {
-              "Ar": "البسط واحد والمقام مربع المعطى.",
-              "En": "The numerator is one and the denominator is the squared given product."
+              "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+              "En": "The terms containing cosine of the original angle cancel."
             },
             {
-              "Ar": "$1/(1/3)^2=9$",
-              "En": "$1/(1/3)^2=9$"
+              "Ar": "$2(3/5)(1/2)=3/5$",
+              "En": "$2(3/5)(1/2)=3/5$"
             }
           ],
           "Substitution": {
-            "Ar": "$1/(1/3)^2=9$",
-            "En": "$1/(1/3)^2=9$"
+            "Ar": "$2(3/5)(1/2)=3/5$",
+            "En": "$2(3/5)(1/2)=3/5$"
           },
           "Result": {
-            "Ar": "$9$",
-            "En": "$9$"
+            "Ar": "$3/5$",
+            "En": "$3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$9(1/9)=1$",
-            "En": "$9(1/9)=1$"
+            "Ar": "$2\\cos(\\pi/3)=1$",
+            "En": "$2\\cos(\\pi/3)=1$"
           },
           "CommonError": {
-            "Ar": "لا يربّع حاصل الضرب.",
-            "En": "Does not square the product."
+            "Ar": "يهمل جيب تمام الإزاحة.",
+            "En": "Drops the phase cosine."
           }
         }
       },
-      "flat_ar": "وحّد المقام.\n\n$\\frac{\\sin^2t+\\cos^2t}{(\\sin t\\cos t)^2}$\n\nالبسط واحد والمقام مربع المعطى.\n\n$1/(1/3)^2=9$\n\n$9$\n\n$9(1/9)=1$\n\nلا يربّع حاصل الضرب.",
-      "flat_en": "Use a common denominator.\n\n$\\frac{\\sin^2t+\\cos^2t}{(\\sin t\\cos t)^2}$\n\nThe numerator is one and the denominator is the squared given product.\n\n$1/(1/3)^2=9$\n\n$9$\n\n$9(1/9)=1$\n\nDoes not square the product.",
+      "flat_ar": "وسّع عبارتي الجيب قبل الجمع.\n\n$\\sin(t+h)+\\sin(t-h)=2\\sin t\\cos h$\n\nتتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.\n\n$2(3/5)(1/2)=3/5$\n\n$3/5$\n\n$2\\cos(\\pi/3)=1$\n\nيهمل جيب تمام الإزاحة.",
+      "flat_en": "Expand both sines before adding.\n\n$\\sin(t+h)+\\sin(t-h)=2\\sin t\\cos h$\n\nThe terms containing cosine of the original angle cancel.\n\n$2(3/5)(1/2)=3/5$\n\n$3/5$\n\n$2\\cos(\\pi/3)=1$\n\nDrops the phase cosine.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "وحّد المقام.",
-            "En": "Use a common denominator."
+            "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+            "En": "Expand both sines before adding."
           },
           {
-            "Ar": "البسط واحد والمقام مربع المعطى.",
-            "En": "The numerator is one and the denominator is the squared given product."
+            "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+            "En": "The terms containing cosine of the original angle cancel."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "وحّد المقام.",
-            "En": "Use a common denominator."
+            "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+            "En": "Expand both sines before adding."
           },
-          "FormulaLatex": "\\frac{\\sin^2t+\\cos^2t}{(\\sin t\\cos t)^2}",
+          "FormulaLatex": "\\sin(t+h)+\\sin(t-h)=2\\sin t\\cos h",
           "Steps": [
             {
-              "Ar": "البسط واحد والمقام مربع المعطى.",
-              "En": "The numerator is one and the denominator is the squared given product."
+              "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+              "En": "The terms containing cosine of the original angle cancel."
             },
             {
-              "Ar": "$1/(1/3)^2=9$",
-              "En": "$1/(1/3)^2=9$"
+              "Ar": "$2(3/5)(1/2)=3/5$",
+              "En": "$2(3/5)(1/2)=3/5$"
             }
           ],
           "Substitution": {
-            "Ar": "$1/(1/3)^2=9$",
-            "En": "$1/(1/3)^2=9$"
+            "Ar": "$2(3/5)(1/2)=3/5$",
+            "En": "$2(3/5)(1/2)=3/5$"
           },
           "Result": {
-            "Ar": "$9$",
-            "En": "$9$"
+            "Ar": "$3/5$",
+            "En": "$3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$9(1/9)=1$",
-            "En": "$9(1/9)=1$"
+            "Ar": "$2\\cos(\\pi/3)=1$",
+            "En": "$2\\cos(\\pi/3)=1$"
           },
           "CommonError": {
-            "Ar": "لا يربّع حاصل الضرب.",
-            "En": "Does not square the product."
+            "Ar": "يهمل جيب تمام الإزاحة.",
+            "En": "Drops the phase cosine."
           }
         },
         "Distractors": [
@@ -776,16 +776,16 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "لا يربّع حاصل الضرب.",
-              "En": "Does not square the product."
+              "Ar": "يهمل جيب تمام الإزاحة.",
+              "En": "Drops the phase cosine."
             }
           },
           {
             "Order": 2,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع مقلوبَي حاصل الضرب.",
-              "En": "Doubles its reciprocal."
+              "Ar": "يحتفظ بحد واحد فقط.",
+              "En": "Keeps only one surviving term."
             }
           },
           {
@@ -800,8 +800,8 @@
             "Order": 4,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي المقام وحده.",
-              "En": "Gives just the denominator."
+              "Ar": "يلغي الحدود كلها.",
+              "En": "Cancels every term."
             }
           }
         ]
@@ -1408,8 +1408,8 @@
       }
     },
     {
-      "key": "growth-v126-grade-12-phase-average",
-      "family": "phase-average",
+      "key": "growth-v126-grade-12-half-angle-sign",
+      "family": "half-angle-sign",
       "skill_key": "secondary-pythagorean-trig-identity",
       "track_code": "grade-12",
       "track": 12,
@@ -1427,148 +1427,148 @@
         "DifficultyLevel": 2,
         "Points": 10,
         "Title": {
-          "Ar": "معايرة سعة موجة",
-          "En": "Determining a wave amplitude"
+          "Ar": "إشارة نصف الزاوية",
+          "En": "Sign at a half-angle"
         },
         "Question": {
-          "Ar": "لإشارة $y=A\\sin t$ مع $A>0$ كانت القيمتان $y(t)=3$ و$y(t+\\pi/2)=-4$. ما السعة $A$؟",
-          "En": "For $y=A\\sin t$ with $A>0$, the readings are $y(t)=3$ and $y(t+\\pi/2)=-4$. Find $A$."
+          "Ar": "إذا كان $\\pi<t<3\\pi/2$ و$\\cos t=-7/25$، فما $\\cos(t/2)$؟",
+          "En": "If $\\pi<t<3\\pi/2$ and $\\cos t=-7/25$, find $\\cos(t/2)$."
         },
         "Options": [
           {
-            "LatexCode": "7",
+            "LatexCode": "3/5",
             "IsCorrect": false,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع المقدارين.",
-              "En": "Adds the magnitudes."
+              "Ar": "يغفل إشارة الربع الثاني.",
+              "En": "Ignores the quadrant II sign."
             }
           },
           {
-            "LatexCode": "1",
-            "IsCorrect": false,
-            "ErrorType": "misconception",
-            "Reason": {
-              "Ar": "يأخذ الفرق بين المقدارين.",
-              "En": "Takes their difference."
-            }
-          },
-          {
-            "LatexCode": "25",
-            "IsCorrect": false,
-            "ErrorType": "misconception",
-            "Reason": {
-              "Ar": "يعطي مربع السعة.",
-              "En": "Gives amplitude squared."
-            }
-          },
-          {
-            "LatexCode": "5",
+            "LatexCode": "-3/5",
             "IsCorrect": true,
             "ErrorType": "",
             "Reason": {
               "Ar": "",
               "En": ""
             }
+          },
+          {
+            "LatexCode": "-4/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم صيغة مربع الجيب.",
+              "En": "Uses the sine-squared formula."
+            }
+          },
+          {
+            "LatexCode": "9/25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المربع فقط.",
+              "En": "Gives the square only."
+            }
           }
         ],
         "Hints": [
           {
-            "Ar": "حوّل القراءة المزاحة إلى جيب تمام.",
-            "En": "Rewrite the shifted reading with cosine."
+            "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+            "En": "Locate the half-angle's quadrant before taking the root."
           },
           {
-            "Ar": "اجمع مربعي القراءتين وخذ الجذر الموجب.",
-            "En": "Add the squared readings and take the positive root."
+            "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+            "En": "The half-angle is in quadrant II, so its cosine is negative."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "حوّل القراءة المزاحة إلى جيب تمام.",
-            "En": "Rewrite the shifted reading with cosine."
+            "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+            "En": "Locate the half-angle's quadrant before taking the root."
           },
-          "FormulaLatex": "(A\\sin t)^2+(A\\cos t)^2=A^2",
+          "FormulaLatex": "\\cos^2(t/2)=(1+\\cos t)/2",
           "Steps": [
             {
-              "Ar": "اجمع مربعي القراءتين وخذ الجذر الموجب.",
-              "En": "Add the squared readings and take the positive root."
+              "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+              "En": "The half-angle is in quadrant II, so its cosine is negative."
             },
             {
-              "Ar": "$A=\\sqrt{3^2+(-4)^2}=5$",
-              "En": "$A=\\sqrt{3^2+(-4)^2}=5$"
+              "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+              "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
             }
           ],
           "Substitution": {
-            "Ar": "$A=\\sqrt{3^2+(-4)^2}=5$",
-            "En": "$A=\\sqrt{3^2+(-4)^2}=5$"
+            "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+            "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
           },
           "Result": {
-            "Ar": "$5$",
-            "En": "$5$"
+            "Ar": "$-3/5$",
+            "En": "$-3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$(3/5)^2+(-4/5)^2=1$",
-            "En": "$(3/5)^2+(-4/5)^2=1$"
+            "Ar": "$2(-3/5)^2-1=-7/25$",
+            "En": "$2(-3/5)^2-1=-7/25$"
           },
           "CommonError": {
-            "Ar": "يجمع المقدارين.",
-            "En": "Adds the magnitudes."
+            "Ar": "يغفل إشارة الربع الثاني.",
+            "En": "Ignores the quadrant II sign."
           }
         }
       },
-      "flat_ar": "حوّل القراءة المزاحة إلى جيب تمام.\n\n$(A\\sin t)^2+(A\\cos t)^2=A^2$\n\nاجمع مربعي القراءتين وخذ الجذر الموجب.\n\n$A=\\sqrt{3^2+(-4)^2}=5$\n\n$5$\n\n$(3/5)^2+(-4/5)^2=1$\n\nيجمع المقدارين.",
-      "flat_en": "Rewrite the shifted reading with cosine.\n\n$(A\\sin t)^2+(A\\cos t)^2=A^2$\n\nAdd the squared readings and take the positive root.\n\n$A=\\sqrt{3^2+(-4)^2}=5$\n\n$5$\n\n$(3/5)^2+(-4/5)^2=1$\n\nAdds the magnitudes.",
+      "flat_ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.\n\n$\\cos^2(t/2)=(1+\\cos t)/2$\n\nنصف الزاوية في الربع الثاني، فجيب تمامه سالب.\n\n$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$\n\n$-3/5$\n\n$2(-3/5)^2-1=-7/25$\n\nيغفل إشارة الربع الثاني.",
+      "flat_en": "Locate the half-angle's quadrant before taking the root.\n\n$\\cos^2(t/2)=(1+\\cos t)/2$\n\nThe half-angle is in quadrant II, so its cosine is negative.\n\n$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$\n\n$-3/5$\n\n$2(-3/5)^2-1=-7/25$\n\nIgnores the quadrant II sign.",
       "metadata": {
         "DifficultyLevel": 2,
         "Hints": [
           {
-            "Ar": "حوّل القراءة المزاحة إلى جيب تمام.",
-            "En": "Rewrite the shifted reading with cosine."
+            "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+            "En": "Locate the half-angle's quadrant before taking the root."
           },
           {
-            "Ar": "اجمع مربعي القراءتين وخذ الجذر الموجب.",
-            "En": "Add the squared readings and take the positive root."
+            "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+            "En": "The half-angle is in quadrant II, so its cosine is negative."
           }
         ],
         "Solution": {
           "Idea": {
-            "Ar": "حوّل القراءة المزاحة إلى جيب تمام.",
-            "En": "Rewrite the shifted reading with cosine."
+            "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+            "En": "Locate the half-angle's quadrant before taking the root."
           },
-          "FormulaLatex": "(A\\sin t)^2+(A\\cos t)^2=A^2",
+          "FormulaLatex": "\\cos^2(t/2)=(1+\\cos t)/2",
           "Steps": [
             {
-              "Ar": "اجمع مربعي القراءتين وخذ الجذر الموجب.",
-              "En": "Add the squared readings and take the positive root."
+              "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+              "En": "The half-angle is in quadrant II, so its cosine is negative."
             },
             {
-              "Ar": "$A=\\sqrt{3^2+(-4)^2}=5$",
-              "En": "$A=\\sqrt{3^2+(-4)^2}=5$"
+              "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+              "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
             }
           ],
           "Substitution": {
-            "Ar": "$A=\\sqrt{3^2+(-4)^2}=5$",
-            "En": "$A=\\sqrt{3^2+(-4)^2}=5$"
+            "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+            "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
           },
           "Result": {
-            "Ar": "$5$",
-            "En": "$5$"
+            "Ar": "$-3/5$",
+            "En": "$-3/5$"
           },
           "Unit": {
             "Ar": "",
             "En": ""
           },
           "Verification": {
-            "Ar": "$(3/5)^2+(-4/5)^2=1$",
-            "En": "$(3/5)^2+(-4/5)^2=1$"
+            "Ar": "$2(-3/5)^2-1=-7/25$",
+            "En": "$2(-3/5)^2-1=-7/25$"
           },
           "CommonError": {
-            "Ar": "يجمع المقدارين.",
-            "En": "Adds the magnitudes."
+            "Ar": "يغفل إشارة الربع الثاني.",
+            "En": "Ignores the quadrant II sign."
           }
         },
         "Distractors": [
@@ -1576,32 +1576,32 @@
             "Order": 1,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يجمع المقدارين.",
-              "En": "Adds the magnitudes."
+              "Ar": "يغفل إشارة الربع الثاني.",
+              "En": "Ignores the quadrant II sign."
             }
           },
           {
             "Order": 2,
-            "ErrorType": "misconception",
+            "ErrorType": "",
             "Reason": {
-              "Ar": "يأخذ الفرق بين المقدارين.",
-              "En": "Takes their difference."
+              "Ar": "",
+              "En": ""
             }
           },
           {
             "Order": 3,
             "ErrorType": "misconception",
             "Reason": {
-              "Ar": "يعطي مربع السعة.",
-              "En": "Gives amplitude squared."
+              "Ar": "يستخدم صيغة مربع الجيب.",
+              "En": "Uses the sine-squared formula."
             }
           },
           {
             "Order": 4,
-            "ErrorType": "",
+            "ErrorType": "misconception",
             "Reason": {
-              "Ar": "",
-              "En": ""
+              "Ar": "يعطي المربع فقط.",
+              "En": "Gives the square only."
             }
           }
         ]
@@ -1811,14 +1811,14 @@
   "repairs": [],
   "review": {
     "testedKeys": [
-      "-1",
-      "-2",
+      "-3/5",
+      "5",
       "4",
-      "9",
+      "3/5",
       "2\\pi",
       "2",
       "(7/25,-24/25)",
-      "5",
+      "-3/5",
       "-3/5"
     ],
     "screenedDatabaseStems": 206
