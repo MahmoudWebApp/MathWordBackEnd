@@ -131,8 +131,8 @@
           "En": "6.5"
         },
         "verification": {
-          "Ar": "ثلاث قيم أقل من 6.5 وثلاث أكبر منها.",
-          "En": "Three values lie below 6.5 and three above it."
+          "Ar": "القيمتان الثالثة والرابعة بعد الترتيب هما 5 و8؛ والناتج 6.5 يبعد عن كل منهما بمقدار 1.5، وهو منتصفهما.",
+          "En": "The third and fourth sorted values are 5 and 8; 6.5 is 1.5 away from each and is their midpoint."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
@@ -161,8 +161,8 @@
           "value": "\\frac{20}{3}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب المتوسط الحسابي بدلاً من الوسيط.",
-            "En": "Computes arithmetic mean 40/6 rather than median."
+            "Ar": "حسب المتوسط الحسابي $\\frac{12+3+8+5+10+2}{6}=\\frac{40}{6}=\\frac{20}{3}$ بدلاً من الوسيط.",
+            "En": "Computes the arithmetic mean $\\frac{12+3+8+5+10+2}{6}=\\frac{40}{6}=\\frac{20}{3}$ instead of the median."
           }
         },
         {
@@ -174,7 +174,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Verify the midpoint of the two middle order statistics, not merely an equal count on each side; align mean distractor detail."
+      ],
       "sourceHolds": [],
       "visualRecommendation": null,
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
@@ -202,7 +204,7 @@
         "Ar": "مثلثان متشابهان A وB. معامل القياس من A إلى B هو $\\frac23$. طول ضلع في B يساوي 10 سم. ما طول الضلع المناظر في A بالسنتيمتر؟",
         "En": "Similar triangles A and B have length scale factor 2/3 from A to B. A side in B is 10 cm long. Find the corresponding side length in A, in cm."
       },
-      "lawLatex": "L_B=kL_A\\Rightarrow L_A=\\frac{L_B}{k}",
+      "lawLatex": "L_B=kL_A,\\qquad k>0",
       "idea": {
         "Ar": "معامل القياس يربط طول الضلع في الصورة بطوله في الأصل.",
         "En": "The scale factor relates the image side length to the original length."
@@ -213,8 +215,8 @@
           "En": "The factor maps A to B, not the reverse."
         },
         {
-          "Ar": "اقسم طول الضلع في B على معامل القياس.",
-          "En": "Divide the side length in B by the scale factor."
+          "Ar": "اكتب معادلة تربط طول الضلع المناظر في A بالطول المعطى في B.",
+          "En": "Write an equation relating the corresponding side in A to the given side in B."
         }
       ],
       "solution": {
@@ -277,10 +279,14 @@
         }
       ],
       "candidateChanges": [
-        "Clarified the 5 distractor."
+        "Clarified the 5 distractor.",
+        "Use general scale relation; clarify progressive hint and diagram specification."
       ],
       "sourceHolds": [],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مثلثان متشابهان تخطيطيان A وB؛ الضلع المناظر في A مجهول وفي B معطى 10 سم، مع سهم معامل القياس 2/3. لا تعرض 15 أو مقياس رسم يكشفها.",
+        "En": "Schematic similar triangles A and B, corresponding side in A unknown and B labeled 10 cm, with scale-factor arrow 2/3. Omit computed 15 and avoid a revealing drawing scale."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -313,8 +319,8 @@
       },
       "hints": [
         {
-          "Ar": "الوتر أطول ضلع؛ اطرح مربع المجاور من مربعه.",
-          "En": "The hypotenuse is the longest side; subtract the adjacent leg's square from its square."
+          "Ar": "أي علاقة تربط طولي ضلعي القائمة بطول الوتر؟",
+          "En": "Which relationship connects the two leg lengths and the hypotenuse?"
         },
         {
           "Ar": "الجيب هو المقابل مقسوماً على الوتر.",
@@ -367,8 +373,8 @@
           "value": "\\frac5{12}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الظل.",
-            "En": "Uses tangent."
+            "Ar": "حسب الظل بقسمة المقابل 5 على المجاور 12 بدلاً من قسمة المقابل على الوتر.",
+            "En": "Computes tangent by dividing opposite 5 by adjacent 12 instead of dividing by the hypotenuse."
           }
         },
         {
@@ -380,11 +386,16 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Reduce first-hint specificity, explain tangent distractor and specify non-revealing diagram."
+      ],
       "sourceHolds": [
         "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
       ],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مثلث قائم يبيّن الوتر 13 والمجاور 12 والزاوية θ، والمقابل مجهول. لا تكتب 5 أو قيمة الجيب قبل الحل.",
+        "En": "Right-triangle schematic showing hypotenuse 13, adjacent leg 12, angle θ, and unknown opposite leg. Omit 5 and the sine value before submission."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -403,12 +414,12 @@
         "category": 34
       },
       "title": {
-        "Ar": "وتر بطول غير صحيح عددياً",
-        "En": "Hypotenuse with a noninteger length"
+        "Ar": "حساب طول وتر مثلث قائم",
+        "En": "Finding a right triangle's hypotenuse"
       },
       "question": {
-        "Ar": "مثلث قائم طول ضلعي قائمته 5 سم و7 سم. ما طول الوتر بالسنتيمتر؟",
-        "En": "A right triangle has legs of 5 cm and 7 cm. Find its hypotenuse in cm."
+        "Ar": "مثلث قائم طول ضلعي قائمته 5 سم و7 سم. ما طول الوتر الدقيق بالسنتيمتر؟",
+        "En": "A right triangle has legs of 5 cm and 7 cm. What is its exact hypotenuse length in centimeters?"
       },
       "lawLatex": "c=\\sqrt{a^2+b^2}",
       "idea": {
@@ -421,8 +432,8 @@
           "En": "Do not add the lengths directly."
         },
         {
-          "Ar": "احتفظ بالجذر إن لم يكن العدد مربعاً كاملاً.",
-          "En": "Keep the radical if the radicand is not a perfect square."
+          "Ar": "بعد حساب مربع الوتر، كيف تستنتج طوله الموجب؟",
+          "En": "After finding the squared hypotenuse, how do you recover its positive length?"
         }
       ],
       "solution": {
@@ -471,8 +482,8 @@
           "value": "\\sqrt{24}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "طرح المربعين بدلاً من جمعهما.",
-            "En": "Subtracts the squared lengths."
+            "Ar": "طرح مربعي الضلعين بدلاً من جمعهما: $\\sqrt{7^2-5^2}=\\sqrt{24}$.",
+            "En": "Subtracts the squared legs instead of adding: $\\sqrt{7^2-5^2}=\\sqrt{24}$."
           }
         },
         {
@@ -484,9 +495,14 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Remove noninteger-answer title clue, explicitly request exact length, and clarify distractor."
+      ],
       "sourceHolds": [],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مثلث قائم تخطيطي بضلعين 5 و7 سم ووتر مجهول c، دون كتابة قيمته الدقيقة أو التقريبية.",
+        "En": "Right-triangle schematic with legs 5 and 7 cm and unknown hypotenuse c; omit exact and approximate computed lengths."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -505,8 +521,8 @@
         "category": 10
       },
       "title": {
-        "Ar": "جيب التمام باستخدام فيثاغورس",
-        "En": "Finding cosine using Pythagoras"
+        "Ar": "حساب جيب تمام زاوية حادة",
+        "En": "Finding the cosine of an acute angle"
       },
       "question": {
         "Ar": "في مثلث قائم، الزاوية الحادة $\\theta$ لها ضلع مقابل طوله 8 ووتر طوله 17. ما قيمة $\\cos\\theta$؟",
@@ -573,8 +589,8 @@
           "value": "\\frac8{15}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الظل.",
-            "En": "Uses tangent."
+            "Ar": "حسب الظل بقسمة المقابل 8 على المجاور 15، لا جيب التمام.",
+            "En": "Computes tangent using opposite 8 over adjacent 15, not cosine."
           }
         },
         {
@@ -586,11 +602,16 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Neutralize method-specific title, explain tangent distractor and specify diagram."
+      ],
       "sourceHolds": [
         "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
       ],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مثلث قائم يبيّن الوتر 17 والمقابل 8 والزاوية θ والمجاور مجهول، دون كتابة 15 أو قيمة جيب التمام.",
+        "En": "Right-triangle schematic showing hypotenuse 17, opposite leg 8, angle θ and unknown adjacent leg. Omit 15 and the cosine value."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -616,19 +637,19 @@
         "Ar": "مستطيل طوله 8 سم وعرضه 5 سم. إذا تضاعف طوله وبقي عرضه ثابتاً، فما مساحته الجديدة بالسنتيمتر المربع؟",
         "En": "A rectangle is 8 cm long and 5 cm wide. Its length doubles and its width stays unchanged. Find the new area in square centimeters."
       },
-      "lawLatex": "A=LW,\\qquad A_{new}=(2L)W=2A",
+      "lawLatex": "A=LW",
       "idea": {
         "Ar": "تتضاعف المساحة عند مضاعفة الطول فقط مع ثبات العرض.",
         "En": "Doubling only the length doubles the area when width stays fixed."
       },
       "hints": [
         {
-          "Ar": "الطول الجديد ضعف 8 سم.",
-          "En": "The new length is twice 8 cm."
+          "Ar": "أي بعد يتغير، وأيهما يبقى ثابتاً؟",
+          "En": "Which dimension changes, and which stays fixed?"
         },
         {
-          "Ar": "العرض يبقى 5 سم.",
-          "En": "The width remains 5 cm."
+          "Ar": "احسب الطول الجديد ثم استخدم قانون مساحة المستطيل.",
+          "En": "Calculate the new length, then apply the rectangle area formula."
         }
       ],
       "solution": {
@@ -677,22 +698,27 @@
           "value": "160",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "ضاعف البعدين بدلاً من الطول وحده.",
-            "En": "Doubles both dimensions."
+            "Ar": "ضاعف الطول والعرض معاً فحسب $(2\\times8)(2\\times5)=160$.",
+            "En": "Doubles both dimensions, computing $(2\\times8)(2\\times5)=160$."
           }
         },
         {
           "value": "42",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب المحيط الجديد لا المساحة.",
-            "En": "Computes new perimeter instead."
+            "Ar": "حسب محيط المستطيل الجديد $2(16+5)=42$ سم بدلاً من مساحته بالسنتيمتر المربع.",
+            "En": "Computes the new perimeter $2(16+5)=42$ cm rather than area in square centimeters."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Replace task-specific formula with general area law; strengthen hints and distinguish perimeter units."
+      ],
       "sourceHolds": [],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مستطيل أصلي 8×5 سم ومخطط ثانٍ بعرض 5 سم وطول غير محسوب مع علامة مضاعفة الطول. لا تعرض المساحة الجديدة أو عدد مربعات يكشفها.",
+        "En": "Original 8×5 cm rectangle and schematic second rectangle with width 5 cm and an uncomputed doubled length; omit new area and any revealing unit-square count."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -716,7 +742,7 @@
       },
       "question": {
         "Ar": "في مثلث قائم، $\\tan\\theta=\\frac34$ وطول الضلع المجاور للزاوية الحادة $\\theta$ هو 20 سم. ما طول الضلع المقابل بالسنتيمتر؟",
-        "En": "In a right triangle, tan θ=3/4 and the leg adjacent to acute angle θ is 20 cm. Find the opposite leg in cm."
+        "En": "In a right triangle, $\\tan\\theta=\\frac34$ and the leg adjacent to acute angle $\\theta$ is 20 cm. Find the opposite leg in centimeters."
       },
       "lawLatex": "\\tan\\theta=\\frac{\\text{opposite}}{\\text{adjacent}}",
       "idea": {
@@ -771,16 +797,16 @@
           "value": "\\frac{80}{3}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عكس نسبة الظل.",
-            "En": "Inverts tangent."
+            "Ar": "عكس نسبة الظل فحسب $20\\times\\frac43=\\frac{80}{3}$.",
+            "En": "Inverts tangent, computing $20\\times\\frac43=\\frac{80}{3}$."
           }
         },
         {
           "value": "25",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب الوتر في المثلث 15-20-25.",
-            "En": "Reports the hypotenuse."
+            "Ar": "حسب الوتر $\\sqrt{15^2+20^2}=25$ سم بدلاً من الضلع المقابل.",
+            "En": "Computes the hypotenuse $\\sqrt{15^2+20^2}=25$ cm rather than the opposite leg."
           }
         },
         {
@@ -792,11 +818,16 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Unify math notation, derive reciprocal/hypotenuse errors and specify diagram."
+      ],
       "sourceHolds": [
         "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
       ],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "مثلث قائم مع الزاوية θ والمجاور 20 سم والمقابل مجهول، دون عرض 15 أو 25 أو شبكة تكشف الطول.",
+        "En": "Right triangle with angle θ, adjacent leg 20 cm and unknown opposite leg; omit 15, 25 and any revealing grid."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -822,10 +853,10 @@
         "Ar": "على خريطة، يمثل كل 3 سم مسافة 12 كم. ما المسافة على الخريطة بالسنتيمتر التي تمثل 18 كم؟",
         "En": "On a map, 3 cm represents 12 km. What map distance in centimeters represents 18 km?"
       },
-      "lawLatex": "\\frac{d_{map}}{d_{real}}=\\frac3{12}",
+      "lawLatex": "\\frac{d_{\\mathrm{map},1}}{d_{\\mathrm{real},1}}=\\frac{d_{\\mathrm{map},2}}{d_{\\mathrm{real},2}}",
       "idea": {
-        "Ar": "نستخدم التناسب مع الحفاظ على وحدات الخريطة والمسافة الحقيقية.",
-        "En": "Use proportionality while keeping map and real-world units distinct."
+        "Ar": "نستخدم التناسب مع التعبير عن مسافتي الخريطة بالسنتيمتر والمسافتين الحقيقيتين بالكيلومتر.",
+        "En": "Use proportionality with both map distances in centimeters and both real distances in kilometers."
       },
       "hints": [
         {
@@ -883,8 +914,8 @@
           "value": "72",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "ضرب المسافة الحقيقية في 4.",
-            "En": "Multiplies real distance by 4."
+            "Ar": "ضرب 18 في معدل الكيلومترات لكل سنتيمتر بدلاً من القسمة: $18\\times4=72$.",
+            "En": "Multiplies 18 by the kilometers-per-centimeter rate instead of dividing: $18\\times4=72$."
           }
         },
         {
@@ -896,9 +927,14 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Use dimensionally consistent proportional relation rather than a bare ratio across mixed units; clarify visual."
+      ],
       "sourceHolds": [],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "جدول تناسب بصفّي الخريطة (سم) والمسافة الحقيقية (كم)، يبيّن 3 مقابل 12 ومجهولاً مقابل 18 دون كتابة المسافة المحسوبة.",
+        "En": "Proportion table with rows for map (cm) and real distance (km), showing 3 paired with 12 and unknown paired with 18; omit the computed distance."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
     {
@@ -921,7 +957,7 @@
         "En": "Probability of at least one tail"
       },
       "question": {
-        "Ar": "تُرمى قطعة نقد عادلة أربع مرات مستقلة. ما احتمال ظهور الكتابة مرة واحدة على الأقل؟",
+        "Ar": "تُرمى قطعة نقد عادلة أربع مرات، وكل رمية مستقلة عن الأخرى. ما احتمال ظهور وجه الكتابة مرة واحدة على الأقل؟",
         "En": "A fair coin is tossed independently four times. What is the probability of at least one tail?"
       },
       "lawLatex": "P(A)=1-P(A^c)",
@@ -985,8 +1021,8 @@
           "value": "\\frac4{16}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عدّ حالات ظهور الكتابة مرة واحدة بالضبط فقط، بدلاً من مرة واحدة على الأقل.",
-            "En": "Counts only the four outcomes with exactly one tail, instead of at least one tail."
+            "Ar": "عدّ حالات ظهور الكتابة مرة واحدة بالضبط: $\\binom41=4$ من أصل 16، وأهمل الحالات ذات أكثر من كتابة واحدة.",
+            "En": "Counts exactly one tail: $\\binom41=4$ of 16, ignoring cases with more than one tail."
           }
         },
         {
@@ -999,7 +1035,8 @@
         }
       ],
       "candidateChanges": [
-        "Replaced weak 1/4 distractor explanation with an exact event count; equivalent numeric value retained."
+        "Replaced weak 1/4 distractor explanation with an exact event count; equivalent numeric value retained.",
+        "Clarify independent tosses in Arabic and give exact count for the exactly-one distractor."
       ],
       "sourceHolds": [
         "Explicitly state independent tosses in both languages; correct Arabic count grammar. Coordinate previous #291 and #279 proposals; no competing replacement."
@@ -1027,8 +1064,8 @@
         "En": "Probability of exactly two consecutive heads"
       },
       "question": {
-        "Ar": "تُرمى قطعة نقد عادلة أربع مرات مستقلة. ما احتمال ظهور الصورة مرتين متتاليتين بالضبط، وظهور الكتابة في الرميتين الأخريين؟",
-        "En": "A fair coin is tossed independently four times. What is the probability of exactly two heads, with the two heads consecutive and the other two tosses tails?"
+        "Ar": "تُرمى قطعة نقد عادلة أربع مرات، وكل رمية مستقلة عن الأخرى. ما احتمال ظهور وجه الصورة في رميتين فقط متتاليتين زمنياً، ووجه الكتابة في الرميتين الأخريين؟",
+        "En": "A fair coin is tossed independently four times in order. What is the probability of exactly two heads in consecutive tosses, with tails on the other two tosses?"
       },
       "lawLatex": "P(A)=\\frac{|A|}{2^n}\\quad\\text{(independent fair tosses)}",
       "idea": {
@@ -1037,8 +1074,8 @@
       },
       "hints": [
         {
-          "Ar": "اعتبر H صورة وT كتابة؛ أين يمكن أن يبدأ الزوج HH؟",
-          "En": "Let H denote heads and T tails; where can the HH pair begin?"
+          "Ar": "فكّر في ترتيب الرميات الأربع، وكيف يؤثر شرط التجاور في الحالات الممكنة.",
+          "En": "Consider the order of the four tosses and how adjacency restricts possible outcomes."
         },
         {
           "Ar": "عدد النتائج الممكنة لأربع رميات مستقلة هو $2^4$.",
@@ -1048,8 +1085,8 @@
       "solution": {
         "steps": [
           {
-            "Ar": "النتائج المقبولة هي HHTT وTHHT وTTHH فقط.",
-            "En": "The qualifying outcomes are only HHTT, THHT and TTHH."
+            "Ar": "لنرمز للصورة بـ $H$ وللكتابة بـ $T$. الحالات المقبولة هي $HHTT$ و$THHT$ و$TTHH$ فقط.",
+            "En": "Let $H$ denote heads and $T$ tails. The only qualifying outcomes are $HHTT$, $THHT$, and $TTHH$."
           },
           {
             "Ar": "عددها 3 من أصل 16، فالاحتمال $3/16$.",
@@ -1099,23 +1136,394 @@
           "value": "\\frac4{16}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عدّ الزوج الممتد من الرمية الرابعة إلى الأولى، مع أن التجاور هنا خطي لا دائري.",
-            "En": "Counts the pair wrapping from toss four to toss one, although adjacency is linear, not circular."
+            "Ar": "أضاف حالة $HTTH$ باعتبار الرميتين الأولى والرابعة متجاورتين، مع أن ترتيب الرميات خطي لا دائري.",
+            "En": "Includes $HTTH$ by treating tosses one and four as adjacent, although toss order is linear, not circular."
           }
         }
       ],
       "candidateChanges": [
-        "Clarified fourth distractor as circular adjacency."
+        "Clarified fourth distractor as circular adjacency.",
+        "Disambiguate linear adjacency, standardize H/T notation, and avoid displaying favorable cases before answering."
       ],
       "sourceHolds": [
         "Explicitly state independent tosses in both languages; correct Arabic count grammar. Coordinate previous #291 and #279 proposals; no competing replacement."
       ],
-      "visualRecommendation": "Consider a question-safe diagram; do not display the computed answer or solution-only construction before submission.",
+      "visualRecommendation": {
+        "Ar": "أربع خانات مرقمة فارغة لتمثيل ترتيب الرميات فقط؛ لا تعرض ترتيبات ناجحة أو عددها قبل الحل.",
+        "En": "Four numbered empty slots to represent toss order only; omit qualifying arrangements and their count before submission."
+      },
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     }
   ],
   "holds": [
     "Grade/skill mapping, independent final math QA, global semantic duplicate screening, visual scene authoring, client rendering and importer validation remain pending.",
     "No live replacements or production writes."
-  ]
+  ],
+  "independentContentQA": {
+    "status": "REVIEWED_CORRECTED_OFFLINE_IMPORT_HOLD",
+    "sourceHead": "e273e56da8f38403a0b50c6c43ccbf3bdd75d35d",
+    "originalBlob": "69df2c4b8e29650c1c4766ced02cf67f9396c969",
+    "summary": {
+      "rowsReviewed": 10,
+      "optionsReviewed": 40,
+      "wrongReasonsReviewedBilingually": 30,
+      "rowsCorrected": 10,
+      "answerKeysChanged": 0
+    },
+    "entries": [
+      {
+        "group": 51,
+        "draftKey": "diversity-g51",
+        "derivation": "sorted 2,3,5,8,10,12; (5+8)/2=6.5",
+        "correctKey": "6.5",
+        "wrongOptionEvidence": [
+          {
+            "value": "5",
+            "derivation": "lower middle",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac{20}{3}",
+            "derivation": "sum40/6",
+            "bilingual": true
+          },
+          {
+            "value": "8",
+            "derivation": "upper middle",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Verify the midpoint of the two middle order statistics, not merely an equal count on each side; align mean distractor detail."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 52,
+        "draftKey": "diversity-g52",
+        "derivation": "10/(2/3)=15; 15*(2/3)=10",
+        "correctKey": "15",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac{20}{3}",
+            "derivation": "10*(2/3)",
+            "bilingual": true
+          },
+          {
+            "value": "30",
+            "derivation": "10*3",
+            "bilingual": true
+          },
+          {
+            "value": "5",
+            "derivation": "10/2",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Use general scale relation; clarify progressive hint and diagram specification."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 53,
+        "draftKey": "diversity-g53",
+        "derivation": "opposite sqrt(169-144)=5; sine5/13",
+        "correctKey": "\\frac5{13}",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac{12}{13}",
+            "derivation": "cosine",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac5{12}",
+            "derivation": "tangent",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac{13}5",
+            "derivation": "reciprocal sine",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Reduce first-hint specificity, explain tangent distractor and specify non-revealing diagram."
+        ],
+        "sourceHolds": [
+          "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
+        ]
+      },
+      {
+        "group": 54,
+        "draftKey": "diversity-g54",
+        "derivation": "sqrt(25+49)=sqrt74",
+        "correctKey": "\\sqrt{74}",
+        "wrongOptionEvidence": [
+          {
+            "value": "12",
+            "derivation": "5+7",
+            "bilingual": true
+          },
+          {
+            "value": "\\sqrt{24}",
+            "derivation": "sqrt(49-25)",
+            "bilingual": true
+          },
+          {
+            "value": "74",
+            "derivation": "25+49 without root",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Remove noninteger-answer title clue, explicitly request exact length, and clarify distractor."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 55,
+        "draftKey": "diversity-g55",
+        "derivation": "adjacent sqrt(289-64)=15; cosine15/17",
+        "correctKey": "\\frac{15}{17}",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac8{17}",
+            "derivation": "sine",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac8{15}",
+            "derivation": "tangent",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac{17}{15}",
+            "derivation": "reciprocal cosine",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Neutralize method-specific title, explain tangent distractor and specify diagram."
+        ],
+        "sourceHolds": [
+          "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
+        ]
+      },
+      {
+        "group": 56,
+        "draftKey": "diversity-g56",
+        "derivation": "(2*8)*5=80",
+        "correctKey": "80",
+        "wrongOptionEvidence": [
+          {
+            "value": "40",
+            "derivation": "8*5",
+            "bilingual": true
+          },
+          {
+            "value": "160",
+            "derivation": "16*10",
+            "bilingual": true
+          },
+          {
+            "value": "42",
+            "derivation": "2*(16+5)",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Replace task-specific formula with general area law; strengthen hints and distinguish perimeter units."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 57,
+        "draftKey": "diversity-g57",
+        "derivation": "20*(3/4)=15",
+        "correctKey": "15",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac{80}{3}",
+            "derivation": "20*(4/3)",
+            "bilingual": true
+          },
+          {
+            "value": "25",
+            "derivation": "sqrt(225+400)",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac34",
+            "derivation": "given ratio, not length",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Unify math notation, derive reciprocal/hypotenuse errors and specify diagram."
+        ],
+        "sourceHolds": [
+          "Coordinate repeated Pythagorean triples across sine, cosine and tangent; verify stage curriculum and avoid duplicate concept drafts."
+        ]
+      },
+      {
+        "group": 58,
+        "draftKey": "diversity-g58",
+        "derivation": "12/3=4 km/cm; 18/4=4.5 cm",
+        "correctKey": "4.5",
+        "wrongOptionEvidence": [
+          {
+            "value": "6",
+            "derivation": "18-12",
+            "bilingual": true
+          },
+          {
+            "value": "72",
+            "derivation": "18*4",
+            "bilingual": true
+          },
+          {
+            "value": "54",
+            "derivation": "18*3",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Use dimensionally consistent proportional relation rather than a bare ratio across mixed units; clarify visual."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 59,
+        "draftKey": "diversity-g59",
+        "derivation": "1-(1/2)^4=15/16",
+        "correctKey": "\\frac{15}{16}",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac1{16}",
+            "derivation": "all heads",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac4{16}",
+            "derivation": "exactly one tail: C(4,1)/16",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac12",
+            "derivation": "single-toss probability",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Clarify independent tosses in Arabic and give exact count for the exactly-one distractor."
+        ],
+        "sourceHolds": [
+          "Explicitly state independent tosses in both languages; correct Arabic count grammar. Coordinate previous #291 and #279 proposals; no competing replacement."
+        ]
+      },
+      {
+        "group": 60,
+        "draftKey": "diversity-g60",
+        "derivation": "HHTT, THHT, TTHH; 3/16",
+        "correctKey": "\\frac3{16}",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac6{16}",
+            "derivation": "C(4,2)/16",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac1{16}",
+            "derivation": "one arrangement",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac4{16}",
+            "derivation": "circular adjacency adds HTTH",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Disambiguate linear adjacency, standardize H/T notation, and avoid displaying favorable cases before answering."
+        ],
+        "sourceHolds": [
+          "Explicitly state independent tosses in both languages; correct Arabic count grammar. Coordinate previous #291 and #279 proposals; no competing replacement."
+        ]
+      }
+    ],
+    "overlapReview": {
+      "groups59and60": {
+        "sourcePath": "docs/bank-drafts/SEMANTIC_DUPLICATE_REMEDIATION_20261130.json",
+        "sourceBlob": "c71cce54093d017d6402d2a7a6ab9c0181b6cc81",
+        "qaBlob": "8f3707d8517d915cfea546d494b1924373139bfb",
+        "finding": "Historical #291 candidate is conditional probability of exactly two heads in three tosses given at least one head (3/7). Groups 59 and 60 use four unconditioned tosses, with different target events. No equivalence among these three proposed tasks. #279 not present as a replacement in the two checked files; its editorial coordination and #291 curriculum/track holds remain open."
+      }
+    },
+    "enumerationCheck": {
+      "total": 16,
+      "atLeastOneTail": 15,
+      "exactlyTwoAdjacentHeads": [
+        "TTHH",
+        "THHT",
+        "HHTT"
+      ]
+    },
+    "holds": [
+      "No visual LaTeX or diagram rendering executed; diagram recommendations are specifications only.",
+      "Grade/category mapping, global semantic screening, #279 editorial coordination and import contract remain unverified.",
+      "Rebuild unified index once all content-QA batches are complete.",
+      "No production writes."
+    ]
+  }
 }
