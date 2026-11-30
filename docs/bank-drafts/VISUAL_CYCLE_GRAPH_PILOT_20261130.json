@@ -1,0 +1,142 @@
+{
+  "status": "OFFLINE_CYCLE_GRAPH_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 1,
+    "optionsRead": 4,
+    "uniqueCorrectOptionVerified": 1,
+    "minimumColorCountVerified": 3,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "All five vertices remain uncolored; no answer cue or extra edges. The circle outlines denote vertices, not assigned colors. Actual client visual QA pending."
+  ],
+  "rows": [
+    {
+      "problemId": 832,
+      "sourceGuard": "68d74d5739afac12daf6565a5f80bf32",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3317,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 3318,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 3319,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 3320,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 3320,
+      "correctValue": "3",
+      "originalStems": {
+        "Ar": "ما أقل عدد من الألوان لتلوين رؤوس دورة بسيطة مؤلفة من 5 رؤوس بحيث لا يتجاور رأسان من اللون نفسه؟",
+        "En": "What is the minimum number of colors needed to color the vertices of a 5-cycle so adjacent vertices have different colors?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 220
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 180,
+              "y1": 32,
+              "x2": 254.18240827102198,
+              "y2": 85.8966744387541
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 254.18240827102198,
+              "y1": 85.8966744387541,
+              "x2": 225.84724967881291,
+              "y2": 173.1033255612459
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 225.84724967881291,
+              "y1": 173.1033255612459,
+              "x2": 134.1527503211871,
+              "y2": 173.10332556124592
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 134.1527503211871,
+              "y1": 173.10332556124592,
+              "x2": 105.81759172897802,
+              "y2": 85.89667443875412
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 105.81759172897802,
+              "y1": 85.89667443875412,
+              "x2": 180,
+              "y2": 32
+            },
+            {
+              "id": "vertex-0",
+              "type": "circle",
+              "cx": 180,
+              "cy": 32,
+              "r": 5
+            },
+            {
+              "id": "vertex-1",
+              "type": "circle",
+              "cx": 254.18240827102198,
+              "cy": 85.8966744387541,
+              "r": 5
+            },
+            {
+              "id": "vertex-2",
+              "type": "circle",
+              "cx": 225.84724967881291,
+              "cy": 173.1033255612459,
+              "r": 5
+            },
+            {
+              "id": "vertex-3",
+              "type": "circle",
+              "cx": 134.1527503211871,
+              "cy": 173.10332556124592,
+              "r": 5
+            },
+            {
+              "id": "vertex-4",
+              "type": "circle",
+              "cx": 105.81759172897802,
+              "cy": 85.89667443875412,
+              "r": 5
+            }
+          ],
+          "altTextAr": "خمسة رؤوس غير ملوّنة متصلة بحواف تشكّل دورة مغلقة واحدة.",
+          "altTextEn": "Five uncolored vertices connected by edges forming one closed cycle."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
