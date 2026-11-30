@@ -1,0 +1,1106 @@
+{
+  "status": "IMPORT_PILOT_PAYLOAD_PREPARED_READ_ONLY_PREFLIGHT_EXECUTED_NO_PUBLICATION",
+  "sourceHead": "113b2058b9b6cffb4955985de07721bb28832424",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "blob": "49c16d8e88a4d790d604253a30e2b3402405e0ee"
+    },
+    {
+      "path": "docs/bank-drafts/REVIEW_V106_V109_OPTION_BALANCE_20261130.json",
+      "blob": "034366441396d9147f26d3f680d9b09fefba0cbc"
+    },
+    {
+      "path": "docs/bank-drafts/QA_ADDITION_STEM_INVENTORY_V106_V117_20261201.json",
+      "blob": "80c33113cc699ea67f9a579d9b64f100a25ec14a"
+    }
+  ],
+  "summary": {
+    "gapFillPilotRows": 5,
+    "reviewOverlaysApplied": 4,
+    "readOnlyPreflightPassed": 0,
+    "options": 20,
+    "correctKeysVerified": 5,
+    "productionWrites": 0
+  },
+  "preflight": [
+    {
+      "batch_additions": 1,
+      "category": 6,
+      "current_category_count": 11,
+      "duplicate_stems": 0,
+      "existing_key": "[REDACTED]",
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 25,
+      "track": 7,
+      "capacity_ok": true,
+      "pass": false
+    },
+    {
+      "batch_additions": 4,
+      "category": 84,
+      "current_category_count": 10,
+      "duplicate_stems": 0,
+      "existing_key": "[REDACTED]",
+      "key": "growth-v108-grade-7-minimum-average-integer",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 325,
+      "track": 7,
+      "capacity_ok": true,
+      "pass": false
+    },
+    {
+      "batch_additions": 4,
+      "category": 84,
+      "current_category_count": 10,
+      "duplicate_stems": 0,
+      "existing_key": "[REDACTED]",
+      "key": "growth-v108-grade-7-nested-ray-membership",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 326,
+      "track": 7,
+      "capacity_ok": true,
+      "pass": false
+    },
+    {
+      "batch_additions": 4,
+      "category": 84,
+      "current_category_count": 10,
+      "duplicate_stems": 0,
+      "existing_key": "[REDACTED]",
+      "key": "growth-v108-grade-7-strict-space-capacity",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 325,
+      "track": 7,
+      "capacity_ok": true,
+      "pass": false
+    },
+    {
+      "batch_additions": 4,
+      "category": 84,
+      "current_category_count": 10,
+      "duplicate_stems": 0,
+      "existing_key": "[REDACTED]",
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 326,
+      "track": 7,
+      "capacity_ok": true,
+      "pass": false
+    }
+  ],
+  "preflightSql": "WITH batch AS (SELECT * FROM jsonb_to_recordset($bank108$[{\"key\":\"growth-v108-grade-7-distribution-error-two-terms\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":6,\"skill\":25,\"skill_key\":\"middle-linear-equations\",\"ar\":\"بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟\",\"en\":\"A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?\"},{\"key\":\"growth-v108-grade-7-minimum-average-integer\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟\",\"en\":\"A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?\"},{\"key\":\"growth-v108-grade-7-strict-space-capacity\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":325,\"skill_key\":\"inequality-contexts\",\"ar\":\"طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟\",\"en\":\"A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?\"},{\"key\":\"growth-v108-grade-7-nested-ray-membership\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"المجموعة $A$ تضم كل الأعداد التي تحقق $x>2$، والمجموعة $B$ تضم كل الأعداد التي تحقق $x\\\\ge2$. ما العدد الذي ينتمي إلى $B$ ولا ينتمي إلى $A$؟\",\"en\":\"Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\\\ge2$. Which number belongs to $B$ but not to $A$?\"},{\"key\":\"growth-v108-grade-7-translate-solution-set\",\"track\":7,\"track_code\":\"grade-7\",\"stage\":2,\"category\":84,\"skill\":326,\"skill_key\":\"number-line-solutions\",\"ar\":\"ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟\",\"en\":\"Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?\"}]$bank108$::jsonb) AS b(key text,track int,track_code text,stage int,category int,skill int,skill_key text,ar text,en text)),\nseen AS (SELECT \"QuestionTextAr\" ar,\"QuestionTextEn\" en FROM public.\"Problems\" UNION ALL SELECT \"QuestionTextAr\",\"QuestionTextEn\" FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn' AND \"WizardJson\" IS NOT NULL UNION ALL SELECT \"WizardJson\"::jsonb#>>'{Question,Ar}',\"WizardJson\"::jsonb#>>'{Question,En}' FROM public.\"CurriculumDraftItems\" WHERE \"EditorialStatus\"<>'Withdrawn'),\nscope AS (SELECT track,category,count(*) AS additions FROM batch GROUP BY track,category)\nSELECT b.key,b.track,b.category,b.skill,l.\"Revision\" AS revision,\n(EXISTS(SELECT 1 FROM public.\"LearningTracks\" t WHERE t.\"Id\"=b.track AND t.\"Code\"=b.track_code AND t.\"StageId\"=b.stage AND t.\"IsPublished\" AND t.\"Revision\"<2147483647) AND EXISTS(SELECT 1 FROM public.\"Categories\" c WHERE c.\"Id\"=b.category AND c.\"StageId\"=b.stage) AND EXISTS(SELECT 1 FROM public.\"CurriculumSkills\" s JOIN public.\"CurriculumDomains\" d ON d.\"Id\"=s.\"DomainId\" WHERE s.\"Id\"=b.skill AND s.\"StableKey\"=b.skill_key AND s.\"StageId\"=b.stage AND s.\"CategoryId\"=b.category AND s.\"IsPublished\" AND d.\"IsPublished\") AND EXISTS(SELECT 1 FROM public.\"LearningTrackCategories\" c WHERE c.\"TrackId\"=b.track AND c.\"CategoryId\"=b.category) AND EXISTS(SELECT 1 FROM public.\"LearningTrackSkills\" s WHERE s.\"TrackId\"=b.track AND s.\"SkillId\"=b.skill)) AS scope_ok,\n(SELECT count(*) FROM public.\"CurriculumDraftItems\" d WHERE d.\"ContentKey\"=b.key) AS existing_key,\n(SELECT count(*) FROM seen s WHERE upper(regexp_replace(btrim(s.ar),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.ar),'[[:space:]]+',' ','g')) OR upper(regexp_replace(btrim(s.en),'[[:space:]]+',' ','g'))=upper(regexp_replace(btrim(b.en),'[[:space:]]+',' ','g'))) AS duplicate_stems,\n(SELECT count(*) FROM public.\"LearningTrackProblems\" tp JOIN public.\"Problems\" p ON p.\"Id\"=tp.\"ProblemId\" WHERE tp.\"TrackId\"=b.track AND p.\"CategoryId\"=b.category) AS current_category_count,\ns.additions AS batch_additions\nFROM batch b JOIN scope s ON s.track=b.track AND s.category=b.category LEFT JOIN public.\"LearningTracks\" l ON l.\"Id\"=b.track ORDER BY b.key",
+  "rows": [
+    {
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "family": "distribution-error-two-terms",
+      "skill_key": "middle-linear-equations",
+      "track_code": "grade-7",
+      "track": 7,
+      "stage": 2,
+      "category": 6,
+      "skill": 25,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 6,
+        "PrimarySkillId": 25,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          7
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "تشخيص خطأ في فك القوس",
+          "En": "Diagnosing a distribution error"
+        },
+        "Question": {
+          "Ar": "بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟",
+          "En": "A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?"
+        },
+        "Options": [
+          {
+            "LatexCode": "6.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+            "En": "The outside factor multiplies every term inside."
+          },
+          {
+            "Ar": "يمكنك أيضاً قسمة الطرفين على اثنين أولاً.",
+            "En": "You can also divide both sides by two first."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+            "En": "The outside factor multiplies every term inside."
+          },
+          "FormulaLatex": "2(x+5)=2x+10",
+          "Steps": [
+            {
+              "Ar": "نصحح فك القوس إلى $2x+10=18$.",
+              "En": "Correct distribution gives $2x+10=18$."
+            },
+            {
+              "Ar": "نطرح $10$ ثم نقسم على $2$.",
+              "En": "Subtract $10$, then divide by $2$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=\\frac{18-10}{2}=4$",
+            "En": "$x=\\frac{18-10}{2}=4$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2(4+5)=18$، أما $2(6.5+5)=23$.",
+            "En": "$2(4+5)=18$, whereas $2(6.5+5)=23$."
+          },
+          "CommonError": {
+            "Ar": "توزيع العامل على المتغير دون الحد الثابت.",
+            "En": "Distributing the factor to the variable but not the constant."
+          }
+        }
+      },
+      "flat_ar": "العامل خارج القوس يضرب كل حد داخله.\n\n$2(x+5)=2x+10$\n\n1. نصحح فك القوس إلى $2x+10=18$.\n\n2. نطرح $10$ ثم نقسم على $2$.\n\n$x=\\frac{18-10}{2}=4$\n\n$4$\n\n$2(4+5)=18$، أما $2(6.5+5)=23$.\n\nتوزيع العامل على المتغير دون الحد الثابت.",
+      "flat_en": "The outside factor multiplies every term inside.\n\n$2(x+5)=2x+10$\n\n1. Correct distribution gives $2x+10=18$.\n\n2. Subtract $10$, then divide by $2$.\n\n$x=\\frac{18-10}{2}=4$\n\n$4$\n\n$2(4+5)=18$, whereas $2(6.5+5)=23$.\n\nDistributing the factor to the variable but not the constant.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+            "En": "The outside factor multiplies every term inside."
+          },
+          {
+            "Ar": "يمكنك أيضاً قسمة الطرفين على اثنين أولاً.",
+            "En": "You can also divide both sides by two first."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+            "En": "The outside factor multiplies every term inside."
+          },
+          "FormulaLatex": "2(x+5)=2x+10",
+          "Steps": [
+            {
+              "Ar": "نصحح فك القوس إلى $2x+10=18$.",
+              "En": "Correct distribution gives $2x+10=18$."
+            },
+            {
+              "Ar": "نطرح $10$ ثم نقسم على $2$.",
+              "En": "Subtract $10$, then divide by $2$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=\\frac{18-10}{2}=4$",
+            "En": "$x=\\frac{18-10}{2}=4$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2(4+5)=18$، أما $2(6.5+5)=23$.",
+            "En": "$2(4+5)=18$, whereas $2(6.5+5)=23$."
+          },
+          "CommonError": {
+            "Ar": "توزيع العامل على المتغير دون الحد الثابت.",
+            "En": "Distributing the factor to the variable but not the constant."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه نتيجة فك القوس الخاطئ.",
+              "En": "This is the result of incorrect distribution."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه قيمة التعبير داخل القوس.",
+              "En": "This is the value of the expression inside parentheses."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+              "En": "This subtracts five from the right side without dividing."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-minimum-average-integer",
+      "family": "minimum-average-integer",
+      "skill_key": "inequality-contexts",
+      "track_code": "grade-7",
+      "track": 7,
+      "stage": 2,
+      "category": 84,
+      "skill": 325,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 325,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          7
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "حد أدنى للمتوسط",
+          "En": "Minimum average threshold"
+        },
+        "Question": {
+          "Ar": "حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟",
+          "En": "A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            }
+          },
+          {
+            "LatexCode": "19",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب المجموع المطلوب لأربعة اختبارات.",
+            "En": "Find the total required for four tests."
+          },
+          {
+            "Ar": "اطرح مجموع الدرجات المعروفة.",
+            "En": "Subtract the sum of the known scores."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب المجموع المطلوب لأربعة اختبارات.",
+            "En": "Find the total required for four tests."
+          },
+          "FormulaLatex": "\\frac{12+15+17+x}{4}\\ge16",
+          "Steps": [
+            {
+              "Ar": "مجموع الثلاثة هو $44$.",
+              "En": "The three scores sum to $44$."
+            },
+            {
+              "Ar": "نحتاج $44+x\\ge64$.",
+              "En": "We need $44+x\\ge64$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x\\ge20$",
+            "En": "$x\\ge20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الدرجة $20$ تعطي متوسطاً $16$ والدرجة $19$ تعطي $15.75$.",
+            "En": "A score of $20$ gives a mean of $16$; $19$ gives $15.75$."
+          },
+          "CommonError": {
+            "Ar": "استخدام المتوسط المطلوب كدرجة الاختبار الرابع.",
+            "En": "Using the target mean as the fourth score."
+          }
+        }
+      },
+      "flat_ar": "احسب المجموع المطلوب لأربعة اختبارات.\n\n$\\frac{12+15+17+x}{4}\\ge16$\n\n1. مجموع الثلاثة هو $44$.\n\n2. نحتاج $44+x\\ge64$.\n\n$x\\ge20$\n\n$20$\n\nالدرجة $20$ تعطي متوسطاً $16$ والدرجة $19$ تعطي $15.75$.\n\nاستخدام المتوسط المطلوب كدرجة الاختبار الرابع.",
+      "flat_en": "Find the total required for four tests.\n\n$\\frac{12+15+17+x}{4}\\ge16$\n\n1. The three scores sum to $44$.\n\n2. We need $44+x\\ge64$.\n\n$x\\ge20$\n\n$20$\n\nA score of $20$ gives a mean of $16$; $19$ gives $15.75$.\n\nUsing the target mean as the fourth score.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب المجموع المطلوب لأربعة اختبارات.",
+            "En": "Find the total required for four tests."
+          },
+          {
+            "Ar": "اطرح مجموع الدرجات المعروفة.",
+            "En": "Subtract the sum of the known scores."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب المجموع المطلوب لأربعة اختبارات.",
+            "En": "Find the total required for four tests."
+          },
+          "FormulaLatex": "\\frac{12+15+17+x}{4}\\ge16",
+          "Steps": [
+            {
+              "Ar": "مجموع الثلاثة هو $44$.",
+              "En": "The three scores sum to $44$."
+            },
+            {
+              "Ar": "نحتاج $44+x\\ge64$.",
+              "En": "We need $44+x\\ge64$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x\\ge20$",
+            "En": "$x\\ge20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الدرجة $20$ تعطي متوسطاً $16$ والدرجة $19$ تعطي $15.75$.",
+            "En": "A score of $20$ gives a mean of $16$; $19$ gives $15.75$."
+          },
+          "CommonError": {
+            "Ar": "استخدام المتوسط المطلوب كدرجة الاختبار الرابع.",
+            "En": "Using the target mean as the fourth score."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا المتوسط المطلوب لا الدرجة اللازمة.",
+              "En": "This is the target mean, not the required score."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $62$ وهو أقل من $64$.",
+              "En": "The total becomes $62$, less than $64$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مجموع الدرجات يصبح $63$.",
+              "En": "The total becomes $63$."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-strict-space-capacity",
+      "family": "strict-space-capacity",
+      "skill_key": "inequality-contexts",
+      "track_code": "grade-7",
+      "track": 7,
+      "stage": 2,
+      "category": 84,
+      "skill": 325,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 325,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          7
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "سعة مع شرط صارم",
+          "En": "Capacity with a strict limit"
+        },
+        "Question": {
+          "Ar": "طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟",
+          "En": "A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب طول الفراغ المتبقي.",
+            "En": "Write the length of the empty space."
+          },
+          {
+            "Ar": "انتبه إلى أن المساواة مع الحد غير مسموحة.",
+            "En": "Notice that equality at the boundary is excluded."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب طول الفراغ المتبقي.",
+            "En": "Write the length of the empty space."
+          },
+          "FormulaLatex": "90-7n>13",
+          "Steps": [
+            {
+              "Ar": "نحصل على $7n<77$.",
+              "En": "This gives $7n<77$."
+            },
+            {
+              "Ar": "إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.",
+              "En": "Thus $n<11$; find the greatest nonnegative integer."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$n_{\\max}=10$",
+            "En": "$n_{\\max}=10$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.",
+            "En": "Ten books leave $20$ cm; eleven leave exactly $13$ cm."
+          },
+          "CommonError": {
+            "Ar": "قبول الحد رغم أن المطلوب أكبر منه تماماً.",
+            "En": "Including the boundary despite a strict condition."
+          }
+        }
+      },
+      "flat_ar": "اكتب طول الفراغ المتبقي.\n\n$90-7n>13$\n\n1. نحصل على $7n<77$.\n\n2. إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.\n\n$n_{\\max}=10$\n\n$10$\n\nمع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.\n\nقبول الحد رغم أن المطلوب أكبر منه تماماً.",
+      "flat_en": "Write the length of the empty space.\n\n$90-7n>13$\n\n1. This gives $7n<77$.\n\n2. Thus $n<11$; find the greatest nonnegative integer.\n\n$n_{\\max}=10$\n\n$10$\n\nTen books leave $20$ cm; eleven leave exactly $13$ cm.\n\nIncluding the boundary despite a strict condition.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب طول الفراغ المتبقي.",
+            "En": "Write the length of the empty space."
+          },
+          {
+            "Ar": "انتبه إلى أن المساواة مع الحد غير مسموحة.",
+            "En": "Notice that equality at the boundary is excluded."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب طول الفراغ المتبقي.",
+            "En": "Write the length of the empty space."
+          },
+          "FormulaLatex": "90-7n>13",
+          "Steps": [
+            {
+              "Ar": "نحصل على $7n<77$.",
+              "En": "This gives $7n<77$."
+            },
+            {
+              "Ar": "إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.",
+              "En": "Thus $n<11$; find the greatest nonnegative integer."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$n_{\\max}=10$",
+            "En": "$n_{\\max}=10$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.",
+            "En": "Ten books leave $20$ cm; eleven leave exactly $13$ cm."
+          },
+          "CommonError": {
+            "Ar": "قبول الحد رغم أن المطلوب أكبر منه تماماً.",
+            "En": "Including the boundary despite a strict condition."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+              "En": "One more book can fit while satisfying the condition."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+              "En": "Exactly $13$ cm remains, but the condition is strict."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يبقى $6$ سم فقط.",
+              "En": "Only $6$ cm remains."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-nested-ray-membership",
+      "family": "nested-ray-membership",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-7",
+      "track": 7,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          7
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "احتواء مجموعتي حل",
+          "En": "Containment of two solution sets"
+        },
+        "Question": {
+          "Ar": "المجموعة $A$ تضم كل الأعداد التي تحقق $x>2$، والمجموعة $B$ تضم كل الأعداد التي تحقق $x\\ge2$. ما العدد الذي ينتمي إلى $B$ ولا ينتمي إلى $A$؟",
+          "En": "Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\ge2$. Which number belongs to $B$ but not to $A$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يحقق أي شرط.",
+              "En": "Satisfies neither condition."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحقق الشرطين معاً.",
+              "En": "Satisfies both conditions."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحقق الشرطين معاً.",
+              "En": "Satisfies both conditions."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+            "En": "Compare how the two conditions include the endpoint."
+          },
+          {
+            "Ar": "اختبر الحد نفسه.",
+            "En": "Test the boundary itself."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+            "En": "Compare how the two conditions include the endpoint."
+          },
+          "FormulaLatex": "x\\ge2\\quad\\text{and}\\quad x\\le2",
+          "Steps": [
+            {
+              "Ar": "كل عدد أكبر من $2$ يقع في المجموعتين.",
+              "En": "Every number greater than $2$ belongs to both sets."
+            },
+            {
+              "Ar": "الحد $2$ مشمول في $B$ فقط.",
+              "En": "The endpoint $2$ is included only in $B$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=2$",
+            "En": "$x=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2\\ge2$ صحيحة، و$2>2$ غير صحيحة.",
+            "En": "$2\\ge2$ is true and $2>2$ is false."
+          },
+          "CommonError": {
+            "Ar": "الخلط بين الطرف المفتوح والمغلق.",
+            "En": "Confusing open and closed endpoints."
+          }
+        }
+      },
+      "flat_ar": "قارن طريقة شمول الطرف في الشرطين.\n\n$x\\ge2\\quad\\text{and}\\quad x\\le2$\n\n1. كل عدد أكبر من $2$ يقع في المجموعتين.\n\n2. الحد $2$ مشمول في $B$ فقط.\n\n$x=2$\n\n$2$\n\n$2\\ge2$ صحيحة، و$2>2$ غير صحيحة.\n\nالخلط بين الطرف المفتوح والمغلق.",
+      "flat_en": "Compare how the two conditions include the endpoint.\n\n$x\\ge2\\quad\\text{and}\\quad x\\le2$\n\n1. Every number greater than $2$ belongs to both sets.\n\n2. The endpoint $2$ is included only in $B$.\n\n$x=2$\n\n$2$\n\n$2\\ge2$ is true and $2>2$ is false.\n\nConfusing open and closed endpoints.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+            "En": "Compare how the two conditions include the endpoint."
+          },
+          {
+            "Ar": "اختبر الحد نفسه.",
+            "En": "Test the boundary itself."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+            "En": "Compare how the two conditions include the endpoint."
+          },
+          "FormulaLatex": "x\\ge2\\quad\\text{and}\\quad x\\le2",
+          "Steps": [
+            {
+              "Ar": "كل عدد أكبر من $2$ يقع في المجموعتين.",
+              "En": "Every number greater than $2$ belongs to both sets."
+            },
+            {
+              "Ar": "الحد $2$ مشمول في $B$ فقط.",
+              "En": "The endpoint $2$ is included only in $B$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=2$",
+            "En": "$x=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2\\ge2$ صحيحة، و$2>2$ غير صحيحة.",
+            "En": "$2\\ge2$ is true and $2>2$ is false."
+          },
+          "CommonError": {
+            "Ar": "الخلط بين الطرف المفتوح والمغلق.",
+            "En": "Confusing open and closed endpoints."
+          }
+        },
+        "Distractors": [
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يحقق أي شرط.",
+              "En": "Satisfies neither condition."
+            },
+            "Order": 1
+          },
+          {
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            },
+            "Order": 2
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحقق الشرطين معاً.",
+              "En": "Satisfies both conditions."
+            },
+            "Order": 3
+          },
+          {
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحقق الشرطين معاً.",
+              "En": "Satisfies both conditions."
+            },
+            "Order": 4
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "family": "translate-solution-set",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-7",
+      "track": 7,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          7
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "إزاحة مجموعة حل",
+          "En": "Translating a solution set"
+        },
+        "Question": {
+          "Ar": "ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟",
+          "En": "Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "y<3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "y<-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            }
+          },
+          {
+            "LatexCode": "y>3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            }
+          },
+          {
+            "LatexCode": "y\\le3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "أضف $4$ إلى طرفي المتباينة.",
+            "En": "Add $4$ to both sides of the inequality."
+          },
+          {
+            "Ar": "هل الجمع يغير اتجاه الإشارة أو شمول الطرف؟",
+            "En": "Does addition change the inequality direction or endpoint inclusion?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "أضف $4$ إلى طرفي المتباينة.",
+            "En": "Add $4$ to both sides of the inequality."
+          },
+          "FormulaLatex": "x<-1\\Rightarrow x+4<3",
+          "Steps": [
+            {
+              "Ar": "بإضافة $4$ نحصل على $x+4<3$.",
+              "En": "Adding $4$ gives $x+4<3$."
+            },
+            {
+              "Ar": "وبما أن $y=x+4$ فإن $y<3$. وكل قيمة أصغر من $3$ تعطي $x=y-4<-1$.",
+              "En": "Since $y=x+4$, we have $y<3$. Every value below $3$ gives $x=y-4<-1$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$y=x+4<3$",
+            "En": "$y=x+4<3$"
+          },
+          "Result": {
+            "Ar": "$y<3$",
+            "En": "$y<3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثلاً $x=-2$ يعطي $y=2$، أما $y=3$ فيعطي $x=-1$ المستبعد.",
+            "En": "For example, $x=-2$ gives $y=2$, while $y=3$ gives the excluded $x=-1$."
+          },
+          "CommonError": {
+            "Ar": "عكس اتجاه المتباينة عند جمع عدد ثابت.",
+            "En": "Reversing the inequality when adding a constant."
+          }
+        }
+      },
+      "flat_ar": "أضف $4$ إلى طرفي المتباينة.\n\n$x<-1\\Rightarrow x+4<3$\n\n1. بإضافة $4$ نحصل على $x+4<3$.\n\n2. وبما أن $y=x+4$ فإن $y<3$. وكل قيمة أصغر من $3$ تعطي $x=y-4<-1$.\n\n$y=x+4<3$\n\n$y<3$\n\nمثلاً $x=-2$ يعطي $y=2$، أما $y=3$ فيعطي $x=-1$ المستبعد.\n\nعكس اتجاه المتباينة عند جمع عدد ثابت.",
+      "flat_en": "Add $4$ to both sides of the inequality.\n\n$x<-1\\Rightarrow x+4<3$\n\n1. Adding $4$ gives $x+4<3$.\n\n2. Since $y=x+4$, we have $y<3$. Every value below $3$ gives $x=y-4<-1$.\n\n$y=x+4<3$\n\n$y<3$\n\nFor example, $x=-2$ gives $y=2$, while $y=3$ gives the excluded $x=-1$.\n\nReversing the inequality when adding a constant.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "أضف $4$ إلى طرفي المتباينة.",
+            "En": "Add $4$ to both sides of the inequality."
+          },
+          {
+            "Ar": "هل الجمع يغير اتجاه الإشارة أو شمول الطرف؟",
+            "En": "Does addition change the inequality direction or endpoint inclusion?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "أضف $4$ إلى طرفي المتباينة.",
+            "En": "Add $4$ to both sides of the inequality."
+          },
+          "FormulaLatex": "x<-1\\Rightarrow x+4<3",
+          "Steps": [
+            {
+              "Ar": "بإضافة $4$ نحصل على $x+4<3$.",
+              "En": "Adding $4$ gives $x+4<3$."
+            },
+            {
+              "Ar": "وبما أن $y=x+4$ فإن $y<3$. وكل قيمة أصغر من $3$ تعطي $x=y-4<-1$.",
+              "En": "Since $y=x+4$, we have $y<3$. Every value below $3$ gives $x=y-4<-1$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$y=x+4<3$",
+            "En": "$y=x+4<3$"
+          },
+          "Result": {
+            "Ar": "$y<3$",
+            "En": "$y<3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثلاً $x=-2$ يعطي $y=2$، أما $y=3$ فيعطي $x=-1$ المستبعد.",
+            "En": "For example, $x=-2$ gives $y=2$, while $y=3$ gives the excluded $x=-1$."
+          },
+          "CommonError": {
+            "Ar": "عكس اتجاه المتباينة عند جمع عدد ثابت.",
+            "En": "Reversing the inequality when adding a constant."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+              "En": "Subtracts the translation instead of adding it."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+              "En": "Incorrectly reverses the inequality when adding."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضم الطرف المستبعد.",
+              "En": "Includes the excluded endpoint."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "holds": [
+    "No database write or transaction simulation executed; historical SQL contract inspected, not a substitute for actual importer test.",
+    "The 20 cap is the historical gap-fill script safeguard, not a general category maximum. Recheck all 254 additions together before release.",
+    "Visual requirements and actual UI/PDF/Word/Flutter rendering not verified; no approval to publish."
+  ]
+}
