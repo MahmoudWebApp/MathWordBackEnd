@@ -476,6 +476,30 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert again["IsCorrect"] and again["PointsEarned"]==0
     assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==1
     print("PASS: whole-grade restart, repeat reset and permanent rewards preserved")
+    # Separate solved reset route cannot silently invoke old whole-grade logic.
+    solved_reset="/api/users/practice/reset-solved"
+    expect("POST","/api/users/practice/reset",400,{"StageId":stage1,"TrackId":oid,"ProblemId":pid,"SolvedOnly":True},student)
+    expect("POST",solved_reset,409,{"StageId":stage1,"TrackId":tid,"ProblemId":pid},student)
+    expect("POST",solved_reset,400,{"StageId":stage1,"TrackId":oid,"CategoryId":category},student)
+    before_single=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    single=expect("POST",solved_reset,200,{"StageId":stage1,"TrackId":oid,"ProblemId":pid},student)
+    assert single["SolvedOnly"] is True and single["ProblemId"]==pid and single["ResetSolved"]==1 and single["PreservedFavorites"]==1
+    expect("POST",solved_reset,404,{"StageId":stage1,"TrackId":oid,"ProblemId":pid},student)
+    assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==0
+    assert expect("GET",f"/api/users/learning-tracks/{tid}/progress",200,token=student)["Solved"]==0
+    assert expect("GET",f"/api/users/favorite/check/{pid}",200,token=student)["IsFavorite"]
+    expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid,"PracticeCycleVersion":before_single},student)
+    version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    assert expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid,"PracticeCycleVersion":version},student)["PointsEarned"]==0
+    bulk=expect("POST",solved_reset,200,{"StageId":stage1,"TrackId":oid},student)
+    assert bulk["SolvedOnly"] is True and bulk.get("ProblemId") is None and bulk["ResetSolved"]==1
+    assert expect("POST",solved_reset,200,{"StageId":stage1,"TrackId":oid},student)["ResetSolved"]==0
+    assert expect("GET",f"/api/users/learning-tracks/{oid}/progress",200,token=student)["Solved"]==0
+    assert sql(f'SELECT COUNT(*) FROM "PermanentProblemAchievements" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="1"
+    version=expect("GET",f"/api/problems/{pid}",200,token=student)["PracticeCycleVersion"]
+    assert expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,"PracticeScopeId":oid,"PracticeCycleVersion":version},student)["PointsEarned"]==0
+    print("PASS: single and solved-list reset, stale scope and immutable rewards")
+
     assert sql(f'SELECT COUNT(*) FROM "UserProgresses" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="3"
     assert sql(f'SELECT COUNT(DISTINCT "PracticeScopeId") FROM "ProblemAttempts" WHERE "UserId"={uid} AND "ProblemId"={pid}')=="2"
     expect("PUT",f"{root}/{oid}/publication",200,{"Revision":2,"Publish":False},admin)
