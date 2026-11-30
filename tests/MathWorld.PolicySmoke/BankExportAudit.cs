@@ -52,7 +52,7 @@ internal static class BankExportAudit
                     if(!reader.IsDBNull(13))
                     {
                         if(reader.IsDBNull(16)||reader.GetInt32(16)!=1||
-                            !GeometrySceneValidator.TryParse(Text(13),out var scene))
+                            !GeometrySceneValidator.TryParseStored(Text(13),Text(14),Text(15),out var scene))
                         {
                             invalid.Add(id);
                             Console.WriteLine($"FAIL problem={id} code=InvalidGeometry");

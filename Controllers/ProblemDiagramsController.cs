@@ -44,7 +44,7 @@ namespace MathWorldAPI.Controllers
             if (record.SchemaVersion != 1 || record.DiagramJson.Length > 30000)
                 return NotFound(new { Message = "UnsupportedDiagram" });
 
-            if (!GeometrySceneValidator.TryParse(record.DiagramJson, out var parsed))
+            if (!GeometrySceneValidator.TryParseStored(record.DiagramJson, record.AltTextAr, record.AltTextEn, out var parsed))
                 return NotFound(new { Message = "InvalidDiagram" });
 
             var scene = new

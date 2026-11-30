@@ -1,6 +1,8 @@
 """Track mapping integration, invoked inside the existing disposable journey suite."""
 import os, subprocess, io, zipfile, urllib.request, urllib.error, json
 from pathlib import Path
+from statistics import median
+from time import perf_counter
 from integration_learning_journey import expect, BASE
 def sql(q):
     assert BASE.startswith(("http://127.0.0.1:","http://localhost:"))
@@ -11,6 +13,21 @@ def fixture_sql(q):
     assert BASE.startswith(("http://127.0.0.1:","http://localhost:"))
     subprocess.run(["psql","-X","-h","127.0.0.1","-U","postgres","-d","mathworld_ci","-v","ON_ERROR_STOP=1"],
         input=q,text=True,check=True,env={**os.environ,"PGPASSWORD":"ci_only_password"},stdout=subprocess.DEVNULL)
+
+def measure_read(label, route, token, validate, samples=7):
+    """Record HTTP latency, not database-only timing; disposable local API."""
+    assert BASE.startswith(("http://127.0.0.1:", "http://localhost:"))
+    durations=[]
+    for _ in range(samples):
+        started=perf_counter()
+        data=expect("GET",route,200,token=token)
+        durations.append(round((perf_counter()-started)*1000,2))
+        validate(data)
+    print("PERF_READ "+json.dumps({
+        "label":label,"scope":"disposable_ci_fixture",
+        "samples_ms":durations,"first_ms":durations[0],
+        "median_ms":round(median(durations),2),"max_ms":max(durations)
+    }),flush=True)
 
 def literal(value):
     return "'" + value.replace("'", "''") + "'"
@@ -380,6 +397,23 @@ def verify_tracks(admin, student, uid, stage1, stage2):
                     assert ("صحيحة" if language=="ar" else "Correct") in options[1]
                     assert len(doc.findall(".//w:shd[@w:fill='ECFDF5']",ns))==1
                     assert ("الإجابة الصحيحة" if language=="ar" else "Correct answer") not in text
+    # Expiry must revoke both document metadata and actual file access even
+    # when a solved attempt and a previously issued Student token still exist.
+    # The database mutation is confined to the disposable CI fixture by sql().
+    sql(f"""UPDATE "Users" SET "PremiumExpiresAtUtc"=now()-interval '1 day' WHERE "Id"={uid}""")
+    try:
+        for denied_route in (
+            export_route+"?language=en",
+            f"/api/problems/{pid}/export?language=ar&format=pdf",
+            f"/api/problems/{pid}/export?language=en&format=docx",
+        ):
+            denied=expect("GET",denied_route,403,token=student)
+            assert denied["Message"]=="PremiumRequired",denied
+        assert list_page("solved",1,1,[pid])[0]["IsSolved"]
+    finally:
+        sql(f"""UPDATE "Users" SET "PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+    assert expect("GET",export_route+"?language=en",200,token=student)["Solution"]
+    print("PASS expired Premium blocks export metadata, PDF and DOCX while preserving solved progress",flush=True)
     old_report=expect("GET",f"/api/users/premium-analytics?trackId={tid}",200,token=student)
     old_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert next(b for b in old_badges if b["Key"]==f"track_{tid}_grade_champion")["Earned"]
@@ -400,6 +434,10 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert new_report["Attempts"]==1 and new_report["CorrectAttempts"]==0 and new_report["IncorrectAttempts"]==1
     assert old_report["SolvedProblems"]==1 and new_report["SolvedProblems"]==0
     assert old_report["AwardedPoints"]>0 and new_report["AwardedPoints"]==0
+    def validate_report(data):
+        for field in ("TotalProblems","SolvedProblems","Attempts","CorrectAttempts","IncorrectAttempts","AwardedPoints"):
+            assert data[field]==old_report[field],field
+    measure_read("premium_analytics_nonempty",f"/api/users/premium-analytics?trackId={tid}",student,validate_report)
     filtered=expect("GET",f"/api/users/premium-analytics?trackId={tid}&days=7",200,token=student)
     assert filtered["FilterTrackNameEn"]=="Grade fixture" and filtered["WindowDays"]==7
     assert filtered["WindowStartUtc"] and filtered["FilterTrackId"]==tid
@@ -433,12 +471,18 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("PUT","/api/users/learning-track",200,{"TrackId":oid},student)
     notebook=expect("GET","/api/users/error-notebook",200,token=student)
     assert len(notebook)==1 and notebook[0]["NotebookTrackId"]==oid
+    def validate_notebook(data):
+        assert len(data)==1 and data[0]["Id"]==pid and data[0]["NotebookTrackId"]==oid
+    measure_read("error_notebook_nonempty",f"/api/users/error-notebook?page=1&pageSize=5&stageId={stage1}",student,validate_notebook)
     archive=f"/api/users/error-notebook/{pid}/archive"
     expect("PUT",archive,409,{"IsArchived":True,"NotebookTrackId":tid},student)
     expect("PUT",archive,409,{"IsArchived":True},student)
     assert expect("GET","/api/users/error-notebook",200,token=student)==notebook
     assert expect("PUT",archive,200,{"IsArchived":True,"NotebookTrackId":oid},student)["IsArchived"]
     assert expect("GET","/api/users/error-notebook",200,token=student)==[]
+    def validate_empty(data):
+        assert data==[]
+    measure_read("error_notebook_empty",f"/api/users/error-notebook?page=1&pageSize=5&stageId={stage1}",student,validate_empty)
     unified=f"/api/users/error-notebook?includeAllUnsolved=true&page=1&pageSize=5&stageId={stage1}"
     assert [item["Id"] for item in expect("GET",unified,200,token=student)]==[pid]
     req=urllib.request.Request(BASE+unified,headers={"Authorization":"Bearer "+student})

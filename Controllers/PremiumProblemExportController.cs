@@ -92,7 +92,7 @@ public sealed class PremiumProblemExportController(
         if (diagram != null)
         {
             if (diagram.SchemaVersion != 1 ||
-                !GeometrySceneValidator.TryParse(diagram.DiagramJson, out var parsed))
+                !GeometrySceneValidator.TryParseStored(diagram.DiagramJson, diagram.AltTextAr, diagram.AltTextEn, out var parsed))
                 return Conflict(new { Message = "ExportDiagramUnavailable" });
             geometry = parsed;
             scene = new {
