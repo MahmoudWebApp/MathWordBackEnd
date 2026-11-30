@@ -1,0 +1,1019 @@
+{
+  "status": "OFFLINE_STEM_NOTATION_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "screened": 25,
+    "formattedProposals": 19,
+    "unitOnlyRetained": 6,
+    "originalOptions": 100,
+    "unchangedOptionIds": 100,
+    "changedCorrectKeys": 0,
+    "productionWrites": false
+  },
+  "cursor": 771,
+  "notes": [
+    "This batch changes mathematical typesetting only, preserving original data and intended mathematical question. Six ordinary square/cubic unit superscripts do not require math delimiters. 58 overlaps V106: reconcile before applying. 67 overlaps editorial duplicate review. Numerical keys are printed for review; this batch does not certify full mathematical solution or existing option validity beyond one correct flag. Actual web/Flutter/exports and all other draft conflicts remain pending. The 129 candidates come from a narrow heuristic and do not exhaust possible notation problems."
+  ],
+  "rows": [
+    {
+      "problemId": 38,
+      "sourceGuard": "7cdb32cc063b4458d5865ae555a464d9",
+      "originalStems": {
+        "Ar": "إذا كان x + 9 = 23، فما قيمة x؟",
+        "En": "If x + 9 = 23, what is x?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 141,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": true,
+          "id": 142,
+          "order": 2,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 143,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 144,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "correctOptionId": 142,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $x+9=23$، فما قيمة $x$؟",
+        "QuestionTextEn": "If $x+9=23$, what is $x$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 58,
+      "sourceGuard": "07590937b8ae70bac3759b7f8d3a5759",
+      "originalStems": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 221,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 222,
+          "order": 2,
+          "value": "13"
+        },
+        {
+          "correct": true,
+          "id": 223,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 224,
+          "order": 4,
+          "value": "5"
+        }
+      ],
+      "correctOptionId": 223,
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة $2x+7=19$.",
+        "QuestionTextEn": "Solve the equation $2x+7=19$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "EXISTING_V106_STEM_PATCH_MUST_TAKE_PRECEDENCE_IF_EQUIVALENT"
+    },
+    {
+      "problemId": 67,
+      "sourceGuard": "17575c351a849168a640962f8817218e",
+      "originalStems": {
+        "Ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "En": "Solve the initial-value problem y' = y with y(0) = 2."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 257,
+          "order": 1,
+          "value": "y=e^{2x}"
+        },
+        {
+          "correct": false,
+          "id": 258,
+          "order": 2,
+          "value": "y=2x"
+        },
+        {
+          "correct": false,
+          "id": 259,
+          "order": 3,
+          "value": "y=2e^{-x}"
+        },
+        {
+          "correct": true,
+          "id": 260,
+          "order": 4,
+          "value": "y=2e^{x}"
+        }
+      ],
+      "correctOptionId": 260,
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة التفاضلية $y'=y$ مع الشرط الابتدائي $y(0)=2$.",
+        "QuestionTextEn": "Solve the initial-value problem $y'=y$ with $y(0)=2$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_AND_DUPLICATE_REVIEW"
+    },
+    {
+      "problemId": 68,
+      "sourceGuard": "87a902fbbee092be446769eabfe5b46a",
+      "originalStems": {
+        "Ar": "إذا كانت f متصلة على [0,1] وتحقق f(0)=-2 وf(1)=1، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "En": "A continuous function f on [0,1] satisfies f(0)=-2 and f(1)=1. What does the intermediate value theorem guarantee?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 261,
+          "order": 1,
+          "value": "\\exists c\\in(0,1):f(c)=0"
+        },
+        {
+          "correct": false,
+          "id": 262,
+          "order": 2,
+          "value": "f(x)>0\\;\\forall x\\in(0,1)"
+        },
+        {
+          "correct": false,
+          "id": 263,
+          "order": 3,
+          "value": "f(0)=f(1)"
+        },
+        {
+          "correct": false,
+          "id": 264,
+          "order": 4,
+          "value": "f'(x)=0\\;\\forall x"
+        }
+      ],
+      "correctOptionId": 261,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f$ متصلة على $[0,1]$ وتحقق $f(0)=-2$ و$f(1)=1$، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "QuestionTextEn": "A continuous function $f$ on $[0,1]$ satisfies $f(0)=-2$ and $f(1)=1$. What does the intermediate value theorem guarantee?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 144,
+      "sourceGuard": "adc026eab931ccebb8cc26a1e8715391",
+      "originalStems": {
+        "Ar": "الدالة f متصلة على [0,2] وتحقق f(0)=-3 وf(2)=2. ما النتيجة المضمونة؟",
+        "En": "f is continuous on [0,2], f(0)=-3 and f(2)=2. Which statement is guaranteed?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 565,
+          "order": 1,
+          "value": "\\exists c\\in(0,2):f(c)=0"
+        },
+        {
+          "correct": false,
+          "id": 566,
+          "order": 2,
+          "value": "f(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 567,
+          "order": 3,
+          "value": "f'(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 568,
+          "order": 4,
+          "value": "f(x)>0\\;\\forall x\\in(0,2)"
+        }
+      ],
+      "correctOptionId": 565,
+      "proposedChanges": {
+        "QuestionTextAr": "الدالة $f$ متصلة على $[0,2]$ وتحقق $f(0)=-3$ و$f(2)=2$. ما النتيجة المضمونة؟",
+        "QuestionTextEn": "The function $f$ is continuous on $[0,2]$, with $f(0)=-3$ and $f(2)=2$. Which statement is guaranteed?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 613,
+      "sourceGuard": "ab12f650e1c4deca4a46bfa1c82d5d82",
+      "originalStems": {
+        "Ar": "مساحة مثلث 42 سم² وقاعدته 12 سم. ما ارتفاعه بالسنتيمتر؟",
+        "En": "A triangle has area 42 cm² and base 12 cm. What is its height in centimeters?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2441,
+          "order": 1,
+          "value": "3.5"
+        },
+        {
+          "correct": false,
+          "id": 2442,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 2443,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 2444,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 2443,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 614,
+      "sourceGuard": "fc14fa740eb3c13743364ced539bdd1b",
+      "originalStems": {
+        "Ar": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "En": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 615,
+      "sourceGuard": "3ea870479f2d15cbfaacffa7faac8d20",
+      "originalStems": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 616,
+      "sourceGuard": "47f21a1e14f1dcd778f648761ce1c1fe",
+      "originalStems": {
+        "Ar": "مستطيل أبعاده 10 سم و6 سم، قُسم بقطر إلى مثلثين. ما مساحة أحد المثلثين بالسم²؟",
+        "En": "A 10 cm by 6 cm rectangle is split into two triangles by a diagonal. What is the area of either triangle in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2453,
+          "order": 1,
+          "value": "16"
+        },
+        {
+          "correct": true,
+          "id": 2454,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 2455,
+          "order": 3,
+          "value": "32"
+        },
+        {
+          "correct": false,
+          "id": 2456,
+          "order": 4,
+          "value": "60"
+        }
+      ],
+      "correctOptionId": 2454,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 621,
+      "sourceGuard": "0878aa3b3c7b7f8b36fc6cd86c737e80",
+      "originalStems": {
+        "Ar": "حل المعادلة: 4(x − 3) = 28.",
+        "En": "Solve 4(x − 3) = 28."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2473,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 2474,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 2475,
+          "order": 3,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 2476,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 2475,
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة $4(x-3)=28$.",
+        "QuestionTextEn": "Solve $4(x-3)=28$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 622,
+      "sourceGuard": "e97163d047ce0fe0f1851d84dd53dc27",
+      "originalStems": {
+        "Ar": "أوجد x من المعادلة: 2x + 5 = 3x − 8.",
+        "En": "Find x from 2x + 5 = 3x − 8."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2477,
+          "order": 1,
+          "value": "-13"
+        },
+        {
+          "correct": false,
+          "id": 2478,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 2479,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 2480,
+          "order": 4,
+          "value": "13"
+        }
+      ],
+      "correctOptionId": 2480,
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد قيمة $x$ من المعادلة $2x+5=3x-8$.",
+        "QuestionTextEn": "Find $x$ from $2x+5=3x-8$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 623,
+      "sourceGuard": "5cc3db30d77963664cd4c754b1aacba3",
+      "originalStems": {
+        "Ar": "حل: (x + 6) ÷ 3 = 9.",
+        "En": "Solve (x + 6) ÷ 3 = 9."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2481,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 2482,
+          "order": 2,
+          "value": "15"
+        },
+        {
+          "correct": true,
+          "id": 2483,
+          "order": 3,
+          "value": "21"
+        },
+        {
+          "correct": false,
+          "id": 2484,
+          "order": 4,
+          "value": "33"
+        }
+      ],
+      "correctOptionId": 2483,
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة $\\frac{x+6}{3}=9$.",
+        "QuestionTextEn": "Solve $\\frac{x+6}{3}=9$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 648,
+      "sourceGuard": "2bfba04c0d5f3612d870a044449d57ff",
+      "originalStems": {
+        "Ar": "ما قيمة cos(θ) بين المتجهين (1، 0) و(1، √3)؟",
+        "En": "What is cos θ between vectors (1, 0) and (1, √3)?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 2581,
+          "order": 1,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2582,
+          "order": 2,
+          "value": "\\frac{\\sqrt3}{2}"
+        },
+        {
+          "correct": false,
+          "id": 2583,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2584,
+          "order": 4,
+          "value": "2"
+        }
+      ],
+      "correctOptionId": 2581,
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $\\cos\\theta$ حيث $\\theta$ الزاوية بين المتجهين $(1,0)$ و$(1,\\sqrt{3})$؟",
+        "QuestionTextEn": "What is $\\cos\\theta$, where $\\theta$ is the angle between the vectors $(1,0)$ and $(1,\\sqrt{3})$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 653,
+      "sourceGuard": "0032621b9b99735a4a20aeca3a98bf56",
+      "originalStems": {
+        "Ar": "متتالية aₙ = 1 − 1/n للأعداد الطبيعية n ≥ 1. ما نهايتها؟",
+        "En": "For n ≥ 1, aₙ = 1 − 1/n. What is its limit?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2601,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 2602,
+          "order": 2,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2603,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 2604,
+          "order": 4,
+          "value": "\\infty"
+        }
+      ],
+      "correctOptionId": 2602,
+      "proposedChanges": {
+        "QuestionTextAr": "لتكن المتتالية $a_n=1-\\frac{1}{n}$ لكل عدد طبيعي $n\\ge1$. ما نهايتها؟",
+        "QuestionTextEn": "For integers $n\\ge1$, let $a_n=1-\\frac{1}{n}$. What is its limit?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 656,
+      "sourceGuard": "858e8bb0b5ba6ec9e489cd2397111956",
+      "originalStems": {
+        "Ar": "متتالية تبدأ بـ a₁ = 2، ثم aₙ₊₁ = (aₙ + 6)/2. إذا كانت متزايدة ومحدودة، فما نهايتها؟",
+        "En": "A sequence starts at a₁ = 2 and satisfies aₙ₊₁ = (aₙ + 6)/2. Assuming it is increasing and bounded, what is its limit?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2613,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 2614,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 2615,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 2616,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 2615,
+      "proposedChanges": {
+        "QuestionTextAr": "تبدأ متتالية بالحد $a_1=2$ وتحقق $a_{n+1}=\\frac{a_n+6}{2}$. إذا كانت متزايدة ومحدودة، فما نهايتها؟",
+        "QuestionTextEn": "A sequence starts at $a_1=2$ and satisfies $a_{n+1}=\\frac{a_n+6}{2}$. Assuming it is increasing and bounded, what is its limit?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 692,
+      "sourceGuard": "049795ef2778457e69f3d918336c23de",
+      "originalStems": {
+        "Ar": "إذا كان x ÷ 5 = 12، فما قيمة x؟",
+        "En": "If x ÷ 5 = 12, what is x?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2821,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": false,
+          "id": 2822,
+          "order": 2,
+          "value": "50"
+        },
+        {
+          "correct": true,
+          "id": 2823,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2824,
+          "order": 4,
+          "value": "65"
+        }
+      ],
+      "correctOptionId": 2823,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\frac{x}{5}=12$، فما قيمة $x$؟",
+        "QuestionTextEn": "If $\\frac{x}{5}=12$, what is $x$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 713,
+      "sourceGuard": "6018f20b5cd21155a548a9d4c6e8f1ee",
+      "originalStems": {
+        "Ar": "أوجد التكامل المزدوج للدالة f(x,y)=x+y على المستطيل 0 ≤ x ≤ 2 و0 ≤ y ≤ 3.",
+        "En": "Evaluate the double integral of f(x,y)=x+y over 0 ≤ x ≤ 2 and 0 ≤ y ≤ 3."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2797,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 2798,
+          "order": 2,
+          "value": "12"
+        },
+        {
+          "correct": true,
+          "id": 2799,
+          "order": 3,
+          "value": "15"
+        },
+        {
+          "correct": false,
+          "id": 2800,
+          "order": 4,
+          "value": "18"
+        }
+      ],
+      "correctOptionId": 2799,
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد التكامل المزدوج للدالة $f(x,y)=x+y$ على المستطيل المحدد بالشرطين $0\\le x\\le2$ و$0\\le y\\le3$.",
+        "QuestionTextEn": "Evaluate the double integral of $f(x,y)=x+y$ over the rectangle $0\\le x\\le2$, $0\\le y\\le3$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 714,
+      "sourceGuard": "829f1a011824496ab91cd44b664cd5e2",
+      "originalStems": {
+        "Ar": "احسب التكامل المزدوج للدالة 1 على المنطقة x ≥ 0 وy ≥ 0 وx+y ≤ 1.",
+        "En": "Find the double integral of 1 over the region x ≥ 0, y ≥ 0, x+y ≤ 1."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2801,
+          "order": 1,
+          "value": "\\frac14"
+        },
+        {
+          "correct": true,
+          "id": 2802,
+          "order": 2,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2803,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 2804,
+          "order": 4,
+          "value": "2"
+        }
+      ],
+      "correctOptionId": 2802,
+      "proposedChanges": {
+        "QuestionTextAr": "احسب التكامل المزدوج للدالة الثابتة $1$ على المنطقة المحددة بالشروط $x\\ge0$، $y\\ge0$، $x+y\\le1$.",
+        "QuestionTextEn": "Find the double integral of the constant function $1$ over the region $x\\ge0$, $y\\ge0$, $x+y\\le1$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 715,
+      "sourceGuard": "f7ce8c09650d7c256af9c0f19c74db49",
+      "originalStems": {
+        "Ar": "احسب التكامل المزدوج لـ x² على المنطقة 0 ≤ x ≤ 1 و0 ≤ y ≤ 2.",
+        "En": "Calculate the double integral of x² over the region 0 ≤ x ≤ 1 and 0 ≤ y ≤ 2."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2805,
+          "order": 1,
+          "value": "\\frac13"
+        },
+        {
+          "correct": false,
+          "id": 2806,
+          "order": 2,
+          "value": "\\frac12"
+        },
+        {
+          "correct": true,
+          "id": 2807,
+          "order": 3,
+          "value": "\\frac23"
+        },
+        {
+          "correct": false,
+          "id": 2808,
+          "order": 4,
+          "value": "2"
+        }
+      ],
+      "correctOptionId": 2807,
+      "proposedChanges": {
+        "QuestionTextAr": "احسب التكامل المزدوج للدالة $x^2$ على المنطقة المحددة بالشرطين $0\\le x\\le1$ و$0\\le y\\le2$.",
+        "QuestionTextEn": "Calculate the double integral of $x^2$ over the region $0\\le x\\le1$, $0\\le y\\le2$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 716,
+      "sourceGuard": "0b31a1525fcb14d636dbaacc58814f5e",
+      "originalStems": {
+        "Ar": "ما قيمة التكامل المزدوج لـ (x−y) على المربع 0 ≤ x ≤ 1 و0 ≤ y ≤ 1؟",
+        "En": "What is the double integral of (x−y) over the square 0 ≤ x ≤ 1, 0 ≤ y ≤ 1?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2853,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": true,
+          "id": 2854,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 2855,
+          "order": 3,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2856,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 2854,
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة التكامل المزدوج للدالة $x-y$ على المربع المحدد بالشرطين $0\\le x\\le1$ و$0\\le y\\le1$؟",
+        "QuestionTextEn": "What is the double integral of $x-y$ over the square $0\\le x\\le1$, $0\\le y\\le1$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 719,
+      "sourceGuard": "d0abb441e8f87a36b5a1b35bcf6f47e9",
+      "originalStems": {
+        "Ar": "أوجد نهاية (2x²+1)/(x²−3) عندما x → +∞.",
+        "En": "Find the limit of (2x²+1)/(x²−3) as x → +∞."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2865,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 2866,
+          "order": 2,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 2867,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 2868,
+          "order": 4,
+          "value": "\\infty"
+        }
+      ],
+      "correctOptionId": 2867,
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد النهاية $\\lim_{x\\to+\\infty}\\frac{2x^2+1}{x^2-3}$.",
+        "QuestionTextEn": "Find $\\lim_{x\\to+\\infty}\\frac{2x^2+1}{x^2-3}$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 720,
+      "sourceGuard": "81dcf7817b7c4c955248400ba7c5768c",
+      "originalStems": {
+        "Ar": "احسب نهاية (e^(2x)−1)/x عندما x → 0.",
+        "En": "Evaluate lim (e^(2x)−1)/x as x → 0."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2869,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 2870,
+          "order": 2,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 2871,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 2872,
+          "order": 4,
+          "value": "e^2"
+        }
+      ],
+      "correctOptionId": 2871,
+      "proposedChanges": {
+        "QuestionTextAr": "احسب النهاية $\\lim_{x\\to0}\\frac{e^{2x}-1}{x}$.",
+        "QuestionTextEn": "Evaluate $\\lim_{x\\to0}\\frac{e^{2x}-1}{x}$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 765,
+      "sourceGuard": "59dff81e9916a394dd253829b36f94b1",
+      "originalStems": {
+        "Ar": "ما قيمة (−4)³؟",
+        "En": "What is the value of (−4)³?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3049,
+          "order": 1,
+          "value": "-64"
+        },
+        {
+          "correct": false,
+          "id": 3050,
+          "order": 2,
+          "value": "-12"
+        },
+        {
+          "correct": false,
+          "id": 3051,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 3052,
+          "order": 4,
+          "value": "64"
+        }
+      ],
+      "correctOptionId": 3049,
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $(-4)^3$؟",
+        "QuestionTextEn": "What is the value of $(-4)^3$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 768,
+      "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+      "originalStems": {
+        "Ar": "صندوق مكعب طول حرفه 3 سم. ما حجمه بالسم³؟",
+        "En": "A cube-shaped box has an edge length of 3 cm. What is its volume in cm³?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3061,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 3062,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 3063,
+          "order": 3,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 3064,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 3063,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 771,
+      "sourceGuard": "d8edbe2edc69fb3ef81a2bfa7d99c8b8",
+      "originalStems": {
+        "Ar": "مساحة مستطيل 48 سم² وطوله يزيد عن عرضه بمقدار 2 سم. كم عرضه بالسنتيمتر؟",
+        "En": "A rectangle has area 48 cm² and its length is 2 cm more than its width. Find its width in centimeters."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3073,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 3074,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 3075,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 3076,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "correctOptionId": 3074,
+      "reviewStatus": "TEXT_SUFFICIENT_UNIT_SUPERSCRIPT_ONLY",
+      "coordination": "CHECK_AGAINST_OTHER_DRAFTS_BEFORE_IMPORT"
+    }
+  ]
+}
