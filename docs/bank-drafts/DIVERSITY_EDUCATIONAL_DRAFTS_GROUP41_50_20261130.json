@@ -153,32 +153,38 @@
           "value": "-\\frac12",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أخطأ في إشارة الجيب في الربع الثاني.",
-            "En": "Uses a negative sine in quadrant II."
+            "Ar": "حسب الزاوية المرجعية $30^\\circ$ بصورة صحيحة، لكنه أعطى الجيب إشارة سالبة في الربع الثاني.",
+            "En": "Uses the correct reference angle $30^\\circ$ but incorrectly assigns sine a negative sign in quadrant II."
           }
         },
         {
           "value": "\\frac{\\sqrt3}{2}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "خلط جيب 30° بجيب 60°.",
-            "En": "Confuses sin 30° and sin 60°."
+            "Ar": "استعمل $\\sin60^\\circ=\\frac{\\sqrt3}{2}$ بدلاً من $\\sin30^\\circ$.",
+            "En": "Uses $\\sin60^\\circ=\\frac{\\sqrt3}{2}$ instead of $\\sin30^\\circ$."
           }
         },
         {
           "value": "-\\frac{\\sqrt3}{2}",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "خلط الزاوية المرجعية والإشارة.",
-            "En": "Uses the wrong reference angle and sign."
+            "Ar": "استعمل الزاوية المرجعية $60^\\circ$ بدلاً من $30^\\circ$ وأعطى الجيب إشارة سالبة.",
+            "En": "Uses $60^\\circ$ instead of $30^\\circ$ as the reference angle and incorrectly assigns sine a negative sign."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Make all trigonometric distractors traceable and recommend a question-safe unit circle; no renderer run."
+      ],
       "sourceHolds": [
         "Confirm curriculum covers quadrants beyond acute-angle special values; keep reference set as intentional practice."
       ],
-      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
+      "visualRecommendation": {
+        "Ar": "دائرة وحدة اختيارية مع شعاع الزاوية 150° ومحوري الإحداثيات دون كتابة قيمة الإحداثي الرأسي أو عرض نقطة محسوبة بالإحداثيات الرقمية.",
+        "En": "Optional unit circle with axes and a 150° ray; omit numerical coordinates and any label of the sine value before submission."
+      }
     },
     {
       "draftKey": "diversity-g42",
@@ -203,7 +209,7 @@
         "Ar": "في مجموعة القيم $2,5,5,7,2,5,7,2,7,7$، ما المنوال؟",
         "En": "Find the mode of $2,5,5,7,2,5,7,2,7,7$."
       },
-      "lawLatex": "\\operatorname{mode}(X)=\\arg\\max_v f(v)",
+      "lawLatex": "f(v)=\\#\\{i:x_i=v\\},\\qquad \\text{mode}=\\text{value with greatest frequency}",
       "idea": {
         "Ar": "نعد مرات ظهور كل قيمة ونختار الأكثر تكراراً.",
         "En": "Count occurrences of each value and select the most frequent."
@@ -242,8 +248,8 @@
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "تكررت 2 ثلاث مرات فقط.",
-          "En": "2 occurs only three times."
+          "Ar": "الخلط بين القيمة الأكثر تكراراً وعدد مرات تكرارها.",
+          "En": "Confusing the most frequent value with its frequency."
         }
       },
       "options": [
@@ -251,16 +257,16 @@
           "value": "2",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "تكررت 2 ثلاث مرات فقط.",
-            "En": "2 occurs only three times."
+            "Ar": "اختار أول قيمة في القائمة دون مقارنة التكرارات؛ يظهر العدد 2 ثلاث مرات فقط.",
+            "En": "Selects the first listed value without comparing frequencies; 2 occurs only three times."
           }
         },
         {
           "value": "5",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "تكررت 5 ثلاث مرات فقط.",
-            "En": "5 occurs only three times."
+            "Ar": "توقف عند أول قيمة مكررة في القائمة (5)، دون إكمال العد؛ تظهر ثلاث مرات فقط.",
+            "En": "Stops at the first repeated value (5) without completing the count; it occurs only three times."
           }
         },
         {
@@ -272,12 +278,14 @@
           "value": "4",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "اختار أكبر تكرار بدلاً من القيمة الأكثر تكراراً.",
-            "En": "Reports the maximum frequency instead of the modal value."
+            "Ar": "أعطى أكبر تكرار، وهو 4، بدلاً من القيمة التي لها هذا التكرار.",
+            "En": "Reports the largest frequency, 4, instead of the value with that frequency."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Use an accessible frequency definition and explain early-stop mistakes explicitly instead of merely rejecting two choices."
+      ],
       "sourceHolds": [],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -336,7 +344,7 @@
         },
         "verification": {
           "Ar": "بتثبيت $y=-2$ تكون مشتقة $x^2-2x+8$ عند 1 صفراً؛ وبتثبيت $x=1$ تكون مشتقة $1+y+2y^2$ عند $-2$ مساوية لـ $-7$.",
-          "En": "Fixing $y=-2$ gives derivative zero at 1; fixing $x=1$ gives derivative $-7$ at $y=-2$."
+          "En": "Fixing $y=-2$ gives $x^2-2x+8$, whose derivative at 1 is zero. Fixing $x=1$ gives $1+y+2y^2$, whose derivative at $y=-2$ is $-7$."
         },
         "unit": {
           "Ar": "بلا وحدة قياس",
@@ -357,8 +365,8 @@
           "value": "(2,-8)",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أهمل مشتقتي الحد المختلط xy.",
-            "En": "Omits both partial derivatives of xy."
+            "Ar": "أهمل الحد $xy$ في المشتقتين، فحصل على $(2x,4y)=(2,-8)$.",
+            "En": "Omits $xy$ in both partial derivatives, obtaining $(2x,4y)=(2,-8)$."
           }
         },
         {
@@ -378,7 +386,9 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Align verification detail between languages and derive omitted mixed-term distractor."
+      ],
       "sourceHolds": [],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -398,14 +408,14 @@
         "category": 9
       },
       "title": {
-        "Ar": "جداء جذري معادلة غير أحادية المعامل",
+        "Ar": "حاصل ضرب جذري معادلة تربيعية",
         "En": "Product of roots of a nonmonic quadratic"
       },
       "question": {
         "Ar": "ما حاصل ضرب جذري المعادلة $3x^2+2x-12=0$؟",
         "En": "What is the product of the roots of $3x^2+2x-12=0$?"
       },
-      "lawLatex": "x_1x_2=\\frac ca",
+      "lawLatex": "x_1x_2=\\frac ca\\quad(ax^2+bx+c=0,\\ a\\ne0)",
       "idea": {
         "Ar": "نستخدم علاقة فييتا مع مراعاة المعامل الرئيسي وإشارة الثابت.",
         "En": "Apply Vieta's formula, preserving the leading coefficient and constant sign."
@@ -461,8 +471,8 @@
           "value": "4",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "فقد إشارة الحد الثابت.",
-            "En": "Loses the sign of the constant."
+            "Ar": "أهمل الإشارة السالبة للحد الثابت فحسب $12/3=4$.",
+            "En": "Drops the negative sign of the constant and computes $12/3=4$."
           }
         },
         {
@@ -474,12 +484,14 @@
           "value": "-\\frac23",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب مجموع الجذرين بدلاً من جدائهما.",
-            "En": "Computes the sum rather than the product."
+            "Ar": "حسب مجموع الجذرين باستعمال $-b/a=-2/3$ بدلاً من حاصل ضربهما.",
+            "En": "Computes the sum of the roots using $-b/a=-2/3$ instead of their product."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Improve Arabic title, state the nonzero-leading-coefficient condition and explicitly derive distractors."
+      ],
       "sourceHolds": [],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -503,10 +515,10 @@
         "En": "Recovering a polygon's side count"
       },
       "question": {
-        "Ar": "مضلع بسيط مجموع زواياه الداخلية $1440^\\circ$. كم ضلعاً له؟",
-        "En": "A simple polygon has interior angle sum 1440°. How many sides does it have?"
+        "Ar": "مضلع بسيط في المستوى مجموع قياسات زواياه الداخلية $1440^\\circ$. كم ضلعاً له؟",
+        "En": "A simple plane polygon has an interior angle sum of 1440°. How many sides does it have?"
       },
-      "lawLatex": "S=(n-2)180^\\circ",
+      "lawLatex": "S=(n-2)180^\\circ\\quad(n\\in\\mathbb Z,\\ n\\ge3)",
       "idea": {
         "Ar": "نحل معادلة مجموع الزوايا بالنسبة إلى عدد الأضلاع.",
         "En": "Solve the angle-sum equation for the number of sides."
@@ -517,8 +529,8 @@
           "En": "Divide the angle sum by $180^\\circ$."
         },
         {
-          "Ar": "الناتج هو $n-2$ وليس $n$.",
-          "En": "The quotient is $n-2$, not $n$."
+          "Ar": "بعد القسمة، اعزل عدد الأضلاع في معادلة مجموع الزوايا.",
+          "En": "After dividing, isolate the number of sides in the angle-sum equation."
         }
       ],
       "solution": {
@@ -575,12 +587,14 @@
           "value": "12",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أضاف 4 بدلاً من 2.",
-            "En": "Adds 4 instead of 2."
+            "Ar": "حسب $1440/180=8$ ثم أضاف 4 بدلاً من 2 فحصل على 12.",
+            "En": "Computes $1440/180=8$ then adds 4 instead of 2, obtaining 12."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "State plane-polygon and integer side-count assumptions; do not draw the unknown number of sides in a pre-answer figure."
+      ],
       "sourceHolds": [
         "Explicitly specify degrees and simple polygon assumption in source if required."
       ],
@@ -602,8 +616,8 @@
         "category": 9
       },
       "title": {
-        "Ar": "مجموع جذور مختلفة الإشارة",
-        "En": "Sum of roots with opposite signs"
+        "Ar": "مجموع جذري معادلة معطاة بصيغة العوامل",
+        "En": "Sum of roots of a factored equation"
       },
       "question": {
         "Ar": "ما مجموع جذري المعادلة $(x+4)(x-7)=0$؟",
@@ -662,28 +676,30 @@
           "value": "11",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "جمع القيم المطلقة للجذرين.",
-            "En": "Adds absolute values of the roots."
+            "Ar": "جمع القيم المطلقة للجذرين: $|-4|+|7|=11$.",
+            "En": "Adds the absolute values of the roots: $|-4|+|7|=11$."
           }
         },
         {
           "value": "-3",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عكس إشارتَي الجذرين.",
-            "En": "Reverses both root signs."
+            "Ar": "عكس إشارتي الجذرين فحسب $4-7=-3$.",
+            "En": "Reverses both root signs, computing $4-7=-3$."
           }
         },
         {
           "value": "-28",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب حاصل ضرب الجذرين.",
-            "En": "Computes the product of roots."
+            "Ar": "حسب حاصل ضرب الجذرين $(-4)\\times7=-28$ بدلاً من مجموعهما.",
+            "En": "Computes the product $(-4)\\times7=-28$ instead of the sum."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Neutralize title sign clue and explicitly compute three wrong alternatives."
+      ],
       "sourceHolds": [],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -710,7 +726,7 @@
         "Ar": "ما محدد المصفوفة المثلثية $\\begin{pmatrix}4&2\\\\0&-3\\end{pmatrix}$؟",
         "En": "Find the determinant of the triangular matrix $\\begin{pmatrix}4&2\\\\0&-3\\end{pmatrix}$."
       },
-      "lawLatex": "\\det(A)=\\prod_{i=1}^n a_{ii}\\quad(A\\text{ triangular})",
+      "lawLatex": "\\det(A)=\\prod_{i=1}^n a_{ii}\\quad(A\\text{ square triangular})",
       "idea": {
         "Ar": "محدد المصفوفة المثلثية هو حاصل ضرب عناصر القطر الرئيسي.",
         "En": "A triangular matrix's determinant is the product of its main-diagonal entries."
@@ -763,28 +779,30 @@
           "value": "12",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "أهمل الإشارة السالبة للعنصر القطري.",
-            "En": "Ignores the negative diagonal entry."
+            "Ar": "استبدل العنصر القطري $-3$ بالعدد 3 فحسب $4(3)=12$.",
+            "En": "Replaces the diagonal entry $-3$ by 3, computing $4(3)=12$."
           }
         },
         {
           "value": "1",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "حسب أثر المصفوفة.",
-            "En": "Computes trace instead."
+            "Ar": "جمع عنصري القطر الرئيسي $4+(-3)=1$ فحسب الأثر بدلاً من المحدد.",
+            "En": "Adds the main-diagonal entries $4+(-3)=1$, computing the trace rather than the determinant."
           }
         },
         {
           "value": "-6",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "ضرب العنصر غير القطري في -3.",
-            "En": "Multiplies the off-diagonal entry by -3."
+            "Ar": "ضرب العنصر غير القطري 2 في العنصر القطري $-3$ فحصل على $2(-3)=-6$.",
+            "En": "Multiplies the off-diagonal entry 2 by the diagonal entry $-3$, obtaining $2(-3)=-6$."
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "State square triangular assumption and derive all incorrect matrix calculations."
+      ],
       "sourceHolds": [],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     },
@@ -864,8 +882,8 @@
           "value": "12",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "طرح الطولين من المحيط دون قسمة الباقي على 2.",
-            "En": "Subtracts both lengths but does not halve the remainder."
+            "Ar": "طرح مجموع الطولين من المحيط: $30-2(9)=12$، لكنه لم يقسم الناتج على 2.",
+            "En": "Subtracts the two lengths from the perimeter: $30-2(9)=12$, but fails to halve the result."
           }
         },
         {
@@ -885,11 +903,17 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Make perimeter distractor reproducible and recommend a question-safe schematic without scale disclosure."
+      ],
       "sourceHolds": [
         "Group 67 is subset; count unique questions only."
       ],
-      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
+      "visualRecommendation": {
+        "Ar": "مستطيل تخطيطي يبيّن طول 9 سم والمحيط 30 سم، والعرض مجهول برمز w دون كتابة قيمته؛ لا يرسم بمقياس يكشف العرض.",
+        "En": "Schematic rectangle labeled length 9 cm, perimeter 30 cm, and unknown width w; avoid a scale or annotation revealing the width."
+      }
     },
     {
       "draftKey": "diversity-g49",
@@ -907,8 +931,8 @@
         "category": 6
       },
       "title": {
-        "Ar": "ميل مستقيم متناقص",
-        "En": "Slope of a decreasing line"
+        "Ar": "حساب ميل مستقيم من نقطتين",
+        "En": "Finding a line's slope from two points"
       },
       "question": {
         "Ar": "ما ميل المستقيم المار بالنقطتين $(1,7)$ و$(5,1)$؟",
@@ -975,8 +999,8 @@
           "value": "-\\frac23",
           "isCorrect": false,
           "distractorReason": {
-            "Ar": "عكس نسبة التغير الرأسي إلى الأفقي.",
-            "En": "Inverts rise over run."
+            "Ar": "قسم التغير الأفقي على الرأسي بدلاً من العكس: $\\frac{4}{-6}=-\\frac23$.",
+            "En": "Divides horizontal change by vertical change: $\\frac{4}{-6}=-\\frac23$."
           }
         },
         {
@@ -988,9 +1012,15 @@
           }
         }
       ],
-      "candidateChanges": [],
+      "candidateChanges": [
+        "Remove decreasing-line title clue; derive inverse-ratio distractor and recommend safe plot."
+      ],
       "sourceHolds": [],
-      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD",
+      "visualRecommendation": {
+        "Ar": "محوران ونقطتان معطيتان فقط؛ يمكن إظهار المستقيم الواصل، دون كتابة قيمة الميل أو إظهار مثلث التغير مع قيم محسوبة قبل الإجابة.",
+        "En": "Axes and the two given points, optionally their connecting line; omit slope labels and computed rise/run annotations before submission."
+      }
     },
     {
       "draftKey": "diversity-g50",
@@ -1026,8 +1056,8 @@
           "En": "Identify the geometric ratio in terms of $r$."
         },
         {
-          "Ar": "حل الشرط $|r/4|<1$.",
-          "En": "Solve the condition $|r/4|<1$."
+          "Ar": "ما شرط تقارب القوى المتتالية لنسبة هندسية حقيقية إلى الصفر؟",
+          "En": "What condition makes successive powers of a real geometric ratio tend to zero?"
         }
       ],
       "solution": {
@@ -1054,8 +1084,8 @@
           "En": "Dimensionless"
         },
         "commonError": {
-          "Ar": "مقدار النسبة $5/4>1$، فتزداد مقادير الحدود ولا تؤول إلى صفر.",
-          "En": "The ratio magnitude is $5/4>1$, so term magnitudes grow rather than tend to zero."
+          "Ar": "الاكتفاء بالشرط $r/4<1$ دون مراعاة القيمة المطلقة؛ فمثلاً $r=-5$ يحقق هذا الشرط غير الكافي.",
+          "En": "Using only $r/4<1$ without the absolute value; for example, $r=-5$ satisfies that insufficient condition."
         }
       },
       "options": [
@@ -1090,10 +1120,12 @@
         }
       ],
       "candidateChanges": [
-        "Supersedes group 50 shifted alternating-limit concept; compared with #654 prior draft (convergence versus monotonicity of 2+(-1)^n/n). New task tests parameter admissibility for a geometric limit, not the same shifted sequence classification. Global semantic screening still pending."
+        "Supersedes group 50 shifted alternating-limit concept; compared with #654 prior draft (convergence versus monotonicity of 2+(-1)^n/n). New task tests parameter admissibility for a geometric limit, not the same shifted sequence classification. Global semantic screening still pending.",
+        "Clarify insufficient one-sided inequality error; preserve separate #654 localization hold and confirm distinct requested skills."
       ],
       "sourceHolds": [
-        "Do not introduce candidate as new separate replacement if equivalent to #654 prior candidate; localize text option under actual renderer contract."
+        "Do not introduce candidate as new separate replacement if equivalent to #654 prior candidate; localize text option under actual renderer contract.",
+        "Historical #654 candidate verified as a distinct convergence-versus-monotonicity task; global duplicate and curriculum screening still required. Group 50 options are numeric; #654 localized text-option hold remains separate."
       ],
       "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
     }
@@ -1101,5 +1133,363 @@
   "holds": [
     "Exact grade and skill mapping, global semantic duplicate screening, independent final math QA, rendering and importer checks pending. Group 50 revised concept is distinct from #654 by intended task, not a global uniqueness certification.",
     "No production writes or replacement authorization."
-  ]
+  ],
+  "independentContentQA": {
+    "status": "REVIEWED_CORRECTED_OFFLINE_IMPORT_HOLD",
+    "sourceHead": "2c073a06044ee896102675392c97ec3dffba3d11",
+    "originalBlob": "5edc754a27abfdab9d7c95eb5d2c4d8edeb4d64d",
+    "summary": {
+      "rowsReviewed": 10,
+      "optionsReviewed": 40,
+      "wrongReasonsReviewedBilingually": 30,
+      "rowsCorrected": 10,
+      "answerKeysChanged": 0
+    },
+    "entries": [
+      {
+        "group": 41,
+        "draftKey": "diversity-g41",
+        "derivation": "sin150°=sin30°=1/2",
+        "correctKey": "\\frac12",
+        "wrongOptionEvidence": [
+          {
+            "value": "-\\frac12",
+            "derivation": "correct reference angle, wrong sign",
+            "bilingual": true
+          },
+          {
+            "value": "\\frac{\\sqrt3}{2}",
+            "derivation": "sin60°",
+            "bilingual": true
+          },
+          {
+            "value": "-\\frac{\\sqrt3}{2}",
+            "derivation": "negative sin60°",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Make all trigonometric distractors traceable and recommend a question-safe unit circle; no renderer run."
+        ],
+        "sourceHolds": [
+          "Confirm curriculum covers quadrants beyond acute-angle special values; keep reference set as intentional practice."
+        ]
+      },
+      {
+        "group": 42,
+        "draftKey": "diversity-g42",
+        "derivation": "counts 2:3, 5:3, 7:4; unique mode 7",
+        "correctKey": "7",
+        "wrongOptionEvidence": [
+          {
+            "value": "2",
+            "derivation": "first list entry, frequency3",
+            "bilingual": true
+          },
+          {
+            "value": "5",
+            "derivation": "first repeated entry, frequency3",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "maximum frequency rather than value",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Use an accessible frequency definition and explain early-stop mistakes explicitly instead of merely rejecting two choices."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 43,
+        "draftKey": "diversity-g43",
+        "derivation": "gradient (2x+y,x+4y) at (1,-2)=(0,-7)",
+        "correctKey": "(0,-7)",
+        "wrongOptionEvidence": [
+          {
+            "value": "(2,-8)",
+            "derivation": "omit xy derivatives: (2x,4y)",
+            "bilingual": true
+          },
+          {
+            "value": "(-7,0)",
+            "derivation": "swap components",
+            "bilingual": true
+          },
+          {
+            "value": "(0,7)",
+            "derivation": "negate second component",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Align verification detail between languages and derive omitted mixed-term distractor."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 44,
+        "draftKey": "diversity-g44",
+        "derivation": "Vieta c/a=-12/3=-4; discriminant148; roots (-1±sqrt37)/3",
+        "correctKey": "-4",
+        "wrongOptionEvidence": [
+          {
+            "value": "-12",
+            "derivation": "constant only",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "12/3",
+            "bilingual": true
+          },
+          {
+            "value": "-\\frac23",
+            "derivation": "-b/a=-2/3",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Improve Arabic title, state the nonzero-leading-coefficient condition and explicitly derive distractors."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 45,
+        "draftKey": "diversity-g45",
+        "derivation": "1440/180+2=10",
+        "correctKey": "10",
+        "wrongOptionEvidence": [
+          {
+            "value": "8",
+            "derivation": "1440/180",
+            "bilingual": true
+          },
+          {
+            "value": "9",
+            "derivation": "8+1",
+            "bilingual": true
+          },
+          {
+            "value": "12",
+            "derivation": "8+4",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "State plane-polygon and integer side-count assumptions; do not draw the unknown number of sides in a pre-answer figure."
+        ],
+        "sourceHolds": [
+          "Explicitly specify degrees and simple polygon assumption in source if required."
+        ]
+      },
+      {
+        "group": 46,
+        "draftKey": "diversity-g46",
+        "derivation": "roots -4,7 sum3; expansion x²-3x-28",
+        "correctKey": "3",
+        "wrongOptionEvidence": [
+          {
+            "value": "11",
+            "derivation": "4+7",
+            "bilingual": true
+          },
+          {
+            "value": "-3",
+            "derivation": "4-7",
+            "bilingual": true
+          },
+          {
+            "value": "-28",
+            "derivation": "(-4)*7",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Neutralize title sign clue and explicitly compute three wrong alternatives."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 47,
+        "draftKey": "diversity-g47",
+        "derivation": "4*(-3)=-12; general determinant same",
+        "correctKey": "-12",
+        "wrongOptionEvidence": [
+          {
+            "value": "12",
+            "derivation": "4*3",
+            "bilingual": true
+          },
+          {
+            "value": "1",
+            "derivation": "4-3",
+            "bilingual": true
+          },
+          {
+            "value": "-6",
+            "derivation": "2*(-3)",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "State square triangular assumption and derive all incorrect matrix calculations."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 48,
+        "draftKey": "diversity-g48",
+        "derivation": "30/2-9=6",
+        "correctKey": "6",
+        "wrongOptionEvidence": [
+          {
+            "value": "12",
+            "derivation": "30-2*9",
+            "bilingual": true
+          },
+          {
+            "value": "21",
+            "derivation": "30-9",
+            "bilingual": true
+          },
+          {
+            "value": "15",
+            "derivation": "30/2",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Make perimeter distractor reproducible and recommend a question-safe schematic without scale disclosure."
+        ],
+        "sourceHolds": [
+          "Group 67 is subset; count unique questions only."
+        ]
+      },
+      {
+        "group": 49,
+        "draftKey": "diversity-g49",
+        "derivation": "(1-7)/(5-1)=-6/4=-3/2",
+        "correctKey": "-\\frac32",
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac32",
+            "derivation": "6/4",
+            "bilingual": true
+          },
+          {
+            "value": "-\\frac23",
+            "derivation": "4/(-6)",
+            "bilingual": true
+          },
+          {
+            "value": "-6",
+            "derivation": "1-7",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Remove decreasing-line title clue; derive inverse-ratio distractor and recommend safe plot."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 50,
+        "draftKey": "diversity-g50",
+        "derivation": "|r/4|<1 iff -4<r<4; only -3",
+        "correctKey": "-3",
+        "wrongOptionEvidence": [
+          {
+            "value": "-5",
+            "derivation": "|q|=5/4>1",
+            "bilingual": true
+          },
+          {
+            "value": "4",
+            "derivation": "q=1 yields constant1",
+            "bilingual": true
+          },
+          {
+            "value": "6",
+            "derivation": "q=3/2>1",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Clarify insufficient one-sided inequality error; preserve separate #654 localization hold and confirm distinct requested skills."
+        ],
+        "sourceHolds": [
+          "Do not introduce candidate as new separate replacement if equivalent to #654 prior candidate; localize text option under actual renderer contract.",
+          "Historical #654 candidate verified as a distinct convergence-versus-monotonicity task; global duplicate and curriculum screening still required. Group 50 options are numeric; #654 localized text-option hold remains separate."
+        ]
+      }
+    ],
+    "overlapReview": {
+      "group50": {
+        "sourcePath": "docs/bank-drafts/SEMANTIC_DUPLICATE_REMEDIATION_20261130.json",
+        "sourceBlob": "c71cce54093d017d6402d2a7a6ab9c0181b6cc81",
+        "qaPath": "docs/bank-drafts/QA_SEMANTIC_DUPLICATE_REPLACEMENTS_20261130.json",
+        "qaBlob": "8f3707d8517d915cfea546d494b1924373139bfb",
+        "finding": "Historical #654 proposal asks to classify convergence and monotonicity of 2+(-1)^n/n; group50 selects a real parameter for a zero geometric limit. These two draft tasks are not mathematically equivalent. Original #339/#654 duplicate resolution and #654 localized option hold remain; no global nonduplication or publication approval."
+      }
+    },
+    "holds": [
+      "No visual LaTeX or diagram rendering executed.",
+      "Curriculum and global semantic screening and import contract remain unverified.",
+      "Rebuild unified index once all content-QA batches are complete.",
+      "No production writes."
+    ]
+  }
 }
