@@ -32,6 +32,20 @@ jobs:
             file="ci-reports/mathworld-synthetic-premium-report-$language.pdf"
             pdfinfo "$file" | grep -E 'Pages:|Page size:|PDF version:'
             pdftotext -layout "$file" "ci-reports/$language.txt"
+            pdftotext -bbox "$file" "ci-reports/$language-bbox.html"
+            python3 - "ci-reports/$language-bbox.html" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          ns = {'x': 'http://www.w3.org/1999/xhtml'}
+          pages = ET.parse(sys.argv[1]).findall('.//x:page', ns)
+          assert len(pages) >= 2, 'Fixture must expose reversed page numbering'
+          for index, page in enumerate(pages, 1):
+              words = page.findall('x:word', ns)
+              bottom = max(float(word.attrib['yMin']) for word in words)
+              footer = sorted((word for word in words if float(word.attrib['yMin']) >= bottom - 2), key=lambda word: float(word.attrib['xMin']))
+              numbers = ''.join(word.text or '' for word in footer if all(c.isascii() and (c.isdigit() or c in '/ ') for c in (word.text or ''))).replace(' ', '')
+              assert numbers == f'{index}/{len(pages)}', f'Page {index}: wrong visual footer ratio {numbers}'
+          PY
             pdftoppm -f 1 -singlefile -png -scale-to 1200 "$file" "ci-reports/$language"
             test -s "ci-reports/$language.png"
           done

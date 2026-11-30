@@ -205,12 +205,17 @@ public static class PremiumAnalyticsPdfExporter
                 page.Footer().PaddingTop(8).BorderTop(1).BorderColor(Border).Row(row =>
                 {
                     row.RelativeItem().Text("MathSuper").FontColor(Navy).SemiBold();
-                    row.RelativeItem().AlignRight().Text(text =>
+                    row.RelativeItem().AlignRight().ContentFromLeftToRight().Row(footer =>
                     {
-                        text.Span(ar ? "الصفحة " : "Page ");
-                        text.CurrentPageNumber();
-                        text.Span(" / ");
-                        text.TotalPages();
+                        footer.Spacing(3);
+                        if (!ar) footer.AutoItem().Text("Page");
+                        footer.AutoItem().ContentFromLeftToRight().Text(text =>
+                        {
+                            text.CurrentPageNumber();
+                            text.Span(" / ");
+                            text.TotalPages();
+                        });
+                        if (ar) footer.AutoItem().ContentFromRightToLeft().Text("الصفحة");
                     });
                 });
             });
