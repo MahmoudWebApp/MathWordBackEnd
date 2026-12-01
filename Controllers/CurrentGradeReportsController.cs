@@ -15,11 +15,43 @@ namespace MathWorldAPI.Controllers;
 public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguration config, LearningTrackService tracks):ControllerBase
 {
     private sealed record Totals(int CategoryId,int Attempts,int Correct,long Points);
-    private sealed record Recent(int ProblemId,int CategoryId,string TitleAr,string TitleEn,bool IsCorrect,int PointsEarned,DateTime SubmittedAtUtc,string Source);
+    public sealed record Recent(int ProblemId,int CategoryId,string TitleAr,string TitleEn,bool IsCorrect,int PointsEarned,DateTime SubmittedAtUtc,string Source);
+    public sealed record GradeTrack(int Id,string NameAr,string NameEn);
+    public sealed record GradeCategory(int CategoryId,string NameAr,string NameEn,int ProblemsCount,int Solved,int Mastered,
+        double? MasteryPercent,int Attempts,double? AccuracyPercent,int Correct,long Points);
+    public sealed record GradeReport(int TrackId,int StageId,GradeTrack Track,int ProblemsCount,int Solved,double? CompletionPercent,
+        int Attempts,double? AccuracyPercent,long Points,IReadOnlyList<GradeCategory> Categories,IReadOnlyList<Recent> RecentAttempts,
+        string MetricsScope,string HistoryScope,string ProgressScope,bool TrackPracticeIsolationEnabled);
     private static double? Percent(int numerator,int denominator)=>denominator==0?null:Math.Round(100.0*numerator/denominator,1);
 
     [HttpGet]
-    public async Task<IActionResult> Get(CancellationToken ct,[FromQuery] bool allowSharedPractice=false)
+    public Task<IActionResult> Get(CancellationToken ct,[FromQuery] bool allowSharedPractice=false)
+        => Build(ct,allowSharedPractice,null,null);
+
+    [HttpGet("export.pdf")]
+    public Task<IActionResult> ExportPdf(CancellationToken ct,[FromQuery] string lang="ar",[FromQuery] bool allowSharedPractice=false,
+        [FromQuery] int? trackId=null,[FromQuery] int? stageId=null)
+        => Export(ct,lang,allowSharedPractice,trackId,stageId,true);
+
+    [HttpGet("export.xlsx")]
+    public Task<IActionResult> ExportXlsx(CancellationToken ct,[FromQuery] string lang="ar",[FromQuery] bool allowSharedPractice=false,
+        [FromQuery] int? trackId=null,[FromQuery] int? stageId=null)
+        => Export(ct,lang,allowSharedPractice,trackId,stageId,false);
+
+    private async Task<IActionResult> Export(CancellationToken ct,string lang,bool allowSharedPractice,int? trackId,int? stageId,bool pdf)
+    {
+        if(lang!="ar"&&lang!="en")return BadRequest(new{Message="InvalidReportLanguage"});
+        var result=await Build(ct,allowSharedPractice,trackId,stageId);
+        if(result is not OkObjectResult { Value: GradeReport report })return result;
+        ct.ThrowIfCancellationRequested();
+        var bytes=pdf?PremiumAnalyticsPdfExporter.CreateGrade(report,lang=="ar"):PremiumAnalyticsXlsxExporter.CreateGrade(report,lang=="ar");
+        Response.Headers.CacheControl="no-store";
+        Response.Headers["X-Content-Type-Options"]="nosniff";
+        return File(bytes,pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            $"MathSuper-grade-{report.TrackId}-{lang}.{(pdf?"pdf":"xlsx")}");
+    }
+
+    private async Task<IActionResult> Build(CancellationToken ct,bool allowSharedPractice,int? expectedTrackId,int? expectedStageId)
     {
         if(!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var uid)||uid<=0)return Unauthorized();
         var student=await db.Users.AsNoTracking().SingleOrDefaultAsync(u=>u.Id==uid&&u.IsActive&&u.Role=="Student",ct);
@@ -27,6 +59,8 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
         if(!PremiumEntitlement.IsActive(student))return StatusCode(403,new{Message="PremiumRequired"});
         var track=await tracks.ActiveAsync(student.CurrentStageId,student.CurrentTrackId,ct);
         if(track is null)return Conflict(new{Message="LearningTrackRequired"});
+        if((expectedTrackId.HasValue&&expectedTrackId!=track.Id)||(expectedStageId.HasValue&&expectedStageId!=track.StageId))
+            return Conflict(new{Message="ReportScopeChanged"});
         var isolated=TrackPractice.Enabled(config);
         // Older clients assume every metric is isolated to a grade. Require
         // explicit opt-in to shared practice reporting so they cannot mislabel it.
@@ -60,18 +94,18 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
         var categories=inventory.Select(c=>{
             var p=progress.GetValueOrDefault(c.CategoryId);var h=history.GetValueOrDefault(c.CategoryId);
             var mastered=p?.Mastered??0;var attempts=h?.Attempts??0;var correct=h?.Correct??0;
-            return new{c.CategoryId,c.NameAr,c.NameEn,c.ProblemsCount,Solved=p?.Solved??0,Mastered=mastered,
-                MasteryPercent=Percent(mastered,c.ProblemsCount),Attempts=attempts,AccuracyPercent=Percent(correct,attempts),Correct=correct,Points=h?.Points??0L};
+            return new GradeCategory(c.CategoryId,c.NameAr,c.NameEn,c.ProblemsCount,p?.Solved??0,mastered,
+                Percent(mastered,c.ProblemsCount),attempts,Percent(correct,attempts),correct,h?.Points??0L);
         }).ToList();
         var recentOrdinary=await ordinary.OrderByDescending(a=>a.SubmittedAt).ThenByDescending(a=>a.Id).Take(10)
             .Select(a=>new Recent(a.ProblemId,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.IsCorrect,a.PointsEarned,a.SubmittedAt,isolated?"ordinary":"shared-practice")).ToListAsync(ct);
         var recentGuided=await guided.OrderByDescending(a=>a.Attempt.SubmittedAtUtc).ThenBy(a=>a.Attempt.RequestId).Take(10)
             .Select(a=>new Recent(a.Problem.Id,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.Attempt.IsCorrect,a.Attempt.PointsEarned,a.Attempt.SubmittedAtUtc,"session")).ToListAsync(ct);
         var total=categories.Sum(c=>c.ProblemsCount);var solved=categories.Sum(c=>c.Solved);var count=categories.Sum(c=>c.Attempts);
-        return Ok(new{TrackId=id,track.StageId,Track=new{track.Id,track.NameAr,track.NameEn},ProblemsCount=total,Solved=solved,
-            CompletionPercent=Percent(solved,total),Attempts=count,AccuracyPercent=Percent(categories.Sum(c=>c.Correct),count),Points=categories.Sum(c=>c.Points),Categories=categories,
-            RecentAttempts=recentOrdinary.Concat(recentGuided).OrderByDescending(a=>a.SubmittedAtUtc).Take(10).ToArray(),
-            MetricsScope="CurrentTrack",HistoryScope=isolated?"RecordedTrackAttempts":"SharedPracticeAndRecordedTrackAttempts",
-            ProgressScope=isolated?"CurrentPracticeCycle":"SharedStagePracticeCycle",TrackPracticeIsolationEnabled=isolated});
+        return Ok(new GradeReport(id,track.StageId,new GradeTrack(track.Id,track.NameAr,track.NameEn),total,solved,
+            Percent(solved,total),count,Percent(categories.Sum(c=>c.Correct),count),categories.Sum(c=>c.Points),categories,
+            recentOrdinary.Concat(recentGuided).OrderByDescending(a=>a.SubmittedAtUtc).Take(10).ToArray(),
+            "CurrentTrack",isolated?"RecordedTrackAttempts":"SharedPracticeAndRecordedTrackAttempts",
+            isolated?"CurrentPracticeCycle":"SharedStagePracticeCycle",isolated));
     }
 }

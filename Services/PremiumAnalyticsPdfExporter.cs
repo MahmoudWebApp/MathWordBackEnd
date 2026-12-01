@@ -224,6 +224,90 @@ public static class PremiumAnalyticsPdfExporter
     }
 
 
+    // The current-grade screen and both downloads consume exactly the same DTO.
+    // Retain the report palette, logo and Arabic typography without inventing
+    // lifetime metrics that are not present in the grade report.
+    public static byte[] CreateGrade(CurrentGradeReportsController.GradeReport report,bool ar)
+    {
+        _ = Initialized.Value;
+        using var resource=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
+            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
+        using var buffer=new MemoryStream();
+        resource.CopyTo(buffer);
+        var logo=buffer.ToArray();
+        string T(string a,string e)=>ar?a:e;
+        string N(long n)=>n.ToString(CultureInfo.InvariantCulture);
+        string P(double? n)=>n.HasValue?n.Value.ToString("0.0",CultureInfo.InvariantCulture)+"%":"—";
+        var document=Document.Create(doc=>doc.Page(page=>{
+            page.Size(PageSizes.A4.Landscape());
+            page.Margin(28);
+            page.PageColor(Colors.White);
+            page.DefaultTextStyle(s=>s.FontFamily("IBM Plex Sans Arabic").FontSize(9).FontColor(Ink));
+            page.Header().BorderBottom(1).BorderColor(Border).PaddingBottom(13).Row(row=>{
+                row.ConstantItem(56).Height(56).Image(logo);
+                row.RelativeItem().PaddingLeft(14).Column(c=>{
+                    c.Item().Text("MathSuper").FontSize(20).Bold().FontColor(Navy);
+                    c.Item().Text(T("تقرير الصف الحالي","Current grade report")).FontSize(14).SemiBold().FontColor(Navy);
+                    c.Item().Text(T(report.Track.NameAr,report.Track.NameEn)).FontColor(Teal);
+                });
+                row.ConstantItem(138).AlignRight().Text(DateTime.UtcNow.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture));
+            });
+            var root=page.Content();
+            root=ar?root.ContentFromRightToLeft():root.ContentFromLeftToRight();
+            root.Column(col=>{
+                col.Spacing(13);
+                col.Item().Border(1).BorderColor(Border).Padding(9).Text(report.TrackPracticeIsolationEnabled
+                    ?T("التقدم الحالي للصف، والمحاولات المسجلة فيه.","Current grade progress and recorded attempts.")
+                    :T("التقدم من التدريب المشترك للمرحلة ضمن مسائل الصف؛ المحاولات من التدريب المشترك والجلسات المسجلة للصف.","Shared-stage practice for grade problems; attempts include shared practice and recorded grade sessions."));
+                col.Item().Background(Light).Border(1).BorderColor(Border).Padding(10).Row(row=>{
+                    row.Spacing(8);
+                    row.RelativeItem().Element(c=>Metric(c,T("المحلولة / الإجمالي","Solved / total"),$"{report.Solved}/{report.ProblemsCount}",Green));
+                    row.RelativeItem().Element(c=>Metric(c,T("الإنجاز","Completion"),P(report.CompletionPercent),Teal));
+                    row.RelativeItem().Element(c=>Metric(c,T("المحاولات","Attempts"),report.Attempts,Blue));
+                    row.RelativeItem().Element(c=>Metric(c,T("الدقة","Accuracy"),P(report.AccuracyPercent),Teal));
+                    row.RelativeItem().Element(c=>Metric(c,T("النقاط","Points"),report.Points,Amber));
+                });
+                if(report.Categories.Count>0)
+                {
+                    var top=report.Categories.OrderByDescending(c=>c.Solved).ThenBy(c=>c.CategoryId).Take(9).ToArray();
+                    var max=Math.Max(1,top.Max(c=>c.Solved));
+                    col.Item().Border(1).BorderColor(Border).Padding(12).Column(chart=>{
+                        chart.Spacing(7);
+                        chart.Item().Text(T("المسائل المحلولة حسب الفئة","Solved problems by topic")).SemiBold().FontColor(Green);
+                        foreach(var c in top)chart.Item().Element(b=>MetricBar(b,T(c.NameAr,c.NameEn),c.Solved,max,Green));
+                    });
+                }
+                col.Item().Text(T("تفاصيل الفئات","Topic details")).Bold().FontSize(14).FontColor(Navy);
+                col.Item().Table(table=>{
+                    table.ColumnsDefinition(c=>{c.RelativeColumn(2.5f);for(var i=0;i<7;i++)c.RelativeColumn();});
+                    table.Header(h=>{foreach(var label in ar?new[]{"الفئة","المحلولة / الإجمالي","الإتقان","الإتقان %","المحاولات","الصحيحة","الدقة","النقاط"}:
+                        new[]{"Topic","Solved / total","Mastered","Mastery %","Attempts","Correct","Accuracy","Points"})
+                        h.Cell().Background(Navy).Padding(6).Text(label).FontColor(Colors.White).SemiBold().FontSize(8);});
+                    foreach(var c in report.Categories){
+                        AddCell(table,T(c.NameAr,c.NameEn));AddCell(table,$"{c.Solved}/{c.ProblemsCount}");AddCell(table,N(c.Mastered));
+                        AddCell(table,P(c.MasteryPercent));AddCell(table,N(c.Attempts));AddCell(table,N(c.Correct));AddCell(table,P(c.AccuracyPercent));AddCell(table,N(c.Points));
+                    }
+                });
+                col.Item().Text(T("آخر المحاولات","Recent attempts")).Bold().FontSize(14).FontColor(Navy);
+                if(report.RecentAttempts.Count==0)col.Item().Text(T("لا توجد محاولات","No attempts"));
+                else col.Item().Table(table=>{
+                    table.ColumnsDefinition(c=>{c.RelativeColumn(3);c.RelativeColumn();c.RelativeColumn();c.RelativeColumn(1.4f);});
+                    table.Header(h=>{foreach(var label in ar?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}:new[]{"Problem","Result","Points","Date (UTC)"})
+                        h.Cell().Background(Navy).Padding(6).Text(label).FontColor(Colors.White);});
+                    foreach(var a in report.RecentAttempts){
+                        AddCell(table,T(a.TitleAr,a.TitleEn));AddCell(table,a.IsCorrect?T("صحيحة","Correct"):T("خاطئة","Incorrect"));
+                        AddCell(table,N(a.PointsEarned));AddCell(table,a.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture));
+                    }
+                });
+            });
+            page.Footer().PaddingTop(8).BorderTop(1).BorderColor(Border).Row(row=>{
+                row.RelativeItem().Text("MathSuper").FontColor(Navy).SemiBold();
+                row.RelativeItem().AlignRight().Text(t=>{t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
+            });
+        }));
+        return document.GeneratePdf();
+    }
+
     /// <summary>Printable authoring contract for editors and generation tools.</summary>
     public static byte[] CreateAuthoringGuide(bool ar)
     {
