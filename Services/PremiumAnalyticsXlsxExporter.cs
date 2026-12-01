@@ -65,6 +65,67 @@ public static class PremiumAnalyticsXlsxExporter
         return buffer.ToArray();
     }
 
+    public static byte[] CreateGrade(CurrentGradeReportsController.GradeReport report,bool ar)
+    {
+        using var resource=typeof(PremiumAnalyticsXlsxExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
+            ?? throw new InvalidOperationException("MathSuper approved report logo missing");
+        using var logo=new MemoryStream();resource.CopyTo(logo);
+        using var workbook=new XLWorkbook();
+        string T(string a,string e)=>ar?a:e;
+        workbook.Properties.Title=T("MathSuper | تقرير الصف الحالي","MathSuper | Current grade report");
+        workbook.Properties.Author="MathSuper";
+        var sheet=workbook.Worksheets.Add(T("تقرير الصف","Grade report"));
+        Setup(sheet,ar);
+        for(var i=1;i<=11;i++)sheet.Column(i).Width=19;
+        sheet.Column(1).Width=25;sheet.Column(2).Width=37;
+        Header(sheet,workbook.Properties.Title,T(report.Track.NameAr,report.Track.NameEn),logo.ToArray(),ar);
+        Metric(sheet,5,1,T("المحلولة","Solved"),report.Solved,Green,GreenTint);
+        Metric(sheet,5,3,T("إجمالي المسائل","Total problems"),report.ProblemsCount,Blue,SlateTint);
+        Metric(sheet,5,5,T("المحاولات","Attempts"),report.Attempts,Blue,SlateTint);
+        Metric(sheet,5,7,T("النقاط","Points"),report.Points,Amber,AmberTint);
+        void PercentCell(IXLCell cell,double? p){
+            if(p.HasValue){cell.Value=p.Value/100.0;cell.Style.NumberFormat.Format="0.0%";}
+            else cell.Value="—";
+        }
+        sheet.Cell(8,1).Value=T("الإنجاز","Completion");PercentCell(sheet.Cell(8,2),report.CompletionPercent);
+        sheet.Cell(8,3).Value=T("الدقة","Accuracy");PercentCell(sheet.Cell(8,4),report.AccuracyPercent);
+        var labels=ar?new[]{"الفئة","إجمالي المسائل","المحلولة","المتقنة","الإتقان","المحاولات","الصحيحة","الدقة","النقاط"}:
+            new[]{"Topic","Total problems","Solved","Mastered","Mastery","Attempts","Correct","Accuracy","Points"};
+        for(var i=0;i<labels.Length;i++)sheet.Cell(12,i+1).Value=labels[i];
+        var heading=sheet.Range(12,1,12,9);heading.Style.Fill.BackgroundColor=Navy;heading.Style.Font.FontColor=XLColor.White;
+        heading.Style.Font.Bold=true;heading.Style.Alignment.WrapText=true;sheet.Row(12).Height=38;
+        var row=13;
+        foreach(var c in report.Categories){
+            sheet.Cell(row,1).Value=T(c.NameAr,c.NameEn);sheet.Cell(row,2).Value=c.ProblemsCount;sheet.Cell(row,3).Value=c.Solved;
+            sheet.Cell(row,4).Value=c.Mastered;PercentCell(sheet.Cell(row,5),c.MasteryPercent);
+            sheet.Cell(row,6).Value=c.Attempts;sheet.Cell(row,7).Value=c.Correct;PercentCell(sheet.Cell(row,8),c.AccuracyPercent);sheet.Cell(row,9).Value=c.Points;
+            FormatBodyRow(sheet,row,row%2==1?Light:XLColor.White);row++;
+        }
+        sheet.Range(12,1,Math.Max(12,row-1),9).SetAutoFilter();
+        if(row>13)sheet.Range(13,3,row-1,3).AddConditionalFormat().DataBar(Green);
+        sheet.Cell(row,1).Value=T("الإجمالي","TOTAL");sheet.Cell(row,2).Value=report.ProblemsCount;sheet.Cell(row,3).Value=report.Solved;
+        sheet.Cell(row,4).Value=report.Categories.Sum(c=>c.Mastered);sheet.Cell(row,6).Value=report.Attempts;
+        sheet.Cell(row,7).Value=report.Categories.Sum(c=>c.Correct);PercentCell(sheet.Cell(row,8),report.AccuracyPercent);sheet.Cell(row,9).Value=report.Points;
+        sheet.Range(row,1,row,9).Style.Fill.BackgroundColor=SlateTint;sheet.Range(row,1,row,9).Style.Font.Bold=true;
+        var context=sheet.Range(row+2,1,row+2,11).Merge();context.FirstCell().Value=report.TrackPracticeIsolationEnabled
+            ?T("التقدم الحالي للصف، والمحاولات المسجلة فيه.","Current grade progress and recorded attempts.")
+            :T("التقدم من التدريب المشترك للمرحلة ضمن مسائل الصف؛ المحاولات من التدريب المشترك والجلسات المسجلة للصف.","Shared-stage practice for grade problems; attempts include shared practice and recorded grade sessions.");
+        context.Style.Alignment.WrapText=true;sheet.Row(row+2).Height=42;
+        sheet.SheetView.FreezeRows(12);
+        var recent=workbook.Worksheets.Add(T("آخر المحاولات","Recent attempts"));Setup(recent,ar);
+        recent.Column(1).Width=60;recent.Column(2).Width=18;recent.Column(3).Width=18;recent.Column(4).Width=28;
+        var headers=ar?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}:new[]{"Problem","Result","Points","Date (UTC)"};
+        for(var i=0;i<headers.Length;i++)recent.Cell(1,i+1).Value=headers[i];
+        recent.Range(1,1,1,4).Style.Fill.BackgroundColor=Navy;recent.Range(1,1,1,4).Style.Font.FontColor=XLColor.White;
+        row=2;
+        foreach(var a in report.RecentAttempts){
+            recent.Cell(row,1).Value=T(a.TitleAr,a.TitleEn);recent.Cell(row,1).Style.Alignment.WrapText=true;
+            recent.Cell(row,2).Value=a.IsCorrect?T("صحيحة","Correct"):T("خاطئة","Incorrect");
+            recent.Cell(row,3).Value=a.PointsEarned;recent.Cell(row,4).Value=a.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture);recent.Row(row++).Height=34;
+        }
+        using var output=new MemoryStream();workbook.SaveAs(output);return output.ToArray();
+    }
+
     private static void Setup(IXLWorksheet sheet, bool ar)
     {
         sheet.RightToLeft = ar;

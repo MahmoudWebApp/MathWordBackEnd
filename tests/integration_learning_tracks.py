@@ -337,6 +337,18 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     assert other_item["Id"]==pid and not other_item["IsSolved"] and other_item["HasAttempted"] and other_item["IsFavorite"]
     assert expect("GET",f"/api/users/journey?stageId={stage1}",200,token=student)["SolvedProblems"]==0
     assert len(expect("GET","/api/users/error-notebook",200,token=student))==1
+    def notebook_page(page, stage, total, expected_ids):
+        route=f"/api/users/error-notebook?includeAllUnsolved=true&page={page}&pageSize=5&stageId={stage}"
+        request=urllib.request.Request(BASE+route,headers={"Authorization":"Bearer "+student})
+        with urllib.request.urlopen(request,timeout=30) as response:
+            assert int(response.headers["X-Total-Count"])==total
+            assert 0<=int(response.headers["X-Due-Count"])<=total
+            rows=json.load(response)["Data"]
+        assert [row["Id"] for row in rows]==expected_ids
+        assert all(row["NotebookTrackId"]==oid for row in rows)
+    notebook_page(1,stage1,1,[pid])
+    notebook_page(2,stage1,1,[])
+    notebook_page(1,stage2,0,[])
     list_page("solved",1,0,[])
     current_favorite=list_page("favorites",1,1,[pid])[0]
     assert not current_favorite["IsSolved"] and current_favorite["HasAttempted"]
@@ -345,6 +357,8 @@ def verify_tracks(admin, student, uid, stage1, stage2):
     expect("GET",export_route+"?language=en",403,token=student)
     # The same shared question has different practice histories per grade.
     expect("GET",f"/api/users/premium-analytics?trackId={tid}",400,token=student)
+    notebook_page(1,stage1,1,[pid])
+    notebook_page(2,stage1,1,[])
     new_report=expect("GET",f"/api/users/premium-analytics?trackId={oid}",200,token=student)
     new_badges=expect("GET","/api/users/achievements",200,token=student)["Badges"]
     assert not next(b for b in new_badges if b["Key"]==f"track_{oid}_grade_champion")["Earned"]
