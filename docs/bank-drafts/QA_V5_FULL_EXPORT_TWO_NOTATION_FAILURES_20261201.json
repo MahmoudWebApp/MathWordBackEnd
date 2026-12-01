@@ -1,0 +1,42 @@
+{
+  "status": "TWO_EXPORT_FAILURES_EXACT_EQUIVALENT_CANDIDATES_NOT_YET_VERIFIED",
+  "sourceHead": "d3b499250817e86e44c8eb73b05890c2378a6c72",
+  "run": 46695298280,
+  "job": 142813494820,
+  "observed": {
+    "rows": 254,
+    "pdf": 504,
+    "word": 504,
+    "failed": 8,
+    "questionScenes": 60,
+    "wordDirection": 504,
+    "solutionScenesAttached": 0
+  },
+  "rows": [
+    {
+      "key": "growth-v112-grade-8-interval-overlap-length",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "blob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "correct": "3",
+      "independentMath": "Intersection (1,4) has length 4-1=3.",
+      "candidate": "Prefer original; if actual Equation fails, try exact \\leq or literal ≤ and L for length symbol. No endpoint or inequality meaning changes."
+    },
+    {
+      "key": "growth-v123-university-level-2-difference-expectation",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "blob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "correct": "1",
+      "independentMath": "E[T]=0.9*10+2=11; bias=11-10=1.",
+      "candidate": "Prefer original; if actual Equation fails, try grouped bar, overline, or M explicitly defined as sample mean in both languages."
+    }
+  ],
+  "diagnostic": "InvalidDataException only, actual failing token not yet confirmed. Reflect exact real Equation on original tokens and alternatives; all 1016 output files must succeed, including 8 targeted outputs. No V5 source modifications.",
+  "harness": "docs/bank-drafts/qa-export-v5-all-254-notation-candidate-offline.cs.txt",
+  "harnessBlob": "8b77a89623d28d36f833c9ed9a5e98b3b3b67132",
+  "expected": 1016,
+  "verifiedCandidateFiles": 0,
+  "executionAllowed": false,
+  "approved": 0,
+  "productionReads": 0,
+  "productionWrites": 0
+}
