@@ -1,0 +1,57 @@
+name: Bank offline export rehearsal
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  isolated-export:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit sources only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - name: Checkout main for actual exporter source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Assemble pinned inputs and generate isolated documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object base/Services/ProblemDocumentExporter.cs)" = 5aa87ae51e739bc27d424f34156dd9d1dfc9f42b
+          test "$(git hash-object base/Services/GeometrySceneValidator.cs)" = 1e507ca6df4fa46fb391454f62c49ccd5e13c734
+          test "$(git hash-object base/Services/WizardProblemContract.cs)" = 0e1ea6af5d47523ad95256a51d324cf1c7dc291a
+          test "$(git hash-object base/Services/PremiumAnalyticsPdfExporter.cs)" = bb5718e976a98e9bb603d4fe384addeb0a98e2be
+          test "$(git hash-object base/MathWorldAPI.csproj)" = 9a25928f3e3611007c994be95a19e42598f29747
+          scene="$GITHUB_WORKSPACE/audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json"
+          test "$(git hash-object "$scene")" = 050c6714e4cf54824f2f288a24aa9e5146539930
+          test "$(git hash-object audit/docs/bank-drafts/qa-export-60-scenes-offline.cs.txt)" = c62763edcce2d748a1223ca19ef11fe7bec5452f
+          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-export-fixtures" --prepare-only
+          harness="$RUNNER_TEMP/mathsuper-export-harness"
+          mkdir -p "$harness"
+          cp audit/docs/bank-drafts/qa-export-60-scenes-offline.cs.txt "$harness/Program.cs"
+          cat > "$harness/ExportHarness.csproj" <<'PROJECT'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+          </Project>
+          PROJECT
+          dotnet add "$harness/ExportHarness.csproj" reference "$GITHUB_WORKSPACE/base/MathWorldAPI.csproj"
+          dotnet restore "$harness/ExportHarness.csproj" --source https://api.nuget.org/v3/index.json
+          dotnet build "$harness/ExportHarness.csproj" --configuration Release --no-restore
+          # Execute the console harness only; never run the referenced web application.
+          dotnet_bin="$(command -v dotnet)"
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="${DOTNET_ROOT:-$(dirname "$dotnet_bin")}" DOTNET_CLI_TELEMETRY_OPTOUT=1 "$dotnet_bin" "$harness/bin/Release/net10.0/ExportHarness.dll" "$RUNNER_TEMP/mathsuper-export-fixtures/fixtures.json" "$scene" "$RUNNER_TEMP/mathsuper-export-output"
+        # No DB service, application entry point, API calls, secrets, deployment or document artifacts.
