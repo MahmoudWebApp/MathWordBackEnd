@@ -449,6 +449,36 @@ def main():
     verify_certificates(admin_token, token, stage_token, stage2)
     from integration_custom_exams import verify_custom_exams
     verify_custom_exams(admin_token, token, stage_token, stage2)
+    # Dynamic release policies: anonymous read, admin-only writes, platform
+    # independence, safe defaults, confirmation, optimistic concurrency and rollback.
+    release="/api/mobile/release/android?build="
+    admin_release="/api/admin/mobile/releases/android"
+    assert expect("GET",release+"1",200)["Action"]=="none"
+    expect("GET",release+"0",400)
+    expect("GET",admin_release,401)
+    expect("GET",admin_release,403,token=token)
+    initial=expect("GET",admin_release,200,token=admin_token)
+    assert initial["Revision"]==0 and not initial["Policy"]["Enabled"]
+    policy=dict(initial["Policy"],Enabled=True,LatestVersion="1.4.0",LatestBuild=5,MinimumBuild=3,
+        StoreUrl="https://play.google.com/store/apps/details?id=com.example.fixture",
+        NotesAr="تحديث تجريبي",NotesEn="Test update",StoreConfirmed=False)
+    payload={"Revision":0,"Policy":policy}
+    expect("PUT",admin_release,403,payload,token)
+    expect("PUT",admin_release,400,payload,admin_token)
+    policy["StoreConfirmed"]=True
+    expect("PUT",admin_release,400,{"Revision":0,"Policy":dict(policy,StoreUrl="https://example.com/app")},admin_token)
+    expect("PUT",admin_release,400,{"Revision":0,"Policy":dict(policy,MinimumBuild=6)},admin_token)
+    assert expect("PUT",admin_release,200,payload,admin_token)["Revision"]==1
+    assert expect("GET",release+"2",200)["Action"]=="required"
+    assert expect("GET",release+"3",200)["Action"]=="optional"
+    assert expect("GET",release+"5",200)["Action"]=="none"
+    assert expect("GET",release+"6",200)["Action"]=="none"
+    assert expect("GET","/api/mobile/release/ios?build=1",200)["Action"]=="none"
+    expect("PUT",admin_release,409,payload,admin_token)
+    assert expect("PUT",admin_release,200,{"Revision":1,"Policy":dict(policy,Enabled=False)},admin_token)["Revision"]==2
+    assert expect("GET",release+"1",200)["Action"]=="none"
+    assert [r["Revision"] for r in expect("GET",admin_release,200,token=admin_token)["History"]]==[2,1,0]
+    print("PASS: mobile release policy access, independent platforms, build comparisons, emergency disable and history")
     print("PASS: onboarding, invalid stage, progress and points, stage switching, old history, auth")
 
 
