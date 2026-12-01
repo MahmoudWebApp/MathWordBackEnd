@@ -1,0 +1,414 @@
+{
+  "status": "OFFLINE_PEDAGOGICAL_OVERLAY_NOT_AUTHORIZED",
+  "sourceHead": "42391052cda66a1aa053370e03e5e9fef612605d",
+  "unitOverlay": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_UNIT_OVERLAY_V2_OFFLINE_20261201.json",
+    "blob": "03ae822826bb8e16ee2d7c1147ca1e4823d2bbac"
+  },
+  "summary": {
+    "problemsImproved": 6,
+    "fieldChanges": 14,
+    "verificationPairs": 6,
+    "commonErrorPairs": 6,
+    "englishStemClarifications": 2,
+    "arithmeticExampleChecks": 6,
+    "formulaOmissionsRemaining": 6,
+    "substitutionOmissionsRemaining": 3,
+    "unitOmissionsRemaining": 156,
+    "strictFieldCompleteRows": 98,
+    "actualCSharpRuns": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "patches": [
+    {
+      "key": "v100-transfer-width",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "انتهاء الخيط قبل الحافة الأخرى يثبت أن عرض الصندوق أصغر.",
+            "En": "The string ending before the opposite edge establishes that the box is narrower."
+          },
+          "after": {
+            "Ar": "إذا وصل الخيط إلى الحافة اليمنى لتساوى العرضان، وإذا تجاوزها لكان الصندوق أعرض. لكنه انتهى قبلها؛ لذا الصندوق أضيق.",
+            "En": "If the string reached the right edge, the widths would be equal. If it passed the edge, the box would be wider. It stops before the edge, so the box is narrower."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "لو كان الصندوق أعرض لتجاوز الخيط حافة الرف.",
+            "En": "A wider box would make the string extend beyond the shelf."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة الاعتقاد بأن المقارنة لا تجوز دون قياس بالسنتيمتر؛ يكفي نقل العرض نفسه والمقارنة من نقطة بداية مشتركة.",
+            "En": "A common mistake is to think centimetre measurements are required. Transfer the same width and compare from a shared starting edge."
+          }
+        }
+      ],
+      "expectedCorrectOption": "C",
+      "expectedOptions": [
+        {
+          "LatexCode": "A",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "B",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "C",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "D",
+          "IsCorrect": false
+        }
+      ],
+      "mathReview": "Let W be shelf width and S be transferred length. Common starting edge and earlier endpoint imply S<W; box width equals S. No numerical measurement. C uniquely correct.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-unlike-units",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "لا بد من وحدة مشتركة أو معرفة طول كل وحدة للمقارنة.",
+            "En": "A common unit or both unit lengths are required for comparison."
+          },
+          "after": {
+            "Ar": "مثال للتأكد: إذا كان طول المكعب الصغير وحدتين والكبير ثلاث وحدات، فالصفان بطول $12$ وحدة. وإذا كان الكبير أربع وحدات بدلاً من ثلاث، يصبح صف الدفتر أطول. وقد يكون صف الكتاب أطول أيضاً إذا كان الصغير ثلاث وحدات والكبير أربعاً. هذه أمثلة مفترضة لا قياسات للكتاب والدفتر.",
+            "En": "Check with imagined block sizes: small blocks of 2 units and large blocks of 3 units give two rows of 12 units. If the large blocks instead have length 4, the notebook row is longer. The book row can also be longer if the small blocks have length 3 and the large ones length 4. These are hypothetical examples, not measured sizes."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "عدد المكعبات الأكبر لا يضمن طولاً أكبر عند اختلاف حجم الوحدة.",
+            "En": "A larger count does not guarantee a greater length when units differ."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة مقارنة عدد المكعبات فقط، مع تجاهل اختلاف طول الوحدة.",
+            "En": "A common mistake is comparing only the number of blocks and ignoring their different lengths."
+          }
+        }
+      ],
+      "expectedCorrectOption": "D",
+      "expectedOptions": [
+        {
+          "LatexCode": "A",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "B",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "C",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "D",
+          "IsCorrect": true
+        }
+      ],
+      "mathReview": "6×2=4×3=12; 6×2=12<4×4=16; 6×3=18>4×4=16. All examples satisfy small<large; all three outcomes possible. D uniquely correct.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-hour-chime",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "الدقائق 00 عند تمام الساعة.",
+            "En": "The minute digits are 00 on the hour."
+          },
+          "after": {
+            "Ar": "نفحص خانتي الدقائق في الخيارات الأربعة: $30$، $30$، $00$، $30$. الخيار الثالث وحده يطابق شرط تمام الساعة.",
+            "En": "Check the minute digits in the four options: $30$, $30$, $00$, $30$. Only the third option meets the on-the-hour condition."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "الدقائق 30، فلا يكون الوقت تمام الساعة.",
+            "En": "The minutes are 30, so it is not on the hour."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة اعتبار نصف الساعة تماماً للساعة؛ عند تمام الساعة تظهر خانتا الدقائق $00$ لا $30$.",
+            "En": "A common mistake is treating half past an hour as a whole-hour time; on the hour the minute digits are $00$, not $30$."
+          }
+        }
+      ],
+      "expectedCorrectOption": "10{:}00",
+      "expectedOptions": [
+        {
+          "LatexCode": "8{:}30",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "9{:}30",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "10{:}00",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "10{:}30",
+          "IsCorrect": false
+        }
+      ],
+      "mathReview": "Minute digits 30,30,0,30: exactly one whole-hour display 10:00.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-timetable",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "العاشرة والنصف تكتب 10:30.",
+            "En": "Half past ten is written 10:30."
+          },
+          "after": {
+            "Ar": "نقرأ $10{:}30$ على أنها العاشرة والنصف، وهي موعد العرض الثاني المذكور. أما $10{:}00$ فهو موعد العرض الأول.",
+            "En": "Read $10{:}30$ as half past ten, the stated second show. $10{:}00$ is the first show."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "هذا موعد العرض الأول.",
+            "En": "This is the first show."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة اختيار وقت الوصول بدلاً من موعد العرض المكتوب على التذكرة.",
+            "En": "A common mistake is choosing the arrival time instead of the show time printed on the ticket."
+          }
+        }
+      ],
+      "expectedCorrectOption": "10{:}30",
+      "expectedOptions": [
+        {
+          "LatexCode": "10{:}00",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "10{:}30",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "11{:}00",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "12{:}30",
+          "IsCorrect": false
+        }
+      ],
+      "mathReview": "First 10:00, second 10:30; half past ten is 10:30, not 11:00 or 12:30.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "وضع المكعب عند العلامة يمنع الفراغ والتداخل.",
+            "En": "Starting at the mark avoids gaps and overlap."
+          },
+          "after": {
+            "Ar": "إذا بدأت الوحدة التالية عند العلامة، تلتقي نهاية القياس الأول ببداية القياس التالي. قبل العلامة يحدث تداخل، وبعدها يبقى فراغ؛ وعند أول الشريط يتكرر القياس الأول.",
+            "En": "If the next unit begins at the mark, the first measurement ends exactly where the next begins. Before the mark causes overlap, after it leaves a gap, and returning to the strip's start repeats the first measurement."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "البدء من أول الشريط يعيد قياس الجزء الأول.",
+            "En": "Starting at the beginning measures the first part again."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة إعادة المكعب إلى بداية الشريط أو ترك فراغ بين الموضعين؛ يجب نقل بدايته إلى علامة النهاية السابقة.",
+            "En": "A common mistake is returning the block to the strip's start or leaving a gap between placements. Move its starting edge to the previous endpoint."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Question",
+            "En"
+          ],
+          "before": "Samer has just one block. He places it at the end of a strip and marks where the block ends. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark",
+          "after": "Samer has just one block. He starts at one end of a strip, places the block along the strip, and marks the position of its far edge. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark"
+        }
+      ],
+      "expectedCorrectOption": "D",
+      "expectedOptions": [
+        {
+          "LatexCode": "A",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "B",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "C",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "D",
+          "IsCorrect": true
+        }
+      ],
+      "mathReview": "First unit [0,L], next must start at L; starting before L overlaps or repeats, after L leaves gap. D uniquely correct.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+        "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde"
+      },
+      "changes": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "المسافتان 5.8 و6.2 تقربان إلى 6، وكذلك يمكن أن تكونا متساويتين.",
+            "En": "5.8 and 6.2 both round to 6; the actual distances may also be equal."
+          },
+          "after": {
+            "Ar": "في الحالات الثلاث: $(5.8,6.2)$ و$(6.2,5.8)$ و$(6,6)$ كم، يسجّل الفريقان $6$ كم بعد التقريب، مع اختلاف ترتيب المسافتين أو تساويهما. لذلك لا تكفي التقارير لتحديد الفائز.",
+            "En": "In all three cases, $(5.8,6.2)$, $(6.2,5.8)$ and $(6,6)$ km, both reports are 6 km after rounding, while the actual ordering differs or is a tie. The reports therefore cannot determine the winner."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "تساوي الناتجين المقربين لا يثبت تساوي القيم الأصلية.",
+            "En": "Equal rounded values do not prove equal original values."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة استنتاج تساوي المسافتين الأصليتين من تساوي القيم بعد التقريب.",
+            "En": "A common mistake is inferring equal original distances from equal rounded values."
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Question",
+            "En"
+          ],
+          "before": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal؛ B: The first team walked farther؛ C: We cannot tell which walked farther or whether they tied؛ D: The distances differ by at least a full kilometre",
+          "after": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal; B: The first team walked farther; C: We cannot tell which walked farther or whether they tied; D: The distances differ by at least a full kilometre"
+        }
+      ],
+      "expectedCorrectOption": "C",
+      "expectedOptions": [
+        {
+          "LatexCode": "A",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "B",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "C",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "D",
+          "IsCorrect": false
+        }
+      ],
+      "mathReview": "Nearest integer 5.8→6, 6.2→6, 6→6. Reversal and tie both possible; difference example 0.4<1. C uniquely correct.",
+      "omissionDecision": "Keep actual non-applicable fields empty; grade-appropriate reasoning, not artificial formula or result unit. Human review and explicit importer policy pending.",
+      "executionAllowed": false
+    }
+  ],
+  "holds": [
+    "All edits are proposals, independent human math/age suitability review pending. Hypothetical unlike-unit examples are an optional verification explanation; no multiplication skill required to solve the problem.",
+    "These six problems genuinely use comparison, clock reading, or counterexample reasoning. No dummy formula or unit, no importer permission granted.",
+    "Original stems except two precise English clarifications, all options, IDs and other fields unchanged. Existing scene companions not modified."
+  ]
+}
