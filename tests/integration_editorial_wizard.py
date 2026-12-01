@@ -321,6 +321,30 @@ def verify_import(admin,supervisor,p,track):
     assert int(sql('SELECT COUNT(*) FROM "Problems"'))==int(before)+1
     expect("POST",path,409,{"Revision":0,"Confirm":True,"DirectApproval":True,"Note":"Reviewed"},admin)
     assert int(sql('SELECT COUNT(*) FROM "Problems"'))==int(before)+1
+    # The streaming stage scan must retain exact .NET whitespace/case
+    # normalization, each language's independent duplicate guard, and atomicity.
+    for lang in ("Ar","En"):
+        duplicate=copy.deepcopy(row)
+        duplicate["ContentKey"]="ci-stream-duplicate-"+lang.lower()
+        if lang=="Ar":
+            duplicate["Content"]["Question"]={"Ar":row["Content"]["Question"]["Ar"].replace(" ","  "),
+                "En":"A distinct English question for the streaming Arabic duplicate check"}
+        else:
+            duplicate["Content"]["Question"]={"Ar":"سؤال مختلف لفحص تكرار النص الإنجليزي",
+                "En":row["Content"]["Question"]["En"].lower().replace(" ","  ")}
+        valid=copy.deepcopy(row)
+        valid["ContentKey"]="ci-stream-valid-"+lang.lower()
+        valid["Content"]["Question"]={"Ar":f"ما حاصل جمع 12 و10 في اختبار البث {lang}؟",
+            "En":f"What is 12 plus 10 in the streaming atomic batch fixture {lang}?"}
+        for confirm in (False,True):
+            failure=expect("POST",root,400,{"Items":[valid,duplicate],"Confirm":confirm},admin)
+            assert failure["Message"]=="EditorialBatchInvalid", failure
+            items={item["ContentKey"]:item for item in failure["Items"]}
+            assert items[valid["ContentKey"]]["Status"]=="Ready", items
+            assert "QuestionAlreadyExists" in items[duplicate["ContentKey"]]["Errors"], items
+        assert sql(f"""SELECT COUNT(*) FROM "CurriculumDraftItems" WHERE "ContentKey" IN ('{valid['ContentKey']}','{duplicate['ContentKey']}')""")=="0"
+    assert int(sql('SELECT COUNT(*) FROM "Problems"'))==int(before)+1
+    print("PASS: streaming bilingual normalized duplicate rejection and atomic batch rollback")
     print("PASS: Admin-only preview/confirm import, stable-key resolution, idempotent draft creation and withdrawal")
 
 def verify_amendment_import(admin,supervisor,p,track,skill,category):
