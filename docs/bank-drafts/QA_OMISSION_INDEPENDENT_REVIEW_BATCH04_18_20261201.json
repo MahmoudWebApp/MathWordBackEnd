@@ -1,0 +1,370 @@
+{
+  "status": "INDEPENDENT_MODEL_MATH_REVIEW_BATCH04_NOT_AUTHORIZED",
+  "sourceHead": "49714fe4308bb9a9fc850d5239d7f830f53ca501",
+  "v4": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V4_OFFLINE_20261201.json",
+    "blob": "72d4ff78e3948e841dabcdb04056dfe2912ab683"
+  },
+  "previous": [
+    {
+      "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+      "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+      "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+    }
+  ],
+  "summary": {
+    "reviewed": 18,
+    "correctKeysVerified": 18,
+    "unitOmissionsJustified": 18,
+    "cumulativeUniqueReviewed": 66,
+    "remaining": 90,
+    "pedagogyProposals": 3,
+    "realApprovedRows": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "enumerationChecks": {
+    "firstRepeat": {
+      "favorable": 12,
+      "total": 27
+    },
+    "redraw": {
+      "favorable": 8,
+      "total": 36
+    },
+    "middleDraw": {
+      "favorable": 20,
+      "total": 60
+    }
+  },
+  "rows": [
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "4/9",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "12/27 sequences have first two distinct and third equal to either. 2/3 tests only one condition; 2/9 requires third equal to first after different second; 1/3 is second-spin repeat.",
+      "unitOmissionReason": "Dimensionless probability.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "2/9",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "8/36 equally likely latent roll pairs keep six: six pairs start with six, two trigger and end in six. 1/6 and 1/18 count separate paths; 1/3 overcounts second chance.",
+      "unitOmissionReason": "Dimensionless probability.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-unique-middle-draw",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "1/3",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "20/60 ordered distinct triples place middle rank second. One of six orders is increasing, one decreasing; 2/3 places middle rank at an end; 1/2 is unsupported.",
+      "unitOmissionReason": "Dimensionless probability.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "0.7",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Union at least max(.7,.6)=.7; attainable by nesting six music days in seven art days out of ten. .3 lower bound on intersection; .6 less than art alone; 1 is attainable but maximum.",
+      "unitOmissionReason": "Dimensionless probability.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-affine-inversion",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "[10,15)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Solve r≤6: x≥10; r>2: x<15. Endpoint 10 gives 6 included, 15 gives 2 excluded. Other intervals misassign or omit endpoint inclusion.",
+      "unitOmissionReason": "Abstract gauge input, no specified physical unit.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-odd-threshold-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "33",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "3m<100 and m odd with m−2>0. 33 gives 99; next odd 35 gives 105. 31 smaller, 32 even.",
+      "unitOmissionReason": "Abstract integer.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-bounded-price-after-rebate",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "21\\%",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Final price 100−d<80 iff d>20. 19% gives 81, 20% gives 80, 21% gives 79, 25% gives 75 but not minimum.",
+      "unitOmissionReason": "Percentage already contains percent sign; answer is a dimensionless discount, not currency.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-fractional-clear-both-sides",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "x<13",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Multiply by positive 6: 4x+2<3x+15, x<13. At 13 both equal 9, at 0 inequality holds. x<3 arises by omitting factor 3 on RHS constant.",
+      "unitOmissionReason": "Abstract solution set.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "12",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Six and five readings overlap in one position: total 66+70−16=120, count 10, mean 12. 12.5 unweighted average; 13.6 double counts; 120/11≈10.9 wrong count.",
+      "unitOmissionReason": "Reading units unspecified; no fabricated unit.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "20",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Old total 90, new 96; entering value=96−90+14=20. 6 total change, 15.2 adds mean change only, 8 reverses change.",
+      "unitOmissionReason": "Reading units unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-repeated-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "24",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "144−120=24. 1 mean difference; 16 new mean; 8 is 8×1 not correct total change.",
+      "unitOmissionReason": "Observation units unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-means-of-pairs",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "11",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Pair sums 16,22,28. Add then halve to get total 33, divide by 3 gives 11. Solving yields a=11,b=5,c=17; distractors 33 total,16.5 halves total,22 average pair sums.",
+      "unitOmissionReason": "Abstract values.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-interval-data-minimum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "40/3",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Choose four 10s and two 20s; sum 80, mean 80/6=40/3. 15 equal group weights; 10 ignores higher group; midpoints 12 and 22 give 92/6=46/3.",
+      "unitOmissionReason": "Abstract integer values.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-row-column-means",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "15",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Total 72, first-column total 27, second 45, mean 15. 12 overall mean; 45 column sum; 3 difference 12−9.",
+      "unitOmissionReason": "Abstract table values.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "overlayApplied": false,
+      "expectedCorrectOption": "(-3,-4)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "North unchanged −3; west component is opposite east, −4. Other choices fail sign/order transformation.",
+      "unitOmissionReason": "Vector components given without specified physical unit; do not infer metres.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "overlayApplied": false,
+      "expectedCorrectOption": "2/5",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Net displacement (0,8), length 8 m; total path 20 m; ratio 8/20=2/5. 5/2 reciprocal; 1 equates path and displacement; 1/2 uses first two legs magnitude 10 over 20.",
+      "unitOmissionReason": "Ratio of lengths is dimensionless.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "overlayApplied": false,
+      "expectedCorrectOption": "(7,7)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "B−A=(12,8), P=A+3/4(B−A)=(7,7). AP=(9,6), PB=(3,2), ratio 3:1. Other choices displacement alone, quarter, midpoint.",
+      "unitOmissionReason": "Coordinate pair, no stated physical unit.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-axis-nearest-vector",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "overlayApplied": false,
+      "expectedCorrectOption": "7",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Squared magnitude (t−4)^2+49≥49; equality t=4; magnitude 7. 0 ignores fixed component, 4 parameter, 49 squared magnitude.",
+      "unitOmissionReason": "Magnitude of abstract displacement with no specified unit.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    }
+  ],
+  "proposedEdits": [
+    {
+      "key": "growth-v114-grade-9-bounded-price-after-rebate",
+      "path": [
+        "Content",
+        "Options",
+        1,
+        "Reason"
+      ],
+      "before": {
+        "Ar": "هذه نسبة الزيادة محسوبة من السعر القديم.",
+        "En": "This is the increase relative to the old price."
+      },
+      "after": {
+        "Ar": "خصم $25\\%$ يخفض السعر إلى $75$ ريالاً، لكنه ليس أصغر خصم صحيح يحقق الشرط.",
+        "En": "A $25\\%$ discount reduces the price to $75$ riyals, but it is not the smallest qualifying whole-number discount."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "expectedCorrectOption": "21\\%",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "path": [
+        "Content",
+        "Solution",
+        "Steps",
+        1
+      ],
+      "before": {
+        "Ar": "مجموع القراءات العشر المختلفة $66+70-16=120$.",
+        "En": "The ten distinct readings total $66+70-16=120$."
+      },
+      "after": {
+        "Ar": "عدد مواضع القراءات في القائمة $6+5-1=10$؛ ومجموعها $66+70-16=120$ بعد عد القراءة المشتركة مرة واحدة.",
+        "En": "There are $6+5-1=10$ reading positions in the list. Their total is $66+70-16=120$ after counting the shared reading once."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "expectedCorrectOption": "12",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "path": [
+        "Content",
+        "Solution",
+        "CommonError"
+      ],
+      "before": {
+        "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+        "En": "This is the largest possible union."
+      },
+      "after": {
+        "Ar": "من الأخطاء الشائعة افتراض أن أكبر اتحاد هو المطلوب، أو جمع الاحتمالين دون مراعاة التداخل. أصغر اتحاد يتحقق عندما تكون أيام تدريب الموسيقى ضمن أيام تدريب الرسم.",
+        "En": "A common error is seeking the largest union or adding probabilities without accounting for overlap. The smallest union occurs when music practice days are contained in art practice days."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "expectedCorrectOption": "0.7",
+      "executionAllowed": false
+    }
+  ],
+  "holds": [
+    "No human approval or registry entry. All proposed edits remain separate from V4.",
+    "Displacement coordinates or magnitudes without specified units must not be assigned fabricated units.",
+    "Content review does not certify final rendering or visual disclosure."
+  ]
+}
