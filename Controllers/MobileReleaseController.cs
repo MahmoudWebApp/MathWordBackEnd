@@ -59,12 +59,17 @@ public sealed class MobileReleaseController(AppDbContext db, IMemoryCache cache)
             && !string.IsNullOrWhiteSpace(p.NotesAr) && !string.IsNullOrWhiteSpace(p.NotesEn)))
         && (!p.Maintenance || (!string.IsNullOrWhiteSpace(p.MaintenanceAr) && !string.IsNullOrWhiteSpace(p.MaintenanceEn)));
     private IQueryable<ReleaseRow> Rows(string platform) => db.Database.SqlQuery<ReleaseRow>(
-        $"""SELECT "Revision", "PolicyJson"::text AS "PolicyJson", "ActorUserId", "CreatedAtUtc"
-             FROM public."MobileReleasePolicies" WHERE "Platform"={platform}""");
+        $"""
+        SELECT "Revision", "PolicyJson"::text AS "PolicyJson", "ActorUserId", "CreatedAtUtc"
+        FROM public."MobileReleasePolicies" WHERE "Platform"={platform}
+        """);
     private Task<ReleaseRow> Latest(string platform,CancellationToken ct) =>
         Rows(platform).OrderByDescending(x=>x.Revision).FirstAsync(ct);
-    private static ReleasePolicy Decode(ReleaseRow row) =>
-        JsonSerializer.Deserialize<ReleasePolicy>(row.PolicyJson) ?? new();
+    private static ReleasePolicy Decode(ReleaseRow row)
+    {
+        try { return JsonSerializer.Deserialize<ReleasePolicy>(row.PolicyJson) ?? new(); }
+        catch (JsonException) { return new(); }
+    }
     private async Task<int?> Actor(CancellationToken ct)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var id)) return null;
