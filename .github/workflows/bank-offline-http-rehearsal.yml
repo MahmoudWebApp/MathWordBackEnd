@@ -114,6 +114,12 @@ jobs:
           python3 tests/integration_account_password.py
           python3 tests/integration_password_recovery.py
           python3 tests/integration_supervisors.py
+          test "$(git hash-object "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py")" = 862cd0ce4e1fdbc54a37e9e56dd41c70d7ab64cb
+          test "$(git hash-object "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-rehearse-254-dotnet-v4-offline.py")" = 957586a71c381d3dd0830167fa86c5eda2386288
+          python3 "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-rehearse-254-dotnet-v4-offline.py" "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-bank-http-fixtures" --prepare-only
+          cp "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py" tests/qa-http-bank-v4-strict-offline.py
+          python3 -m py_compile tests/qa-http-bank-v4-strict-offline.py
+          python3 tests/qa-http-bank-v4-strict-offline.py "$RUNNER_TEMP/mathsuper-bank-http-fixtures/fixtures.json"
       - name: Show error markers on failure
         if: failure()
         run: |
@@ -127,4 +133,5 @@ jobs:
 
 # Temporary QA-only workflow. Disposable PostgreSQL service, loopback API,
 # dummy CI credentials, disabled email outbox, no secrets or production configuration.
-# Tests the reserved-key/replay patch only; does not authorize or import the 254 real drafts.
+# Tests reserved keys/replay and all V4 content against CI-only classification.
+# Only strict-valid fixtures may create disposable draft rows; no production authorization.
