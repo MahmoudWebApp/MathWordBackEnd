@@ -736,13 +736,32 @@ namespace MathWorldAPI.Controllers
                 return Ok(LanguageHelper.SuccessResponse(new List<ErrorNotebookProblemDto>(), "ErrorNotebookRetrieved", language));
             }
 
-            var allowedCategories = await HttpContext.RequestServices
-                .GetRequiredService<ProblemCategoryAccessService>()
-                .GetAllowedCategoryIdsAsync(User, HttpContext.RequestAborted);
-
-            var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
-            var track=await tracks.ActiveForStudentAsync(User,HttpContext.RequestAborted);
-            var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),track?.Id);
+            // Modern clients explicitly request their active stage. Reuse the
+            // optimized list-access lookup; Premium does not need every catalog ID.
+            // Keep the older unscoped API contract for legacy clients.
+            int[]? allowedCategories;
+            int? activeTrackId;
+            if (pageSize.HasValue && stageId.HasValue)
+            {
+                var access = await ReadListAccessAsync(userId, legacyFallback: false);
+                if (access is null || access.StageId != stageId.Value)
+                {
+                    Response.Headers["X-Total-Count"] = "0";
+                    Response.Headers["X-Due-Count"] = "0";
+                    return Ok(LanguageHelper.SuccessResponse(new List<ErrorNotebookProblemDto>(), "ErrorNotebookRetrieved", language));
+                }
+                allowedCategories = access.Categories;
+                activeTrackId = access.TrackId;
+            }
+            else
+            {
+                allowedCategories = (await HttpContext.RequestServices
+                    .GetRequiredService<ProblemCategoryAccessService>()
+                    .GetAllowedCategoryIdsAsync(User, HttpContext.RequestAborted))?.ToArray();
+                var tracks = HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
+                activeTrackId = (await tracks.ActiveForStudentAsync(User,HttpContext.RequestAborted))?.Id;
+            }
+            var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),activeTrackId);
             var query =
                 TrackPractice.For(_context,practiceScope)
                     .AsNoTracking()
@@ -753,9 +772,9 @@ namespace MathWorldAPI.Controllers
                         progress.UserId == userId &&
                         progress.IsInErrorNotebook);
             // Same validated track relation, without a second outer Problems query.
-            if(track is not null)
+            if(activeTrackId.HasValue)
             {
-                var trackId=track.Id;
+                var trackId=activeTrackId.Value;
                 var validLinks=LearningTrackService.ValidLinksFor(_context);
                 query=query.Where(p=>validLinks.Any(q=>q.TrackId==trackId&&q.ProblemId==p.ProblemId));
             }
@@ -785,7 +804,11 @@ namespace MathWorldAPI.Controllers
                 var dueCount = counts?.Due ?? 0;
                 Response.Headers["X-Due-Count"] = dueCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 if (dueOnly) query = due;
-                Response.Headers["X-Total-Count"] = (dueOnly ? dueCount : counts?.Total ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                var totalCount = dueOnly ? dueCount : counts?.Total ?? 0;
+                Response.Headers["X-Total-Count"] = totalCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                // No page projection when the exact filtered count proves it empty.
+                if (totalCount == 0 || (page - 1) * pageSize.Value >= totalCount)
+                    return Ok(LanguageHelper.SuccessResponse(new List<ErrorNotebookProblemDto>(), "ErrorNotebookRetrieved", language));
             }
             var ordered = query
                     .OrderBy(progress =>
@@ -796,7 +819,7 @@ namespace MathWorldAPI.Controllers
                     .Select(progress =>
                         new ErrorNotebookProblemDto
                         {
-                            NotebookTrackId = track == null ? 0 : track.Id,
+                            NotebookTrackId = activeTrackId ?? 0,
                             Id =
                                 progress.Problem.Id,
 
