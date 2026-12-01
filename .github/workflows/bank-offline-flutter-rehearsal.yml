@@ -49,8 +49,8 @@ jobs:
           qa="$RUNNER_TEMP/mathsuper-bank-flutter"
           mkdir -p "$qa/lib" "$qa/test"
           cp "$fixture" "$qa/fixtures.json"
-          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-offline.cjs)" = 3d3cbda064bcef7e89921a93bca5631628076c4e
-          node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-offline.cjs audit "$qa/existing-fixtures.json"
+          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs)" = 6959ea5b06886f1ee82c90c821a606936b7d9ce3
+          node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs audit "$qa/existing-fixtures.json"
           python3 - "$candidate" "$testfile" "$qa" <<'PY'
           from pathlib import Path
           import sys
