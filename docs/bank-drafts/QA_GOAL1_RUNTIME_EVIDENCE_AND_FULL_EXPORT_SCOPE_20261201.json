@@ -1,0 +1,67 @@
+{
+  "status": "ISOLATED_RENDER_EVIDENCE_VERIFIED_FULL_EXPORT_REHEARSAL_PREPARED_NOT_APPROVED",
+  "sourceHead": "f3b5f101df5a29562fcbe28bc1d1ba64db504de5",
+  "fixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+  "evidence": [
+    {
+      "channel": "Web candidate React19 SSR and Chromium",
+      "run": 46694724322,
+      "job": 142811450777,
+      "actualSSR": 120,
+      "browserCases": 240,
+      "issues": 0,
+      "fullApp": false
+    },
+    {
+      "channel": "Flutter instrumented candidate",
+      "run": 46694724330,
+      "job": 142811450744,
+      "cases": 240,
+      "rasterCaptures": 120,
+      "issues": 0,
+      "fullApp": false
+    },
+    {
+      "channel": "Actual main exporter V5 affected subset",
+      "run": 46694724466,
+      "job": 142811451371,
+      "rows": 42,
+      "pdf": 84,
+      "word": 84,
+      "failures": 0,
+      "questionScenes": 10,
+      "visualInspectionCompleted": false
+    },
+    {
+      "channel": "Actual standalone C# contract",
+      "run": 46694724409,
+      "job": 142811451105,
+      "rows": 254,
+      "strictPassed": 98,
+      "optionalStructuralPassed": 254,
+      "mandatoryPairsPassed": 254
+    }
+  ],
+  "newRehearsal": {
+    "harness": "docs/bank-drafts/qa-export-v5-all-254-offline.cs.txt",
+    "harnessBlob": "d125fff8ce5d054ca2ce9c03f2ba32e6455f83ee",
+    "workflow": ".github/workflows/bank-offline-export-rehearsal.yml",
+    "expectedRows": 254,
+    "expectedPdf": 508,
+    "expectedWord": 508,
+    "expectedQuestionScenes": 60,
+    "detachedSolutionHolds": 38,
+    "wordDirectionCheck": true,
+    "status": "NOT_RUN_AT_TIME_OF_COMMIT"
+  },
+  "holds": [
+    "Full app routes and human pedagogical review remain unverified.",
+    "Export generation is not page/pixel inspection; hints and distractor reasons are not covered.",
+    "No solution scene attachment or blanket text-only release.",
+    "156 strict omissions held pending approved policy and applicable checks; 120 active drafts unavailable."
+  ],
+  "approved": 0,
+  "executionAllowed": false,
+  "productionReads": 0,
+  "productionWrites": 0
+}
