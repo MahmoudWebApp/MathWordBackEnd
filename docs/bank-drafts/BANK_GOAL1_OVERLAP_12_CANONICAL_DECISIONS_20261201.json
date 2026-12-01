@@ -1,0 +1,2258 @@
+{
+  "status": "OVERLAPPING_12_CONTENT_PRECEDENCE_RESOLVED_OFFLINE_NOT_APPROVED",
+  "sourceHead": "03a202653506df5e344a57ffdc54715c15ca52fe",
+  "summary": {
+    "targetIds": 12,
+    "canonicalSelections": 12,
+    "legacySelections": 3,
+    "qaConsolidatedSelections": 9,
+    "qaFieldPatchesVerified": 5,
+    "optionIdsPreserved": 48,
+    "localizationHeld": 5,
+    "executionAllowed": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "sources": [
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_EXISTING_LEDGER_STAGE3_20261201.json",
+      "blob": "a12c3afdc4aeb42ab631c894729fcae7b14b647c"
+    },
+    {
+      "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+      "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+    },
+    {
+      "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+      "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+    },
+    {
+      "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+      "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH02_20261201.json",
+      "blob": "bafb9511ffdbdd9997112a14ee0c5487ab6925f3"
+    },
+    {
+      "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+      "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334"
+    }
+  ],
+  "rows": [
+    {
+      "problemId": 782,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "e576e2b26fae17a7343387be128a6b57",
+        "solution": "f983f83b1d2d8f1eb7ddd4549e061c7e",
+        "title": null,
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "ما مصير المتسلسلة ∑ من n=1 إلى ∞ لـ 1/n؟",
+        "QuestionTextEn": "Does the series ∑ from n=1 to ∞ of 1/n converge or diverge?",
+        "originalTitles": null
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "هل تتقارب المتسلسلة $\\sum_{n=1}^{\\infty}\\frac1n$ أم تتباعد؟",
+        "QuestionTextEn": "Does the series $\\sum_{n=1}^{\\infty}\\frac1n$ converge or diverge?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "جمّع الحدود في مجموعات أطوالها تتضاعف.",
+              "En": "Group terms in blocks of doubling length."
+            },
+            {
+              "Ar": "أوجد حداً سفلياً لمجموع كل مجموعة.",
+              "En": "Find a lower bound for each block sum."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.",
+              "En": "The harmonic series has unbounded partial sums."
+            },
+            "FormulaLatex": "\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)",
+            "Steps": [
+              {
+                "Ar": "كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.",
+                "En": "Each block contains $2^{j-1}$ terms, each at least $1/2^j$."
+              },
+              {
+                "Ar": "لذلك كل مجموعة تضيف نصفاً على الأقل.",
+                "En": "Thus each block adds at least one half."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2^m}\\ge1+\\frac m2$",
+              "En": "$S_{2^m}\\ge1+\\frac m2$"
+            },
+            "Result": {
+              "Ar": "تتباعد إلى ما لا نهاية.",
+              "En": "It diverges to positive infinity."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac13+\\frac14\\ge\\frac12$",
+              "En": "$\\frac13+\\frac14\\ge\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "اقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+              "En": "Terms tending to zero do not suffice for convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتسلسلة موجبة ومتباعدة، فلا تتقارب مطلقاً.",
+                "En": "The positive series diverges, so it cannot converge absolutely."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تتجاوز أي عدد ثابت.",
+                "En": "Partial sums exceed every fixed bound."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تبدأ من 1 وتزداد بلا حد.",
+                "En": "Partial sums start at 1 and grow without bound."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.\n\n2. لذلك كل مجموعة تضيف نصفاً على الأقل.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nتتباعد إلى ما لا نهاية.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nاقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+        "DetailedSolutionEn": "The harmonic series has unbounded partial sums.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. Each block contains $2^{j-1}$ terms, each at least $1/2^j$.\n\n2. Thus each block adds at least one half.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nIt diverges to positive infinity.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nTerms tending to zero do not suffice for convergence."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3117,
+          "order": 1,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3118,
+          "order": 2,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3119,
+          "order": 3,
+          "value": "\\text{تتقارب إلى 1 (Converges to 1)}"
+        },
+        {
+          "correct": false,
+          "id": 3120,
+          "order": 4,
+          "value": "\\text{تتقارب إلى 0 (Converges to 0)}"
+        }
+      ],
+      "correctOptionId": 3118,
+      "qaPatchesVerified": [],
+      "localization": {
+        "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+        "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334",
+        "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD",
+        "options": [
+          {
+            "optionId": 3117,
+            "order": 1,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتقارب مطلقاً (Absolutely convergent)}",
+            "proposedLatexCodeAr": "\\text{تتقارب مطلقاً}",
+            "proposedLatexCodeEn": "\\text{Absolutely convergent}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3118,
+            "order": 2,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{تتباعد (Diverges)}",
+            "proposedLatexCodeAr": "\\text{تتباعد}",
+            "proposedLatexCodeEn": "\\text{Diverges}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3119,
+            "order": 3,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتقارب إلى 1 (Converges to 1)}",
+            "proposedLatexCodeAr": "\\text{تتقارب إلى 1}",
+            "proposedLatexCodeEn": "\\text{Converges to 1}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3120,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتقارب إلى 0 (Converges to 0)}",
+            "proposedLatexCodeAr": "\\text{تتقارب إلى 0}",
+            "proposedLatexCodeEn": "\\text{Converges to 0}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields.",
+        "Localization contract and render hold; keep original option values until approved."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 783,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "4eaaf7fa9097865d3dfa797a9b77612f",
+        "solution": "6f725fe6431567576a861653344f0b3d",
+        "title": null,
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "ما تصنيف المتسلسلة ∑ من n=1 إلى ∞ لـ (−1)^(n+1)/n؟",
+        "QuestionTextEn": "Classify the series ∑ from n=1 to ∞ of (−1)^(n+1)/n.",
+        "originalTitles": null
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما تصنيف المتسلسلة $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$ من حيث التقارب؟",
+        "QuestionTextEn": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اختبر شروط التقارب للمتسلسلة المتناوبة.",
+              "En": "Check the alternating-series test."
+            },
+            {
+              "Ar": "افحص متسلسلة القيم المطلقة أيضاً.",
+              "En": "Also examine the series of absolute values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.",
+              "En": "The alternating-series test establishes convergence; absolute convergence requires a separate test."
+            },
+            "FormulaLatex": "b_n=\\frac1n\\searrow0",
+            "Steps": [
+              {
+                "Ar": "الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.",
+                "En": "The positive magnitudes decrease to zero, so the alternating series converges."
+              },
+              {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is the divergent harmonic series."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$",
+              "En": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$"
+            },
+            "Result": {
+              "Ar": "تقارب شرطي.",
+              "En": "Conditional convergence."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.",
+              "En": "Each dyadic harmonic block contributes at least one half, so absolute convergence fails."
+            },
+            "CommonError": {
+              "Ar": "التناوب لا يعني بالضرورة التقارب المطلق.",
+              "En": "Alternation does not imply absolute convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "شروط اختبار المتسلسلة المتناوبة متحققة.",
+                "En": "The alternating-series test applies."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is divergent harmonic."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "للمتسلسلة عدد لا نهائي من الحدود؛ كون كل حد منتهياً لا يصنف التقارب.",
+                "En": "There are infinitely many terms; finite individual terms do not classify convergence."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.\n\n$b_n=\\frac1n\\searrow0$\n\n1. الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.\n\n2. متسلسلة القيم المطلقة توافقية متباعدة.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nتقارب شرطي.\n\nمجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.\n\nالتناوب لا يعني بالضرورة التقارب المطلق.",
+        "DetailedSolutionEn": "The alternating-series test establishes convergence; absolute convergence requires a separate test.\n\n$b_n=\\frac1n\\searrow0$\n\n1. The positive magnitudes decrease to zero, so the alternating series converges.\n\n2. The absolute-value series is the divergent harmonic series.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nConditional convergence.\n\nEach dyadic harmonic block contributes at least one half, so absolute convergence fails.\n\nAlternation does not imply absolute convergence."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3121,
+          "order": 1,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3122,
+          "order": 2,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3123,
+          "order": 3,
+          "value": "\\text{تتقارب شرطياً (Conditionally convergent)}"
+        },
+        {
+          "correct": false,
+          "id": 3124,
+          "order": 4,
+          "value": "\\text{حدودها منتهية (Finite terms)}"
+        }
+      ],
+      "correctOptionId": 3123,
+      "qaPatchesVerified": [],
+      "localization": {
+        "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+        "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334",
+        "reviewStatus": "SEMANTIC_REVIEW_HOLD",
+        "options": [
+          {
+            "optionId": 3121,
+            "order": 1,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتباعد (Diverges)}",
+            "proposedLatexCodeAr": "\\text{تتباعد}",
+            "proposedLatexCodeEn": "\\text{Diverges}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3122,
+            "order": 2,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتقارب مطلقاً (Absolutely convergent)}",
+            "proposedLatexCodeAr": "\\text{تتقارب مطلقاً}",
+            "proposedLatexCodeEn": "\\text{Absolutely convergent}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3123,
+            "order": 3,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{تتقارب شرطياً (Conditionally convergent)}",
+            "proposedLatexCodeAr": "\\text{تتقارب شرطياً}",
+            "proposedLatexCodeEn": "\\text{Conditionally convergent}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3124,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{حدودها منتهية (Finite terms)}",
+            "proposedLatexCodeAr": "\\text{عدد حدودها منتهٍ}",
+            "proposedLatexCodeEn": "\\text{Has finitely many terms}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Ambiguous distractor option 3124; review replacement wording and matching reason before import.",
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields.",
+        "Localization contract and render hold; keep original option values until approved.",
+        "Ambiguous fourth distractor remains held; do not silently replace it."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 789,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "b34be4e7f30b0e76c5955b892cef61fd",
+        "solution": "ecffc3d081a6ba5890c66dbce809956c",
+        "title": null,
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "لإثبات: إذا كان n² زوجياً فإن n زوجي، ما العبارة التي تكفي لإثباتها بالمقابل المنطقي؟",
+        "QuestionTextEn": "To prove 'if n² is even, then n is even', which contrapositive statement can be proved instead?",
+        "originalTitles": null
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+        "QuestionTextEn": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حدّد المقدمة والنتيجة.",
+              "En": "Identify the antecedent and consequent."
+            },
+            {
+              "Ar": "بدّل موضعيهما وانفِ كليهما.",
+              "En": "Reverse and negate both."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المقابل المنطقي مكافئ للاستلزام الأصلي.",
+              "En": "The contrapositive is logically equivalent to the original implication."
+            },
+            "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+            "Steps": [
+              {
+                "Ar": "نفي زوجية العدد الصحيح هو فرديته.",
+                "En": "An integer is not even exactly when it is odd."
+              },
+              {
+                "Ar": "نبدأ بفردية العدد ونثبت فردية مربعه.",
+                "En": "Start with oddness of the integer and prove oddness of its square."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$",
+              "En": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$"
+            },
+            "Result": {
+              "Ar": "إذا كان العدد فردياً فمربعه فردي.",
+              "En": "If the integer is odd, its square is odd."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "إذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.",
+              "En": "If $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd."
+            },
+            "CommonError": {
+              "Ar": "لا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+              "En": "Do not confuse contraposition with the converse or negating only the antecedent."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي زوجي لا فردي.",
+                "En": "An even integer has an even square."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه العبارة تعكس نتيجة الاستلزام الأصلي دون نفي المقدمة.",
+                "En": "This reverses the original conclusion without negating the premise."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي لا يكون فردياً، وهذه ليست صيغة المقابل.",
+                "En": "An even integer cannot have an odd square, and this is not the contrapositive."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المقابل المنطقي مكافئ للاستلزام الأصلي.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. نفي زوجية العدد الصحيح هو فرديته.\n\n2. نبدأ بفردية العدد ونثبت فردية مربعه.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nإذا كان العدد فردياً فمربعه فردي.\n\nإذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.\n\nلا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+        "DetailedSolutionEn": "The contrapositive is logically equivalent to the original implication.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. An integer is not even exactly when it is odd.\n\n2. Start with oddness of the integer and prove oddness of its square.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nIf the integer is odd, its square is odd.\n\nIf $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd.\n\nDo not confuse contraposition with the converse or negating only the antecedent."
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3145,
+          "order": 1,
+          "value": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3146,
+          "order": 2,
+          "value": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3147,
+          "order": 3,
+          "value": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}"
+        },
+        {
+          "correct": false,
+          "id": 3148,
+          "order": 4,
+          "value": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}"
+        }
+      ],
+      "correctOptionId": 3145,
+      "qaPatchesVerified": [
+        "proposedChanges.EditorialDetailsJson.Solution.Verification.Ar",
+        "proposedChanges.DetailedSolutionAr",
+        "proposedChanges.EditorialDetailsJson.Solution.Verification.En",
+        "proposedChanges.DetailedSolutionEn"
+      ],
+      "localization": {
+        "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+        "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334",
+        "reviewStatus": "SEMANTIC_REVIEW_HOLD",
+        "options": [
+          {
+            "optionId": 3145,
+            "order": 1,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}",
+            "proposedLatexCodeAr": "\\text{إذا كان }n\\text{ فردياً فإن مربعه فردي}",
+            "proposedLatexCodeEn": "\\text{If }n\\text{ is odd, its square is odd}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3146,
+            "order": 2,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}",
+            "proposedLatexCodeAr": "\\text{إذا كان }n\\text{ زوجياً فإن مربعه فردي}",
+            "proposedLatexCodeEn": "\\text{If }n\\text{ is even, its square is odd}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3147,
+            "order": 3,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}",
+            "proposedLatexCodeAr": "\\text{إذا كان مربع }n\\text{ زوجياً فإن }n\\text{ فردي}",
+            "proposedLatexCodeEn": "\\text{If }n^2\\text{ is even, }n\\text{ is odd}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3148,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}",
+            "proposedLatexCodeAr": "\\text{إذا كان مربع }n\\text{ فردياً فإن }n\\text{ زوجي}",
+            "proposedLatexCodeEn": "\\text{If }n^2\\text{ is odd, }n\\text{ is even}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields.",
+        "Localization contract and render hold; keep original option values until approved."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 791,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "51902a03ccbd47378ca2d0c3003ae28a",
+        "solution": "d0bd0ebcd8375fe37a2125990abae76f",
+        "title": null,
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "في برهان أن √2 عدد غير نسبي نفترض √2=a/b حيث a وb عددان صحيحان متباينان أولياً. ما التناقض الذي يصل إليه البرهان؟",
+        "QuestionTextEn": "In the proof that sqrt(2) is irrational, suppose sqrt(2)=a/b with a,b integers in lowest terms. What contradiction follows?",
+        "originalTitles": null
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+        "QuestionTextEn": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "ربّع الطرفين ثم افحص زوجية البسط.",
+              "En": "Square both sides and examine the numerator's parity."
+            },
+            {
+              "Ar": "عوّض عن البسط بعد إثبات زوجيته.",
+              "En": "Substitute after proving the numerator is even."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "برهان بالتناقض باستعمال زوجية المربعات.",
+              "En": "Proof by contradiction using parity of squares."
+            },
+            "FormulaLatex": "a^2=2b^2",
+            "Steps": [
+              {
+                "Ar": "لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.",
+                "En": "The numerator's square is even, so $a=2k$."
+              },
+              {
+                "Ar": "بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.",
+                "En": "Substituting gives $b^2=2k^2$, hence the denominator is even too."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4k^2=2b^2\\Rightarrow b^2=2k^2$",
+              "En": "$4k^2=2b^2\\Rightarrow b^2=2k^2$"
+            },
+            "Result": {
+              "Ar": "كلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.",
+              "En": "Both are even, contradicting lowest terms."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$",
+              "En": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+              "En": "Do not omit the nonzero denominator or coprimality assumption."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المعادلة تفرض زوجية البسط، لا فرديته.",
+                "En": "The equation forces an even numerator, not an odd one."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه القيم لا تحقق المساواة مع جذر 2.",
+                "En": "These values do not equal the square root of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاستنتاج اللازم هو القاسم المشترك 2، لا تساوي البسط والمقام.",
+                "En": "The necessary contradiction is a common factor of 2, not equality."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "برهان بالتناقض باستعمال زوجية المربعات.\n\n$a^2=2b^2$\n\n1. لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.\n\n2. بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nكلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nلا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+        "DetailedSolutionEn": "Proof by contradiction using parity of squares.\n\n$a^2=2b^2$\n\n1. The numerator's square is even, so $a=2k$.\n\n2. Substituting gives $b^2=2k^2$, hence the denominator is even too.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nBoth are even, contradicting lowest terms.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nDo not omit the nonzero denominator or coprimality assumption."
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3153,
+          "order": 1,
+          "value": "\\text{a وb زوجيان (Both even)}"
+        },
+        {
+          "correct": false,
+          "id": 3154,
+          "order": 2,
+          "value": "\\text{a وb فرديان (Both odd)}"
+        },
+        {
+          "correct": false,
+          "id": 3155,
+          "order": 3,
+          "value": "\\text{a=0 وb=1}"
+        },
+        {
+          "correct": false,
+          "id": 3156,
+          "order": 4,
+          "value": "\\text{a وb متساويان (Equal)}"
+        }
+      ],
+      "correctOptionId": 3153,
+      "qaPatchesVerified": [],
+      "localization": {
+        "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+        "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334",
+        "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD",
+        "options": [
+          {
+            "optionId": 3153,
+            "order": 1,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{a وb زوجيان (Both even)}",
+            "proposedLatexCodeAr": "\\text{العددان زوجيان}",
+            "proposedLatexCodeEn": "\\text{Both are even}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3154,
+            "order": 2,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{a وb فرديان (Both odd)}",
+            "proposedLatexCodeAr": "\\text{العددان فرديان}",
+            "proposedLatexCodeEn": "\\text{Both are odd}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3155,
+            "order": 3,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{a=0 وb=1}",
+            "proposedLatexCodeAr": "\\text{ }a=0,\\ b=1",
+            "proposedLatexCodeEn": "a=0,\\ b=1",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3156,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{a وb متساويان (Equal)}",
+            "proposedLatexCodeAr": "\\text{العددان متساويان}",
+            "proposedLatexCodeEn": "\\text{The two integers are equal}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields.",
+        "Localization contract and render hold; keep original option values until approved."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 798,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "a28842a4b87d6faa404cdfe235dce1cf",
+        "solution": "1510e94794ff11532551ae106e5e1e4e",
+        "title": null,
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "ما قيمة مشتقة f(x)=x|x| عند x=0؟",
+        "QuestionTextEn": "What is f'(0) when f(x)=x|x|?",
+        "originalTitles": null
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+        "QuestionTextEn": "Find $f'(0)$ for $f(x)=x|x|$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "استخدم تعريف المشتقة عند الصفر.",
+              "En": "Use the derivative definition at zero."
+            },
+            {
+              "Ar": "اختصر العامل المشترك قبل أخذ النهاية.",
+              "En": "Cancel the common factor before taking the limit."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.",
+              "En": "Compute the difference quotient directly without assuming absolute value is differentiable."
+            },
+            "FormulaLatex": "f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h",
+            "Steps": [
+              {
+                "Ar": "قيمة الدالة عند الصفر تساوي صفراً.",
+                "En": "The function value at zero is zero."
+              },
+              {
+                "Ar": "عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.",
+                "En": "For $h\\ne0$, the difference quotient equals $|h|$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$",
+              "En": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.",
+              "En": "Both one-sided difference-quotient limits equal zero."
+            },
+            "CommonError": {
+              "Ar": "وجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+              "En": "An absolute-value symbol does not automatically prevent differentiability."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق غير سالب ويؤول إلى صفر.",
+                "En": "The quotient is nonnegative and tends to zero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق يساوي مقدار الخطوة، لا العدد 1.",
+                "En": "The quotient equals the step magnitude, not 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النهايتان الجانبيتان متساويتان ومنتهيتان.",
+                "En": "The one-sided limits agree and are finite."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. قيمة الدالة عند الصفر تساوي صفراً.\n\n2. عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nالنهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.\n\nوجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+        "DetailedSolutionEn": "Compute the difference quotient directly without assuming absolute value is differentiable.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. The function value at zero is zero.\n\n2. For $h\\ne0$, the difference quotient equals $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nBoth one-sided difference-quotient limits equal zero.\n\nAn absolute-value symbol does not automatically prevent differentiability."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3181,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": true,
+          "id": 3182,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 3183,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 3184,
+          "order": 4,
+          "value": "\\text{غير موجودة (Does not exist)}"
+        }
+      ],
+      "correctOptionId": 3182,
+      "qaPatchesVerified": [],
+      "localization": {
+        "path": "docs/bank-drafts/OPTION_LOCALIZATION_FULL_BANK_20261130.json",
+        "blob": "56ff0b4177dad36710d7b7bc14ee3664d7ad4334",
+        "reviewStatus": "LOCALIZED_DRAFT_RENDER_AND_CONTRACT_HOLD",
+        "options": [
+          {
+            "optionId": 3181,
+            "order": 1,
+            "isCorrect": false,
+            "originalLatexCode": "-1",
+            "proposedLatexCodeAr": "-1",
+            "proposedLatexCodeEn": "-1",
+            "needsLocalization": false
+          },
+          {
+            "optionId": 3182,
+            "order": 2,
+            "isCorrect": true,
+            "originalLatexCode": "0",
+            "proposedLatexCodeAr": "0",
+            "proposedLatexCodeEn": "0",
+            "needsLocalization": false
+          },
+          {
+            "optionId": 3183,
+            "order": 3,
+            "isCorrect": false,
+            "originalLatexCode": "1",
+            "proposedLatexCodeAr": "1",
+            "proposedLatexCodeEn": "1",
+            "needsLocalization": false
+          },
+          {
+            "optionId": 3184,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{غير موجودة (Does not exist)}",
+            "proposedLatexCodeAr": "\\text{غير موجودة}",
+            "proposedLatexCodeEn": "\\text{Does not exist}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields.",
+        "Localization contract and render hold; keep original option values until approved."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1576,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "b20fa7865b9599a9af24083a07712d59",
+        "solution": "e1792609910afc5e8209901e2ed935f7",
+        "title": "b20fa7865b9599a9af24083a07712d59",
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "QuestionTextEn": "For Q(t)=200×(0.7)^t, what percent is lost each period?",
+        "originalTitles": {
+          "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+          "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $Q(t)=200(0.7)^t$، فما نسبة النقص في كل فترة زمنية واحدة؟",
+        "QuestionTextEn": "For $Q(t)=200(0.7)^t$, what is the percentage decrease per unit time period?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "عامل التناقص يحدد الجزء المتبقي.",
+              "En": "The decay factor gives the retained fraction."
+            },
+            {
+              "Ar": "اطرح الجزء المتبقي من الواحد.",
+              "En": "Subtract the retained fraction from one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل التناقص هو واحد ناقص معدل النقص النسبي.",
+              "En": "The decay factor is one minus the fractional decay rate."
+            },
+            "FormulaLatex": "Q(t)=Q_0(1-r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل التناقص هو 0.7، أي يبقى 70% كل فترة.",
+                "En": "The factor is 0.7, so 70% remains each period."
+              },
+              {
+                "Ar": "نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.",
+                "En": "Subtract 0.7 from 1 and convert to a percentage."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1-0.7=0.3$",
+              "En": "$r=1-0.7=0.3$"
+            },
+            "Result": {
+              "Ar": "$30\\%$",
+              "En": "$30\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$",
+              "En": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط النسبة المتبقية بنسبة النقص.",
+              "En": "Do not confuse retention with loss."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه النسبة المتبقية، وليست المفقودة.",
+                "En": "This is the retained percentage, not the loss."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "20% تعني عامل تناقص 0.8.",
+                "En": "A 20% decrease gives factor 0.8."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "7% تعني عامل تناقص 0.93.",
+                "En": "A 7% decrease gives factor 0.93."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل التناقص هو واحد ناقص معدل النقص النسبي.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. عامل التناقص هو 0.7، أي يبقى 70% كل فترة.\n\n2. نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nلا تخلط النسبة المتبقية بنسبة النقص.",
+        "DetailedSolutionEn": "The decay factor is one minus the fractional decay rate.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. The factor is 0.7, so 70% remains each period.\n\n2. Subtract 0.7 from 1 and convert to a percentage.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nDo not confuse retention with loss.",
+        "TitleAr": "استنتاج معدل التناقص الأسّي",
+        "TitleEn": "Infer the exponential decay rate"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6293,
+          "order": 1,
+          "value": "70%"
+        },
+        {
+          "correct": false,
+          "id": 6294,
+          "order": 2,
+          "value": "20%"
+        },
+        {
+          "correct": false,
+          "id": 6295,
+          "order": 3,
+          "value": "7%"
+        },
+        {
+          "correct": true,
+          "id": 6296,
+          "order": 4,
+          "value": "30%"
+        }
+      ],
+      "correctOptionId": 6296,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1577,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "20226ee1d3b837642b994d6ad860dce6",
+        "solution": "0df7bfdadccdf42112033a228996ac3e",
+        "title": "20226ee1d3b837642b994d6ad860dce6",
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "QuestionTextEn": "What is the growth rate per period for N(t)=450×(1.03)^t?",
+        "originalTitles": {
+          "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+          "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما نسبة النمو لكل فترة زمنية واحدة في النموذج $N(t)=450(1.03)^t$؟",
+        "QuestionTextEn": "What is the growth rate per unit time period in $N(t)=450(1.03)^t$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد عامل النمو الأسّي.",
+              "En": "Identify the exponential growth factor."
+            },
+            {
+              "Ar": "اطرح 1 من هذا العامل.",
+              "En": "Subtract 1 from this factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.",
+              "En": "The growth factor equals one plus the fractional growth rate."
+            },
+            "FormulaLatex": "N(t)=N_0(1+r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل النمو هو 1.03.",
+                "En": "The growth factor is 1.03."
+              },
+              {
+                "Ar": "معدل النمو هو الفرق بين العامل والواحد.",
+                "En": "The growth rate is the factor minus one."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1.03-1=0.03$",
+              "En": "$r=1.03-1=0.03$"
+            },
+            "Result": {
+              "Ar": "$3\\%$",
+              "En": "$3\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$",
+              "En": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر عامل النمو نفسه نسبة الزيادة.",
+              "En": "Do not treat the growth factor itself as the percentage increase."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.3% تعطي العامل 1.003.",
+                "En": "0.3% gives factor 1.003."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "30% تعطي العامل 1.3.",
+                "En": "30% gives factor 1.3."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "103% تمثل الكمية الجديدة بالنسبة للقديمة، لا الزيادة.",
+                "En": "103% is the new amount relative to the old, not the increase."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.\n\n$N(t)=N_0(1+r)^t$\n\n1. عامل النمو هو 1.03.\n\n2. معدل النمو هو الفرق بين العامل والواحد.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nلا تعتبر عامل النمو نفسه نسبة الزيادة.",
+        "DetailedSolutionEn": "The growth factor equals one plus the fractional growth rate.\n\n$N(t)=N_0(1+r)^t$\n\n1. The growth factor is 1.03.\n\n2. The growth rate is the factor minus one.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nDo not treat the growth factor itself as the percentage increase.",
+        "TitleAr": "استنتاج معدل النمو الأسّي",
+        "TitleEn": "Infer the exponential growth rate"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6297,
+          "order": 1,
+          "value": "0.3%"
+        },
+        {
+          "correct": false,
+          "id": 6298,
+          "order": 2,
+          "value": "30%"
+        },
+        {
+          "correct": true,
+          "id": 6299,
+          "order": 3,
+          "value": "3%"
+        },
+        {
+          "correct": false,
+          "id": 6300,
+          "order": 4,
+          "value": "103%"
+        }
+      ],
+      "correctOptionId": 6299,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1578,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "2e3eae8b38eea38dc90015545b6733d7",
+        "solution": "ec4399c574185c9e2f59fb3a51a6550a",
+        "title": "2e3eae8b38eea38dc90015545b6733d7",
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "QuestionTextEn": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?",
+        "originalTitles": {
+          "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+          "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما صيغة الحد العام للمتتالية الهندسية $2,6,18,54,\\ldots$، إذا بدأ الترقيم من $n=1$؟",
+        "QuestionTextEn": "Which nth-term formula describes the geometric sequence $2,6,18,54,\\ldots$, indexed from $n=1$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اقسم كل حد على الحد السابق.",
+              "En": "Divide each term by the previous term."
+            },
+            {
+              "Ar": "استخدم الحد الأول والنسبة المشتركة.",
+              "En": "Use the first term and common ratio."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.",
+              "En": "A geometric sequence multiplies each term by a constant common ratio."
+            },
+            "FormulaLatex": "a_n=a_1r^{n-1}",
+            "Steps": [
+              {
+                "Ar": "الحد الأول 2 والنسبة المشتركة $6/2=3$.",
+                "En": "The first term is 2 and the common ratio is $6/2=3$."
+              },
+              {
+                "Ar": "نعوّض في صيغة الحد العام.",
+                "En": "Substitute into the nth-term formula."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Result": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$",
+              "En": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$"
+            },
+            "CommonError": {
+              "Ar": "عند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+              "En": "When indexing starts at 1, use exponent $n-1$, not $n$."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه صيغة حسابية تعطي الحد الثاني 5.",
+                "En": "This arithmetic formula gives second term 5."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الأول 3 بدلاً من 2.",
+                "En": "This gives first term 3 instead of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الثاني 4 بدلاً من 6.",
+                "En": "This gives second term 4 instead of 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.\n\n$a_n=a_1r^{n-1}$\n\n1. الحد الأول 2 والنسبة المشتركة $6/2=3$.\n\n2. نعوّض في صيغة الحد العام.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nعند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+        "DetailedSolutionEn": "A geometric sequence multiplies each term by a constant common ratio.\n\n$a_n=a_1r^{n-1}$\n\n1. The first term is 2 and the common ratio is $6/2=3$.\n\n2. Substitute into the nth-term formula.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nWhen indexing starts at 1, use exponent $n-1$, not $n$.",
+        "TitleAr": "الحد العام لمتتالية هندسية",
+        "TitleEn": "Find the nth term of a geometric sequence"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6301,
+          "order": 1,
+          "value": "a_n=2+3(n-1)"
+        },
+        {
+          "correct": true,
+          "id": 6302,
+          "order": 2,
+          "value": "a_n=2\\cdot3^{n-1}"
+        },
+        {
+          "correct": false,
+          "id": 6303,
+          "order": 3,
+          "value": "a_n=3n"
+        },
+        {
+          "correct": false,
+          "id": 6304,
+          "order": 4,
+          "value": "a_n=2\\cdot2^{n-1}"
+        }
+      ],
+      "correctOptionId": 6302,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1580,
+      "decision": "SELECT_EXACT_LEGACY_REPAIR_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH02_20261201.json",
+        "blob": "bafb9511ffdbdd9997112a14ee0c5487ab6925f3"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        },
+        {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "2bb782d8d7ee7bbf606b70292754123d",
+        "solution": "a650df5a26ee286af875d9d6b6910d95",
+        "title": "2bb782d8d7ee7bbf606b70292754123d",
+        "legacyContentDigest": "f7f653588feb2ec10ac77dbbacc7f0ad",
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "EXACT",
+        "fields": {
+          "QuestionTextAr": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+          "QuestionTextEn": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?",
+          "EditorialDetailsJson": null,
+          "DetailedSolutionAr": "القانون المستخدم: الخطأ المعياري لمتوسط العينة مع انحراف معياري للمجتمع معلوم هو SE = σ/√n. لدينا σ = 15 وحجم العينة n = 25؛ نحسب √25 = 5، ثم SE = 15 ÷ 5 = 3. هذا خطأ معياري للمتوسط، وليس الانحراف المعياري للأفراد.",
+          "DetailedSolutionEn": "Rule used: When population standard deviation σ is known, the standard error of the sample mean is SE = σ/√n. Here σ = 15 and n = 25, so √n = 5 and SE = 15/5 = 3. This is the mean's sampling standard error, not the individuals' standard deviation.",
+          "TitleAr": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+          "TitleEn": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "لعينة من $n=25$ مشاهدة مستقلة ومتطابقة التوزيع، والانحراف المعياري للمجتمع $\\sigma=15$، ما الخطأ المعياري لمتوسط العينة؟",
+        "QuestionTextEn": "For a sample of $n=25$ independent identically distributed observations from a population with $\\sigma=15$, what is the standard error of the sample mean?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "الخطأ المعياري للمتوسط يختلف عن الانحراف المعياري للأفراد.",
+              "En": "The mean's standard error differs from individual standard deviation."
+            },
+            {
+              "Ar": "اقسم على الجذر التربيعي لحجم العينة.",
+              "En": "Divide by the square root of the sample size."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.",
+              "En": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size."
+            },
+            "FormulaLatex": "\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "نحسب $\\sqrt{25}=5$.",
+                "En": "Compute $\\sqrt{25}=5$."
+              },
+              {
+                "Ar": "نقسم 15 على 5.",
+                "En": "Divide 15 by 5."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{15}{\\sqrt{25}}=3$",
+              "En": "$\\frac{15}{\\sqrt{25}}=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$",
+              "En": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$"
+            },
+            "CommonError": {
+              "Ar": "لا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+              "En": "Do not divide the standard deviation directly by the sample size."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا جذر حجم العينة فقط.",
+                "En": "This is only the square root of the sample size."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج القسمة على 25 بدلاً من جذرها.",
+                "En": "This divides by 25 rather than its square root."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. نحسب $\\sqrt{25}=5$.\n\n2. نقسم 15 على 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nلا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+        "DetailedSolutionEn": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. Compute $\\sqrt{25}=5$.\n\n2. Divide 15 by 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nDo not divide the standard deviation directly by the sample size.",
+        "TitleAr": "حساب الخطأ المعياري لمتوسط العينة",
+        "TitleEn": "Calculate the standard error of a sample mean"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6309,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6310,
+          "order": 2,
+          "value": "0.6"
+        },
+        {
+          "correct": true,
+          "id": 6311,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 6311,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1582,
+      "decision": "SELECT_EXACT_LEGACY_REPAIR_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH02_20261201.json",
+        "blob": "bafb9511ffdbdd9997112a14ee0c5487ab6925f3"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        },
+        {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "81ff52f117121594af9a103e493e5108",
+        "solution": "f836f619728453e7b6521c4a3bff025e",
+        "title": "91764dad5ff0332b41c210c6ebb0885e",
+        "legacyContentDigest": "07a840fde448c6af59192821f2072c20",
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "EXACT",
+        "fields": {
+          "QuestionTextAr": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+          "QuestionTextEn": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval.",
+          "EditorialDetailsJson": null,
+          "DetailedSolutionAr": "القانون المستخدم: فترة الثقة الطبيعية لمتوسط مجتمع مع σ معلومة هي متوسط العينة ± z × σ/√n. لدينا المتوسط 100 وσ = 10 وn = 100 وz = 1.96. الخطأ المعياري 10/√100 = 1، والهامش 1.96 × 1 = 1.96. إذن الحدود 100 − 1.96 = 98.04 و100 + 1.96 = 101.96.",
+          "DetailedSolutionEn": "Rule used: A normal confidence interval for a mean with known σ is sample mean ± z × σ/√n. With mean 100, σ = 10, n = 100 and z = 1.96, standard error is 10/10 = 1 and margin is 1.96. The endpoints are 100 − 1.96 = 98.04 and 100 + 1.96 = 101.96.",
+          "TitleAr": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الث",
+          "TitleEn": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the "
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "متوسط عينة من $100$ مشاهدة مستقلة ومتطابقة التوزيع يساوي $100$، والانحراف المعياري المعلوم للمجتمع $10$. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة الثنائية عند مستوى $95\\%$ لمتوسط المجتمع باستخدام $z=1.96$؟",
+        "QuestionTextEn": "An independent identically distributed sample of $100$ observations has mean $100$, with known population standard deviation $10$. Assuming the normal approximation to the sampling distribution is valid, find the two-sided $95\\%$ confidence interval for the population mean using $z=1.96$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري للمتوسط أولاً.",
+              "En": "Compute the standard error first."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة ثم أضف الهامش واطرحه من المتوسط.",
+              "En": "Multiply by the critical value and add/subtract the margin from the mean."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.",
+              "En": "A normal confidence interval with known population standard deviation is centered at the sample mean."
+            },
+            "FormulaLatex": "\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "الخطأ المعياري $10/\\sqrt{100}=1$.",
+                "En": "The standard error is $10/\\sqrt{100}=1$."
+              },
+              {
+                "Ar": "هامش الخطأ $1.96\\times1=1.96$.",
+                "En": "The margin is $1.96\\times1=1.96$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$100\\pm1.96$",
+              "En": "$100\\pm1.96$"
+            },
+            "Result": {
+              "Ar": "$[98.04,101.96]$",
+              "En": "$[98.04,101.96]$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$",
+              "En": "$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+              "En": "Do not use the individual standard deviation instead of the mean's standard error."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 10 وليس 1.96.",
+                "En": "This interval has margin 10, not 1.96."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 0.96، وليس 1.96.",
+                "En": "This interval has margin 0.96, not 1.96."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 4، وليس 1.96.",
+                "En": "This interval has margin 4, not 1.96."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. الخطأ المعياري $10/\\sqrt{100}=1$.\n\n2. هامش الخطأ $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$\n\nلا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+        "DetailedSolutionEn": "A normal confidence interval with known population standard deviation is centered at the sample mean.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. The standard error is $10/\\sqrt{100}=1$.\n\n2. The margin is $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$\n\nDo not use the individual standard deviation instead of the mean's standard error.",
+        "TitleAr": "حساب فترة ثقة لمتوسط المجتمع",
+        "TitleEn": "Calculate a confidence interval for a population mean"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6317,
+          "order": 1,
+          "value": "[90,110]"
+        },
+        {
+          "correct": true,
+          "id": 6318,
+          "order": 2,
+          "value": "[98.04,101.96]"
+        },
+        {
+          "correct": false,
+          "id": 6319,
+          "order": 3,
+          "value": "[99.04,100.96]"
+        },
+        {
+          "correct": false,
+          "id": 6320,
+          "order": 4,
+          "value": "[96,104]"
+        }
+      ],
+      "correctOptionId": 6318,
+      "qaPatchesVerified": [
+        "proposedChanges.QuestionTextAr"
+      ],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1583,
+      "decision": "SELECT_EXACT_LEGACY_REPAIR_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH02_20261201.json",
+        "blob": "bafb9511ffdbdd9997112a14ee0c5487ab6925f3"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        },
+        {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "b2a39f59bc74f1325be7ccdb858c75e1",
+        "solution": "9cd2936860f440884926f9ce726c52bf",
+        "title": "b2a39f59bc74f1325be7ccdb858c75e1",
+        "legacyContentDigest": "4c561643f0659890be06f77633d2dc5b",
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "EXACT",
+        "fields": {
+          "QuestionTextAr": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+          "QuestionTextEn": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?",
+          "EditorialDetailsJson": null,
+          "DetailedSolutionAr": "القانون المستخدم: هامش الخطأ لفترة الثقة الطبيعية = قيمة z الحرجة × σ/√n. نعوّض z = 1.96 والانحراف المعياري σ = 8 وحجم العينة n = 64؛ الجذر √64 = 8. لذا الهامش = 1.96 × 8/8 = 1.96. هذا نصف عرض فترة الثقة وليس عرضها الكامل.",
+          "DetailedSolutionEn": "Rule used: The normal confidence-interval margin of error is E = z × σ/√n. Substituting z = 1.96, σ = 8 and n = 64 gives √n = 8 and E = 1.96 × 8/8 = 1.96. The margin is half the full confidence-interval width.",
+          "TitleAr": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+          "TitleEn": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "لفترة ثقة طبيعية ثنائية الطرف لمتوسط المجتمع، مبنية على عينة مستقلة متطابقة التوزيع، إذا كان الانحراف المعياري المعلوم للمجتمع $\\sigma=8$ وحجم العينة $n=64$ والقيمة الحرجة $z=1.96$، فما هامش الخطأ؟",
+        "QuestionTextEn": "For a two-sided normal confidence interval for a population mean based on independent identically distributed observations, with known population standard deviation $\\sigma=8$, sample size $n=64$, and critical value $z=1.96$, find the margin of error.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري من الانحراف المعياري وحجم العينة.",
+              "En": "Calculate the standard error from the standard deviation and sample size."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة.",
+              "En": "Multiply it by the critical value."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.",
+              "En": "The margin of error is half the normal confidence-interval width."
+            },
+            "FormulaLatex": "E=z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "$\\sqrt{64}=8$، والخطأ المعياري يساوي 1.",
+                "En": "$\\sqrt{64}=8$, so the standard error is 1."
+              },
+              {
+                "Ar": "نضرب 1 في 1.96.",
+                "En": "Multiply 1 by 1.96."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$E=1.96\\frac8{\\sqrt{64}}=1.96$",
+              "En": "$E=1.96\\frac8{\\sqrt{64}}=1.96$"
+            },
+            "Result": {
+              "Ar": "$1.96$",
+              "En": "$1.96$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2E=3.92$",
+              "En": "$2E=3.92$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+              "En": "Do not confuse the margin with the full width or half the margin."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف الهامش الصحيح.",
+                "En": "This is half the correct margin."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب القيمة الحرجة بالانحراف دون القسمة على جذر حجم العينة.",
+                "En": "This multiplies the critical value by the standard deviation without dividing by the square root of n."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$، والخطأ المعياري يساوي 1.\n\n2. نضرب 1 في 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nلا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+        "DetailedSolutionEn": "The margin of error is half the normal confidence-interval width.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$, so the standard error is 1.\n\n2. Multiply 1 by 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nDo not confuse the margin with the full width or half the margin.",
+        "TitleAr": "حساب هامش الخطأ لفترة الثقة",
+        "TitleEn": "Calculate a confidence interval's margin of error"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6321,
+          "order": 1,
+          "value": "0.98"
+        },
+        {
+          "correct": true,
+          "id": 6322,
+          "order": 2,
+          "value": "1.96"
+        },
+        {
+          "correct": false,
+          "id": 6323,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6324,
+          "order": 4,
+          "value": "15.68"
+        }
+      ],
+      "correctOptionId": 6322,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 1703,
+      "decision": "SELECT_LATEST_QA_CONSOLIDATED_CONTENT_AS_CANONICAL",
+      "selectedSource": {
+        "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+        "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+      },
+      "supersededContentSources": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH09_20261130.json",
+          "blob": "14100f4f84327e2b2efb49f1e3a008ffd5fae2e7"
+        },
+        {
+          "path": "docs/bank-drafts/CONTENT_OVERLAP_CONSOLIDATION_20261130.json",
+          "blob": "3b1247be59aceca529ef9141dec81aaf8bbc1dff"
+        }
+      ],
+      "sourceGuards": {
+        "stem": "c18585de9c9063db095053ef5a138d04",
+        "solution": "431f80a9cdf495984c0812016cf9727b",
+        "title": "c18585de9c9063db095053ef5a138d04",
+        "legacyContentDigest": null,
+        "officialFingerprint": null
+      },
+      "before": {
+        "mode": "PARTIAL_WITH_SAVED_GUARDS",
+        "QuestionTextAr": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "QuestionTextEn": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?",
+        "originalTitles": {
+          "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+          "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+        }
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2y^2$، فما متجه التدرج $\\nabla f$ عند النقطة $(1,-1)$؟",
+        "QuestionTextEn": "If $f(x,y)=x^2+2y^2$, find $\\nabla f$ at $(1,-1)$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اشتق بالنسبة إلى x مع تثبيت y.",
+              "En": "Differentiate with respect to x holding y fixed."
+            },
+            {
+              "Ar": "اشتق بالنسبة إلى y ثم عوّض في المركبتين.",
+              "En": "Differentiate with respect to y and evaluate both components."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "التدرج متجه مركبتاه المشتقتان الجزئيتان.",
+              "En": "The gradient vector consists of the two partial derivatives."
+            },
+            "FormulaLatex": "\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)",
+            "Steps": [
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى x هي $2x$.",
+                "En": "The x-partial is $2x$."
+              },
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى y هي $4y$.",
+                "En": "The y-partial is $4y$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$",
+              "En": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$"
+            },
+            "Result": {
+              "Ar": "$(2,-4)$",
+              "En": "$(2,-4)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$",
+              "En": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+              "En": "Do not omit the sign of y or the coefficient in the second partial."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أهمل الإشارة السالبة للإحداثي y.",
+                "En": "This omits the negative sign of y."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارتَي مركبتي التدرج.",
+                "En": "This reverses both gradient-component signs."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه نصف المركبتين الصحيحتين.",
+                "En": "These are half the correct components."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "التدرج متجه مركبتاه المشتقتان الجزئيتان.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. المشتقة الجزئية بالنسبة إلى x هي $2x$.\n\n2. المشتقة الجزئية بالنسبة إلى y هي $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nلا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+        "DetailedSolutionEn": "The gradient vector consists of the two partial derivatives.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. The x-partial is $2x$.\n\n2. The y-partial is $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nDo not omit the sign of y or the coefficient in the second partial.",
+        "TitleAr": "حساب متجه التدرج عند نقطة",
+        "TitleEn": "Evaluate the gradient at a point"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6801,
+          "order": 1,
+          "value": "(2,-4)"
+        },
+        {
+          "correct": false,
+          "id": 6802,
+          "order": 2,
+          "value": "(2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6803,
+          "order": 3,
+          "value": "(-2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6804,
+          "order": 4,
+          "value": "(1,-2)"
+        }
+      ],
+      "correctOptionId": 6801,
+      "qaPatchesVerified": [],
+      "localization": null,
+      "holds": [
+        "Official importer fingerprint and actual rendering not verified.",
+        "Official production fingerprint and owner/reviewer approval required; offline only.",
+        "Render and import contract verification required for selected fields."
+      ],
+      "executionAllowed": false
+    }
+  ],
+  "notes": [
+    "No new mathematical review claimed; latest already-reviewed content selected once. 3 exact legacy repairs supersede older merged rows; 9 guarded QA consolidated rows retain partial before values.",
+    "Other 27 IDs in historical 39-row consolidation and all other source families remain to be integrated into canonical ledger; no content application or option localization."
+  ]
+}
