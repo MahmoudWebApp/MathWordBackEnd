@@ -1,0 +1,2656 @@
+{
+  "status": "OFFLINE_CONDITIONAL_REPAIR_MATERIALIZATION_V3_NOT_AUTHORIZED",
+  "sourceHead": "c23dbe0a7866c9c0cb3aaad287870208f845cdd7",
+  "previous": {
+    "path": "docs/bank-drafts/IMPORT_REPAIR_21_CONDITIONAL_MATERIALIZATION_V2_OFFLINE_20261201.json",
+    "blob": "76985b4cbf494e9e2831813d68e1b0d138d8ddb4"
+  },
+  "summary": {
+    "conditionalRecords": 21,
+    "fullyMaterializedContent": 3,
+    "partialExact": 11,
+    "withoutCompleteVerifiedFields": 7,
+    "allLegacyContentPrepared": 27,
+    "remainingConditional": 18,
+    "newExactBilingualStemFields": 2,
+    "newCompleteRepairIds": [
+      2263
+    ],
+    "optionArithmeticEquivalenceTestsPassed": 8,
+    "optionRendererTestsRun": 0,
+    "historicalFragmentsLocated": 5,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "checks": [
+    "2263: exact old Arabic/English stems from independent saved editorial source; exact new stems from original V101 review; both match locked option identity; no pending content operations.",
+    "2273 and 2294: parse only the three allowed expression forms, compare exact reduced rational values, preserve four distinct values, IDs/order and single true key.",
+    "Five historical fragments found but not considered whole-field proof. No source fingerprint treated as official.",
+    "All other prior holds retained; no partial application."
+  ],
+  "rows": [
+    {
+      "problemId": 2654,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH03_OFFLINE_20261201.json",
+        "blob": "b45871d378a38b8f3177763d8c62e1db523eda74"
+      },
+      "expectedContentDigest": "8b6bf409668f1dc0cff7c2138bcfeb1b",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10605,
+          "order": 1,
+          "value": "3x=0"
+        },
+        {
+          "correct": true,
+          "id": 10606,
+          "order": 2,
+          "value": "2(x+3)=2x+5"
+        },
+        {
+          "correct": false,
+          "id": 10607,
+          "order": 3,
+          "value": "2x+6=10"
+        },
+        {
+          "correct": false,
+          "id": 10608,
+          "order": 4,
+          "value": "2(x+3)=2x+6"
+        }
+      ],
+      "correctOptionId": 10606,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "V107 stores proposed before/after fragments, not complete original flat/structured source. Verify exact final line and full CommonError separately; do not replace arbitrary matches."
+      ],
+      "status": "EXPLICIT_OPERATIONS_AWAIT_FULL_SNAPSHOT",
+      "pendingOperations": [
+        {
+          "field": "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+          "before": "حلها x=2.",
+          "after": "من الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "field": "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En",
+          "before": "Its solution is x=2.",
+          "after": "Do not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        }
+      ],
+      "mathCheck": "Selected equation simplifies to 6=5; other options yield 0, 2, or all reals. No option/key edits."
+    },
+    {
+      "problemId": 2571,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH03_OFFLINE_20261201.json",
+        "blob": "b45871d378a38b8f3177763d8c62e1db523eda74"
+      },
+      "expectedContentDigest": "8704b0e490252aed6343330cf325f84c",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 10273,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 10274,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10275,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 10276,
+          "order": 4,
+          "value": "-9"
+        }
+      ],
+      "correctOptionId": 10273,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "V107 stores proposed before/after fragments, not complete original flat/structured source. Verify exact final line and full CommonError separately; do not replace arbitrary matches."
+      ],
+      "status": "EXPLICIT_OPERATIONS_AWAIT_FULL_SNAPSHOT",
+      "pendingOperations": [
+        {
+          "field": "QuestionTextAr",
+          "before": "طُرح عدد x من 17 ثم ضُرب الفرق في 3 فكان الناتج 24. ما x؟",
+          "after": "طُرح عدد $x$ من $17$ ثم ضُرب الفرق في $3$ فكان الناتج $24$. ما قيمة $x$؟"
+        },
+        {
+          "field": "QuestionTextEn",
+          "before": "A number x is subtracted from 17, then the difference is multiplied by 3 to give 24. Find x.",
+          "after": "A number $x$ is subtracted from $17$, then the difference is multiplied by $3$ to give $24$. Find $x$."
+        },
+        {
+          "field": "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+          "before": "هذا الفرق قبل الضرب.",
+          "after": "لا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "field": "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En",
+          "before": "The difference before multiplication.",
+          "after": "Do not confuse the difference $8$ with the subtracted number $x=9$."
+        }
+      ],
+      "mathCheck": "3(17-9)=24; options 8,25,-9 give 27,-24,78 respectively."
+    },
+    {
+      "problemId": 2058,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "fe260e115c6c8d2c5aeee2d92ecfece4",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 8221,
+          "order": 1,
+          "value": "2{:}00"
+        },
+        {
+          "correct": true,
+          "id": 8222,
+          "order": 2,
+          "value": "2{:}30"
+        },
+        {
+          "correct": false,
+          "id": 8223,
+          "order": 3,
+          "value": "3{:}00"
+        },
+        {
+          "correct": false,
+          "id": 8224,
+          "order": 4,
+          "value": "6{:}02"
+        }
+      ],
+      "correctOptionId": 8222,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.\n\n$30=60/2$\n\n1. عقرب الدقائق عند 6 يعني 30 دقيقة.\n\n2. عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.\n\n$2{:}30$\n\n$2{:}30$ وقت\n\nبعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.\n\nلا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+          "after": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.\n\n$30=\\frac{60}{2}$\n\n1. عقرب الدقائق عند 6 يعني 30 دقيقة.\n\n2. عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.\n\n$2{:}30$\n\nالوقت هو $2{:}30$.\n\nبعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.\n\nلا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "A minute hand at 6 means half an hour past the hour already passed by the hour hand.\n\n$30=60/2$\n\n1. The minute hand at 6 means 30 minutes.\n\n2. The hour hand between 2 and 3 means two o'clock has passed.\n\n$2{:}30$\n\n$2{:}30$ Time\n\nAnother half hour brings 3:00 and the minute hand to 12.\n\nDo not swap the roles of the hour and minute hands.",
+          "after": "A minute hand at 6 means half an hour past the hour already passed by the hour hand.\n\n$30=\\frac{60}{2}$\n\n1. The minute hand at 6 means 30 minutes.\n\n2. The hour hand between 2 and 3 means two o'clock has passed.\n\n$2{:}30$\n\nThe time is $2{:}30$.\n\nAnother half hour brings 3:00 and the minute hand to 12.\n\nDo not swap the roles of the hour and minute hands."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution"
+          ],
+          "before": {
+            "Idea": {
+              "Ar": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.",
+              "En": "A minute hand at 6 means half an hour past the hour already passed by the hour hand."
+            },
+            "FormulaLatex": "30=60/2",
+            "Steps": [
+              {
+                "Ar": "عقرب الدقائق عند 6 يعني 30 دقيقة.",
+                "En": "The minute hand at 6 means 30 minutes."
+              },
+              {
+                "Ar": "عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.",
+                "En": "The hour hand between 2 and 3 means two o'clock has passed."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2{:}30$",
+              "En": "$2{:}30$"
+            },
+            "Result": {
+              "Ar": "$2{:}30$",
+              "En": "$2{:}30$"
+            },
+            "Unit": {
+              "Ar": "وقت",
+              "En": "Time"
+            },
+            "Verification": {
+              "Ar": "بعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.",
+              "En": "Another half hour brings 3:00 and the minute hand to 12."
+            },
+            "CommonError": {
+              "Ar": "لا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+              "En": "Do not swap the roles of the hour and minute hands."
+            }
+          },
+          "after": {
+            "Idea": {
+              "Ar": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.",
+              "En": "A minute hand at 6 means half an hour past the hour already passed by the hour hand."
+            },
+            "FormulaLatex": "30=\\frac{60}{2}",
+            "Steps": [
+              {
+                "Ar": "عقرب الدقائق عند 6 يعني 30 دقيقة.",
+                "En": "The minute hand at 6 means 30 minutes."
+              },
+              {
+                "Ar": "عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.",
+                "En": "The hour hand between 2 and 3 means two o'clock has passed."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2{:}30$",
+              "En": "$2{:}30$"
+            },
+            "Result": {
+              "Ar": "$2{:}30$",
+              "En": "$2{:}30$"
+            },
+            "Unit": {
+              "Ar": "وقت",
+              "En": "Time"
+            },
+            "Verification": {
+              "Ar": "بعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.",
+              "En": "Another half hour brings 3:00 and the minute hand to 12."
+            },
+            "CommonError": {
+              "Ar": "لا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+              "En": "Do not swap the roles of the hour and minute hands."
+            }
+          },
+          "writeScope": "Leaf changes only; full solution used as precondition, not wholesale metadata overwrite",
+          "leafChanges": [
+            {
+              "path": [
+                "Solution",
+                "FormulaLatex"
+              ],
+              "expected": "30=60/2",
+              "replacement": "30=\\frac{60}{2}"
+            }
+          ]
+        }
+      ],
+      "remainingHolds": [
+        "Clock scene and locale rendering pending; structured Unit unchanged pending contract review."
+      ],
+      "status": "CONTENT_PATCH_FULLY_MATERIALIZED_VISUAL_HOLD",
+      "snapshot": {
+        "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+        "blob": "b756848f2fc64244996bb09879e8530de1b04ae0",
+        "sourceContentMd5": "09be76103d22633bc208b93fa2d8e83b"
+      },
+      "mathCheck": "Minute hand at 6 means 30 minutes; hour hand halfway from 2 to 3 gives 2:30."
+    },
+    {
+      "problemId": 2178,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "95ad39b38f961d17b92e884b495453d3",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 8701,
+          "order": 1,
+          "value": "4(x+9)=41"
+        },
+        {
+          "correct": false,
+          "id": 8702,
+          "order": 2,
+          "value": "9x+4=41"
+        },
+        {
+          "correct": true,
+          "id": 8703,
+          "order": 3,
+          "value": "4x+9=41"
+        },
+        {
+          "correct": false,
+          "id": 8704,
+          "order": 4,
+          "value": "4x-9=41"
+        }
+      ],
+      "correctOptionId": 8703,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+          "after": "ضُرب عدد مجهول $x$ في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+          "after": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي $4x$.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+          "after": "An unknown number $x$ is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order.",
+          "after": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives $4x$.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution"
+          ],
+          "before": {
+            "Idea": {
+              "Ar": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.",
+              "En": "Translate operations in order: multiplication first, then addition."
+            },
+            "FormulaLatex": "4x+9=41",
+            "Steps": [
+              {
+                "Ar": "الضرب في 4 يعطي 4x.",
+                "En": "Multiplication by 4 gives 4x."
+              },
+              {
+                "Ar": "إضافة 9 تعطي الطرف الذي يساوي 41.",
+                "En": "Adding 9 gives the expression equal to 41."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Result": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\cdot8+9=41$",
+              "En": "$4\\cdot8+9=41$"
+            },
+            "CommonError": {
+              "Ar": "انتبه إلى موضع الأقواس وترتيب العمليات.",
+              "En": "Pay attention to parentheses and operation order."
+            }
+          },
+          "after": {
+            "Idea": {
+              "Ar": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.",
+              "En": "Translate operations in order: multiplication first, then addition."
+            },
+            "FormulaLatex": "4x+9=41",
+            "Steps": [
+              {
+                "Ar": "الضرب في 4 يعطي $4x$.",
+                "En": "Multiplication by 4 gives $4x$."
+              },
+              {
+                "Ar": "إضافة 9 تعطي الطرف الذي يساوي 41.",
+                "En": "Adding 9 gives the expression equal to 41."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Result": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\cdot8+9=41$",
+              "En": "$4\\cdot8+9=41$"
+            },
+            "CommonError": {
+              "Ar": "انتبه إلى موضع الأقواس وترتيب العمليات.",
+              "En": "Pay attention to parentheses and operation order."
+            }
+          },
+          "writeScope": "Leaf changes only; full solution used as precondition, not wholesale metadata overwrite",
+          "leafChanges": [
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "Ar"
+              ],
+              "expected": "الضرب في 4 يعطي 4x.",
+              "replacement": "الضرب في 4 يعطي $4x$."
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "En"
+              ],
+              "expected": "Multiplication by 4 gives 4x.",
+              "replacement": "Multiplication by 4 gives $4x$."
+            }
+          ]
+        }
+      ],
+      "remainingHolds": [
+        "Hint 2 snapshot absent: wrap standalone x only after matching exact original hint; saved verification already has one literal backslash."
+      ],
+      "status": "PARTIAL_EXACT_CONTENT_PATCH",
+      "snapshot": {
+        "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+        "blob": "b756848f2fc64244996bb09879e8530de1b04ae0",
+        "sourceContentMd5": "e657859b0e9645f9694d3d3bf36d9d95"
+      },
+      "mathCheck": "Multiply x by 4 then add 9 gives 4x+9=41; x=8 checks."
+    },
+    {
+      "problemId": 2328,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "13daa26a59263af342e0e186ebc1eedf",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9301,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9302,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 9303,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": true,
+          "id": 9304,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "correctOptionId": 9304,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "حل المعادلة $x/5-3=4$.",
+          "after": "حل المعادلة $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+          "after": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nخطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Solve the equation $x/5-3=4$.",
+          "after": "Solve the equation $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3.",
+          "after": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nCommon mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution"
+          ],
+          "before": {
+            "Idea": {
+              "Ar": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.",
+              "En": "Add three to both sides, then multiply both sides by five."
+            },
+            "FormulaLatex": "x=5(4+3)",
+            "Steps": [
+              {
+                "Ar": "$x/5=7$",
+                "En": "$x/5=7$"
+              },
+              {
+                "Ar": "$x=35$",
+                "En": "$x=35$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=35$",
+              "En": "$x=35$"
+            },
+            "Result": {
+              "Ar": "$35$",
+              "En": "$35$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$35/5-3=4$",
+              "En": "$35/5-3=4$"
+            },
+            "CommonError": {
+              "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+              "En": "5 multiplies five by the difference 4−3."
+            }
+          },
+          "after": {
+            "Idea": {
+              "Ar": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.",
+              "En": "Add three to both sides, then multiply both sides by five."
+            },
+            "FormulaLatex": "x=5(4+3)",
+            "Steps": [
+              {
+                "Ar": "$\\frac{x}{5}=7$",
+                "En": "$\\frac{x}{5}=7$"
+              },
+              {
+                "Ar": "$x=35$",
+                "En": "$x=35$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=35$",
+              "En": "$x=35$"
+            },
+            "Result": {
+              "Ar": "$35$",
+              "En": "$35$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{35}{5}-3=4$",
+              "En": "$\\frac{35}{5}-3=4$"
+            },
+            "CommonError": {
+              "Ar": "خطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما.",
+              "En": "Common mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+            }
+          },
+          "writeScope": "Leaf changes only; full solution used as precondition, not wholesale metadata overwrite",
+          "leafChanges": [
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "Ar"
+              ],
+              "expected": "$x/5=7$",
+              "replacement": "$\\frac{x}{5}=7$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "En"
+              ],
+              "expected": "$x/5=7$",
+              "replacement": "$\\frac{x}{5}=7$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Verification",
+                "Ar"
+              ],
+              "expected": "$35/5-3=4$",
+              "replacement": "$\\frac{35}{5}-3=4$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Verification",
+                "En"
+              ],
+              "expected": "$35/5-3=4$",
+              "replacement": "$\\frac{35}{5}-3=4$"
+            },
+            {
+              "path": [
+                "Solution",
+                "CommonError",
+                "Ar"
+              ],
+              "expected": "5 ناتج ضرب 5 في الفرق 4−3.",
+              "replacement": "خطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+            },
+            {
+              "path": [
+                "Solution",
+                "CommonError",
+                "En"
+              ],
+              "expected": "5 multiplies five by the difference 4−3.",
+              "replacement": "Common mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+            }
+          ]
+        }
+      ],
+      "remainingHolds": [
+        "Matching distractor reason snapshot absent: align with revised CommonError only after exact before match."
+      ],
+      "status": "PARTIAL_EXACT_CONTENT_PATCH",
+      "snapshot": {
+        "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+        "blob": "b756848f2fc64244996bb09879e8530de1b04ae0",
+        "sourceContentMd5": "741f7778a76e5a314728bf3c3d816874"
+      },
+      "mathCheck": "x/5-3=4 implies x/5=7 then x=35."
+    },
+    {
+      "problemId": 2555,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "8f5e8775a054c5e8bd73fcf02a0fac73",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10209,
+          "order": 1,
+          "value": "-1.25"
+        },
+        {
+          "correct": true,
+          "id": 10210,
+          "order": 2,
+          "value": "-0.75"
+        },
+        {
+          "correct": false,
+          "id": 10211,
+          "order": 3,
+          "value": "0.75"
+        },
+        {
+          "correct": false,
+          "id": 10212,
+          "order": 4,
+          "value": "-0.6"
+        }
+      ],
+      "correctOptionId": 10210,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nلا تحذف السالب عند تغيير التمثيل.",
+          "after": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.\n\n$-\\frac{6}{8}=-\\frac{3}{4}$\n\n1. $\\frac{3}{4}=0.75$\n\n2. $-\\frac{6}{8}=-0.75$\n\n$\\frac{3}{4}=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nلا تحذف السالب عند تغيير التمثيل."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Which number equals $-\\frac68$?",
+          "after": "Which number equals $-\\frac{6}{8}$?"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Simplify and convert to decimal while preserving the sign.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nKeep the negative sign when changing representations.",
+          "after": "Simplify and convert to decimal while preserving the sign.\n\n$-\\frac{6}{8}=-\\frac{3}{4}$\n\n1. $\\frac{3}{4}=0.75$\n\n2. $-\\frac{6}{8}=-0.75$\n\n$\\frac{3}{4}=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nKeep the negative sign when changing representations."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution"
+          ],
+          "before": {
+            "Idea": {
+              "Ar": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.",
+              "En": "Simplify and convert to decimal while preserving the sign."
+            },
+            "FormulaLatex": "-6/8=-3/4",
+            "Steps": [
+              {
+                "Ar": "$3/4=0.75$",
+                "En": "$3/4=0.75$"
+              },
+              {
+                "Ar": "$-6/8=-0.75$",
+                "En": "$-6/8=-0.75$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3/4=0.75$",
+              "En": "$3/4=0.75$"
+            },
+            "Result": {
+              "Ar": "$-0.75$",
+              "En": "$-0.75$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-0.75\\cdot8=-6$",
+              "En": "$-0.75\\cdot8=-6$"
+            },
+            "CommonError": {
+              "Ar": "لا تحذف السالب عند تغيير التمثيل.",
+              "En": "Keep the negative sign when changing representations."
+            }
+          },
+          "after": {
+            "Idea": {
+              "Ar": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.",
+              "En": "Simplify and convert to decimal while preserving the sign."
+            },
+            "FormulaLatex": "-\\frac{6}{8}=-\\frac{3}{4}",
+            "Steps": [
+              {
+                "Ar": "$\\frac{3}{4}=0.75$",
+                "En": "$\\frac{3}{4}=0.75$"
+              },
+              {
+                "Ar": "$-\\frac{6}{8}=-0.75$",
+                "En": "$-\\frac{6}{8}=-0.75$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{3}{4}=0.75$",
+              "En": "$\\frac{3}{4}=0.75$"
+            },
+            "Result": {
+              "Ar": "$-0.75$",
+              "En": "$-0.75$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-0.75\\cdot8=-6$",
+              "En": "$-0.75\\cdot8=-6$"
+            },
+            "CommonError": {
+              "Ar": "لا تحذف السالب عند تغيير التمثيل.",
+              "En": "Keep the negative sign when changing representations."
+            }
+          },
+          "writeScope": "Leaf changes only; full solution used as precondition, not wholesale metadata overwrite",
+          "leafChanges": [
+            {
+              "path": [
+                "Solution",
+                "FormulaLatex"
+              ],
+              "expected": "-6/8=-3/4",
+              "replacement": "-\\frac{6}{8}=-\\frac{3}{4}"
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "Ar"
+              ],
+              "expected": "$3/4=0.75$",
+              "replacement": "$\\frac{3}{4}=0.75$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                0,
+                "En"
+              ],
+              "expected": "$3/4=0.75$",
+              "replacement": "$\\frac{3}{4}=0.75$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                1,
+                "Ar"
+              ],
+              "expected": "$-6/8=-0.75$",
+              "replacement": "$-\\frac{6}{8}=-0.75$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Steps",
+                1,
+                "En"
+              ],
+              "expected": "$-6/8=-0.75$",
+              "replacement": "$-\\frac{6}{8}=-0.75$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Substitution",
+                "Ar"
+              ],
+              "expected": "$3/4=0.75$",
+              "replacement": "$\\frac{3}{4}=0.75$"
+            },
+            {
+              "path": [
+                "Solution",
+                "Substitution",
+                "En"
+              ],
+              "expected": "$3/4=0.75$",
+              "replacement": "$\\frac{3}{4}=0.75$"
+            }
+          ]
+        }
+      ],
+      "remainingHolds": [
+        "Historical hash algorithm/official fingerprint and rendering still unverified."
+      ],
+      "status": "CONTENT_PATCH_FULLY_MATERIALIZED",
+      "snapshot": {
+        "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+        "blob": "b756848f2fc64244996bb09879e8530de1b04ae0",
+        "sourceContentMd5": "588acc0e974b3ee83c91c339c86ded29"
+      },
+      "mathCheck": "-6/8=-3/4=-0.75."
+    },
+    {
+      "problemId": 614,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "e0d429399d3f5cd7f21ec0c4077adf02",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+          "after": "مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?",
+          "after": "A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.",
+                  "En": "The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                  "En": "The two perpendicular sides serve as base and height."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$36\\,\\mathrm{cm}^2$",
+                "En": "$36\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times36=9\\times8$",
+                "En": "$2\\times36=9\\times8$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                  "En": "This adds the sides instead of finding area."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                  "En": "This is the product before halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مربع طول الضلع 9.",
+                  "En": "This squares the 9 cm side."
+                }
+              }
+            ]
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+            "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution text absent in this source; require historical solution guard and exact before snapshot before execution.",
+        "Reconcile g1-amend dependency and actual renderer."
+      ],
+      "status": "PARTIAL_EXACT_STEM_AND_MISSING_METADATA",
+      "pendingFlatSolution": {
+        "beforeGuards": {
+          "bilingualDetailedSolutionPipeMd5": "3c97f12a8fc1bbed97ef7dd50351f77e"
+        },
+        "after": {
+          "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+          "En": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$.\n\n2. The two perpendicular sides serve as base and height.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
+      }
+    },
+    {
+      "problemId": 615,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH05_OFFLINE_20261201.json",
+        "blob": "e6afb611898d1d99dce32d5b4c023b52be1e772c"
+      },
+      "expectedContentDigest": "d7b71958937ac387ea6c6552a6d5ca6f",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+          "after": "مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?",
+          "after": "A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.",
+                  "En": "The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                  "En": "The 12 cm side is not the given perpendicular height and is not used."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$35\\,\\mathrm{cm}^2$",
+                "En": "$35\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times35=14\\times5$",
+                "En": "$2\\times35=14\\times5$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                  "En": "This halves 12 times 5 instead of the given base times height."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                  "En": "This multiplies 12 by 5 without halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                  "En": "This halves the product of the base and oblique side."
+                }
+              }
+            ]
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+            "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution text absent in this source; require historical solution guard and exact before snapshot before execution.",
+        "Reconcile g1-amend dependency and actual renderer."
+      ],
+      "status": "PARTIAL_EXACT_STEM_AND_MISSING_METADATA",
+      "pendingFlatSolution": {
+        "beforeGuards": {
+          "bilingualDetailedSolutionPipeMd5": "e9464e59e44b01cffcfbbc1665890c0a"
+        },
+        "after": {
+          "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+          "En": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
+      }
+    },
+    {
+      "problemId": 2498,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "7b68ad483a73c0afed545dfe4a795947",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9981,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 9982,
+          "order": 2,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 9983,
+          "order": 3,
+          "value": "28"
+        },
+        {
+          "correct": false,
+          "id": 9984,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "correctOptionId": 9982,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "إذا كان x=7 حلاً للمعادلة 4x+b=39، فما قيمة b؟",
+          "after": "إذا كان $x=7$ حلاً للمعادلة $4x+b=39$، فما قيمة $b$؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+            "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "If x=7 solves the equation 4x+b=39, what is b?",
+          "after": "If $x=7$ solves the equation $4x+b=39$, find $b$.",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+            "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "MANUAL_MATH_SPAN_WRAP",
+          "paths": [
+            "EditorialDetailsJson.Hints"
+          ],
+          "tokens": [
+            "x"
+          ],
+          "requireExactSnapshot": true,
+          "excludeExistingMath": true
+        },
+        {
+          "kind": "MANUAL_MATH_SPAN_WRAP",
+          "paths": [
+            "EditorialDetailsJson.Distractors"
+          ],
+          "tokens": [
+            "x",
+            "b",
+            "4x"
+          ],
+          "requireExactSnapshot": true,
+          "excludeExistingMath": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "from": "\\\\cdot",
+          "to": "\\cdot",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "optionFormattingProposals": [],
+      "mathCheck": "39-4*7=11"
+    },
+    {
+      "problemId": 2273,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "3a7aca5870e0b52572e551da03fe8920",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9081,
+          "order": 1,
+          "value": "(47+5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9082,
+          "order": 2,
+          "value": "47/6-5"
+        },
+        {
+          "correct": true,
+          "id": 9083,
+          "order": 3,
+          "value": "(47-5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9084,
+          "order": 4,
+          "value": "(47-6)/5"
+        }
+      ],
+      "correctOptionId": 9083,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "لحل 6x+5=47، أي تعبير عددي يعطي قيمة x؟",
+          "after": "لحل المعادلة $6x+5=47$، أي تعبير عددي يعطي قيمة $x$؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+            "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To solve 6x+5=47, which numerical expression gives x?",
+          "after": "To solve $6x+5=47$, which numerical expression gives $x$?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+            "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation.",
+        "All four proposed raw option expressions independently equivalent by exact rational arithmetic; renderer and all source field guards still required."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.FormulaLatex",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En",
+            "EditorialDetailsJson.Solution.Result.Ar",
+            "EditorialDetailsJson.Solution.Result.En"
+          ],
+          "from": "(47-5)/6",
+          "to": "\\frac{47-5}{6}",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En",
+            "EditorialDetailsJson.Solution.Result.Ar",
+            "EditorialDetailsJson.Solution.Result.En"
+          ],
+          "from": "42/6",
+          "to": "\\frac{42}{6}",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "from": "\\\\cdot",
+          "to": "\\cdot",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "optionFormattingProposals": [
+        {
+          "id": 9081,
+          "before": "(47+5)/6",
+          "after": "\\frac{47+5}{6}",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9082,
+          "before": "47/6-5",
+          "after": "\\frac{47}{6}-5",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9083,
+          "before": "(47-5)/6",
+          "after": "\\frac{47-5}{6}",
+          "correct": true,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9084,
+          "before": "(47-6)/5",
+          "after": "\\frac{47-6}{5}",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        }
+      ],
+      "mathCheck": "(47-5)/6=7; 6*7+5=47",
+      "optionEquivalenceEvidence": [
+        {
+          "problemId": 2273,
+          "optionId": 9081,
+          "order": 1,
+          "correct": false,
+          "before": "(47+5)/6",
+          "after": "\\frac{47+5}{6}",
+          "exactValue": "26/3",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2273,
+          "optionId": 9082,
+          "order": 2,
+          "correct": false,
+          "before": "47/6-5",
+          "after": "\\frac{47}{6}-5",
+          "exactValue": "17/6",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2273,
+          "optionId": 9083,
+          "order": 3,
+          "correct": true,
+          "before": "(47-5)/6",
+          "after": "\\frac{47-5}{6}",
+          "exactValue": "7/1",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2273,
+          "optionId": 9084,
+          "order": 4,
+          "correct": false,
+          "before": "(47-6)/5",
+          "after": "\\frac{47-6}{5}",
+          "exactValue": "41/5",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        }
+      ]
+    },
+    {
+      "problemId": 2384,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "24199f1c82719a0fea5207ac8ac7afdd",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9525,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9526,
+          "order": 2,
+          "value": "19"
+        },
+        {
+          "correct": true,
+          "id": 9527,
+          "order": 3,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 9528,
+          "order": 4,
+          "value": "52"
+        }
+      ],
+      "correctOptionId": 9527,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "No complete exact original affected fields in manifest; do not infer originals.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "CONDITIONAL",
+      "pendingOperations": [
+        {
+          "kind": "MANUAL_MATH_SPAN_WRAP",
+          "paths": [
+            "QuestionTextAr",
+            "QuestionTextEn"
+          ],
+          "tokens": [
+            "x"
+          ],
+          "requireExactSnapshot": true,
+          "excludeExistingMath": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.FormulaLatex"
+          ],
+          "from": "(x+8)/4=11",
+          "to": "\\frac{x+8}{4}=11",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "from": "(36+8)/4=11",
+          "to": "\\frac{36+8}{4}=11",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "mathCheck": "(36+8)/4=11",
+      "proposedStem": null,
+      "historicalFragmentEvidence": {
+        "problemId": 2384,
+        "source": {
+          "path": "docs/BANK_V96_DRAFT_20261129.md",
+          "blob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b"
+        },
+        "quotedOriginalFragment": "(x+8)/4=11",
+        "location": "flat solution and structured formula",
+        "qualification": "Historical fragment evidence only, not a complete exact field. Do not automatically replace."
+      }
+    },
+    {
+      "problemId": 2600,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "7e9b31d9629dc8bd90da2c4e0cbdc1e7",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 10389,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10390,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 10391,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 10392,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "correctOptionId": 10389,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "No complete exact original affected fields in manifest; do not infer originals.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "CONDITIONAL",
+      "pendingOperations": [
+        {
+          "kind": "MANUAL_MATH_SPAN_WRAP",
+          "paths": [
+            "QuestionTextAr",
+            "QuestionTextEn"
+          ],
+          "tokens": [
+            "x"
+          ],
+          "requireExactSnapshot": true,
+          "excludeExistingMath": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "from": "x=(27+5)/4",
+          "to": "x=\\frac{27+5}{4}",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "from": "\\\\cdot",
+          "to": "\\cdot",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "mathCheck": "4*8-5=27",
+      "proposedStem": null,
+      "historicalFragmentEvidence": {
+        "problemId": 2600,
+        "source": {
+          "path": "docs/BANK_V96_DRAFT_20261129.md",
+          "blob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b"
+        },
+        "quotedOriginalFragment": "x=(27+5)/4",
+        "location": "flat solution and structured substitution",
+        "qualification": "Historical fragment evidence only, not a complete exact field. Do not automatically replace."
+      }
+    },
+    {
+      "problemId": 613,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "b86398321ffb9a1ff869b87d849402ed",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2441,
+          "order": 1,
+          "value": "3.5"
+        },
+        {
+          "correct": false,
+          "id": 2442,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 2443,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 2444,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 2443,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مساحة مثلث 42 سم² وقاعدته 12 سم. ما ارتفاعه بالسنتيمتر؟",
+          "after": "مساحة مثلث $42\\,\\mathrm{cm}^2$ وقاعدته $12\\,\\mathrm{cm}$. ما ارتفاعه بالسنتيمتر؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+            "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A triangle has area 42 cm² and base 12 cm. What is its height in centimeters?",
+          "after": "A triangle has area $42\\,\\mathrm{cm}^2$ and base $12\\,\\mathrm{cm}$. What is its height in centimeters?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+            "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps"
+          ],
+          "from": "h=84/12=7",
+          "to": "h=\\frac{84}{12}=7",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "MANUAL_MATH_REVIEW",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En",
+            "EditorialDetailsJson.Solution.FormulaLatex",
+            "EditorialDetailsJson.Solution.Steps"
+          ],
+          "instructions": "Brace denominator 2; normalize exactly doubled literal backslashes before frac, times, Rightarrow after JSON parsing; preserve unrelated escapes.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "optionFormattingProposals": [],
+      "mathCheck": "2*42/12=7"
+    },
+    {
+      "problemId": 616,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "7cf7b1f7eeac36ea63cbffd5f6322628",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2453,
+          "order": 1,
+          "value": "16"
+        },
+        {
+          "correct": true,
+          "id": 2454,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 2455,
+          "order": 3,
+          "value": "32"
+        },
+        {
+          "correct": false,
+          "id": 2456,
+          "order": 4,
+          "value": "60"
+        }
+      ],
+      "correctOptionId": 2454,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مستطيل أبعاده 10 سم و6 سم، قُسم بقطر إلى مثلثين. ما مساحة أحد المثلثين بالسم²؟",
+          "after": "مستطيل أبعاده $10\\,\\mathrm{cm}$ و$6\\,\\mathrm{cm}$، قُسم بقطر إلى مثلثين. ما مساحة أحد المثلثين بالسنتيمتر المربع؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+            "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A 10 cm by 6 cm rectangle is split into two triangles by a diagonal. What is the area of either triangle in cm²?",
+          "after": "A rectangle measuring $10\\,\\mathrm{cm}$ by $6\\,\\mathrm{cm}$ is split into two triangles by a diagonal. What is the area of either triangle in square centimeters?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+            "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps"
+          ],
+          "from": "10×6=60",
+          "to": "$10\\times6=60$",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "to": "$A=\\frac{10\\times6}{2}=30$",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "MANUAL_MATH_REVIEW",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.FormulaLatex",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "instructions": "Wrap 60 and 30 with square-centimeter units where they represent areas; normalize doubled frac/times after parse. Preserve Unit field.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "optionFormattingProposals": [],
+      "mathCheck": "10*6/2=30"
+    },
+    {
+      "problemId": 2263,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "66a37bf5be3cd83d6971e3035b737c2c",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9041,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 9042,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 9043,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 9044,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 9043,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "الشريط A أطول من B، والشريط B أطول من C. أي شريط هو الأقصر؟ الخيارات D تعني أنها متساوية.",
+          "after": "الشريط $A$ أطول من الشريط $B$، والشريط $B$ أطول من الشريط $C$. أيّ الأشرطة هو الأقصر؟ اختر $D$ إذا كانت أطوال الأشرطة الثلاثة متساوية.",
+          "source": {
+            "path": "docs/bank-drafts/EDITORIAL_REMEDIATION_BATCH01_20261130.json",
+            "blob": "cc70c44dc261bc57f606c11ed84d91361e2dc39d"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Strip A is longer than B, and strip B is longer than C. Which strip is shortest? Option D means they are equal.",
+          "after": "Strip $A$ is longer than strip $B$, and strip $B$ is longer than strip $C$. Which strip is shortest? Choose $D$ if all three strips have the same length.",
+          "source": {
+            "path": "docs/bank-drafts/EDITORIAL_REMEDIATION_BATCH01_20261130.json",
+            "blob": "cc70c44dc261bc57f606c11ed84d91361e2dc39d"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Official source fingerprint, historical stem/solution guard recheck and rendering still required. Preserve all options, solution and other fields. Do not execute on production."
+      ],
+      "status": "CONTENT_PATCH_FULLY_MATERIALIZED",
+      "pendingOperations": [],
+      "mathCheck": "A>B and B>C, so A>B>C and C is uniquely shortest. Option D contradicts given strict inequalities.",
+      "proposedStem": {
+        "Ar": "الشريط $A$ أطول من الشريط $B$، والشريط $B$ أطول من الشريط $C$. أيّ الأشرطة هو الأقصر؟ اختر $D$ إذا كانت أطوال الأشرطة الثلاثة متساوية.",
+        "En": "Strip $A$ is longer than strip $B$, and strip $B$ is longer than strip $C$. Which strip is shortest? Choose $D$ if all three strips have the same length."
+      },
+      "additionalSources": [
+        {
+          "path": "docs/BANK_V101_DRAFT_20261129.md",
+          "blob": "bba89ae2c6170308debb837e492f687be5a6b554"
+        }
+      ],
+      "historicalGuards": {
+        "stem": "d11c550d4133d1fcdef79627f50a0724",
+        "solution": "e4b819edc3106a0b9af1172651d0cfb2"
+      }
+    },
+    {
+      "problemId": 1750,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "23f617bf4d899f9393ecf6c50eaa4314",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 6989,
+          "order": 1,
+          "value": "190"
+        },
+        {
+          "correct": false,
+          "id": 6990,
+          "order": 2,
+          "value": "200"
+        },
+        {
+          "correct": true,
+          "id": 6991,
+          "order": 3,
+          "value": "210"
+        },
+        {
+          "correct": false,
+          "id": 6992,
+          "order": 4,
+          "value": "180"
+        }
+      ],
+      "correctOptionId": 6991,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "No complete exact original affected fields in manifest; do not infer originals.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "CONDITIONAL",
+      "pendingOperations": [
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.CommonError.Ar"
+          ],
+          "to": "من الأخطاء الشائعة اختيار أقرب عشرة؛ هنا نحتاج إلى أول مضاعف للعشرة لا يقلّ عن السعر حتى يغطي التقدير ثمن كل سلعة.",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.CommonError.En"
+          ],
+          "to": "A common mistake is to use the nearest ten. Here, each replacement must be at least the price so that the estimate covers every item.",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.FormulaLatex"
+          ],
+          "to": "50+70+90=210",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "MANUAL_SOLUTION_SYNC",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "instructions": "Explain rounding each price upward: $42\\to50$, $66\\to70$, $83\\to90$. Use $50+70+90=210$, verify actual total 191 and excess 19; sync labeled common error with flat solutions.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "mathCheck": "50+70+90=210; 42+66+83=191; difference 19",
+      "proposedStem": null,
+      "historicalFragmentEvidence": {
+        "problemId": 1750,
+        "source": {
+          "path": "docs/BANK_V102_DRAFT_20261129.md",
+          "blob": "792ed30a502b85c331c433611d6ac0417c55ae43"
+        },
+        "quotedOriginalFragment": "قرّب كل سعر إلى أقرب عشرة بدلاً من رفعه دائماً.",
+        "location": "Arabic flat solution final line and described CommonError",
+        "qualification": "Historical fragment evidence only, not a complete exact field. Do not automatically replace."
+      }
+    },
+    {
+      "problemId": 2294,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "db1e89c177cce93f8b9b4630c64f4f5b",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9165,
+          "order": 1,
+          "value": "600/20"
+        },
+        {
+          "correct": true,
+          "id": 9166,
+          "order": 2,
+          "value": "600/30"
+        },
+        {
+          "correct": false,
+          "id": 9167,
+          "order": 3,
+          "value": "700/30"
+        },
+        {
+          "correct": false,
+          "id": 9168,
+          "order": 4,
+          "value": "610/30"
+        }
+      ],
+      "correctOptionId": 9166,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "نريد تقدير 612÷29. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟",
+          "after": "نريد تقدير $612\\div29$. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To estimate 612÷29, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?",
+          "after": "To estimate $612\\div29$, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation.",
+        "All four proposed raw option expressions independently equivalent by exact rational arithmetic; renderer and all source field guards still required."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "MANUAL_MATH_REVIEW",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.FormulaLatex",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "instructions": "Render division expressions as 600\\div30 and 600\\div30=20, preserving raw formula vs inline delimiters.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "optionFormattingProposals": [
+        {
+          "id": 9165,
+          "before": "600/20",
+          "after": "600\\div20",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9166,
+          "before": "600/30",
+          "after": "600\\div30",
+          "correct": true,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9167,
+          "before": "700/30",
+          "after": "700\\div30",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9168,
+          "before": "610/30",
+          "after": "610\\div30",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        }
+      ],
+      "mathCheck": "612 rounds to 600;29 rounds to 30;600/30=20",
+      "optionEquivalenceEvidence": [
+        {
+          "problemId": 2294,
+          "optionId": 9165,
+          "order": 1,
+          "correct": false,
+          "before": "600/20",
+          "after": "600\\div20",
+          "exactValue": "30/1",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2294,
+          "optionId": 9166,
+          "order": 2,
+          "correct": true,
+          "before": "600/30",
+          "after": "600\\div30",
+          "exactValue": "20/1",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2294,
+          "optionId": 9167,
+          "order": 3,
+          "correct": false,
+          "before": "700/30",
+          "after": "700\\div30",
+          "exactValue": "70/3",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        },
+        {
+          "problemId": 2294,
+          "optionId": 9168,
+          "order": 4,
+          "correct": false,
+          "before": "610/30",
+          "after": "610\\div30",
+          "exactValue": "61/3",
+          "mathEquivalent": true,
+          "renderStatus": "NOT_TESTED",
+          "executionAllowed": false
+        }
+      ]
+    },
+    {
+      "problemId": 852,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "d802c1eb83f2fcdded3ff0e42662aa7c",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 3401,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 3402,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 3403,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 3404,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 3402,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "No complete exact original affected fields in manifest; do not infer originals.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "CONDITIONAL",
+      "pendingOperations": [
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.FormulaLatex"
+          ],
+          "to": "3\\times38=114<145\\leq152=4\\times38",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "MANUAL_SOLUTION_SYNC",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Verification.Ar",
+            "EditorialDetailsJson.Solution.Verification.En"
+          ],
+          "instructions": "Use comparison 3*38=114<145<=152=4*38 instead of ceiling notation; explain 31 pupils remain with three buses, seven spare seats with four.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "mathCheck": "ceil(145/38)=4; 152-145=7",
+      "proposedStem": null,
+      "historicalFragmentEvidence": {
+        "problemId": 852,
+        "source": {
+          "path": "docs/BANK_V103_DRAFT_20261129.md",
+          "blob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984"
+        },
+        "quotedOriginalFragment": "N=\\left\\lceil\\frac{145}{38}\\right\\rceil",
+        "location": "flat solution and structured formula",
+        "qualification": "Historical fragment evidence only, not a complete exact field. Do not automatically replace."
+      }
+    },
+    {
+      "problemId": 1589,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "98adba4874a487db460704135735df25",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 6345,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6346,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 6347,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 6348,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6347,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [],
+      "remainingHolds": [
+        "No complete exact original affected fields in manifest; do not infer originals.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "CONDITIONAL",
+      "pendingOperations": [
+        {
+          "kind": "SET_REVIEWED_VALUE",
+          "paths": [
+            "EditorialDetailsJson.Solution.FormulaLatex"
+          ],
+          "to": "\\frac{1200}{75}=16",
+          "requireExactSnapshot": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "from": "1200/75=16",
+          "to": "\\frac{1200}{75}=16",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "MANUAL_SOLUTION_SYNC",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps"
+          ],
+          "instructions": "Replace N=L/l formula and explain dividing rope length in centimeters by piece length in centimeters; preserve independent check 16*75=1200.",
+          "requireExactSnapshot": true
+        }
+      ],
+      "mathCheck": "1200/75=16",
+      "proposedStem": null,
+      "historicalFragmentEvidence": {
+        "problemId": 1589,
+        "source": {
+          "path": "docs/BANK_V104_DRAFT_20261129.md",
+          "blob": "522071d47979500230dfc39f53281f73ab4fcd3d"
+        },
+        "quotedOriginalFragment": "N=L/l",
+        "location": "flat solution and structured formula",
+        "qualification": "Historical fragment evidence only, not a complete exact field. Do not automatically replace."
+      }
+    },
+    {
+      "problemId": 2295,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "840321818ee9dc38334214ecd93c94d7",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9169,
+          "order": 1,
+          "value": "-0.6"
+        },
+        {
+          "correct": true,
+          "id": 9170,
+          "order": 2,
+          "value": "-\\frac34"
+        },
+        {
+          "correct": false,
+          "id": 9171,
+          "order": 3,
+          "value": "-0.5"
+        },
+        {
+          "correct": false,
+          "id": 9172,
+          "order": 4,
+          "value": "-\\frac14"
+        }
+      ],
+      "correctOptionId": 9170,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أي عدد هو الأصغر: −0.6، −3/4، −0.5، −1/4؟",
+          "after": "أي عدد هو الأصغر: $-0.6$، $-\\frac{3}{4}$، $-0.5$، $-\\frac{1}{4}$؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Which number is smallest: −0.6, −3/4, −0.5, −1/4?",
+          "after": "Which number is smallest: $-0.6$, $-\\frac{3}{4}$, $-0.5$, or $-\\frac{1}{4}$?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "from": "-3/4=-0.75",
+          "to": "-\\frac{3}{4}=-0.75",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr",
+            "DetailedSolutionEn",
+            "EditorialDetailsJson.Solution.Steps",
+            "EditorialDetailsJson.Solution.Substitution.Ar",
+            "EditorialDetailsJson.Solution.Substitution.En"
+          ],
+          "from": "-1/4=-0.25",
+          "to": "-\\frac{1}{4}=-0.25",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "optionFormattingProposals": [],
+      "mathCheck": "-0.75<-0.6<-0.5<-0.25"
+    },
+    {
+      "problemId": 2599,
+      "source": {
+        "path": "docs/bank-drafts/IMPORT_REPAIR_PATCH_BATCH06_OFFLINE_20261201.json",
+        "blob": "0ff82b2622a33a7f168e96d2e3f0d0c0392faf33"
+      },
+      "expectedContentDigest": "a35fdaa976929743b79f0bd305ae753a",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10385,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 10386,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 10387,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 10388,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 10388,
+      "officialSourceFingerprint": null,
+      "executionAllowed": false,
+      "exactSnapshotFields": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "كم عدداً صحيحاً يقع بين −2 و2 حصراً دون الطرفين؟",
+          "after": "كم عدداً صحيحاً يقع بين $-2$ و$2$ حصراً دون الطرفين؟",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "How many integers lie strictly between −2 and 2, excluding both endpoints?",
+          "after": "How many integers lie strictly between $-2$ and $2$, excluding both endpoints?",
+          "source": {
+            "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+            "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+          }
+        }
+      ],
+      "remainingHolds": [
+        "Full original flat solution and structured fields absent from inspected stem snapshot; do not apply pattern operations.",
+        "No automatic execution of token wrapping, path patterns, or manual operations. Must materialize exact before/after fields and review occurrence counts.",
+        "Preserve all IDs, order and correct flags; option formatting proposals excluded from execution until renderer validation."
+      ],
+      "status": "PARTIAL_EXACT_STEM_PATCH",
+      "pendingOperations": [
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionAr"
+          ],
+          "from": "أهمل الصفر.",
+          "to": "خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما.",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "DetailedSolutionEn"
+          ],
+          "from": "Omits zero.",
+          "to": "Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them.",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "EditorialDetailsJson.Solution.CommonError.Ar"
+          ],
+          "from": "أهمل الصفر.",
+          "to": "خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما.",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        },
+        {
+          "kind": "REPLACE_LITERAL_IN_VERIFIED_FIELD",
+          "paths": [
+            "EditorialDetailsJson.Solution.CommonError.En"
+          ],
+          "from": "Omits zero.",
+          "to": "Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them.",
+          "requireExactSnapshot": true,
+          "requireReviewedOccurrenceCount": true
+        }
+      ],
+      "optionFormattingProposals": [],
+      "mathCheck": "Integers strictly between -2 and 2 are -1,0,1"
+    }
+  ]
+}
