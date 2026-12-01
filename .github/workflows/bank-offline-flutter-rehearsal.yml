@@ -1,0 +1,84 @@
+name: Bank offline Flutter rehearsal
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  isolated-flutter:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout audit sources only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - name: Checkout pinned mobile widget source
+        uses: actions/checkout@v4
+        with:
+          repository: MahmoudWebApp/mathworld-mobile
+          ref: main
+          path: mobile-source
+          persist-credentials: false
+          sparse-checkout: lib/widgets/geometry_diagram.dart
+          sparse-checkout-cone-mode: false
+      - name: Install Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Prepare standalone instrumented candidate and fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object mobile-source/lib/widgets/geometry_diagram.dart)" = ea12482e3b96834b0ee55a9e75317eb06a69ac3f
+          candidate=audit/docs/bank-drafts/GeometryDiagram.flutter-label-placement-candidate.dart.txt
+          fixture=audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json
+          testfile=audit/docs/bank-drafts/qa-flutter-60-scenes-offline-test.dart.txt
+          test "$(git hash-object "$candidate")" = 90106d4e59467c90dc4b61aa083c80d191e38060
+          test "$(git hash-object "$fixture")" = 050c6714e4cf54824f2f288a24aa9e5146539930
+          test "$(git hash-object "$testfile")" = 2748ade1ef3d5f604885417746a905b19060b058
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          qa="$RUNNER_TEMP/mathsuper-bank-flutter"
+          mkdir -p "$qa/lib" "$qa/test"
+          cp "$fixture" "$qa/fixtures.json"
+          python3 - "$candidate" "$testfile" "$qa" <<'PY'
+          from pathlib import Path
+          import sys
+          candidate, test, root = map(Path, sys.argv[1:])
+          widget = candidate.read_text(encoding='utf-8')
+          def once(text, old, new):
+              assert text.count(old) == 1, 'instrumentation source mismatch'
+              return text.replace(old, new)
+          widget = once(widget, "import 'package:flutter/material.dart';", "import 'package:flutter/material.dart';\nfinal bankQaLabels = <MapEntry<String, Rect>>[];")
+          widget = once(widget, 'TextStyle(color: color, fontSize: 14)', "TextStyle(color: color, fontSize: 14, fontFamily: 'BankQaFont')")
+          widget = once(widget, 'tp.paint(canvas, Offset(left,top));', "bankQaLabels.add(MapEntry(o['id'] as String, Rect.fromLTWH(left,top,tp.width,tp.height)));\n        tp.paint(canvas, Offset(left,top));")
+          (root/'lib/geometry_diagram.dart').write_text(widget,encoding='utf-8')
+          tests = once(test.read_text(encoding='utf-8'), 'await loader.load();', 'await tester.runAsync(() => loader.load());')
+          (root/'test/geometry_test.dart').write_text(tests,encoding='utf-8')
+          PY
+          cat > "$qa/pubspec.yaml" <<'PUBSPEC'
+          name: bank_geometry_qa
+          publish_to: none
+          environment:
+            sdk: '>=3.0.0 <4.0.0'
+          dependencies:
+            flutter:
+              sdk: flutter
+          dev_dependencies:
+            flutter_test:
+              sdk: flutter
+          PUBSPEC
+          cd "$qa"
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Run actual Flutter widget and raster test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mathsuper-bank-flutter"
+          flutter test --no-pub --reporter expanded test/geometry_test.dart
+        # No app bootstrap, API, secrets, database, APK builds, deployment or release.
