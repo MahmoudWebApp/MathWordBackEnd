@@ -1,0 +1,667 @@
+{
+  "status": "OFFLINE_PARTIAL_BEFORE_AND_LEAF_PATCHES_HOLD",
+  "date": "2026-12-01",
+  "sourceHead": "98c7dafea4245ac31872691d2368b72fcc78c17d",
+  "baseline": {
+    "path": "docs/bank-drafts/IMPORT_REPAIR_45_BASELINE_20261201.json",
+    "blob": "0b8a20e2712e9784a20b3b606ae9e8d49163a439"
+  },
+  "summary": {
+    "staged": 6,
+    "conditionalRows": 6,
+    "exactTopLevelChanges": 19,
+    "exactEditorialLeafChanges": 16,
+    "cumulativeStagedIncludingConditional": 32,
+    "freshDatabaseReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "problemId": 2058,
+      "expectedContentDigest": "fe260e115c6c8d2c5aeee2d92ecfece4",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 8221,
+          "order": 1,
+          "value": "2{:}00"
+        },
+        {
+          "correct": true,
+          "id": 8222,
+          "order": 2,
+          "value": "2{:}30"
+        },
+        {
+          "correct": false,
+          "id": 8223,
+          "order": 3,
+          "value": "3{:}00"
+        },
+        {
+          "correct": false,
+          "id": 8224,
+          "order": 4,
+          "value": "6{:}02"
+        }
+      ],
+      "before": {
+        "DetailedSolutionAr": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.\n\n$30=60/2$\n\n1. عقرب الدقائق عند 6 يعني 30 دقيقة.\n\n2. عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.\n\n$2{:}30$\n\n$2{:}30$ وقت\n\nبعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.\n\nلا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+        "DetailedSolutionEn": "A minute hand at 6 means half an hour past the hour already passed by the hour hand.\n\n$30=60/2$\n\n1. The minute hand at 6 means 30 minutes.\n\n2. The hour hand between 2 and 3 means two o'clock has passed.\n\n$2{:}30$\n\n$2{:}30$ Time\n\nAnother half hour brings 3:00 and the minute hand to 12.\n\nDo not swap the roles of the hour and minute hands."
+      },
+      "after": {
+        "DetailedSolutionAr": "عقرب الدقائق عند 6 يعني نصف ساعة بعد الساعة التي تجاوزها عقرب الساعات.\n\n$30=\\frac{60}{2}$\n\n1. عقرب الدقائق عند 6 يعني 30 دقيقة.\n\n2. عقرب الساعات بين 2 و3 يعني أن الساعة الثانية قد مرت.\n\n$2{:}30$\n\nالوقت هو $2{:}30$.\n\nبعد نصف ساعة أخرى يصبح الوقت 3:00 ويصل عقرب الدقائق إلى 12.\n\nلا تبدل بين وظيفة عقرب الساعات وعقرب الدقائق.",
+        "DetailedSolutionEn": "A minute hand at 6 means half an hour past the hour already passed by the hour hand.\n\n$30=\\frac{60}{2}$\n\n1. The minute hand at 6 means 30 minutes.\n\n2. The hour hand between 2 and 3 means two o'clock has passed.\n\n$2{:}30$\n\nThe time is $2{:}30$.\n\nAnother half hour brings 3:00 and the minute hand to 12.\n\nDo not swap the roles of the hour and minute hands."
+      },
+      "editorialLeafChanges": [
+        {
+          "path": [
+            "Solution",
+            "FormulaLatex"
+          ],
+          "expected": "30=60/2",
+          "replacement": "30=\\frac{60}{2}"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+          "blob": "b756848f2fc64244996bb09879e8530de1b04ae0"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Clock visual and locale rendering pending; do not alter structured Unit without contract validation."
+      ],
+      "verification": "OFFLINE_EXACT_SAVED_FIELDS_AND_LEAVES"
+    },
+    {
+      "problemId": 2178,
+      "expectedContentDigest": "95ad39b38f961d17b92e884b495453d3",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 8701,
+          "order": 1,
+          "value": "4(x+9)=41"
+        },
+        {
+          "correct": false,
+          "id": 8702,
+          "order": 2,
+          "value": "9x+4=41"
+        },
+        {
+          "correct": true,
+          "id": 8703,
+          "order": 3,
+          "value": "4x+9=41"
+        },
+        {
+          "correct": false,
+          "id": 8704,
+          "order": 4,
+          "value": "4x-9=41"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+        "DetailedSolutionAr": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+        "QuestionTextEn": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+        "DetailedSolutionEn": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+      },
+      "after": {
+        "QuestionTextAr": "ضُرب عدد مجهول $x$ في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+        "DetailedSolutionAr": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي $4x$.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+        "QuestionTextEn": "An unknown number $x$ is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+        "DetailedSolutionEn": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives $4x$.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+      },
+      "editorialLeafChanges": [
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "expected": "الضرب في 4 يعطي 4x.",
+          "replacement": "الضرب في 4 يعطي $4x$."
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "expected": "Multiplication by 4 gives 4x.",
+          "replacement": "Multiplication by 4 gives $4x$."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+          "blob": "b756848f2fc64244996bb09879e8530de1b04ae0"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Hint 2 snapshot absent: wrap standalone x only after matching exact original hint; saved verification already has one literal backslash."
+      ],
+      "verification": "OFFLINE_EXACT_SAVED_FIELDS_AND_LEAVES"
+    },
+    {
+      "problemId": 2328,
+      "expectedContentDigest": "13daa26a59263af342e0e186ebc1eedf",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9301,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9302,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 9303,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": true,
+          "id": 9304,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "حل المعادلة $x/5-3=4$.",
+        "DetailedSolutionAr": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+        "QuestionTextEn": "Solve the equation $x/5-3=4$.",
+        "DetailedSolutionEn": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3."
+      },
+      "after": {
+        "QuestionTextAr": "حل المعادلة $\\frac{x}{5}-3=4$.",
+        "DetailedSolutionAr": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nخطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما.",
+        "QuestionTextEn": "Solve the equation $\\frac{x}{5}-3=4$.",
+        "DetailedSolutionEn": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nCommon mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+      },
+      "editorialLeafChanges": [
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "expected": "$x/5=7$",
+          "replacement": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "expected": "$x/5=7$",
+          "replacement": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "expected": "$35/5-3=4$",
+          "replacement": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "expected": "$35/5-3=4$",
+          "replacement": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "expected": "5 ناتج ضرب 5 في الفرق 4−3.",
+          "replacement": "خطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "expected": "5 multiplies five by the difference 4−3.",
+          "replacement": "Common mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+          "blob": "b756848f2fc64244996bb09879e8530de1b04ae0"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Matching distractor reason snapshot absent: align with revised CommonError only after exact before match."
+      ],
+      "verification": "OFFLINE_EXACT_SAVED_FIELDS_AND_LEAVES"
+    },
+    {
+      "problemId": 2555,
+      "expectedContentDigest": "8f5e8775a054c5e8bd73fcf02a0fac73",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10209,
+          "order": 1,
+          "value": "-1.25"
+        },
+        {
+          "correct": true,
+          "id": 10210,
+          "order": 2,
+          "value": "-0.75"
+        },
+        {
+          "correct": false,
+          "id": 10211,
+          "order": 3,
+          "value": "0.75"
+        },
+        {
+          "correct": false,
+          "id": 10212,
+          "order": 4,
+          "value": "-0.6"
+        }
+      ],
+      "before": {
+        "DetailedSolutionAr": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nلا تحذف السالب عند تغيير التمثيل.",
+        "QuestionTextEn": "Which number equals $-\\frac68$?",
+        "DetailedSolutionEn": "Simplify and convert to decimal while preserving the sign.\n\n$-6/8=-3/4$\n\n1. $3/4=0.75$\n\n2. $-6/8=-0.75$\n\n$3/4=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nKeep the negative sign when changing representations."
+      },
+      "after": {
+        "DetailedSolutionAr": "نبسط الكسر ثم نحوله إلى عدد عشري مع الحفاظ على الإشارة.\n\n$-\\frac{6}{8}=-\\frac{3}{4}$\n\n1. $\\frac{3}{4}=0.75$\n\n2. $-\\frac{6}{8}=-0.75$\n\n$\\frac{3}{4}=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nلا تحذف السالب عند تغيير التمثيل.",
+        "QuestionTextEn": "Which number equals $-\\frac{6}{8}$?",
+        "DetailedSolutionEn": "Simplify and convert to decimal while preserving the sign.\n\n$-\\frac{6}{8}=-\\frac{3}{4}$\n\n1. $\\frac{3}{4}=0.75$\n\n2. $-\\frac{6}{8}=-0.75$\n\n$\\frac{3}{4}=0.75$\n\n$-0.75$\n\n$-0.75\\cdot8=-6$\n\nKeep the negative sign when changing representations."
+      },
+      "editorialLeafChanges": [
+        {
+          "path": [
+            "Solution",
+            "FormulaLatex"
+          ],
+          "expected": "-6/8=-3/4",
+          "replacement": "-\\frac{6}{8}=-\\frac{3}{4}"
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "expected": "$3/4=0.75$",
+          "replacement": "$\\frac{3}{4}=0.75$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "expected": "$3/4=0.75$",
+          "replacement": "$\\frac{3}{4}=0.75$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "expected": "$-6/8=-0.75$",
+          "replacement": "$-\\frac{6}{8}=-0.75$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "expected": "$-6/8=-0.75$",
+          "replacement": "$-\\frac{6}{8}=-0.75$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "expected": "$3/4=0.75$",
+          "replacement": "$\\frac{3}{4}=0.75$"
+        },
+        {
+          "path": [
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "expected": "$3/4=0.75$",
+          "replacement": "$\\frac{3}{4}=0.75$"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_FOUR_LIVE_READ_20261130.json",
+          "blob": "b756848f2fc64244996bb09879e8530de1b04ae0"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Saved verification already has one literal backslash. Independent derivation -6/8=-3/4=-0.75 matches option 10210."
+      ],
+      "verification": "OFFLINE_EXACT_SAVED_FIELDS_AND_LEAVES"
+    },
+    {
+      "problemId": 614,
+      "expectedContentDigest": "e0d429399d3f5cd7f21ec0c4077adf02",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "QuestionTextEn": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?",
+        "EditorialDetailsJson": null
+      },
+      "beforeGuards": {
+        "bilingualDetailedSolutionPipeMd5": "3c97f12a8fc1bbed97ef7dd50351f77e"
+      },
+      "after": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.",
+                "En": "The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$."
+              },
+              {
+                "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                "En": "The two perpendicular sides serve as base and height."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$",
+              "En": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$"
+            },
+            "Result": {
+              "Ar": "$36\\,\\mathrm{cm}^2$",
+              "En": "$36\\,\\mathrm{cm}^2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times36=9\\times8$",
+              "En": "$2\\times36=9\\times8$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                "En": "This adds the sides instead of finding area."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                "En": "This is the product before halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الضلع 9.",
+                "En": "This squares the 9 cm side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$.\n\n2. The two perpendicular sides serve as base and height.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height.",
+        "QuestionTextAr": "مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟",
+        "QuestionTextEn": "A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Full original flat solution text absent in this source; require historical solution guard and exact before snapshot before execution.",
+        "Reconcile g1-amend dependency and actual renderer."
+      ],
+      "verification": "OFFLINE_GUARDED_PARTIAL_BEFORE"
+    },
+    {
+      "problemId": 615,
+      "expectedContentDigest": "d7b71958937ac387ea6c6552a6d5ca6f",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "QuestionTextEn": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?",
+        "EditorialDetailsJson": null
+      },
+      "beforeGuards": {
+        "bilingualDetailedSolutionPipeMd5": "e9464e59e44b01cffcfbbc1665890c0a"
+      },
+      "after": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.",
+                "En": "The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$."
+              },
+              {
+                "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                "En": "The 12 cm side is not the given perpendicular height and is not used."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$",
+              "En": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$"
+            },
+            "Result": {
+              "Ar": "$35\\,\\mathrm{cm}^2$",
+              "En": "$35\\,\\mathrm{cm}^2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times35=14\\times5$",
+              "En": "$2\\times35=14\\times5$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                "En": "This halves 12 times 5 instead of the given base times height."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                "En": "This multiplies 12 by 5 without halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                "En": "This halves the product of the base and oblique side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height.",
+        "QuestionTextAr": "مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟",
+        "QuestionTextEn": "A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "holds": [
+        "Full original flat solution text absent in this source; require historical solution guard and exact before snapshot before execution.",
+        "Reconcile g1-amend dependency and actual renderer."
+      ],
+      "verification": "OFFLINE_GUARDED_PARTIAL_BEFORE"
+    }
+  ],
+  "holds": [
+    "No whole JSON overwrite for nested changes. Exact source preconditions and official fingerprint remain required. No runtime tests."
+  ]
+}
