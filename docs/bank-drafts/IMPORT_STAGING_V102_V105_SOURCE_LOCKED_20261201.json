@@ -1,0 +1,2455 @@
+{
+  "status": "SOURCE_LOCKED_STAGING_ONLY_NOT_IMPORT_READY",
+  "sourceHead": "80e8e7fe4eb662e92db9665759c945de1be12f9b",
+  "sources": [
+    {
+      "path": "docs/BANK_V102_DRAFT_20261129.md",
+      "blob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "count": 9
+    },
+    {
+      "path": "docs/BANK_V103_DRAFT_20261129.md",
+      "blob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "count": 9
+    },
+    {
+      "path": "docs/BANK_V104_DRAFT_20261129.md",
+      "blob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "count": 9
+    },
+    {
+      "path": "docs/BANK_V105_DRAFT_20261129.md",
+      "blob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "count": 9
+    }
+  ],
+  "wordingReview": {
+    "path": "docs/bank-drafts/REVIEW_V102_V105_WORDING_20261130.json",
+    "blob": "daea46c9d5cc773443ce8a674a15242c9f5f09b3"
+  },
+  "summary": {
+    "rows": 36,
+    "options": 144,
+    "uniqueKeys": 36,
+    "priorIndependentReviewKeyMatches": 36,
+    "wordingEditsApplied": 9,
+    "localizedOptionRows": 2,
+    "productionWrites": 0
+  },
+  "holds": [
+    "Intermediate source extraction, not final wizard/metadata contract. Do not import.",
+    "Complete per-option bilingual diagnostic reasons, explicit formulas, verification and units; convert localized choices to the established bilingual letter-option storage convention.",
+    "Run scoped read-only Aiven check of published scope, category counts, unused identifiers, bilingual exact and semantic duplicates; validate renderer and rollback rehearsal only in an authorized non-production environment.",
+    "Do not merge PR or publish without explicit owner authorization."
+  ],
+  "rows": [
+    {
+      "key": "v102-benchmark",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تقدير مجموع كسرين",
+        "En": "Estimating a sum of fractions"
+      },
+      "sourceQuestion": {
+        "Ar": "لتقدير $\\frac{5}{12}+\\frac{7}{15}$، استبدل كل كسر بأقرب قيمة إليه من $0$ و$\\frac{1}{2}$ و$1$. ما المجموع التقديري؟",
+        "En": "To estimate $\\frac{5}{12}+\\frac{7}{15}$, replace each fraction by its nearest benchmark among $0$, $\\frac{1}{2}$ and $1$. What is the estimated sum?"
+      },
+      "question": {
+        "Ar": "لتقدير $\\frac{5}{12}+\\frac{7}{15}$، استبدل كل كسر بأقرب قيمة إليه من $0$ و$\\frac{1}{2}$ و$1$. ما المجموع التقديري؟",
+        "En": "To estimate $\\frac{5}{12}+\\frac{7}{15}$, replace each fraction by its nearest benchmark among $0$, $\\frac{1}{2}$ and $1$. What is the estimated sum?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "\\frac{1}{2}",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "1",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "\\frac{3}{2}",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "1",
+      "hints": [
+        {
+          "Ar": "ما نصف كل مقام؟",
+          "En": "What is half of each denominator?"
+        },
+        {
+          "Ar": "قارن بسط كل كسر بنصف مقامه قبل الجمع.",
+          "En": "Compare each numerator with half its denominator before adding."
+        }
+      ],
+      "concept": {
+        "Ar": "التقدير بكسور مرجعية",
+        "En": "Using benchmark fractions."
+      },
+      "solution": {
+        "Ar": "نصف $12$ هو $6$، لذا $\\frac{5}{12}$ قريب من النصف. والكسر $\\frac{7}{15}$ أقل من النصف بمقدار $\\frac{1}{30}$ فقط. في الحالتين النصف أقرب من الصفر أو الواحد. مجموع التقديرين $\\frac{1}{2}+\\frac{1}{2}=1$، والمجموع الحقيقي أقل قليلًا من ذلك.",
+        "En": "Half of 12 is 6, so five twelfths is close to a half. Seven fifteenths is just one thirtieth below a half. In both cases a half is closer than zero or one. The estimate is $\\frac{1}{2}+\\frac{1}{2}=1$, slightly above the actual sum."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-decimal-slip",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Easy",
+      "title": {
+        "Ar": "فحص موضع الفاصلة",
+        "En": "Checking a decimal point"
+      },
+      "sourceQuestion": {
+        "Ar": "وزن قطعة صابون واحدة $0.19$ كغ. كُتبت الأرقام الصحيحة لناتج وزن ست قطع متماثلة، لكن موضع الفاصلة يحتاج إلى فحص. استعمل $0.2$ كغ تقديرًا لوزن القطعة. أي تسجيل معقول بالكيلوغرام؟",
+        "En": "A bar of soap weighs $0.19$ kg. The digits in the weight of six bars are correct, but the decimal point may be misplaced. Use $0.2$ kg per bar to decide which recorded weight in kilograms is reasonable."
+      },
+      "question": {
+        "Ar": "كتلة قطعة صابون واحدة $0.19$ كغ. عند تسجيل كتلة ست قطع متماثلة، كُتبت أرقام الناتج الصحيحة لكن قد يكون موضع الفاصلة العشرية خاطئاً. استعمل $0.2$ كغ تقديراً لكتلة القطعة الواحدة. أي تسجيل معقول بالكيلوغرام؟",
+        "En": "A bar of soap has a mass of $0.19$ kg. The digits in the recorded mass of six identical bars are correct, but the decimal point may be misplaced. Use $0.2$ kg per bar to decide which recorded mass in kilograms is reasonable."
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "0.114",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "11.4",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "114",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "1.14",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "1.14",
+      "hints": [
+        {
+          "Ar": "قدّر وزن القطع الست معًا.",
+          "En": "Estimate the weight of all six bars."
+        },
+        {
+          "Ar": "أي تسجيل يقع قريبًا من التقدير ويقل عنه قليلًا؟",
+          "En": "Which record is close to this estimate and just below it?"
+        }
+      ],
+      "concept": {
+        "Ar": "التحقق من رتبة الناتج",
+        "En": "Checking the size of a decimal product."
+      },
+      "solution": {
+        "Ar": "تقدير الوزن $6\\times0.2=1.2$ كغ. قرّبنا وزن كل قطعة إلى الأعلى قليلًا، إذن الوزن الفعلي أقل قليلًا من $1.2$. التسجيل المناسب هو $1.14$ كغ. للتحقق، ست قطع وزن كل منها $190$ غرامًا تزن $1140$ غرامًا.",
+        "En": "Six bars weigh about $6\\times0.2=1.2$ kg. Rounding each bar upward makes this slightly high. Only $1.14$ kg is just below it. As a check, six 190-gram bars weigh 1,140 grams."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-count-by-mass",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تقدير عدد الخرز بالوزن",
+        "En": "Estimating a bead count by mass"
+      },
+      "sourceQuestion": {
+        "Ar": "تزن عشر خرزات من نوع واحد $19.8$ غرامًا. كتلة خرز الكيس من النوع نفسه $480$ غرامًا بعد طرح كتلة الكيس الفارغ. قدّر عدد الخرزات باستعمال $20$ غرامًا لكل عشر خرزات.",
+        "En": "Ten beads of one kind weigh $19.8$ grams. A bag contains $480$ grams of the same kind of beads after subtracting the empty bag's mass. Estimate the number of beads using $20$ grams for every ten beads."
+      },
+      "question": {
+        "Ar": "تزن عشر خرزات من نوع واحد $19.8$ غرامًا. كتلة خرز الكيس من النوع نفسه $480$ غرامًا بعد طرح كتلة الكيس الفارغ. قدّر عدد الخرزات باستعمال $20$ غرامًا لكل عشر خرزات.",
+        "En": "Ten beads of one kind weigh $19.8$ grams. A bag contains $480$ grams of the same kind of beads after subtracting the empty bag's mass. Estimate the number of beads using $20$ grams for every ten beads."
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "240",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "24",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "480",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "960",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "240",
+      "hints": [
+        {
+          "Ar": "كم مجموعة كتلتها التقريبية عشرون غرامًا توجد في كتلة الخرز؟",
+          "En": "How many groups of about twenty grams fit the mass of the beads?"
+        },
+        {
+          "Ar": "انتبه إلى الفرق بين عدد المجموعات وعدد الخرزات.",
+          "En": "Distinguish the number of groups from the number of beads."
+        }
+      ],
+      "concept": {
+        "Ar": "تقدير العدد من قياس مجموعة مرجعية",
+        "En": "Estimating a count using the mass of a reference group."
+      },
+      "solution": {
+        "Ar": "كتلة عشر خرزات تساوي تقريبًا $20$ غرامًا. إذن لدينا نحو $480\\div20=24$ مجموعة، في كل مجموعة عشر خرزات. التقدير $24\\times10=240$ خرزة. للتحقق، تعطي $240$ خرزة بمعدل غرامين تقريبًا للخرزة كتلة تقارب $480$ غرامًا.",
+        "En": "Ten beads weigh about $20$ grams, so $480\\div20=24$ estimates the number of groups. Each group has ten beads, giving $24\\times10=240$ beads. At about two grams each, 240 beads account for about 480 grams."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-capacity-bound",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "هل تكفي الزجاجات؟",
+        "En": "Will the bottles suffice?"
+      },
+      "sourceQuestion": {
+        "Ar": "لدينا ثماني زجاجات، في كلٍّ منها أكثر من $0.9$ لتر وأقل من لتر واحد. أي كمية من الخيارات نستطيع سكبها بالتأكيد من مجموع الزجاجات؟",
+        "En": "Each of eight bottles contains more than $0.9$ litre but less than one litre. Which listed amount are we guaranteed to be able to pour from the combined bottles?"
+      },
+      "question": {
+        "Ar": "لدينا ثماني زجاجات، في كلٍّ منها أكثر من $0.9$ لتر وأقل من لتر واحد. أي كمية من الخيارات نستطيع سكبها بالتأكيد من مجموع الزجاجات؟",
+        "En": "Each of eight bottles contains more than $0.9$ litre but less than one litre. Which listed amount are we guaranteed to be able to pour from the combined bottles?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "7.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "7.9",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "7.2",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "8",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "7.2",
+      "hints": [
+        {
+          "Ar": "ما أقل مقدار نضمنه من كل زجاجة؟",
+          "En": "What amount can each bottle certainly provide?"
+        },
+        {
+          "Ar": "اجمع هذا المقدار لثماني زجاجات وفكّر فيما يحدث إذا كانت كلها بالكاد تتجاوزه.",
+          "En": "Scale that amount to eight bottles and consider bottles only just above it."
+        }
+      ],
+      "concept": {
+        "Ar": "اتخاذ قرار بالاعتماد على حدّ أدنى",
+        "En": "Making a guarantee from a lower bound."
+      },
+      "solution": {
+        "Ar": "من كل زجاجة نستطيع سكب $0.9$ لتر، فيكفينا المجموع لسكب $8\\times0.9=7.2$ لتر. إذا احتوت كل زجاجة على $0.91$ لتر مثلًا، فالمجموع $7.28$ لتر فقط. هذا المثال يبيّن لماذا لا تُضمن الكميات الثلاث الأكبر.",
+        "En": "Each bottle can provide $0.9$ litre, so together they can provide $8\\times0.9=7.2$ litres. For example, bottles containing $0.91$ litre each would give only $7.28$ litres. That single possible case rules out a guarantee for every larger option."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-round-last",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "متى نقرّب؟",
+        "En": "When should we round?"
+      },
+      "sourceQuestion": {
+        "Ar": "قطعت هناء ثلاث مسافات، طول كل منها $1.4$ كم. تريد تسجيل المسافة الكلية لأقرب كيلومتر. جمعت المسافات أولًا ثم قرّبت مرة واحدة. ما العدد الذي سجّلته؟",
+        "En": "Hana walks three stretches of $1.4$ km each. She records the total to the nearest kilometre by adding first and rounding once. What number does she record?"
+      },
+      "question": {
+        "Ar": "قطعت هناء ثلاث مسافات، طول كل منها $1.4$ كم. تريد تسجيل المسافة الكلية لأقرب كيلومتر. جمعت المسافات أولًا ثم قرّبت مرة واحدة. ما العدد الذي سجّلته؟",
+        "En": "Hana walks three stretches of $1.4$ km each. She records the total to the nearest kilometre by adding first and rounding once. What number does she record?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "3",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "4",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "4.2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "5",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "4",
+      "hints": [
+        {
+          "Ar": "احسب المسافة قبل أي تقريب.",
+          "En": "Find the distance before rounding anything."
+        },
+        {
+          "Ar": "حدّد أقرب عدد صحيح إلى المجموع.",
+          "En": "Find the whole number nearest that total."
+        }
+      ],
+      "concept": {
+        "Ar": "تقريب الناتج النهائي",
+        "En": "Rounding the final result."
+      },
+      "solution": {
+        "Ar": "المسافة الدقيقة $1.4+1.4+1.4=4.2$ كم. تبعد $4.2$ عن $4$ بمقدار $0.2$ وعن $5$ بمقدار $0.8$، فتسجل $4$ كم. أما تقريب كل مسافة أولًا فيعطي $3$ كم ويهمل الأجزاء العشرية الثلاثة.",
+        "En": "The total is $1.4+1.4+1.4=4.2$ km. It is $0.2$ from 4 and $0.8$ from 5, so Hana records 4 km. Rounding each stretch first would discard three decimal parts and give 3 km."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-compatible-pair",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "أعداد قريبة تسهّل الحساب",
+        "En": "A useful pair of nearby numbers"
+      },
+      "sourceQuestion": {
+        "Ar": "أراد تلميذ تقدير تكلفة $24$ دفترًا، سعر الواحد $19$ ريالًا. اقترح أربعة تقديرات سهلة. أيّها أقرب إلى التكلفة الفعلية؟",
+        "En": "A pupil estimates the price of 24 notebooks at 19 riyals each. Which of the four suggested mental estimates is closest to the actual cost?"
+      },
+      "question": {
+        "Ar": "أراد تلميذ تقدير تكلفة $24$ دفترًا، سعر الواحد $19$ ريالًا. اقترح أربعة تقديرات سهلة. أيّها أقرب إلى التكلفة الفعلية؟",
+        "En": "A pupil estimates the price of 24 notebooks at 19 riyals each. Which of the four suggested mental estimates is closest to the actual cost?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "20\\times20",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "25\\times20",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "30\\times15",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "20\\times15",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "30\\times15",
+      "hints": [
+        {
+          "Ar": "استعمل $24\\times20$ ثم اطرح ثمن الزيادة لكل دفتر.",
+          "En": "Start with $24\\times20$ and remove the extra riyal for every notebook."
+        },
+        {
+          "Ar": "قارن بُعد كل اقتراح عن التكلفة التي وجدتها.",
+          "En": "Compare how far each suggestion is from that cost."
+        }
+      ],
+      "concept": {
+        "Ar": "جودة التقدير تُقاس بمقدار الخطأ",
+        "En": "Comparing estimates by absolute error."
+      },
+      "solution": {
+        "Ar": "التكلفة $480-24=456$ ريالًا. تعطي الاقتراحات بالترتيب $400$ و$500$ و$450$ و$300$. الفروق عن $456$ هي $56$ و$44$ و$6$ و$156$. أصغرها $6$، لذا الأقرب هو $30\\times15$.",
+        "En": "The cost is $480-24=456$ riyals. The estimates are 400, 500, 450 and 300, at distances 56, 44, 6 and 156 respectively. The smallest error is 6, from $30\\times15$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-weight-tolerance",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "متى نحتاج إلى تقدير أدق؟",
+        "En": "Choosing the required precision"
+      },
+      "sourceQuestion": {
+        "Ar": "كتلة علبة $2.36$ كغ. يسمح سجلّ الشحن بتقدير يختلف عن الكتلة الفعلية بمقدار لا يزيد على $0.05$ كغ. أي تسجيل من الآتي يحقق الشرط؟",
+        "En": "A parcel weighs $2.36$ kg. Its shipping record may use an estimate within $0.05$ kg of the actual weight. Which listed entry meets the rule?"
+      },
+      "question": {
+        "Ar": "كتلة علبة $2.36$ كغ. يسمح سجلّ الشحن بكتلة تقديرية يختلف مقدارها عن الكتلة الفعلية بما لا يزيد على $0.05$ كغ. أي تسجيل من الآتي يحقق الشرط؟",
+        "En": "A parcel weighs $2.36$ kg. Its shipping record may use an estimate within $0.05$ kg of the actual weight. Which listed entry meets the rule?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "2.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2.3",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2.0",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2.4",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "2.4",
+      "hints": [
+        {
+          "Ar": "الاختلاف هو المسافة بين قيمتين، سواء زدنا أم نقصنا.",
+          "En": "Error is a distance whether the estimate is high or low."
+        },
+        {
+          "Ar": "قارن كل فرق بخمسة أجزاء من مئة.",
+          "En": "Compare each distance with five hundredths."
+        }
+      ],
+      "concept": {
+        "Ar": "التحقق من سماحية خطأ محددة",
+        "En": "Testing estimates against a stated tolerance."
+      },
+      "solution": {
+        "Ar": "الفروق بالترتيب $0.14$ و$0.06$ و$0.36$ و$0.04$ كغ. الفرق الأخير وحده لا يتجاوز $0.05$ كغ، إذن يجوز تسجيل $2.4$ كغ.",
+        "En": "The four distances are $0.14$, $0.06$, $0.36$ and $0.04$ kg. Only the last is at most $0.05$ kg, so $2.4$ kg meets the rule."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "هل يحدّد التقريب الفائز؟",
+        "En": "Can rounded results identify a winner?"
+      },
+      "sourceQuestion": {
+        "Ar": "قرّب فريقان المسافة التي قطعها كل منهما إلى أقرب كيلومتر، فسجّل كل فريق $6$ كم. أي نتيجة يمكن الجزم بها من هذين التسجيلين؟",
+        "En": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?"
+      },
+      "question": {
+        "Ar": "قرّب فريقان المسافة التي قطعها كل منهما إلى أقرب كيلومتر، فسجّل كل فريق $6$ كم. أي نتيجة يمكن الجزم بها من هذين التسجيلين؟",
+        "En": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "Label": {
+            "Ar": "قطع الفريقان المسافة نفسها بالضبط",
+            "En": "The exact distances are equal"
+          },
+          "Letter": "A",
+          "IsCorrect": false
+        },
+        {
+          "Label": {
+            "Ar": "قطع الفريق الأول مسافة أطول",
+            "En": "The first team walked farther"
+          },
+          "Letter": "B",
+          "IsCorrect": false
+        },
+        {
+          "Label": {
+            "Ar": "لا يمكن تحديد أيّهما قطع مسافة أطول أو إن كانا متعادلين",
+            "En": "We cannot tell which walked farther or whether they tied"
+          },
+          "Letter": "C",
+          "IsCorrect": true
+        },
+        {
+          "Label": {
+            "Ar": "الفرق بين المسافتين كيلومتر كامل على الأقل",
+            "En": "The distances differ by at least a full kilometre"
+          },
+          "Letter": "D",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "C",
+      "hints": [
+        {
+          "Ar": "هل توجد مسافتان مختلفتان تُقرّبان إلى ستة؟",
+          "En": "Can two different distances both round to six?"
+        },
+        {
+          "Ar": "جرّب تبديل المسافتين بين الفريقين ثم فكّر في مسافتين متساويتين.",
+          "En": "Swap those distances between the teams, then consider two equal distances."
+        }
+      ],
+      "concept": {
+        "Ar": "أثر التقريب في المقارنة",
+        "En": "Information lost when comparing rounded results."
+      },
+      "solution": {
+        "Ar": "كل من $5.8$ و$6.2$ كم يُقرّب إلى $6$ كم. يمكن إسناد المسافة الأكبر إلى أيّ الفريقين، كما يمكن أن يكون كلاهما قد قطع $6$ كم بالضبط. إذن لا تحسم القيمتان المقربتان الترتيب أو التعادل.",
+        "En": "Both $5.8$ and $6.2$ km round to 6 km. Either team could have walked the longer distance. Both could also have walked exactly 6 km. The reported values cannot settle the order or a tie."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": true
+    },
+    {
+      "key": "v102-batch-bias",
+      "batch": 102,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 81,
+      "skill": 303,
+      "points": 10,
+      "difficulty": "Hard",
+      "title": {
+        "Ar": "أثر التقريب المتكرر",
+        "En": "How a small overestimate adds up"
+      },
+      "sourceQuestion": {
+        "Ar": "تحتوي كل عبوة على $0.98$ لتر. قدّرت سارة محتوى كل عبوة بلتر واحد عند حساب كمية الماء في $25$ عبوة. بكم لتر يزيد تقديرها على الكمية الفعلية؟",
+        "En": "Each bottle holds $0.98$ litre. Sara uses one litre per bottle to estimate the water in 25 bottles. By how many litres does her estimate exceed the actual amount?"
+      },
+      "question": {
+        "Ar": "تحتوي كل عبوة على $0.98$ لتر. قدّرت سارة محتوى كل عبوة بلتر واحد عند حساب كمية الماء في $25$ عبوة. بكم لتر يزيد تقديرها على الكمية الفعلية؟",
+        "En": "Each bottle holds $0.98$ litre. Sara uses one litre per bottle to estimate the water in 25 bottles. By how many litres does her estimate exceed the actual amount?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "0.5",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "0.02",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "24.5",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "0.5",
+      "hints": [
+        {
+          "Ar": "احسب مقدار الزيادة في تقدير عبوة واحدة.",
+          "En": "Find the overestimate for one bottle."
+        },
+        {
+          "Ar": "كم مرة تكررت الزيادة نفسها؟",
+          "En": "How many times does that same error occur?"
+        }
+      ],
+      "concept": {
+        "Ar": "جمع أخطاء التقدير المتساوية",
+        "En": "Accumulation of equal rounding errors."
+      },
+      "solution": {
+        "Ar": "زاد تقدير كل عبوة بمقدار $1-0.98=0.02$ لتر. تكررت الزيادة $25$ مرة، فكان الفرق $25\\times0.02=0.5$ لتر. للتحقق، الكمية الفعلية $24.5$ لتر والتقديرية $25$ لترًا.",
+        "En": "The estimate adds $1-0.98=0.02$ litre per bottle. Across 25 bottles the excess is $25\\times0.02=0.5$ litre. As a check, the actual total is $24.5$ litres and the estimate is 25 litres."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-1",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "إعادة بناء العدد المقسوم",
+        "En": "Reconstructing a dividend"
+      },
+      "sourceQuestion": {
+        "Ar": "وُزّعت أزرار بالتساوي على سبع علب. في كل علبة $18$ زرًا وبقيت أربعة خارج العلب. كم زرًا كان لدينا؟",
+        "En": "Buttons were shared equally among seven boxes. Each box holds 18 buttons and four are left outside. How many buttons were there?"
+      },
+      "question": {
+        "Ar": "وُزّعت أزرار بالتساوي على سبع علب. في كل علبة $18$ زرًا وبقيت أربعة خارج العلب. كم زرًا كان لدينا؟",
+        "En": "Buttons were shared equally among seven boxes. Each box holds 18 buttons and four are left outside. How many buttons were there?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "122",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "126",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "130",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "154",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "130",
+      "hints": [
+        {
+          "Ar": "احسب عدد الأزرار داخل العلب.",
+          "En": "Count the buttons inside the boxes."
+        },
+        {
+          "Ar": "أين تدخل الأزرار الأربعة في العدّ؟",
+          "En": "How should the four outside be counted?"
+        }
+      ],
+      "concept": {
+        "Ar": "القسمة مع باقٍ",
+        "En": "Division with a remainder"
+      },
+      "solution": {
+        "Ar": "في العلب $7\\times18=126$ زرًا. نضيف الباقي مرة واحدة فنحصل على $126+4=130$. والباقي أصغر من سبعة، فلا تكفي الأزرار الخارجية لجولة أخرى من التوزيع.",
+        "En": "The boxes hold $7\\times18=126$ buttons. Adding the four outside once gives $130$. Four is less than seven, so a further complete round of sharing is impossible."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-2",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 4,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "خطأ في منزلة العشرات",
+        "En": "A misplaced partial product"
+      },
+      "sourceQuestion": {
+        "Ar": "لحساب $46\\times23$، جمع إياد $138+92$. العدد الأول صحيح. بأي عدد يجب أن يستبدل $92$؟",
+        "En": "To calculate $46\\times23$, Iyad adds $138+92$. The first number is correct. What should replace 92?"
+      },
+      "question": {
+        "Ar": "لحساب $46\\times23$، جمع إياد $138+92$. العدد الأول صحيح. بأي عدد يجب أن يستبدل $92$؟",
+        "En": "To calculate $46\\times23$, Iyad adds $138+92$. The first number is correct. What should replace 92?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "920",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "92",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "460",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "230",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "920",
+      "hints": [
+        {
+          "Ar": "فكّك $23$ إلى عشرات وآحاد.",
+          "En": "Split 23 into tens and ones."
+        },
+        {
+          "Ar": "ماذا يمثّل الرقم اثنان في العدد $23$؟",
+          "En": "What does the digit two represent in 23?"
+        }
+      ],
+      "concept": {
+        "Ar": "القيمة المكانية في الضرب",
+        "En": "Place value in multiplication"
+      },
+      "solution": {
+        "Ar": "الناتج $138$ يساوي $46\\times3$. الجزء الآخر هو $46\\times20=920$ لأن الاثنين عشرَتان. للتحقق، $920+138=1058$.",
+        "En": "The 138 accounts for $46\\times3$. The other part is $46\\times20=920$ because the two represents two tens. Together they give $920+138=1058$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-3",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تقسيم حمولة على رحلتين",
+        "En": "Sharing the load across two trips"
+      },
+      "sourceQuestion": {
+        "Ar": "تنقل عربة $18$ صندوقًا في كل رحلة كاملة. قامت برحلتين كاملتين. يحمل كل صندوق ست زجاجات، لكن صندوقًا واحدًا فقط كان فارغًا. كم زجاجة نقلت؟",
+        "En": "A cart carries 18 boxes per full trip and makes two full trips. Each box contains six bottles except for one empty box across both trips. How many bottles were transported?"
+      },
+      "question": {
+        "Ar": "تنقل عربة $18$ صندوقًا في كل رحلة كاملة. قامت برحلتين كاملتين. يحمل كل صندوق ست زجاجات، لكن صندوقًا واحدًا فقط كان فارغًا. كم زجاجة نقلت؟",
+        "En": "A cart carries 18 boxes per full trip and makes two full trips. Each box contains six bottles except for one empty box across both trips. How many bottles were transported?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "204",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "216",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "215",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "210",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "210",
+      "hints": [
+        {
+          "Ar": "احسب عدد الصناديق في الرحلتين.",
+          "En": "Count the boxes on both trips."
+        },
+        {
+          "Ar": "استبعد الصندوق الفارغ قبل عدّ الزجاجات.",
+          "En": "Exclude the empty box before counting bottles."
+        }
+      ],
+      "concept": {
+        "Ar": "تعديل عدد المجموعات قبل الضرب",
+        "En": "Adjusting the group count"
+      },
+      "solution": {
+        "Ar": "نُقل $2\\times18=36$ صندوقًا. منها $35$ صندوقًا فيه زجاجات، فيكون العدد $35\\times6=210$. أو نطرح ست زجاجات من حمولة كاملة مقدارها $216$.",
+        "En": "There are $2\\times18=36$ boxes, and 35 contain bottles. Thus $35\\times6=210$ bottles were moved. Equivalently, subtract six from a full load of 216."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-4",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "شريط المهام المتكرر",
+        "En": "A repeating job schedule"
+      },
+      "sourceQuestion": {
+        "Ar": "يطبع جهاز أربع بطاقات بيضاء ثم بطاقة زرقاء، ويكرر الترتيب من البداية. كم بطاقة زرقاء توجد بين أول $38$ بطاقة؟",
+        "En": "A machine prints four white cards followed by one blue card and repeats this pattern from the start. How many blue cards occur among the first 38?"
+      },
+      "question": {
+        "Ar": "يطبع جهاز أربع بطاقات بيضاء ثم بطاقة زرقاء، ويكرر الترتيب من البداية. كم بطاقة زرقاء توجد بين أول $38$ بطاقة؟",
+        "En": "A machine prints four white cards followed by one blue card and repeats this pattern from the start. How many blue cards occur among the first 38?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "8",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "7",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "9",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "6",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "7",
+      "hints": [
+        {
+          "Ar": "كم بطاقة في دورة واحدة؟",
+          "En": "How many cards form one cycle?"
+        },
+        {
+          "Ar": "افحص ألوان البطاقات في بداية الدورة الناقصة.",
+          "En": "Check the colours at the start of the incomplete cycle."
+        }
+      ],
+      "concept": {
+        "Ar": "دورات كاملة وباقٍ",
+        "En": "Complete cycles and leftovers"
+      },
+      "solution": {
+        "Ar": "كل خمس بطاقات فيها بطاقة زرقاء واحدة. يساوي $38$ سبع دورات وثلاث بطاقات، لأن $38=7\\times5+3$. البطاقات الثلاث التالية بيضاء، فيبقى عدد الزرقاء سبعًا.",
+        "En": "Each group of five contains one blue card. Since $38=7\\times5+3$, seven groups finish and three more white cards follow. The total is seven blue cards."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-5",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "اختيار وجبة بشرط",
+        "En": "Counting permitted lunches"
+      },
+      "sourceQuestion": {
+        "Ar": "في المقصف أربعة أنواع شطائر وثلاثة مشروبات. الوجبة شطيرة ومشروب. مع شطيرة الجبن وحدها يُمنع اختيار العصير، وهو أحد المشروبات الثلاثة. كم وجبة مختلفة مسموحة؟",
+        "En": "A canteen has four sandwiches and three drinks. A lunch pairs one of each. Juice is one of the drinks and cannot be paired with the cheese sandwich. All other pairs are permitted. How many different lunches are allowed?"
+      },
+      "question": {
+        "Ar": "في المقصف أربعة أنواع من الشطائر وثلاثة أنواع من المشروبات. تتألف الوجبة من شطيرة واحدة ومشروب واحد. العصير أحد المشروبات الثلاثة، ولا يُسمح باختياره مع شطيرة الجبن. جميع الاختيارات الأخرى مسموحة. كم وجبة مختلفة يمكن اختيارها؟",
+        "En": "A canteen has four types of sandwich and three types of drink. A lunch pairs one of each. Juice is one of the drinks and cannot be paired with the cheese sandwich. All other pairs are permitted. How many different lunches are allowed?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "7",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "9",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "11",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "12",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "11",
+      "hints": [
+        {
+          "Ar": "احسب عدد الأزواج الممكنة أولًا.",
+          "En": "Count all possible pairs first."
+        },
+        {
+          "Ar": "هل يُستبعد العصير مع كل الشطائر أم مع شطيرة واحدة؟",
+          "En": "Is juice excluded with every sandwich or just one?"
+        }
+      ],
+      "concept": {
+        "Ar": "عدّ الأزواج بالضرب",
+        "En": "Counting choices by multiplication"
+      },
+      "solution": {
+        "Ar": "قبل الشرط توجد $4\\times3=12$ وجبة. نطرح زوج الجبن والعصير فقط فيبقى $11$. للتحقق، للجبن خياران ولكل واحدة من الشطائر الثلاث الأخرى ثلاثة خيارات.",
+        "En": "There are $4\\times3=12$ unrestricted lunches. Remove the single cheese-and-juice pair to get 11. As a check, cheese has two choices and the other three sandwiches have three each."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-6",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 4,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "أرقام مطموسة",
+        "En": "Recovering a missing digit"
+      },
+      "sourceQuestion": {
+        "Ar": "كتب طالب $3\\square\\times6=222$. يمثّل المربّع رقم الآحاد في عدد من رقمين. ما الرقم المطموس؟",
+        "En": "A pupil writes $3\\square\\times6=222$. The square is the ones digit of a two-digit number. Which digit is missing?"
+      },
+      "question": {
+        "Ar": "كتب طالب $3\\square\\times6=222$. يمثّل المربّع رقم الآحاد في عدد من رقمين. ما الرقم المطموس؟",
+        "En": "A pupil writes $3\\square\\times6=222$. The square is the ones digit of a two-digit number. Which digit is missing?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "7",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "6",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "4",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "7",
+      "hints": [
+        {
+          "Ar": "احسب مساهمة الثلاث عشرات في الناتج.",
+          "En": "Find the contribution of the three tens."
+        },
+        {
+          "Ar": "اقسم ما بقي من الناتج على ستة.",
+          "En": "Divide the rest of the product by six."
+        }
+      ],
+      "concept": {
+        "Ar": "تفكيك العامل",
+        "En": "Decomposing a factor"
+      },
+      "solution": {
+        "Ar": "العشرات تعطي $30\\times6=180$. يبقى $222-180=42$، وتكون الآحاد $42\\div6=7$. التحقق: $37\\times6=222$.",
+        "En": "The tens contribute $30\\times6=180$. The remaining $222-180=42$ comes from the ones, so the missing digit is $42\\div6=7$. Check: $37\\times6=222$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-7",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "مجموعتان من المتطوعين",
+        "En": "Two teams packing at once"
+      },
+      "sourceQuestion": {
+        "Ar": "يجهز فريقان $8$ و$6$ طرود في الساعة على الترتيب. عملا معًا ساعتين ثم عمل الفريق الثاني ساعة أخرى بمفرده، بالمعدلين نفسيهما. كم طردًا جهّزا؟",
+        "En": "Two teams pack 8 and 6 parcels per hour respectively. Both work for two hours, then the second team works one more hour alone, at the same rates. How many parcels do they pack?"
+      },
+      "question": {
+        "Ar": "يجهز فريقان $8$ و$6$ طرود في الساعة على الترتيب. عملا معًا ساعتين ثم عمل الفريق الثاني ساعة أخرى بمفرده، بالمعدلين نفسيهما. كم طردًا جهّزا؟",
+        "En": "Two teams pack 8 and 6 parcels per hour respectively. Both work for two hours, then the second team works one more hour alone, at the same rates. How many parcels do they pack?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "28",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "36",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "42",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "34",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "34",
+      "hints": [
+        {
+          "Ar": "ما عدد الطرود في ساعة مشتركة؟",
+          "En": "How many parcels are packed in a shared hour?"
+        },
+        {
+          "Ar": "من بقي في الساعة الأخيرة؟",
+          "En": "Which team works in the last hour?"
+        }
+      ],
+      "concept": {
+        "Ar": "معدل ثابت عبر فترتين",
+        "En": "Constant rates across two intervals"
+      },
+      "solution": {
+        "Ar": "في الساعتين المشتركتين يجهزان $2\\times(8+6)=28$ طردًا. يضيف الفريق الثاني ستة، فيكون المجموع $34$. ويمكن جمع إنتاج كل فريق: $16+18=34$.",
+        "En": "Together they pack $2\\times(8+6)=28$ parcels. The second team adds six, giving 34. Counting by team gives the same total, $16+18=34$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-8",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 4,
+      "points": 10,
+      "difficulty": "Easy",
+      "title": {
+        "Ar": "تبديل العاملين لا يغيّر العدد",
+        "En": "Transposing an array"
+      },
+      "sourceQuestion": {
+        "Ar": "رُتبت صور في صفحة على شكل $7$ صفوف، في كل صف $12$ صورة. أُديرت الصفحة ربع دورة. كم صورة أصبحت في كل صف أفقي جديد؟",
+        "En": "A page holds seven rows of twelve pictures. It is turned a quarter turn. How many pictures are in each new horizontal row?"
+      },
+      "question": {
+        "Ar": "رُتبت صور في صفحة على شبكة مستطيلة من $7$ صفوف أفقية، في كل صف $12$ صورة مصطفة في أعمدة. أُديرت الصفحة ربع دورة. كم صورة أصبحت في كل صف أفقي جديد؟",
+        "En": "A page holds a rectangular array of seven horizontal rows of twelve pictures, aligned in columns. The page is turned a quarter turn. How many pictures are in each new horizontal row?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "12",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "7",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "19",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "84",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "7",
+      "hints": [
+        {
+          "Ar": "تتبّع عمودًا واحدًا قبل تدوير الصفحة.",
+          "En": "Trace one column before turning the page."
+        },
+        {
+          "Ar": "أي صفّ يتكوّن من ذلك العمود بعدها؟",
+          "En": "Which row does that column become afterward?"
+        }
+      ],
+      "concept": {
+        "Ar": "الصفوف والأعمدة وتبديل العاملين",
+        "En": "Rows, columns and commutativity"
+      },
+      "solution": {
+        "Ar": "قبل التدوير في كل عمود صورة من كل صف، أي سبع صور. يصبح العمود صفًا أفقيًا بعد التدوير، فيحتوي الصف الجديد سبع صور. يبقى المجموع $7\\times12=12\\times7$.",
+        "En": "Each original column contains one picture from each of seven rows. Turning the page makes that column a horizontal row, so the new row holds seven pictures. The total stays $7\\times12=12\\times7$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v103-9",
+      "batch": 103,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 33,
+      "skill": 6,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "حصص متساوية مع احتياطي",
+        "En": "Equal shares with a reserve"
+      },
+      "sourceQuestion": {
+        "Ar": "تتوفر $125$ ورقة. يجب أن تبقى عشر أوراق على الأقل احتياطًا. ما أكبر عدد من الأوراق يمكن إعطاؤه لكل واحدة من ثماني مجموعات بالتساوي؟",
+        "En": "There are 125 sheets and at least ten must remain in reserve. What is the greatest equal whole-number share for each of eight groups?"
+      },
+      "question": {
+        "Ar": "تتوفر $125$ ورقة. يجب أن تبقى عشر أوراق على الأقل احتياطاً. ما أكبر عدد صحيح من الأوراق يمكن إعطاؤه لكل مجموعة من ثماني مجموعات بالتساوي؟",
+        "En": "There are 125 sheets and at least ten must remain in reserve. What is the greatest equal whole-number share for each of eight groups?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "15",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "13",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "14",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "16",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "14",
+      "hints": [
+        {
+          "Ar": "احجز الحد الأدنى المطلوب أولًا.",
+          "En": "Set aside the minimum reserve first."
+        },
+        {
+          "Ar": "اختبر الحصة المقترحة ثم حصة أكبر بورقة.",
+          "En": "Test the proposed share and then one sheet more."
+        }
+      ],
+      "concept": {
+        "Ar": "القسمة مع قيد على الباقي",
+        "En": "Maximizing an equal share with a reserve"
+      },
+      "solution": {
+        "Ar": "يبقى للتوزيع $125-10=115$ ورقة. تكفي $8\\times14=112$ ورقة، فتبقى $13$ احتياطًا. إعطاء $15$ لكل مجموعة يحتاج إلى $120$ ولا يترك إلا خمسًا، إذن الحد الأقصى $14$.",
+        "En": "At most $125-10=115$ sheets may be distributed. Giving 14 each uses $8\\times14=112$ and leaves 13 in reserve. Giving 15 each would use 120 and leave only five, so 14 is the maximum."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-1",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 320,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تدريج المخبار",
+        "En": "Reading a graduated cylinder"
+      },
+      "sourceQuestion": {
+        "Ar": "بين علامتي $200$ و$300$ مل على مخبار خمس مسافات متساوية. بلغ الماء العلامة الثانية بعد $200$ مل باتجاه الأعلى. ما القراءة بالملليلتر؟",
+        "En": "There are five equal intervals between the 200 mL and 300 mL marks on a cylinder. The water reaches the second mark above 200 mL. What is the reading in millilitres?"
+      },
+      "question": {
+        "Ar": "بين علامتي $200$ و$300$ مل على مخبار مدرّج خمس مسافات متساوية. يقع أسفل السطح المقعّر للماء عند العلامة الثانية فوق $200$ مل. ما القراءة بالملليلتر؟",
+        "En": "There are five equal intervals between the 200 mL and 300 mL marks on a graduated cylinder. The bottom of the water meniscus reaches the second mark above 200 mL. What is the reading in millilitres?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "220",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "240",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "250",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "260",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "240",
+      "hints": [
+        {
+          "Ar": "ما الفرق بين القراءتين المعلومتين؟",
+          "En": "Find the difference between the labelled readings."
+        },
+        {
+          "Ar": "اقسمه على عدد المسافات ثم تقدّم مسافتين.",
+          "En": "Divide by the number of intervals and move up two intervals."
+        }
+      ],
+      "concept": {
+        "Ar": "قيمة الفاصل على التدريج",
+        "En": "Scale intervals"
+      },
+      "solution": {
+        "Ar": "تمثّل المسافة الواحدة $(300-200)\\div5=20$ مل. بعد مسافتين تصبح القراءة $200+2\\times20=240$ مل. العلامة الثالثة عند $260$ مل.",
+        "En": "One interval represents $(300-200)\\div5=20$ mL. Two intervals above 200 gives $200+2\\times20=240$ mL. The next mark would be 260 mL."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-2",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 322,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "ميزان يبدأ فوق الصفر",
+        "En": "A scale with a positive offset"
+      },
+      "sourceQuestion": {
+        "Ar": "يشير ميزان فارغ إلى $80$ غرامًا. يزيد عرضه عن الكتلة الحقيقية بالمقدار نفسه دائمًا. عند وضع طرد عليه أظهر $2.1$ كغ. ما كتلة الطرد الفعلية بالغرام؟",
+        "En": "An empty scale reads 80 grams. Every reading exceeds the true mass by that same amount. A parcel gives a reading of 2.1 kg. What is its true mass in grams?"
+      },
+      "question": {
+        "Ar": "يشير ميزان فارغ إلى $80$ غرامًا. يزيد عرضه عن الكتلة الحقيقية بالمقدار نفسه دائمًا. عند وضع طرد عليه أظهر $2.1$ كغ. ما كتلة الطرد الفعلية بالغرام؟",
+        "En": "An empty scale reads 80 grams. Every reading exceeds the true mass by that same amount. A parcel gives a reading of 2.1 kg. What is its true mass in grams?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "2180",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2080",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2100",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2020",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "2020",
+      "hints": [
+        {
+          "Ar": "عبّر عن قراءة الطرد بالغرام.",
+          "En": "Express the parcel reading in grams."
+        },
+        {
+          "Ar": "هل زاد الميزان على الكتلة الحقيقية أم أنقص منها؟",
+          "En": "Did the scale add to the true mass or subtract from it?"
+        }
+      ],
+      "concept": {
+        "Ar": "توحيد الوحدات وتصحيح انحراف الصفر",
+        "En": "Unit conversion and zero offset"
+      },
+      "solution": {
+        "Ar": "القراءة $2.1\\times1000=2100$ غرام. تشمل القراءة زيادة $80$ غرامًا، فنطرحها: $2100-80=2020$. التحقق: $2020+80=2100$.",
+        "En": "The reading is $2.1\\times1000=2100$ g. It includes an 80 g excess, giving $2100-80=2020$ g. Adding the offset recovers 2100 g."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-3",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 321,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "طريقان على خريطة",
+        "En": "Two routes on a map"
+      },
+      "sourceQuestion": {
+        "Ar": "يمثّل كل سنتيمتر على خريطة $200$ متر على الأرض. طول الطريق الأول على الخريطة $6$ سم والثاني $4.5$ سم. كم مترًا يوفّر اختيار الطريق الأقصر؟",
+        "En": "On a map, each centimetre represents 200 metres on the ground. Two routes measure 6 cm and 4.5 cm on the map. How many metres are saved by choosing the shorter route?"
+      },
+      "question": {
+        "Ar": "يمثّل كل سنتيمتر على خريطة $200$ متر على الأرض. طول الطريق الأول على الخريطة $6$ سم والثاني $4.5$ سم. كم مترًا يوفّر اختيار الطريق الأقصر؟",
+        "En": "On a map, each centimetre represents 200 metres on the ground. Two routes measure 6 cm and 4.5 cm on the map. How many metres are saved by choosing the shorter route?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "300",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "150",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "900",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "1200",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "300",
+      "hints": [
+        {
+          "Ar": "احسب فرق طولي الطريقين على الخريطة.",
+          "En": "Find the difference on the map."
+        },
+        {
+          "Ar": "ما المسافة الحقيقية المقابلة لكل سنتيمتر من الفرق؟",
+          "En": "How far on the ground is each centimetre of that difference?"
+        }
+      ],
+      "concept": {
+        "Ar": "مقياس الرسم وفرق الأطوال",
+        "En": "Distance differences using scale"
+      },
+      "solution": {
+        "Ar": "فرق الرسم $6-4.5=1.5$ سم. فرق المسافة $1.5\\times200=300$ متر. للتحقق، طولا الطريقين $1200$ و$900$ متر.",
+        "En": "The map difference is $6-4.5=1.5$ cm. On the ground it is $1.5\\times200=300$ metres. The full route distances, 1,200 and 900 metres, confirm this."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-4",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 320,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تسرب الماء",
+        "En": "Measuring a leak"
+      },
+      "sourceQuestion": {
+        "Ar": "جمع إناء $180$ مل من صنبور يسرّب الماء بمعدل ثابت خلال ست دقائق. إذا كان الإناء فارغًا عند البدء وسعته $0.75$ لتر، فبعد كم دقيقة من بدء التجميع يمتلئ؟",
+        "En": "A container collects 180 mL in six minutes from a tap leaking at a steady rate. It starts empty and holds 0.75 litre. How many minutes after collection begins will it be full?"
+      },
+      "question": {
+        "Ar": "جمع إناء $180$ مل من صنبور يسرّب الماء بمعدل ثابت خلال ست دقائق. إذا كان الإناء فارغًا عند البدء وسعته $0.75$ لتر، فبعد كم دقيقة من بدء التجميع يمتلئ؟",
+        "En": "A container collects 180 mL in six minutes from a tap leaking at a steady rate. It starts empty and holds 0.75 litre. How many minutes after collection begins will it be full?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "19",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "30",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "25",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "45",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "25",
+      "hints": [
+        {
+          "Ar": "احسب كمية الماء المتسربة في دقيقة.",
+          "En": "Find the volume collected in one minute."
+        },
+        {
+          "Ar": "اكتب السعة بالملليلتر ثم احسب الزمن منذ البداية.",
+          "En": "Convert the capacity to millilitres, then find the time from the start."
+        }
+      ],
+      "concept": {
+        "Ar": "ربط السعة بمعدل ملء مقاس",
+        "En": "Relating capacity to a measured filling rate."
+      },
+      "solution": {
+        "Ar": "يتجمّع $180\\div6=30$ مل كل دقيقة. سعة الإناء $750$ مل، فيلزم $750\\div30=25$ دقيقة منذ بدء التجميع. أما $19$ دقيقة فهي الزمن المتبقي بعد الدقائق الست الأولى.",
+        "En": "The tap delivers $180\\div6=30$ mL per minute. The capacity is 750 mL, so filling from empty takes $750\\div30=25$ minutes. Nineteen minutes is the time still needed after the first six minutes."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-5",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 322,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "مقارنة حدّ الشحن",
+        "En": "A shipment at the weight limit"
+      },
+      "sourceQuestion": {
+        "Ar": "يسمح الناقل بطرد كتلته $2$ كغ على الأكثر. كتلة العلبة الفارغة $140$ غرامًا، وكتلة كل دفتر $310$ غرامات. كم دفترًا على الأكثر يوضع في العلبة؟",
+        "En": "A parcel may weigh at most 2 kg. Its empty box weighs 140 g and each notebook weighs 310 g. What is the greatest number of notebooks the box may contain?"
+      },
+      "question": {
+        "Ar": "يسمح الناقل بطرد كتلته $2$ كغ على الأكثر. كتلة العلبة الفارغة $140$ غرامًا، وكتلة كل دفتر $310$ غرامات. كم دفترًا على الأكثر يوضع في العلبة؟",
+        "En": "A parcel may weigh at most 2 kg. Its empty box weighs 140 g and each notebook weighs 310 g. What is the greatest number of notebooks the box may contain?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "6",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "7",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "8",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "6",
+      "hints": [
+        {
+          "Ar": "حوّل الحدّ إلى غرامات.",
+          "En": "Convert the limit to grams."
+        },
+        {
+          "Ar": "اطرح كتلة العلبة ثم تحقّق من قبول المساواة بالحد.",
+          "En": "Remove the box mass, then check whether equality is allowed."
+        }
+      ],
+      "concept": {
+        "Ar": "كتلة صافية ضمن حدّ شامل",
+        "En": "Net mass under an inclusive limit"
+      },
+      "solution": {
+        "Ar": "الحد $2000$ غرام، والمتاح للدفاتر $2000-140=1860$ غرامًا. ستة دفاتر تزن $6\\times310=1860$، فيساوي الطرد الحد المسموح. الدفتر السابع يتجاوزه.",
+        "En": "The limit is 2,000 g, leaving $2000-140=1860$ g for notebooks. Six weigh $6\\times310=1860$ g, so the parcel exactly meets the limit. A seventh would exceed it."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-6",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 323,
+      "points": 10,
+      "difficulty": "Easy",
+      "title": {
+        "Ar": "سجلّ المسافة",
+        "En": "A distance record"
+      },
+      "sourceQuestion": {
+        "Ar": "في سجلّ رحلة كُتبت المسافة $3$ كيلومترات و$45$ مترًا. أي عدد عشري يمثّل المسافة نفسها بالكيلومترات؟",
+        "En": "A journey record gives a distance of 3 kilometres and 45 metres. Which decimal gives that same distance in kilometres?"
+      },
+      "question": {
+        "Ar": "في سجلّ رحلة كُتبت المسافة $3$ كيلومترات و$45$ مترًا. أي عدد عشري يمثّل المسافة نفسها بالكيلومترات؟",
+        "En": "A journey record gives a distance of 3 kilometres and 45 metres. Which decimal gives that same distance in kilometres?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "3.45",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "3.0045",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "34.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "3.045",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "3.045",
+      "hints": [
+        {
+          "Ar": "ما الجزء من الكيلومتر الذي يمثله متر واحد؟",
+          "En": "What fraction of a kilometre is one metre?"
+        },
+        {
+          "Ar": "حوّل الأمتار وحدها ثم أضف الكيلومترات الكاملة.",
+          "En": "Convert just the metres, then add the whole kilometres."
+        }
+      ],
+      "concept": {
+        "Ar": "القيمة المنزلية عند التحويل",
+        "En": "Decimal place value in conversion"
+      },
+      "solution": {
+        "Ar": "لأن الكيلومتر $1000$ متر، فإن $45$ مترًا تساوي $45\\div1000=0.045$ كم. إضافة الثلاثة تعطينا $3.045$ كم. نتحقق بضربها في $1000$ لنحصل على $3045$ مترًا.",
+        "En": "A kilometre is 1,000 m, so 45 m is $45\\div1000=0.045$ km. Adding three gives $3.045$ km. Multiplying back by 1,000 gives 3,045 m."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-7",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 321,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "عجلة قياس المسافة",
+        "En": "A measuring wheel"
+      },
+      "sourceQuestion": {
+        "Ar": "عايرت سلمى عجلة قياس على أرض مستوية. في عشر دورات كاملة دون انزلاق تقدّمت العجلة $4$ أمتار. ثم قاست بها مسارًا آخر، فدارت $15$ دورة كاملة دون انزلاق. ما طول المسار الآخر بالمتر؟",
+        "En": "Salma calibrates a measuring wheel on level ground. Ten complete turns without slipping carry it 4 metres. On another path it makes 15 complete turns without slipping. How long is the other path in metres?"
+      },
+      "question": {
+        "Ar": "عايرت سلمى عجلة قياس على أرض مستوية. في عشر دورات كاملة دون انزلاق تقدّمت العجلة $4$ أمتار. ثم قاست بها مساراً آخر على أرض مستوية، فدارت $15$ دورة كاملة دون انزلاق. ما طول المسار الآخر بالمتر؟",
+        "En": "Salma calibrates a measuring wheel on level ground. Ten complete turns without slipping carry it 4 metres. On another level path it makes 15 complete turns without slipping. How long is the other path in metres?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "6",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "4.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "10",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "60",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "6",
+      "hints": [
+        {
+          "Ar": "ماذا تمثّل دورة واحدة من حيث المسافة؟",
+          "En": "What distance does a single turn represent?"
+        },
+        {
+          "Ar": "يمكنك تجزئة الدورات الخمس عشرة إلى عشر دورات وخمس.",
+          "En": "You can split fifteen turns into ten turns and five turns."
+        }
+      ],
+      "concept": {
+        "Ar": "معايرة وحدة طول متكررة",
+        "En": "Calibrating a repeated unit of distance."
+      },
+      "solution": {
+        "Ar": "العشر دورات تقطع $4$ أمتار. خمس دورات هي نصف عشر، فتقطع مترين. تقطع الدورات الخمس عشرة $4+2=6$ أمتار. ويمكن التحقق باستعمال مسافة الدورة الواحدة: $15\\times0.4=6$.",
+        "En": "Ten turns cover 4 metres. Five turns are half as many, so they cover 2 metres. Fifteen turns cover $4+2=6$ metres. Checking by the distance per turn gives $15\\times0.4=6$."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-8",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 320,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "كمية الماء المنقولة",
+        "En": "Water transferred between jugs"
+      },
+      "sourceQuestion": {
+        "Ar": "في الإبريق الأول $900$ مل وفي الثاني $300$ مل. صُبّ بعض الماء من الأول إلى الثاني حتى تساوت الكميتان. كم ملليلترًا انتقل؟",
+        "En": "One jug holds 900 mL of water and a second holds 300 mL. Water is poured from the first into the second until they contain equal amounts. How many millilitres were transferred?"
+      },
+      "question": {
+        "Ar": "في الإبريق الأول $900$ مل وفي الثاني $300$ مل. صُبّ بعض الماء من الأول إلى الثاني حتى تساوت الكميتان. كم ملليلترًا انتقل؟",
+        "En": "One jug holds 900 mL of water and a second holds 300 mL. Water is poured from the first into the second until they contain equal amounts. How many millilitres were transferred?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "600",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "150",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "450",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "300",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "300",
+      "hints": [
+        {
+          "Ar": "احسب كمية الماء في الإبريقين معًا.",
+          "En": "Find the total water in both jugs."
+        },
+        {
+          "Ar": "قارن حصة الإبريق الثاني بعد التساوي بما كان فيه أولًا.",
+          "En": "Compare the second jug’s equal share with its starting amount."
+        }
+      ],
+      "concept": {
+        "Ar": "ثبات كمية السائل عند النقل",
+        "En": "Conserving volume during transfer"
+      },
+      "solution": {
+        "Ar": "المجموع $900+300=1200$ مل، وبعد التساوي في كل إبريق $600$ مل. زاد الثاني من $300$ إلى $600$، فنُقل $300$ مل. والأول صار فيه $900-300=600$ مل.",
+        "En": "The total is $900+300=1200$ mL, so each jug ends with 600 mL. The second gains $600-300=300$ mL. The first also ends at $900-300=600$ mL."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v104-9",
+      "batch": 104,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "stage": 1,
+      "track": 5,
+      "track_code": "grade-5",
+      "category": 82,
+      "skill": 323,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "اختيار قطعة بديلة",
+        "En": "Choosing a replacement strip"
+      },
+      "sourceQuestion": {
+        "Ar": "يجب أن يكون طول قطعة بديلة بين $7.5$ سم و$8$ سم شاملًا الحدّين. أي قطعة من الأطوال المقاسة بالملليمتر تصلح؟",
+        "En": "A replacement strip must be at least 7.5 cm long and at most 8 cm long. Which listed length in millimetres meets that requirement?"
+      },
+      "question": {
+        "Ar": "يجب أن يكون طول قطعة بديلة بين $7.5$ سم و$8$ سم شاملًا الحدّين. أي قطعة من الأطوال المقاسة بالملليمتر تصلح؟",
+        "En": "A replacement strip must be at least 7.5 cm long and at most 8 cm long. Which listed length in millimetres meets that requirement?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "74",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "81",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "78",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "750",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "78",
+      "hints": [
+        {
+          "Ar": "كم ملليمترًا في السنتيمتر؟",
+          "En": "How many millimetres are in a centimetre?"
+        },
+        {
+          "Ar": "حوّل الحدّين كليهما إلى الملليمتر قبل المقارنة.",
+          "En": "Convert both endpoints to millimetres before comparing."
+        }
+      ],
+      "concept": {
+        "Ar": "مقارنة مجال بعد توحيد الوحدة",
+        "En": "Comparing with a range in common units"
+      },
+      "solution": {
+        "Ar": "الحد الأدنى $7.5\\times10=75$ مم والأعلى $8\\times10=80$ مم. يقع $78$ مم بينهما. الخيار $74$ أقصر من المطلوب و$81$ و$750$ أطول منه.",
+        "En": "The minimum is $7.5\\times10=75$ mm and the maximum is $8\\times10=80$ mm. The 78 mm strip lies in that range. The 74 mm strip is too short, and 81 and 750 mm are too long."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-1",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "تغيير المستوى المرجعي",
+        "En": "Changing the reference level"
+      },
+      "sourceQuestion": {
+        "Ar": "في مبنى، سُمّي الطابق الأرضي صفرًا، والطوابق فوقه موجبة. أُعيد ترقيم الطوابق بحيث أصبح الطابق الذي كان رقمه $3$ هو الصفر الجديد، مع بقاء المسافة بين الطوابق ووضع الإشارات كما كانا. ما الرقم الجديد للطابق الذي كان رقمه $1$؟",
+        "En": "In a building, the ground floor was labelled zero and floors above it positive. The floor formerly labelled $3$ becomes the new zero; spacing and sign direction stay the same. What is the new label of the floor formerly labelled $1$?"
+      },
+      "question": {
+        "Ar": "في مبنى، رُقّم الطابق الأرضي بالعدد صفر، وتزداد أرقام الطوابق بمقدار واحد كلما صعدنا طابقاً. أُعيد الترقيم ليصبح الطابق الذي كان رقمه $3$ هو الصفر الجديد، مع بقاء اتجاه التزايد ومقداره كما كانا. ما الرقم الجديد للطابق الذي كان رقمه $1$؟",
+        "En": "In a building, the ground floor was labelled zero, and floor labels increase by one per floor upward. The floor formerly labelled $3$ becomes the new zero, with the same direction and increment of numbering. What is the new label of the floor formerly labelled $1$?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "-2",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "4",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-3",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "-2",
+      "hints": [
+        {
+          "Ar": "حدّد الصفر الجديد أولًا.",
+          "En": "Locate the new zero first."
+        },
+        {
+          "Ar": "كم طابقًا يقع الطابق المطلوب أسفل هذا الصفر؟",
+          "En": "How many floors below it is the requested floor?"
+        }
+      ],
+      "concept": {
+        "Ar": "الإشارة بالنسبة إلى مرجع متغير",
+        "En": "Signed positions relative to a changing reference."
+      },
+      "solution": {
+        "Ar": "الطابق المطلوب يقع طابقين أسفل المرجع الجديد، لذا رقمه $1-3=-2$. إذا أضفنا $3$ إلى الرقم الجديد نحصل على رقمه القديم $1$.",
+        "En": "The requested floor is two floors below the new reference, so its label is $1-3=-2$. Adding $3$ back gives its old label, $1$."
+      },
+      "sourceDistractorNotes": "2 drops the sign; 4 adds the reference; -3 gives the old ground-floor label.",
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-2",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "ترتيب بعد الانعكاس",
+        "En": "Order after reflection"
+      },
+      "sourceQuestion": {
+        "Ar": "تقع النقاط $A$ و$B$ و$C$ على مستقيم الأعداد عند الإحداثيات $a<b<c$. عُكست النقاط الثلاث حول الصفر. أي ترتيب لإحداثيات الصور من الأصغر إلى الأكبر صحيح؟",
+        "En": "Points $A$, $B$ and $C$ on a number line have coordinates $a<b<c$. All three points are reflected across zero. Which order of their reflected coordinates, from least to greatest, is correct?"
+      },
+      "question": {
+        "Ar": "تقع النقاط $A$ و$B$ و$C$ على مستقيم الأعداد عند الإحداثيات $a<b<c$. عُكست النقاط الثلاث حول الصفر. أي ترتيب لإحداثيات الصور من الأصغر إلى الأكبر صحيح؟",
+        "En": "Points $A$, $B$ and $C$ on a number line have coordinates $a<b<c$. All three points are reflected across zero. Which order of their reflected coordinates, from least to greatest, is correct?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "-a<-b<-c",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-b<-c<-a",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-c<-b<-a",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "-c<-a<-b",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "-c<-b<-a",
+      "hints": [
+        {
+          "Ar": "النقطة الأبعد يمينًا تصبح الأبعد يسارًا بعد الانعكاس.",
+          "En": "The rightmost point becomes the leftmost after reflection."
+        },
+        {
+          "Ar": "طبّق ذلك على النقاط الثلاث.",
+          "En": "Apply this to all three points."
+        }
+      ],
+      "concept": {
+        "Ar": "أخذ المقابل يعكس الترتيب",
+        "En": "Taking opposites reverses order."
+      },
+      "solution": {
+        "Ar": "الانعكاس حول الصفر يحوّل كل إحداثي $x$ إلى $-x$ ويعكس ترتيب النقاط. لذلك تصبح صورة $C$ أولًا ثم صورة $B$ ثم صورة $A$، أي $-c<-b<-a$. مثلًا، من $-2<1<4$ نحصل على $-4<-1<2$.",
+        "En": "Reflection across zero maps each coordinate $x$ to $-x$ and reverses point order. The images of $C$, $B$, $A$ are therefore ordered $-c<-b<-a$. For example, $-2<1<4$ gives $-4<-1<2$."
+      },
+      "sourceDistractorNotes": "A preserves the original order; B moves only A; D switches the final two images.",
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-3",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "مجال المسافة عن الصفر",
+        "En": "A distance range from zero"
+      },
+      "sourceQuestion": {
+        "Ar": "تبعد نقطة على مستقيم الأعداد عن الصفر أكثر من وحدتين، ولا تزيد مسافتها عنه على ثلاث وحدات. أي إحداثي من الخيارات يحقق الشرطين؟",
+        "En": "A point on a number line is more than two units from zero but no more than three units from it. Which listed coordinate satisfies both conditions?"
+      },
+      "question": {
+        "Ar": "تبعد نقطة على مستقيم الأعداد عن الصفر أكثر من وحدتين، ولا تزيد مسافتها عنه على ثلاث وحدات. أي إحداثي من الخيارات يحقق الشرطين؟",
+        "En": "A point on a number line is more than two units from zero but no more than three units from it. Which listed coordinate satisfies both conditions?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "-2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "3.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-1.5",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-3",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "-3",
+      "hints": [
+        {
+          "Ar": "احسب مسافة كل نقطة عن الصفر دون النظر إلى الإشارة.",
+          "En": "Find each distance from zero without using its sign."
+        },
+        {
+          "Ar": "الحد $2$ غير مسموح، والحد $3$ مسموح.",
+          "En": "The boundary $2$ is excluded and $3$ is included."
+        }
+      ],
+      "concept": {
+        "Ar": "المسافة عن الصفر هي القيمة المطلقة",
+        "En": "Distance from zero is absolute value, $2<|x|\\leq3$."
+      },
+      "solution": {
+        "Ar": "مسافات الخيارات هي $2,3.5,1.5,3$ بالترتيب. المسافة الوحيدة الأكبر من $2$ والتي لا تتجاوز $3$ هي $3$. إذن الإحداثي الصحيح $-3$.",
+        "En": "The listed distances are $2,3.5,1.5,3$, respectively. Only $3$ is greater than $2$ and at most $3$, so the correct coordinate is $-3$."
+      },
+      "sourceDistractorNotes": "A includes the excluded inner boundary; B exceeds the upper boundary; C lies too close to zero.",
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-4",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "اكتشاف خطأ في تدريج",
+        "En": "Detecting a scale error"
+      },
+      "sourceQuestion": {
+        "Ar": "على مستقيم أعداد من اليسار إلى اليمين أربع علامات متتالية متساوية المسافات. كُتب تحتها بالترتيب $-1.5,-0.5,0.5,2$. إذا كانت التسميات الثلاث الأولى صحيحة، فما التسمية الصحيحة للعلامة الرابعة؟",
+        "En": "Four consecutive equally spaced marks on a number line are labelled, from left to right, $-1.5,-0.5,0.5,2$. If the first three labels are correct, what should the fourth label be?"
+      },
+      "question": {
+        "Ar": "على مستقيم أعداد أربع علامات متتالية متساوية المسافات، كُتب تحتها من اليسار إلى اليمين $-1.5,-0.5,0.5,2$. إذا كانت التسميات الثلاث الأولى صحيحة، فما الإحداثي الصحيح للعلامة الرابعة؟",
+        "En": "Four consecutive equally spaced marks on a number line are labelled, from left to right, $-1.5,-0.5,0.5,2$. If the first three labels are correct, what should the fourth label be?"
+      },
+      "wordingReviewApplied": true,
+      "options": [
+        {
+          "LatexCode": "1",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "1.5",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "2",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "2.5",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "1.5",
+      "hints": [
+        {
+          "Ar": "ما مقدار الزيادة بين أول علامتين؟",
+          "En": "Find the increase between the first two marks."
+        },
+        {
+          "Ar": "أضف المقدار نفسه إلى التسمية الثالثة.",
+          "En": "Apply the same increase to the third label."
+        }
+      ],
+      "concept": {
+        "Ar": "ثبات قيمة الفاصل في مستقيم الأعداد",
+        "En": "Constant spacing on a number line."
+      },
+      "solution": {
+        "Ar": "مقدار الفاصل $-0.5-(-1.5)=1$، وهو نفسه بين العلامتين الثانية والثالثة. إذن التسمية الرابعة $0.5+1=1.5$.",
+        "En": "The interval is $-0.5-(-1.5)=1$, also the interval from the second mark to the third. Thus the fourth label is $0.5+1=1.5$."
+      },
+      "sourceDistractorNotes": "1 gives the interval rather than the coordinate; 2 accepts the erroneous label; 2.5 adds twice the interval.",
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-5",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Easy",
+      "title": {
+        "Ar": "هل للصفر إشارة سالبة؟",
+        "En": "Does zero become negative?"
+      },
+      "sourceQuestion": {
+        "Ar": "كتب طالب العدد $-0$ وادّعى أنه يقع يسار الصفر. أي عبارة تصحّح ادّعاءه؟",
+        "En": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?"
+      },
+      "question": {
+        "Ar": "كتب طالب العدد $-0$ وادّعى أنه يقع يسار الصفر. أي عبارة تصحّح ادّعاءه؟",
+        "En": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "Label": {
+            "Ar": "يقع $-0$ يمين الصفر",
+            "En": "$-0$ lies to the right of zero"
+          },
+          "Letter": "A",
+          "IsCorrect": false
+        },
+        {
+          "Label": {
+            "Ar": "$-0$ عدد سالب يختلف عن الصفر",
+            "En": "$-0$ is a negative number different from zero"
+          },
+          "Letter": "B",
+          "IsCorrect": false
+        },
+        {
+          "Label": {
+            "Ar": "$-0=0$، ولهما الموضع نفسه",
+            "En": "$-0=0$ and both have the same position"
+          },
+          "Letter": "C",
+          "IsCorrect": true
+        },
+        {
+          "Label": {
+            "Ar": "لا يمكن تحديد موضع $-0$",
+            "En": "The position of $-0$ cannot be determined"
+          },
+          "Letter": "D",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "C",
+      "hints": [
+        {
+          "Ar": "ما العدد الذي يقابل الصفر عند الانعكاس حوله؟",
+          "En": "What is the image of zero when reflected across itself?"
+        },
+        {
+          "Ar": "هل تغيّر المسافة عن الصفر؟",
+          "En": "Does its distance from zero change?"
+        }
+      ],
+      "concept": {
+        "Ar": "الصفر مقابل نفسه، وليس موجبًا ولا سالبًا",
+        "En": "Zero is its own opposite and is neither positive nor negative."
+      },
+      "solution": {
+        "Ar": "مقابل الصفر هو الصفر نفسه، لأن $-0=0$. كلا الرمزين يحدّد النقطة نفسها على المستقيم، ولا يقع أحدهما يسار الآخر. الصفر ليس عددًا سالبًا ولا موجبًا.",
+        "En": "Zero is its own opposite because $-0=0$. Both expressions identify the same point on the line, so neither lies to the left of the other. Zero is neither negative nor positive."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": true
+    },
+    {
+      "key": "v105-6",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "إدراج عددين بين كسرين سالبين",
+        "En": "Inserting two numbers between negative fractions"
+      },
+      "sourceQuestion": {
+        "Ar": "نريد إدراج عددين $p$ و$q$ بحيث $-\\frac12<p<q<-\\frac14$. أي زوج مرتب $(p,q)$ يحقق جميع المتباينات؟",
+        "En": "We want to insert two numbers $p$ and $q$ so that $-\\frac12<p<q<-\\frac14$. Which ordered pair $(p,q)$ satisfies all the inequalities?"
+      },
+      "question": {
+        "Ar": "نريد إدراج عددين $p$ و$q$ بحيث $-\\frac12<p<q<-\\frac14$. أي زوج مرتب $(p,q)$ يحقق جميع المتباينات؟",
+        "En": "We want to insert two numbers $p$ and $q$ so that $-\\frac12<p<q<-\\frac14$. Which ordered pair $(p,q)$ satisfies all the inequalities?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "(-0.3,-0.4)",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "(-0.4,-0.3)",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "(-0.6,-0.3)",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "(-0.4,-0.2)",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "B",
+      "independentAnswer": "(-0.4,-0.3)",
+      "hints": [
+        {
+          "Ar": "حوّل الحدّين إلى عددين عشريين.",
+          "En": "Convert the endpoints to decimals."
+        },
+        {
+          "Ar": "تأكّد من ترتيب العددين ومن وقوع كل منهما داخل الفترة.",
+          "En": "Check the order of both inserted numbers and their positions within the interval."
+        }
+      ],
+      "concept": {
+        "Ar": "إدراج أعداد نسبية وترتيبها بين حدّين",
+        "En": "Inserting and ordering rational numbers between bounds."
+      },
+      "solution": {
+        "Ar": "الحدّان هما $-0.5$ و$-0.25$. الزوج الصحيح يحقق $-0.5<-0.4<-0.3<-0.25$. الزوج الأول يعكس الترتيب، والثالث والرابع يشتمل كل منهما على قيمة خارج الفترة.",
+        "En": "The endpoints are $-0.5$ and $-0.25$. The correct pair satisfies $-0.5<-0.4<-0.3<-0.25$. The first pair reverses the order; the third and fourth each contain a value outside the interval."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-7",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "ترتيب دون معرفة القيم",
+        "En": "Ordering without knowing the values"
+      },
+      "sourceQuestion": {
+        "Ar": "العددان $u$ و$v$ سالبان، والعدد $w$ موجب. نعلم أن $|u|<|v|$. ما الترتيب الصحيح للأعداد الثلاثة من الأصغر إلى الأكبر؟",
+        "En": "Numbers $u$ and $v$ are negative, and $w$ is positive. We know that $|u|<|v|$. Which is their correct order from least to greatest?"
+      },
+      "question": {
+        "Ar": "العددان $u$ و$v$ سالبان، والعدد $w$ موجب. نعلم أن $|u|<|v|$. ما الترتيب الصحيح للأعداد الثلاثة من الأصغر إلى الأكبر؟",
+        "En": "Numbers $u$ and $v$ are negative, and $w$ is positive. We know that $|u|<|v|$. Which is their correct order from least to greatest?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "v<u<w",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "u<v<w",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "w<v<u",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "v<w<u",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "A",
+      "independentAnswer": "v<u<w",
+      "hints": [
+        {
+          "Ar": "الأعداد السالبة تقع يسار الصفر والموجبة يمينه.",
+          "En": "Negative numbers lie to the left of zero and positive ones to the right."
+        },
+        {
+          "Ar": "أي العددين السالبين أبعد عن الصفر؟",
+          "En": "Which negative number is farther from zero?"
+        }
+      ],
+      "concept": {
+        "Ar": "ترتيب الأعداد من إشاراتها ومقاديرها دون قيم محددة",
+        "En": "Ordering from signs and magnitudes without exact values."
+      },
+      "solution": {
+        "Ar": "بما أن $|v|>|u|$ وكلاهما سالب، يقع $v$ يسار $u$. والعدد الموجب $w$ يقع يمينهما. إذن $v<u<w$. مثلًا $-5<-2<1$ يحقق الشروط.",
+        "En": "Since $|v|>|u|$ and both are negative, $v$ lies to the left of $u$. The positive number $w$ lies to their right. Thus $v<u<w$. For example, $-5<-2<1$ satisfies the conditions."
+      },
+      "sourceDistractorNotes": null,
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-8",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "كم نقطة تحقق المسافة؟",
+        "En": "How many points satisfy a distance?"
+      },
+      "sourceQuestion": {
+        "Ar": "على مستقيم الأعداد، نرمز بعدد النقاط التي تبعد عن الصفر مسافة $4$ وحدات بالرمز $m$، وبعدد النقاط التي تبعد عنه مسافة صفر بالرمز $n$. ما الزوج $(m,n)$؟",
+        "En": "On a number line, let $m$ be the number of points exactly $4$ units from zero and $n$ the number of points exactly zero units from zero. What is $(m,n)$?"
+      },
+      "question": {
+        "Ar": "على مستقيم الأعداد، نرمز بعدد النقاط التي تبعد عن الصفر مسافة $4$ وحدات بالرمز $m$، وبعدد النقاط التي تبعد عنه مسافة صفر بالرمز $n$. ما الزوج $(m,n)$؟",
+        "En": "On a number line, let $m$ be the number of points exactly $4$ units from zero and $n$ the number of points exactly zero units from zero. What is $(m,n)$?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "(1,1)",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "(2,0)",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "(2,2)",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "(2,1)",
+          "IsCorrect": true
+        }
+      ],
+      "correctOption": "D",
+      "independentAnswer": "(2,1)",
+      "hints": [
+        {
+          "Ar": "ابحث عن النقاط على جانبي الصفر.",
+          "En": "Look on both sides of zero."
+        },
+        {
+          "Ar": "هل يوجد موضعان مختلفان عند مسافة صفر؟",
+          "En": "Are there two distinct positions at distance zero?"
+        }
+      ],
+      "concept": {
+        "Ar": "$|x|=4$ له حلان متقابلان، و$|x|=0$ له حل واحد",
+        "En": "Nonzero distance has two opposite positions; zero distance has one."
+      },
+      "solution": {
+        "Ar": "النقطتان $-4$ و$4$ تبعدان أربع وحدات، لذلك $m=2$. النقطة الوحيدة التي تبعد صفرًا هي الصفر نفسه، فيكون $n=1$. إذن الزوج $(2,1)$.",
+        "En": "Points $-4$ and $4$ are four units away, so $m=2$. Only zero itself is zero units away, so $n=1$. The pair is $(2,1)$."
+      },
+      "sourceDistractorNotes": "(1,1) omits one side; (2,0) excludes zero; (2,2) counts zero twice.",
+      "requiresLocalizedLetterEncoding": false
+    },
+    {
+      "key": "v105-9",
+      "batch": 105,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "stage": 1,
+      "track": 6,
+      "track_code": "grade-6",
+      "category": 81,
+      "skill": 345,
+      "points": 10,
+      "difficulty": "Medium",
+      "title": {
+        "Ar": "قراءة رصيد مدين",
+        "En": "Interpreting a debt balance"
+      },
+      "sourceQuestion": {
+        "Ar": "يمثّل الرصيد السالب في حساب مبسط مبلغًا مستحقًا على صاحبه، والرصيد الموجب مبلغًا يملكه. رصيد سلمى $-12$ وحدة نقدية، وعليها دين أقل من دين أخيها رامي بمقدار $5$ وحدات. ما رصيد رامي؟",
+        "En": "In a simplified account, a negative balance represents money owed and a positive balance money owned. Salma's balance is $-12$ currency units. She owes $5$ units less than her brother Rami. What is Rami's balance?"
+      },
+      "question": {
+        "Ar": "يمثّل الرصيد السالب في حساب مبسط مبلغًا مستحقًا على صاحبه، والرصيد الموجب مبلغًا يملكه. رصيد سلمى $-12$ وحدة نقدية، وعليها دين أقل من دين أخيها رامي بمقدار $5$ وحدات. ما رصيد رامي؟",
+        "En": "In a simplified account, a negative balance represents money owed and a positive balance money owned. Salma's balance is $-12$ currency units. She owes $5$ units less than her brother Rami. What is Rami's balance?"
+      },
+      "wordingReviewApplied": false,
+      "options": [
+        {
+          "LatexCode": "-7",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "17",
+          "IsCorrect": false
+        },
+        {
+          "LatexCode": "-17",
+          "IsCorrect": true
+        },
+        {
+          "LatexCode": "7",
+          "IsCorrect": false
+        }
+      ],
+      "correctOption": "C",
+      "independentAnswer": "-17",
+      "hints": [
+        {
+          "Ar": "مقدار دين سلمى هو $12$ وحدة.",
+          "En": "Salma's debt has magnitude $12$."
+        },
+        {
+          "Ar": "هل دين رامي أكبر أم أصغر من ذلك المقدار؟",
+          "En": "Is Rami's debt greater or smaller than that amount?"
+        }
+      ],
+      "concept": {
+        "Ar": "مقارنة مقدار الدين مع ترتيب الرصيد الموقّع",
+        "En": "Comparing debt amounts and signed balances."
+      },
+      "solution": {
+        "Ar": "رامي مدين بمبلغ أكبر، مقداره $12+5=17$ وحدة. لأن الرصيد يمثّل دينًا، نكتب $-17$. للتحقق: $17-12=5$ و$-17<-12$.",
+        "En": "Rami owes a larger amount, $12+5=17$ units. Since the balance represents debt, it is $-17$. The debt difference is $17-12=5$, and $-17<-12$."
+      },
+      "sourceDistractorNotes": "-7 reverses the debt comparison; 17 drops the sign; 7 makes both errors.",
+      "requiresLocalizedLetterEncoding": false
+    }
+  ]
+}
