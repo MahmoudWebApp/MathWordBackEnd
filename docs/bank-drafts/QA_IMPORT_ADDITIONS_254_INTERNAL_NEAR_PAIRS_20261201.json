@@ -1,0 +1,574 @@
+{
+  "status": "OFFLINE_ADDITION_INTERNAL_NEAR_PAIR_ADJUDICATION_IMPORT_HOLD",
+  "sourceHead": "b1891d38c33de3eb2f08df30286e0fe0f233255f",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V94_V98_PREFLIGHT_20261201.json",
+      "blob": "0b075445740a3b54192542fd44b7774754bbff57"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V99_V101_PREFLIGHT_20261201.json",
+      "blob": "bda9a74efd5fc3ee8f798e7489bb157f8c888829"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V102_V105_OFFLINE_20261201.json",
+      "blob": "16b348b177b2b73f7f921ece6b121eb594b842d9"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "blob": "5eca385c8f877e370e2e3164690012daa7623803"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "blob": "cd63e69b8eacb54a90e078a630240c97ac53aa22"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "blob": "d15edce4a15fc1db9e032928d8431aa37bd61906"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "blob": "aff063aac3f419e075dd98d881d94595960a5048"
+    }
+  ],
+  "summary": {
+    "additions": 254,
+    "unorderedPairsCompared": 32131,
+    "flaggedPairs": 13,
+    "adjudicatedPairs": 13,
+    "equivalentTasksFoundInFlaggedPairs": 0,
+    "relatedCrossGradePracticeHolds": 2,
+    "productionWrites": 0
+  },
+  "method": {
+    "metric": "Jaccard token-set similarity on Arabic/English normalized number-masked stems; localized A-D appended lists excluded; flag max score >=0.63 or >=0.48 when primary skill IDs agree",
+    "limitation": "Numeric masking and tokenization can collapse different formulas or miss paraphrases. This is a candidate screening, not a proof of semantic uniqueness."
+  },
+  "pairs": [
+    {
+      "keys": [
+        "v95-median-outlier",
+        "v96-median-scale"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        6,
+        6
+      ],
+      "scores": {
+        "Ar": 0.333,
+        "En": 0.667
+      },
+      "questions": [
+        {
+          "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+          "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+        },
+        {
+          "Ar": "القيم المرتبة $2,5,8,10,13,16$. ضُربت كل قيمة في $2$. ما الوسيط الجديد؟",
+          "En": "The ordered values are $2,5,8,10,13,16$. Each value is multiplied by $2$. What is the new median?"
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$11$",
+          "En": "$11$"
+        },
+        {
+          "Ar": "$18$",
+          "En": "$18$"
+        }
+      ],
+      "decision": "DISTINCT_TRANSFORMATION",
+      "rationale": {
+        "Ar": "تغيير قيمة متطرفة مع بقاء ترتيب العناصر الوسطى يعطي 11؛ ضرب كل القيم في 2 يضاعف الوسيط الزوجي 9 إلى 18.",
+        "En": "Changing an extreme value preserves the median 11; scaling all values doubles the even-size median from 9 to 18."
+      }
+    },
+    {
+      "keys": [
+        "v98-equal-area-rectangle",
+        "v98-area-fraction"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        6,
+        6
+      ],
+      "scores": {
+        "Ar": 0.29,
+        "En": 0.567
+      },
+      "questions": [
+        {
+          "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+          "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+        },
+        {
+          "Ar": "داخل مستطيل طوله $12\\,\\mathrm{cm}$ وعرضه $8\\,\\mathrm{cm}$ مثلث قاعدته نصف طول المستطيل وارتفاعه العمودي يساوي عرضه. أي كسر يمثل مساحة المثلث من مساحة المستطيل؟",
+          "En": "Inside a rectangle of length $12\\,\\mathrm{cm}$ and width $8\\,\\mathrm{cm}$ is a triangle whose base is half the rectangle length and whose perpendicular height equals its width. What fraction of the rectangle area is the triangle area?"
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$6$",
+          "En": "$6$"
+        },
+        {
+          "Ar": "$\\frac14$",
+          "En": "$\\frac14$"
+        }
+      ],
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الأولى تحل معادلة مساحة المثلث لإيجاد ارتفاع 6 سم؛ الثانية تقارن المساحتين وتجد 1/4 باستخدام قاعدة تساوي نصف طول المستطيل.",
+        "En": "First solves for unknown altitude, 6 cm; second computes the dimensionless area ratio 1/4."
+      }
+    },
+    {
+      "keys": [
+        "growth-v109-grade-7-decimal-clear-scale",
+        "growth-v109-grade-7-cancellation-always-true"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        7,
+        7
+      ],
+      "scores": {
+        "Ar": 0.636,
+        "En": 0.286
+      },
+      "questions": [
+        {
+          "Ar": "حل المتباينة $0.4x-0.7\\ge1.3$ في الأعداد الحقيقية.",
+          "En": "Solve $0.4x-0.7\\ge1.3$ over the real numbers."
+        },
+        {
+          "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+          "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$x\\ge5$",
+          "En": "$x\\ge5$"
+        },
+        {
+          "Ar": "$\\mathbb{R}$",
+          "En": "$\\mathbb{R}$"
+        }
+      ],
+      "decision": "DISTINCT_SOLUTION_SET",
+      "rationale": {
+        "Ar": "متباينة بمعامل عشري غير صفري تعطي x≥5؛ الأخرى بعد حذف x تصبح −6≤−5، فتصدق لكل عدد حقيقي.",
+        "En": "Nonzero decimal coefficient yields x≥5; cancellation yields the true constant statement −6≤−5 and all reals."
+      }
+    },
+    {
+      "keys": [
+        "growth-v109-grade-7-decimal-clear-scale",
+        "growth-v114-grade-9-fractional-clear-both-sides"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        7,
+        9
+      ],
+      "scores": {
+        "Ar": 0.545,
+        "En": 0.545
+      },
+      "questions": [
+        {
+          "Ar": "حل المتباينة $0.4x-0.7\\ge1.3$ في الأعداد الحقيقية.",
+          "En": "Solve $0.4x-0.7\\ge1.3$ over the real numbers."
+        },
+        {
+          "Ar": "حلّ المتباينة $\\frac{2x+1}{3}<\\frac{x+5}{2}$ في الأعداد الحقيقية.",
+          "En": "Solve $\\frac{2x+1}{3}<\\frac{x+5}{2}$ over the real numbers."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$x\\ge5$",
+          "En": "$x\\ge5$"
+        },
+        {
+          "Ar": "$x<13$",
+          "En": "$x<13$"
+        }
+      ],
+      "decision": "RELATED_CROSS_GRADE_PRACTICE",
+      "rationale": {
+        "Ar": "الأولى تزيل الكسور العشرية وتحل متباينة بطرف واحد متغير؛ الثانية توحد مقامي الطرفين وتعزل المتغير الموجود فيهما لتعطي x<13. ليست نفس العملية التعليمية تماماً؛ يراجع تدرج الصفين.",
+        "En": "First clears decimals with a variable on one side; second clears denominators and collects variables on both sides, yielding x<13. Confirm intended grade progression."
+      }
+    },
+    {
+      "keys": [
+        "growth-v118-grade-11-change-base-chain",
+        "growth-v124-grade-12-log-base-reciprocal"
+      ],
+      "sameSkill": false,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.8,
+        "En": 0.75
+      },
+      "questions": [
+        {
+          "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+          "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+        },
+        {
+          "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+          "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$4$",
+          "En": "$4$"
+        },
+        {
+          "Ar": "$-1$",
+          "En": "$-1$"
+        }
+      ],
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الأولى سلسلة تغيير أساس تختزل إلى log₂16=4، والثانية تجمع لوغاريتمين أحدهما بأساس مقلوب: −3+2=−1.",
+        "En": "Change-of-base chain telescopes to log₂16=4; reciprocal-base evaluation gives −3+2=−1."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-product-from-sum",
+        "growth-v119-grade-11-quartic-product"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        11
+      ],
+      "scores": {
+        "Ar": 1,
+        "En": 1
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\sin t+\\cos t=6/5$ فما قيمة $\\sin t\\cos t$؟",
+          "En": "If $\\sin t+\\cos t=6/5$, find $\\sin t\\cos t$."
+        },
+        {
+          "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+          "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$11/50$",
+          "En": "$11/50$"
+        },
+        {
+          "Ar": "$4/25$",
+          "En": "$4/25$"
+        }
+      ],
+      "decision": "DISTINCT_RELATED_IDENTITIES",
+      "rationale": {
+        "Ar": "الأولى تستخدم مربع مجموع الجيب وجيب التمام لاستخراج حاصل ضربهما: (36/25−1)/2=11/50. الثانية تستخدم مربع مجموع مربعيهما لاستخراج حاصل ضرب المربعين: (1−17/25)/2=4/25. ليست مجرد تبديل أعداد؛ المعطى والمطلوب والهوية مختلفون، مع تقارب تدريبي مقصود.",
+        "En": "First derives sin t cos t from the square of a sum, giving 11/50; second derives sin²t cos²t from the quartic sum, giving 4/25. Distinct identity and target, related practice."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-product-from-sum",
+        "growth-v126-grade-12-symmetric-phases"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.538,
+        "En": 0.455
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\sin t+\\cos t=6/5$ فما قيمة $\\sin t\\cos t$؟",
+          "En": "If $\\sin t+\\cos t=6/5$, find $\\sin t\\cos t$."
+        },
+        {
+          "Ar": "إذا كان $\\sin t=3/5$ فما قيمة $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$؟",
+          "En": "If $\\sin t=3/5$, find $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$11/50$",
+          "En": "$11/50$"
+        },
+        {
+          "Ar": "$3/5$",
+          "En": "$3/5$"
+        }
+      ],
+      "decision": "DISTINCT_IDENTITY",
+      "rationale": {
+        "Ar": "مربع مجموع الجيب وجيب التمام يعطي 11/50؛ جمع جيبي زاويتين متناظرتين يعطي 2 sin(t) cos(π/3)=3/5.",
+        "En": "Square of sine-plus-cosine gives 11/50; symmetric angle addition gives 2 sin(t) cos(π/3)=3/5."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-product-from-sum",
+        "growth-v126-grade-12-normalised-slope"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.417
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\sin t+\\cos t=6/5$ فما قيمة $\\sin t\\cos t$؟",
+          "En": "If $\\sin t+\\cos t=6/5$, find $\\sin t\\cos t$."
+        },
+        {
+          "Ar": "إذا كان $\\tan t=2$، فما قيمة $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$؟",
+          "En": "If $\\tan t=2$, find $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$11/50$",
+          "En": "$11/50$"
+        },
+        {
+          "Ar": "$-3/5$",
+          "En": "$-3/5$"
+        }
+      ],
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الأولى تستخرج حاصل ضرب الجيب وجيب التمام؛ الثانية فرق مربعيهما مقسوماً على مجموعهما من الظل، −3/5.",
+        "En": "First finds sine-cosine product; second finds normalized squared difference from tangent, −3/5."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-cos-square-from-tan",
+        "growth-v126-grade-12-half-angle-sign"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.636,
+        "En": 0.6
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\tan t=-3/2$، فما $\\cos^2t$؟",
+          "En": "If $\\tan t=-3/2$, find $\\cos^2t$."
+        },
+        {
+          "Ar": "إذا كان $\\pi<t<3\\pi/2$ و$\\cos t=-7/25$، فما $\\cos(t/2)$؟",
+          "En": "If $\\pi<t<3\\pi/2$ and $\\cos t=-7/25$, find $\\cos(t/2)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$4/13$",
+          "En": "$4/13$"
+        },
+        {
+          "Ar": "$-3/5$",
+          "En": "$-3/5$"
+        }
+      ],
+      "decision": "DISTINCT_IDENTITY_AND_SIGN",
+      "rationale": {
+        "Ar": "الأولى تستخدم 1+tan² لإيجاد cos²=4/13؛ الثانية نصف الزاوية وتحديد الربع يعطيان −3/5.",
+        "En": "Reciprocal of 1+tan² gives 4/13; half-angle identity and quadrant sign give −3/5."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-cos-square-from-tan",
+        "growth-v126-grade-12-normalised-slope"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.583,
+        "En": 0.6
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\tan t=-3/2$، فما $\\cos^2t$؟",
+          "En": "If $\\tan t=-3/2$, find $\\cos^2t$."
+        },
+        {
+          "Ar": "إذا كان $\\tan t=2$، فما قيمة $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$؟",
+          "En": "If $\\tan t=2$, find $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$4/13$",
+          "En": "$4/13$"
+        },
+        {
+          "Ar": "$-3/5$",
+          "En": "$-3/5$"
+        }
+      ],
+      "decision": "RELATED_CROSS_GRADE_PRACTICE",
+      "rationale": {
+        "Ar": "الأولى cos²=4/13 من tan=−3/2؛ الثانية النسبة (1−tan²)/(1+tan²)=−3/5. تستخدمان علاقة جيب التمام بالظل، لكن الثانية تتطلب الفرق والنسبة وتربطها بضعف الزاوية؛ يلزم تثبيت تدرج المهارة عبر الصفين.",
+        "En": "First recovers cos² from tangent; second computes normalized difference (1−tan²)/(1+tan²). Related scaffold but different target; confirm cross-grade progression."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-quartic-product",
+        "growth-v126-grade-12-symmetric-phases"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.538,
+        "En": 0.455
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+          "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+        },
+        {
+          "Ar": "إذا كان $\\sin t=3/5$ فما قيمة $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$؟",
+          "En": "If $\\sin t=3/5$, find $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$4/25$",
+          "En": "$4/25$"
+        },
+        {
+          "Ar": "$3/5$",
+          "En": "$3/5$"
+        }
+      ],
+      "decision": "DISTINCT_IDENTITY",
+      "rationale": {
+        "Ar": "الهوية الرباعية تعطي حاصل ضرب المربعين 4/25؛ جمع الزوايا المتناظرة يعطي 3/5.",
+        "En": "Quartic identity gives squared product 4/25; symmetric phase addition gives 3/5."
+      }
+    },
+    {
+      "keys": [
+        "growth-v119-grade-11-quartic-product",
+        "growth-v126-grade-12-normalised-slope"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        11,
+        12
+      ],
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.417
+      },
+      "questions": [
+        {
+          "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+          "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+        },
+        {
+          "Ar": "إذا كان $\\tan t=2$، فما قيمة $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$؟",
+          "En": "If $\\tan t=2$, find $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$4/25$",
+          "En": "$4/25$"
+        },
+        {
+          "Ar": "$-3/5$",
+          "En": "$-3/5$"
+        }
+      ],
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الأولى تستخرج حاصل ضرب المربعين من مجموع القوى الرابعة، والثانية تستخرج فرق المربعين من الظل.",
+        "En": "First finds squared product from quartic sum; second finds squared difference from tangent."
+      }
+    },
+    {
+      "keys": [
+        "growth-v126-grade-12-double-angle-pair",
+        "growth-v126-grade-12-half-angle-sign"
+      ],
+      "sameSkill": true,
+      "tracks": [
+        12,
+        12
+      ],
+      "scores": {
+        "Ar": 0.333,
+        "En": 0.5
+      },
+      "questions": [
+        {
+          "Ar": "لدينا $\\cos t=4/5$ و$\\sin t=-3/5$. ما الزوج $(\\cos 2t,\\sin 2t)$؟",
+          "En": "Given $\\cos t=4/5$ and $\\sin t=-3/5$, find $(\\cos 2t,\\sin 2t)$."
+        },
+        {
+          "Ar": "إذا كان $\\pi<t<3\\pi/2$ و$\\cos t=-7/25$، فما $\\cos(t/2)$؟",
+          "En": "If $\\pi<t<3\\pi/2$ and $\\cos t=-7/25$, find $\\cos(t/2)$."
+        }
+      ],
+      "answers": [
+        {
+          "Ar": "$(7/25,-24/25)$",
+          "En": "$(7/25,-24/25)$"
+        },
+        {
+          "Ar": "$-3/5$",
+          "En": "$-3/5$"
+        }
+      ],
+      "decision": "DISTINCT_ANGLE_TRANSFORM",
+      "rationale": {
+        "Ar": "الأولى تحسب زوج ضعف الزاوية (7/25,−24/25)، والثانية تحسب جيب تمام نصف الزاوية مع تحديد الإشارة السالبة.",
+        "En": "First computes double-angle cosine and sine pair; second determines signed half-angle cosine."
+      }
+    }
+  ],
+  "holds": [
+    "Two related cross-grade pairs require explicit curriculum progression review, not deletion.",
+    "No fresh comparison with live Aiven questions or amendments in this run. Existing historical records are not refreshed.",
+    "No runtime, visual or import approval."
+  ]
+}
