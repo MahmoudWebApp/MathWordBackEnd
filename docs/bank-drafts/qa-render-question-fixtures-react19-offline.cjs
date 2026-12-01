@@ -46,15 +46,15 @@ const transpiled = ts.transpileModule(raw.toString("utf8"),{
   reportDiagnostics:true
 });
 assert(!transpiled.diagnostics?.some(d=>d.category===ts.DiagnosticCategory.Error),"transpilation error");
-const module = {exports:{}};
+const sandboxModule = {exports:{}};
 const allowed = new Set(["react","react/jsx-runtime"]);
 const requireRenderer = name=>{assert(allowed.has(name),"Unexpected renderer dependency: "+name);return fromWeb(name);};
-vm.runInNewContext(transpiled.outputText,{module,exports:module.exports,require:requireRenderer},{timeout:2000,filename:"pinned-GeometryDiagram.cjs"});
-const {GeometryDiagram,isGeometryScene} = module.exports;
+vm.runInNewContext(transpiled.outputText,{module:sandboxModule,exports:sandboxModule.exports,require:requireRenderer},{timeout:2000,filename:"pinned-GeometryDiagram.cjs"});
+const {GeometryDiagram,isGeometryScene} = sandboxModule.exports;
 assert.equal(typeof GeometryDiagram,"function");
 assert.equal(typeof isGeometryScene,"function");
 const cases = {ar:[],en:[]};
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#x27;"}[c]));
 for(const row of data.questionFixtures){
   assert(row.fixtureOnly===true && row.executionAllowed===false && row.visibility==="QUESTION_GIVENS_CANDIDATE");
   assert(!held.has(row.draftKey)&&!seen.has(row.draftKey)); seen.add(row.draftKey);
@@ -62,7 +62,7 @@ for(const row of data.questionFixtures){
   assert.deepEqual(Object.keys(scene).sort(),["altTextAr","altTextEn","objects","schemaVersion","viewport"]);
   assert(isGeometryScene(scene),row.draftKey+": actual component validation rejected");
   for(const locale of ["ar","en"]){
-    const markup=ReactDOMServer.renderToStaticMarkup(React.createElement(GeometryDiagram,{scene,locale}));
+    const markup=ReactDOMServer.renderToStaticMarkup(React.createElement(GeometryDiagram,{scene,locale}),{identifierPrefix:locale+'-'+seen.size+'-'});
     assert(markup.includes('role="img"'),row.draftKey+": missing SVG role");
     assert(markup.includes('aria-label="'+esc(locale==="ar"?scene.altTextAr:scene.altTextEn)+'"'),row.draftKey+": incorrect localized aria");
     cases[locale].push('<article data-key="'+esc(row.draftKey)+'"><h2>'+esc(row.draftKey)+'</h2>'+markup+'</article>');
