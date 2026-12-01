@@ -46,6 +46,13 @@ def main():
     assert after["Solved"]==before["Solved"]+1,after
     assert after["Attempts"]==before["Attempts"]+1,after
     assert any(a["ProblemId"]==pid and a["Source"]=="shared-practice" for a in after["RecentAttempts"]),after
+    # In shared practice the favorite row itself holds the current flags.
+    # Isolated practice remains covered by integration_learning_tracks.py.
+    expect("POST","/api/users/favorite/toggle",200,{"ProblemId":pid,"IsFavorite":True},token)
+    favorites=expect("GET","/api/users/favorites?page=1&pageSize=5",200,token=token)
+    favorite=next(row for row in favorites if row["Id"]==pid)
+    assert favorite["IsSolved"] and favorite["HasAttempted"],favorite
+    expect("POST","/api/users/favorite/toggle",200,{"ProblemId":pid,"IsFavorite":False},token)
     ns={"s":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
     def download(fmt, lang):
         endpoint=route+"/export."+fmt

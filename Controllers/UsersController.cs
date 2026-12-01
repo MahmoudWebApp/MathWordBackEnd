@@ -465,7 +465,8 @@ namespace MathWorldAPI.Controllers
             var allowedCategories=access.Categories;
             var trackId=access.TrackId;
             var validLinks=LearningTrackService.ValidLinksFor(_context);
-            var scopedProgress=TrackPractice.For(_context,TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),trackId));
+            var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),trackId);
+            var scopedProgress=TrackPractice.For(_context,practiceScope);
             var query =
                 _context.UserProgresses
                     .AsNoTracking()
@@ -511,8 +512,11 @@ namespace MathWorldAPI.Controllers
                                 progress.Problem.ViewsCount,
 
                             RequiresLogin = true,
-                            IsSolved = scopedProgress.Any(p=>p.UserId==userId&&p.ProblemId==progress.ProblemId&&p.IsSolved),
-                            HasAttempted = scopedProgress.Any(p=>p.UserId==userId&&p.ProblemId==progress.ProblemId&&p.Attempts>0)
+                            // Favorites are stored on the unique scope-zero row.
+                            // Shared practice can read its flags directly, without
+                            // looking up the same progress row twice per favorite.
+                            IsSolved = practiceScope==0 ? progress.IsSolved : scopedProgress.Any(p=>p.UserId==userId&&p.ProblemId==progress.ProblemId&&p.IsSolved),
+                            HasAttempted = practiceScope==0 ? progress.Attempts>0 : scopedProgress.Any(p=>p.UserId==userId&&p.ProblemId==progress.ProblemId&&p.Attempts>0)
                         })
                     ;
             var favorites = await ReadProblemPageAsync(query,page,pageSize);
