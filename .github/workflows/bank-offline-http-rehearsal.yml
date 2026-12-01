@@ -54,8 +54,8 @@ jobs:
           git apply --unidiff-zero "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-import-reserved-key-replay-guard-offline.patch"
           git diff --check
           python3 -m py_compile tests/integration_editorial_wizard.py
-          script="$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-reviewed-bank-policy-http-offline.py"
-          test "$(git hash-object "$script")" = 9ca89eb6fe142898ca54e3c1553c06241807bf93
+          script="$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-reviewed-bank-policy-http-v2-offline.py"
+          test "$(git hash-object "$script")" = f142e1e671f019c4404ed1fda3927e64c2860269
           python3 -m py_compile "$script"
           python3 "$script" prepare "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base"
           git diff --check
@@ -125,8 +125,8 @@ jobs:
           cp "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py" tests/qa-http-bank-v4-strict-offline.py
           python3 -m py_compile tests/qa-http-bank-v4-strict-offline.py
           python3 tests/qa-http-bank-v4-strict-offline.py "$RUNNER_TEMP/mathsuper-bank-http-fixtures/fixtures.json"
-          cp "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-reviewed-bank-policy-http-offline.py" tests/qa-reviewed-bank-policy-http-offline.py
-          python3 tests/qa-reviewed-bank-policy-http-offline.py test
+          cp "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-reviewed-bank-policy-http-v2-offline.py" tests/qa-reviewed-bank-policy-http-v2-offline.py
+          python3 tests/qa-reviewed-bank-policy-http-v2-offline.py test
       - name: Show error markers on failure
         if: failure()
         run: |
