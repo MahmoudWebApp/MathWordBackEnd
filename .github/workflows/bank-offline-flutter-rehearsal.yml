@@ -26,6 +26,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: lib/widgets/geometry_diagram.dart
           sparse-checkout-cone-mode: false
+      - name: Set up Node for local fixture assembly
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install Flutter SDK
         uses: subosito/flutter-action@v2
         with:
@@ -45,6 +49,8 @@ jobs:
           qa="$RUNNER_TEMP/mathsuper-bank-flutter"
           mkdir -p "$qa/lib" "$qa/test"
           cp "$fixture" "$qa/fixtures.json"
+          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-offline.cjs)" = 3d3cbda064bcef7e89921a93bca5631628076c4e
+          node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-offline.cjs audit "$qa/existing-fixtures.json"
           python3 - "$candidate" "$testfile" "$qa" <<'PY'
           from pathlib import Path
           import sys
@@ -59,6 +65,18 @@ jobs:
           (root/'lib/geometry_diagram.dart').write_text(widget,encoding='utf-8')
           tests = once(test.read_text(encoding='utf-8'), 'await loader.load();', 'await tester.runAsync(() => loader.load());')
           (root/'test/geometry_test.dart').write_text(tests,encoding='utf-8')
+          existing = tests
+          for old,new in [
+              ('all 60 question diagrams', 'all 132 existing question diagrams'),
+              ("File('fixtures.json')", "File('existing-fixtures.json')"),
+              ('expect(rows.length,60);', 'expect(rows.length,132);'),
+              ('expect(held.length,38);', 'expect(held.length,1);'),
+              ('expect(count,240);', 'expect(count,528);'),
+              ('expect(captures,120);', 'expect(captures,264);'),
+              ("'=== FLUTTER OFFLINE REPORT ==='", "'=== FLUTTER EXISTING OFFLINE REPORT ==='"),
+          ]:
+              existing = once(existing,old,new)
+          (root/'test/existing_geometry_test.dart').write_text(existing,encoding='utf-8')
           PY
           cat > "$qa/pubspec.yaml" <<'PUBSPEC'
           name: bank_geometry_qa
@@ -81,4 +99,5 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/mathsuper-bank-flutter"
           flutter test --no-pub --reporter expanded test/geometry_test.dart
+          flutter test --no-pub --reporter expanded test/existing_geometry_test.dart
         # No app bootstrap, API, secrets, database, APK builds, deployment or release.
