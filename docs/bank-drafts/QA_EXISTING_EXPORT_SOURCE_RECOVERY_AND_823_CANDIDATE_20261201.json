@@ -1,0 +1,73 @@
+{
+  "status": "EXISTING_EXPORT_SOURCE_RECOVERY_AND_823_EQUIVALENT_CANDIDATE_PENDING",
+  "sourceHead": "33808db28c091b72e6bb477931ef3bd741143ab9",
+  "observed": {
+    "run": 46699070196,
+    "job": 142827154912,
+    "scenes": 132,
+    "valid": 132,
+    "storedValid": 132,
+    "missing": 20,
+    "pdf": 223,
+    "word": 224,
+    "failed": 1,
+    "failedKey": "existing-823",
+    "failure": "DocumentDrawingException",
+    "language": "ar",
+    "format": "pdf"
+  },
+  "recovery": {
+    "originalStemsWithImplicitSavedOptionArrayOrder": [
+      1734,
+      1900,
+      2140,
+      2264,
+      2373,
+      2944,
+      2966,
+      3014,
+      3139,
+      3140,
+      3155,
+      3156
+    ],
+    "proposedStemsOnly": [
+      1603,
+      1604
+    ],
+    "crossSourceOriginalStemWithMatchingOptions": [
+      2236
+    ],
+    "stillMissingOriginalStems": [
+      477,
+      2176,
+      2267,
+      3128,
+      3129
+    ],
+    "expectedEligible": 127,
+    "expectedOutputs": 508,
+    "verifiedNewOutputs": 0,
+    "optionOrderCaveat": "Saved array sequence for QA only; not official production order."
+  },
+  "candidate823": {
+    "before": "كل رمز ★",
+    "after": "كل رمز نجمة",
+    "correctOptionId": 3283,
+    "correctValue": "12",
+    "math": "(6-3)*4=12",
+    "reason": "Suspected glyph issue; actual cause not yet established. Exact Arabic equivalent in isolated fixture only."
+  },
+  "builder": "docs/bank-drafts/qa-build-existing-132-export-fixtures-v2-offline.cjs",
+  "builderBlob": "bbac55ca926266ff02b55bc1d546be7645c3195e",
+  "harness": "docs/bank-drafts/qa-export-existing-132-scenes-v2-offline.cs.txt",
+  "harnessBlob": "0017cdf25c947e5e91d7dfaa3cad176b9b3e7e11",
+  "approved": 0,
+  "executionAllowed": false,
+  "productionReads": 0,
+  "productionWrites": 0,
+  "notes": [
+    "Five missing source stems remain explicit holds. CI success would cover eligible 127 only, not 132.",
+    "Original solutions absent; no visual page review, no production patch."
+  ]
+}
