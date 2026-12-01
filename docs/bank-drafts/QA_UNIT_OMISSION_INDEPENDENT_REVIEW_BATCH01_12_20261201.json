@@ -1,0 +1,225 @@
+{
+  "status": "INDEPENDENT_MODEL_MATH_REVIEW_12_UNIT_OMISSIONS_NOT_AUTHORIZED",
+  "sourceHead": "29220fa66460021c1781763ff3f345de46af68d1",
+  "v4": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V4_OFFLINE_20261201.json",
+    "blob": "72d4ff78e3948e841dabcdb04056dfe2912ab683"
+  },
+  "summary": {
+    "reviewed": 12,
+    "correctKeysVerified": 12,
+    "unitOmissionsJustified": 12,
+    "pedagogyProposals": 3,
+    "realApprovedRows": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "evidence": {
+    "policySyntheticHttp": 46645687238,
+    "job": 142636179206,
+    "conclusion": "success",
+    "realApprovedRows": 0
+  },
+  "rows": [
+    {
+      "key": "v94-table-rule",
+      "expectedCorrectOption": "9",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "3×2+5=11; 3×4+5=17; 3×9+5=32. Other inputs produce 17,86,116.",
+      "unitOmissionReason": "Abstract machine input; no physical unit.",
+      "qualityFinding": "All numerical options distinct. Wrong choices match (32/8), (32−5), (32+5).",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-corrected-mean",
+      "expectedCorrectOption": "7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Recorded sum 48; corrected 42; mean 7. Distractors 2,8,9 match direct mean subtraction, unchanged mean, reversed correction.",
+      "unitOmissionReason": "Readings have no specified measurement unit; mean uses the unspecified unit of the readings, not an invented one.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-remove-reading",
+      "expectedCorrectOption": "10",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "60−20=40; 40/4=10. Distractors 8,12,15 are old count, unchanged mean, old sum/new count.",
+      "unitOmissionReason": "No measurement unit specified for readings.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-outlier",
+      "expectedCorrectOption": "11",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Fourth of seven is 11, with three lower and three higher. 8/14 are neighboring positions, 100 maximum.",
+      "unitOmissionReason": "Abstract data values, no specified unit.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-comparison",
+      "expectedCorrectOption": "1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Medians 8 and 9; difference 1. 0 assumes equality; 2 uses 7 instead of 8; 3 uses 6 instead of 8.",
+      "unitOmissionReason": "Difference of unspecified abstract data; no unit can be inferred.",
+      "qualityFinding": "Arabic reason for option 0 ('استخدام متوسطين وسطيين غير صحيحين') is vague and not equivalent to English 'assumes equal medians'. Propose exact bilingual alignment; no answer change.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-shift",
+      "expectedCorrectOption": "12",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Original total 63, increase 21, total 84, mean 12. Distractors 9/21/30 represent unchanged mean/total increase/add total increase to mean.",
+      "unitOmissionReason": "No measurement unit specified.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-scale",
+      "expectedCorrectOption": "18",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Doubled middle entries 16 and 20 average 18; 9 is old median.",
+      "unitOmissionReason": "Abstract data, no unit stated.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-repeated",
+      "expectedCorrectOption": "m=4",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Middle positions 3 and 4 both 4. Removing duplicates leaves [1,4,9,12] with median 6.5; minimum 1 and fifth 9 are distinct distractors.",
+      "unitOmissionReason": "Abstract data, no unit stated.",
+      "qualityFinding": "Verification only restates the rule against dropping repeats; a concrete rank check would be more informative.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-possible-pair",
+      "expectedCorrectOption": "(6,10)",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Required pair sum 5×8−24=16; pair sums 10,14,16,20, so only (6,10).",
+      "unitOmissionReason": "Answer is a pair of abstract numbers.",
+      "qualityFinding": "Both languages agree.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v98-area-fraction",
+      "expectedCorrectOption": "\\frac14",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Triangle base 6 cm, area 24 cm²; rectangle 96 cm²; ratio 24/96=1/4. Distractors 1/8,1/2,3/4 are distinct.",
+      "unitOmissionReason": "Area ratio is dimensionless even though both areas have units.",
+      "qualityFinding": "Both languages agree. Diagram visual/semantic release gate separate.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v99-hinged-rods",
+      "expectedCorrectOption": "A",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "With fixed 8 cm base, height h gives area 4h cm². At hinge angles 30° and 90°, heights 3 and 6 cm, areas 12 and 24 cm²; B/C/D unchanged.",
+      "unitOmissionReason": "Answer selects a sufficient measurement, not a numerical length or area.",
+      "qualityFinding": "Both languages agree; verification text should delimit standalone math symbols for consistent rendering.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-hidden-minute",
+      "expectedCorrectOption": "6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "independentDerivation": "Hour hand travels half the interval in 30 minutes. Minute hand rotates 180° from 12 to numeral 6, not 7,8,12.",
+      "unitOmissionReason": "Answer is the numeral on the clock face, not elapsed minutes.",
+      "qualityFinding": "Both languages agree; clock diagram and disclosure review separate.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    }
+  ],
+  "proposedEdits": [
+    {
+      "key": "v95-median-comparison",
+      "path": [
+        "Content",
+        "Options",
+        0,
+        "Reason"
+      ],
+      "before": {
+        "Ar": "استخدام متوسطين وسطيين غير صحيحين.",
+        "En": "assumes equal medians."
+      },
+      "after": {
+        "Ar": "يفترض تساوي الوسيطين، لكن وسيط المجموعة الأولى 8 والثانية 9.",
+        "En": "Assumes equal medians, but the first median is 8 and the second is 9."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "expectedCorrectOption": "1",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-repeated",
+      "path": [
+        "Content",
+        "Solution",
+        "Verification"
+      ],
+      "before": {
+        "Ar": "حذف التكرار يغير مجموعة البيانات ولا يجوز.",
+        "En": "removing repeats changes the data set and is not allowed."
+      },
+      "after": {
+        "Ar": "بالترتيب الأصلي، الموضعان الثالث والرابع كلاهما $4$؛ لذا وسيط القيم الست هو $4$.",
+        "En": "In the original ordered list, positions three and four are both $4$; the median of the six values is therefore $4$."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "expectedCorrectOption": "m=4",
+      "executionAllowed": false
+    },
+    {
+      "key": "v99-hinged-rods",
+      "path": [
+        "Content",
+        "Solution",
+        "Verification"
+      ],
+      "before": {
+        "Ar": "عند معرفة الارتفاع العمودي h تصبح المساحة 4h محددة.",
+        "En": "Knowing the perpendicular height h determines the area 4h."
+      },
+      "after": {
+        "Ar": "عند معرفة الارتفاع العمودي $h$ بالسنتيمتر، تصبح المساحة $4h$ بالسنتيمتر المربع محددة.",
+        "En": "Knowing the perpendicular height $h$ in centimetres determines the area $4h$ in square centimetres."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "expectedCorrectOption": "A",
+      "executionAllowed": false
+    }
+  ],
+  "holds": [
+    "Model review is not human approval; no registry entries.",
+    "Three quality proposals not merged into V4. The option reason edit preserves LatexCode, correctness and order, but would require explicit new overlay review.",
+    "Remaining 144 of 156 omission rows not covered by this new independent review batch. Final sign-off for all 254 remains required."
+  ]
+}
