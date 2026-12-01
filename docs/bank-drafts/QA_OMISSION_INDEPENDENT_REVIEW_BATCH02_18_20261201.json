@@ -1,0 +1,327 @@
+{
+  "status": "INDEPENDENT_MODEL_MATH_REVIEW_BATCH02_NOT_AUTHORIZED",
+  "sourceHead": "bd688dc424c219d147db48da5db8422ad126229f",
+  "v4": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V4_OFFLINE_20261201.json",
+    "blob": "72d4ff78e3948e841dabcdb04056dfe2912ab683"
+  },
+  "previous": {
+    "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+    "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+  },
+  "summary": {
+    "reviewed": 18,
+    "correctKeysVerified": 18,
+    "unitOmissionsJustified": 18,
+    "formulaOmissionsReviewed": 6,
+    "substitutionOmissionsReviewed": 3,
+    "cumulativeUniqueReviewed": 30,
+    "remaining": 126,
+    "pedagogyProposals": 1,
+    "realApprovedRows": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "key": "v100-transfer-width",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "C",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "independentDerivation": "String length equals box width; same left origin and string endpoint before right edge imply box width < shelf width. Equality would reach edge, greater width would pass it; centimetres unnecessary.",
+      "unitOmissionReason": "Result is a comparison choice, not a measured length.",
+      "otherOmissionOrQualityFinding": "Grade 1 comparison by direct transfer; no numeric values or symbolic formula required.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-unlike-units",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "D",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "independentDerivation": "For small/large unit lengths 2/3: 6×2=4×3=12; 2/4: 12<16; 3/4:18>16. All three possibilities respect larger second unit.",
+      "unitOmissionReason": "Choice identifies missing information; no single measured quantity.",
+      "otherOmissionOrQualityFinding": "Grade 1 counterexamples establish why counts cannot be compared; no mandatory symbolic formula or numerical substitution into a known measurement.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-hour-chime",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "10{:}00",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "independentDerivation": "Minute components are 30,30,0,30; only third is on the hour.",
+      "unitOmissionReason": "Time-of-day notation already includes hour/minute positions, not a duration.",
+      "otherOmissionOrQualityFinding": "Recognition rule, not a calculation; no separate formula needed.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-timetable",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "10{:}30",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "independentDerivation": "First stated time 10:00; second half past ten = 10:30. Other choices either first show or not scheduled.",
+      "unitOmissionReason": "Time-of-day notation, not elapsed minutes.",
+      "otherOmissionOrQualityFinding": "Matching a spoken time to a digital display; no separate algebraic formula needed.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-shifted-strips",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": false,
+      "expectedCorrectOption": "C",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Red covers tiles 1 through 3 = 3; blue 3 through 5 = 3. Both lengths equal 3w. Position does not affect length.",
+      "unitOmissionReason": "Answer is equality statement C, no numerical unit needed.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "D",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "independentDerivation": "A returns to measured segment, B leaves a gap, C overlaps, D begins at exactly the previous end.",
+      "unitOmissionReason": "Choice identifies placement rather than measured length.",
+      "otherOmissionOrQualityFinding": "Procedural measurement concept without numeric data; formula and substitution not needed.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-benchmark",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": false,
+      "expectedCorrectOption": "1",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Distances from 5/12 to 1/2,0,1 are 1/12,5/12,7/12; for 7/15 they are 1/30,7/15,8/15. Both nearest benchmark 1/2, sum 1. Exact sum 53/60.",
+      "unitOmissionReason": "Abstract fraction sum; dimensionless.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": true,
+      "expectedCorrectOption": "C",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "independentDerivation": "5.8 and 6.2 both round to 6, swapping reverses order, and (6,6) ties. A,B not certain; D contradicted by equal case.",
+      "unitOmissionReason": "Answer is logical choice, not a distance in km.",
+      "otherOmissionOrQualityFinding": "Counterexamples rather than a single formula; existing substitution examples adequate.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "overlayApplied": false,
+      "expectedCorrectOption": "920",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "46×3=138; 46×20=920; total 1058. 92 is ×2; 460 is ×10; 230 is ×5.",
+      "unitOmissionReason": "Abstract multiplication; no unit.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "7",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "222/6=37; ones digit 7. Other candidates produce 192,216,204.",
+      "unitOmissionReason": "Digit, not a measured quantity.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "-2",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "New label = old label−3; old 1 becomes −2; +2 wrong sign, 4 wrong operation, −3 old ground floor.",
+      "unitOmissionReason": "Floor label is a signed identifier, not the number of floors travelled.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "-c<-b<-a",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Negating strict inequalities reverses each: a<b gives −b<−a; b<c gives −c<−b. Only third option.",
+      "unitOmissionReason": "Ordering abstract coordinates.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "-3",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Absolute values 2,3.5,1.5,3; only last satisfies 2<|x|≤3.",
+      "unitOmissionReason": "Requested coordinate, not physical distance; number-line units are abstract.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-4",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "1.5",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Consecutive spacing +1, hence fourth coordinate 1.5; 1 is spacing, 2 has gap 1.5, 2.5 adds two intervals.",
+      "unitOmissionReason": "Coordinate on abstract number line.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "C",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Additive inverse of 0 equals 0; same coordinate, neither positive nor negative. A/B/D contradicted.",
+      "unitOmissionReason": "Logical statement, no physical unit.",
+      "otherOmissionOrQualityFinding": "English stem uses Arabic semicolons; correct punctuation only.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "(-0.4,-0.3)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "−1/2=−0.5 and −1/4=−0.25. Only second pair satisfies both bounds and internal ordering.",
+      "unitOmissionReason": "Ordered pair of rational numbers.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "v<u<w",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "For negatives v=−|v|<−|u|=u<0<w. Only first ordering; other choices reverse negatives or misplace positive.",
+      "unitOmissionReason": "Ordering abstract numbers.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "overlayApplied": false,
+      "expectedCorrectOption": "18",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Multiply equation by 6: 3x+2x=90; x=18. LHS for 12,30,75 is 10,25,62.5; for 18 it is 15.",
+      "unitOmissionReason": "Abstract equation; no specified physical unit.",
+      "otherOmissionOrQualityFinding": "No additional omitted fields.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    }
+  ],
+  "proposedEdits": [
+    {
+      "key": "v105-5",
+      "path": [
+        "Content",
+        "Question",
+        "En"
+      ],
+      "before": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero؛ B: $-0$ is a negative number different from zero؛ C: $-0=0$ and both have the same position؛ D: The position of $-0$ cannot be determined",
+      "after": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero; B: $-0$ is a negative number different from zero; C: $-0=0$ and both have the same position; D: The position of $-0$ cannot be determined",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "expectedCorrectOption": "C",
+      "executionAllowed": false
+    }
+  ],
+  "holds": [
+    "Model review is not human approval; no actual registry entries.",
+    "Six reasoning rows use V4 replacements, not stale original content.",
+    "Punctuation proposal not merged into V4. Final visual/disclosure and human sign-off remain required."
+  ]
+}
