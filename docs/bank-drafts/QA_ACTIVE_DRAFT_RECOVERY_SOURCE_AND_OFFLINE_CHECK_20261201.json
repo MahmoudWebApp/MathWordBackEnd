@@ -1,0 +1,94 @@
+{
+  "status": "ACTIVE_DRAFT_RECOVERY_SOURCE_MISSING_OFFLINE_TOOL_PREPARED",
+  "sourceHead": "3ac21c905fabfb741a400f653e3f7f86bd902e22",
+  "snapshotReport": "docs/bank-drafts/QA_IMPORT_254_VS_ACTIVE_EDITORIAL_DRAFTS_20261201.json",
+  "expectedActiveRows": 120,
+  "expectedPages": [
+    {
+      "first": 364,
+      "last": 706,
+      "count": 40
+    },
+    {
+      "first": 713,
+      "last": 994,
+      "count": 40
+    },
+    {
+      "first": 995,
+      "last": 1848,
+      "count": 40
+    }
+  ],
+  "findings": [
+    {
+      "source": "mathworld-restore.sql (private Library, Nov 28)",
+      "disposition": "RESTORE_SCRIPT_REFERENCES_EXTERNAL_FILE",
+      "expectedFile": "public.CurriculumDraftItems.ndjson",
+      "lines": [
+        663,
+        664
+      ],
+      "note": "No inline data at the restore instruction; the external data file was not located in accessible Drive or Library searches."
+    },
+    {
+      "source": "tests/fixtures/supabase-curriculum-ledger/20261121185926_curriculum_private_draft_items_20261121.sql",
+      "disposition": "SCHEMA_ONLY_TEST_FIXTURE"
+    },
+    {
+      "source": "content/editorial/g1-original-holds-structured-review-20261125.json",
+      "disposition": "35 HISTORICAL PROBLEM REPAIRS, NOT ACTIVE DRAFT IDs"
+    },
+    {
+      "source": "content/editorial/g1-model-assumption-holds-20261125.json",
+      "disposition": "12 HISTORICAL PROBLEM REPAIRS, NOT ACTIVE DRAFT IDs"
+    }
+  ],
+  "tool": "docs/bank-drafts/qa-active-draft-snapshot-offline.cjs",
+  "syntheticFunctionTests": [
+    {
+      "name": "matching_shape_never_approves",
+      "pass": true
+    },
+    {
+      "name": "one_missing_row",
+      "pass": true
+    },
+    {
+      "name": "duplicate_id_key",
+      "pass": true
+    },
+    {
+      "name": "published_excluded",
+      "pass": true
+    },
+    {
+      "name": "invalid_wizard",
+      "pass": true
+    },
+    {
+      "name": "amendment_without_fingerprint",
+      "pass": true
+    },
+    {
+      "name": "same_bounds_changed_membership_still_unverified",
+      "pass": true
+    },
+    {
+      "name": "active_publication_link",
+      "pass": true
+    },
+    {
+      "name": "unknown_status",
+      "pass": true
+    }
+  ],
+  "cliExecuted": false,
+  "realSnapshotTested": false,
+  "recoveredConfirmed": 0,
+  "approved": 0,
+  "executionAllowed": false,
+  "productionReads": 0,
+  "productionWrites": 0,
+  "next": "Locate private NDJSON backup; screen locally. Older snapshot cannot establish Dec 1 identity by count or bounds. Continue independent runtime/content acceptance work while source is blocked."
+}
