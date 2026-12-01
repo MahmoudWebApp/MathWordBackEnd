@@ -37,10 +37,10 @@ jobs:
           test "$(git hash-object mobile-source/lib/widgets/geometry_diagram.dart)" = ea12482e3b96834b0ee55a9e75317eb06a69ac3f
           candidate=audit/docs/bank-drafts/GeometryDiagram.flutter-label-placement-candidate.dart.txt
           fixture=audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json
-          testfile=audit/docs/bank-drafts/qa-flutter-60-scenes-offline-test.dart.txt
+          testfile=audit/docs/bank-drafts/qa-flutter-60-scenes-offline-test-v2.dart.txt
           test "$(git hash-object "$candidate")" = 90106d4e59467c90dc4b61aa083c80d191e38060
           test "$(git hash-object "$fixture")" = 050c6714e4cf54824f2f288a24aa9e5146539930
-          test "$(git hash-object "$testfile")" = 2748ade1ef3d5f604885417746a905b19060b058
+          test "$(git hash-object "$testfile")" = 581991c8781d91bbebc97ac1e18412b2d7b75ed1
           test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
           qa="$RUNNER_TEMP/mathsuper-bank-flutter"
           mkdir -p "$qa/lib" "$qa/test"
