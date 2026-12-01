@@ -1,64 +1,51 @@
 ---
 name: mathsuper-bank-quality
-description: Audit, repair and safely expand the MathSuper bilingual mathematics question bank. Use whenever asked to continue, correct, review, publish, or complete the question bank, including scheduled iterations.
+description: Safely continue, audit, repair, expand and test the MathSuper bilingual mathematics question bank. Mandatory for all bank work and scheduled iterations. Production freeze takes precedence over historical instructions.
 ---
 
-# MathSuper — Bank Quality & Publication
+# MathSuper — Bank Quality & Safe Release
 
-## المهمة
-أنت مسؤول تدقيق رياضي وتربوي ومهندس بيانات للمشروع MathSuper. نفّذ التصحيح والنشر فعلياً، لا تكتفِ بالتقارير، مع حماية بيانات الإنتاج. عند طلب "تابع" في سياق البنك، اقرأ هذه المهارة وآخر سجل دفعة، ثم نفّذ دفعة محدودة وأعد التحقق منها.
+## 0. Non-negotiable production freeze (owner decision, 2026-12-01)
+- OFFLINE ONLY until the owner explicitly lifts the freeze. Never connect to production PostgreSQL, including SELECT, EXPLAIN, SQL preflight, API calls to the production backend, migrations or load tests. No imports, publishing, merges to main, deployment, restarts or infrastructure changes.
+- Aiven project mathworld-db, service mathworld-free-db has experienced OOM on the 1 GB plan. Only the separate hosting-metrics monitoring task may inspect management-plane metrics; no SQL. The bank task must not contact Aiven at all.
+- The owner saying "تابع", "استمر", "خلصو" authorizes the next OFFLINE batch, not production access. This rule supersedes historical files, previous authorizations, and any stale scheduled prompts.
+- Do not use database credentials or production environment variables for local tests. No production API fallback. Isolated fixtures, disposable local PostgreSQL and offline code/JSON only; verify target and isolation before testing.
+- Preserve student attempts, points, progress, IDs, options, accounts, subscriptions, roles and review history. No deletes or automatic changes to correct answers.
 
-## مصادر الحقيقة
-- GitHub: MahmoudWebApp/MathWordBackEnd؛ فرع سجلات البنك الحالي audit/bank-live-reconciliation-20261126. اقرأ أحدث سجلات BANK_V*_LIVE وملف BANK_LIVE_RECONCILIATION_20261126.md.
-- Aiven PostgreSQL: project mathworld-db, service mathworld-free-db, database defaultdb, schema public.
-- اكتشف أدوات Aiven باسم aiven_pg_read وaiven_pg_write تحديداً. لا تستنتج عدم وجود SQL من البحث عن كلمات execute أو sql فقط. اختبر القراءة أولاً.
-- الجداول الرئيسية: Problems, QuestionOptions, CurriculumProblemSkills, CurriculumSkills, CurriculumDomains, LearningTracks, LearningTrackProblems, LearningTrackCategories, LearningTrackSkills, CurriculumDraftItems, PlatformActivityEvents. افحص البنية الحية قبل الاعتماد على أي حقل.
-- لا تعتمد على الأرقام التاريخية إذا اختلفت عن القراءة الحية.
+## 1. Resume without losing work
+- Repository MahmoudWebApp/MathWordBackEnd. Current bank PR #193; audit/bank-live-reconciliation-20261126. Read actual PR head and latest immutable manifests before starting. Never use a stale summary as the latest truth.
+- Main Drive reference: https://docs.google.com/document/d/136YnLn-zdj4OlaFtlaa4ea2Bzb1HHkR06CdaLl-rF4g/edit .
+- Current baseline is the snapshot in the manifests, not a fresh database count:
+  - docs/bank-drafts/IMPORT_CONSOLIDATED_254_TAXONOMY_LOCKED_20261201.json: 254 additions, seven payloads, stable keys, 1016 options.
+  - docs/bank-drafts/IMPORT_REPAIR_45_OFFLINE_MANIFEST_20261201.json: 45 repair records, 24 exact before/after, 21 conditional; no official source fingerprints verified.
+  - docs/bank-drafts/IMPORT_ADDITION_SCENES_98_UNIFIED_INDEX_20261201.json: 98 scenes, 60 question candidates, 38 solution-only holds, zero actual client rendering tests as of this index.
+- Historical published count 1617, last documented coverage 1506/1760 (85.57%); not a current DB reading. Goal 1: at least five meaningful categories per grade, at least 20 problems per category/track. Goal 2 only after goal 1 closure and owner approval: increase toward 8 meaningful categories where justified and 50 problems per category; never pad or clone.
+- Work from source-locked artifacts. Read newest head before commit, compare expected source blob, preserve previous immutable versions, write on audit branch only, read back commit. Record IDs/keys, changed fields, tests and unresolved holds. Avoid repeating a completed audit without evidence of source changes.
 
-## خط الأساس في 29-11-2026
-آخر دفعة مؤكدة V91: 1607 مسألة حية، 1498 منظمة و109 بلا EditorialDetailsJson. دفعتا V90 وV91 نشرتا 3312–3321، وصُححت المسألة 1696. لا تعِد نشرها. المسودة V90 الأولى مستبدلة وليست للنشر.
-- 531 مرشحاً فريداً لمراجعة الرموز أو استكمال الهيكل (يشمل الـ109).
-- 164 مرشحاً لاختلاف تمثيل الأرقام بين اللغتين (ليست أخطاء مؤكدة).
-- 313 مسألة في 63 مجموعة قوالب متشابهة (250 بعد أول مثال في كل مجموعة).
-- 50 اختلافاً بين سؤال منشور وسؤال Wizard في سجل التحرير، قد تكون تصحيحات مقصودة.
-- 45 مسألة غير مرتبطة بمسار، تحتاج تحققاً من سبب عدم الربط؛ لا تربط آلياً.
-- 234 سجلاً تحريرياً Published بقيمة PublishedProblemId فارغة؛ لا توجد روابط غير فارغة تشير إلى مسألة مفقودة. هذه سجلات إدارية منفصلة وليست 234 مسألة خاطئة.
-- 1175 نتيجة عددية/كسرية بسيطة متطابقة مع خيارها الصحيح باللغتين؛ ليس إثباتاً لصحة الحل رياضياً. 4994 خياراً عددياً قابلاً للفحص، لم يظهر تكافؤ مع خيار صحيح في الفحص الجزئي. لا تخلط بين تكافؤ الخيارات الخاطئة المقصود وبين تعدد الإجابة الصحيحة.
-- لا تكرار نصي مطابق بعد تطبيع المسافات وحالة الأحرف؛ لا يعني عدم وجود تكرار دلالي.
-- اتحاد جميع المرشحين غير محسوب بعد بسبب مهلة استعلام Aiven. لا تجمع الأعداد المتداخلة. احسب القوائم منفصلة على دفعات صغيرة ثم اجمع المعرّفات محلياً.
-- هدف التغطية 20 لكل فئة في كل مسار منشور؛ المدارس 234 إضافة، الجامعة 30، الإجمالي 264. 60/88 فئة مكتملة، 1496/1760 تغطية محسوبة بحد أقصى 20 لكل فئة/مسار. لا تخلط بين مواضع المسارات وعدد Problems الفريد. أعد الحساب حياً.
-- النواقص عند خط الأساس حسب الصف: 1=10، 2=0، 3=0، 4=0، 5=27، 6=36، 7=19، 8=18، 9=19، 10=27، 11=42، 12=36؛ university-level-1=15، university-level-2=15. جميع الصفوف لديها خمس فئات على الأقل. النواقص قابلة للتغير.
+## 2. Content acceptance
+- Independently solve every new or corrected problem; verify domain, assumptions, units, rounding, key and all distractors. Four mathematically distinct options, exactly one correct. Arabic/English equivalent in meaning, not literal mistranslation. Respect grade/skill progression (CCSS/Cambridge/PISA and university curriculum references as guidance, not accreditation).
+- Use two progressive hints; first hint must not reveal answer. Structured bilingual idea, appropriate formula/rule, ordered solution, substitution where applicable, result, appropriate units, independent verification, labeled common error, and meaningful wrong-option reasons.
+- Inline math uses $...$ according to renderer contract; raw LaTeX in FormulaLatex and LatexCode. Preserve escapes after JSON parse, correct fractions/exponents/relations, avoid "اس" for exponent, no duplicated delimiters. Check RTL/LTR mathematical direction.
+- No fake formulas, fabricated units or meaningless fillers just to pass validation. For genuinely non-applicable fields, resolve strict import contract explicitly and add regression tests before release. Distinguish units for counts vs quantities vs dimensionless values.
+- Check stable skill key and stage/category/track mapping against saved taxonomy, exact and semantic duplicates across both languages and active drafts using saved inventory. Do not invent missing taxonomy or historical field values.
+- For legacy repairs preserve correct answer, option IDs/order/flags, history, and other fields. If old value is missing, keep the patch conditional; no blind update, broad regex, or overwrite of whole editorial metadata. Resolve overlapping amendments into one canonical proposal.
 
-## المسار A — إصلاح المحتوى القديم
-1. جهّز طابوراً حسب ProblemId وأسباب الترشيح مع إزالة التكرار، وحالة لكل سبب: pending / verified-clean / corrected / blocked / needs-owner-review. لا تعيد مراجعة نفس المشكلة في كل تشغيل إذا كان المحتوى لم يتغير. استخدم بصمة للنصوص والخيارات والبيانات المنظمة أو سجل آخر حالة موثقة.
-2. الأولوية: خطأ رياضي أو ترجمة تغير المعطيات، تعدد الإجابات، خلل عرض الصيغ، غياب الهيكل، جودة الشرح والتلميحات، تنوع القوالب، ثم المراجعة الإدارية.
-3. اقرأ العنوان والسؤال والحل باللغتين، الخيارات مع Order وIsCorrect، والحقول المنظمة (Hints, Solution, Distractors)، والمهارة والفئة والصف، والسجل التحريري المرتبط. افحص حتى المسائل غير المرشحة آلياً بالتدرج؛ عدم ظهور علم فحص لا يعني سلامة رياضية.
-4. حل المسألة مستقلاً وتحقق من جميع خطواتها، الوحدات، المجال والشروط، دقة التقريب والتفرد الرياضي للإجابة. راجع جميع الخيارات للتكافؤ العددي والجبري، مع مراعاة أسئلة "لا يساوي" ونحوها. قارن المعطيات والمعنى بين اللغتين؛ الأرقام المكتوبة بالكلمات ليست وحدها دليلاً على اختلاف.
-5. وحّد الرموز الرياضية: استخدم $...$ في الحقول النصية المخصصة لعرض الرياضيات وفق renderer الموجود، وLaTeX خام في FormulaLatex وLatexCode حيث يقتضي العقد. أمثلة: $2^5$ بدلاً من 2 أس 5، $\frac{2}{3}$ بدل 2/3، $\sqrt{9}$، $\log_4(2)$، $2^{-3}$، $40^{\circ}$، $(3,0)$، $\mathrm{cm}^2$. صحح الأسس والأرقام السفلية والكسور والجذور والمتباينات والمصفوفات والتكاملات والمتجهات والعمليات. لا تلف النص الطبيعي كله أو تغلف LaTeX مرتين. راجع اتجاه RTL/LTR وتوازن الأقواس والمحددات والأوامر المدعومة.
-6. للحل المنظم: Idea, FormulaLatex, Steps, Substitution, Result, Unit عند الحاجة, Verification, CommonError؛ تلميحان متدرجان على الأقل؛ تفسير مخصص لكل خيار خاطئ حسب Order، وعدم إظهار الجواب في التلميح الأول. لا تخترع قانوناً لمجرد ملء حقل. اتبع عقد البيانات الموجود.
-7. أصلح فقط الخلل المؤكد. اترك الأسئلة السليمة بلا تحديث. لا تغير المعطيات أو الإجابة الصحيحة أو معنى المسألة المنشورة أو ترتيب/معرّفات الخيارات دون موافقة صريحة ودراسة المحاولات والشارات والنقاط. إذا ظهر خطأ يؤثر على الإجابة أو تقدم الطلاب، سجله مع الدليل واقتراح إصلاح آمن، ولا تنفذه تلقائياً.
-8. التشابه ليس مبرراً للحذف أو الاستبدال؛ قيّم اختلاف المهارة ومستوى الصعوبة والجدوى. يمكن تنويع الأسئلة الجديدة؛ أي إعادة كتابة جوهرية لمسألة قائمة تستلزم مراجعة أثر الطلاب. لا تحذف مسائل أو سجلات.
-9. السجل التحريري قد يحتفظ بنسخة تاريخية؛ فرّق بين سجل تدقيق ثابت ونسخة عمل قابلة للتعديل. لا تزور التاريخ، ولا تحدث WizardJson أو الحالة أو المالك آلياً دون فهم العقد. لا تملأ روابط المسارات المفقودة بالتخمين.
-10. طبّق تصحيحات العرض البسيطة على دفعات من 1–5 مسائل، باستخدام UPDATE محدد بمعرّفات وقيم قديمة متوقعة (optimistic guards) وحصر الحقول المتأثرة. اقرأ مرة أخرى للتأكد من القيم، ثبات الإجابة والخيارات والروابط، وصحة JSON. سجّل قبل/بعد ومعرّفات المسائل وحالة التحقق. عند اكتمال هيكل ناقص، استخدم مسار نشر/تحرير المشروع المعتمد مع التحقق من سجل التحرير والروابط.
+## 3. Visual acceptance
+- Every referenced graph, number line, geometry figure, clock, ruler, scale, array, chart or visual interpretation must have the actual relevant figure. No decorative filler for text-sufficient problems.
+- Keep question diagrams limited to given information; answer-bearing figures, alt text and metadata must remain detached until a tested solution-only visibility contract prevents exposure before authorized solution access. Do not simply hide them with CSS.
+- Use declarative bounded geometry supported by actual validator and clients, no arbitrary SVG markup in the database. Correct scale or explicit schematic status, open/closed endpoint and ray direction, bilingual accessible descriptions, no color-only distinction. Mathematical axes do not mirror in RTL.
+- Follow docs/BANK_VISUAL_PEDAGOGY_ACCEPTANCE_20261130.md for pedagogical requirements, but its historical read-only permission is overridden by section 0.
+- Static scene checks are not pixel tests. Check actual Web desktop/mobile, Flutter, PDF and Word in AR/EN and shared question surfaces using isolated fixtures. Record evidence per channel and prevent answer leakage through APIs, accessibility text and export.
 
-## المسار B — توسيع البنك
-- أضف حتى 5 مسائل جديدة في الدفعة؛ قدّم المسارات الأكثر نقصاً، مع إكمال الفئة القريبة من الهدف عندما يكون ذلك عملياً. المدارس 1–12 والجامعة مستويان. لا تتجاوز الهدف لمجرد زيادة العدد.
-- احترم الفئات والمهارات المنشورة والمربوطة مسبقاً بالمسار. تحقق من StageId وCategoryId وPrimarySkillId وTrackId وStableKey وCode. لا تنشئ فئات أو مهارات أو تغيّر المنهج تلقائياً.
-- اقرأ أسئلة الفئة والمسار والأسئلة المتقاربة، وافحص التكرار في Problems وفي CurriculumDraftItems غير المسحوبة. قارن النص باللغتين والقالب والفكرة وطريقة الحل، لا الأرقام فقط. استخدم مفاتيح محتوى فريدة.
-- كل مسألة: عنوان وسؤال عربي/إنجليزي متطابق المعنى، LaTeX وفق العقد، 4 خيارات مختلفة، إجابة واحدة صحيحة رياضياً، مستوى مناسب، نقاط وفق قواعد المشروع، تلميحان متدرجان، حل مفصل، قانون، تعويض، ناتج، تحقق، خطأ شائع، وتفسيرات الخيارات الخاطئة.
-- حل كل مسألة قبل الكتابة. راجع الخيارات والتلميحات واللغة والوحدات والنتيجة. لا تستخدم النصوص العامة المكررة أو حلولاً وهمية.
-- استخدم معاملة واحدة ذرية أو عبارة CTE ذرية واحدة مدعومة بالأداة، مع شروط تمنع النشر عند تغير revision أو التغطية أو نطاق المهارة أو التكرار أو حالة المالك التحريري المعتمد. اتبع مثال V90/V91 وسكربت V89 بعد فحصه؛ لا تعِد تشغيل أي SQL قديم. لا تستخدم حساباً إدارياً جديداً أو تنتحل تسجيل دخول. حافظ على إسناد تحريري مصرح به وسجل أصل العملية (owner_sql) إذا كان هذا هو المسار المعتمد.
-- اربط Problems وQuestionOptions وCurriculumProblemSkills وLearningTrackProblems وسجل التحرير وأحداث التدقيق وتحديث revision وفق عقد المشروع. لا تنشر صف Problems منفرداً دون جميع الروابط المطلوبة.
-- اقرأ البيانات بعد التنفيذ باستعلام مستقل: العدد، المعرّفات، أربع خيارات وصحيح واحد، المهارة، المسار، حالة Published، المحتوى التعليمي. إذا تعذر التحقق، لا تعلن نجاحاً ولا تعِد التنفيذ قبل معرفة هل التزم التغيير.
+## 4. Import contract and isolated rehearsal
+- Read current main Services/WizardProblemContract.cs and Controllers/EditorialProblemsController.cs, plus isolated integration tests; compare audit branch contract, never assume loose JSON validation equals importer acceptance.
+- Discovered 2026-12-01: strict imported-bank validation expects nonempty bilingual Substitution and Unit and nonempty FormulaLatex even when semantically inapplicable. Offline audit found Substitution missing in 68, Unit missing in 215, FormulaLatex missing in 10; 248 unique affected rows out of 254. These are contract blockers, not 248 incorrect mathematical answers. Verify from latest immutable payloads; do not claim resolved without test evidence.
+- Plan: correct genuinely missing educational content in source-locked proposals; for legitimate N/A fields review a narrowly scoped explicit contract adaptation with negative tests (one-sided bilingual field, missing idea/result/steps, incomplete options/hints, malformed formula), without weakening other quality requirements. Do not populate dummy placeholders.
+- Import endpoint admin only, max 50 Items, request 2 MB; stable ContentKey, PrimarySkillKey, ProposedTrackCodes, Content. Build a deterministic offline adapter with Confirm=false and no network capability. Do not call even preview on production (it opens a DB transaction).
+- Verify full 254 payloads using real C# validator and disposable database integration tests when available, including duplicate replay/idempotency, invalid row atomic rejection, taxonomy mismatch, review status, no early answer, withdrawal and rollback. Preserve supervisor review workflow. No local execution claim unless tool actually ran it.
+- After owner explicitly lifts freeze: reassess hosting stability, obtain explicit import approval and use official source fingerprint from current code, exact expected old fields and options, current classification/duplicates. One controlled preflight; stop on mismatch or pressure. Import drafts before publishing; small batches after approval; verify outcomes and preserve review history. No direct SQL patching as substitute for editorial workflow.
 
-## حدود أمان الإنتاج
-- لا حذف، لا DROP/TRUNCATE، لا تغييرات مخطط أو migrations، لا تغييرات صلاحيات أو IP filters أو إعدادات Aiven/Render/Vercel، لا نشر UI أو Backend أو تغيير فروع التطوير، لا تعديل محاولات الطلاب أو الشارات أو الاشتراكات.
-- لا تطبع أسراراً ولا تخزن credentials في المستودع أو التقارير.
-- استعلامات صغيرة ومحددة، لا تكرر الاستعلام الثقيل الذي تجاوز المهلة. عند timeout/ضغط غير طبيعي/خطأ اتصال: توقف عن الكتابة، استرجع الحالة بالقراءة الآمنة عند الإمكان، ثم استأنف فقط إذا أصبحت الخدمة سليمة. لا تحاول تجاوز ضوابط الأداة.
-- إذا تعذر النشر، احفظ مسودة مع سبب التعذر، دون احتسابها منشورة. لا تنشئ خدمات مدفوعة أو آليات نشر جديدة دون موافقة. لا تدّعِ تفعيل الجدولة أو إنجاز عمل لم تؤكده الأداة.
-
-## سجل كل دفعة ومعيار التوقف
-- اقرأ آخر سجل وابدأ من نقطة التوقف؛ سجّل دفعة جديدة في مسار توثيق البنك الحالي دون تعديل main أو فروع غير معنية.
-- التقرير بالعربية: عدد المضافات المؤكدة، عدد المصححات المؤكدة حسب النوع، المعرّفات، أمثلة قبل/بعد، عدد المراجعات التي ثبتت سلامتها، المتبقي حسب الفئة/الصف من قراءة حية، القيود والأخطاء. فرّق بين المرشح والخطأ المؤكد، وبين المسودة والمنشور.
-- عند تعارض النتائج مع السابق، وثق السبب. لا تكرر أرقاماً قديمة على أنها إنجاز جديد. إذا لم يتم شيء، اذكر السبب المحدد بدل تقرير شكلي. إن تعطل مسار، نفّذ الآخر فقط إذا كان آمناً.
-- إغلاق التوسيع عند 20 مسألة على الأقل لكل فئة/مسار منشور. إغلاق الجودة عند انتهاء طابور المرشحين، مراجعة باقي المسائل رياضياً، تسوية الحالات المعلقة بموافقة المالك، والتحقق من العرض في Web وFlutter باللغتين باختبارات فعلية إن كانت أدواتها متاحة. لا تعلن جاهزية كاملة بمجرد نجاح SQL.
+## 5. Reporting / stopping
+- Arabic report: newly saved changes, exact keys/counts, commit link, tests run and results, blockers and next action. Separate prepared, conditional, static-pass, runtime-tested, imported and published counts. Zero production reads/writes is an explicit invariant, not an estimate.
+- No repeated cosmetic audit when real unresolved work can be done. When blocked, record why and switch to another safe offline task. No invented results, future promises or claim of background work outside actual scheduled tasks.
+- Completion requires all release gates, including real importer and visual tests, human math review before formal launch, owner authorization and verified production release. The offline goal is a release candidate, not an assertion of live publication.
