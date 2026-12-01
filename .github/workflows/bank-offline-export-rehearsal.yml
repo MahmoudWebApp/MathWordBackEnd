@@ -23,6 +23,10 @@ jobs:
           ref: main
           path: base
           persist-credentials: false
+      - name: Set up Node for existing scene fixtures
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -55,4 +59,10 @@ jobs:
           # Execute the console harness only; never run the referenced web application.
           dotnet_bin="$(command -v dotnet)"
           env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="${DOTNET_ROOT:-$(dirname "$dotnet_bin")}" DOTNET_CLI_TELEMETRY_OPTOUT=1 "$dotnet_bin" "$harness/bin/Release/net10.0/ExportHarness.dll" "$RUNNER_TEMP/mathsuper-export-fixtures/fixtures.json" "$scene" "$RUNNER_TEMP/mathsuper-export-output"
+          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-export-fixtures-offline.cjs)" = 86737550ffaf39d609c8db6f16729b3dc2f1ddda
+          test "$(git hash-object audit/docs/bank-drafts/qa-export-existing-132-scenes-offline.cs.txt)" = 23927aab75b523936a15808188ee94b14e5d16f6
+          node audit/docs/bank-drafts/qa-build-existing-132-export-fixtures-offline.cjs audit "$RUNNER_TEMP/mathsuper-existing-export-fixtures.json"
+          cp audit/docs/bank-drafts/qa-export-existing-132-scenes-offline.cs.txt "$harness/Program.cs"
+          dotnet build "$harness/ExportHarness.csproj" --configuration Release --no-restore
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="${DOTNET_ROOT:-$(dirname "$dotnet_bin")}" DOTNET_CLI_TELEMETRY_OPTOUT=1 "$dotnet_bin" "$harness/bin/Release/net10.0/ExportHarness.dll" "$RUNNER_TEMP/mathsuper-existing-export-fixtures.json" "$RUNNER_TEMP/mathsuper-existing-export-output"
         # No DB service, application entry point, API calls, secrets, deployment or document artifacts.
