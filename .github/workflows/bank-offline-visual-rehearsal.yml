@@ -40,7 +40,11 @@ jobs:
           test "$(git hash-object "$isolated/src/components/math/GeometryDiagram.tsx")" = 73a576ceea8343436a178260e0395ca387287111
           printf '%s\n' '{"name":"mathsuper-offline-renderer","version":"1.0.0","private":true}' > "$isolated/package.json"
           npm install --prefix "$isolated" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact react@19.0.0 react-dom@19.0.0 typescript@5.9.3 playwright-core@1.51.1
-          node audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs "$isolated" audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json "$RUNNER_TEMP/mathsuper-rendered"
+          candidate="audit/docs/bank-drafts/GeometryDiagram.label-placement-candidate.tsx.txt"
+          test "$(git hash-object "$candidate")" = 2ac04a33359bed98a903f60dd9d8e8e59e14a837
+          cp "$candidate" "$isolated/src/components/math/GeometryDiagram.tsx"
+          sed "s/73a576ceea8343436a178260e0395ca387287111/2ac04a33359bed98a903f60dd9d8e8e59e14a837/g" audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs > "$RUNNER_TEMP/mathsuper-candidate-harness.cjs"
+          node "$RUNNER_TEMP/mathsuper-candidate-harness.cjs" "$isolated" audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json "$RUNNER_TEMP/mathsuper-rendered"
       - name: Inspect actual component SVG output in headless browser (no external requests)
         shell: bash
         run: |
