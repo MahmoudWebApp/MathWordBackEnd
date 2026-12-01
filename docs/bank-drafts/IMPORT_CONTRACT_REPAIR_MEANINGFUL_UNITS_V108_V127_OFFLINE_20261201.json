@@ -1,0 +1,3072 @@
+{
+  "status": "SOURCE_LOCKED_OVERLAY_NOT_APPLIED_NOT_IMPORTABLE",
+  "sourceHead": "947c691e70e1aa1e94991445e06102de3cba8405",
+  "manifest": {
+    "path": "docs/bank-drafts/IMPORT_CONSOLIDATED_254_TAXONOMY_LOCKED_20261201.json",
+    "blob": "491d641b1d7b18dff2bc024bc17a7fd443461676"
+  },
+  "previousOverlay": {
+    "path": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_V99_V105_OFFLINE_20261201.json",
+    "blob": "2d99b093125c41188a60144ec35093cb671d496f"
+  },
+  "sources": [
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "blob": "5eca385c8f877e370e2e3164690012daa7623803"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "blob": "cd63e69b8eacb54a90e078a630240c97ac53aa22"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "blob": "d15edce4a15fc1db9e032928d8431aa37bd61906"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "blob": "aff063aac3f419e075dd98d881d94595960a5048"
+    }
+  ],
+  "summary": {
+    "unitPatches": 48,
+    "cumulativeMissingAfterProposedOverlays": {
+      "Unit": 162,
+      "Substitution": 3,
+      "FormulaLatex": 6
+    },
+    "strictMirrorPassedAfterProposedOverlays": 92,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "draftKey": "growth-v108-grade-7-minimum-average-integer",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "20",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "درجة",
+          "En": "points"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب المجموع المطلوب لأربعة اختبارات.",
+          "En": "Find the total required for four tests."
+        },
+        "FormulaLatex": "\\frac{12+15+17+x}{4}\\ge16",
+        "Steps": [
+          {
+            "Ar": "مجموع الثلاثة هو $44$.",
+            "En": "The three scores sum to $44$."
+          },
+          {
+            "Ar": "نحتاج $44+x\\ge64$.",
+            "En": "We need $44+x\\ge64$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$x\\ge20$",
+          "En": "$x\\ge20$"
+        },
+        "Result": {
+          "Ar": "$20$",
+          "En": "$20$"
+        },
+        "Unit": {
+          "Ar": "درجة",
+          "En": "points"
+        },
+        "Verification": {
+          "Ar": "الدرجة $20$ تعطي متوسطاً $16$ والدرجة $19$ تعطي $15.75$.",
+          "En": "A score of $20$ gives a mean of $16$; $19$ gives $15.75$."
+        },
+        "CommonError": {
+          "Ar": "استخدام المتوسط المطلوب كدرجة الاختبار الرابع.",
+          "En": "Using the target mean as the fourth score."
+        }
+      },
+      "updatedFlatAr": "احسب المجموع المطلوب لأربعة اختبارات.\n\n$\\frac{12+15+17+x}{4}\\ge16$\n\n1. مجموع الثلاثة هو $44$.\n\n2. نحتاج $44+x\\ge64$.\n\n$x\\ge20$\n\n$20$ درجة\n\nالدرجة $20$ تعطي متوسطاً $16$ والدرجة $19$ تعطي $15.75$.\n\nاستخدام المتوسط المطلوب كدرجة الاختبار الرابع.",
+      "updatedFlatEn": "Find the total required for four tests.\n\n$\\frac{12+15+17+x}{4}\\ge16$\n\n1. The three scores sum to $44$.\n\n2. We need $44+x\\ge64$.\n\n$x\\ge20$\n\n$20$ points\n\nA score of $20$ gives a mean of $16$; $19$ gives $15.75$.\n\nUsing the target mean as the fourth score.",
+      "questionEvidence": {
+        "Ar": "حصل طالب على الدرجات $12,15,17$ في ثلاثة اختبارات، الدرجة القصوى لكل منها $20$. ما أقل درجة صحيحة في اختبار رابع من $20$ تجعل متوسط الاختبارات الأربعة لا يقل عن $16$؟",
+        "En": "A student scored $12,15,17$ on three tests, each out of $20$. What is the smallest integer score on a fourth test out of $20$ that makes the four-test mean at least $16$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v108-grade-7-strict-space-capacity",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "10",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "كتب",
+          "En": "books"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اكتب طول الفراغ المتبقي.",
+          "En": "Write the length of the empty space."
+        },
+        "FormulaLatex": "90-7n>13",
+        "Steps": [
+          {
+            "Ar": "نحصل على $7n<77$.",
+            "En": "This gives $7n<77$."
+          },
+          {
+            "Ar": "إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.",
+            "En": "Thus $n<11$; find the greatest nonnegative integer."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$n_{\\max}=10$",
+          "En": "$n_{\\max}=10$"
+        },
+        "Result": {
+          "Ar": "$10$",
+          "En": "$10$"
+        },
+        "Unit": {
+          "Ar": "كتب",
+          "En": "books"
+        },
+        "Verification": {
+          "Ar": "مع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.",
+          "En": "Ten books leave $20$ cm; eleven leave exactly $13$ cm."
+        },
+        "CommonError": {
+          "Ar": "قبول الحد رغم أن المطلوب أكبر منه تماماً.",
+          "En": "Including the boundary despite a strict condition."
+        }
+      },
+      "updatedFlatAr": "اكتب طول الفراغ المتبقي.\n\n$90-7n>13$\n\n1. نحصل على $7n<77$.\n\n2. إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.\n\n$n_{\\max}=10$\n\n$10$ كتب\n\nمع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.\n\nقبول الحد رغم أن المطلوب أكبر منه تماماً.",
+      "updatedFlatEn": "Write the length of the empty space.\n\n$90-7n>13$\n\n1. This gives $7n<77$.\n\n2. Thus $n<11$; find the greatest nonnegative integer.\n\n$n_{\\max}=10$\n\n$10$ books\n\nTen books leave $20$ cm; eleven leave exactly $13$ cm.\n\nIncluding the boundary despite a strict condition.",
+      "questionEvidence": {
+        "Ar": "طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟",
+        "En": "A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v111-grade-8-exact-rate-feasible-size",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "24",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "اختبارًا",
+          "En": "tests"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حوّل النسبة إلى كسر في أبسط صورة.",
+          "En": "Write the rate as a fraction in lowest terms."
+        },
+        "FormulaLatex": "h=\\frac{3n}{8}",
+        "Steps": [
+          {
+            "Ar": "النسبة تساوي $3/8$. بما أن $3$ و$8$ أوليان فيما بينهما، يجب أن يكون $n$ من مضاعفات $8$.",
+            "En": "The rate equals $3/8$. Since $3$ and $8$ are coprime, $n$ must be a multiple of $8$."
+          },
+          {
+            "Ar": "من بين الأعداد المعروضة، يقبل $24$ وحده القسمة على $8$.",
+            "En": "Among the choices, only $24$ is divisible by $8$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$3\\times24/8=9$",
+          "En": "$3\\times24/8=9$"
+        },
+        "Result": {
+          "Ar": "$24$",
+          "En": "$24$"
+        },
+        "Unit": {
+          "Ar": "اختبارًا",
+          "En": "tests"
+        },
+        "Verification": {
+          "Ar": "تسع تجارب ناجحة من أصل $24$ تعطي النسبة المطلوبة تماماً.",
+          "En": "Nine successes in $24$ tests give the exact rate."
+        },
+        "CommonError": {
+          "Ar": "يستلزم هذا العدد $11.25$ نجاحاً.",
+          "En": "This total would require $11.25$ successes."
+        }
+      },
+      "updatedFlatAr": "حوّل النسبة إلى كسر في أبسط صورة.\n\n$h=\\frac{3n}{8}$\n\n1. النسبة تساوي $3/8$. بما أن $3$ و$8$ أوليان فيما بينهما، يجب أن يكون $n$ من مضاعفات $8$.\n\n2. من بين الأعداد المعروضة، يقبل $24$ وحده القسمة على $8$.\n\n$3\\times24/8=9$\n\n$24$ اختبارًا\n\nتسع تجارب ناجحة من أصل $24$ تعطي النسبة المطلوبة تماماً.\n\nيستلزم هذا العدد $11.25$ نجاحاً.",
+      "updatedFlatEn": "Write the rate as a fraction in lowest terms.\n\n$h=\\frac{3n}{8}$\n\n1. The rate equals $3/8$. Since $3$ and $8$ are coprime, $n$ must be a multiple of $8$.\n\n2. Among the choices, only $24$ is divisible by $8$.\n\n$3\\times24/8=9$\n\n$24$ tests\n\nNine successes in $24$ tests give the exact rate.\n\nThis total would require $11.25$ successes.",
+      "questionEvidence": {
+        "Ar": "كانت نسبة النجاح في سجل تجارب $37.5\\%$ بالضبط. أي عدد من الخيارات يمكن أن يكون العدد الكلي للتجارب؟",
+        "En": "A test log reports an exact success rate of $37.5\\%$. Which option could be the total number of tests?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v111-grade-8-digit-cards-leading-zero",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "5",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "أعداد",
+          "En": "numbers"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد الأرقام الممكنة في خانة الآحاد.",
+          "En": "Identify the possible units digits."
+        },
+        "FormulaLatex": "N=N_0+N_5",
+        "Steps": [
+          {
+            "Ar": "عندما تكون الآحاد صفراً يمكن أن تكون العشرات $2$ أو $5$ أو $7$.",
+            "En": "When the units digit is zero, the tens digit can be $2$, $5$ or $7$."
+          },
+          {
+            "Ar": "عندما تكون الآحاد $5$ يمكن أن تكون العشرات $2$ أو $7$ فقط.",
+            "En": "When the units digit is $5$, the tens digit can only be $2$ or $7$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$3+2=5$",
+          "En": "$3+2=5$"
+        },
+        "Result": {
+          "Ar": "$5$",
+          "En": "$5$"
+        },
+        "Unit": {
+          "Ar": "أعداد",
+          "En": "numbers"
+        },
+        "Verification": {
+          "Ar": "الأعداد هي $20,25,50,70,75$.",
+          "En": "The numbers are $20,25,50,70,75$."
+        },
+        "CommonError": {
+          "Ar": "يحصي النهايات بالصفر فقط.",
+          "En": "Counts only numbers ending in zero."
+        }
+      },
+      "updatedFlatAr": "حدّد الأرقام الممكنة في خانة الآحاد.\n\n$N=N_0+N_5$\n\n1. عندما تكون الآحاد صفراً يمكن أن تكون العشرات $2$ أو $5$ أو $7$.\n\n2. عندما تكون الآحاد $5$ يمكن أن تكون العشرات $2$ أو $7$ فقط.\n\n$3+2=5$\n\n$5$ أعداد\n\nالأعداد هي $20,25,50,70,75$.\n\nيحصي النهايات بالصفر فقط.",
+      "updatedFlatEn": "Identify the possible units digits.\n\n$N=N_0+N_5$\n\n1. When the units digit is zero, the tens digit can be $2$, $5$ or $7$.\n\n2. When the units digit is $5$, the tens digit can only be $2$ or $7$.\n\n$3+2=5$\n\n$5$ numbers\n\nThe numbers are $20,25,50,70,75$.\n\nCounts only numbers ending in zero.",
+      "questionEvidence": {
+        "Ar": "تحمل أربع بطاقات الأرقام $0,2,5,7$. نسحب بطاقتين تباعاً دون إرجاع، ونضع الرقم الأول في منزلة العشرات والثاني في منزلة الآحاد. كم عدداً من منزلتين يقبل القسمة على $5$ يمكن تكوينه؟",
+        "En": "Four cards show $0,2,5,7$. Draw two in order without replacement, using the first digit for tens. How many two-digit multiples of $5$ can be formed?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v111-grade-8-one-between-lineups",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "8",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "ترتيبات",
+          "En": "lineups"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "رقّم الأماكن من $1$ إلى $4$ واختر مكانَي نور وآدم أولاً.",
+          "En": "Number the positions $1$ to $4$ and first choose the positions for Noor and Adam."
+        },
+        "FormulaLatex": "N=p\\times a\\times b",
+        "Steps": [
+          {
+            "Ar": "زوجا المواقع الممكنان هما $(1,3)$ و$(2,4)$. في كل زوج طريقتان لوضع نور وآدم.",
+            "En": "The position pairs are $(1,3)$ and $(2,4)$. Each pair allows two orders for Noor and Adam."
+          },
+          {
+            "Ar": "لكل اختيار سابق طريقتان لتوزيع اللاعبين الباقيين على المكانين الشاغرين.",
+            "En": "For every such choice there are two ways to place the remaining players."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$2\\times2\\times2=8$",
+          "En": "$2\\times2\\times2=8$"
+        },
+        "Result": {
+          "Ar": "$8$",
+          "En": "$8$"
+        },
+        "Unit": {
+          "Ar": "ترتيبات",
+          "En": "lineups"
+        },
+        "Verification": {
+          "Ar": "لكل مكان ممكن لنور مكان واحد لآدم، ثم طريقتان لملء الباقي، أي $4\\times2=8$.",
+          "En": "For each position of Noor there is one for Adam and two orders for the others, giving $4\\times2=8$."
+        },
+        "CommonError": {
+          "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+          "En": "Counts lineups with Noor and Adam adjacent."
+        }
+      },
+      "updatedFlatAr": "رقّم الأماكن من $1$ إلى $4$ واختر مكانَي نور وآدم أولاً.\n\n$N=p\\times a\\times b$\n\n1. زوجا المواقع الممكنان هما $(1,3)$ و$(2,4)$. في كل زوج طريقتان لوضع نور وآدم.\n\n2. لكل اختيار سابق طريقتان لتوزيع اللاعبين الباقيين على المكانين الشاغرين.\n\n$2\\times2\\times2=8$\n\n$8$ ترتيبات\n\nلكل مكان ممكن لنور مكان واحد لآدم، ثم طريقتان لملء الباقي، أي $4\\times2=8$.\n\nيحصي الترتيبات التي يتجاور فيها نور وآدم.",
+      "updatedFlatEn": "Number the positions $1$ to $4$ and first choose the positions for Noor and Adam.\n\n$N=p\\times a\\times b$\n\n1. The position pairs are $(1,3)$ and $(2,4)$. Each pair allows two orders for Noor and Adam.\n\n2. For every such choice there are two ways to place the remaining players.\n\n$2\\times2\\times2=8$\n\n$8$ lineups\n\nFor each position of Noor there is one for Adam and two orders for the others, giving $4\\times2=8$.\n\nCounts lineups with Noor and Adam adjacent.",
+      "questionEvidence": {
+        "Ar": "يصطف أربعة لاعبين مختلفين، منهم نور وآدم. كم ترتيباً يضع لاعباً واحداً بالضبط بين نور وآدم؟",
+        "En": "Four distinct players, including Noor and Adam, form a line. In how many lineups is there exactly one player between Noor and Adam?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v111-grade-8-rounded-rate-compatible-count",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "19",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "إصابة",
+          "En": "hits"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد مجال النسب التي يمكن تقريبها إلى النسبة المعروضة.",
+          "En": "Find the interval of percentages that round to the displayed value."
+        },
+        "FormulaLatex": "31.5\\le100h/60<32.5",
+        "Steps": [
+          {
+            "Ar": "بضرب حدود المتباينة في $0.6$ نحصل على $18.9\\le h<19.5$.",
+            "En": "Multiplying the interval bounds by $0.6$ gives $18.9\\le h<19.5$."
+          },
+          {
+            "Ar": "العدد الصحيح الوحيد في المجال هو $19$.",
+            "En": "The only integer in that interval is $19$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$100\\times19/60\\approx31.67$",
+          "En": "$100\\times19/60\\approx31.67$"
+        },
+        "Result": {
+          "Ar": "$19$",
+          "En": "$19$"
+        },
+        "Unit": {
+          "Ar": "إصابة",
+          "En": "hits"
+        },
+        "Verification": {
+          "Ar": "تقريب $31.67\\%$ إلى أقرب عدد صحيح يعطي $32\\%$.",
+          "En": "Rounding $31.67\\%$ to the nearest whole percent gives $32\\%$."
+        },
+        "CommonError": {
+          "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+          "En": "Confuses the percentage with the number of hits."
+        }
+      },
+      "updatedFlatAr": "حدّد مجال النسب التي يمكن تقريبها إلى النسبة المعروضة.\n\n$31.5\\le100h/60<32.5$\n\n1. بضرب حدود المتباينة في $0.6$ نحصل على $18.9\\le h<19.5$.\n\n2. العدد الصحيح الوحيد في المجال هو $19$.\n\n$100\\times19/60\\approx31.67$\n\n$19$ إصابة\n\nتقريب $31.67\\%$ إلى أقرب عدد صحيح يعطي $32\\%$.\n\nيخلط بين النسبة المئوية وعدد الإصابات.",
+      "updatedFlatEn": "Find the interval of percentages that round to the displayed value.\n\n$31.5\\le100h/60<32.5$\n\n1. Multiplying the interval bounds by $0.6$ gives $18.9\\le h<19.5$.\n\n2. The only integer in that interval is $19$.\n\n$100\\times19/60\\approx31.67$\n\n$19$ hits\n\nRounding $31.67\\%$ to the nearest whole percent gives $32\\%$.\n\nConfuses the percentage with the number of hits.",
+      "questionEvidence": {
+        "Ar": "في $60$ محاولة، ظهرت نسبة الإصابات $32\\%$ بعد تقريبها إلى أقرب نسبة مئوية صحيحة. كم إصابة سُجّلت؟",
+        "En": "In $60$ attempts, the hit percentage rounded to the nearest whole percent was displayed as $32\\%$. How many hits were recorded?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v112-grade-8-grid-half-steps",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "6",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "علامات",
+          "En": "marks"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+          "En": "Find the first half-unit multiple above the lower endpoint."
+        },
+        "FormulaLatex": "x=k/2,\\quad k\\in\\mathbb Z",
+        "Steps": [
+          {
+            "Ar": "بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.",
+            "En": "Multiplying by $2$ gives $-2.4<k\\le3$."
+          },
+          {
+            "Ar": "القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.",
+            "En": "The integer values run from $-2$ through $3$ inclusive."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$3-(-2)+1=6$",
+          "En": "$3-(-2)+1=6$"
+        },
+        "Result": {
+          "Ar": "$6$",
+          "En": "$6$"
+        },
+        "Unit": {
+          "Ar": "علامات",
+          "En": "marks"
+        },
+        "Verification": {
+          "Ar": "العلامات هي $-1,-0.5,0,0.5,1,1.5$.",
+          "En": "The marks are $-1,-0.5,0,0.5,1,1.5$."
+        },
+        "CommonError": {
+          "Ar": "يحصي الفواصل بدلاً من العلامات.",
+          "En": "Counts gaps rather than marks."
+        }
+      },
+      "updatedFlatAr": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.\n\n$x=k/2,\\quad k\\in\\mathbb Z$\n\n1. بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.\n\n2. القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.\n\n$3-(-2)+1=6$\n\n$6$ علامات\n\nالعلامات هي $-1,-0.5,0,0.5,1,1.5$.\n\nيحصي الفواصل بدلاً من العلامات.",
+      "updatedFlatEn": "Find the first half-unit multiple above the lower endpoint.\n\n$x=k/2,\\quad k\\in\\mathbb Z$\n\n1. Multiplying by $2$ gives $-2.4<k\\le3$.\n\n2. The integer values run from $-2$ through $3$ inclusive.\n\n$3-(-2)+1=6$\n\n$6$ marks\n\nThe marks are $-1,-0.5,0,0.5,1,1.5$.\n\nCounts gaps rather than marks.",
+      "questionEvidence": {
+        "Ar": "على خط الأعداد علامة عند كل مضاعف للعدد $0.5$. كم علامة إحداثيها $x$ يحقق الشرط $-1.2<x\\le1.5$؟",
+        "En": "A number line has a mark at every multiple of $0.5$. How many marks have coordinates $x$ satisfying $-1.2<x\\le1.5$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v112-grade-8-perimeter-strict-design",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "10",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "سم",
+          "En": "cm"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+          "En": "Express length in terms of width $w$."
+        },
+        "FormulaLatex": "2w+2(w+3)<50",
+        "Steps": [
+          {
+            "Ar": "بجمع الحدود نحصل على $4w+6<50$.",
+            "En": "Collecting terms gives $4w+6<50$."
+          },
+          {
+            "Ar": "إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.",
+            "En": "Thus $w<11$, and the largest integer below $11$ is $10$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$4w<44$",
+          "En": "$4w<44$"
+        },
+        "Result": {
+          "Ar": "$10$",
+          "En": "$10$"
+        },
+        "Unit": {
+          "Ar": "سم",
+          "En": "cm"
+        },
+        "Verification": {
+          "Ar": "العرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.",
+          "En": "Width $10$ gives perimeter $46$, while width $11$ gives exactly $50$."
+        },
+        "CommonError": {
+          "Ar": "يتجاوز المحيط المسموح.",
+          "En": "Exceeds the perimeter limit."
+        }
+      },
+      "updatedFlatAr": "عبّر عن الطول بدلالة العرض $w$.\n\n$2w+2(w+3)<50$\n\n1. بجمع الحدود نحصل على $4w+6<50$.\n\n2. إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.\n\n$4w<44$\n\n$10$ سم\n\nالعرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.\n\nيتجاوز المحيط المسموح.",
+      "updatedFlatEn": "Express length in terms of width $w$.\n\n$2w+2(w+3)<50$\n\n1. Collecting terms gives $4w+6<50$.\n\n2. Thus $w<11$, and the largest integer below $11$ is $10$.\n\n$4w<44$\n\n$10$ cm\n\nWidth $10$ gives perimeter $46$, while width $11$ gives exactly $50$.\n\nExceeds the perimeter limit.",
+      "questionEvidence": {
+        "Ar": "محيط إطار مستطيل أقل من $50$ سم. طوله يزيد على عرضه بمقدار $3$ سم، وعرضه عدد صحيح موجب من السنتيمترات. ما أكبر عرض ممكن؟",
+        "En": "A rectangular frame has perimeter below $50$ cm. Its length is $3$ cm more than its width, and its width is a positive whole number of centimetres. What is the greatest possible width?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v112-grade-8-growth-drain-window",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "7",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "دقائق",
+          "En": "minutes"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب التغير الصافي في دقيقة.",
+          "En": "Find the net change in one minute."
+        },
+        "FormulaLatex": "31+(6-2)t>55",
+        "Steps": [
+          {
+            "Ar": "يزداد الحجم بمقدار $4$ لترات في الدقيقة.",
+            "En": "Volume increases by $4$ litres per minute."
+          },
+          {
+            "Ar": "من $4t>24$ نجد $t>6$، وأول دقيقة كاملة بعدها هي السابعة.",
+            "En": "From $4t>24$ we get $t>6$, so the first whole minute afterward is minute seven."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$31+4\\times7=59$",
+          "En": "$31+4\\times7=59$"
+        },
+        "Result": {
+          "Ar": "$7$",
+          "En": "$7$"
+        },
+        "Unit": {
+          "Ar": "دقائق",
+          "En": "minutes"
+        },
+        "Verification": {
+          "Ar": "الحجم عند الدقيقتين السادسة والسابعة هو $55$ ثم $59$ لتراً.",
+          "En": "The volumes at minutes six and seven are $55$ and $59$ litres."
+        },
+        "CommonError": {
+          "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+          "En": "Skips the first valid reading by one minute."
+        }
+      },
+      "updatedFlatAr": "احسب التغير الصافي في دقيقة.\n\n$31+(6-2)t>55$\n\n1. يزداد الحجم بمقدار $4$ لترات في الدقيقة.\n\n2. من $4t>24$ نجد $t>6$، وأول دقيقة كاملة بعدها هي السابعة.\n\n$31+4\\times7=59$\n\n$7$ دقائق\n\nالحجم عند الدقيقتين السادسة والسابعة هو $55$ ثم $59$ لتراً.\n\nيتجاوز أول قراءة صالحة بدقيقة.",
+      "updatedFlatEn": "Find the net change in one minute.\n\n$31+(6-2)t>55$\n\n1. Volume increases by $4$ litres per minute.\n\n2. From $4t>24$ we get $t>6$, so the first whole minute afterward is minute seven.\n\n$31+4\\times7=59$\n\n$7$ minutes\n\nThe volumes at minutes six and seven are $55$ and $59$ litres.\n\nSkips the first valid reading by one minute.",
+      "questionEvidence": {
+        "Ar": "يحوي حوض $31$ لتراً. تدخل مضخة $6$ لترات في الدقيقة وتُخرج أخرى $2$ في الدقيقة في الوقت نفسه بمعدلين ثابتين. بعد كم دقيقة كاملة لأول مرة يصبح الحجم أكبر من $55$ لتراً؟",
+        "En": "A tank starts with $31$ litres. One pump adds $6$ litres per minute while another removes $2$ per minute, both at constant rates. At which whole minute does the volume first exceed $55$ litres?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v112-grade-8-interval-overlap-length",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "sourceBlob": "5eca385c8f877e370e2e3164690012daa7623803",
+      "expectedCorrectOption": "3",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "وحدات طول",
+          "En": "length units"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+          "En": "Identify the intersection first."
+        },
+        "FormulaLatex": "\\ell=b-a",
+        "Steps": [
+          {
+            "Ar": "الجزء المشترك هو المجال $1<x<4$.",
+            "En": "The common part is the interval $1<x<4$."
+          },
+          {
+            "Ar": "المسافة بين حديه هي الفرق بين $4$ و$1$.",
+            "En": "The distance between its endpoints is the difference between $4$ and $1$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$4-1=3$",
+          "En": "$4-1=3$"
+        },
+        "Result": {
+          "Ar": "$3$",
+          "En": "$3$"
+        },
+        "Unit": {
+          "Ar": "وحدات طول",
+          "En": "length units"
+        },
+        "Verification": {
+          "Ar": "المسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.",
+          "En": "The distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units."
+        },
+        "CommonError": {
+          "Ar": "هذا طول الشريط الثاني كله.",
+          "En": "This is the full length of the second strip."
+        }
+      },
+      "updatedFlatAr": "عيّن نقاط الجزء المشترك أولاً.\n\n$\\ell=b-a$\n\n1. الجزء المشترك هو المجال $1<x<4$.\n\n2. المسافة بين حديه هي الفرق بين $4$ و$1$.\n\n$4-1=3$\n\n$3$ وحدات طول\n\nالمسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.\n\nهذا طول الشريط الثاني كله.",
+      "updatedFlatEn": "Identify the intersection first.\n\n$\\ell=b-a$\n\n1. The common part is the interval $1<x<4$.\n\n2. The distance between its endpoints is the difference between $4$ and $1$.\n\n$4-1=3$\n\n$3$ length units\n\nThe distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units.\n\nThis is the full length of the second strip.",
+      "questionEvidence": {
+        "Ar": "على خط أعداد، يغطي شريط أول النقاط التي تحقق $-3\\le x<4$ ويغطي شريط ثانٍ النقاط التي تحقق $1<x\\le7$. ما طول الجزء الذي يغطيه الشريطان معاً بوحدات الخط؟",
+        "En": "On a number line one strip covers $-3\\le x<4$ and another covers $1<x\\le7$. What is the length, in number-line units, of the part covered by both?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v113-grade-9-cropped-dice-diagonal",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "8",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "أزواج مرتبة",
+          "En": "ordered pairs"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+          "En": "Find the pairs in which the first die is smaller."
+        },
+        "FormulaLatex": "N=2(6-2)",
+        "Steps": [
+          {
+            "Ar": "الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.",
+            "En": "The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$."
+          },
+          {
+            "Ar": "ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.",
+            "En": "Reversing each produces another valid order with no duplicates."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$4+4=8$",
+          "En": "$4+4=8$"
+        },
+        "Result": {
+          "Ar": "$8$",
+          "En": "$8$"
+        },
+        "Unit": {
+          "Ar": "أزواج مرتبة",
+          "En": "ordered pairs"
+        },
+        "Verification": {
+          "Ar": "أعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.",
+          "En": "The six values have $1,1,2,2,1,1$ possible partners, totalling $8$."
+        },
+        "CommonError": {
+          "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+          "En": "Assumes two partners even at the boundaries."
+        }
+      },
+      "updatedFlatAr": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.\n\n$N=2(6-2)$\n\n1. الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.\n\n2. ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.\n\n$4+4=8$\n\n$8$ أزواج مرتبة\n\nأعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.\n\nيفترض وجود شريكين حتى عند طرفي المجال.",
+      "updatedFlatEn": "Find the pairs in which the first die is smaller.\n\n$N=2(6-2)$\n\n1. The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$.\n\n2. Reversing each produces another valid order with no duplicates.\n\n$4+4=8$\n\n$8$ ordered pairs\n\nThe six values have $1,1,2,2,1,1$ possible partners, totalling $8$.\n\nAssumes two partners even at the boundaries.",
+      "questionEvidence": {
+        "Ar": "رُمِي حجرا نرد مختلفا اللون، أوجههما من $1$ إلى $6$. عُلم أن الفرق المطلق بين العددين يساوي $2$. كم زوجاً مرتباً يظل ممكناً؟",
+        "En": "Two differently coloured six-sided dice show numbers from $1$ to $6$. Their absolute difference is known to be $2$. How many ordered outcomes remain possible?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v113-grade-9-rectangular-lattice-path",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "10",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مسارات",
+          "En": "paths"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اكتب خمسة أماكن للخطوات.",
+          "En": "Write five slots for the steps."
+        },
+        "FormulaLatex": "N=5\\times4/2",
+        "Steps": [
+          {
+            "Ar": "توجد خمس إمكانات لاختيار موضع أول وأربع لموضع آخر.",
+            "En": "There are five choices of a first slot and four for another."
+          },
+          {
+            "Ar": "لا يغيّر تبديل تسمية الخطوتين الشماليتين المسار، فنقسم على اثنين.",
+            "En": "Interchanging the labels of the north steps gives the same sequence, so divide by two."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$20/2=10$",
+          "En": "$20/2=10$"
+        },
+        "Result": {
+          "Ar": "$10$",
+          "En": "$10$"
+        },
+        "Unit": {
+          "Ar": "مسارات",
+          "En": "paths"
+        },
+        "Verification": {
+          "Ar": "بحسب موضع أول خطوة شمالية تتوزع المسارات إلى $4+3+2+1=10$.",
+          "En": "Grouping by the first north step gives $4+3+2+1=10$."
+        },
+        "CommonError": {
+          "Ar": "يعد كل زوج مواضع مرتين.",
+          "En": "Counts each position pair twice."
+        }
+      },
+      "updatedFlatAr": "اكتب خمسة أماكن للخطوات.\n\n$N=5\\times4/2$\n\n1. توجد خمس إمكانات لاختيار موضع أول وأربع لموضع آخر.\n\n2. لا يغيّر تبديل تسمية الخطوتين الشماليتين المسار، فنقسم على اثنين.\n\n$20/2=10$\n\n$10$ مسارات\n\nبحسب موضع أول خطوة شمالية تتوزع المسارات إلى $4+3+2+1=10$.\n\nيعد كل زوج مواضع مرتين.",
+      "updatedFlatEn": "Write five slots for the steps.\n\n$N=5\\times4/2$\n\n1. There are five choices of a first slot and four for another.\n\n2. Interchanging the labels of the north steps gives the same sequence, so divide by two.\n\n$20/2=10$\n\n$10$ paths\n\nGrouping by the first north step gives $4+3+2+1=10$.\n\nCounts each position pair twice.",
+      "questionEvidence": {
+        "Ar": "للوصول إلى المكتبة يجب السير ثلاث خطوات شرقاً وخطوتين شمالاً، بأي ترتيب. كم مساراً مختلفاً يمكن سلوكه إذا اختلف المساران عند اختلاف ترتيب الخطوات؟",
+        "En": "A walk to a library requires three east steps and two north steps in any order. How many distinct step sequences reach it?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v113-grade-9-locked-pair-keyring",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "9",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "اختيارات",
+          "En": "choices"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب أولاً جميع الأزواج غير المرتبة.",
+          "En": "Count all unordered pairs first."
+        },
+        "FormulaLatex": "N=\\frac{5\\times4}{2}-1",
+        "Steps": [
+          {
+            "Ar": "يوجد $10$ أزواج قبل تطبيق الشرط.",
+            "En": "There are $10$ pairs before applying the rule."
+          },
+          {
+            "Ar": "نستبعد زوج مفتاحَي المخزن فقط. يجوز استخدام أحدهما مع مفتاح آخر.",
+            "En": "Exclude just the pair of storage keys. Either may still be paired with a different key."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$10-1=9$",
+          "En": "$10-1=9$"
+        },
+        "Result": {
+          "Ar": "$9$",
+          "En": "$9$"
+        },
+        "Unit": {
+          "Ar": "اختيارات",
+          "En": "choices"
+        },
+        "Verification": {
+          "Ar": "توجد ثلاثة أزواج من المفاتيح الأخرى و$2\\times3=6$ أزواج مختلطة.",
+          "En": "There are three pairs of other keys and $2\\times3=6$ mixed pairs."
+        },
+        "CommonError": {
+          "Ar": "يطرح الزوج المحظور مرتين.",
+          "En": "Subtracts the forbidden pair twice."
+        }
+      },
+      "updatedFlatAr": "احسب أولاً جميع الأزواج غير المرتبة.\n\n$N=\\frac{5\\times4}{2}-1$\n\n1. يوجد $10$ أزواج قبل تطبيق الشرط.\n\n2. نستبعد زوج مفتاحَي المخزن فقط. يجوز استخدام أحدهما مع مفتاح آخر.\n\n$10-1=9$\n\n$9$ اختيارات\n\nتوجد ثلاثة أزواج من المفاتيح الأخرى و$2\\times3=6$ أزواج مختلطة.\n\nيطرح الزوج المحظور مرتين.",
+      "updatedFlatEn": "Count all unordered pairs first.\n\n$N=\\frac{5\\times4}{2}-1$\n\n1. There are $10$ pairs before applying the rule.\n\n2. Exclude just the pair of storage keys. Either may still be paired with a different key.\n\n$10-1=9$\n\n$9$ choices\n\nThere are three pairs of other keys and $2\\times3=6$ mixed pairs.\n\nSubtracts the forbidden pair twice.",
+      "questionEvidence": {
+        "Ar": "توجد خمسة مفاتيح مختلفة. نختار مفتاحين لحامل واحد دون اعتبار للترتيب، لكن مفتاحَي المخزن لا يجوز وضعهما معاً. كم اختياراً مسموحاً؟",
+        "En": "Five distinct keys are available. Choose two for one holder, ignoring order, but the two storage keys may not be chosen together. How many choices are allowed?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v113-grade-9-identical-tokens-bins",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "4",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "سجلات",
+          "En": "records"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+          "En": "Start with the count in the first box."
+        },
+        "FormulaLatex": "b=3-a",
+        "Steps": [
+          {
+            "Ar": "يأخذ العدد $a$ إحدى القيم $0,1,2,3$.",
+            "En": "The count $a$ can be $0,1,2,3$."
+          },
+          {
+            "Ar": "تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.",
+            "En": "Each value gives one record because the counts sum to three."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$N=3+1=4$",
+          "En": "$N=3+1=4$"
+        },
+        "Result": {
+          "Ar": "$4$",
+          "En": "$4$"
+        },
+        "Unit": {
+          "Ar": "سجلات",
+          "En": "records"
+        },
+        "Verification": {
+          "Ar": "السجلات هي $(0,3),(1,2),(2,1),(3,0)$.",
+          "En": "The records are $(0,3),(1,2),(2,1),(3,0)$."
+        },
+        "CommonError": {
+          "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+          "En": "Excludes the two records with an empty box."
+        }
+      },
+      "updatedFlatAr": "ابدأ بعدد القطع في الصندوق الأول.\n\n$b=3-a$\n\n1. يأخذ العدد $a$ إحدى القيم $0,1,2,3$.\n\n2. تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.\n\n$N=3+1=4$\n\n$4$ سجلات\n\nالسجلات هي $(0,3),(1,2),(2,1),(3,0)$.\n\nيستبعد السجلين اللذين فيهما صندوق فارغ.",
+      "updatedFlatEn": "Start with the count in the first box.\n\n$b=3-a$\n\n1. The count $a$ can be $0,1,2,3$.\n\n2. Each value gives one record because the counts sum to three.\n\n$N=3+1=4$\n\n$4$ records\n\nThe records are $(0,3),(1,2),(2,1),(3,0)$.\n\nExcludes the two records with an empty box.",
+      "questionEvidence": {
+        "Ar": "نوزع ثلاث قطع متماثلة بين صندوقين مختلفي اللون. يجوز ترك صندوق فارغاً. إذا سجلنا عدد القطع في كل صندوق، فكم سجلاً مختلفاً يمكن أن نحصل عليه؟",
+        "En": "Distribute three identical counters between two differently coloured boxes. Empty boxes are allowed. Recording the count in each box, how many distinct records are possible?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-two-models-interpolation",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "16",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "أسبوعًا",
+          "En": "weeks"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اكتب الفرق بين الطولين بعد $t$ أسبوعاً.",
+          "En": "Write the second height minus the first after $t$ weeks."
+        },
+        "FormulaLatex": "10+2.25t-(18+1.5t)\\ge4",
+        "Steps": [
+          {
+            "Ar": "بتجميع الحدود يصبح الشرط $-8+0.75t\\ge4$.",
+            "En": "Collecting terms gives $-8+0.75t\\ge4$."
+          },
+          {
+            "Ar": "نضيف ثمانية ثم نقسم على $0.75$ لنجد $t\\ge16$.",
+            "En": "Add eight and divide by $0.75$ to obtain $t\\ge16$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$12/0.75=16$",
+          "En": "$12/0.75=16$"
+        },
+        "Result": {
+          "Ar": "$16$",
+          "En": "$16$"
+        },
+        "Unit": {
+          "Ar": "أسبوعًا",
+          "En": "weeks"
+        },
+        "Verification": {
+          "Ar": "الفارق عند الأسبوعين $15$ و$16$ يساوي $3.25$ ثم $4$ سم.",
+          "En": "The gaps at weeks $15$ and $16$ are $3.25$ and $4$ cm."
+        },
+        "CommonError": {
+          "Ar": "يحسب متى تتجاوز الثانية الأولى فقط.",
+          "En": "Finds when the second first passes the first."
+        }
+      },
+      "updatedFlatAr": "اكتب الفرق بين الطولين بعد $t$ أسبوعاً.\n\n$10+2.25t-(18+1.5t)\\ge4$\n\n1. بتجميع الحدود يصبح الشرط $-8+0.75t\\ge4$.\n\n2. نضيف ثمانية ثم نقسم على $0.75$ لنجد $t\\ge16$.\n\n$12/0.75=16$\n\n$16$ أسبوعًا\n\nالفارق عند الأسبوعين $15$ و$16$ يساوي $3.25$ ثم $4$ سم.\n\nيحسب متى تتجاوز الثانية الأولى فقط.",
+      "updatedFlatEn": "Write the second height minus the first after $t$ weeks.\n\n$10+2.25t-(18+1.5t)\\ge4$\n\n1. Collecting terms gives $-8+0.75t\\ge4$.\n\n2. Add eight and divide by $0.75$ to obtain $t\\ge16$.\n\n$12/0.75=16$\n\n$16$ weeks\n\nThe gaps at weeks $15$ and $16$ are $3.25$ and $4$ cm.\n\nFinds when the second first passes the first.",
+      "questionEvidence": {
+        "Ar": "طول نبتة $18$ سم وتزداد $1.5$ سم أسبوعياً، وطول ثانية $10$ سم وتزداد $2.25$ سم أسبوعياً. إذا استمر المعدلان، ففي نهاية أي أسبوع كامل تصبح الثانية أطول من الأولى بمقدار $4$ سم على الأقل لأول مرة؟",
+        "En": "One plant starts at $18$ cm and grows $1.5$ cm per week. Another starts at $10$ cm and grows $2.25$ cm per week. At which week-end is the second first at least $4$ cm taller, assuming constant rates?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-missing-average-score",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "84",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "درجة",
+          "En": "points"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اضرب كل درجة في وزنها.",
+          "En": "Multiply each score by its weight."
+        },
+        "FormulaLatex": "(65+80+2x)/4\\ge78",
+        "Steps": [
+          {
+            "Ar": "نضرب في أربعة فنحصل على $145+2x\\ge312$.",
+            "En": "Multiplying by four gives $145+2x\\ge312$."
+          },
+          {
+            "Ar": "ينتج $x\\ge83.5$، فنختار أصغر عدد صحيح يحقق الحد.",
+            "En": "This gives $x\\ge83.5$; choose the smallest qualifying integer."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$167/2=83.5$",
+          "En": "$167/2=83.5$"
+        },
+        "Result": {
+          "Ar": "$84$",
+          "En": "$84$"
+        },
+        "Unit": {
+          "Ar": "درجة",
+          "En": "points"
+        },
+        "Verification": {
+          "Ar": "الدرجة $83$ تعطي $77.75$، والدرجة $84$ تعطي $78.25$.",
+          "En": "A score of $83$ gives $77.75$, while $84$ gives $78.25$."
+        },
+        "CommonError": {
+          "Ar": "يساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+          "En": "Equates the required score with the target mean."
+        }
+      },
+      "updatedFlatAr": "اضرب كل درجة في وزنها.\n\n$(65+80+2x)/4\\ge78$\n\n1. نضرب في أربعة فنحصل على $145+2x\\ge312$.\n\n2. ينتج $x\\ge83.5$، فنختار أصغر عدد صحيح يحقق الحد.\n\n$167/2=83.5$\n\n$84$ درجة\n\nالدرجة $83$ تعطي $77.75$، والدرجة $84$ تعطي $78.25$.\n\nيساوي الدرجة المطلوبة بالمتوسط المستهدف.",
+      "updatedFlatEn": "Multiply each score by its weight.\n\n$(65+80+2x)/4\\ge78$\n\n1. Multiplying by four gives $145+2x\\ge312$.\n\n2. This gives $x\\ge83.5$; choose the smallest qualifying integer.\n\n$167/2=83.5$\n\n$84$ points\n\nA score of $83$ gives $77.75$, while $84$ gives $78.25$.\n\nEquates the required score with the target mean.",
+      "questionEvidence": {
+        "Ar": "حصل طالب على درجتين $65$ و$80$ في اختبارين وزن كل منهما واحد، ووزن الاختبار النهائي اثنان. ما أصغر عدد صحيح يمكن أن يحصل عليه في الاختبار النهائي ليصبح المتوسط الموزون $78$ على الأقل؟",
+        "En": "A student scored $65$ and $80$ on two tests with weight one each. The final test has weight two. What is the least integer final score giving a weighted mean of at least $78$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-percent-mixture",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "6",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "لترات",
+          "En": "litres"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "كمية المادة المذابة تبقى ثابتة.",
+          "En": "The amount of solute stays constant."
+        },
+        "FormulaLatex": "3.6\\le0.2(12+x)",
+        "Steps": [
+          {
+            "Ar": "كمية المذاب هي $0.30\\times12=3.6$ لتر.",
+            "En": "The solute occupies $0.30\\times12=3.6$ litres."
+          },
+          {
+            "Ar": "نحتاج حجماً كلياً لا يقل عن $3.6/0.2=18$ لتراً.",
+            "En": "The final volume must be at least $3.6/0.2=18$ litres."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$x\\ge18-12=6$",
+          "En": "$x\\ge18-12=6$"
+        },
+        "Result": {
+          "Ar": "$6$",
+          "En": "$6$"
+        },
+        "Unit": {
+          "Ar": "لترات",
+          "En": "litres"
+        },
+        "Verification": {
+          "Ar": "مع خمسة لترات يكون $3.6/17>0.2$، ومع ستة يصبح $3.6/18=0.2$.",
+          "En": "With five litres $3.6/17>0.2$; with six $3.6/18=0.2$."
+        },
+        "CommonError": {
+          "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+          "En": "Doubles the volume without finding the minimum."
+        }
+      },
+      "updatedFlatAr": "كمية المادة المذابة تبقى ثابتة.\n\n$3.6\\le0.2(12+x)$\n\n1. كمية المذاب هي $0.30\\times12=3.6$ لتر.\n\n2. نحتاج حجماً كلياً لا يقل عن $3.6/0.2=18$ لتراً.\n\n$x\\ge18-12=6$\n\n$6$ لترات\n\nمع خمسة لترات يكون $3.6/17>0.2$، ومع ستة يصبح $3.6/18=0.2$.\n\nيضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+      "updatedFlatEn": "The amount of solute stays constant.\n\n$3.6\\le0.2(12+x)$\n\n1. The solute occupies $0.30\\times12=3.6$ litres.\n\n2. The final volume must be at least $3.6/0.2=18$ litres.\n\n$x\\ge18-12=6$\n\n$6$ litres\n\nWith five litres $3.6/17>0.2$; with six $3.6/18=0.2$.\n\nDoubles the volume without finding the minimum.",
+      "questionEvidence": {
+        "Ar": "يحتوي وعاء على $12$ لتراً من محلول تركيزه الحجمي $30\\%$. نضيف ماءً نقياً بافتراض أن حجم المزيج يساوي مجموع الحجمين. ما أقل عدد صحيح من اللترات التي يجب إضافتها حتى لا يتجاوز التركيز $20\\%$؟",
+        "En": "A container holds $12$ litres of a solution at $30\\%$ by volume. Add pure water, assuming volumes add. What is the least whole number of litres of water that makes the concentration at most $20\\%$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-integer-budget-two-groups",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "13",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "طالبًا",
+          "En": "students"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اكتب عدد طلاب الأولى بدلالة عدد طلاب الثانية.",
+          "En": "Express the first group's size using the second's size."
+        },
+        "FormulaLatex": "42-x>2x",
+        "Steps": [
+          {
+            "Ar": "نضيف $x$ إلى الطرفين فنجد $42>3x$.",
+            "En": "Adding $x$ to both sides gives $42>3x$."
+          },
+          {
+            "Ar": "إذن $x<14$، وأكبر عدد صحيح مسموح هو $13$.",
+            "En": "Thus $x<14$, and the largest allowed integer is $13$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$42/3=14$",
+          "En": "$42/3=14$"
+        },
+        "Result": {
+          "Ar": "$13$",
+          "En": "$13$"
+        },
+        "Unit": {
+          "Ar": "طالبًا",
+          "En": "students"
+        },
+        "Verification": {
+          "Ar": "عند $13$ تكون الأولى $29>26$، وعند $14$ تكون $28=28$.",
+          "En": "With $13$ the first has $29>26$; with $14$ it has $28=28$."
+        },
+        "CommonError": {
+          "Ar": "يعطي حجم المجموعة الأكبر عند المساواة.",
+          "En": "Gives the larger group's size at equality."
+        }
+      },
+      "updatedFlatAr": "اكتب عدد طلاب الأولى بدلالة عدد طلاب الثانية.\n\n$42-x>2x$\n\n1. نضيف $x$ إلى الطرفين فنجد $42>3x$.\n\n2. إذن $x<14$، وأكبر عدد صحيح مسموح هو $13$.\n\n$42/3=14$\n\n$13$ طالبًا\n\nعند $13$ تكون الأولى $29>26$، وعند $14$ تكون $28=28$.\n\nيعطي حجم المجموعة الأكبر عند المساواة.",
+      "updatedFlatEn": "Express the first group's size using the second's size.\n\n$42-x>2x$\n\n1. Adding $x$ to both sides gives $42>3x$.\n\n2. Thus $x<14$, and the largest allowed integer is $13$.\n\n$42/3=14$\n\n$13$ students\n\nWith $13$ the first has $29>26$; with $14$ it has $28=28$.\n\nGives the larger group's size at equality.",
+      "questionEvidence": {
+        "Ar": "تشارك مجموعتان في نشاط يضم $42$ طالباً. يجب أن يكون عدد طلاب المجموعة الأولى أكبر من ضعف عدد الثانية. ما أكبر عدد ممكن لطلاب المجموعة الثانية؟",
+        "En": "Two groups contain $42$ students in total. The first must have strictly more than twice as many students as the second. What is the greatest possible size of the second group?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-breakage-guarantee",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "7",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "دفعات",
+          "En": "batches"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اختبر الحالة التي تتلف فيها أكبر كمية مسموحة.",
+          "En": "Test the case with the greatest allowed damage."
+        },
+        "FormulaLatex": "8b-3\\ge50",
+        "Steps": [
+          {
+            "Ar": "نحتاج إلى إنتاج $53$ قطعة على الأقل قبل التلف.",
+            "En": "At least $53$ pieces must be produced before damage."
+          },
+          {
+            "Ar": "نقسم على ثمانية ونأخذ أصغر عدد صحيح يحقق المتباينة.",
+            "En": "Divide by eight and take the least integer satisfying the inequality."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$b\\ge53/8=6.625$",
+          "En": "$b\\ge53/8=6.625$"
+        },
+        "Result": {
+          "Ar": "$7$",
+          "En": "$7$"
+        },
+        "Unit": {
+          "Ar": "دفعات",
+          "En": "batches"
+        },
+        "Verification": {
+          "Ar": "تبقى $45$ قطعة فقط من ست دفعات في أسوأ حالة، و$53$ من سبع دفعات.",
+          "En": "Six batches leave only $45$ in the worst case, while seven leave $53$."
+        },
+        "CommonError": {
+          "Ar": "يضيف ثلاث دفعات كاملة تعويضاً عن ثلاث قطع.",
+          "En": "Adds three whole batches to compensate for three pieces."
+        }
+      },
+      "updatedFlatAr": "اختبر الحالة التي تتلف فيها أكبر كمية مسموحة.\n\n$8b-3\\ge50$\n\n1. نحتاج إلى إنتاج $53$ قطعة على الأقل قبل التلف.\n\n2. نقسم على ثمانية ونأخذ أصغر عدد صحيح يحقق المتباينة.\n\n$b\\ge53/8=6.625$\n\n$7$ دفعات\n\nتبقى $45$ قطعة فقط من ست دفعات في أسوأ حالة، و$53$ من سبع دفعات.\n\nيضيف ثلاث دفعات كاملة تعويضاً عن ثلاث قطع.",
+      "updatedFlatEn": "Test the case with the greatest allowed damage.\n\n$8b-3\\ge50$\n\n1. At least $53$ pieces must be produced before damage.\n\n2. Divide by eight and take the least integer satisfying the inequality.\n\n$b\\ge53/8=6.625$\n\n$7$ batches\n\nSix batches leave only $45$ in the worst case, while seven leave $53$.\n\nAdds three whole batches to compensate for three pieces.",
+      "questionEvidence": {
+        "Ar": "يحتاج عرض مدرسي إلى $50$ قطعة سليمة على الأقل. تُصنع القطع في دفعات من $8$، وقد تتلف حتى $3$ قطع من الإنتاج كله. ما أقل عدد من الدفعات يضمن كفاية القطع؟",
+        "En": "A school display needs at least $50$ intact pieces. Pieces are made in batches of $8$, and up to $3$ pieces from the entire run may be damaged. What is the least number of batches that guarantees enough intact pieces?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v114-grade-9-changing-length-overlap",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "25",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "دقيقة من بدء التوقيت",
+          "En": "minutes from time zero"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب الزمن المتاح حتى توقف الآلة.",
+          "En": "Find the running time left before shutdown."
+        },
+        "FormulaLatex": "t+5\\le30",
+        "Steps": [
+          {
+            "Ar": "لكي يشاهد الزائر خمس دقائق كاملة، يجب أن تظل الآلة قيد التشغيل حتى $t+5$.",
+            "En": "To observe five full minutes, the machine must run until at least $t+5$."
+          },
+          {
+            "Ar": "بطرح خمسة نجد $t\\le25$، وهذا ضمن مجال أوقات البدء.",
+            "En": "Subtracting five yields $t\\le25$, within the allowed start interval."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$30-5=25$",
+          "En": "$30-5=25$"
+        },
+        "Result": {
+          "Ar": "$25$",
+          "En": "$25$"
+        },
+        "Unit": {
+          "Ar": "دقيقة من بدء التوقيت",
+          "En": "minutes from time zero"
+        },
+        "Verification": {
+          "Ar": "الزيارة من الدقيقة $25$ إلى $33$ تتداخل مع التشغيل من $25$ إلى $30$؛ أي بدء أحدث يعطي أقل من خمس دقائق.",
+          "En": "A visit from $25$ to $33$ overlaps operation from $25$ to $30$; any later start gives less than five minutes."
+        },
+        "CommonError": {
+          "Ar": "لا يترك سوى ثلاث دقائق من التشغيل.",
+          "En": "Leaves only three minutes of operation."
+        }
+      },
+      "updatedFlatAr": "احسب الزمن المتاح حتى توقف الآلة.\n\n$t+5\\le30$\n\n1. لكي يشاهد الزائر خمس دقائق كاملة، يجب أن تظل الآلة قيد التشغيل حتى $t+5$.\n\n2. بطرح خمسة نجد $t\\le25$، وهذا ضمن مجال أوقات البدء.\n\n$30-5=25$\n\n$25$ دقيقة من بدء التوقيت\n\nالزيارة من الدقيقة $25$ إلى $33$ تتداخل مع التشغيل من $25$ إلى $30$؛ أي بدء أحدث يعطي أقل من خمس دقائق.\n\nلا يترك سوى ثلاث دقائق من التشغيل.",
+      "updatedFlatEn": "Find the running time left before shutdown.\n\n$t+5\\le30$\n\n1. To observe five full minutes, the machine must run until at least $t+5$.\n\n2. Subtracting five yields $t\\le25$, within the allowed start interval.\n\n$30-5=25$\n\n$25$ minutes from time zero\n\nA visit from $25$ to $33$ overlaps operation from $25$ to $30$; any later start gives less than five minutes.\n\nLeaves only three minutes of operation.",
+      "questionEvidence": {
+        "Ar": "تعمل آلة من الدقيقة $10$ حتى الدقيقة $30$. تبدأ زيارة في الدقيقة $t$ وتستمر $8$ دقائق، حيث $10\\le t\\le30$. ما آخر وقت بدء يسمح بمشاهدة الآلة وهي تعمل لمدة $5$ دقائق على الأقل؟",
+        "En": "A machine runs from minute $10$ until minute $30$. An eight-minute visit begins at minute $t$, with $10\\le t\\le30$. What is the latest start that allows at least five minutes of observation while the machine runs?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v115-grade-10-baseline-index",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "20",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "درجة مئوية",
+          "En": "degrees Celsius"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "طبّق العلاقة على متوسط القراءات.",
+          "En": "Apply the conversion to the mean."
+        },
+        "FormulaLatex": "\\bar F=1.8\\bar C+32",
+        "Steps": [
+          {
+            "Ar": "يضاف $32$ إلى كل قراءة، لذلك يضاف $32$ إلى المتوسط أيضاً.",
+            "En": "Adding $32$ to every reading adds $32$ to the mean."
+          },
+          {
+            "Ar": "بعد طرح $32$ يتبقى $36$ وهو $1.8$ مرة المتوسط الأصلي.",
+            "En": "Subtracting $32$ leaves $36$, or $1.8$ times the original mean."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$36/1.8=20$",
+          "En": "$36/1.8=20$"
+        },
+        "Result": {
+          "Ar": "$20$",
+          "En": "$20$"
+        },
+        "Unit": {
+          "Ar": "درجة مئوية",
+          "En": "degrees Celsius"
+        },
+        "Verification": {
+          "Ar": "بالتعويض $1.8\\times20+32=68$.",
+          "En": "Substitution gives $1.8\\times20+32=68$."
+        },
+        "CommonError": {
+          "Ar": "يضرب في معامل التحويل بدلاً من القسمة عليه.",
+          "En": "Multiplies by the scale factor instead of dividing."
+        }
+      },
+      "updatedFlatAr": "طبّق العلاقة على متوسط القراءات.\n\n$\\bar F=1.8\\bar C+32$\n\n1. يضاف $32$ إلى كل قراءة، لذلك يضاف $32$ إلى المتوسط أيضاً.\n\n2. بعد طرح $32$ يتبقى $36$ وهو $1.8$ مرة المتوسط الأصلي.\n\n$36/1.8=20$\n\n$20$ درجة مئوية\n\nبالتعويض $1.8\\times20+32=68$.\n\nيضرب في معامل التحويل بدلاً من القسمة عليه.",
+      "updatedFlatEn": "Apply the conversion to the mean.\n\n$\\bar F=1.8\\bar C+32$\n\n1. Adding $32$ to every reading adds $32$ to the mean.\n\n2. Subtracting $32$ leaves $36$, or $1.8$ times the original mean.\n\n$36/1.8=20$\n\n$20$ degrees Celsius\n\nSubstitution gives $1.8\\times20+32=68$.\n\nMultiplies by the scale factor instead of dividing.",
+      "questionEvidence": {
+        "Ar": "حُوِّلت جميع قراءات درجة الحرارة من الدرجة المئوية إلى الفهرنهايت بالعلاقة $F=1.8C+32$. إذا كان متوسط القراءات بالفهرنهايت $68$، فما متوسط القراءات الأصلية بالدرجة المئوية؟",
+        "En": "Every temperature reading was converted from Celsius using $F=1.8C+32$. If the mean in Fahrenheit is $68$, what was the original Celsius mean?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v115-grade-10-mean-change-infer-count",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "11",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مشاركًا",
+          "En": "participants"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.",
+          "En": "Write the old total using an unknown count."
+        },
+        "FormulaLatex": "14n+26=15(n+1)",
+        "Steps": [
+          {
+            "Ar": "المجموع الجديد هو $14n+26$ لعدد $n+1$ مشاركاً.",
+            "En": "The new total is $14n+26$ for $n+1$ participants."
+          },
+          {
+            "Ar": "نفك القوس ونطرح $14n+15$ من الطرفين.",
+            "En": "Expand and subtract $14n+15$ from both sides."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$n=26-15=11$",
+          "En": "$n=26-15=11$"
+        },
+        "Result": {
+          "Ar": "$11$",
+          "En": "$11$"
+        },
+        "Unit": {
+          "Ar": "مشاركًا",
+          "En": "participants"
+        },
+        "Verification": {
+          "Ar": "$(11\\times14+26)/12=15$.",
+          "En": "The new mean is $(11\\times14+26)/12=15$."
+        },
+        "CommonError": {
+          "Ar": "يستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+          "En": "Uses the new score as a count."
+        }
+      },
+      "updatedFlatAr": "عبّر عن المجموع الأصلي باستخدام عدد مجهول.\n\n$14n+26=15(n+1)$\n\n1. المجموع الجديد هو $14n+26$ لعدد $n+1$ مشاركاً.\n\n2. نفك القوس ونطرح $14n+15$ من الطرفين.\n\n$n=26-15=11$\n\n$11$ مشاركًا\n\n$(11\\times14+26)/12=15$.\n\nيستخدم نقاط المشارك بوصفها عدداً للمشاركين.",
+      "updatedFlatEn": "Write the old total using an unknown count.\n\n$14n+26=15(n+1)$\n\n1. The new total is $14n+26$ for $n+1$ participants.\n\n2. Expand and subtract $14n+15$ from both sides.\n\n$n=26-15=11$\n\n$11$ participants\n\nThe new mean is $(11\\times14+26)/12=15$.\n\nUses the new score as a count.",
+      "questionEvidence": {
+        "Ar": "متوسط نقاط فريق $14$. عند انضمام مشارك حصل على $26$ نقطة ارتفع المتوسط إلى $15$. كم مشاركاً كان في الفريق أصلاً؟",
+        "En": "A team's mean score was $14$. After a participant with $26$ points joined, the mean rose to $15$. How many participants were originally on the team?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v115-grade-10-rounding-feasible-total",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "44",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "نقطة",
+          "En": "points"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد مجال المتوسط قبل التقريب.",
+          "En": "Find the interval of unrounded means."
+        },
+        "FormulaLatex": "7.25\\le S/6<7.35",
+        "Steps": [
+          {
+            "Ar": "يقع المجموع بين $43.5$ و$44.1$ تقريباً وفق حدود التقريب.",
+            "En": "The rounding bounds put the total between $43.5$ and $44.1$."
+          },
+          {
+            "Ar": "العدد الصحيح الوحيد داخل المجال هو $44$؛ اختيار قاعدة التعادل لا يؤثر هنا.",
+            "En": "The only integer in the interval is $44$; the tie convention cannot affect this result."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$44/6\\approx7.333$",
+          "En": "$44/6\\approx7.333$"
+        },
+        "Result": {
+          "Ar": "$44$",
+          "En": "$44$"
+        },
+        "Unit": {
+          "Ar": "نقطة",
+          "En": "points"
+        },
+        "Verification": {
+          "Ar": "للمجموعين المجاورين متوسطان $43/6$ و$45/6$، ولا يقرّب أي منهما إلى $7.3$.",
+          "En": "The neighbouring totals give $43/6$ and $45/6$, neither of which rounds to $7.3$."
+        },
+        "CommonError": {
+          "Ar": "متوسطه $7.5$.",
+          "En": "Its mean is $7.5$."
+        }
+      },
+      "updatedFlatAr": "حدّد مجال المتوسط قبل التقريب.\n\n$7.25\\le S/6<7.35$\n\n1. يقع المجموع بين $43.5$ و$44.1$ تقريباً وفق حدود التقريب.\n\n2. العدد الصحيح الوحيد داخل المجال هو $44$؛ اختيار قاعدة التعادل لا يؤثر هنا.\n\n$44/6\\approx7.333$\n\n$44$ نقطة\n\nللمجموعين المجاورين متوسطان $43/6$ و$45/6$، ولا يقرّب أي منهما إلى $7.3$.\n\nمتوسطه $7.5$.",
+      "updatedFlatEn": "Find the interval of unrounded means.\n\n$7.25\\le S/6<7.35$\n\n1. The rounding bounds put the total between $43.5$ and $44.1$.\n\n2. The only integer in the interval is $44$; the tie convention cannot affect this result.\n\n$44/6\\approx7.333$\n\n$44$ points\n\nThe neighbouring totals give $43/6$ and $45/6$, neither of which rounds to $7.3$.\n\nIts mean is $7.5$.",
+      "questionEvidence": {
+        "Ar": "سُجّلت ست درجات صحيحة. قُرِّب متوسطها إلى أقرب عُشر فظهر $7.3$. ما مجموع الدرجات؟",
+        "En": "Six integer scores have a mean displayed as $7.3$ after rounding to the nearest tenth. What is their sum?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v116-grade-10-moving-origin",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "(3,-4)",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "قارن موضعي الجسمين بعد ثانية واحدة.",
+          "En": "Compare the two positions after one second."
+        },
+        "FormulaLatex": "v_{rel}=v_{cart}-v_{cam}",
+        "Steps": [
+          {
+            "Ar": "تتغير المسافة الأفقية النسبية بمقدار $5-2=3$ في الثانية.",
+            "En": "The relative horizontal coordinate changes by $5-2=3$ per second."
+          },
+          {
+            "Ar": "التغير الرأسي النسبي هو $-1-3=-4$ في الثانية.",
+            "En": "The relative vertical change per second is $-1-3=-4$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$(5,-1)-(2,3)=(3,-4)$",
+          "En": "$(5,-1)-(2,3)=(3,-4)$"
+        },
+        "Result": {
+          "Ar": "$(3,-4)$",
+          "En": "$(3,-4)$"
+        },
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        },
+        "Verification": {
+          "Ar": "بإضافة سرعة المراقب نستعيد $(3,-4)+(2,3)=(5,-1)$.",
+          "En": "Adding the observer velocity recovers $(3,-4)+(2,3)=(5,-1)$."
+        },
+        "CommonError": {
+          "Ar": "يحسب سرعة المراقب بالنسبة إلى العربة.",
+          "En": "Computes the camera velocity relative to the cart."
+        }
+      },
+      "updatedFlatAr": "قارن موضعي الجسمين بعد ثانية واحدة.\n\n$v_{rel}=v_{cart}-v_{cam}$\n\n1. تتغير المسافة الأفقية النسبية بمقدار $5-2=3$ في الثانية.\n\n2. التغير الرأسي النسبي هو $-1-3=-4$ في الثانية.\n\n$(5,-1)-(2,3)=(3,-4)$\n\n$(3,-4)$ م/ث\n\nبإضافة سرعة المراقب نستعيد $(3,-4)+(2,3)=(5,-1)$.\n\nيحسب سرعة المراقب بالنسبة إلى العربة.",
+      "updatedFlatEn": "Compare the two positions after one second.\n\n$v_{rel}=v_{cart}-v_{cam}$\n\n1. The relative horizontal coordinate changes by $5-2=3$ per second.\n\n2. The relative vertical change per second is $-1-3=-4$.\n\n$(5,-1)-(2,3)=(3,-4)$\n\n$(3,-4)$ m/s\n\nAdding the observer velocity recovers $(3,-4)+(2,3)=(5,-1)$.\n\nComputes the camera velocity relative to the cart.",
+      "questionEvidence": {
+        "Ar": "بالنسبة إلى الأرض، متجه سرعة عربة هو $(5,-1)$ ومتجه سرعة مركبة تصوير هو $(2,3)$ بالمتر في الثانية. ما متجه سرعة العربة بالنسبة إلى مركبة التصوير، إذا كانت محاور الإحداثيات متوازية مع محاور الأرض وفي الاتجاهات نفسها؟",
+        "En": "Relative to the ground, a cart has velocity $(5,-1)$ and a camera vehicle has velocity $(2,3)$ in metres per second. What is the cart's velocity relative to the camera, with axes parallel to and oriented the same way as the ground axes?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v116-grade-10-grid-calibration",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "(9,-6)",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "متر",
+          "En": "m"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+          "En": "Compute the coordinate differences in grid units."
+        },
+        "FormulaLatex": "d=(3\\Delta x,2\\Delta y)",
+        "Steps": [
+          {
+            "Ar": "التغير على الشبكة $(4-1,2-5)=(3,-3)$.",
+            "En": "The grid change is $(4-1,2-5)=(3,-3)$."
+          },
+          {
+            "Ar": "نضرب المركبة الأولى في ثلاثة والثانية في اثنين.",
+            "En": "Multiply the first component by three and the second by two."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$(3\\times3,2\\times(-3))=(9,-6)$",
+          "En": "$(3\\times3,2\\times(-3))=(9,-6)$"
+        },
+        "Result": {
+          "Ar": "$(9,-6)$",
+          "En": "$(9,-6)$"
+        },
+        "Unit": {
+          "Ar": "متر",
+          "En": "m"
+        },
+        "Verification": {
+          "Ar": "ثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.",
+          "En": "Three grid units east and nine metres east represent the same horizontal displacement."
+        },
+        "CommonError": {
+          "Ar": "يبقي القياس بخانات الشبكة.",
+          "En": "Leaves the result in grid units."
+        }
+      },
+      "updatedFlatAr": "احسب فرق الإحداثيين بوحدات الشبكة.\n\n$d=(3\\Delta x,2\\Delta y)$\n\n1. التغير على الشبكة $(4-1,2-5)=(3,-3)$.\n\n2. نضرب المركبة الأولى في ثلاثة والثانية في اثنين.\n\n$(3\\times3,2\\times(-3))=(9,-6)$\n\n$(9,-6)$ متر\n\nثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.\n\nيبقي القياس بخانات الشبكة.",
+      "updatedFlatEn": "Compute the coordinate differences in grid units.\n\n$d=(3\\Delta x,2\\Delta y)$\n\n1. The grid change is $(4-1,2-5)=(3,-3)$.\n\n2. Multiply the first component by three and the second by two.\n\n$(3\\times3,2\\times(-3))=(9,-6)$\n\n$(9,-6)$ m\n\nThree grid units east and nine metres east represent the same horizontal displacement.\n\nLeaves the result in grid units.",
+      "questionEvidence": {
+        "Ar": "تمثّل كل وحدة أفقية على شبكة الإحداثيات $3$ أمتار نحو الشرق، وكل وحدة رأسية $2$ متر نحو الشمال. تحركت علامة من الموضع $(1,5)$ إلى الموضع $(4,2)$. ما مركبتا إزاحتها بالمتر؟",
+        "En": "One horizontal grid unit represents $3$ m east and one vertical unit represents $2$ m north. A marker moves from grid position $(1,5)$ to $(4,2)$. What are its displacement components in metres?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v116-grade-10-scale-time-speed",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "3.25",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب طول الإزاحة بين الرصدين.",
+          "En": "Find the displacement length between observations."
+        },
+        "FormulaLatex": "s=\\|B-A\\|/(t_2-t_1)",
+        "Steps": [
+          {
+            "Ar": "الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.",
+            "En": "The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m."
+          },
+          {
+            "Ar": "الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.",
+            "En": "Four seconds elapsed, so divide the length by four."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$13/4=3.25$",
+          "En": "$13/4=3.25$"
+        },
+        "Result": {
+          "Ar": "$3.25$",
+          "En": "$3.25$"
+        },
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        },
+        "Verification": {
+          "Ar": "مركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.",
+          "En": "Velocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$."
+        },
+        "CommonError": {
+          "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+          "En": "Counts both timestamps as full seconds and divides by five."
+        }
+      },
+      "updatedFlatAr": "احسب طول الإزاحة بين الرصدين.\n\n$s=\\|B-A\\|/(t_2-t_1)$\n\n1. الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.\n\n2. الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.\n\n$13/4=3.25$\n\n$3.25$ م/ث\n\nمركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.\n\nيقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+      "updatedFlatEn": "Find the displacement length between observations.\n\n$s=\\|B-A\\|/(t_2-t_1)$\n\n1. The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m.\n\n2. Four seconds elapsed, so divide the length by four.\n\n$13/4=3.25$\n\n$3.25$ m/s\n\nVelocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$.\n\nCounts both timestamps as full seconds and divides by five.",
+      "questionEvidence": {
+        "Ar": "يتحرك جسم بخط مستقيم بسرعة متجهة ثابتة. عند الثانية $2$ كان موضعه $(1,-1)$ م، وعند الثانية $6$ صار $(13,4)$ م. ما مقدار سرعته بالمتر في الثانية؟",
+        "En": "An object moves with constant velocity. Its position at second $2$ is $(1,-1)$ m and at second $6$ is $(13,4)$ m. What is its speed in metres per second?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v116-grade-10-magnitude-two-reflections",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "14",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+          "En": "Calculate the change vector before its magnitude."
+        },
+        "FormulaLatex": "\\Delta v=v_f-v_i",
+        "Steps": [
+          {
+            "Ar": "المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.",
+            "En": "The horizontal change is $-7-7=-14$ and the vertical change is zero."
+          },
+          {
+            "Ar": "مقدار المتجه $(-14,0)$ موجب.",
+            "En": "The magnitude of $(-14,0)$ is positive."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\sqrt{(-14)^2+0^2}=14$",
+          "En": "$\\sqrt{(-14)^2+0^2}=14$"
+        },
+        "Result": {
+          "Ar": "$14$",
+          "En": "$14$"
+        },
+        "Unit": {
+          "Ar": "م/ث",
+          "En": "m/s"
+        },
+        "Verification": {
+          "Ar": "السرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.",
+          "En": "Speed is unchanged, but the horizontal reversal changes that component by twice its original magnitude."
+        },
+        "CommonError": {
+          "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+          "En": "Gives a signed component rather than a magnitude."
+        }
+      },
+      "updatedFlatAr": "احسب متجه التغير قبل أخذ مقداره.\n\n$\\Delta v=v_f-v_i$\n\n1. المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.\n\n2. مقدار المتجه $(-14,0)$ موجب.\n\n$\\sqrt{(-14)^2+0^2}=14$\n\n$14$ م/ث\n\nالسرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.\n\nيعطي مركبة موقعة بدلاً من مقدار.",
+      "updatedFlatEn": "Calculate the change vector before its magnitude.\n\n$\\Delta v=v_f-v_i$\n\n1. The horizontal change is $-7-7=-14$ and the vertical change is zero.\n\n2. The magnitude of $(-14,0)$ is positive.\n\n$\\sqrt{(-14)^2+0^2}=14$\n\n$14$ m/s\n\nSpeed is unchanged, but the horizontal reversal changes that component by twice its original magnitude.\n\nGives a signed component rather than a magnitude.",
+      "questionEvidence": {
+        "Ar": "متجه سرعة قبل ارتداد جسم عن جدار رأسي هو $(7,-2)$، وبعده $(-7,-2)$ بالمتر في الثانية. ما مقدار التغير في متجه السرعة؟",
+        "En": "Before bouncing off a vertical wall, an object's velocity is $(7,-2)$ m/s. Afterwards it is $(-7,-2)$ m/s. What is the magnitude of the change in velocity?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v117-grade-10-grid-integer-points",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "3",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "نقاط",
+          "En": "points"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اختزل نسبة التغير الرأسي إلى الأفقي.",
+          "En": "Reduce the ratio of rise to run."
+        },
+        "FormulaLatex": "\\Delta y/\\Delta x=4/6=2/3",
+        "Steps": [
+          {
+            "Ar": "كل انتقال بين نقطتين شبكيتين على المستقيم يحتاج إلى تغير أفقي من مضاعفات $3$.",
+            "En": "Moving between lattice points on this line requires a horizontal change divisible by $3$."
+          },
+          {
+            "Ar": "تتسع القطعة لخطوتين $(3,2)$، أي لثلاث نقاط مع نقطة البداية.",
+            "En": "Two steps of $(3,2)$ fit on the segment, giving three points including the start."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$(1,2),(4,4),(7,6)$",
+          "En": "$(1,2),(4,4),(7,6)$"
+        },
+        "Result": {
+          "Ar": "$3$",
+          "En": "$3$"
+        },
+        "Unit": {
+          "Ar": "نقاط",
+          "En": "points"
+        },
+        "Verification": {
+          "Ar": "عند القيم الأفقية الأخرى بين الطرفين لا يكون $2+2(x-1)/3$ صحيحاً.",
+          "En": "At the other integer horizontal coordinates, $2+2(x-1)/3$ is not an integer."
+        },
+        "CommonError": {
+          "Ar": "يفترض نقطة صحيحة لكل قيمة رأسية صحيحة.",
+          "En": "Assumes every integer vertical coordinate yields a lattice point."
+        }
+      },
+      "updatedFlatAr": "اختزل نسبة التغير الرأسي إلى الأفقي.\n\n$\\Delta y/\\Delta x=4/6=2/3$\n\n1. كل انتقال بين نقطتين شبكيتين على المستقيم يحتاج إلى تغير أفقي من مضاعفات $3$.\n\n2. تتسع القطعة لخطوتين $(3,2)$، أي لثلاث نقاط مع نقطة البداية.\n\n$(1,2),(4,4),(7,6)$\n\n$3$ نقاط\n\nعند القيم الأفقية الأخرى بين الطرفين لا يكون $2+2(x-1)/3$ صحيحاً.\n\nيفترض نقطة صحيحة لكل قيمة رأسية صحيحة.",
+      "updatedFlatEn": "Reduce the ratio of rise to run.\n\n$\\Delta y/\\Delta x=4/6=2/3$\n\n1. Moving between lattice points on this line requires a horizontal change divisible by $3$.\n\n2. Two steps of $(3,2)$ fit on the segment, giving three points including the start.\n\n$(1,2),(4,4),(7,6)$\n\n$3$ points\n\nAt the other integer horizontal coordinates, $2+2(x-1)/3$ is not an integer.\n\nAssumes every integer vertical coordinate yields a lattice point.",
+      "questionEvidence": {
+        "Ar": "كم نقطة ذات إحداثيين صحيحين تقع على القطعة من $(1,2)$ إلى $(7,6)$، بما في ذلك الطرفان؟",
+        "En": "How many points with two integer coordinates lie on the segment from $(1,2)$ to $(7,6)$, including both endpoints?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v117-grade-10-clip-line-square",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "expectedCorrectOption": "3\\sqrt2",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "وحدات طول",
+          "En": "length units"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابحث عن نقطتي دخول المستقيم وخروجه.",
+          "En": "Locate the line's entry and exit points."
+        },
+        "FormulaLatex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+        "Steps": [
+          {
+            "Ar": "يلتقي المستقيم الضلع الأيسر عند $(0,1)$ والعلوي عند $(3,4)$.",
+            "En": "The line meets the left side at $(0,1)$ and the top at $(3,4)$."
+          },
+          {
+            "Ar": "الفرق في كل إحداثي ثلاث وحدات.",
+            "En": "Both coordinate differences are three units."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$d=\\sqrt{9+9}=3\\sqrt2$",
+          "En": "$d=\\sqrt{9+9}=3\\sqrt2$"
+        },
+        "Result": {
+          "Ar": "$3\\sqrt2$",
+          "En": "$3\\sqrt2$"
+        },
+        "Unit": {
+          "Ar": "وحدات طول",
+          "En": "length units"
+        },
+        "Verification": {
+          "Ar": "مربع طول القطعة $18$، وهو أصغر من مربع طول القطر $32$.",
+          "En": "The squared length is $18$, below the squared diagonal length $32$."
+        },
+        "CommonError": {
+          "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+          "En": "Adds coordinate differences instead of measuring straight-line distance."
+        }
+      },
+      "updatedFlatAr": "ابحث عن نقطتي دخول المستقيم وخروجه.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. يلتقي المستقيم الضلع الأيسر عند $(0,1)$ والعلوي عند $(3,4)$.\n\n2. الفرق في كل إحداثي ثلاث وحدات.\n\n$d=\\sqrt{9+9}=3\\sqrt2$\n\n$3\\sqrt2$ وحدات طول\n\nمربع طول القطعة $18$، وهو أصغر من مربع طول القطر $32$.\n\nيجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+      "updatedFlatEn": "Locate the line's entry and exit points.\n\n$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\n\n1. The line meets the left side at $(0,1)$ and the top at $(3,4)$.\n\n2. Both coordinate differences are three units.\n\n$d=\\sqrt{9+9}=3\\sqrt2$\n\n$3\\sqrt2$ length units\n\nThe squared length is $18$, below the squared diagonal length $32$.\n\nAdds coordinate differences instead of measuring straight-line distance.",
+      "questionEvidence": {
+        "Ar": "ما طول الجزء من المستقيم $y=x+1$ الواقع داخل المربع المحدد بالشرطين $0\\le x\\le4$ و$0\\le y\\le4$؟",
+        "En": "Inside the square $0\\le x\\le4$, $0\\le y\\le4$, what is the length of the part of $y=x+1$ inside the square?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v118-grade-11-time-above-height",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "2",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "ثوانٍ",
+          "En": "seconds"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد لحظتي عبور الارتفاع.",
+          "En": "Find the two crossing times."
+        },
+        "FormulaLatex": "h(t)-15=-5(t-1)(t-3)",
+        "Steps": [
+          {
+            "Ar": "تساوي الكرة الارتفاع المطلوب عند $1$ و$3$ ثوانٍ.",
+            "En": "The crossing times are $1$ and $3$ seconds."
+          },
+          {
+            "Ar": "الفرق موجب بين الجذرين، والمدة $3-1=2$.",
+            "En": "The difference is positive between the roots, for $3-1=2$ seconds."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$h(2)=20>15$",
+          "En": "$h(2)=20>15$"
+        },
+        "Result": {
+          "Ar": "$2$",
+          "En": "$2$"
+        },
+        "Unit": {
+          "Ar": "ثوانٍ",
+          "En": "seconds"
+        },
+        "Verification": {
+          "Ar": "$h(2)=20>15$",
+          "En": "$h(2)=20>15$"
+        },
+        "CommonError": {
+          "Ar": "هذه النهاية.",
+          "En": "This is the end time."
+        }
+      },
+      "updatedFlatAr": "حدّد لحظتي عبور الارتفاع.\n\n$h(t)-15=-5(t-1)(t-3)$\n\n1. تساوي الكرة الارتفاع المطلوب عند $1$ و$3$ ثوانٍ.\n\n2. الفرق موجب بين الجذرين، والمدة $3-1=2$.\n\n$h(2)=20>15$\n\n$2$ ثوانٍ\n\n$h(2)=20>15$\n\nهذه النهاية.",
+      "updatedFlatEn": "Find the two crossing times.\n\n$h(t)-15=-5(t-1)(t-3)$\n\n1. The crossing times are $1$ and $3$ seconds.\n\n2. The difference is positive between the roots, for $3-1=2$ seconds.\n\n$h(2)=20>15$\n\n$2$ seconds\n\n$h(2)=20>15$\n\nThis is the end time.",
+      "questionEvidence": {
+        "Ar": "يُعطى ارتفاع كرة أثناء طيرانها بالعلاقة $h(t)=20t-5t^2$ بالمتر، حيث $t$ هو الزمن بالثواني. كم ثانية يكون ارتفاعها أكبر من $15$ متراً؟",
+        "En": "A ball's height during flight is $h(t)=20t-5t^2$ metres at time $t$ seconds. For how many seconds is it above $15$ metres?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-reverse-handshakes",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "10",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مشاركين",
+          "En": "participants"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "كل مصافحة تقابل زوجاً غير مرتب.",
+          "En": "Each handshake is an unordered pair."
+        },
+        "FormulaLatex": "\\binom n2=n(n-1)/2",
+        "Steps": [
+          {
+            "Ar": "ابحث عن عددين متتاليين حاصل ضربهما ضعف عدد المصافحات. $n(n-1)=90=10\\times9$",
+            "En": "Find consecutive positive factors of twice the handshake count. $n(n-1)=90=10\\times9$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $10$.",
+            "En": "This gives $10$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom{10}{2}=45$",
+          "En": "$\\binom{10}{2}=45$"
+        },
+        "Result": {
+          "Ar": "$10$",
+          "En": "$10$"
+        },
+        "Unit": {
+          "Ar": "مشاركين",
+          "En": "participants"
+        },
+        "Verification": {
+          "Ar": "$\\binom{10}{2}=45$",
+          "En": "$\\binom{10}{2}=45$"
+        },
+        "CommonError": {
+          "Ar": "يعطي عدد الأزواج.",
+          "En": "Gives the pair count."
+        }
+      },
+      "updatedFlatAr": "كل مصافحة تقابل زوجاً غير مرتب.\n\n$\\binom n2=n(n-1)/2$\n\n1. ابحث عن عددين متتاليين حاصل ضربهما ضعف عدد المصافحات. $n(n-1)=90=10\\times9$\n\n2. بذلك تكون النتيجة $10$.\n\n$\\binom{10}{2}=45$\n\n$10$ مشاركين\n\n$\\binom{10}{2}=45$\n\nيعطي عدد الأزواج.",
+      "updatedFlatEn": "Each handshake is an unordered pair.\n\n$\\binom n2=n(n-1)/2$\n\n1. Find consecutive positive factors of twice the handshake count. $n(n-1)=90=10\\times9$\n\n2. This gives $10$.\n\n$\\binom{10}{2}=45$\n\n$10$ participants\n\n$\\binom{10}{2}=45$\n\nGives the pair count.",
+      "questionEvidence": {
+        "Ar": "صافح كل مشارك كل مشارك آخر مرة واحدة، فبلغت المصافحات $45$. كم شخصاً حضر؟",
+        "En": "Every participant shook hands once with every other participant. There were $45$ handshakes. How many attended?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-nested-selection",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "30",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "اختيارًا",
+          "En": "outcomes"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد المعروضات أولاً.",
+          "En": "Choose the exhibits first."
+        },
+        "FormulaLatex": "N=\\binom53\\binom32",
+        "Steps": [
+          {
+            "Ar": "اضرب عدد المعارض في عدد الأغلفة الممكنة لكل معرض. $N=10\\times3=30$",
+            "En": "Multiply the exhibit choices by the cover choices for each. $N=10\\times3=30$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $30$.",
+            "En": "This gives $30$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom52\\binom31=30$",
+          "En": "$\\binom52\\binom31=30$"
+        },
+        "Result": {
+          "Ar": "$30$",
+          "En": "$30$"
+        },
+        "Unit": {
+          "Ar": "اختيارًا",
+          "En": "outcomes"
+        },
+        "Verification": {
+          "Ar": "$\\binom52\\binom31=30$",
+          "En": "$\\binom52\\binom31=30$"
+        },
+        "CommonError": {
+          "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+          "En": "Allows unexhibited paintings on the cover."
+        }
+      },
+      "updatedFlatAr": "حدّد المعروضات أولاً.\n\n$N=\\binom53\\binom32$\n\n1. اضرب عدد المعارض في عدد الأغلفة الممكنة لكل معرض. $N=10\\times3=30$\n\n2. بذلك تكون النتيجة $30$.\n\n$\\binom52\\binom31=30$\n\n$30$ اختيارًا\n\n$\\binom52\\binom31=30$\n\nيسمح بلوحة غير معروضة على الغلاف.",
+      "updatedFlatEn": "Choose the exhibits first.\n\n$N=\\binom53\\binom32$\n\n1. Multiply the exhibit choices by the cover choices for each. $N=10\\times3=30$\n\n2. This gives $30$.\n\n$\\binom52\\binom31=30$\n\n$30$ outcomes\n\n$\\binom52\\binom31=30$\n\nAllows unexhibited paintings on the cover.",
+      "questionEvidence": {
+        "Ar": "نختار ثلاث لوحات من خمس مختلفة للمعرض، ثم اثنتين من المعروضات لغلاف الدليل. نهمل الترتيب. كم نتيجة مختلفة للمعرض والغلاف معاً؟",
+        "En": "Choose three of five distinct paintings to exhibit, then two of the exhibits for a cover. Ignore order. How many exhibition-and-cover outcomes are possible?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-crossing-diagonals",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "70",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "زوجًا من الأقطار",
+          "En": "pairs of diagonals"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد نهايات زوج الأقطار.",
+          "En": "Identify the endpoints of a crossing pair."
+        },
+        "FormulaLatex": "N=\\binom84",
+        "Steps": [
+          {
+            "Ar": "كل أربع قمم تحدد رباعياً له زوج واحد فقط من الأقطار المتقاطعة. $N=8\\times7\\times6\\times5/24=70$",
+            "En": "Each four vertices form a quadrilateral with exactly one crossing pair. $N=8\\times7\\times6\\times5/24=70$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $70$.",
+            "En": "This gives $70$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom84=\\binom74+\\binom73=35+35$",
+          "En": "$\\binom84=\\binom74+\\binom73=35+35$"
+        },
+        "Result": {
+          "Ar": "$70$",
+          "En": "$70$"
+        },
+        "Unit": {
+          "Ar": "زوجًا من الأقطار",
+          "En": "pairs of diagonals"
+        },
+        "Verification": {
+          "Ar": "$\\binom84=\\binom74+\\binom73=35+35$",
+          "En": "$\\binom84=\\binom74+\\binom73=35+35$"
+        },
+        "CommonError": {
+          "Ar": "يرتّب القطرين.",
+          "En": "Orders the two diagonals."
+        }
+      },
+      "updatedFlatAr": "حدّد نهايات زوج الأقطار.\n\n$N=\\binom84$\n\n1. كل أربع قمم تحدد رباعياً له زوج واحد فقط من الأقطار المتقاطعة. $N=8\\times7\\times6\\times5/24=70$\n\n2. بذلك تكون النتيجة $70$.\n\n$\\binom84=\\binom74+\\binom73=35+35$\n\n$70$ زوجًا من الأقطار\n\n$\\binom84=\\binom74+\\binom73=35+35$\n\nيرتّب القطرين.",
+      "updatedFlatEn": "Identify the endpoints of a crossing pair.\n\n$N=\\binom84$\n\n1. Each four vertices form a quadrilateral with exactly one crossing pair. $N=8\\times7\\times6\\times5/24=70$\n\n2. This gives $70$.\n\n$\\binom84=\\binom74+\\binom73=35+35$\n\n$70$ pairs of diagonals\n\n$\\binom84=\\binom74+\\binom73=35+35$\n\nOrders the two diagonals.",
+      "questionEvidence": {
+        "Ar": "في مثمّن محدّب، كم زوجاً غير مرتب من الأقطار يتقاطع داخله؟ نعدّ الأزواج ولو مرّت عدة أقطار بنقطة واحدة.",
+        "En": "In a convex octagon, how many unordered pairs of diagonals cross in its interior? Count pairs even if several diagonals pass through one point."
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-unnamed-teams",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "10",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "طرق",
+          "En": "ways"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ثبّت طالباً في فريقه.",
+          "En": "Fix one student on their team."
+        },
+        "FormulaLatex": "N=\\binom52",
+        "Steps": [
+          {
+            "Ar": "اختر زميلي الطالب من الخمسة الباقين، فيتحدد الفريق الثاني. $5\\times4/2=10$",
+            "En": "Choose the fixed student's two teammates; the other team is then forced. $5\\times4/2=10$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $10$.",
+            "En": "This gives $10$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom63/2=10$",
+          "En": "$\\binom63/2=10$"
+        },
+        "Result": {
+          "Ar": "$10$",
+          "En": "$10$"
+        },
+        "Unit": {
+          "Ar": "طرق",
+          "En": "ways"
+        },
+        "Verification": {
+          "Ar": "$\\binom63/2=10$",
+          "En": "$\\binom63/2=10$"
+        },
+        "CommonError": {
+          "Ar": "يضاعف حتى عدد الفرق المسماة.",
+          "En": "Doubles even the labelled count."
+        }
+      },
+      "updatedFlatAr": "ثبّت طالباً في فريقه.\n\n$N=\\binom52$\n\n1. اختر زميلي الطالب من الخمسة الباقين، فيتحدد الفريق الثاني. $5\\times4/2=10$\n\n2. بذلك تكون النتيجة $10$.\n\n$\\binom63/2=10$\n\n$10$ طرق\n\n$\\binom63/2=10$\n\nيضاعف حتى عدد الفرق المسماة.",
+      "updatedFlatEn": "Fix one student on their team.\n\n$N=\\binom52$\n\n1. Choose the fixed student's two teammates; the other team is then forced. $5\\times4/2=10$\n\n2. This gives $10$.\n\n$\\binom63/2=10$\n\n$10$ ways\n\n$\\binom63/2=10$\n\nDoubles even the labelled count.",
+      "questionEvidence": {
+        "Ar": "بكم طريقة يُقسَّم ستة طلاب مختلفين إلى فريقين غير مسمّيين من ثلاثة؟",
+        "En": "How many ways can six distinct students be split into two unnamed teams of three?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-both-or-neither",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "30",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مجموعات",
+          "En": "groups"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "افصل حالتي المشاركة والغياب.",
+          "En": "Split into the cases of inclusion and exclusion."
+        },
+        "FormulaLatex": "N=\\binom62+\\binom64",
+        "Steps": [
+          {
+            "Ar": "عند مشاركتهما نختار اثنين آخرين وعند غيابهما نختار أربعة. $15+15=30$",
+            "En": "With the twins choose two more, and without them choose four. $15+15=30$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $30$.",
+            "En": "This gives $30$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom84-2\\binom63=30$",
+          "En": "$\\binom84-2\\binom63=30$"
+        },
+        "Result": {
+          "Ar": "$30$",
+          "En": "$30$"
+        },
+        "Unit": {
+          "Ar": "مجموعات",
+          "En": "groups"
+        },
+        "Verification": {
+          "Ar": "$\\binom84-2\\binom63=30$",
+          "En": "$\\binom84-2\\binom63=30$"
+        },
+        "CommonError": {
+          "Ar": "يعد وجود توأم واحد فقط.",
+          "En": "Counts exactly one twin."
+        }
+      },
+      "updatedFlatAr": "افصل حالتي المشاركة والغياب.\n\n$N=\\binom62+\\binom64$\n\n1. عند مشاركتهما نختار اثنين آخرين وعند غيابهما نختار أربعة. $15+15=30$\n\n2. بذلك تكون النتيجة $30$.\n\n$\\binom84-2\\binom63=30$\n\n$30$ مجموعات\n\n$\\binom84-2\\binom63=30$\n\nيعد وجود توأم واحد فقط.",
+      "updatedFlatEn": "Split into the cases of inclusion and exclusion.\n\n$N=\\binom62+\\binom64$\n\n1. With the twins choose two more, and without them choose four. $15+15=30$\n\n2. This gives $30$.\n\n$\\binom84-2\\binom63=30$\n\n$30$ groups\n\n$\\binom84-2\\binom63=30$\n\nCounts exactly one twin.",
+      "questionEvidence": {
+        "Ar": "نختار أربعة من ثمانية طلاب. يجب أن يشارك توأمان محددان معاً أو يغيبا معاً. كم مجموعة ممكنة؟",
+        "En": "Choose four of eight students. A specified pair of twins must both be included or both excluded. How many groups qualify?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-two-flavours",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "12",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "اختيارًا",
+          "En": "selections"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "إحدى النكهتين ستظهر مرتين.",
+          "En": "One flavour must appear twice."
+        },
+        "FormulaLatex": "N=\\binom42\\times2",
+        "Steps": [
+          {
+            "Ar": "اختر زوج النكهات ثم حدّد النكهة التي تتكرر. $6\\times2=12$",
+            "En": "Choose the flavour pair and designate the repeated flavour. $6\\times2=12$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $12$.",
+            "En": "This gives $12$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$4\\times3=12$",
+          "En": "$4\\times3=12$"
+        },
+        "Result": {
+          "Ar": "$12$",
+          "En": "$12$"
+        },
+        "Unit": {
+          "Ar": "اختيارًا",
+          "En": "selections"
+        },
+        "Verification": {
+          "Ar": "$4\\times3=12$",
+          "En": "$4\\times3=12$"
+        },
+        "CommonError": {
+          "Ar": "يضاعف العد بعد تحديد النكهة المتكررة.",
+          "En": "Doubles the count after identifying the repeated flavour."
+        }
+      },
+      "updatedFlatAr": "إحدى النكهتين ستظهر مرتين.\n\n$N=\\binom42\\times2$\n\n1. اختر زوج النكهات ثم حدّد النكهة التي تتكرر. $6\\times2=12$\n\n2. بذلك تكون النتيجة $12$.\n\n$4\\times3=12$\n\n$12$ اختيارًا\n\n$4\\times3=12$\n\nيضاعف العد بعد تحديد النكهة المتكررة.",
+      "updatedFlatEn": "One flavour must appear twice.\n\n$N=\\binom42\\times2$\n\n1. Choose the flavour pair and designate the repeated flavour. $6\\times2=12$\n\n2. This gives $12$.\n\n$4\\times3=12$\n\n$12$ selections\n\n$4\\times3=12$\n\nDoubles the count after identifying the repeated flavour.",
+      "questionEvidence": {
+        "Ar": "نختار ثلاث كرات مثلجات من أربع نكهات متاحة دون حد، مع إهمال الترتيب. كم اختياراً يستخدم نكهتين بالضبط؟",
+        "En": "Choose three scoops from four unlimited flavours, ignoring order. How many selections use exactly two flavours?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-positive-even-subsets",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "31",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مجموعات",
+          "En": "sets"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد الأحجام المسموحة.",
+          "En": "List the allowed sizes."
+        },
+        "FormulaLatex": "N=\\binom62+\\binom64+\\binom66",
+        "Steps": [
+          {
+            "Ar": "اجمع أعداد المجموعات ذات الحجم اثنين وأربعة وستة. $15+15+1=31$",
+            "En": "Add the counts for sizes two, four and six. $15+15+1=31$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $31$.",
+            "En": "This gives $31$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$2^5-1=31$",
+          "En": "$2^5-1=31$"
+        },
+        "Result": {
+          "Ar": "$31$",
+          "En": "$31$"
+        },
+        "Unit": {
+          "Ar": "مجموعات",
+          "En": "sets"
+        },
+        "Verification": {
+          "Ar": "$2^5-1=31$",
+          "En": "$2^5-1=31$"
+        },
+        "CommonError": {
+          "Ar": "يشمل المجموعة الفارغة.",
+          "En": "Includes the empty set."
+        }
+      },
+      "updatedFlatAr": "حدّد الأحجام المسموحة.\n\n$N=\\binom62+\\binom64+\\binom66$\n\n1. اجمع أعداد المجموعات ذات الحجم اثنين وأربعة وستة. $15+15+1=31$\n\n2. بذلك تكون النتيجة $31$.\n\n$2^5-1=31$\n\n$31$ مجموعات\n\n$2^5-1=31$\n\nيشمل المجموعة الفارغة.",
+      "updatedFlatEn": "List the allowed sizes.\n\n$N=\\binom62+\\binom64+\\binom66$\n\n1. Add the counts for sizes two, four and six. $15+15+1=31$\n\n2. This gives $31$.\n\n$2^5-1=31$\n\n$31$ sets\n\n$2^5-1=31$\n\nIncludes the empty set.",
+      "questionEvidence": {
+        "Ar": "من ستة كتب مختلفة نختار عدداً زوجياً موجباً منها دون ترتيب. كم مجموعة ممكنة؟",
+        "En": "From six different books choose a positive even number, ignoring order. How many sets are possible?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-collinear-triples",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "31",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "مثلثًا",
+          "En": "triangles"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابدأ بجميع ثلاثيات النقاط.",
+          "En": "Start with all point triples."
+        },
+        "FormulaLatex": "N=\\binom73-\\binom43",
+        "Steps": [
+          {
+            "Ar": "استبعد كل ثلاثية تقع بكاملها على المستقيم الخاص. $35-4=31$",
+            "En": "Remove every triple entirely on the specified line. $35-4=31$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $31$.",
+            "En": "This gives $31$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\binom33+4\\binom32+3\\binom42=31$",
+          "En": "$\\binom33+4\\binom32+3\\binom42=31$"
+        },
+        "Result": {
+          "Ar": "$31$",
+          "En": "$31$"
+        },
+        "Unit": {
+          "Ar": "مثلثًا",
+          "En": "triangles"
+        },
+        "Verification": {
+          "Ar": "$\\binom33+4\\binom32+3\\binom42=31$",
+          "En": "$\\binom33+4\\binom32+3\\binom42=31$"
+        },
+        "CommonError": {
+          "Ar": "يشمل المثلثات المنعدمة.",
+          "En": "Includes degenerate triangles."
+        }
+      },
+      "updatedFlatAr": "ابدأ بجميع ثلاثيات النقاط.\n\n$N=\\binom73-\\binom43$\n\n1. استبعد كل ثلاثية تقع بكاملها على المستقيم الخاص. $35-4=31$\n\n2. بذلك تكون النتيجة $31$.\n\n$\\binom33+4\\binom32+3\\binom42=31$\n\n$31$ مثلثًا\n\n$\\binom33+4\\binom32+3\\binom42=31$\n\nيشمل المثلثات المنعدمة.",
+      "updatedFlatEn": "Start with all point triples.\n\n$N=\\binom73-\\binom43$\n\n1. Remove every triple entirely on the specified line. $35-4=31$\n\n2. This gives $31$.\n\n$\\binom33+4\\binom32+3\\binom42=31$\n\n$31$ triangles\n\n$\\binom33+4\\binom32+3\\binom42=31$\n\nIncludes degenerate triangles.",
+      "questionEvidence": {
+        "Ar": "تقع أربع من سبع نقاط مختلفة على مستقيم واحد، ولا توجد أي ثلاث نقاط على استقامة واحدة إلا إذا كانت من هذه النقاط الأربع. كم مثلثاً غير منعدم المساحة تحدده النقاط؟",
+        "En": "Four of seven distinct points lie on one line, with no other collinear triple. How many nondegenerate triangles do the points determine?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v120-grade-11-pair-partition",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "15",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "تقسيمًا إلى أزواج",
+          "En": "pairings"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اختر شريكاً لشخص محدد.",
+          "En": "Choose the partner of one fixed person."
+        },
+        "FormulaLatex": "N=5\\times3\\times1",
+        "Steps": [
+          {
+            "Ar": "للشخص الأول خمسة شركاء، ولشخص محدد من الأربعة الباقين ثلاثة، ويتحدد الزوج الأخير. $5\\times3\\times1=15$",
+            "En": "There are five partners for the first person, then three for a fixed remaining person, and the last pair is forced. $5\\times3\\times1=15$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $15$.",
+            "En": "This gives $15$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$6!/(2^3\\,3!)=15$",
+          "En": "$6!/(2^3\\,3!)=15$"
+        },
+        "Result": {
+          "Ar": "$15$",
+          "En": "$15$"
+        },
+        "Unit": {
+          "Ar": "تقسيمًا إلى أزواج",
+          "En": "pairings"
+        },
+        "Verification": {
+          "Ar": "$6!/(2^3\\,3!)=15$",
+          "En": "$6!/(2^3\\,3!)=15$"
+        },
+        "CommonError": {
+          "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+          "En": "Orders the three pairs."
+        }
+      },
+      "updatedFlatAr": "اختر شريكاً لشخص محدد.\n\n$N=5\\times3\\times1$\n\n1. للشخص الأول خمسة شركاء، ولشخص محدد من الأربعة الباقين ثلاثة، ويتحدد الزوج الأخير. $5\\times3\\times1=15$\n\n2. بذلك تكون النتيجة $15$.\n\n$6!/(2^3\\,3!)=15$\n\n$15$ تقسيمًا إلى أزواج\n\n$6!/(2^3\\,3!)=15$\n\nيميّز ترتيب الأزواج الثلاثة.",
+      "updatedFlatEn": "Choose the partner of one fixed person.\n\n$N=5\\times3\\times1$\n\n1. There are five partners for the first person, then three for a fixed remaining person, and the last pair is forced. $5\\times3\\times1=15$\n\n2. This gives $15$.\n\n$6!/(2^3\\,3!)=15$\n\n$15$ pairings\n\n$6!/(2^3\\,3!)=15$\n\nOrders the three pairs.",
+      "questionEvidence": {
+        "Ar": "يُقسَّم ستة مشاركين مختلفين إلى ثلاثة أزواج غير مسمّاة. كم تقسيماً يوجد؟",
+        "En": "Six distinct participants are split into three unnamed pairs. How many pairings exist?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v121-grade-11-integer-circle",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "expectedCorrectOption": "12",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "متجهًا",
+          "En": "vectors"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابحث عن أزواج مربعات مجموعها خمسة وعشرون.",
+          "En": "Find pairs of squares summing to twenty-five."
+        },
+        "FormulaLatex": "a^2+b^2=25",
+        "Steps": [
+          {
+            "Ar": "الأزواج المطلقة غير المرتبة هي $(0,5)$ و$(3,4)$؛ احسب الترتيب والإشارات لكل حالة. $4+2\\times4=12$",
+            "En": "The unordered absolute pairs are $(0,5)$ and $(3,4)$; count orders and signs separately. $4+2\\times4=12$"
+          },
+          {
+            "Ar": "بذلك تكون النتيجة $12$.",
+            "En": "This gives $12$."
+          }
+        ],
+        "Substitution": {
+          "Ar": "$25=0^2+5^2=3^2+4^2$",
+          "En": "$25=0^2+5^2=3^2+4^2$"
+        },
+        "Result": {
+          "Ar": "$12$",
+          "En": "$12$"
+        },
+        "Unit": {
+          "Ar": "متجهًا",
+          "En": "vectors"
+        },
+        "Verification": {
+          "Ar": "$25=0^2+5^2=3^2+4^2$",
+          "En": "$25=0^2+5^2=3^2+4^2$"
+        },
+        "CommonError": {
+          "Ar": "يعد للصفر إشارتين.",
+          "En": "Assigns two signs to zero."
+        }
+      },
+      "updatedFlatAr": "ابحث عن أزواج مربعات مجموعها خمسة وعشرون.\n\n$a^2+b^2=25$\n\n1. الأزواج المطلقة غير المرتبة هي $(0,5)$ و$(3,4)$؛ احسب الترتيب والإشارات لكل حالة. $4+2\\times4=12$\n\n2. بذلك تكون النتيجة $12$.\n\n$25=0^2+5^2=3^2+4^2$\n\n$12$ متجهًا\n\n$25=0^2+5^2=3^2+4^2$\n\nيعد للصفر إشارتين.",
+      "updatedFlatEn": "Find pairs of squares summing to twenty-five.\n\n$a^2+b^2=25$\n\n1. The unordered absolute pairs are $(0,5)$ and $(3,4)$; count orders and signs separately. $4+2\\times4=12$\n\n2. This gives $12$.\n\n$25=0^2+5^2=3^2+4^2$\n\n$12$ vectors\n\n$25=0^2+5^2=3^2+4^2$\n\nAssigns two signs to zero.",
+      "questionEvidence": {
+        "Ar": "كم متجهاً مستوياً $(a,b)$ له مركبتان صحيحتان ومقدار إقليدي $5$، بما فيها المتجهات الواقعة على المحورين؟",
+        "En": "How many plane vectors $(a,b)$ have integer components and Euclidean magnitude $5$, including vectors on the axes?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-signed-accumulation",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "25",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "لترات",
+          "En": "litres"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "اجمع التغير الصافي والمخزون الأولي.",
+          "En": "Add net change to initial stock."
+        },
+        "FormulaLatex": "V(5)=V(0)+\\int_0^5(6-2t)\\,dt",
+        "Steps": [
+          {
+            "Ar": "احتفظ بإشارة المعدل بعد الدقيقة الثالثة.",
+            "En": "Keep the rate's sign after minute three."
+          },
+          {
+            "Ar": "$20+[6t-t^2]_0^5=25$",
+            "En": "$20+[6t-t^2]_0^5=25$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$20+[6t-t^2]_0^5=25$",
+          "En": "$20+[6t-t^2]_0^5=25$"
+        },
+        "Result": {
+          "Ar": "$25$",
+          "En": "$25$"
+        },
+        "Unit": {
+          "Ar": "لترات",
+          "En": "litres"
+        },
+        "Verification": {
+          "Ar": "$20+9-4=25$",
+          "En": "$20+9-4=25$"
+        },
+        "CommonError": {
+          "Ar": "يعطي التغير فقط.",
+          "En": "Gives change alone."
+        }
+      },
+      "updatedFlatAr": "اجمع التغير الصافي والمخزون الأولي.\n\n$V(5)=V(0)+\\int_0^5(6-2t)\\,dt$\n\n1. احتفظ بإشارة المعدل بعد الدقيقة الثالثة.\n\n2. $20+[6t-t^2]_0^5=25$\n\n$20+[6t-t^2]_0^5=25$\n\n$25$ لترات\n\n$20+9-4=25$\n\nيعطي التغير فقط.",
+      "updatedFlatEn": "Add net change to initial stock.\n\n$V(5)=V(0)+\\int_0^5(6-2t)\\,dt$\n\n1. Keep the rate's sign after minute three.\n\n2. $20+[6t-t^2]_0^5=25$\n\n$20+[6t-t^2]_0^5=25$\n\n$25$ litres\n\n$20+9-4=25$\n\nGives change alone.",
+      "questionEvidence": {
+        "Ar": "يحوي خزان $20$ لتراً، ومعدل التغير الصافي $6-2t$ لتر/دقيقة حتى الدقيقة الخامسة. كم لتراً يحوي عندها؟",
+        "En": "A tank starts with $20$ litres and has net rate $6-2t$ litres per minute until minute five. How many litres does it then contain?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-area-between",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "4/3",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "وحدات مربعة",
+          "En": "square units"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ابدأ بنقطتي التقاطع.",
+          "En": "Start with the intersections."
+        },
+        "FormulaLatex": "2x=x^2\\Rightarrow x=0,2",
+        "Steps": [
+          {
+            "Ar": "اطرح الدالة الأدنى من الأعلى ضمن الفترة.",
+            "En": "Subtract the lower curve from the upper on the interval."
+          },
+          {
+            "Ar": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$",
+            "En": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$",
+          "En": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$"
+        },
+        "Result": {
+          "Ar": "$4/3$",
+          "En": "$4/3$"
+        },
+        "Unit": {
+          "Ar": "وحدات مربعة",
+          "En": "square units"
+        },
+        "Verification": {
+          "Ar": "$4-8/3=4/3$",
+          "En": "$4-8/3=4/3$"
+        },
+        "CommonError": {
+          "Ar": "يعكس ترتيب المنحنيين.",
+          "En": "Reverses curve order."
+        }
+      },
+      "updatedFlatAr": "ابدأ بنقطتي التقاطع.\n\n$2x=x^2\\Rightarrow x=0,2$\n\n1. اطرح الدالة الأدنى من الأعلى ضمن الفترة.\n\n2. $\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$\n\n$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$\n\n$4/3$ وحدات مربعة\n\n$4-8/3=4/3$\n\nيعكس ترتيب المنحنيين.",
+      "updatedFlatEn": "Start with the intersections.\n\n$2x=x^2\\Rightarrow x=0,2$\n\n1. Subtract the lower curve from the upper on the interval.\n\n2. $\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$\n\n$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$\n\n$4/3$ square units\n\n$4-8/3=4/3$\n\nReverses curve order.",
+      "questionEvidence": {
+        "Ar": "ما مساحة المنطقة المحصورة بين $y=2x$ و$y=x^2$؟",
+        "En": "What area is enclosed by $y=2x$ and $y=x^2$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-piecewise-rate",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "16",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "طلبًا",
+          "En": "requests"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "قسّم التكامل عند تغير المعدل.",
+          "En": "Split the integral at the rate change."
+        },
+        "FormulaLatex": "N=\\int_0^2 2t\\,dt+\\int_2^5 4\\,dt",
+        "Steps": [
+          {
+            "Ar": "اجمع مساحة المثلث والمستطيل.",
+            "En": "Add the triangular and rectangular areas."
+          },
+          {
+            "Ar": "$N=4+12=16$",
+            "En": "$N=4+12=16$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$N=4+12=16$",
+          "En": "$N=4+12=16$"
+        },
+        "Result": {
+          "Ar": "$16$",
+          "En": "$16$"
+        },
+        "Unit": {
+          "Ar": "طلبًا",
+          "En": "requests"
+        },
+        "Verification": {
+          "Ar": "$(2)(4)/2+(3)(4)=16$",
+          "En": "$(2)(4)/2+(3)(4)=16$"
+        },
+        "CommonError": {
+          "Ar": "يهمل المرحلة الأولى.",
+          "En": "Omits the first stage."
+        }
+      },
+      "updatedFlatAr": "قسّم التكامل عند تغير المعدل.\n\n$N=\\int_0^2 2t\\,dt+\\int_2^5 4\\,dt$\n\n1. اجمع مساحة المثلث والمستطيل.\n\n2. $N=4+12=16$\n\n$N=4+12=16$\n\n$16$ طلبًا\n\n$(2)(4)/2+(3)(4)=16$\n\nيهمل المرحلة الأولى.",
+      "updatedFlatEn": "Split the integral at the rate change.\n\n$N=\\int_0^2 2t\\,dt+\\int_2^5 4\\,dt$\n\n1. Add the triangular and rectangular areas.\n\n2. $N=4+12=16$\n\n$N=4+12=16$\n\n$16$ requests\n\n$(2)(4)/2+(3)(4)=16$\n\nOmits the first stage.",
+      "questionEvidence": {
+        "Ar": "تصل طلبات بمعدل $2t$ طلب/ساعة لأول ساعتين ثم بمعدل ثابت $4$ لثلاث ساعات. كم طلباً يعطي نموذج التراكم خلال الساعات الخمس؟",
+        "En": "Requests arrive at model rate $2t$ per hour for two hours, then at constant rate $4$ for three hours. What five-hour total does the model give?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v123-university-level-2-paired-df",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "15",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "درجات حرية",
+          "En": "degrees of freedom"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "وحدة التحليل فرق واحد لكل زوج مكتمل.",
+          "En": "The analysis uses one difference per complete pair."
+        },
+        "FormulaLatex": "df=n_{pairs}-1",
+        "Steps": [
+          {
+            "Ar": "احسب عدد الفروق المتاحة ثم اطرح واحداً.",
+            "En": "Count available differences and subtract one."
+          },
+          {
+            "Ar": "$18-2-1=15$",
+            "En": "$18-2-1=15$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$18-2-1=15$",
+          "En": "$18-2-1=15$"
+        },
+        "Result": {
+          "Ar": "$15$",
+          "En": "$15$"
+        },
+        "Unit": {
+          "Ar": "درجات حرية",
+          "En": "degrees of freedom"
+        },
+        "Verification": {
+          "Ar": "$15+1=16$",
+          "En": "$15+1=16$"
+        },
+        "CommonError": {
+          "Ar": "يعد الأزواج الناقصة.",
+          "En": "Includes incomplete pairs."
+        }
+      },
+      "updatedFlatAr": "وحدة التحليل فرق واحد لكل زوج مكتمل.\n\n$df=n_{pairs}-1$\n\n1. احسب عدد الفروق المتاحة ثم اطرح واحداً.\n\n2. $18-2-1=15$\n\n$18-2-1=15$\n\n$15$ درجات حرية\n\n$15+1=16$\n\nيعد الأزواج الناقصة.",
+      "updatedFlatEn": "The analysis uses one difference per complete pair.\n\n$df=n_{pairs}-1$\n\n1. Count available differences and subtract one.\n\n2. $18-2-1=15$\n\n$18-2-1=15$\n\n$15$ degrees of freedom\n\n$15+1=16$\n\nIncludes incomplete pairs.",
+      "questionEvidence": {
+        "Ar": "قيس كل من $18$ شخصاً قبل تدريب وبعده. غابت القراءة البعدية لشخصين. إذا استُخدمت الأزواج المكتملة فقط في اختبار $t$ المزدوج، فما درجات الحرية؟",
+        "En": "Eighteen people were measured before and after training; two lack an after measurement. What are the degrees of freedom for a paired $t$ test using complete pairs only?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v124-grade-12-two-deposits",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "20",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "غرام",
+          "En": "g"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "احسب عمر كل دفعة عند القياس.",
+          "En": "Find each deposit's age when measured."
+        },
+        "FormulaLatex": "M=80(1/2)^{9/3}+40(1/2)^{6/3}",
+        "Steps": [
+          {
+            "Ar": "اجمع ما تبقى من الدفعتين.",
+            "En": "Add the two surviving amounts."
+          },
+          {
+            "Ar": "$80/8+40/4=20$",
+            "En": "$80/8+40/4=20$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$80/8+40/4=20$",
+          "En": "$80/8+40/4=20$"
+        },
+        "Result": {
+          "Ar": "$20$",
+          "En": "$20$"
+        },
+        "Unit": {
+          "Ar": "غرام",
+          "En": "g"
+        },
+        "Verification": {
+          "Ar": "$M(3)=80,\\quad M(9)=80/4$",
+          "En": "$M(3)=80,\\quad M(9)=80/4$"
+        },
+        "CommonError": {
+          "Ar": "يعطي الدفعتين العمر الأطول.",
+          "En": "Applies the longer age to both."
+        }
+      },
+      "updatedFlatAr": "احسب عمر كل دفعة عند القياس.\n\n$M=80(1/2)^{9/3}+40(1/2)^{6/3}$\n\n1. اجمع ما تبقى من الدفعتين.\n\n2. $80/8+40/4=20$\n\n$80/8+40/4=20$\n\n$20$ غرام\n\n$M(3)=80,\\quad M(9)=80/4$\n\nيعطي الدفعتين العمر الأطول.",
+      "updatedFlatEn": "Find each deposit's age when measured.\n\n$M=80(1/2)^{9/3}+40(1/2)^{6/3}$\n\n1. Add the two surviving amounts.\n\n2. $80/8+40/4=20$\n\n$80/8+40/4=20$\n\n$20$ g\n\n$M(3)=80,\\quad M(9)=80/4$\n\nApplies the longer age to both.",
+      "questionEvidence": {
+        "Ar": "تنخفض كتلة مادة إلى نصف قيمتها كل ثلاث ساعات. وُضع $80$ غراماً عند الزمن صفر، ثم أضيف $40$ غراماً بعد ثلاث ساعات. كم غراماً يبقى بعد تسع ساعات؟",
+        "En": "An amount halves every three hours. Add $80$ g at hour zero and another $40$ g at hour three. How many grams remain at hour nine?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v124-grade-12-crossing",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "7",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "ساعة من بدء التوقيت",
+          "En": "hours from time zero"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "حدّد زمن المساواة أولاً.",
+          "En": "Find the equality time first."
+        },
+        "FormulaLatex": "96\\cdot2^{-t/2}=12",
+        "Steps": [
+          {
+            "Ar": "عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.",
+            "En": "Equality occurs at six hours; the function decreases and the threshold is strict."
+          },
+          {
+            "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+            "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+          "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+        },
+        "Result": {
+          "Ar": "$7$",
+          "En": "$7$"
+        },
+        "Unit": {
+          "Ar": "ساعة من بدء التوقيت",
+          "En": "hours from time zero"
+        },
+        "Verification": {
+          "Ar": "$96\\cdot2^{-7/2}<12$",
+          "En": "$96\\cdot2^{-7/2}<12$"
+        },
+        "CommonError": {
+          "Ar": "يعطي عدد الفترات النصفية.",
+          "En": "Gives the number of half-lives."
+        }
+      },
+      "updatedFlatAr": "حدّد زمن المساواة أولاً.\n\n$96\\cdot2^{-t/2}=12$\n\n1. عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.\n\n2. $2^{-t/2}<1/8\\Rightarrow t>6$\n\n$2^{-t/2}<1/8\\Rightarrow t>6$\n\n$7$ ساعة من بدء التوقيت\n\n$96\\cdot2^{-7/2}<12$\n\nيعطي عدد الفترات النصفية.",
+      "updatedFlatEn": "Find the equality time first.\n\n$96\\cdot2^{-t/2}=12$\n\n1. Equality occurs at six hours; the function decreases and the threshold is strict.\n\n2. $2^{-t/2}<1/8\\Rightarrow t>6$\n\n$2^{-t/2}<1/8\\Rightarrow t>6$\n\n$7$ hours from time zero\n\n$96\\cdot2^{-7/2}<12$\n\nGives the number of half-lives.",
+      "questionEvidence": {
+        "Ar": "يسجل عدّاد القيمة $96\\cdot2^{-t/2}$ عند نهاية كل ساعة صحيحة. ما أول ساعة تكون فيها القراءة أقل من $12$ تماماً؟",
+        "En": "A counter records $96\\cdot2^{-t/2}$ at each whole hour. What is the first whole hour with a reading strictly below $12$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v126-grade-12-solution-count",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "2",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "حلول",
+          "En": "solutions"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "ضع $u=\\sin t$ وراعِ مجال الجيب.",
+          "En": "Set $u=\\sin t$ and keep the sine range."
+        },
+        "FormulaLatex": "u^2+u-1=0",
+        "Steps": [
+          {
+            "Ar": "الجذر الموجب بين صفر وواحد، والسالب أصغر من سالب واحد.",
+            "En": "The positive root lies between zero and one; the negative root lies below minus one."
+          },
+          {
+            "Ar": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$",
+            "En": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$",
+          "En": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$"
+        },
+        "Result": {
+          "Ar": "$2$",
+          "En": "$2$"
+        },
+        "Unit": {
+          "Ar": "حلول",
+          "En": "solutions"
+        },
+        "Verification": {
+          "Ar": "$0<(\\sqrt5-1)/2<1$",
+          "En": "$0<(\\sqrt5-1)/2<1$"
+        },
+        "CommonError": {
+          "Ar": "يعد قيمة الجيب ولا يعد الزوايا.",
+          "En": "Counts the sine value instead of angles."
+        }
+      },
+      "updatedFlatAr": "ضع $u=\\sin t$ وراعِ مجال الجيب.\n\n$u^2+u-1=0$\n\n1. الجذر الموجب بين صفر وواحد، والسالب أصغر من سالب واحد.\n\n2. $u=(-1+\\sqrt5)/2\\Rightarrow N=2$\n\n$u=(-1+\\sqrt5)/2\\Rightarrow N=2$\n\n$2$ حلول\n\n$0<(\\sqrt5-1)/2<1$\n\nيعد قيمة الجيب ولا يعد الزوايا.",
+      "updatedFlatEn": "Set $u=\\sin t$ and keep the sine range.\n\n$u^2+u-1=0$\n\n1. The positive root lies between zero and one; the negative root lies below minus one.\n\n2. $u=(-1+\\sqrt5)/2\\Rightarrow N=2$\n\n$u=(-1+\\sqrt5)/2\\Rightarrow N=2$\n\n$2$ solutions\n\n$0<(\\sqrt5-1)/2<1$\n\nCounts the sine value instead of angles.",
+      "questionEvidence": {
+        "Ar": "كم حلاً للمعادلة $\\sin^2t=1-\\sin t$ في الفترة $0\\le t<2\\pi$؟",
+        "En": "How many solutions does $\\sin^2t=1-\\sin t$ have on $0\\le t<2\\pi$?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    },
+    {
+      "draftKey": "growth-v127-grade-12-angle-threshold",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "sourceBlob": "aff063aac3f419e075dd98d881d94595960a5048",
+      "expectedCorrectOption": "3",
+      "before": {
+        "Unit": {
+          "Ar": "",
+          "En": ""
+        }
+      },
+      "after": {
+        "Unit": {
+          "Ar": "أعداد صحيحة",
+          "En": "integers"
+        }
+      },
+      "updatedMetadataSolution": {
+        "Idea": {
+          "Ar": "الزاوية الحادة لها جداء سلمي موجب.",
+          "En": "An acute angle has a positive dot product."
+        },
+        "FormulaLatex": "(k,1)\\cdot(2,-1)=2k-1",
+        "Steps": [
+          {
+            "Ar": "حل الشرط ثم عدّ القيم في المجال المحدد.",
+            "En": "Solve the sign condition and count allowed integers."
+          },
+          {
+            "Ar": "$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$",
+            "En": "$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$"
+          }
+        ],
+        "Substitution": {
+          "Ar": "$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$",
+          "En": "$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$"
+        },
+        "Result": {
+          "Ar": "$3$",
+          "En": "$3$"
+        },
+        "Unit": {
+          "Ar": "أعداد صحيحة",
+          "En": "integers"
+        },
+        "Verification": {
+          "Ar": "$2(0)-1<0<2(1)-1$",
+          "En": "$2(0)-1<0<2(1)-1$"
+        },
+        "CommonError": {
+          "Ar": "يشمل الصفر.",
+          "En": "Includes zero."
+        }
+      },
+      "updatedFlatAr": "الزاوية الحادة لها جداء سلمي موجب.\n\n$(k,1)\\cdot(2,-1)=2k-1$\n\n1. حل الشرط ثم عدّ القيم في المجال المحدد.\n\n2. $k>1/2\\Rightarrow k\\in\\{1,2,3\\}$\n\n$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$\n\n$3$ أعداد صحيحة\n\n$2(0)-1<0<2(1)-1$\n\nيشمل الصفر.",
+      "updatedFlatEn": "An acute angle has a positive dot product.\n\n$(k,1)\\cdot(2,-1)=2k-1$\n\n1. Solve the sign condition and count allowed integers.\n\n2. $k>1/2\\Rightarrow k\\in\\{1,2,3\\}$\n\n$k>1/2\\Rightarrow k\\in\\{1,2,3\\}$\n\n$3$ integers\n\n$2(0)-1<0<2(1)-1$\n\nIncludes zero.",
+      "questionEvidence": {
+        "Ar": "كم عدداً صحيحاً $k$ من $-3$ إلى $3$ يجعل الزاوية بين $(k,1)$ و$(2,-1)$ حادة؟",
+        "En": "How many integers $k$ from $-3$ through $3$ make the angle between $(k,1)$ and $(2,-1)$ acute?"
+      },
+      "reviewStatus": "MEANINGFUL_UNIT_PROPOSED",
+      "strictStructureReady": true
+    }
+  ],
+  "holds": [
+    "Meaningful units/count labels only. No fabricated units for dimensionless or symbolic answers; remaining blanks require semantic review and contract policy.",
+    "Do not append units to answer option codes. Preserve solution, metadata and flat text consistency on materialization.",
+    "No actual C# validator or API executed. No production access."
+  ]
+}
