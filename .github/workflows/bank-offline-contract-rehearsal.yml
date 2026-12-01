@@ -1,7 +1,7 @@
 name: Bank offline contract rehearsal
 on:
   pull_request:
-    branches: [main]
+    branches: [audit/legacy-math-content-20261126]
     types: [opened, synchronize, reopened]
 permissions:
   contents: read
@@ -17,10 +17,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: audit
           persist-credentials: false
-      - name: Checkout base source contract
+      - name: Checkout main for pinned source contract
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: main
           path: base
           persist-credentials: false
       - name: Install .NET 10 SDK on ephemeral runner
