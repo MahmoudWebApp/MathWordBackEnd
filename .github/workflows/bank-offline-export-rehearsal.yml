@@ -38,11 +38,11 @@ jobs:
           test "$(git hash-object base/MathWorldAPI.csproj)" = 9a25928f3e3611007c994be95a19e42598f29747
           scene="$GITHUB_WORKSPACE/audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json"
           test "$(git hash-object "$scene")" = 050c6714e4cf54824f2f288a24aa9e5146539930
-          test "$(git hash-object audit/docs/bank-drafts/qa-export-60-scenes-v4-offline.cs.txt)" = 595367aa73aec272619f9cf41f7bd7bfec59e8e5
-          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-export-fixtures" --prepare-only
+          test "$(git hash-object audit/docs/bank-drafts/qa-export-60-scenes-offline.cs.txt)" = c62763edcce2d748a1223ca19ef11fe7bec5452f
+          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-v4-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-export-fixtures" --prepare-only
           harness="$RUNNER_TEMP/mathsuper-export-harness"
           mkdir -p "$harness"
-          cp audit/docs/bank-drafts/qa-export-60-scenes-v4-offline.cs.txt "$harness/Program.cs"
+          cp audit/docs/bank-drafts/qa-export-60-scenes-offline.cs.txt "$harness/Program.cs"
           cat > "$harness/ExportHarness.csproj" <<'PROJECT'
           <Project Sdk="Microsoft.NET.Sdk">
             <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
