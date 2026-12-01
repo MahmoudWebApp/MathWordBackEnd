@@ -83,9 +83,9 @@ public sealed class PracticeCyclesController : ControllerBase
             $"SELECT 1 AS \"Value\" FROM pg_advisory_xact_lock({-987654320}, {userId})")
             .SingleAsync(ct);
 
-        // The legacy reset mutates shared problem progress. Until independent
-        // practice cycles are introduced, never allow a track selection to
-        // accidentally reset the whole stage (including other tracks).
+        // Shared practice uses scope zero even with an active grade. A reset
+        // may only mutate the selected grade's exclusive questions; overlapping
+        // mappings are rejected atomically below, before any progress changes.
         var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
         var latest=await _db.Users.AsNoTracking().SingleAsync(u=>u.Id==userId,ct);
         var latestStage=await LegacyLearningStage.EffectiveIdAsync(_db,latest.CurrentStageId,ct);
@@ -93,7 +93,6 @@ public sealed class PracticeCyclesController : ControllerBase
             return StatusCode(403,new{Message="CurrentStageOnly"});
         var track=await tracks.ActiveAsync(latest.CurrentStageId,latest.CurrentTrackId,ct);
         var enabled=TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>());
-        if(track!=null&&!enabled)return Conflict(new { Message = "TrackPracticeCycleRequired" });
         if(request.TrackId!=track?.Id||(tracks.Enabled&&latest.CurrentTrackId.HasValue&&track==null))
             return Conflict(new{Message="PracticeScopeChanged"});
         var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),track?.Id);
@@ -144,6 +143,18 @@ public sealed class PracticeCyclesController : ControllerBase
             var total = await target.CountAsync(ct);
             if (total == 0 || solvedIds.Distinct().Count() != total)
                 return Conflict(new { Message = "PracticeScopeIncomplete" });
+        }
+
+        // Scope zero is shared across grades. Even a draft or currently invalid
+        // mapping may later become visible, so conservatively reject any other
+        // track mapping for a row that would actually be reset. Never partially
+        // apply a bulk reset, and never move or duplicate legacy progress.
+        if (track != null && !enabled && rows.Count > 0)
+        {
+            var affectedProblems = rows.Select(p => p.ProblemId).Distinct().ToArray();
+            if (await _db.LearningTrackProblems.AsNoTracking().AnyAsync(
+                l => l.TrackId != track.Id && affectedProblems.Contains(l.ProblemId), ct))
+                return Conflict(new { Message = "TrackPracticeCycleRequired" });
         }
 
         // Update only the selected cycle rows in SQL under the learner lock.

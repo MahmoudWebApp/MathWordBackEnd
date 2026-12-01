@@ -85,5 +85,45 @@ def main():
                     assert number(f"{col}{row}")==category[key],(lang,row,key)
     print("PASS: shared practice reports and bilingual PDF/XLSX exports share real current-grade data; Excel numbers match JSON; Premium and scope guards preserved.")
 
+    # A selected grade may restart its own scope-zero questions without
+    # switching all existing students to a new practice scope.
+    reset="/api/users/practice/reset-solved"
+    payload={"StageId":after["StageId"],"TrackId":tid}
+    other=int(sql(f'SELECT "Id" FROM "LearningTracks" WHERE "StageId"={after["StageId"]} AND "Id"<>{tid} ORDER BY "Id" LIMIT 1'))
+    assert sql(f'SELECT count(*) FROM "LearningTrackProblems" WHERE "ProblemId"={pid} AND "TrackId"<>{tid}')=="0"
+    expect("POST",reset,409,dict(payload,TrackId=other,ProblemId=pid),token)
+    expect("POST","/api/users/favorite/toggle",200,{"ProblemId":pid,"IsFavorite":True},token)
+    def state():
+        return sql(f'SELECT "IsSolved"::int || \'/\' || "Attempts" || \'/\' || "IsFavorite"::int FROM "UserProgresses" WHERE "UserId"={uid} AND "ProblemId"={pid} AND "PracticeScopeId"=0')
+    def lifetime():
+        return sql(f'SELECT count(*) FROM "PermanentProblemAchievements" WHERE "UserId"={uid} AND "ProblemId"={pid}')
+    old_state=state()
+    old_lifetime=lifetime()
+    assert old_state.startswith("1/") and old_state.endswith("/1") and old_lifetime=="1"
+    old_version=expect("GET",f"/api/problems/{pid}",200,token=token)["PracticeCycleVersion"]
+    # A second grade mapping (even a draft) makes shared reset ambiguous.
+    sql(f'INSERT INTO "LearningTrackProblems" ("TrackId","ProblemId") VALUES ({other},{pid})')
+    try:
+        for body in (dict(payload,ProblemId=pid),payload):
+            expect("POST",reset,409,body,token)
+            assert state()==old_state and lifetime()==old_lifetime
+            assert expect("GET",f"/api/problems/{pid}",200,token=token)["PracticeCycleVersion"]==old_version
+    finally:
+        sql(f'DELETE FROM "LearningTrackProblems" WHERE "TrackId"={other} AND "ProblemId"={pid}')
+    single=expect("POST",reset,200,dict(payload,ProblemId=pid),token)
+    assert single["ResetSolved"]==1 and single["PreservedFavorites"]==1
+    assert state()=="0/0/1" and lifetime()==old_lifetime
+    assert expect("GET",opt,200,token=token)["Solved"]==before["Solved"]
+    expect("POST",reset,404,dict(payload,ProblemId=pid),token)
+    expect("POST","/api/problems/submit",409,{"ProblemId":pid,"SelectedOptionId":correct,"TimeSpentSeconds":2,"PracticeScopeId":0,"PracticeCycleVersion":old_version},token)
+    version=expect("GET",f"/api/problems/{pid}",200,token=token)["PracticeCycleVersion"]
+    again=expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":correct,"TimeSpentSeconds":2,"PracticeScopeId":0,"PracticeCycleVersion":version},token)
+    assert again["IsCorrect"] and again["PointsEarned"]==0 and lifetime()==old_lifetime
+    bulk=expect("POST",reset,200,payload,token)
+    assert bulk["ResetSolved"]>=1 and state()=="0/0/1" and lifetime()==old_lifetime
+    assert expect("POST",reset,200,payload,token)["ResetSolved"]==0
+    print("PASS: shared grade single and bulk reset, overlap rejection, stale scope and permanent credit")
+
+
 if __name__=="__main__":
     main()
