@@ -5,6 +5,9 @@ description: Safely continue, audit, repair, expand and test the MathSuper bilin
 
 # MathSuper — Bank Quality & Safe Release
 
+## Active execution plan — 2026-12-02 (mandatory)
+The sole active bank execution plan is `docs/BANK_GOAL1_CLOSEOUT_PROTOCOL_20261201.md` (Fast Track). It supersedes every older workflow/order/queue instruction in this skill and historical bank documents, without invalidating evidence or weakening Section 0, content quality, human approval or release safety. Follow its short result-first sequence; do not generate plans, re-audit completed gates, or create redundant tools. Existing checkpoints and matrices are evidence, not competing plans.
+
 ## 0. Non-negotiable production freeze (owner decision, 2026-12-01)
 - OFFLINE ONLY until the owner explicitly lifts the freeze. Never connect to production PostgreSQL, including SELECT, EXPLAIN, SQL preflight, API calls to the production backend, migrations or load tests. No imports, publishing, merges to main, deployment, restarts or infrastructure changes.
 - Aiven project mathworld-db, service mathworld-free-db has experienced OOM on the 1 GB plan. Only the separate hosting-metrics monitoring task may inspect management-plane metrics; no SQL. The bank task must not contact Aiven at all.
