@@ -110,7 +110,7 @@
     "realSolutionAttachmentAuthorized": false
   },
   "remaining": [
-    "Human bilingual mathematical, pedagogical and curriculum decisions; start with P1-01 independently.",
+    "Authorized human bilingual mathematical, pedagogical and curriculum decisions; use existing grouped review packets, no per-ten repetition.",
     "Full student surface acceptance and human visual inspection of exported documents as applicable; Web/Flutter tests used isolated candidate components.",
     "No approved per-key omission exception or live visibility contract for solution-only diagrams.",
     "Owner authorization, hosting stability and production preflight before any live import."
@@ -196,7 +196,7 @@
   },
   "p1_01ExporterCandidate": {
     "date": "2026-12-02",
-    "status": "OFFLINE_SOURCE_PATCH_READY_RUNTIME_AND_VISUAL_REGRESSION_PENDING",
+    "status": "OWNER_LOCAL_CANDIDATE_GENERATION_REPORTED_PASS_ARCHIVE_VERIFIED_HUMAN_ACCEPTANCE_PENDING",
     "sourceBaselineBlob": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
     "candidateBlob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
     "patch": {
@@ -232,11 +232,12 @@
       "priorContentRepeated": 0
     },
     "limitations": [
-      "No .NET SDK available in this assistant runtime; candidate not compiled or executed here.",
-      "P1-01 full document regression required because shared exporter changes affect the batch; previous API and content evidence remains valid.",
+      "No fresh .NET execution by assistant; local source provenance reported by operator, archive report does not attest source hash.",
+      "Archive CRC, sizes, headers and OOXML structural signatures independently verified; no new visual inspection or native Word test in this round.",
+      "Human visual CSV remains entirely pending; generated output is not acceptance. Full student surface acceptance remains pending.",
       "No production Backend, Web, Flutter or database changed."
     ],
-    "next": "Install exact tracked candidate bytes only into isolated bank-base after verifying current baseline or candidate blob, then run unchanged --candidate harness using fresh output directory (v3 if absent). Runtime/visual acceptance and authorized approvals remain pending.",
+    "next": "Reuse local candidate generation evidence without rerunning unchanged source; collect authorized per-key human decisions and required visual/student-surface acceptance. Do not substitute optional spacing candidate; do not infer native Word rendering. If relevant source or harness changes, targeted regression only.",
     "delivery": {
       "status": "EXACT_CANDIDATE_BLOB_TRACKED_AND_VERIFIED",
       "previousWindowsAttempt": "git apply --check failed at first hunk; candidate harness rejected unchanged exporter before build. Exact reason for patch failure not established.",
@@ -244,7 +245,49 @@
       "blob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
       "commit": "3e8431888c620c45f0833639513bee2293cf2fc7",
       "method": "Read tracked blob using git show in Python binary subprocess; require exact candidate hash and current baseline or candidate hash before writing isolated bank-base exporter. No patch application and no bypass of pinned dependencies.",
-      "runtimeTest": "pending"
+      "runtimeTest": "owner reported successful build and candidate harness generation; private archive independently checked; not rerun by assistant"
+    },
+    "localRuntimeEvidence": {
+      "date": "2026-12-02",
+      "reviewSource": {
+        "path": "docs/bank-drafts/BANK_GOAL1_P1_01_HUMAN_REVIEW_20261202.md",
+        "blob": "bcdf23f10e39e34c84f098f4c517bdcbbd8dbf88"
+      },
+      "archiveSha256": "c4cda7e888b4d820b06207514ea436793e743ef6e9bbba851097603646bc03cc",
+      "generationReportSha256": "0271a7d6b0f1b7da2f3354182204416b63081ba80cffdc3cf592faea4dac3cc0",
+      "verifiedArchive": {
+        "zipCrcPass": true,
+        "entries": 42,
+        "expected": 40,
+        "failed": 0,
+        "uniqueKeyLanguageFormatCombinations": 40,
+        "allFileSizesMatchReport": true,
+        "pdfHeadersValid": 20,
+        "docxDocumentXmlParsed": 20,
+        "arabicDocxWithLogicalStartOnAllBidiParagraphs": 10,
+        "arabicBidiParagraphs": 108,
+        "mixedProseDrawingParagraphsByKey": {
+          "v94-perimeter-square": {
+            "ar": 2,
+            "en": 2
+          },
+          "v96-mean-transfer": {
+            "ar": 1,
+            "en": 1
+          },
+          "v99-paired-altitudes": {
+            "ar": 2,
+            "en": 2
+          }
+        },
+        "humanVisualCsvPending": 40,
+        "visualInspectionCompletedInReport": false
+      },
+      "provenance": "Source blob and local candidate invocation are operator-reported in the existing human review record. Archive has no embedded source blob attestation. Its report and Word structure independently corroborate the candidate output; no independent new .NET run claimed.",
+      "warning": "MSB3277 EF Relational version mismatch reported by operator; no new fix authorized or performed.",
+      "humanApproval": false,
+      "visualAcceptance": false,
+      "studentSurfaceAcceptance": false
     }
   }
 }
