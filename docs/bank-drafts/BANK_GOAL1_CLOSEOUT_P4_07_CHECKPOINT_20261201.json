@@ -1,0 +1,2447 @@
+{
+  "status": "P4_07_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "d162dd03f7c84316e7474cf947e47ab40dccd587",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_06_CHECKPOINT_20261201.json",
+    "blob": "f7076dfbe1e14564443cda2ba67bb5a28cc00807"
+  },
+  "batch": "P4-07",
+  "nextBatch": "P4-08",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+      "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+      "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 70,
+    "unitOnly": 10,
+    "twoFieldOmissions": 0,
+    "threeFieldOmissions": 0,
+    "totalOmittedFields": 10,
+    "existingOverlayItemsMaterialized": 4,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v121-grade-11-largest-resultant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "18",
+            "independentDerivation": "Triangle inequality ≤2·7+4=18; opposite vectors attain equality.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract vector magnitude without physical unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-sensor-offset",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "7",
+            "independentDerivation": "Adding readings cancels a·v, leaving 2b=14; b=7.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract sensor scale; no unit specified."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-equal-norm-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "5",
+            "independentDerivation": "t²+9=(t−2)²+25 implies 4t=20, t=5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract parameter."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-seam",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "-4",
+            "independentDerivation": "Differentiability gives a=4; continuity requires 4=8+b, so b=−4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract coefficient."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-inverse-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "-1/4",
+            "independentDerivation": "Inverse derivative equals reciprocal of nonzero f′(2), giving −1/4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract derivative without units."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-elasticity",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c",
+            "expectedCorrectOption": "1/2",
+            "independentDerivation": "Q′(2)=12 and Q(2)=24, quotient 1/2; if t had time units this rate would have inverse units, but none specified.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "No unit specified for independent variable; do not invent a physical time unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-implicit",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "-4/5",
+            "independentDerivation": "Implicit derivative: (x+2y)y′=−(2x+y); at (1,2), 5y′=−4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract tangent slope."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-quotient-stationary",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "3",
+            "independentDerivation": "Quotient derivative numerator 9−x²; x>0 selects 3.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract independent variable."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-local-order",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "4",
+            "independentDerivation": "First three derivatives vanish at 1; fourth derivative equals −24.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Derivative order is an integer count."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "16",
+            "independentDerivation": "Odd x⁵ integrates to zero; primitive of 3x² is x³; 8−(−8)=16.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract integral."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v121-grade-11-largest-resultant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Substitution"
+          ],
+          "before": {
+            "Ar": "$u=(7,0),\\ v=(-4,0)\\Rightarrow2u-v=(18,0)$",
+            "En": "$u=(7,0),\\ v=(-4,0)\\Rightarrow2u-v=(18,0)$"
+          },
+          "after": {
+            "Ar": "$2(7)+4=18$",
+            "En": "$2(7)+4=18$"
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "growth-v121-grade-11-sensor-offset",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Substitution"
+          ],
+          "before": {
+            "Ar": "$7+4=11,\\quad7-4=3$",
+            "En": "$7+4=11,\\quad7-4=3$"
+          },
+          "after": {
+            "Ar": "$(11+3)/2=7$",
+            "En": "$(11+3)/2=7$"
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "growth-v121-grade-11-equal-norm-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Substitution"
+          ],
+          "before": {
+            "Ar": "$5^2+3^2=3^2+5^2=34$",
+            "En": "$5^2+3^2=3^2+5^2=34$"
+          },
+          "after": {
+            "Ar": "$t^2+9=(t-2)^2+25\\Rightarrow4t=20$",
+            "En": "$t^2+9=(t-2)^2+25\\Rightarrow4t=20$"
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "growth-v122-university-level-1-local-order",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$4!=24$",
+            "En": "$4!=24$"
+          },
+          "after": {
+            "Ar": "$f'(1)=f''(1)=f'''(1)=0$، بينما $f^{(4)}(1)=-24\\ne0$.",
+            "En": "$f'(1)=f''(1)=f'''(1)=0$, whereas $f^{(4)}(1)=-24\\ne0$."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v121-grade-11-largest-resultant",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أكبر محصلة",
+            "En": "Largest resultant"
+          },
+          "Question": {
+            "Ar": "مقدارا المتجهين $u,v$ هما $7$ و$4$ على الترتيب. إذا أمكن تغيير اتجاهيهما، فما أكبر مقدار ممكن للمتجه $2u-v$؟",
+            "En": "Vectors $u,v$ have lengths $7$ and $4$, respectively, with freely variable directions. What is the largest possible magnitude of $2u-v$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي أصغر محصلة.",
+                "En": "Gives the smallest resultant."
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل مضاعفة الأول.",
+                "En": "Omits doubling the first."
+              }
+            },
+            {
+              "LatexCode": "22",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف المتجهين.",
+                "En": "Doubles both vectors."
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعتبر الطرح جمعاً للمتجه المعاكس.",
+              "En": "Treat subtraction as addition of the opposite vector."
+            },
+            {
+              "Ar": "يتحقق الحد إذا كان المتجهان الأصليان متعاكسي الاتجاه.",
+              "En": "Opposite original directions attain the upper bound."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعتبر الطرح جمعاً للمتجه المعاكس.",
+              "En": "Treat subtraction as addition of the opposite vector."
+            },
+            "FormulaLatex": "\\lVert2u-v\\rVert\\le2\\lVert u\\rVert+\\lVert v\\rVert",
+            "Steps": [
+              {
+                "Ar": "يتحقق الحد إذا كان المتجهان الأصليان متعاكسي الاتجاه. $2(7)+4=18$",
+                "En": "Opposite original directions attain the upper bound. $2(7)+4=18$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $18$.",
+                "En": "This gives $18$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2(7)+4=18$",
+              "En": "$2(7)+4=18$"
+            },
+            "Result": {
+              "Ar": "$18$",
+              "En": "$18$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$u=(7,0),\\ v=(-4,0)\\Rightarrow2u-v=(18,0)$",
+              "En": "$u=(7,0),\\ v=(-4,0)\\Rightarrow2u-v=(18,0)$"
+            },
+            "CommonError": {
+              "Ar": "يضاعف المتجهين.",
+              "En": "Doubles both vectors."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v121-grade-11-sensor-offset",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "انحياز حساس اتجاهي",
+            "En": "Offset in a directional sensor"
+          },
+          "Question": {
+            "Ar": "يعطي حساس القراءة $S(v)=a\\cdot v+b$، حيث $a$ متجه ثابت و$b$ إزاحة ثابتة للقراءة. إذا كانت قراءته $11$ للمتجه $v$ و$3$ للمتجه $-v$، فما قيمة $b$؟",
+            "En": "A sensor reads $S(v)=a\\cdot v+b$ for fixed vector $a$ and offset $b$. It reads $11$ for $v$ and $3$ for $-v$. Find the offset."
+          },
+          "Options": [
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الجداء الأول.",
+                "En": "Gives the first dot product."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي فرق القراءتين.",
+                "En": "Gives the difference in readings."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مجموعهما.",
+                "En": "Gives their sum."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعكس إشارة الجداء وحده عند عكس الحركة.",
+              "En": "Reversing the movement negates only the dot product."
+            },
+            {
+              "Ar": "اجمع القراءتين لإلغاء الجداء المتغير مع الاتجاه.",
+              "En": "Add both readings to cancel the direction-dependent term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعكس إشارة الجداء وحده عند عكس الحركة.",
+              "En": "Reversing the movement negates only the dot product."
+            },
+            "FormulaLatex": "S(v)+S(-v)=2b",
+            "Steps": [
+              {
+                "Ar": "اجمع القراءتين لإلغاء الجداء المتغير مع الاتجاه. $b=(11+3)/2=7$",
+                "En": "Add both readings to cancel the direction-dependent term. $b=(11+3)/2=7$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $7$.",
+                "En": "This gives $7$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(11+3)/2=7$",
+              "En": "$(11+3)/2=7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$7+4=11,\\quad7-4=3$",
+              "En": "$7+4=11,\\quad7-4=3$"
+            },
+            "CommonError": {
+              "Ar": "يعطي فرق القراءتين.",
+              "En": "Gives the difference in readings."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v121-grade-11-equal-norm-parameter",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تساوي مقدارين",
+            "En": "Equal vector lengths"
+          },
+          "Question": {
+            "Ar": "لأي $t$ حقيقي يتساوى مقدارا $(t,3)$ و$(t-2,5)$؟",
+            "En": "For which real $t$ do $(t,3)$ and $(t-2,5)$ have equal lengths?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يغفل ثابت مربع الفرق.",
+                "En": "Drops the square's constant term."
+              }
+            },
+            {
+              "LatexCode": "-5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارة الحد الخطي.",
+                "En": "Reverses the linear sign."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف معامل الحد الخطي.",
+                "En": "Halves the linear coefficient."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ساوِ مربعي المقدارين.",
+              "En": "Equate squared lengths."
+            },
+            {
+              "Ar": "فك مربع الفرق واختزل الحد التربيعي.",
+              "En": "Expand the squared difference and cancel the quadratic terms."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ساوِ مربعي المقدارين.",
+              "En": "Equate squared lengths."
+            },
+            "FormulaLatex": "t^2+9=(t-2)^2+25",
+            "Steps": [
+              {
+                "Ar": "فك مربع الفرق واختزل الحد التربيعي. $9=-4t+29\\Rightarrow t=5$",
+                "En": "Expand the squared difference and cancel the quadratic terms. $9=-4t+29\\Rightarrow t=5$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $5$.",
+                "En": "This gives $5$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$t^2+9=(t-2)^2+25\\Rightarrow4t=20$",
+              "En": "$t^2+9=(t-2)^2+25\\Rightarrow4t=20$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$5^2+3^2=3^2+5^2=34$",
+              "En": "$5^2+3^2=3^2+5^2=34$"
+            },
+            "CommonError": {
+              "Ar": "يعكس إشارة الحد الخطي.",
+              "En": "Reverses the linear sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-seam",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "وصل منحنيين",
+            "En": "Joining two curves"
+          },
+          "Question": {
+            "Ar": "لدالة فرع $x^2$ عندما $x\\le2$ وفرع $ax+b$ عندما $x>2$. إذا كانت قابلة للاشتقاق عند $2$ فما $b$؟",
+            "En": "A function equals $x^2$ for $x\\le2$ and $ax+b$ otherwise. If differentiable at $2$, find $b$."
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا هو الميل.",
+                "En": "This is the slope."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه نقطة الوصل.",
+                "En": "This is the join coordinate."
+              }
+            },
+            {
+              "LatexCode": "-4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض مرور الخط بالأصل.",
+                "En": "Assumes the line passes through the origin."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "طابق المشتقتين عند الحد.",
+              "En": "Match slopes at the join."
+            },
+            {
+              "Ar": "طابق القيمتين باستعمال الاستمرار.",
+              "En": "Use continuity to match the values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "طابق المشتقتين عند الحد.",
+              "En": "Match slopes at the join."
+            },
+            "FormulaLatex": "a=2(2)=4",
+            "Steps": [
+              {
+                "Ar": "طابق القيمتين باستعمال الاستمرار.",
+                "En": "Use continuity to match the values."
+              },
+              {
+                "Ar": "$4=2(4)+b\\Rightarrow b=-4$",
+                "En": "$4=2(4)+b\\Rightarrow b=-4$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4=2(4)+b\\Rightarrow b=-4$",
+              "En": "$4=2(4)+b\\Rightarrow b=-4$"
+            },
+            "Result": {
+              "Ar": "$-4$",
+              "En": "$-4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4(2)-4=2^2$",
+              "En": "$4(2)-4=2^2$"
+            },
+            "CommonError": {
+              "Ar": "هذا هو الميل.",
+              "En": "This is the slope."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-inverse-slope",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ميل الدالة العكسية",
+            "En": "Inverse-function slope"
+          },
+          "Question": {
+            "Ar": "إذا كانت $f$ قابلة للعكس وذات مشتقة مستمرة قرب $2$، وكان $f(2)=7$ و$f'(2)=-4$، فما $(f^{-1})'(7)$؟",
+            "En": "An invertible function has continuous derivative near $2$, with $f(2)=7$ and $f'(2)=-4$. Find $(f^{-1})'(7)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "-1/4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الميل الأصلي.",
+                "En": "Gives the original slope."
+              }
+            },
+            {
+              "LatexCode": "1/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسقط الإشارة.",
+                "En": "Drops the sign."
+              }
+            },
+            {
+              "LatexCode": "1/7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب قيمة الدالة.",
+                "En": "Inverts the function value."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعرف أولاً المدخل المقابل للعدد سبعة.",
+              "En": "Identify the preimage of seven."
+            },
+            {
+              "Ar": "خذ مقلوب الميل عند المدخل الموافق.",
+              "En": "Take the reciprocal slope at the matching input."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعرف أولاً المدخل المقابل للعدد سبعة.",
+              "En": "Identify the preimage of seven."
+            },
+            "FormulaLatex": "(f^{-1})'(y)=1/f'(f^{-1}(y))",
+            "Steps": [
+              {
+                "Ar": "خذ مقلوب الميل عند المدخل الموافق.",
+                "En": "Take the reciprocal slope at the matching input."
+              },
+              {
+                "Ar": "$1/f'(2)=-1/4$",
+                "En": "$1/f'(2)=-1/4$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1/f'(2)=-1/4$",
+              "En": "$1/f'(2)=-1/4$"
+            },
+            "Result": {
+              "Ar": "$-1/4$",
+              "En": "$-1/4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(-4)(-1/4)=1$",
+              "En": "$(-4)(-1/4)=1$"
+            },
+            "CommonError": {
+              "Ar": "يعطي الميل الأصلي.",
+              "En": "Gives the original slope."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-elasticity",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معدل تغير نسبي",
+            "En": "Relative rate of change"
+          },
+          "Question": {
+            "Ar": "إذا كان $Q(t)=3t^2+12$ فما معدل التغير النسبي اللحظي $Q'(t)/Q(t)$ عند $t=2$؟",
+            "En": "For $Q(t)=3t^2+12$, find the instantaneous relative rate $Q'(t)/Q(t)$ at $t=2$."
+          },
+          "Options": [
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الميل فقط.",
+                "En": "Gives slope alone."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب النسبة.",
+                "En": "Inverts the ratio."
+              }
+            },
+            {
+              "LatexCode": "24",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي القيمة فقط.",
+                "En": "Gives the value alone."
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "فرّق بين التغير المطلق والنسبي.",
+              "En": "Distinguish absolute from relative change."
+            },
+            {
+              "Ar": "اقسم الميل على القيمة في اللحظة نفسها.",
+              "En": "Divide the slope by the value at the same time."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فرّق بين التغير المطلق والنسبي.",
+              "En": "Distinguish absolute from relative change."
+            },
+            "FormulaLatex": "Q'(t)=6t",
+            "Steps": [
+              {
+                "Ar": "اقسم الميل على القيمة في اللحظة نفسها.",
+                "En": "Divide the slope by the value at the same time."
+              },
+              {
+                "Ar": "$Q'(2)/Q(2)=12/24=1/2$",
+                "En": "$Q'(2)/Q(2)=12/24=1/2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$Q'(2)/Q(2)=12/24=1/2$",
+              "En": "$Q'(2)/Q(2)=12/24=1/2$"
+            },
+            "Result": {
+              "Ar": "$1/2$",
+              "En": "$1/2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$24(1/2)=12$",
+              "En": "$24(1/2)=12$"
+            },
+            "CommonError": {
+              "Ar": "يعطي الميل فقط.",
+              "En": "Gives slope alone."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-implicit",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مماس منحنى ضمني",
+            "En": "An implicit tangent"
+          },
+          "Question": {
+            "Ar": "ما ميل المماس للمنحنى $x^2+xy+y^2=7$ عند $(1,2)$؟",
+            "En": "Find the tangent slope to $x^2+xy+y^2=7$ at $(1,2)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "4/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل السالب.",
+                "En": "Drops the negative sign."
+              }
+            },
+            {
+              "LatexCode": "-4/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-5/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب الكسر.",
+                "En": "Inverts the fraction."
+              }
+            },
+            {
+              "LatexCode": "-1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل حد الضرب المختلط.",
+                "En": "Omits the mixed product term."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اشتق بالنسبة إلى المتغير الأفقي.",
+              "En": "Differentiate with respect to the horizontal variable."
+            },
+            {
+              "Ar": "اجمع حدود المشتقة ثم عوّض بالنقطة.",
+              "En": "Collect derivative terms before substituting the point."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اشتق بالنسبة إلى المتغير الأفقي.",
+              "En": "Differentiate with respect to the horizontal variable."
+            },
+            "FormulaLatex": "2x+y+xy'+2yy'=0",
+            "Steps": [
+              {
+                "Ar": "اجمع حدود المشتقة ثم عوّض بالنقطة.",
+                "En": "Collect derivative terms before substituting the point."
+              },
+              {
+                "Ar": "$y'=-(2x+y)/(x+2y)=-4/5$",
+                "En": "$y'=-(2x+y)/(x+2y)=-4/5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$y'=-(2x+y)/(x+2y)=-4/5$",
+              "En": "$y'=-(2x+y)/(x+2y)=-4/5$"
+            },
+            "Result": {
+              "Ar": "$-4/5$",
+              "En": "$-4/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4+5(-4/5)=0$",
+              "En": "$4+5(-4/5)=0$"
+            },
+            "CommonError": {
+              "Ar": "يهمل السالب.",
+              "En": "Drops the negative sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-quotient-stationary",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقطة سكون نسبة",
+            "En": "A stationary ratio"
+          },
+          "Question": {
+            "Ar": "عند أي قيمة موجبة لـ $x$ تكون مشتقة الدالة $g(x)=x/(x^2+9)$ مساوية للصفر؟",
+            "En": "At what $x>0$ is $g(x)=x/(x^2+9)$ stationary?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ليس في المجال.",
+                "En": "Outside the domain."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يترك مربع المتغير.",
+                "En": "Leaves the variable squared."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل شرط الإيجابية.",
+                "En": "Ignores positivity."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "طبّق قاعدة القسمة.",
+              "En": "Apply the quotient rule."
+            },
+            {
+              "Ar": "المقام موجب، فاجعل البسط صفراً.",
+              "En": "The denominator is positive, so set the numerator to zero."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "طبّق قاعدة القسمة.",
+              "En": "Apply the quotient rule."
+            },
+            "FormulaLatex": "g'=(9-x^2)/(x^2+9)^2",
+            "Steps": [
+              {
+                "Ar": "المقام موجب، فاجعل البسط صفراً.",
+                "En": "The denominator is positive, so set the numerator to zero."
+              },
+              {
+                "Ar": "$x^2=9\\Rightarrow x=3$",
+                "En": "$x^2=9\\Rightarrow x=3$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x^2=9\\Rightarrow x=3$",
+              "En": "$x^2=9\\Rightarrow x=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$g'(2)>0,\\quad g'(4)<0$",
+              "En": "$g'(2)>0,\\quad g'(4)<0$"
+            },
+            "CommonError": {
+              "Ar": "ليس في المجال.",
+              "En": "Outside the domain."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-local-order",
+        "PrimarySkillKey": "u-single-calculus-differentiation",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 348,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختبار مشتقة أعلى",
+            "En": "Higher-order derivative test"
+          },
+          "Question": {
+            "Ar": "قرب $x=1$ تُعطى الدالة $f(x)=5-(x-1)^4$. ما رتبة أول مشتقة غير صفرية عند $1$؟",
+            "En": "Near $x=1$, let $f(x)=5-(x-1)^4$. What is the order of the first nonzero derivative at $1$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المشتقة الأولى صفر.",
+                "En": "The first derivative vanishes."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المشتقة الثانية صفر.",
+                "En": "The second derivative vanishes."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقى عامل خطي.",
+                "En": "A linear factor remains."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "راقب أس العامل بعد كل اشتقاق.",
+              "En": "Track the power after each differentiation."
+            },
+            {
+              "Ar": "تفنى المشتقات ذات العامل الموجب الأس عند الواحد.",
+              "En": "At one, derivatives retaining a positive power vanish."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "راقب أس العامل بعد كل اشتقاق.",
+              "En": "Track the power after each differentiation."
+            },
+            "FormulaLatex": "\\frac{d^k}{dx^k}(x-1)^4=\\frac{4!}{(4-k)!}(x-1)^{4-k}\\quad(1\\le k\\le4)",
+            "Steps": [
+              {
+                "Ar": "تفنى المشتقات ذات العامل الموجب الأس عند الواحد.",
+                "En": "At one, derivatives retaining a positive power vanish."
+              },
+              {
+                "Ar": "$f'(1)=f''(1)=f'''(1)=0,\\quad f^{(4)}(1)=-24$",
+                "En": "$f'(1)=f''(1)=f'''(1)=0,\\quad f^{(4)}(1)=-24$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$f'(1)=f''(1)=f'''(1)=0,\\quad f^{(4)}(1)=-24$",
+              "En": "$f'(1)=f''(1)=f'''(1)=0,\\quad f^{(4)}(1)=-24$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$f'(1)=f''(1)=f'''(1)=0$، بينما $f^{(4)}(1)=-24\\ne0$.",
+              "En": "$f'(1)=f''(1)=f'''(1)=0$, whereas $f^{(4)}(1)=-24\\ne0$."
+            },
+            "CommonError": {
+              "Ar": "المشتقة الأولى صفر.",
+              "En": "The first derivative vanishes."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-odd-integral",
+        "PrimarySkillKey": "u-single-calculus-integration",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 349,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تناظر فترة تكامل",
+            "En": "Symmetry of an integral"
+          },
+          "Question": {
+            "Ar": "أوجد $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+            "En": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$."
+          },
+          "Options": [
+            {
+              "LatexCode": "16",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعامل المجموع كدالة فردية.",
+                "En": "Treats the full function as odd."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم نصف الفترة فقط.",
+                "En": "Uses half the interval only."
+              }
+            },
+            {
+              "LatexCode": "32",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف التكامل مرتين.",
+                "En": "Doubles twice."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "افصل الحد الفردي عن الزوجي.",
+              "En": "Separate odd and even terms."
+            },
+            {
+              "Ar": "ضاعف تكامل الحد الزوجي على نصف الفترة.",
+              "En": "Double the even term's integral over half the interval."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "افصل الحد الفردي عن الزوجي.",
+              "En": "Separate odd and even terms."
+            },
+            "FormulaLatex": "\\int_{-a}^a x^5\\,dx=0",
+            "Steps": [
+              {
+                "Ar": "ضاعف تكامل الحد الزوجي على نصف الفترة.",
+                "En": "Double the even term's integral over half the interval."
+              },
+              {
+                "Ar": "$2\\int_0^2 3x^2\\,dx=2[ x^3 ]_0^2=16$",
+                "En": "$2\\int_0^2 3x^2\\,dx=2[ x^3 ]_0^2=16$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2\\int_0^2 3x^2\\,dx=2[ x^3 ]_0^2=16$",
+              "En": "$2\\int_0^2 3x^2\\,dx=2[ x^3 ]_0^2=16$"
+            },
+            "Result": {
+              "Ar": "$16$",
+              "En": "$16$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^3-(-2)^3=16$",
+              "En": "$2^3-(-2)^3=16$"
+            },
+            "CommonError": {
+              "Ar": "يعامل المجموع كدالة فردية.",
+              "En": "Treats the full function as odd."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v121-grade-11-largest-resultant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract vector magnitude without physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-sensor-offset",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract sensor scale; no unit specified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-equal-norm-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract parameter."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-seam",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract coefficient."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-inverse-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract derivative without units."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-elasticity",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "No unit specified for independent variable; do not invent a physical time unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-implicit",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract tangent slope."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-quotient-stationary",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract independent variable."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-local-order",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Derivative order is an integer count."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract integral."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-07",
+    "nextBatch": "P4-08",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral"
+    ],
+    "remainingUnvisitedBatches": 10,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
