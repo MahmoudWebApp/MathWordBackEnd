@@ -117,6 +117,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Use the installed .NET 10 SDK instead of the runner default .NET 11.
+          printf '%s\n' '{"sdk":{"version":"10.0.404","rollForward":"disable"}}' > global.json
+          test "$(dotnet --version)" = 10.0.404
+          dotnet restore MathWorldAPI.csproj
           dotnet tool install --tool-path "$RUNNER_TEMP/ef" dotnet-ef --version 10.0.15
           "$RUNNER_TEMP/ef/dotnet-ef" migrations add CiOnlySolutionDiagram --project MathWorldAPI.csproj --startup-project MathWorldAPI.csproj --output-dir Migrations
           python3 - <<'PY'
