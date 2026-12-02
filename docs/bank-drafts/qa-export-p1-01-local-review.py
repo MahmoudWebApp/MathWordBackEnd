@@ -20,6 +20,7 @@ KEYS = (
 )
 ASSEMBLER = "docs/bank-drafts/qa-assemble-goal1-closeout.py"
 ASSEMBLER_BLOB = "77ff9aa9c0fc5476f3a00ee38242456640a71c00"
+CANDIDATE_EXPORTER_BLOB = "bd9c8d675f15bafa568ab590faa1d5179a22ac4d"
 BASE_BLOBS = {
     "Services/ProblemDocumentExporter.cs": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
     "Services/GeometrySceneValidator.cs": "1e507ca6df4fa46fb391454f62c49ccd5e13c734",
@@ -33,7 +34,7 @@ using System.Text.Json;
 using System.Xml.Linq;
 using MathWorldAPI.Services;
 
-if (args.Length != 2) throw new Exception("fixture and output required");
+if (args.Length is not (2 or 3)) throw new Exception("fixture and output required");
 var data = JsonSerializer.Deserialize<Fixture[]>(File.ReadAllText(args[0])) ?? throw new Exception("fixture");
 if(data.Length != 10 || data.Select(x=>x.Key).Distinct().Count()!=10 ||
    data.Any(x=>x.ExpectedOmissions.Length!=0 || x.Content.Options?.Count()!=4))
@@ -71,6 +72,22 @@ foreach(var row in data)
                     XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
                     if(xml.Root?.Name!=w+"document" || xml.Descendants(w+"bidi").Any()!=ar)
                         throw new InvalidDataException("Word structure/direction");
+                    if (args.Length == 3)
+                    {
+                        if (ar && xml.Descendants(w+"pPr").Any(pr =>
+                            pr.Element(w+"bidi") != null &&
+                            (string?)pr.Element(w+"jc")?.Attribute(w+"val") is not ("start" or "center")))
+                            throw new InvalidDataException("RTL paragraph logical alignment");
+                        if (row.Key is "v94-perimeter-square" or "v96-mean-transfer" or "v99-paired-altitudes")
+                        {
+                            if (!xml.Descendants(w+"p").Any(paragraph =>
+                                paragraph.Element(w+"pPr")?.Element(w+"shd") == null &&
+                                paragraph.Elements(w+"r").Any(run => run.Element(w+"drawing") != null) &&
+                                paragraph.Elements(w+"r").Any(run =>
+                                    !string.IsNullOrWhiteSpace((string?)run.Element(w+"t")))))
+                                throw new InvalidDataException("Inline formula not in prose paragraph");
+                        }
+                    }
                 }
                 File.WriteAllBytes(Path.Combine(args[1],name),bytes);
                 results.Add(new{key=row.Key,language,format,file=name,ok=true,size=bytes.Length});
@@ -124,6 +141,7 @@ def main():
     parser.add_argument("--audit", required=True, type=Path)
     parser.add_argument("--base", required=True, type=Path, help="Local checkout with pinned real exporter")
     parser.add_argument("--output", required=True, type=Path, help="New directory outside both repositories")
+    parser.add_argument("--candidate", action="store_true", help="Require the pinned isolated exporter layout patch and additional Word structural checks")
     parser.add_argument("--prepare-only", action="store_true", help="Validate sources and select 10 fixtures without .NET")
     args = parser.parse_args()
     audit, base, output = (p.resolve() for p in (args.audit, args.base, args.output))
@@ -132,6 +150,8 @@ def main():
             "Keep review outputs outside both repositories")
     require(not output.exists(), "Use a new output directory")
     for path, expected in BASE_BLOBS.items():
+        if args.candidate and path == "Services/ProblemDocumentExporter.cs":
+            expected = CANDIDATE_EXPORTER_BLOB
         require(blob(base / path) == expected, "Exporter dependency drift: " + path)
     selected = select(audit)
     if args.prepare_only:
@@ -178,7 +198,8 @@ def main():
         env.update(HOME=str(work), USERPROFILE=str(work), DOTNET_CLI_HOME=str(work),
                    DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1",
                    DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="true",
-                   DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1")
+                   DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1",
+                   MSBUILDDISABLENODEREUSE="1")
         if os.name == "nt":
             env["HOMEDRIVE"] = work.drive
             env["HOMEPATH"] = str(work)[len(work.drive):]
@@ -189,9 +210,11 @@ def main():
                           '</packageSources></configuration>', encoding="utf-8")
         def run(*command):
             subprocess.run([dotnet, *command], cwd=work, env=env, check=True)
-        run("restore", str(project), "--configfile", str(config))
-        run("build", str(project), "--configuration", "Release", "--no-restore")
-        run(str(work / "bin/Release/net10.0/ExportHarness.dll"), str(fixture), str(output))
+        run("restore", str(project), "--configfile", str(config), "--disable-build-servers")
+        run("build", str(project), "--configuration", "Release", "--no-restore",
+            "--disable-build-servers", "-p:UseSharedCompilation=false")
+        run(str(work / "bin/Release/net10.0/ExportHarness.dll"), str(fixture), str(output),
+            *(["candidate"] if args.candidate else []))
     report = json.loads((output / "generation-results.json").read_text(encoding="utf-8"))
     expected = {(k, lang, fmt) for k in KEYS for lang in ("ar", "en") for fmt in ("pdf", "docx")}
     results = report["results"]
