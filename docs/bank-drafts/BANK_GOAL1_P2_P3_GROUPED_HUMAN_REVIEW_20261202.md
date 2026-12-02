@@ -1329,7 +1329,9 @@ On a number line one strip covers $-3\le x<4$ and another covers $1<x\le7$. What
 
 **فكرة الحل:** عيّن نقاط الجزء المشترك أولاً. / Identify the intersection first.
 
-**القانون:** `\ell=b-a`
+**القانون:** `L=b-a`
+
+مرجع تصحيح الرمز المثبت: [P1-01](BANK_GOAL1_CLOSEOUT_P1_01_CHECKPOINT_20261201.json)، Git blob `4e71345bc008955c4ca8534389d4cf3f2e1e3c8e`.
 
 **الخطوات:**
 - الجزء المشترك هو المجال $1<x<4$. / The common part is the interval $1<x<4$.
