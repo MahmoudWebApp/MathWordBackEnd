@@ -40,14 +40,12 @@ jobs:
           test "$(git hash-object base/Services/WizardProblemContract.cs)" = 0e1ea6af5d47523ad95256a51d324cf1c7dc291a
           test "$(git hash-object base/Services/PremiumAnalyticsPdfExporter.cs)" = bb5718e976a98e9bb603d4fe384addeb0a98e2be
           test "$(git hash-object base/MathWorldAPI.csproj)" = 9a25928f3e3611007c994be95a19e42598f29747
-          scene="$GITHUB_WORKSPACE/audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json"
-          test "$(git hash-object "$scene")" = 050c6714e4cf54824f2f288a24aa9e5146539930
-          test "$(git hash-object audit/docs/bank-drafts/qa-export-v5-all-254-notation-candidate-v2-offline.cs.txt)" = a1b7abec07cc444df6dc7822cfea45b5438b6c5c
-          test "$(git hash-object audit/docs/bank-drafts/qa-rehearse-254-dotnet-v5-offline.py)" = 56f01127e59ba491e909566e7d796ba6334231a6
-          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-v5-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-export-fixtures" --prepare-only
+          python3 "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-assemble-goal1-closeout.py" "$GITHUB_WORKSPACE/audit" "$RUNNER_TEMP/closeout"
+          scene="$RUNNER_TEMP/closeout/visuals.json"
+          test "$(git hash-object "$scene")" = da7adb03afed63786099f272a1e67dc454ac1cb4
           harness="$RUNNER_TEMP/mathsuper-export-harness"
           mkdir -p "$harness"
-          cp audit/docs/bank-drafts/qa-export-v5-all-254-notation-candidate-v2-offline.cs.txt "$harness/Program.cs"
+          cp audit/docs/bank-drafts/qa-export-goal1-closeout.cs.txt "$harness/Program.cs"
           cat > "$harness/ExportHarness.csproj" <<'PROJECT'
           <Project Sdk="Microsoft.NET.Sdk">
             <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
@@ -58,7 +56,7 @@ jobs:
           dotnet build "$harness/ExportHarness.csproj" --configuration Release --no-restore
           # Execute the console harness only; never run the referenced web application.
           dotnet_bin="$(command -v dotnet)"
-          env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="${DOTNET_ROOT:-$(dirname "$dotnet_bin")}" DOTNET_CLI_TELEMETRY_OPTOUT=1 "$dotnet_bin" "$harness/bin/Release/net10.0/ExportHarness.dll" "$RUNNER_TEMP/mathsuper-export-fixtures/fixtures.json" "$scene" "$RUNNER_TEMP/mathsuper-export-output"
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="${DOTNET_ROOT:-$(dirname "$dotnet_bin")}" DOTNET_CLI_TELEMETRY_OPTOUT=1 "$dotnet_bin" "$harness/bin/Release/net10.0/ExportHarness.dll" "$RUNNER_TEMP/closeout/fixtures.json" "$scene" "$RUNNER_TEMP/mathsuper-export-output"
           test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-export-fixtures-v2-offline.cjs)" = bbac55ca926266ff02b55bc1d546be7645c3195e
           test "$(git hash-object audit/docs/bank-drafts/qa-export-existing-132-scenes-v2-offline.cs.txt)" = 0017cdf25c947e5e91d7dfaa3cad176b9b3e7e11
           node audit/docs/bank-drafts/qa-build-existing-132-export-fixtures-v2-offline.cjs audit "$RUNNER_TEMP/mathsuper-existing-export-fixtures.json"
