@@ -269,7 +269,7 @@ foreach (var locale in new[] { "ar", "en" })
     Assert(socialMail.Html.Contains(locale == "ar" ? "text-align:right" : "text-align:left"), "Explicit email content alignment.");
     Assert(socialMail.Html.Contains(brandOrigin + "/email-social/facebook.png") &&
            socialMail.Html.Contains(brandOrigin + "/email-social/youtube.png") &&
-           socialMail.Html.Contains("border:1px solid #9ca3af"),
+           socialMail.Html.Contains("border:1px solid #9ca3af;border-radius:0"),
            "Email social controls share the neutral bordered icon design.");
     foreach(var key in EmailTemplateSamples.Keys)
     {
@@ -279,6 +279,10 @@ foreach (var locale in new[] { "ar", "en" })
                preview.Html.Contains("name=\"viewport\"") &&
                preview.PlainText.Contains("https://youtube.example/mathworld"),
                "Every email preview uses the shared responsive bilingual layout.");
+        Assert(preview.Html.Contains("display:inline-block;background:#5c24ff;color:#fff;padding:14px 24px;border-radius:0;") &&
+               !preview.Html.Contains("display:inline-block;background:#5c24ff;background-image") &&
+               preview.Html.Contains("max-width:600px;background:#fff;border:1px solid #e5e7eb;border-radius:0"),
+               "Every email preview uses a solid primary CTA and square architectural frame.");
     }
 }
 Assert(!mail.Html.Contains("تابعونا على مواقع التواصل الاجتماعي"), "No social heading for empty enabled list.");
