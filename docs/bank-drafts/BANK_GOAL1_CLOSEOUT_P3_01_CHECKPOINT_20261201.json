@@ -1,0 +1,2102 @@
+{
+  "status": "P3_01_TEXT_AND_OFFLINE_DETACHMENT_CLOSED_NOT_APPROVED",
+  "baselineHead": "23616d100904e8f500929add748546e763b9ce27",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P2_03_CHECKPOINT_20261201.json",
+    "blob": "26a858e3fdaea4984e594d112e6cc621e3a22a03"
+  },
+  "batch": "P3-01",
+  "nextBatch": "P3-02",
+  "summary": {
+    "textSufficiencyGatesClosed": 10,
+    "cumulativeP1TextSufficiencyGatesClosed": 55,
+    "cumulativeP3TextSufficiencyGatesClosed": 10,
+    "cumulativeStaticQuestionDiagramGatesClosed": 24,
+    "offlineSolutionSceneDetachmentGatesClosed": 10,
+    "cumulativeOfflineSolutionSceneDetachmentGatesClosed": 10,
+    "fullyOfflineClosed": 0,
+    "strictCandidatePayloadItems": 10,
+    "cumulativeStrictCandidatePayloadItems": 89,
+    "changedBatchItems": 0,
+    "existingOverlayItemsMaterialized": 2,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v98-equal-area-rectangle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentLatex": "6",
+            "distinctCanonicalOptions": [
+              "n:3",
+              "n:4",
+              "n:6",
+              "n:8"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Rectangle dimensions, equal area and triangle base specified; 9*4=36; 2*36/12=6."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene is schematic with unknown h; explanatory only, keep existing detached designation.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-8",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "(2,1)",
+            "independentLatex": "(2,1)",
+            "distinctCanonicalOptions": [
+              "pair:(1,1)",
+              "pair:(2,0)",
+              "pair:(2,2)",
+              "pair:(2,1)"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Distances are explicitly stated; |x|=4 has -4 and 4; |x|=0 has only 0. Pair (2,1)."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene marks -4,0,4 and alt states counts; exposes answer.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v107-grade-7-equal-service-cost",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "4",
+            "independentLatex": "4",
+            "distinctCanonicalOptions": [
+              "n:2",
+              "n:8",
+              "n:16",
+              "n:4"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Both fixed and variable charges specified; 12+3n=4+5n yields n=4."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Plot marks (4,24) and alt states four pages.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "\\{7,8,9\\}",
+            "independentLatex": "\\{7,8,9\\}",
+            "distinctCanonicalOptions": [
+              "set:6,7,8,9",
+              "set:7,8,9,10",
+              "set:7,8,9",
+              "set:9"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Both inclusive constraints specified; enumerated integer counts: [7,8,9]"
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene shows exactly the admissible team counts.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v110-grade-8-stopped-coin-records",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "4",
+            "independentLatex": "4",
+            "distinctCanonicalOptions": [
+              "n:4",
+              "n:3",
+              "n:8",
+              "n:14"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Stopping condition and recording order specified; terminal records: H, TH, TTH, TTT"
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Tree enumerates terminal records.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentLatex": "6",
+            "distinctCanonicalOptions": [
+              "n:9",
+              "n:3",
+              "n:12",
+              "n:6"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Three colours, replacement by availability, order ignored; three equal-colour pairs and three mixed pairs."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene lists all six bag types.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v111-grade-8-digit-cards-leading-zero",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "5",
+            "independentLatex": "5",
+            "distinctCanonicalOptions": [
+              "n:3",
+              "n:6",
+              "n:5",
+              "n:4"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Digits, no replacement, order and two-digit requirement stated; valid numbers 20, 25, 50, 70, 75"
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene lists every valid number.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v111-grade-8-one-between-lineups",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "8",
+            "independentLatex": "8",
+            "distinctCanonicalOptions": [
+              "n:4",
+              "n:12",
+              "n:24",
+              "n:8"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Four distinct players, exactly one between specified; two position pairs × two orders × two arrangements of others = 8."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene shows all position patterns and count in alt.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v111-grade-8-rounded-rate-compatible-count",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "19",
+            "independentLatex": "19",
+            "distinctCanonicalOptions": [
+              "n:18",
+              "n:20",
+              "n:32",
+              "n:19"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "60 attempts and nearest integer percent specified; only 19 compatible; rounding endpoints 18.9 and 19.5 are not integers."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene marks interval and unique integer 19.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-rounding-band",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "11.5\\le m<12.5",
+            "independentLatex": "11.5\\le m<12.5",
+            "distinctCanonicalOptions": [
+              "[11.5,false,12.5,false]",
+              "[11.5,false,12.5,true]",
+              "[11.5,true,12.5,false]",
+              "[12,true,13,false]"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Explicit half-up rounding: lower endpoint 11.5 included, upper 12.5 excluded; all values in between round to 12."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene directly shows the correct interval and endpoints.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Unit"
+          ],
+          "before": {
+            "Ar": "",
+            "En": ""
+          },
+          "after": {
+            "Ar": "فرق",
+            "En": "teams"
+          },
+          "source": {
+            "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_UNIT_OVERLAY_V2_OFFLINE_20261201.json",
+            "blob": "03ae822826bb8e16ee2d7c1147ca1e4823d2bbac"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay, not a new edit"
+    },
+    {
+      "key": "growth-v112-grade-8-rounding-band",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Unit"
+          ],
+          "before": {
+            "Ar": "",
+            "En": ""
+          },
+          "after": {
+            "Ar": "كغ",
+            "En": "kg"
+          },
+          "source": {
+            "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_UNIT_OVERLAY_V2_OFFLINE_20261201.json",
+            "blob": "03ae822826bb8e16ee2d7c1147ca1e4823d2bbac"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay, not a new edit"
+    }
+  ],
+  "candidateRequest": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v98-equal-area-rectangle",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مستطيل ومثلث متساويا المساحة",
+            "En": "Equal-area rectangle and triangle"
+          },
+          "Question": {
+            "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+            "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل النصف.",
+                "En": "omits factor of half."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينسخ العرض.",
+                "En": "copies rectangle width."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف العرض دون مراعاة القاعدة.",
+                "En": "doubles width without accounting for base."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مساحة المستطيل.",
+              "En": "Calculate the rectangle area."
+            },
+            {
+              "Ar": "ساوِ مساحة المثلث بها.",
+              "En": "Equate the triangle area to it."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "\\frac{bh}{2}=lw",
+            "Steps": [
+              {
+                "Ar": "مساحة المستطيل $36\\,\\mathrm{cm}^2$. إذن $6h=36$ ومنه $h=6$.",
+                "En": "Rectangle area is $36\\,\\mathrm{cm}^2$. Thus $6h=36$ and $h=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{12h}{2}=9\\times4\\Longrightarrow h=6$",
+              "En": "$\\frac{12h}{2}=9\\times4\\Longrightarrow h=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "سم",
+              "En": "cm"
+            },
+            "Verification": {
+              "Ar": "$\\frac{12\\times6}{2}=36$.",
+              "En": "$\\frac{12\\times6}{2}=36$."
+            },
+            "CommonError": {
+              "Ar": "يهمل النصف.",
+              "En": "omits factor of half."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-8",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "كم نقطة تحقق المسافة؟",
+            "En": "How many points satisfy a distance?"
+          },
+          "Question": {
+            "Ar": "على مستقيم الأعداد، نرمز بعدد النقاط التي تبعد عن الصفر مسافة $4$ وحدات بالرمز $m$، وبعدد النقاط التي تبعد عنه مسافة صفر بالرمز $n$. ما الزوج $(m,n)$؟",
+            "En": "On a number line, let $m$ be the number of points exactly $4$ units from zero and $n$ the number of points exactly zero units from zero. What is $(m,n)$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(1,1)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل إحدى النقطتين المتقابلتين على بعد أربع وحدات.",
+                "En": "Omits one of the two opposite points four units away."
+              }
+            },
+            {
+              "LatexCode": "(2,0)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد الصفر رغم أن بعده عن نفسه يساوي صفراً.",
+                "En": "Excludes zero although its distance from itself is zero."
+              }
+            },
+            {
+              "LatexCode": "(2,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد الصفر مرتين مع أن موجبه وسالبه نقطة واحدة.",
+                "En": "Counts zero twice although positive and negative zero are the same point."
+              }
+            },
+            {
+              "LatexCode": "(2,1)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابحث عن النقاط على جانبي الصفر.",
+              "En": "Look on both sides of zero."
+            },
+            {
+              "Ar": "هل يوجد موضعان مختلفان عند مسافة صفر؟",
+              "En": "Are there two distinct positions at distance zero?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "$|x|=4$ له حلان متقابلان، و$|x|=0$ له حل واحد",
+              "En": "Nonzero distance has two opposite positions; zero distance has one."
+            },
+            "FormulaLatex": "|x|=4\\Rightarrow x=\\pm4",
+            "Steps": [
+              {
+                "Ar": "النقطتان $-4$ و$4$ تبعدان أربع وحدات، لذلك $m=2$. النقطة الوحيدة التي تبعد صفرًا هي الصفر نفسه، فيكون $n=1$. إذن الزوج $(2,1)$.",
+                "En": "Points $-4$ and $4$ are four units away, so $m=2$. Only zero itself is zero units away, so $n=1$. The pair is $(2,1)$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m=2,\\quad n=1,\\quad (m,n)=(2,1)$",
+              "En": "$m=2,\\quad n=1,\\quad (m,n)=(2,1)$"
+            },
+            "Result": {
+              "Ar": "$(2,1)$",
+              "En": "$(2,1)$"
+            },
+            "Unit": {
+              "Ar": "نقاط",
+              "En": "points"
+            },
+            "Verification": {
+              "Ar": "النقطتان -4 و4 تحققان المسافة الأولى؛ والصفر وحده يحقق الثانية.",
+              "En": "The points -4 and 4 meet the first distance; only zero meets the second."
+            },
+            "CommonError": {
+              "Ar": "يهمل إحدى النقطتين المتقابلتين على بعد أربع وحدات.",
+              "En": "Omits one of the two opposite points four units away."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v107-grade-7-equal-service-cost",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقارنة تكلفتي خدمتين",
+            "En": "Comparing two service costs"
+          },
+          "Question": {
+            "Ar": "تتقاضى خدمة طباعة رسماً ثابتاً قدره $12$ وحدة نقدية، إضافة إلى $3$ وحدات نقدية لكل صفحة. وتتقاضى خدمة أخرى رسماً ثابتاً قدره $4$ وحدات نقدية، إضافة إلى $5$ وحدات نقدية لكل صفحة. عند طباعة كم صفحة تتساوى التكلفتان؟",
+            "En": "One printing service charges a fixed fee of $12$ units plus $3$ per page. Another charges $4$ units plus $5$ per page. At how many pages do the costs match?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يخلط فرق السعر لكل صفحة بعدد الصفحات.",
+                "En": "Confuses the difference in per-page prices with the number of pages."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب فرق الرسوم الثابتة دون قسمته على فرق سعر الصفحة.",
+                "En": "Finds only the difference in fixed fees."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع الرسوم الثابتة بدلاً من طرحهما.",
+                "En": "Adds the fixed fees instead of subtracting them."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب تكلفة كل خدمة بدلالة عدد الصفحات.",
+              "En": "Write each cost in terms of page count."
+            },
+            {
+              "Ar": "ساوِ التكلفتين واجمع الحدود المتشابهة.",
+              "En": "Set the costs equal and collect like terms."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ساوِ التكلفتين واجمع الحدود المتشابهة.",
+              "En": "Set the costs equal and collect like terms."
+            },
+            "FormulaLatex": "12+3x=4+5x",
+            "Steps": [
+              {
+                "Ar": "نطرح $3x$ و$4$ من الطرفين فنحصل على $8=2x$.",
+                "En": "Subtract $3x$ and $4$ from both sides to get $8=2x$."
+              },
+              {
+                "Ar": "نقسم على $2$ فيكون $x=4$.",
+                "En": "Divide by $2$ to obtain $x=4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=4$",
+              "En": "$x=4$"
+            },
+            "Result": {
+              "Ar": "$x=4$",
+              "En": "$x=4$"
+            },
+            "Unit": {
+              "Ar": "صفحات",
+              "En": "pages"
+            },
+            "Verification": {
+              "Ar": "$12+3(4)=4+5(4)=24$",
+              "En": "$12+3(4)=4+5(4)=24$"
+            },
+            "CommonError": {
+              "Ar": "مقارنة الرسوم الثابتة فقط دون السعر المتغير.",
+              "En": "Comparing only fixed fees and ignoring variable charges."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-simultaneous-minimum-reserve",
+        "PrimarySkillKey": "inequality-contexts",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 325,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "شرطان على عدد واحد",
+            "En": "Two constraints on one count"
+          },
+          "Question": {
+            "Ar": "لدى نادٍ $24$ بطاقة. يريد توزيع بطاقتين على كل فريق مشارك، على أن يشارك $7$ فرق على الأقل وأن تبقى $6$ بطاقات احتياطية على الأقل. أي مجموعة تمثل جميع الأعداد الممكنة للفرق المشاركة؟",
+            "En": "A club has $24$ cards and gives two to each team. At least $7$ teams must participate and at least $6$ cards must remain. Which set gives all possible team counts?"
+          },
+          "Options": [
+            {
+              "LatexCode": "\\{6,7,8,9\\}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضم ستة فرق رغم الحد الأدنى المطلوب.",
+                "En": "Includes six teams despite the minimum participation rule."
+              }
+            },
+            {
+              "LatexCode": "\\{7,8,9,10\\}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عشرة فرق تترك أربع بطاقات فقط.",
+                "En": "Ten teams leave only four cards."
+              }
+            },
+            {
+              "LatexCode": "\\{7,8,9\\}",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "\\{9\\}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يذكر العدد الأقصى وحده لا جميع الأعداد الممكنة.",
+                "En": "Gives only the maximum, not all possible counts."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب شرط عدد الفرق وشرط البطاقات المتبقية بصورة منفصلة.",
+              "En": "Write the participation and reserve constraints separately."
+            },
+            {
+              "Ar": "ابحث عن الأعداد الصحيحة التي تحقق الشرطين معاً.",
+              "En": "Find the integers satisfying both conditions."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب شرط عدد الفرق وشرط البطاقات المتبقية بصورة منفصلة.",
+              "En": "Write the participation and reserve constraints separately."
+            },
+            "FormulaLatex": "n\\ge7,\\quad24-2n\\ge6",
+            "Steps": [
+              {
+                "Ar": "شرط الاحتياط يعطي $2n\\le18$، أي $n\\le9$.",
+                "En": "The reserve condition gives $2n\\le18$, or $n\\le9$."
+              },
+              {
+                "Ar": "مع شرط المشاركة نحصل على $7\\le n\\le9$، والعدد صحيح.",
+                "En": "Together with participation, $7\\le n\\le9$, with $n$ an integer."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$7\\le n\\le9$",
+              "En": "$7\\le n\\le9$"
+            },
+            "Result": {
+              "Ar": "$\\{7,8,9\\}$",
+              "En": "$\\{7,8,9\\}$"
+            },
+            "Unit": {
+              "Ar": "فرق",
+              "En": "teams"
+            },
+            "Verification": {
+              "Ar": "الأعداد $7,8,9$ تترك $10,8,6$ بطاقات على الترتيب.",
+              "En": "Counts $7,8,9$ leave $10,8,6$ cards, respectively."
+            },
+            "CommonError": {
+              "Ar": "حل شرط واحد وإهمال الآخر.",
+              "En": "Solving one constraint and ignoring the other."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v110-grade-8-stopped-coin-records",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متى ينتهي سجل الرميات؟",
+            "En": "When does a toss record end?"
+          },
+          "Question": {
+            "Ar": "نرمي قطعة نقد حتى تظهر الصورة لأول مرة أو نُتم ثلاث رميات، أيهما يحدث أولاً. كم سجلاً مختلفاً للنتائج يمكن تدوينه عند التوقف، إذا سجلنا نتائج الرميات بالترتيب؟",
+            "En": "Toss a coin until the first heads or the third toss, whichever comes first. How many different ordered records of outcomes are possible when tossing stops?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+                "En": "Omits the record containing no heads."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+                "En": "Assumes all experiments last three tosses."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+                "En": "Counts all strings up to length three, including forbidden continuations."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+              "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+            },
+            {
+              "Ar": "افصل السجلات حسب طولها.",
+              "En": "Group the records by length."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+              "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+            },
+            "FormulaLatex": "N=N_1+N_2+N_3",
+            "Steps": [
+              {
+                "Ar": "لنرمز للوجه الأول بـ $H$ وللآخر بـ $T$. السجل الوحيد بطول واحد هو $H$، وبطول اثنين هو $TH$.",
+                "En": "Write $H$ for heads and $T$ for tails. The only length-one record is $H$ and the only length-two record is $TH$."
+              },
+              {
+                "Ar": "بعد $TT$ تجوز النهايتان $TTH$ و$TTT$.",
+                "En": "After $TT$, both $TTH$ and $TTT$ are terminal records."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$N=1+1+2$",
+              "En": "$N=1+1+2$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "سجلات",
+              "En": "records"
+            },
+            "Verification": {
+              "Ar": "تغطي السجلات الأربع جميع فروع الشجرة عند توقفها.",
+              "En": "The four records exhaust the terminal branches of the tree."
+            },
+            "CommonError": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "لونان في كيس هدية",
+            "En": "Colours in a gift bag"
+          },
+          "Question": {
+            "Ar": "نضع خرزتين في كيس من مخزون فيه خرز أحمر وأزرق وأخضر، وفيه خرزتان على الأقل من كل لون. نميّز الأكياس بحسب لوني الخرزتين دون اعتبار لترتيبهما، ويجوز أن تكونا من اللون نفسه. كم نوعاً مختلفاً من الأكياس يمكن صنعه؟",
+            "En": "Place two beads in a bag from a supply with at least two each of red, blue and green. Bags are distinguished only by their pair of colours, and colours may repeat. How many bag types are possible?"
+          },
+          "Options": [
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+                "En": "Counts both orders of each mixed pair."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد إحدى المجموعتين فقط.",
+                "En": "Counts just one class of pairs."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+                "En": "Adds matching pairs to the nine ordered pairs that already include them."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+              "En": "Separate matching pairs from mixed pairs."
+            },
+            {
+              "Ar": "تبديل ترتيب الخرزتين لا يغيّر الكيس.",
+              "En": "Switching the order of the beads leaves the bag unchanged."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+              "En": "Separate matching pairs from mixed pairs."
+            },
+            "FormulaLatex": "N=N_{same}+N_{mixed}",
+            "Steps": [
+              {
+                "Ar": "توجد ثلاثة أزواج متطابقة، زوج لكل لون.",
+                "En": "There are three matching pairs, one per colour."
+              },
+              {
+                "Ar": "الأزواج المختلطة هي أحمر وأزرق، وأحمر وأخضر، وأزرق وأخضر.",
+                "En": "The mixed pairs are red and blue, red and green, and blue and green."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$N=3+3$",
+              "En": "$N=3+3$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "أنواع",
+              "En": "types"
+            },
+            "Verification": {
+              "Ar": "من الأزواج التسعة المرتبة نحذف نسخة مكررة لكل زوج مختلط، فنحصل على $9-3=6$.",
+              "En": "From nine ordered pairs remove one duplicate per mixed pair, giving $9-3=6$."
+            },
+            "CommonError": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v111-grade-8-digit-cards-leading-zero",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "الصفر في خانة العشرات",
+            "En": "Zero in the tens place"
+          },
+          "Question": {
+            "Ar": "تحمل أربع بطاقات الأرقام $0,2,5,7$. نسحب بطاقتين تباعاً دون إرجاع، ونضع الرقم الأول في منزلة العشرات والثاني في منزلة الآحاد. كم عدداً من منزلتين يقبل القسمة على $5$ يمكن تكوينه؟",
+            "En": "Four cards show $0,2,5,7$. Draw two in order without replacement, using the first digit for tens. How many two-digit multiples of $5$ can be formed?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي النهايات بالصفر فقط.",
+                "En": "Counts only numbers ending in zero."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل الترتيب $05$ وهو ليس عدداً من خانتين.",
+                "En": "Includes $05$, which is not a two-digit number."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد العدد $50$ رغم أن الصفر مسموح في الآحاد.",
+                "En": "Excludes $50$ although zero is allowed in the units place."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الأرقام الممكنة في خانة الآحاد.",
+              "En": "Identify the possible units digits."
+            },
+            {
+              "Ar": "عالج كل نهاية وحدها واستبعد الصفر من خانة العشرات.",
+              "En": "Treat each ending separately and exclude zero from the tens place."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الأرقام الممكنة في خانة الآحاد.",
+              "En": "Identify the possible units digits."
+            },
+            "FormulaLatex": "N=N_0+N_5",
+            "Steps": [
+              {
+                "Ar": "عندما تكون الآحاد صفراً يمكن أن تكون العشرات $2$ أو $5$ أو $7$.",
+                "En": "When the units digit is zero, the tens digit can be $2$, $5$ or $7$."
+              },
+              {
+                "Ar": "عندما تكون الآحاد $5$ يمكن أن تكون العشرات $2$ أو $7$ فقط.",
+                "En": "When the units digit is $5$, the tens digit can only be $2$ or $7$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3+2=5$",
+              "En": "$3+2=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "أعداد",
+              "En": "numbers"
+            },
+            "Verification": {
+              "Ar": "الأعداد هي $20,25,50,70,75$.",
+              "En": "The numbers are $20,25,50,70,75$."
+            },
+            "CommonError": {
+              "Ar": "يحصي النهايات بالصفر فقط.",
+              "En": "Counts only numbers ending in zero."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v111-grade-8-one-between-lineups",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "لاعب واحد بين نور وآدم",
+            "En": "One player in between"
+          },
+          "Question": {
+            "Ar": "يصطف أربعة لاعبين مختلفين، منهم نور وآدم. كم ترتيباً يضع لاعباً واحداً بالضبط بين نور وآدم؟",
+            "En": "Four distinct players, including Noor and Adam, form a line. In how many lineups is there exactly one player between Noor and Adam?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يغفل تبديل اللاعبين الآخرين.",
+                "En": "Omits the swaps of the other two players."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+                "En": "Counts lineups with Noor and Adam adjacent."
+              }
+            },
+            {
+              "LatexCode": "24",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي جميع الترتيبات دون قيد.",
+                "En": "Counts all unrestricted lineups."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "رقّم الأماكن من $1$ إلى $4$ واختر مكانَي نور وآدم أولاً.",
+              "En": "Number the positions $1$ to $4$ and first choose the positions for Noor and Adam."
+            },
+            {
+              "Ar": "بعد اختيار المكانين، بدّل نور وآدم ثم بدّل اللاعبين الآخرين.",
+              "En": "For each position pair, account for both orders of Noor and Adam and both orders of the other players."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "رقّم الأماكن من $1$ إلى $4$ واختر مكانَي نور وآدم أولاً.",
+              "En": "Number the positions $1$ to $4$ and first choose the positions for Noor and Adam."
+            },
+            "FormulaLatex": "N=p\\times a\\times b",
+            "Steps": [
+              {
+                "Ar": "زوجا المواقع الممكنان هما $(1,3)$ و$(2,4)$. في كل زوج طريقتان لوضع نور وآدم.",
+                "En": "The position pairs are $(1,3)$ and $(2,4)$. Each pair allows two orders for Noor and Adam."
+              },
+              {
+                "Ar": "لكل اختيار سابق طريقتان لتوزيع اللاعبين الباقيين على المكانين الشاغرين.",
+                "En": "For every such choice there are two ways to place the remaining players."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2\\times2\\times2=8$",
+              "En": "$2\\times2\\times2=8$"
+            },
+            "Result": {
+              "Ar": "$8$",
+              "En": "$8$"
+            },
+            "Unit": {
+              "Ar": "ترتيبات",
+              "En": "lineups"
+            },
+            "Verification": {
+              "Ar": "لكل مكان ممكن لنور مكان واحد لآدم، ثم طريقتان لملء الباقي، أي $4\\times2=8$.",
+              "En": "For each position of Noor there is one for Adam and two orders for the others, giving $4\\times2=8$."
+            },
+            "CommonError": {
+              "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+              "En": "Counts lineups with Noor and Adam adjacent."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v111-grade-8-rounded-rate-compatible-count",
+        "PrimarySkillKey": "frequency",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 335,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "قراءة نسبة مقرّبة",
+            "En": "Reading a rounded rate"
+          },
+          "Question": {
+            "Ar": "في $60$ محاولة، ظهرت نسبة الإصابات $32\\%$ بعد تقريبها إلى أقرب نسبة مئوية صحيحة. كم إصابة سُجّلت؟",
+            "En": "In $60$ attempts, the hit percentage rounded to the nearest whole percent was displayed as $32\\%$. How many hits were recorded?"
+          },
+          "Options": [
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تمثل $18$ إصابة نسبة $30\\%$.",
+                "En": "Eighteen hits give $30\\%$."
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تمثل $20$ إصابة نسبة تقارب $33.33\\%$.",
+                "En": "Twenty hits give about $33.33\\%$."
+              }
+            },
+            {
+              "LatexCode": "32",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+                "En": "Confuses the percentage with the number of hits."
+              }
+            },
+            {
+              "LatexCode": "19",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد مجال النسب التي يمكن تقريبها إلى النسبة المعروضة.",
+              "En": "Find the interval of percentages that round to the displayed value."
+            },
+            {
+              "Ar": "حوّل حدود المجال إلى أعداد إصابات وابحث عن عدد صحيح.",
+              "En": "Convert the endpoints to hit counts and look for an integer."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد مجال النسب التي يمكن تقريبها إلى النسبة المعروضة.",
+              "En": "Find the interval of percentages that round to the displayed value."
+            },
+            "FormulaLatex": "31.5\\le100h/60<32.5",
+            "Steps": [
+              {
+                "Ar": "بضرب حدود المتباينة في $0.6$ نحصل على $18.9\\le h<19.5$.",
+                "En": "Multiplying the interval bounds by $0.6$ gives $18.9\\le h<19.5$."
+              },
+              {
+                "Ar": "العدد الصحيح الوحيد في المجال هو $19$.",
+                "En": "The only integer in that interval is $19$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$100\\times19/60\\approx31.67$",
+              "En": "$100\\times19/60\\approx31.67$"
+            },
+            "Result": {
+              "Ar": "$19$",
+              "En": "$19$"
+            },
+            "Unit": {
+              "Ar": "إصابة",
+              "En": "hits"
+            },
+            "Verification": {
+              "Ar": "تقريب $31.67\\%$ إلى أقرب عدد صحيح يعطي $32\\%$.",
+              "En": "Rounding $31.67\\%$ to the nearest whole percent gives $32\\%$."
+            },
+            "CommonError": {
+              "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+              "En": "Confuses the percentage with the number of hits."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v112-grade-8-rounding-band",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مجال قراءة الميزان",
+            "En": "Scale reading interval"
+          },
+          "Question": {
+            "Ar": "يعرض ميزان الكتلة مقربةً إلى أقرب كيلوغرام، ويقرّب القيم الواقعة في المنتصف إلى العدد الصحيح الأكبر. أي مجال للكتلة الفعلية $m$ بالكيلوغرام يعطي قراءة $12$ كغ؟",
+            "En": "A scale displays mass to the nearest kilogram, rounding halves up. Which interval of actual masses $m$ in kilograms produces a reading of $12$ kg?"
+          },
+          "Options": [
+            {
+              "LatexCode": "11.5<m<12.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد نقطة المنتصف الدنيا.",
+                "En": "Excludes the lower midpoint."
+              }
+            },
+            {
+              "LatexCode": "11.5<m\\le12.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إدراج نقطتي المنتصف.",
+                "En": "Reverses which midpoint is included."
+              }
+            },
+            {
+              "LatexCode": "11.5\\le m<12.5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12\\le m<13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+                "En": "Truncates instead of rounding."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+              "En": "Locate the midpoints between adjacent readings."
+            },
+            {
+              "Ar": "اختبر كيف يقرّب الميزان كل نقطة منتصف.",
+              "En": "Apply the tie rule at each midpoint."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+              "En": "Locate the midpoints between adjacent readings."
+            },
+            "FormulaLatex": "12-0.5\\le m<12+0.5",
+            "Steps": [
+              {
+                "Ar": "تُقرّب الكتلة $11.5$ إلى $12$، فهي مشمولة.",
+                "En": "A mass of $11.5$ rounds to $12$, so it is included."
+              },
+              {
+                "Ar": "تُقرّب الكتلة $12.5$ إلى $13$، فهي مستبعدة.",
+                "En": "A mass of $12.5$ rounds to $13$, so it is excluded."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$[11.5,12.5)$",
+              "En": "$[11.5,12.5)$"
+            },
+            "Result": {
+              "Ar": "$11.5\\le m<12.5$",
+              "En": "$11.5\\le m<12.5$"
+            },
+            "Unit": {
+              "Ar": "كغ",
+              "En": "kg"
+            },
+            "Verification": {
+              "Ar": "مثلاً يعطي كل من $11.5$ و$12.49$ القراءة $12$.",
+              "En": "For example, both $11.5$ and $12.49$ display as $12$."
+            },
+            "CommonError": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "solutionHolds": [
+    {
+      "draftKey": "v98-equal-area-rectangle",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene is schematic with unknown h; explanatory only, keep existing detached designation.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "v105-8",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene marks -4,0,4 and alt states counts; exposes answer.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v107-grade-7-equal-service-cost",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Plot marks (4,24) and alt states four pages.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene shows exactly the admissible team counts.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v110-grade-8-stopped-coin-records",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Tree enumerates terminal records.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene lists all six bag types.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v111-grade-8-digit-cards-leading-zero",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene lists every valid number.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v111-grade-8-one-between-lineups",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene shows all position patterns and count in alt.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v111-grade-8-rounded-rate-compatible-count",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene marks interval and unique integer 19.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v112-grade-8-rounding-band",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene directly shows the correct interval and endpoints.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P3-01",
+    "nextBatch": "P3-02",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band"
+    ],
+    "remainingUnvisitedBatches": 18,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "answerConsistency": 10,
+    "distinctOptionValues": 40,
+    "solutionSceneReferencesOnly": 10,
+    "solutionScenesAttached": 0,
+    "actualNewRendererRuns": 0,
+    "actualNewHttpVisibilityTests": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
