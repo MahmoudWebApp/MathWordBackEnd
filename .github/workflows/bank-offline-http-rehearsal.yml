@@ -119,7 +119,7 @@ jobs:
           python3 tests/integration_account_password.py
           python3 tests/integration_password_recovery.py
           python3 tests/integration_supervisors.py
-          test "$(git hash-object "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py")" = 862cd0ce4e1fdbc54a37e9e56dd41c70d7ab64cb
+          test "$(git hash-object "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py")" = 872a3517cb7d8e1b081af734fb2c4f3243f2e7a0
           python3 "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-assemble-goal1-closeout.py" "$GITHUB_WORKSPACE/audit" "$RUNNER_TEMP/closeout"
           cp "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-http-bank-v4-strict-offline.py" tests/qa-http-bank-v4-strict-offline.py
           python3 -m py_compile tests/qa-http-bank-v4-strict-offline.py

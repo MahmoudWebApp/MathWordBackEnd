@@ -125,3 +125,136 @@ print("=== V4 HTTP STRICT REPORT ===",flush=True)
 print(json.dumps({"previewRows":254,"strictDraftsCreated":98,"unapprovedBlocked":156,
     "exactReplays":98,"unchangedContentRows":98,"published":0,
     "productionTaxonomyVerified":False,"optionalPolicyIntegrated":False}),flush=True)
+
+
+# P1-01 student API acceptance: reuse the ten already imported strict drafts.
+# This is a disposable CI publication only, NOT an educational approval or live release.
+# No document artifacts, no output of content, no real learner data.
+import io
+import time
+import urllib.request
+import urllib.error
+import zipfile
+import xml.etree.ElementTree as ET
+
+P1_KEYS = ["v94-perimeter-square","v94-score-reconstruction","v96-mean-transfer","v99-paired-altitudes","v101-noon-turn","v101-bent-cord","v101-bookends","v102-decimal-slip","v102-count-by-mass","v102-capacity-bound"]
+assert os.getenv("GITHUB_ACTIONS")=="true"
+assert BASE==os.getenv("MATHWORLD_TEST_BASE_URL")=="http://127.0.0.1:5061"
+assert sql("SELECT current_database()")=="mathworld_ci"
+assert len(P1_KEYS)==len(set(P1_KEYS))==10
+p1={r["ContentKey"]:r["Content"] for r in ready if r["ContentKey"] in {PREFIX+k for k in P1_KEYS}}
+assert len(p1)==10
+def request_ci(method, path, status, token, body=None, lang="ar", binary=False):
+    headers={"Authorization":"Bearer "+token,"X-Language":lang,"Accept-Language":lang}
+    data=None
+    if body is not None:
+        headers["Content-Type"]="application/json"
+        data=json.dumps(body).encode()
+    for attempt in range(35):
+        request=urllib.request.Request(BASE+path,method=method,headers=headers,data=data)
+        try:
+            with urllib.request.urlopen(request,timeout=60) as response:
+                actual,raw,ctype=response.status,response.read(),response.headers.get_content_type()
+        except urllib.error.HTTPError as error:
+            actual,raw,ctype=error.code,error.read(),error.headers.get_content_type()
+        if actual==429 and attempt<34:
+            time.sleep(2)
+            continue
+        assert actual==status,(method,path,status,actual)
+        if binary:
+            return raw,ctype
+        payload=json.loads(raw) if raw else {}
+        return payload.get("Data",payload)
+    raise AssertionError("bounded CI rate-limit retry exhausted")
+
+for attempt in range(35):
+    code,registration=api("POST","/api/auth/register",{
+        "FullName":"P1 isolated learner","Email":"p1-student-ci@mathworld.test",
+        "Password":"CI_P1_STUDENT_PASSWORD_12345","StageId":mapping["stage"]})
+    if code!=429:
+        break
+    time.sleep(2)
+assert code==201
+student=token_of(registration["Data"])
+uid=int(registration["Data"]["Id"])
+sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
+root="/api/editorial/problems"
+passed=[]
+pdf_count=word_count=0
+for key in P1_KEYS:
+    full=PREFIX+key
+    content=p1[full]
+    did=int(saved[full]["id"])
+    path=f"{root}/{did}"
+    pending=request_ci("POST",path+"/submit",200,admin,{"Revision":0})
+    assert pending["Status"]=="PendingReview"
+    approved=request_ci("POST",path+"/review",200,admin,{"Revision":pending["Revision"],"Confirm":True,
+        "Note":"CI-only technical exercise; not a human math approval"})
+    assert approved["Status"]=="Approved"
+    published=request_ci("POST",path+"/publish",200,admin,{"Revision":approved["Revision"],"Confirm":True})
+    assert published["Status"]=="Published"
+    pid=int(published["PublishedProblemId"])
+    problem=f"/api/problems/{pid}"
+    def hidden(d):
+        assert all(d.get(k) is None for k in ("CorrectOptionId","DetailedSolution","SolutionStructure","YoutubeSolutionUrl")),key
+        assert all(o.get("IsCorrect") is None for o in d.get("Options",[])),key
+    for lang in ("ar","en"):
+        label="Ar" if lang=="ar" else "En"
+        detail=request_ci("GET",problem,200,student,lang=lang)
+        hidden(detail)
+        assert detail["QuestionText"]==content["Question"][label],key
+        assert detail["Title"]==content["Title"][label],key
+        assert [o["LatexCode"] for o in detail["Options"]]==[o["LatexCode"] for o in content["Options"]],key
+        h=request_ci("GET",problem+"/hints",200,student,lang=lang)
+        assert h["RevealedCount"]==0 and h["Hints"]==[],key
+        request_ci("GET",problem+"/export-content?language="+lang,403,student,lang=lang)
+    request_ci("POST",problem+"/hints",409,student,{"Level":2})
+    for level in (1,2):
+        request_ci("POST",problem+"/hints",200,student,{"Level":level})
+        for lang in ("ar","en"):
+            label="Ar" if lang=="ar" else "En"
+            h=request_ci("GET",problem+"/hints",200,student,lang=lang)
+            assert h["RevealedCount"]==level,key
+            assert [x["Text"] for x in h["Hints"]]==[x[label] for x in content["Hints"][:level]],key
+    opts=detail["Options"]
+    correct=next(o["Id"] for i,o in enumerate(opts) if content["Options"][i]["IsCorrect"])
+    wrong=next(o["Id"] for i,o in enumerate(opts) if not content["Options"][i]["IsCorrect"])
+    def answer(oid):
+        return {"ProblemId":pid,"SelectedOptionId":oid,"TimeSpentSeconds":5}
+    bad=request_ci("POST","/api/problems/submit",200,student,answer(wrong))
+    assert not bad["IsCorrect"] and bad["UsedHint"] and bad["CanRetry"],key
+    hidden(bad)
+    request_ci("GET",problem+"/export-content?language=ar",403,student)
+    good=request_ci("POST","/api/problems/submit",200,student,answer(correct))
+    assert good["IsCorrect"] and good["CorrectOptionId"]==correct and good["UsedHint"],key
+    for lang in ("ar","en"):
+        label="Ar" if lang=="ar" else "En"
+        after=request_ci("GET",problem,200,student,lang=lang)
+        assert after["CorrectOptionId"]==correct and after["SolutionStructure"]["FormulaLatex"]==content["Solution"]["FormulaLatex"],key
+        assert after["SolutionStructure"]["Result"]==content["Solution"]["Result"][label],key
+        assert after["DetailedSolution"],key
+        exp=request_ci("GET",problem+"/export-content?language="+lang,200,student,lang=lang)
+        assert exp["Language"]==lang and exp["Title"]==content["Title"][label] and exp["Question"]==content["Question"][label],key
+        assert exp["Solution"]==after["DetailedSolution"],key
+        assert [o["LatexCode"] for o in exp["Options"]]==[o["LatexCode"] for o in content["Options"]],key
+        assert [o["IsCorrect"] for o in exp["Options"]]==[o["IsCorrect"] for o in content["Options"]],key
+        for fmt in ("pdf","docx"):
+            raw,ctype=request_ci("GET",problem+"/export?language="+lang+"&format="+fmt,200,student,lang=lang,binary=True)
+            assert len(raw)>1000,key
+            if fmt=="pdf":
+                assert ctype=="application/pdf" and raw.startswith(b"%PDF-"),key
+                pdf_count+=1
+            else:
+                assert ctype=="application/vnd.openxmlformats-officedocument.wordprocessingml.document",key
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    xml=ET.fromstring(z.read("word/document.xml"))
+                    ns="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+                    assert xml.tag==ns+"document" and bool(list(xml.iter(ns+"bidi")))==(lang=="ar"),key
+                word_count+=1
+    passed.append(key)
+assert len(passed)==10 and pdf_count==20 and word_count==20
+assert int(sql('SELECT count(*) FROM "Problems"'))==int(before_live)+10
+print("=== P1-01 DISPOSABLE STUDENT HTTP ACCEPTANCE ===",flush=True)
+print(json.dumps({"keys":passed,"studentApiAccepted":10,"pdf":pdf_count,"docx":word_count,
+    "ciOnlyPublished":10,"humanApproval":0,"visualInspectionCompleted":False,
+    "fullWebFlutterAccepted":False,"productionPublished":0,"productionTaxonomyVerified":False}),flush=True)
