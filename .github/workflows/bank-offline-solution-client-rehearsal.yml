@@ -1,0 +1,116 @@
+name: Bank solution diagram client compatibility
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/bank-offline-solution-client-rehearsal.yml'
+      - 'docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_CLIENT_CANDIDATE_20261202.json'
+permissions:
+  contents: read
+jobs:
+  isolated-client:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: web
+            repository: MahmoudWebApp/MathWorldFrontend
+            ref: d015a79f80d1d9248a3901995b15ce3c87cbfac0
+          - kind: flutter
+            repository: MahmoudWebApp/mathworld-mobile
+            ref: 635b4081f7e0e34851812a5367e6f11f4d36e97e
+    defaults:
+      run:
+        shell: bash
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.ref }}
+          path: client
+          persist-credentials: false
+      - name: Materialize exact client candidate
+        env:
+          CLIENT_REPOSITORY: ${{ matrix.repository }}
+          CLIENT_COMMIT: ${{ matrix.ref }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CLIENT_COMMIT"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          candidate=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"audit/docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_CLIENT_CANDIDATE_20261202.json"
+          def blob(p):
+              return subprocess.check_output(["git","hash-object",str(p)],text=True).strip()
+          assert blob(candidate)=="f76e62d59f7d7cddf25abfc63a6c8474dc506a35"
+          data=json.loads(candidate.read_text(encoding="utf-8"))
+          assert data["realSceneAttachments"]==data["productionReads"]==data["productionWrites"]==0
+          repository=os.environ["CLIENT_REPOSITORY"]
+          changes=[c for c in data["changes"] if c["repository"]==repository]
+          allowed={
+              "MahmoudWebApp/MathWorldFrontend":{"src/store/api/problemsApi.ts","src/app/[locale]/problems/[id]/ProblemDetailClient.tsx"},
+              "MahmoudWebApp/mathworld-mobile":{"lib/services/geometry_api_service.dart","lib/screens/problems/problem_details_screen.dart"},
+          }
+          assert len(changes)==2 and {c["path"] for c in changes}==allowed[repository]
+          for c in changes:
+              dest=root/c["path"]
+              assert blob(dest)==c["sourceBlob"],c["path"]
+              src=dest.read_bytes().decode("utf-8")
+              for r in c["replacements"]:
+                  assert src.count(r["before"])==1,c["path"]
+                  src=src.replace(r["before"],r["after"],1)
+              dest.write_bytes(src.encode("utf-8"))
+          print("PASS: exact source-locked client replacements; no external app startup")
+          PY
+          git diff --check
+      - uses: pnpm/action-setup@v4
+        if: matrix.kind == 'web'
+        with:
+          version: 10
+          run_install: false
+          package_json_file: client/package.json
+      - uses: actions/setup-node@v4
+        if: matrix.kind == 'web'
+        with:
+          node-version: '22'
+      - name: Web locked dependencies and full TypeScript check
+        if: matrix.kind == 'web'
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:9/api
+        run: |
+          set -euo pipefail
+          test "$(git hash-object package.json)" = 1f145686fcf7432c40037f0ca622aa89a63e98fc
+          test "$(git hash-object pnpm-lock.yaml)" = 6866487822712f2582683fd7ccdf7acbdb3931ea
+          printf 'NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:9/api\n' > .env.local
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm typecheck
+          echo 'PASS: full source TypeScript compatibility for solution diagram integration'
+      - uses: subosito/flutter-action@v2
+        if: matrix.kind == 'flutter'
+        with:
+          channel: stable
+      - name: Flutter locked dependencies and full source analyzer
+        if: matrix.kind == 'flutter'
+        run: |
+          set -euo pipefail
+          test "$(git hash-object pubspec.yaml)" = e2b30139002c8ee37ee8114354a6a7c0087a6d76
+          test "$(git hash-object pubspec.lock)" = a60f5fcf0db49f282e09a1e0dcbcd3fafdd68fba
+          printf 'API_BASE_URL=http://127.0.0.1:9/api\n' > .env
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          echo 'PASS: Flutter source analyzer compatibility (warnings/infos not fatal)'
+# Static compatibility only; no runtime student UI acceptance, production API, app startup,
+# signing, APK, deploy, real bank scenes, database access or release authorization.
+# Previous composed backend exporter evidence: run 46910931418 / job 143565826129,
+# commit 29eff76bab32773dae237da02befdcf44b075190, verified success with 16 console
+# documents and 4 HTTP documents; PDF header/OOXML structure, not visual acceptance.
