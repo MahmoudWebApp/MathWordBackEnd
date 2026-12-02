@@ -271,11 +271,12 @@ public static class PremiumAnalyticsPdfExporter
                 if(report.Categories.Count>0)
                 {
                     var top=report.Categories.OrderByDescending(c=>c.Solved).ThenBy(c=>c.CategoryId).Take(9).ToArray();
-                    var max=Math.Max(1,top.Max(c=>c.Solved));
                     col.Item().Border(1).BorderColor(Border).Padding(12).Column(chart=>{
                         chart.Spacing(7);
-                        chart.Item().Text(T("محطات رحلتك — المسائل المحلولة","Your journey stations — solved problems")).SemiBold().FontColor(Green);
-                        foreach(var c in top)chart.Item().Element(b=>MetricBar(b,T(c.NameAr,c.NameEn),c.Solved,max,journeyPurple));
+                        chart.Item().Text(T("محطات رحلتك — نسبة إنجاز الفئات","Your journey stations — topic completion")).SemiBold().FontColor(journeyPurple);
+                        if(report.Categories.Count>top.Length)
+                            chart.Item().Text(T("عرض أبرز تسع فئات؛ جميع الفئات في الجدول أدناه.","Top nine topics shown; all topics are listed below.")).FontSize(8).FontColor(Ink);
+                        foreach(var c in top)chart.Item().Element(b=>JourneyCompletionBar(b,T(c.NameAr,c.NameEn),c.Solved,c.ProblemsCount,journeyPurple));
                     });
                 }
                 col.Item().Text(T("تفاصيل الفئات","Topic details")).Bold().FontSize(14).FontColor(journeyInk);
@@ -533,6 +534,25 @@ public static class PremiumAnalyticsPdfExporter
             column.Item().Text(label).FontSize(8).FontColor("#536377");
             column.Item().Text(Convert.ToString(value, CultureInfo.InvariantCulture) ?? "")
                 .FontSize(15).Bold().FontColor(accent);
+        });
+    }
+
+    // Each journey station uses its own catalogue denominator. A zero value
+    // has no coloured fill; a fully completed station fills the whole track.
+    private static void JourneyCompletionBar(IContainer container, string label, int solved, int total, string color)
+    {
+        var ratio = total > 0 ? Math.Clamp((double)solved / total, 0d, 1d) : 0d;
+        var percentage = total > 0 ? (ratio * 100).ToString("0.0", CultureInfo.InvariantCulture) + "%" : "—";
+        container.Row(row =>
+        {
+            row.ConstantItem(200).Text(label).FontSize(8);
+            row.RelativeItem().Height(9).Background("#EAF1F6").Row(fill =>
+            {
+                if (ratio > 0) fill.RelativeItem((float)ratio).Background(color);
+                if (ratio < 1) fill.RelativeItem((float)(1 - ratio));
+            });
+            row.ConstantItem(100).AlignRight().Text($"{solved}/{total}  ·  {percentage}")
+                .SemiBold().FontSize(8);
         });
     }
 
