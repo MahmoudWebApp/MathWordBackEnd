@@ -524,9 +524,23 @@ public sealed partial class EditorialProblemsController:ControllerBase
         if(!await db.Categories.AnyAsync(c=>c.Id==p.CategoryId&&c.StageId==p.StageId,ct))errors.Add("CategoryStageMismatch");
         if(await db.CurriculumSkills.CountAsync(s=>skills.Contains(s.Id)&&s.StageId==p.StageId&&s.CategoryId==p.CategoryId&&s.IsPublished&&s.Domain.IsPublished,ct)!=skills.Length)errors.Add("SkillCategoryMismatch");
         if(await db.LearningTracks.CountAsync(t=>p.TrackIds!.Contains(t.Id)&&t.StageId==p.StageId,ct)!=p.TrackIds!.Length)errors.Add("TrackStageMismatch");
-        var existing=await db.Problems.AsNoTracking().Where(x=>x.StageId==p.StageId&&x.Id!=d.SourceProblemId).Select(x=>new{x.QuestionTextAr,x.QuestionTextEn}).ToListAsync(ct);
-        if(existing.Any(x=>WizardProblemContract.Normalize(x.QuestionTextAr)==WizardProblemContract.Normalize(p.Question!.Ar)||
-            WizardProblemContract.Normalize(x.QuestionTextEn)==WizardProblemContract.Normalize(p.Question!.En)))errors.Add("QuestionAlreadyExists");
+        // Preserve the exact .NET normalization and stage/source filters.
+        // Stream the projection rather than buffering the full stage on every
+        // validation. Do not cache across rows: legacy writers can change it.
+        var questionAr=WizardProblemContract.Normalize(p.Question!.Ar);
+        var questionEn=WizardProblemContract.Normalize(p.Question!.En);
+        await foreach(var existing in db.Problems.AsNoTracking()
+            .Where(x=>x.StageId==p.StageId&&x.Id!=d.SourceProblemId)
+            .Select(x=>new{x.QuestionTextAr,x.QuestionTextEn})
+            .AsAsyncEnumerable().WithCancellation(ct))
+        {
+            if(WizardProblemContract.Normalize(existing.QuestionTextAr)==questionAr||
+                WizardProblemContract.Normalize(existing.QuestionTextEn)==questionEn)
+            {
+                errors.Add("QuestionAlreadyExists");
+                break;
+            }
+        }
         if(d.SourceProblemId.HasValue)
         {
             var source=await db.Problems.AsNoTracking().Include(x=>x.Options).SingleOrDefaultAsync(x=>x.Id==d.SourceProblemId,ct);

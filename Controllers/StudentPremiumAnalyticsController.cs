@@ -89,7 +89,8 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         filter=scoped.Filter!;
         var invalid=await ValidateFilter(filter,ct);
         if(invalid!=null)return invalid;
-        var report = await BuildReport(userId.Id!.Value, filter, ct);
+        // CSV exports category aggregates only, not recent-attempt details.
+        var report = await BuildReport(userId.Id!.Value, filter, ct, includeRecent: false);
         var csv = new StringBuilder();
         var lifetime=report.ScoreBasis=="PermanentAchievements";
         csv.AppendLine((ar
@@ -184,10 +185,12 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0)
             return (null, Unauthorized());
-        var user = await _db.Users.AsNoTracking().FirstOrDefaultAsync(
-            u => u.Id == id && u.Role == "Student" && u.IsActive, ct);
+        var user = await _db.Users.AsNoTracking()
+            .Where(u => u.Id == id && u.Role == "Student" && u.IsActive)
+            .Select(u => new { u.SubscriptionType, u.PremiumExpiresAtUtc })
+            .FirstOrDefaultAsync(ct);
         if (user is null) return (null, Unauthorized());
-        if (!PremiumEntitlement.IsActive(user))
+        if (!PremiumEntitlement.IsActive(user.SubscriptionType, user.PremiumExpiresAtUtc))
             return (null, StatusCode(StatusCodes.Status403Forbidden,
                 new { Message = "PremiumRequired" }));
         return (id, null);
@@ -230,10 +233,10 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         return null;
     }
 
-    private async Task<StudentAnalyticsReport> BuildReport(int userId, ReportFilter filter,CancellationToken ct)
+    private async Task<StudentAnalyticsReport> BuildReport(int userId, ReportFilter filter,CancellationToken ct,bool includeRecent=true)
     {
         if(HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("LearningSessions:Enabled"))
-            return await BuildLifetimeReport(userId,filter,ct);
+            return await BuildLifetimeReport(userId,filter,ct,includeRecent);
         var scope=_db.Problems.AsNoTracking().Where(p=>p.StageId==filter.StageId&&
             (!filter.CategoryId.HasValue||p.CategoryId==filter.CategoryId));
         if(filter.TrackId.HasValue)
@@ -307,13 +310,13 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
             rows.Sum(x => x.AwardedPoints),
             rows.Sum(x => x.TimeSpentSeconds),
             rows){TotalProblems=rows.Sum(x=>x.TotalProblems),FilterStageId=filter.StageId,FilterCategoryId=filter.CategoryId,
-                FilterTrackId=filter.TrackId,RecentAttempts=await Recent(userId,filter,scope,null,false,ct)};
+                FilterTrackId=filter.TrackId,RecentAttempts=includeRecent?await Recent(userId,filter,scope,null,false,ct):Array.Empty<RecentAttempt>()};
     }
 
     // Single report builder for the JSON, CSV, XLSX and PDF endpoints.
     // Distinguish lifetime unique credits from current error-notebook state.
     // Guided attempts have no measured duration; do not invent one.
-    private async Task<StudentAnalyticsReport> BuildLifetimeReport(int userId,ReportFilter filter,CancellationToken ct)
+    private async Task<StudentAnalyticsReport> BuildLifetimeReport(int userId,ReportFilter filter,CancellationToken ct,bool includeRecent)
     {
         var generated=DateTime.UtcNow;
         var cutoff=filter.Days.HasValue?generated.Date.AddDays(1-filter.Days.Value):(DateTime?)null;
@@ -404,7 +407,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         return new StudentAnalyticsReport(generated,rows.Sum(x=>x.AttemptedProblems),rows.Sum(x=>x.SolvedProblems),
             rows.Sum(x=>x.Attempts),rows.Sum(x=>x.CorrectAttempts),rows.Sum(x=>x.IncorrectAttempts),rows.Sum(x=>x.FirstTryCorrect),
             rows.Sum(x=>x.AwardedPoints),rows.Sum(x=>x.TimeSpentSeconds),rows)
-        {TotalProblems=rows.Sum(x=>x.TotalProblems),RecentAttempts=await Recent(userId,filter,scope,cutoff,true,ct),
+        {TotalProblems=rows.Sum(x=>x.TotalProblems),RecentAttempts=includeRecent?await Recent(userId,filter,scope,cutoff,true,ct):Array.Empty<RecentAttempt>(),
             ScoreBasis="PermanentAchievements",GuidedAttempts=attempts.Sum(a=>a.Guided),GuidedTimeMeasured=false,
             FilterStageId=filter.StageId,FilterCategoryId=filter.CategoryId,FilterTrackId=filter.TrackId,WindowDays=filter.Days,WindowStartUtc=cutoff,
             FilterStageNameAr=stageName?.NameAr,FilterStageNameEn=stageName?.NameEn,

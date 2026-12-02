@@ -95,6 +95,19 @@ if (pooledConnection.Host?.EndsWith(".pooler.supabase.com", StringComparison.Ord
     pooledConnection.ConnectionPruningInterval = 10;
 }
 
+// Opt-in budget for constrained PostgreSQL hosts (including Aiven Free).
+// Default off: existing environments keep their connection settings until an
+// operator enables the profile after an isolated test. Respect a lower cap
+// already present in the connection string or Supabase-specific budget.
+if (builder.Configuration.GetValue("Database:ConstrainedPoolEnabled", false))
+{
+    var budget = Math.Clamp(builder.Configuration.GetValue("Database:ConstrainedMaxPoolSize", 5), 1, 15);
+    pooledConnection.MaxPoolSize = Math.Min(pooledConnection.MaxPoolSize, budget);
+    pooledConnection.MinPoolSize = 0;
+    pooledConnection.ConnectionIdleLifetime = 30;
+    pooledConnection.ConnectionPruningInterval = 10;
+}
+
 // Render is a persistent ASP.NET Core host. Supabase recommends its session
 // pooler (port 5432) rather than the transaction pooler (6543) for long-lived
 // Npgsql clients. Keep the configured host, user, password, SSL and pool limits.

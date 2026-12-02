@@ -180,15 +180,26 @@ namespace MathWorldAPI.Controllers
                 return BadRequest(Error<AdminStageDetailDto>("InvalidAnalyticsWindow", 400));
 
             var cutoffUtc = Cutoff(days);
-            var summaries = await BuildStageSummaries(cutoffUtc, cancellationToken);
+            // ScopedDetails recomputes every metric for its own catalog.
+            // Fetch stage identity only instead of aggregating all stages first.
+            if (trackId.HasValue || categoryId.HasValue)
+            {
+                var stage = await _db.EducationalStages.AsNoTracking()
+                    .Where(s => s.Id == stageId)
+                    .Select(s => new AdminStageAnalyticsDto
+                    { StageId = s.Id, NameAr = s.NameAr, NameEn = s.NameEn })
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (stage == null)
+                    return NotFound(Error<AdminStageDetailDto>("StageNotFound", 404));
+                if(trackId is <=0 || categoryId is <=0)
+                    return BadRequest(Error<AdminStageDetailDto>("InvalidAnalyticsFilter",400));
+                return await ScopedDetails(stage,days,trackId,categoryId,cutoffUtc,cancellationToken);
+            }
+
+            var summaries = await BuildStageSummaries(cutoffUtc, cancellationToken, stageId);
             var summary = summaries.FirstOrDefault(s => s.StageId == stageId);
             if (summary == null)
                 return NotFound(Error<AdminStageDetailDto>("StageNotFound", 404));
-
-            if(trackId is <=0 || categoryId is <=0)
-                return BadRequest(Error<AdminStageDetailDto>("InvalidAnalyticsFilter",400));
-            if(trackId.HasValue||categoryId.HasValue)
-                return await ScopedDetails(summary,days,trackId,categoryId,cutoffUtc,cancellationToken);
 
             var categories = await _db.Categories.AsNoTracking()
                 .Where(c => c.StageId == stageId)
@@ -355,13 +366,15 @@ namespace MathWorldAPI.Controllers
             var first=answers.Where(a=>a.First).Select(a=>new{a.UserId,a.ProblemId}).Distinct();
             var firstCounts=await first.GroupBy(a=>a.UserId).Select(g=>new{UserId=g.Key,Count=g.Count()}).ToDictionaryAsync(x=>x.UserId,x=>x.Count,ct);
             // Use actual immutable awards, never the current editable point value.
-            var points=await _db.ProblemAttempts.AsNoTracking().Where(a=>a.User.Role=="Student"&&
-                catalog.Any(p=>p.Id==a.ProblemId)&&(!trackId.HasValue||a.PracticeScopeId==trackId))
-                .GroupBy(a=>a.UserId).Select(g=>new{UserId=g.Key,Points=g.Sum(a=>a.PointsEarned)}).ToDictionaryAsync(x=>x.UserId,x=>x.Points,ct);
-            if(lifetime)
-                points=await _db.PermanentProblemAchievements.AsNoTracking()
+            // Query only the active award source; lifetime mode previously
+            // calculated the ordinary totals and immediately discarded them.
+            var points=lifetime
+                ?await _db.PermanentProblemAchievements.AsNoTracking()
                     .Where(a=>catalog.Any(p=>p.Id==a.ProblemId)&&answers.Any(q=>q.UserId==a.UserId&&q.ProblemId==a.ProblemId&&q.IsCorrect&&q.At==a.EarnedAtUtc))
-                    .GroupBy(a=>a.UserId).Select(g=>new{UserId=g.Key,Points=g.Sum(a=>a.Points)}).ToDictionaryAsync(x=>x.UserId,x=>x.Points,ct);
+                    .GroupBy(a=>a.UserId).Select(g=>new{UserId=g.Key,Points=g.Sum(a=>a.Points)}).ToDictionaryAsync(x=>x.UserId,x=>x.Points,ct)
+                :await _db.ProblemAttempts.AsNoTracking().Where(a=>a.User.Role=="Student"&&
+                    catalog.Any(p=>p.Id==a.ProblemId)&&(!trackId.HasValue||a.PracticeScopeId==trackId))
+                    .GroupBy(a=>a.UserId).Select(g=>new{UserId=g.Key,Points=g.Sum(a=>a.PointsEarned)}).ToDictionaryAsync(x=>x.UserId,x=>x.Points,ct);
             var solvedByUser=await solved.GroupBy(p=>p.UserId).Select(g=>new{UserId=g.Key,Count=g.Count()}).ToListAsync(ct);
             var ranked=solvedByUser.OrderByDescending(x=>x.Count).ThenByDescending(x=>points.GetValueOrDefault(x.UserId))
                 .ThenByDescending(x=>firstCounts.GetValueOrDefault(x.UserId)).ThenBy(x=>x.UserId).Take(20).ToArray();
@@ -389,32 +402,39 @@ namespace MathWorldAPI.Controllers
         }
 
         private async Task<List<AdminStageAnalyticsDto>> BuildStageSummaries(
-            DateTime cutoffUtc, CancellationToken cancellationToken)
+            DateTime cutoffUtc, CancellationToken cancellationToken, int? stageId = null)
         {
             var stages = await _db.EducationalStages.AsNoTracking()
+                .Where(s => !stageId.HasValue || s.Id == stageId)
                 .OrderBy(s => s.Order)
                 .Select(s => new { s.Id, s.NameAr, s.NameEn })
                 .ToListAsync(cancellationToken);
+            if (stages.Count == 0) return new List<AdminStageAnalyticsDto>();
             var categoryCounts = await _db.Categories.AsNoTracking()
+                .Where(c => !stageId.HasValue || c.StageId == stageId)
                 .GroupBy(c => c.StageId)
                 .Select(g => new { Stage = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.Stage, x => x.Count, cancellationToken);
             var problemCounts = await _db.Problems.AsNoTracking()
+                .Where(p => !stageId.HasValue || p.StageId == stageId)
                 .GroupBy(p => p.StageId)
                 .Select(g => new { Stage = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.Stage, x => x.Count, cancellationToken);
             var selectedCounts = await _db.Users.AsNoTracking()
-                .Where(u => u.Role == "Student" && u.CurrentStageId.HasValue)
+                .Where(u => u.Role == "Student" && u.CurrentStageId.HasValue &&
+                    (!stageId.HasValue || u.CurrentStageId == stageId))
                 .GroupBy(u => u.CurrentStageId!.Value)
                 .Select(g => new { Stage = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.Stage, x => x.Count, cancellationToken);
             var solvedCounts = await _db.UserProgresses.AsNoTracking()
-                .Where(p => p.IsSolved && p.User.Role == "Student")
+                .Where(p => p.IsSolved && p.User.Role == "Student" &&
+                    (!stageId.HasValue || p.Problem.StageId == stageId))
                 .GroupBy(p => p.Problem.StageId)
                 .Select(g => new { Stage = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.Stage, x => x.Count, cancellationToken);
             var activity = await _db.ProblemAttempts.AsNoTracking()
-                .Where(a => a.User.Role == "Student" && a.SubmittedAt >= cutoffUtc)
+                .Where(a => a.User.Role == "Student" && a.SubmittedAt >= cutoffUtc &&
+                    (!stageId.HasValue || a.Problem.StageId == stageId))
                 .GroupBy(a => a.Problem.StageId)
                 .Select(g => new
                 {

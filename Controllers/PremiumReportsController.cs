@@ -123,16 +123,11 @@ namespace MathWorldAPI.Controllers
                     FirstTry = g.Count(p => p.FirstAttemptCorrect == true),
                     Mastered = g.Count(p => p.MasteryStatus == "Mastered")
                 }).ToListAsync(cancellationToken);
-            var attempts = await _db.ProblemAttempts.AsNoTracking()
-                .Where(a => a.UserId == userId && scope.Any(q=>q.Id==a.ProblemId) &&
-                    a.IsOfficial&&(track==null||a.PracticeScopeId==track.Id))
-                .GroupBy(a => a.Problem.CategoryId)
-                .Select(g => new { CategoryId = g.Key,
-                    Points = g.Sum(a => a.PointsEarned) })
-                .ToListAsync(cancellationToken);
-
-            if(HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("LearningSessions:Enabled"))
-                attempts=await _db.PermanentProblemAchievements.AsNoTracking()
+            // Compute only the active score source. Lifetime mode must not
+            // execute the ordinary attempt aggregation and discard its result.
+            var lifetime=HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("LearningSessions:Enabled");
+            var attempts=lifetime
+                ?await _db.PermanentProblemAchievements.AsNoTracking()
                     .Where(a=>a.UserId==userId&&scope.Any(q=>q.Id==a.ProblemId)&&
                         (track==null||
                          _db.ProblemAttempts.Any(p=>p.UserId==userId&&p.ProblemId==a.ProblemId&&p.PracticeScopeId==track.Id&&p.IsCorrect&&p.SubmittedAt==a.EarnedAtUtc)||
@@ -140,7 +135,13 @@ namespace MathWorldAPI.Controllers
                           join session in _db.LearningSessions on sa.SessionId equals session.Id
                           where session.UserId==userId&&session.TrackId==track.Id&&sa.ProblemId==a.ProblemId&&sa.IsCorrect&&sa.SubmittedAtUtc==a.EarnedAtUtc
                           select sa).Any()))
-                    .GroupBy(a=>a.CategoryId).Select(g=>new{CategoryId=g.Key,Points=g.Sum(a=>a.Points)}).ToListAsync(cancellationToken);
+                    .GroupBy(a=>a.CategoryId).Select(g=>new{CategoryId=g.Key,Points=g.Sum(a=>a.Points)}).ToListAsync(cancellationToken)
+                :await _db.ProblemAttempts.AsNoTracking()
+                    .Where(a => a.UserId == userId && scope.Any(q=>q.Id==a.ProblemId) &&
+                        a.IsOfficial&&(track==null||a.PracticeScopeId==track.Id))
+                    .GroupBy(a => a.Problem.CategoryId)
+                    .Select(g => new { CategoryId = g.Key, Points = g.Sum(a => a.PointsEarned) })
+                    .ToListAsync(cancellationToken);
 
             var localizedArabic =
                 LanguageHelper.GetLanguageFromRequest(Request) != "en";

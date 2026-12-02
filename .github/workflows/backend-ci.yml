@@ -65,6 +65,9 @@ jobs:
           Jwt__Audience: MathWorld-CI
           BootstrapAdmin__Enabled: "false"
           Database__ApplyMigrationsOnStartup: "false"
+          # Exercise the opt-in profile against only the dummy local host.
+          Database__ConstrainedPoolEnabled: "true"
+          Database__ConstrainedMaxPoolSize: "5"
         run: |
           set -euo pipefail
           dotnet run --no-build --no-launch-profile -c Release --project MathWorldAPI.csproj >/tmp/mathworld-ci-app.log 2>&1 &

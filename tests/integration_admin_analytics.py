@@ -104,6 +104,8 @@ def main():
     details = expect("GET", "/api/admin/analytics/stages/1?days=7", 200,
                      token=admin)
     assert details["Summary"]["StageId"] == 1, details
+    # Restricting aggregate queries to one stage must match overview metrics.
+    assert details["Summary"] == stage, details
     assert details["Categories"], details
     cat = next(x for x in details["Categories"] if x["Problems"] == 1)
     assert cat["UniqueSolved"] == 1 and cat["AttemptsInWindow"] == 2, cat
@@ -117,6 +119,17 @@ def main():
     assert scoped["Summary"]["AttemptsInWindow"] == 2
     assert scoped["Summary"]["Problems"] == 1
     assert scoped["TopLearners"][0]["AwardedPoints"] == 10
+    # Scoped requests skip the all-stage aggregate; the resulting summary
+    # must still contain the original stage identity and all scoped metrics.
+    for key in ("StageId", "NameAr", "NameEn", "Problems", "SelectedStudents",
+                "UniqueSolved", "ActiveStudentsInWindow", "AttemptsInWindow",
+                "CorrectAttemptsInWindow", "CorrectRatePercent"):
+        assert scoped["Summary"][key] == stage[key], (key, scoped)
+    assert scoped["Summary"]["Categories"] == 1
+    assert scoped["DailyActivity"] == details["DailyActivity"]
+    assert scoped["TopLearners"] == details["TopLearners"]
+    expect("GET", "/api/admin/analytics/stages/999?categoryId=1", 404, token=admin)
+    expect("GET", "/api/admin/analytics/stages/1?categoryId=0", 400, token=admin)
     expect("GET", "/api/admin/analytics/stages/2?categoryId=1", 400, token=admin)
     expect("GET", "/api/admin/analytics/stages/1?categoryId=1", 403, token=learner)
 
