@@ -48,7 +48,9 @@ jobs:
           test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
           qa="$RUNNER_TEMP/mathsuper-bank-flutter"
           mkdir -p "$qa/lib" "$qa/test"
-          cp "$fixture" "$qa/fixtures.json"
+          python3 audit/docs/bank-drafts/qa-assemble-goal1-closeout.py audit "$RUNNER_TEMP/closeout"
+          test "$(git hash-object "$RUNNER_TEMP/closeout/visuals.json")" = da7adb03afed63786099f272a1e67dc454ac1cb4
+          cp "$RUNNER_TEMP/closeout/visuals.json" "$qa/fixtures.json"
           test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs)" = 6959ea5b06886f1ee82c90c821a606936b7d9ce3
           node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs audit "$qa/existing-fixtures.json"
           python3 - "$candidate" "$testfile" "$qa" <<'PY'
@@ -64,7 +66,16 @@ jobs:
           widget = once(widget, 'tp.paint(canvas, Offset(left,top));', "bankQaLabels.add(MapEntry(o['id'] as String, Rect.fromLTWH(left,top,tp.width,tp.height)));\n        tp.paint(canvas, Offset(left,top));")
           (root/'lib/geometry_diagram.dart').write_text(widget,encoding='utf-8')
           tests = once(test.read_text(encoding='utf-8'), 'await loader.load();', 'await tester.runAsync(() => loader.load());')
-          (root/'test/geometry_test.dart').write_text(tests,encoding='utf-8')
+          closeout = tests
+          for old, new in [
+              ('all 60 question diagrams', 'all 61 closeout question diagrams'),
+              ('expect(rows.length,60);', 'expect(rows.length,61);'),
+              ('expect(held.contains(key),isFalse);', "expect(held.contains(key),key=='v105-4');"),
+              ('expect(count,240);', 'expect(count,244);'),
+              ('expect(captures,120);', 'expect(captures,122);'),
+          ]:
+              closeout = once(closeout, old, new)
+          (root/'test/geometry_test.dart').write_text(closeout,encoding='utf-8')
           existing = tests
           for old,new in [
               ('all 60 question diagrams', 'all 132 existing question diagrams'),
