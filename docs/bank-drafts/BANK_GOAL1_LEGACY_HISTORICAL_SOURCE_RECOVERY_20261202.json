@@ -1,0 +1,1227 @@
+{
+  "status": "HISTORICAL_SOURCE_RECOVERED_OFFLINE_CANDIDATES_NOT_EXECUTABLE",
+  "date": "2026-12-02",
+  "base": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CANONICAL_LEGACY_DELTA_20261201.json",
+    "blob": "4ff05b523c57b014bb7efe77850a033e586add9c"
+  },
+  "guard": "Historical executed SQL payloads read as text only; identity confirmed by unique ordered option values and flags against saved per-ID records, plus exact saved affected fields/fragments where available. Sequence-derived IDs are diagnostic, not official. Original source may have changed since publication. Before any authorized application, require official fingerprint and equality of all affected before values and option IDs/order/flags; reject on drift. Never execute historical SQL. Overlay on existing held candidate only, not independent replay. All human approval, renderer, current source and production freeze gates remain.",
+  "rows": [
+    {
+      "problemId": 2654,
+      "source": {
+        "path": "scripts/publish_reviewed_v56_school_depth_20261126.sql",
+        "commit": "7baf67b3b2d7d701070a5a68688d8958ded5440f",
+        "blob": "a708bb6fe228f36c15095474119e6de9a486a204",
+        "contentKey": "growth-v56-grade-8-linear-equation-identify-inconsistent-equation-1",
+        "range": [
+          2648,
+          2660
+        ],
+        "orderDerivedProblemId": 2654,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "أي معادلة من الخيارات ليس لها أي حل حقيقي؟",
+        "QuestionTextEn": "Which equation has no real solution?",
+        "DetailedSolutionAr": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nحلها x=2.",
+        "DetailedSolutionEn": "If the variable cancels and a false equality remains, no solutions exist.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nIts solution is x=2.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "وزع العامل خارج القوس.",
+              "En": "Distribute the factor."
+            },
+            {
+              "Ar": "اطرح حدود x من الطرفين.",
+              "En": "Subtract the x terms on both sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.",
+              "En": "If the variable cancels and a false equality remains, no solutions exist."
+            },
+            "FormulaLatex": "2x+6=2x+5",
+            "Steps": [
+              {
+                "Ar": "$6=5$",
+                "En": "$6=5$"
+              },
+              {
+                "Ar": "$6\\ne5$",
+                "En": "$6\\ne5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2x+6-2x=2x+5-2x$",
+              "En": "$2x+6-2x=2x+5-2x$"
+            },
+            "Result": {
+              "Ar": "$2(x+3)=2x+5$",
+              "En": "$2(x+3)=2x+5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2(x+3)-(2x+5)=1$",
+              "En": "$2(x+3)-(2x+5)=1$"
+            },
+            "CommonError": {
+              "Ar": "حلها x=2.",
+              "En": "Its solution is x=2."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "حلها x=0.",
+                "En": "Its solution is x=0."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "حلها x=2.",
+                "En": "Its solution is x=2."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "صحيحة لكل x.",
+                "En": "True for every x."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nحلها x=2.",
+          "after": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nمن الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "حلها x=2.",
+          "after": "من الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "If the variable cancels and a false equality remains, no solutions exist.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nIts solution is x=2.",
+          "after": "If the variable cancels and a false equality remains, no solutions exist.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nDo not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "Its solution is x=2.",
+          "after": "Do not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        }
+      ],
+      "correctOptionId": 10606,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 10605,
+          "order": 1,
+          "value": "3x=0"
+        },
+        {
+          "correct": true,
+          "id": 10606,
+          "order": 2,
+          "value": "2(x+3)=2x+5"
+        },
+        {
+          "correct": false,
+          "id": 10607,
+          "order": 3,
+          "value": "2x+6=10"
+        },
+        {
+          "correct": false,
+          "id": 10608,
+          "order": 4,
+          "value": "2(x+3)=2x+6"
+        }
+      ],
+      "historicalDigest": "8b6bf409668f1dc0cff7c2138bcfeb1b",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": []
+    },
+    {
+      "problemId": 2571,
+      "source": {
+        "path": "scripts/publish_reviewed_v53_school_depth_20261126.sql",
+        "commit": "1818518cff8dee4eb5097e6a9af1eeb5d4d53bc5",
+        "blob": "b9531f688c75d2093f7afb7593187d70720f62a6",
+        "contentKey": "growth-v53-grade-7-recover-subtrahend-before-multiplication-1",
+        "range": [
+          2569,
+          2580
+        ],
+        "orderDerivedProblemId": 2571,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "طُرح عدد x من 17 ثم ضُرب الفرق في 3 فكان الناتج 24. ما x؟",
+        "QuestionTextEn": "A number x is subtracted from 17, then the difference is multiplied by 3 to give 24. Find x.",
+        "DetailedSolutionAr": "نعكس الضرب ثم نوجد المطروح.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nهذا الفرق قبل الضرب.",
+        "DetailedSolutionEn": "Undo multiplication, then find the subtrahend.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nThe difference before multiplication.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اقسم 24 على 3.",
+              "En": "Divide 24 by three."
+            },
+            {
+              "Ar": "ما العدد الذي نطرحه من 17 ليبقى 8؟",
+              "En": "What must be subtracted from 17 to leave eight?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نعكس الضرب ثم نوجد المطروح.",
+              "En": "Undo multiplication, then find the subtrahend."
+            },
+            "FormulaLatex": "3(17-x)=24",
+            "Steps": [
+              {
+                "Ar": "$17-x=8$",
+                "En": "$17-x=8$"
+              },
+              {
+                "Ar": "$x=17-8=9$",
+                "En": "$x=17-8=9$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$17-x=24/3$",
+              "En": "$17-x=24/3$"
+            },
+            "Result": {
+              "Ar": "$9$",
+              "En": "$9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3(17-9)=24$",
+              "En": "$3(17-9)=24$"
+            },
+            "CommonError": {
+              "Ar": "هذا الفرق قبل الضرب.",
+              "En": "The difference before multiplication."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الفرق قبل الضرب.",
+                "En": "The difference before multiplication."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "جمع الفرق مع 17.",
+                "En": "Adds the difference to 17."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عكس ترتيب الطرح.",
+                "En": "Reverses the subtraction."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "طُرح عدد x من 17 ثم ضُرب الفرق في 3 فكان الناتج 24. ما x؟",
+          "after": "طُرح عدد $x$ من $17$ ثم ضُرب الفرق في $3$ فكان الناتج $24$. ما قيمة $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A number x is subtracted from 17, then the difference is multiplied by 3 to give 24. Find x.",
+          "after": "A number $x$ is subtracted from $17$, then the difference is multiplied by $3$ to give $24$. Find $x$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس الضرب ثم نوجد المطروح.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nهذا الفرق قبل الضرب.",
+          "after": "نعكس الضرب ثم نوجد المطروح.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nلا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "هذا الفرق قبل الضرب.",
+          "after": "لا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo multiplication, then find the subtrahend.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nThe difference before multiplication.",
+          "after": "Undo multiplication, then find the subtrahend.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nDo not confuse the difference $8$ with the subtracted number $x=9$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "The difference before multiplication.",
+          "after": "Do not confuse the difference $8$ with the subtracted number $x=9$."
+        }
+      ],
+      "correctOptionId": 10273,
+      "originalOptions": [
+        {
+          "correct": true,
+          "id": 10273,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 10274,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10275,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 10276,
+          "order": 4,
+          "value": "-9"
+        }
+      ],
+      "historicalDigest": "8704b0e490252aed6343330cf325f84c",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": []
+    },
+    {
+      "problemId": 2178,
+      "source": {
+        "path": "scripts/publish_reviewed_v35_school_depth_20261126.sql",
+        "commit": "f6da525ec41f2f37ddcaade999567db3ad10d635",
+        "blob": "e8e9a67f8576b38e7a1e18f789f11eb1a5e12530",
+        "contentKey": "growth-v35-grade-6-choose-equation-for-repeated-additive-model-1",
+        "range": [
+          2175,
+          2182
+        ],
+        "orderDerivedProblemId": 2178,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+        "QuestionTextEn": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+        "DetailedSolutionAr": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+        "DetailedSolutionEn": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب ناتج الضرب أولاً.",
+              "En": "Write the product first."
+            },
+            {
+              "Ar": "أضف 9 إلى الناتج لا إلى x قبل الضرب.",
+              "En": "Add 9 to the product, not to x before multiplication."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.",
+              "En": "Translate operations in order: multiplication first, then addition."
+            },
+            "FormulaLatex": "4x+9=41",
+            "Steps": [
+              {
+                "Ar": "الضرب في 4 يعطي 4x.",
+                "En": "Multiplication by 4 gives 4x."
+              },
+              {
+                "Ar": "إضافة 9 تعطي الطرف الذي يساوي 41.",
+                "En": "Adding 9 gives the expression equal to 41."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Result": {
+              "Ar": "$4x+9=41$",
+              "En": "$4x+9=41$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\cdot8+9=41$",
+              "En": "$4\\cdot8+9=41$"
+            },
+            "CommonError": {
+              "Ar": "انتبه إلى موضع الأقواس وترتيب العمليات.",
+              "En": "Pay attention to parentheses and operation order."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يضيف 9 قبل الضرب.",
+                "En": "This adds 9 before multiplying."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يبدّل دور 4 و9.",
+                "En": "This swaps the roles of 4 and 9."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يطرح 9 بدلاً من إضافته.",
+                "En": "This subtracts 9 instead of adding it."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+          "after": "ضُرب عدد مجهول $x$ في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+          "after": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي $4x$.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+          "after": "An unknown number $x$ is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order.",
+          "after": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives $4x$.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "الضرب في 4 يعطي 4x.",
+          "after": "الضرب في 4 يعطي $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "Multiplication by 4 gives 4x.",
+          "after": "Multiplication by 4 gives $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            1,
+            "Ar"
+          ],
+          "before": "أضف 9 إلى الناتج لا إلى x قبل الضرب.",
+          "after": "أضف 9 إلى الناتج لا إلى $x$ قبل الضرب."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            1,
+            "En"
+          ],
+          "before": "Add 9 to the product, not to x before multiplication.",
+          "after": "Add 9 to the product, not to $x$ before multiplication."
+        }
+      ],
+      "correctOptionId": 8703,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 8701,
+          "order": 1,
+          "value": "4(x+9)=41"
+        },
+        {
+          "correct": false,
+          "id": 8702,
+          "order": 2,
+          "value": "9x+4=41"
+        },
+        {
+          "correct": true,
+          "id": 8703,
+          "order": 3,
+          "value": "4x+9=41"
+        },
+        {
+          "correct": false,
+          "id": 8704,
+          "order": 4,
+          "value": "4x-9=41"
+        }
+      ],
+      "historicalDigest": "95ad39b38f961d17b92e884b495453d3",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": []
+    },
+    {
+      "problemId": 2328,
+      "source": {
+        "path": "scripts/publish_reviewed_v41_school_depth_20261126.sql",
+        "commit": "1eb57e92b320bab99bcb5ff11a3a9e377b1d5902",
+        "blob": "e2dba364681694522d0c14b48e2597d258f90126",
+        "contentKey": "growth-v41-grade-6-two-step-equation-division-then-subtraction-1",
+        "range": [
+          2319,
+          2332
+        ],
+        "orderDerivedProblemId": 2328,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "حل المعادلة $x/5-3=4$.",
+        "QuestionTextEn": "Solve the equation $x/5-3=4$.",
+        "DetailedSolutionAr": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+        "DetailedSolutionEn": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اعكس الطرح أولاً.",
+              "En": "Undo subtraction first."
+            },
+            {
+              "Ar": "اعكس القسمة بعد ذلك.",
+              "En": "Then undo division."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.",
+              "En": "Add three to both sides, then multiply both sides by five."
+            },
+            "FormulaLatex": "x=5(4+3)",
+            "Steps": [
+              {
+                "Ar": "$x/5=7$",
+                "En": "$x/5=7$"
+              },
+              {
+                "Ar": "$x=35$",
+                "En": "$x=35$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=35$",
+              "En": "$x=35$"
+            },
+            "Result": {
+              "Ar": "$35$",
+              "En": "$35$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$35/5-3=4$",
+              "En": "$35/5-3=4$"
+            },
+            "CommonError": {
+              "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+              "En": "5 multiplies five by the difference 4−3."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+                "En": "5 multiplies five by the difference 4−3."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "20 يهمل إضافة 3.",
+                "En": "20 omits adding three."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "23 يعكس العمليتين بترتيب خاطئ.",
+                "En": "23 reverses the operations in the wrong order."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "حل المعادلة $x/5-3=4$.",
+          "after": "حل المعادلة $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+          "after": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nخطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Solve the equation $x/5-3=4$.",
+          "after": "Solve the equation $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3.",
+          "after": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nCommon mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "$x/5=7$",
+          "after": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "$x/5=7$",
+          "after": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$35/5-3=4$",
+          "after": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$35/5-3=4$",
+          "after": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "5 ناتج ضرب 5 في الفرق 4−3.",
+          "after": "خطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "5 multiplies five by the difference 4−3.",
+          "after": "Common mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason"
+          ],
+          "before": {
+            "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+            "En": "5 multiplies five by the difference 4−3."
+          },
+          "after": {
+            "Ar": "ينتج $5$ من ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما $4+3$.",
+            "En": "The answer $5$ comes from multiplying $5$ by the difference $4-3$ instead of the sum $4+3$."
+          }
+        }
+      ],
+      "correctOptionId": 9304,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9301,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9302,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 9303,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": true,
+          "id": 9304,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "historicalDigest": "13daa26a59263af342e0e186ebc1eedf",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": []
+    },
+    {
+      "problemId": 2384,
+      "source": {
+        "path": "scripts/publish_reviewed_v43_school_depth_20261126.sql",
+        "commit": "168a245a8ebcb24a8b79b3ee5240cc6dd3309399",
+        "blob": "221e6cc78f3c052bebbdbdd8a205829d14ed2cdb",
+        "contentKey": "growth-v43-grade-6-two-step-equation-unknown-start-division-model-1",
+        "range": [
+          2373,
+          2384
+        ],
+        "orderDerivedProblemId": 2384,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "أضاف طالب 8 إلى عدد مجهول x ثم قسم المجموع على 4 فحصل على 11. ما x؟",
+        "QuestionTextEn": "A pupil adds 8 to an unknown number x and divides the sum by 4 to obtain 11. What is x?",
+        "DetailedSolutionAr": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة.",
+        "DetailedSolutionEn": "Undo division first and then addition, since addition occurred before division.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 subtracts eight directly from the final output.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اضرب 11 في 4.",
+              "En": "Multiply eleven by four."
+            },
+            {
+              "Ar": "اطرح 8 من المجموع.",
+              "En": "Subtract eight from the sum."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.",
+              "En": "Undo division first and then addition, since addition occurred before division."
+            },
+            "FormulaLatex": "(x+8)/4=11",
+            "Steps": [
+              {
+                "Ar": "$x+8=44$",
+                "En": "$x+8=44$"
+              },
+              {
+                "Ar": "$x=44-8=36$",
+                "En": "$x=44-8=36$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=44-8=36$",
+              "En": "$x=44-8=36$"
+            },
+            "Result": {
+              "Ar": "$36$",
+              "En": "$36$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(36+8)/4=11$",
+              "En": "$(36+8)/4=11$"
+            },
+            "CommonError": {
+              "Ar": "3 يطرح 8 من الناتج النهائي مباشرة.",
+              "En": "3 subtracts eight directly from the final output."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "3 يطرح 8 من الناتج النهائي مباشرة.",
+                "En": "3 subtracts eight directly from the final output."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "19 يضيف 8 دون عكس القسمة.",
+                "En": "19 adds eight without undoing division."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "52 يجمع 8 بدلاً من طرحها.",
+                "En": "52 adds eight instead of subtracting it."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أضاف طالب 8 إلى عدد مجهول x ثم قسم المجموع على 4 فحصل على 11. ما x؟",
+          "after": "أضاف طالب 8 إلى عدد مجهول $x$ ثم قسم المجموع على 4 فحصل على 11. ما $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A pupil adds 8 to an unknown number x and divides the sum by 4 to obtain 11. What is x?",
+          "after": "A pupil adds 8 to an unknown number $x$ and divides the sum by 4 to obtain 11. What is $x$?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة.",
+          "after": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo division first and then addition, since addition occurred before division.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 subtracts eight directly from the final output.",
+          "after": "Undo division first and then addition, since addition occurred before division.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 subtracts eight directly from the final output."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "(x+8)/4=11",
+          "after": "\\frac{x+8}{4}=11"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة.",
+          "after": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$\\frac{36+8}{4}=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$(36+8)/4=11$",
+          "after": "$\\frac{36+8}{4}=11$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo division first and then addition, since addition occurred before division.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 subtracts eight directly from the final output.",
+          "after": "Undo division first and then addition, since addition occurred before division.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$\\frac{36+8}{4}=11$\n\n3 subtracts eight directly from the final output."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$(36+8)/4=11$",
+          "after": "$\\frac{36+8}{4}=11$"
+        }
+      ],
+      "correctOptionId": 9527,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9525,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9526,
+          "order": 2,
+          "value": "19"
+        },
+        {
+          "correct": true,
+          "id": 9527,
+          "order": 3,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 9528,
+          "order": 4,
+          "value": "52"
+        }
+      ],
+      "historicalDigest": "24199f1c82719a0fea5207ac8ac7afdd",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": []
+    },
+    {
+      "problemId": 2600,
+      "source": {
+        "path": "scripts/publish_reviewed_v54_school_depth_20261126.sql",
+        "commit": "f0fad4d0f4db801cc6cfebcd551fed2b7434156f",
+        "blob": "79a2bb842a75ade06dec29b2a9a2a31a6d513225",
+        "contentKey": "growth-v54-grade-6-two-step-equation-sum-equal-groups-after-removal-1",
+        "range": [
+          2591,
+          2600
+        ],
+        "orderDerivedProblemId": 2600,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "أربع أكياس تحتوي العدد نفسه x من الكرات. أُزيلت 5 كرات من المجموع فبقي 27. ما x؟",
+        "QuestionTextEn": "Four bags contain the same number x of balls. Five balls are removed from the total, leaving 27. Find x.",
+        "DetailedSolutionAr": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nهذا العدد المزال.",
+        "DetailedSolutionEn": "Restore the five balls and divide the total by four.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nThis is the removed count.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "كم كان العدد قبل الإزالة؟",
+              "En": "What was the total before removal?"
+            },
+            {
+              "Ar": "قسّم المجموع على أربعة.",
+              "En": "Divide the total by four."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.",
+              "En": "Restore the five balls and divide the total by four."
+            },
+            "FormulaLatex": "4x-5=27",
+            "Steps": [
+              {
+                "Ar": "$4x=32$",
+                "En": "$4x=32$"
+              },
+              {
+                "Ar": "$x=8$",
+                "En": "$x=8$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=(27+5)/4$",
+              "En": "$x=(27+5)/4$"
+            },
+            "Result": {
+              "Ar": "$8$",
+              "En": "$8$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\cdot8-5=27$",
+              "En": "$4\\cdot8-5=27$"
+            },
+            "CommonError": {
+              "Ar": "هذا العدد المزال.",
+              "En": "This is the removed count."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد المزال.",
+                "En": "This is the removed count."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي 23 كرة بعد الإزالة.",
+                "En": "Leaves 23 balls after removal."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا العدد الأصلي في جميع الأكياس.",
+                "En": "This is the original total across all bags."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أربع أكياس تحتوي العدد نفسه x من الكرات. أُزيلت 5 كرات من المجموع فبقي 27. ما x؟",
+          "after": "أربع أكياس تحتوي العدد نفسه $x$ من الكرات. أُزيلت 5 كرات من المجموع فبقي 27. ما $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Four bags contain the same number x of balls. Five balls are removed from the total, leaving 27. Find x.",
+          "after": "Four bags contain the same number $x$ of balls. Five balls are removed from the total, leaving 27. Find $x$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nهذا العدد المزال.",
+          "after": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=\\frac{27+5}{4}$\n\n$8$\n\n$4\\cdot8-5=27$\n\nهذا العدد المزال."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Restore the five balls and divide the total by four.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nThis is the removed count.",
+          "after": "Restore the five balls and divide the total by four.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=\\frac{27+5}{4}$\n\n$8$\n\n$4\\cdot8-5=27$\n\nThis is the removed count."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$x=(27+5)/4$",
+          "after": "$x=\\frac{27+5}{4}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$x=(27+5)/4$",
+          "after": "$x=\\frac{27+5}{4}$"
+        }
+      ],
+      "correctOptionId": 10389,
+      "originalOptions": [
+        {
+          "correct": true,
+          "id": 10389,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10390,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 10391,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 10392,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "historicalDigest": "7e9b31d9629dc8bd90da2c4e0cbdc1e7",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Historical SQL already contains one literal backslash before cdot. No normalization on this snapshot; compare actual current source after authorization."
+      ]
+    }
+  ],
+  "summary": {
+    "historicalSourceRecovered": 6,
+    "materializedHistoricalCandidateFields": 44,
+    "currentSourceVerified": 0,
+    "approved": 0,
+    "productionReads": 0,
+    "productionWrites": 0,
+    "executionAllowed": false
+  }
+}
