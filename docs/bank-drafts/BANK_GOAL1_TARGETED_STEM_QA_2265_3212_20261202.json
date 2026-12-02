@@ -1,0 +1,157 @@
+{
+  "status": "TWO_TARGETED_STEM_QA_GATES_CLOSED_OFFLINE",
+  "sourceHead": "2de6856029028385d6eab6d5e4ef10cc23f1acc2",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_OFFLINE_RELEASE_GATE_MATRIX_20261201.json",
+      "blob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c"
+    },
+    {
+      "path": "docs/bank-drafts/BANK_EXISTING_CONTENT_LEDGER_STAGE4_TITLE_REMEDIATION_20261201.json",
+      "blob": "5eba92eb6f383e960a6df5ff7f5183bd16b2e085"
+    },
+    {
+      "path": "docs/bank-drafts/EDITORIAL_REMEDIATION_BATCH01_20261130.json",
+      "blob": "cc70c44dc261bc57f606c11ed84d91361e2dc39d"
+    }
+  ],
+  "method": "Executed targeted JavaScript assertions on saved source records and independently checked bilingual stems and mathematics; no database, no runtime rendering, no human approval. This successor supersedes only TARGETED_CONTENT_QA on these two IDs; original matrix is immutable.",
+  "rows": [
+    {
+      "problemId": 2265,
+      "closedGate": "TARGETED_CONTENT_QA",
+      "result": "OFFLINE_PASS",
+      "sourceGuard": "c58c5acc5f06d163b7279bbbe70cf5aa",
+      "solutionGuard": "d8d93c505683499e2499c807f298554a",
+      "expectedBefore": {
+        "QuestionTextAr": "اختير وجهان متجاوران من مكعب يشتركان في حرف كامل. نضع نقطة عند كل رأس للوجهين، دون تكرار النقطة المشتركة. كم نقطة مختلفة نضع؟",
+        "QuestionTextEn": "Two adjacent faces of a cube share an entire edge. Mark every vertex of both faces, without marking a shared vertex twice. How many distinct points are marked?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "اختير وجهان متجاوران من مكعب يشتركان في حرف كامل. نضع نقطة عند كل رأس للوجهين، دون تكرار أي رأس مشترك. كم نقطة مختلفة نضع؟"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9049,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 9050,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 9051,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 9052,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 9050,
+      "checks": [
+        "matrix/stage4/original proposal agree exactly",
+        "Arabic stem only; English unchanged",
+        "four distinct ordered option IDs; one correct flag unchanged",
+        "independent mathematical solution and bilingual meaning checked"
+      ],
+      "math": {
+        "sharedVertices": 2,
+        "distinctVertices": 6,
+        "reason": "4+4−2=6; revised Arabic covers both shared vertices, matching English."
+      },
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL",
+        "STORED_SCENE_PENDING_RUNTIME_ACCEPTANCE",
+        "WEB_FLUTTER_EXPORT_DISCLOSURE_AND_PEDAGOGY_ACCEPTANCE"
+      ],
+      "humanApproval": false,
+      "officialFingerprintVerified": false,
+      "executionAllowed": false
+    },
+    {
+      "problemId": 3212,
+      "closedGate": "TARGETED_CONTENT_QA",
+      "result": "OFFLINE_PASS",
+      "sourceGuard": "7d4a72b8f9ef4b644669f4bca9402381",
+      "solutionGuard": "f3476c4cadef234b0c3c47cdb616105c",
+      "expectedBefore": {
+        "QuestionTextAr": "قدّر طالب مجموع 394 و587 بتقريب كل عدد إلى أقرب مئة. وجد زميله أن الناتج الدقيق 881. أي وصف صحيح؟ A: التقدير 1000 و881 أقل من الناتج الصحيح بمئة؛ B: التقدير 900 والناتج صحيح؛ C: التقدير 1000 والناتج صحيح؛ D: التقدير 1100.",
+        "QuestionTextEn": "A pupil estimates 394 + 587 by rounding each addend to the nearest hundred. A classmate reports an exact sum of 881. Which statement is correct? A: the estimate is 1000 and 881 is 100 below the correct sum; B: the estimate is 900 and the sum is correct; C: the estimate is 1000 and the sum is correct; D: the estimate is 1100."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "قدّر طالب مجموع 394 و587 بتقريب كل عدد إلى أقرب مئة. قال زميله إن ناتج جمعه الدقيق هو 881. أي وصف صحيح؟ A: التقدير 1000 و881 أقل من الناتج الصحيح بمئة؛ B: التقدير 900 والناتج صحيح؛ C: التقدير 1000 والناتج صحيح؛ D: التقدير 1100."
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 12837,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 12838,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 12839,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12840,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12837,
+      "checks": [
+        "matrix/stage4/original proposal agree exactly",
+        "Arabic stem only; English unchanged",
+        "four distinct ordered option IDs; one correct flag unchanged",
+        "independent mathematical solution and bilingual meaning checked"
+      ],
+      "math": {
+        "roundedAddends": [
+          400,
+          600
+        ],
+        "estimate": 1000,
+        "exact": 981,
+        "reported": 881,
+        "understatement": 100,
+        "optionTruth": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "reason": "A alone is true; the revised Arabic describes the pupil's claim rather than asserting 881 as fact."
+      },
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL"
+      ],
+      "humanApproval": false,
+      "officialFingerprintVerified": false,
+      "executionAllowed": false
+    }
+  ],
+  "productionReads": 0,
+  "productionWrites": 0,
+  "imports": 0,
+  "published": 0
+}
