@@ -177,7 +177,43 @@
       "historicalDigest": "8b6bf409668f1dc0cff7c2138bcfeb1b",
       "officialFingerprint": null,
       "executionAllowed": false,
-      "notes": []
+      "notes": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nحلها x=2.",
+          "after": "عند اختزال المتغير وبقاء مساواة خاطئة لا توجد حلول.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nمن الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "حلها x=2.",
+          "after": "من الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "If the variable cancels and a false equality remains, no solutions exist.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nIts solution is x=2.",
+          "after": "If the variable cancels and a false equality remains, no solutions exist.\n\n$2x+6=2x+5$\n\n1. $6=5$\n\n2. $6\\ne5$\n\n$2x+6-2x=2x+5-2x$\n\n$2(x+3)=2x+5$\n\n$2(x+3)-(2x+5)=1$\n\nDo not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "Its solution is x=2.",
+          "after": "Do not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        }
+      ]
     },
     {
       "problemId": 2571,
@@ -363,7 +399,57 @@
       "historicalDigest": "8704b0e490252aed6343330cf325f84c",
       "officialFingerprint": null,
       "executionAllowed": false,
-      "notes": []
+      "notes": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "طُرح عدد x من 17 ثم ضُرب الفرق في 3 فكان الناتج 24. ما x؟",
+          "after": "طُرح عدد $x$ من $17$ ثم ضُرب الفرق في $3$ فكان الناتج $24$. ما قيمة $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A number x is subtracted from 17, then the difference is multiplied by 3 to give 24. Find x.",
+          "after": "A number $x$ is subtracted from $17$, then the difference is multiplied by $3$ to give $24$. Find $x$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس الضرب ثم نوجد المطروح.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nهذا الفرق قبل الضرب.",
+          "after": "نعكس الضرب ثم نوجد المطروح.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nلا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "هذا الفرق قبل الضرب.",
+          "after": "لا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo multiplication, then find the subtrahend.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nThe difference before multiplication.",
+          "after": "Undo multiplication, then find the subtrahend.\n\n$3(17-x)=24$\n\n1. $17-x=8$\n\n2. $x=17-8=9$\n\n$17-x=24/3$\n\n$9$\n\n$3(17-9)=24$\n\nDo not confuse the difference $8$ with the subtracted number $x=9$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "The difference before multiplication.",
+          "after": "Do not confuse the difference $8$ with the subtracted number $x=9$."
+        }
+      ]
     },
     {
       "problemId": 2178,
@@ -571,7 +657,79 @@
       "historicalDigest": "95ad39b38f961d17b92e884b495453d3",
       "officialFingerprint": null,
       "executionAllowed": false,
-      "notes": []
+      "notes": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "ضُرب عدد مجهول x في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟",
+          "after": "ضُرب عدد مجهول $x$ في 4، ثم أضيف 9 إلى الناتج فأصبح 41. أي معادلة تمثل الوصف بالترتيب الصحيح؟"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي 4x.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات.",
+          "after": "نترجم العمليات حسب ترتيبها: الضرب أولاً ثم الجمع.\n\n$4x+9=41$\n\n1. الضرب في 4 يعطي $4x$.\n\n2. إضافة 9 تعطي الطرف الذي يساوي 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nانتبه إلى موضع الأقواس وترتيب العمليات."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "An unknown number x is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?",
+          "after": "An unknown number $x$ is multiplied by 4, then 9 is added to the result to give 41. Which equation represents the description in the correct order?"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives 4x.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order.",
+          "after": "Translate operations in order: multiplication first, then addition.\n\n$4x+9=41$\n\n1. Multiplication by 4 gives $4x$.\n\n2. Adding 9 gives the expression equal to 41.\n\n$4x+9=41$\n\n$4x+9=41$\n\n$4\\cdot8+9=41$\n\nPay attention to parentheses and operation order."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "الضرب في 4 يعطي 4x.",
+          "after": "الضرب في 4 يعطي $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "Multiplication by 4 gives 4x.",
+          "after": "Multiplication by 4 gives $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            1,
+            "Ar"
+          ],
+          "before": "أضف 9 إلى الناتج لا إلى x قبل الضرب.",
+          "after": "أضف 9 إلى الناتج لا إلى $x$ قبل الضرب."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            1,
+            "En"
+          ],
+          "before": "Add 9 to the product, not to x before multiplication.",
+          "after": "Add 9 to the product, not to $x$ before multiplication."
+        }
+      ]
     },
     {
       "problemId": 2328,
@@ -815,7 +973,115 @@
       "historicalDigest": "13daa26a59263af342e0e186ebc1eedf",
       "officialFingerprint": null,
       "executionAllowed": false,
-      "notes": []
+      "notes": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "حل المعادلة $x/5-3=4$.",
+          "after": "حل المعادلة $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 ناتج ضرب 5 في الفرق 4−3.",
+          "after": "نضيف 3 إلى الطرفين ثم نضرب الطرفين في 5.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nخطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Solve the equation $x/5-3=4$.",
+          "after": "Solve the equation $\\frac{x}{5}-3=4$."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $x/5=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$35/5-3=4$\n\n5 multiplies five by the difference 4−3.",
+          "after": "Add three to both sides, then multiply both sides by five.\n\n$x=5(4+3)$\n\n1. $\\frac{x}{5}=7$\n\n2. $x=35$\n\n$x=35$\n\n$35$\n\n$\\frac{35}{5}-3=4$\n\nCommon mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "$x/5=7$",
+          "after": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "$x/5=7$",
+          "after": "$\\frac{x}{5}=7$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$35/5-3=4$",
+          "after": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$35/5-3=4$",
+          "after": "$\\frac{35}{5}-3=4$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "5 ناتج ضرب 5 في الفرق 4−3.",
+          "after": "خطأ شائع: ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "5 multiplies five by the difference 4−3.",
+          "after": "Common mistake: multiplying $5$ by the difference $4-3$ instead of their sum."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason"
+          ],
+          "before": {
+            "Ar": "5 ناتج ضرب 5 في الفرق 4−3.",
+            "En": "5 multiplies five by the difference 4−3."
+          },
+          "after": {
+            "Ar": "ينتج $5$ من ضرب $5$ في الفرق $4-3$ بدلاً من مجموعهما $4+3$.",
+            "En": "The answer $5$ comes from multiplying $5$ by the difference $4-3$ instead of the sum $4+3$."
+          }
+        }
+      ]
     },
     {
       "problemId": 2384,
@@ -1024,7 +1290,66 @@
       "historicalDigest": "24199f1c82719a0fea5207ac8ac7afdd",
       "officialFingerprint": null,
       "executionAllowed": false,
-      "notes": []
+      "notes": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أضاف طالب 8 إلى عدد مجهول x ثم قسم المجموع على 4 فحصل على 11. ما x؟",
+          "after": "أضاف طالب 8 إلى عدد مجهول $x$ ثم قسم المجموع على 4 فحصل على 11. ما $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A pupil adds 8 to an unknown number x and divides the sum by 4 to obtain 11. What is x?",
+          "after": "A pupil adds 8 to an unknown number $x$ and divides the sum by 4 to obtain 11. What is $x$?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة.",
+          "after": "نعكس القسمة أولاً ثم الجمع، لأن الجمع وقع قبل القسمة.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$\\frac{36+8}{4}=11$\n\n3 يطرح 8 من الناتج النهائي مباشرة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo division first and then addition, since addition occurred before division.\n\n$(x+8)/4=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$(36+8)/4=11$\n\n3 subtracts eight directly from the final output.",
+          "after": "Undo division first and then addition, since addition occurred before division.\n\n$\\frac{x+8}{4}=11$\n\n1. $x+8=44$\n\n2. $x=44-8=36$\n\n$x=44-8=36$\n\n$36$\n\n$\\frac{36+8}{4}=11$\n\n3 subtracts eight directly from the final output."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "(x+8)/4=11",
+          "after": "\\frac{x+8}{4}=11"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$(36+8)/4=11$",
+          "after": "$\\frac{36+8}{4}=11$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$(36+8)/4=11$",
+          "after": "$\\frac{36+8}{4}=11$"
+        }
+      ]
     },
     {
       "problemId": 2600,
@@ -1212,6 +1537,56 @@
       "executionAllowed": false,
       "notes": [
         "Historical SQL already contains one literal backslash before cdot. No normalization on this snapshot; compare actual current source after authorization."
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أربع أكياس تحتوي العدد نفسه x من الكرات. أُزيلت 5 كرات من المجموع فبقي 27. ما x؟",
+          "after": "أربع أكياس تحتوي العدد نفسه $x$ من الكرات. أُزيلت 5 كرات من المجموع فبقي 27. ما $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Four bags contain the same number x of balls. Five balls are removed from the total, leaving 27. Find x.",
+          "after": "Four bags contain the same number $x$ of balls. Five balls are removed from the total, leaving 27. Find $x$."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nهذا العدد المزال.",
+          "after": "نعيد الخمس إلى المجموع ثم نقسم على أربعة.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=\\frac{27+5}{4}$\n\n$8$\n\n$4\\cdot8-5=27$\n\nهذا العدد المزال."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Restore the five balls and divide the total by four.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=(27+5)/4$\n\n$8$\n\n$4\\cdot8-5=27$\n\nThis is the removed count.",
+          "after": "Restore the five balls and divide the total by four.\n\n$4x-5=27$\n\n1. $4x=32$\n\n2. $x=8$\n\n$x=\\frac{27+5}{4}$\n\n$8$\n\n$4\\cdot8-5=27$\n\nThis is the removed count."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$x=(27+5)/4$",
+          "after": "$x=\\frac{27+5}{4}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$x=(27+5)/4$",
+          "after": "$x=\\frac{27+5}{4}$"
+        }
       ]
     },
     {
@@ -1495,6 +1870,107 @@
           "correct": false,
           "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
         }
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "لحل 6x+5=47، أي تعبير عددي يعطي قيمة x؟",
+          "after": "لحل المعادلة $6x+5=47$، أي تعبير عددي يعطي قيمة $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To solve 6x+5=47, which numerical expression gives x?",
+          "after": "To solve $6x+5=47$, which numerical expression gives $x$?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "x=(47-5)/6",
+          "after": "x=\\frac{47-5}{6}"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه.",
+          "after": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=\\frac{42}{6}=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$x=(47-5)/6$",
+          "after": "$x=\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "Ar"
+          ],
+          "before": "$(47-5)/6$",
+          "after": "$\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "$x=42/6=7$",
+          "after": "$x=\\frac{42}{6}=7$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting.",
+          "after": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=\\frac{42}{6}=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$x=(47-5)/6$",
+          "after": "$x=\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "En"
+          ],
+          "before": "$(47-5)/6$",
+          "after": "$\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "$x=42/6=7$",
+          "after": "$x=\\frac{42}{6}=7$"
+        }
       ]
     },
     {
@@ -1768,6 +2244,107 @@
           "correct": false,
           "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
         }
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "نريد تقدير 612÷29. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟",
+          "after": "نريد تقدير $612\\div29$. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To estimate 612÷29, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?",
+          "after": "To estimate $612\\div29$, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "600/30",
+          "after": "600\\div30"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نتبع دقة التقريب المحددة لكل عدد على حدة.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 أقرب إلى 30.",
+          "after": "نتبع دقة التقريب المحددة لكل عدد على حدة.\n\n$600\\div30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600\\div30=20$\n\n$600\\div30=20$\n\n$600\\div30$\n\n$30\\cdot20=600$\n\n29 أقرب إلى 30."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "Ar"
+          ],
+          "before": "$600/30$",
+          "after": "$600\\div30$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Follow the specified rounding precision for each number.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 is closer to 30.",
+          "after": "Follow the specified rounding precision for each number.\n\n$600\\div30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600\\div30=20$\n\n$600\\div30=20$\n\n$600\\div30$\n\n$30\\cdot20=600$\n\n29 is closer to 30."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "En"
+          ],
+          "before": "$600/30$",
+          "after": "$600\\div30$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        }
       ]
     },
     {
@@ -2013,7 +2590,101 @@
       "officialFingerprint": null,
       "executionAllowed": false,
       "notes": [],
-      "excludedOptionFormatting": []
+      "excludedOptionFormatting": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أي عدد هو الأصغر: −0.6، −3/4، −0.5، −1/4؟",
+          "after": "أي عدد هو الأصغر: $-0.6$، $-\\frac{3}{4}$، $-0.5$، $-\\frac{1}{4}$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Which number is smallest: −0.6, −3/4, −0.5, −1/4?",
+          "after": "Which number is smallest: $-0.6$, $-\\frac{3}{4}$, $-0.5$, or $-\\frac{1}{4}$?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75.",
+          "after": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-\\frac{1}{4}=-0.25$\n\n$-\\frac{1}{4}=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "$-3/4=-0.75$",
+          "after": "$-\\frac{3}{4}=-0.75$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75.",
+          "after": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-\\frac{1}{4}=-0.25$\n\n$-\\frac{1}{4}=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "$-3/4=-0.75$",
+          "after": "$-\\frac{3}{4}=-0.75$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        }
+      ]
     },
     {
       "problemId": 2498,
@@ -2232,7 +2903,87 @@
       "notes": [
         "Historical multiplication commands already contain one literal backslash; no change to them."
       ],
-      "excludedOptionFormatting": []
+      "excludedOptionFormatting": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "إذا كان x=7 حلاً للمعادلة 4x+b=39، فما قيمة b؟",
+          "after": "إذا كان $x=7$ حلاً للمعادلة $4x+b=39$، فما قيمة $b$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "If x=7 solves the equation 4x+b=39, what is b?",
+          "after": "If $x=7$ solves the equation $4x+b=39$, find $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            0,
+            "Ar"
+          ],
+          "before": "عوّض x بالعدد سبعة.",
+          "after": "عوّض $x$ بالعدد سبعة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason",
+            "Ar"
+          ],
+          "before": "هذه قيمة x لا b.",
+          "after": "هذه قيمة $x$ لا $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            2,
+            "Reason",
+            "Ar"
+          ],
+          "before": "هذا حاصل ضرب 4x.",
+          "after": "هذا حاصل ضرب $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            0,
+            "En"
+          ],
+          "before": "Substitute seven for x.",
+          "after": "Substitute seven for $x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason",
+            "En"
+          ],
+          "before": "This is x, not b.",
+          "after": "This is $x$, not $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            2,
+            "Reason",
+            "En"
+          ],
+          "before": "This is the product 4x.",
+          "after": "This is the product $4x$."
+        }
+      ]
     },
     {
       "problemId": 2599,
@@ -2415,7 +3166,57 @@
       "officialFingerprint": null,
       "executionAllowed": false,
       "notes": [],
-      "excludedOptionFormatting": []
+      "excludedOptionFormatting": [],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "كم عدداً صحيحاً يقع بين −2 و2 حصراً دون الطرفين؟",
+          "after": "كم عدداً صحيحاً يقع بين $-2$ و$2$ حصراً دون الطرفين؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "How many integers lie strictly between −2 and 2, excluding both endpoints?",
+          "after": "How many integers lie strictly between $-2$ and $2$, excluding both endpoints?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nأهمل الصفر.",
+          "after": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nخطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "List the interior integers including zero.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nOmits zero.",
+          "after": "List the interior integers including zero.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nCommon mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "أهمل الصفر.",
+          "after": "خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "Omits zero.",
+          "after": "Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them."
+        }
+      ]
     },
     {
       "problemId": 852,
@@ -2719,6 +3520,117 @@
       "notes": [
         "Original post-amendment values recovered from the pinned historically applied SQL payload; not current production proof.",
         "Flat and structured solutions synchronized; result, unit, distractors, options and IDs unchanged."
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. ثلاث حافلات تحمل 3×38=114 طالباً.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\nتبقى $152-145=7$ مقاعد فارغة.\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. Three buses carry 3×38=114 pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold $4\\times38=152$ pupils, which is enough for everyone.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\nThere are $152-145=7$ spare seats.\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "N=\\left\\lceil\\frac{145}{38}\\right\\rceil",
+          "after": "3\\times38=114<145\\leq152=4\\times38"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "ثلاث حافلات تحمل 3×38=114 طالباً.",
+          "after": "ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.",
+          "after": "يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.",
+          "after": "أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$152-145=7$",
+          "after": "تبقى $152-145=7$ مقاعد فارغة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "Three buses carry 3×38=114 pupils.",
+          "after": "Three buses hold only $3\\times38=114$ pupils."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "145−114=31 pupils remain and need another bus.",
+          "after": "There are $145-114=31$ pupils without seats, so one more bus is necessary."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "Four buses hold up to 152 pupils, so they suffice.",
+          "after": "Four buses hold $4\\times38=152$ pupils, which is enough for everyone."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$152-145=7$",
+          "after": "There are $152-145=7$ spare seats."
+        }
       ]
     },
     {
@@ -2951,6 +3863,73 @@
       "notes": [
         "Original post-amendment values recovered from the pinned historically applied SQL payload; not current production proof.",
         "Flat and structured solutions synchronized; result, unit, distractors, options and IDs unchanged."
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$N=L/l$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة.",
+          "after": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة.\n\n$\\frac{1200}{75}=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$N=L/l$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide total length by piece length; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing.",
+          "after": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide the rope length in centimeters by the piece length in centimeters; the division is exact.\n\n$\\frac{1200}{75}=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "N=L/l",
+          "after": "\\frac{1200}{75}=16"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.",
+          "after": "نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$1200/75=16$",
+          "after": "$\\frac{1200}{75}=16$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "Divide total length by piece length; the division is exact.",
+          "after": "Divide the rope length in centimeters by the piece length in centimeters; the division is exact."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$1200/75=16$",
+          "after": "$\\frac{1200}{75}=16$"
+        }
       ]
     },
     {
@@ -3128,6 +4107,126 @@
       "notes": [
         "Exact original flat values recovered and matched to the saved bilingual pipe MD5. Null structured before value comes from the later pinned snapshot in the canonical delta, not the historical candidate's proposed structure.",
         "Use the existing canonical merged proposal only; reconcile active g1-amend-614 before application; never replay the historical candidate."
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+          "after": "مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?",
+          "after": "A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.",
+                  "En": "The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                  "En": "The two perpendicular sides serve as base and height."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$36\\,\\mathrm{cm}^2$",
+                "En": "$36\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times36=9\\times8$",
+                "En": "$2\\times36=9\\times8$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                  "En": "This adds the sides instead of finding area."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                  "En": "This is the product before halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مربع طول الضلع 9.",
+                  "En": "This squares the 9 cm side."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "القانون المستخدم: مساحة المثلث القائم = (طول الضلع القائم الأول × طول الضلع القائم الثاني) ÷ 2. لأن الضلعين 9 و8 سم متعامدان، يمثّلان القاعدة والارتفاع: 9 × 8 ÷ 2 = 72 ÷ 2 = 36 سم².",
+          "after": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Rule used: Right-triangle area = (first perpendicular side × second perpendicular side) ÷ 2. The 9 cm and 8 cm sides meet at a right angle, so 9 × 8 ÷ 2 = 36 cm².",
+          "after": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$.\n\n2. The two perpendicular sides serve as base and height.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
       ]
     },
     {
@@ -3305,6 +4404,126 @@
       "notes": [
         "Exact original flat values recovered and matched to the saved bilingual pipe MD5. Null structured before value comes from the later pinned snapshot in the canonical delta, not the historical candidate's proposed structure.",
         "Use the existing canonical merged proposal only; reconcile active g1-amend-615 before application; never replay the historical candidate."
+      ],
+      "coalescedCandidateChanges": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+          "after": "مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?",
+          "after": "A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.",
+                  "En": "The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                  "En": "The 12 cm side is not the given perpendicular height and is not used."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$35\\,\\mathrm{cm}^2$",
+                "En": "$35\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times35=14\\times5$",
+                "En": "$2\\times35=14\\times5$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                  "En": "This halves 12 times 5 instead of the given base times height."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                  "En": "This multiplies 12 by 5 without halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                  "En": "This halves the product of the base and oblique side."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "القانون المستخدم: مساحة المثلث = (القاعدة × الارتفاع العمودي) ÷ 2. القاعدة 14 سم والارتفاع العمودي 5 سم، فنحسب 14 × 5 ÷ 2 = 35 سم². الضلع الآخر 12 سم ليس ارتفاعاً عمودياً؛ لا نستخدمه في هذا القانون.",
+          "after": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Rule used: Triangle area = (base × perpendicular height) ÷ 2. With base 14 cm and perpendicular height 5 cm, area = 14 × 5 ÷ 2 = 35 cm². The other 12 cm side is not the perpendicular height and is not used.",
+          "after": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
       ]
     }
   ],
@@ -3315,6 +4534,294 @@
     "approved": 0,
     "productionReads": 0,
     "productionWrites": 0,
-    "executionAllowed": false
+    "executionAllowed": false,
+    "coalescedRecoveredWritePaths": 116,
+    "candidateRoutesWithMaterializedFields": 42,
+    "isolatedMissingExactSource": 3
+  },
+  "routing": {
+    "status": "OFFLINE_PREPARATION_ROUTED_NOT_APPROVED_NOT_EXECUTABLE",
+    "baseBlob": "4ff05b523c57b014bb7efe77850a033e586add9c",
+    "probabilityOverlay": {
+      "path": "docs/bank-drafts/BANK_GOAL1_PROBABILITY_EXPLANATION_DELTA_1688_20261202.json",
+      "blob": "b3106ce879adab127e4b02814f98351af99d51d1",
+      "verifiedReplayOnCandidate": true
+    },
+    "rows": [
+      {
+        "problemId": 2329,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1610,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2439,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2520,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2444,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1614,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 58,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1663,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1712,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1580,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1582,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1583,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1954,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2297,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2355,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2210,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2654,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2571,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1659,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1688,
+        "route": "CANONICAL_PLUS_VERIFIED_CANDIDATE_OVERLAY",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2209,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2236,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1603,
+        "route": "EXACT_LEGACY_ADDED_ONCE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2301,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1764,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2299,
+        "route": "EXACT_LEGACY_MERGED_WITH_CANONICAL_BASE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2058,
+        "route": "COMPLETE_EXACT_PATH_PROPOSAL_KEEP_LEAF_WRITE_SCOPE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2178,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2328,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2555,
+        "route": "COMPLETE_EXACT_PATH_PROPOSAL_KEEP_LEAF_WRITE_SCOPE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 614,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 615,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2498,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2273,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2384,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2600,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 613,
+        "route": "ISOLATED_MISSING_EXACT_SOURCE",
+        "reason": "Historical authoring wave 05 and seed text recovered, but the later stored structured solution has different step count/values; exact flat and structured affected source still missing.",
+        "executionAllowed": false
+      },
+      {
+        "problemId": 616,
+        "route": "ISOLATED_MISSING_EXACT_SOURCE",
+        "reason": "Historical wave 05 contains a different step layout from the later saved repair description; exact affected current-era flat and structured source missing.",
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2263,
+        "route": "COMPLETE_EXACT_PATH_PROPOSAL_KEEP_LEAF_WRITE_SCOPE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1750,
+        "route": "ISOLATED_MISSING_EXACT_SOURCE",
+        "reason": "Historical school-application-wave.mjs authoring specification and published-expansion identity recovered, but exact published flat/structured source not established; no inferred before values.",
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2294,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 852,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 1589,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2295,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      },
+      {
+        "problemId": 2599,
+        "route": "RECOVERED_HISTORICAL_COALESCED_CANDIDATE",
+        "reason": null,
+        "executionAllowed": false
+      }
+    ],
+    "notes": [
+      "Use the coalesced candidate changes for each recovered row instead of replaying the sequential changes; never apply both. The 27 original complete proposals retain their original canonical dependencies and any exact-leaf write restrictions. The 1688 overlay is applied on the candidate only.",
+      "Three unresolved source cases remain isolated. Do not reopen absent new exact source evidence. No claims of final approval, current source equality, completed rendering or release eligibility. Historical rows and canonical routes must be reconciled with current source, active lineage and other-family precedence after authorization."
+    ]
   }
 }
