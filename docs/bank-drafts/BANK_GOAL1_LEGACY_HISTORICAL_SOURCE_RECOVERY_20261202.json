@@ -5,7 +5,7 @@
     "path": "docs/bank-drafts/BANK_GOAL1_CANONICAL_LEGACY_DELTA_20261201.json",
     "blob": "4ff05b523c57b014bb7efe77850a033e586add9c"
   },
-  "guard": "Historical executed SQL payloads read as text only; identity confirmed by unique ordered option values and flags against saved per-ID records, plus exact saved affected fields/fragments where available. Sequence-derived IDs are diagnostic, not official. Original source may have changed since publication. Before any authorized application, require official fingerprint and equality of all affected before values and option IDs/order/flags; reject on drift. Never execute historical SQL. Overlay on existing held candidate only, not independent replay. All human approval, renderer, current source and production freeze gates remain.",
+  "guard": "Historical executed SQL payloads read as text only; identity confirmed by unique ordered option values and flags against saved per-ID records, plus exact saved affected fields/fragments where available. Sequence-derived IDs are diagnostic, not official. Original source may have changed since publication. Before any authorized application, require official fingerprint and equality of all affected before values and option IDs/order/flags; reject on drift. Never execute historical SQL. Overlay on existing held candidate only, not independent replay. All human approval, renderer, current source and production freeze gates remain. For 614/615, source is the historical ExpectedLegacySolution with exact match to the later saved bilingual flat MD5, not a published SQL payload. Current source and active amendment lineage remain unverified.",
   "rows": [
     {
       "problemId": 2654,
@@ -2952,11 +2952,365 @@
         "Original post-amendment values recovered from the pinned historically applied SQL payload; not current production proof.",
         "Flat and structured solutions synchronized; result, unit, distractors, options and IDs unchanged."
       ]
+    },
+    {
+      "problemId": 614,
+      "source": {
+        "path": "content/editorial/g1-structured-amendments-wave05-20261124.json",
+        "commit": "c67272b6e52a673851c76efa6d47ce3b43df5129",
+        "blob": "66f4acd1c8f15f70515897e0b530cf1e263c0279",
+        "sourceProblemId": 614,
+        "orderedOptionsMatch": true,
+        "sourceType": "historical ExpectedLegacySolution matched against later saved solution guard",
+        "matchedBilingualFlatMd5": "3c97f12a8fc1bbed97ef7dd50351f77e",
+        "structuredNullEvidence": {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      },
+      "before": {
+        "QuestionTextAr": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "QuestionTextEn": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?",
+        "DetailedSolutionAr": "القانون المستخدم: مساحة المثلث القائم = (طول الضلع القائم الأول × طول الضلع القائم الثاني) ÷ 2. لأن الضلعين 9 و8 سم متعامدان، يمثّلان القاعدة والارتفاع: 9 × 8 ÷ 2 = 72 ÷ 2 = 36 سم².",
+        "DetailedSolutionEn": "Rule used: Right-triangle area = (first perpendicular side × second perpendicular side) ÷ 2. The 9 cm and 8 cm sides meet at a right angle, so 9 × 8 ÷ 2 = 36 cm².",
+        "EditorialDetailsJson": null
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+          "after": "مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?",
+          "after": "A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.",
+                  "En": "The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                  "En": "The two perpendicular sides serve as base and height."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$36\\,\\mathrm{cm}^2$",
+                "En": "$36\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times36=9\\times8$",
+                "En": "$2\\times36=9\\times8$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                  "En": "This adds the sides instead of finding area."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                  "En": "This is the product before halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا مربع طول الضلع 9.",
+                  "En": "This squares the 9 cm side."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "القانون المستخدم: مساحة المثلث القائم = (طول الضلع القائم الأول × طول الضلع القائم الثاني) ÷ 2. لأن الضلعين 9 و8 سم متعامدان، يمثّلان القاعدة والارتفاع: 9 × 8 ÷ 2 = 72 ÷ 2 = 36 سم².",
+          "after": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $9\\,\\mathrm{cm}$ والارتفاع العمودي $8\\,\\mathrm{cm}$.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Rule used: Right-triangle area = (first perpendicular side × second perpendicular side) ÷ 2. The 9 cm and 8 cm sides meet at a right angle, so 9 × 8 ÷ 2 = 36 cm².",
+          "after": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $9\\,\\mathrm{cm}$ and the perpendicular height is $8\\,\\mathrm{cm}$.\n\n2. The two perpendicular sides serve as base and height.\n\n$A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$\n\n$36\\,\\mathrm{cm}^2$\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
+      ],
+      "correctOptionId": 2446,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "historicalDigest": "e0d429399d3f5cd7f21ec0c4077adf02",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Exact original flat values recovered and matched to the saved bilingual pipe MD5. Null structured before value comes from the later pinned snapshot in the canonical delta, not the historical candidate's proposed structure.",
+        "Use the existing canonical merged proposal only; reconcile active g1-amend-614 before application; never replay the historical candidate."
+      ]
+    },
+    {
+      "problemId": 615,
+      "source": {
+        "path": "content/editorial/g1-structured-amendments-wave05-20261124.json",
+        "commit": "c67272b6e52a673851c76efa6d47ce3b43df5129",
+        "blob": "66f4acd1c8f15f70515897e0b530cf1e263c0279",
+        "sourceProblemId": 615,
+        "orderedOptionsMatch": true,
+        "sourceType": "historical ExpectedLegacySolution matched against later saved solution guard",
+        "matchedBilingualFlatMd5": "e9464e59e44b01cffcfbbc1665890c0a",
+        "structuredNullEvidence": {
+          "path": "docs/bank-drafts/QA_CONSOLIDATED_HISTORICAL_OVERLAPS_LIVE_REFRESH_20261201.json",
+          "blob": "f6d51f23fc828542ec614a0926ef59b54939ac7f"
+        }
+      },
+      "before": {
+        "QuestionTextAr": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "QuestionTextEn": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?",
+        "DetailedSolutionAr": "القانون المستخدم: مساحة المثلث = (القاعدة × الارتفاع العمودي) ÷ 2. القاعدة 14 سم والارتفاع العمودي 5 سم، فنحسب 14 × 5 ÷ 2 = 35 سم². الضلع الآخر 12 سم ليس ارتفاعاً عمودياً؛ لا نستخدمه في هذا القانون.",
+        "DetailedSolutionEn": "Rule used: Triangle area = (base × perpendicular height) ÷ 2. With base 14 cm and perpendicular height 5 cm, area = 14 × 5 ÷ 2 = 35 cm². The other 12 cm side is not the perpendicular height and is not used.",
+        "EditorialDetailsJson": null
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+          "after": "مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?",
+          "after": "A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson"
+          ],
+          "before": null,
+          "after": {
+            "DifficultyLevel": 1,
+            "Hints": [
+              {
+                "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+                "En": "Identify the base and perpendicular height."
+              },
+              {
+                "Ar": "احسب نصف حاصل ضربهما.",
+                "En": "Calculate half their product."
+              }
+            ],
+            "Solution": {
+              "Idea": {
+                "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+                "En": "A triangle has half the area of a parallelogram with the same base and height."
+              },
+              "FormulaLatex": "A=\\frac{bh}{2}",
+              "Steps": [
+                {
+                  "Ar": "القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.",
+                  "En": "The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$."
+                },
+                {
+                  "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                  "En": "The 12 cm side is not the given perpendicular height and is not used."
+                }
+              ],
+              "Substitution": {
+                "Ar": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$",
+                "En": "$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$"
+              },
+              "Result": {
+                "Ar": "$35\\,\\mathrm{cm}^2$",
+                "En": "$35\\,\\mathrm{cm}^2$"
+              },
+              "Unit": {
+                "Ar": "",
+                "En": ""
+              },
+              "Verification": {
+                "Ar": "$2\\times35=14\\times5$",
+                "En": "$2\\times35=14\\times5$"
+              },
+              "CommonError": {
+                "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+                "En": "Do not omit division by two or substitute an oblique side for the height."
+              }
+            },
+            "Distractors": [
+              {
+                "Order": 1,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                  "En": "This halves 12 times 5 instead of the given base times height."
+                }
+              },
+              {
+                "Order": 2,
+                "ErrorType": "",
+                "Reason": {
+                  "Ar": "",
+                  "En": ""
+                }
+              },
+              {
+                "Order": 3,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                  "En": "This multiplies 12 by 5 without halving."
+                }
+              },
+              {
+                "Order": 4,
+                "ErrorType": "misconception",
+                "Reason": {
+                  "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                  "En": "This halves the product of the base and oblique side."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "القانون المستخدم: مساحة المثلث = (القاعدة × الارتفاع العمودي) ÷ 2. القاعدة 14 سم والارتفاع العمودي 5 سم، فنحسب 14 × 5 ÷ 2 = 35 سم². الضلع الآخر 12 سم ليس ارتفاعاً عمودياً؛ لا نستخدمه في هذا القانون.",
+          "after": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac{bh}{2}$\n\n1. القاعدة $14\\,\\mathrm{cm}$ والارتفاع العمودي $5\\,\\mathrm{cm}$.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Rule used: Triangle area = (base × perpendicular height) ÷ 2. With base 14 cm and perpendicular height 5 cm, area = 14 × 5 ÷ 2 = 35 cm². The other 12 cm side is not the perpendicular height and is not used.",
+          "after": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac{bh}{2}$\n\n1. The base is $14\\,\\mathrm{cm}$ and the perpendicular height is $5\\,\\mathrm{cm}$.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$\n\n$35\\,\\mathrm{cm}^2$\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+        }
+      ],
+      "correctOptionId": 2450,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "historicalDigest": "d7b71958937ac387ea6c6552a6d5ca6f",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Exact original flat values recovered and matched to the saved bilingual pipe MD5. Null structured before value comes from the later pinned snapshot in the canonical delta, not the historical candidate's proposed structure.",
+        "Use the existing canonical merged proposal only; reconcile active g1-amend-615 before application; never replay the historical candidate."
+      ]
     }
   ],
   "summary": {
-    "historicalSourceRecovered": 13,
-    "materializedHistoricalCandidateFields": 124,
+    "historicalSourceRecovered": 15,
+    "materializedHistoricalCandidateFields": 134,
     "currentSourceVerified": 0,
     "approved": 0,
     "productionReads": 0,
