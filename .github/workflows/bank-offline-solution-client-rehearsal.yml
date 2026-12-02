@@ -52,7 +52,7 @@ jobs:
           candidate=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"audit/docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_CLIENT_CANDIDATE_20261202.json"
           def blob(p):
               return subprocess.check_output(["git","hash-object",str(p)],text=True).strip()
-          assert blob(candidate)=="f76e62d59f7d7cddf25abfc63a6c8474dc506a35"
+          assert blob(candidate)=="738348e3ec5e7c57d45db4e4e6c5c7743f57c68b"
           data=json.loads(candidate.read_text(encoding="utf-8"))
           assert data["realSceneAttachments"]==data["productionReads"]==data["productionWrites"]==0
           repository=os.environ["CLIENT_REPOSITORY"]
@@ -99,6 +99,7 @@ jobs:
         if: matrix.kind == 'flutter'
         with:
           channel: stable
+          flutter-version: '3.38.10'
       - name: Flutter locked dependencies and full source analyzer
         if: matrix.kind == 'flutter'
         run: |

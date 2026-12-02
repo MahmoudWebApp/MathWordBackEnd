@@ -38,7 +38,7 @@
         },
         {
           "before": "                        {youtubeUrl && <YoutubeEmbed url={youtubeUrl}/>}",
-          "after": "                        {resultDialog && showResult && !retryMode && !isFetching && !query.error &&\n                          isAuthenticated && user?.Role==='Student' && !!studentProblem &&\n                          (localAnswerResult?.IsCorrect??studentProblem.IsSolved) &&\n                          <SolvedDiagram key={JSON.stringify([viewerKey,user.Id,problemId,locale,studentProblem.PracticeScopeId,studentProblem.PracticeCycleVersion])} problemId={problemId} locale={locale}/>}\n                        {youtubeUrl && <YoutubeEmbed url={youtubeUrl}/>} "
+          "after": "                        {resultDialog && showResult && !retryMode && !isFetching && !query.error &&\n                          isAuthenticated && user?.Role==='Student' && !!studentProblem &&\n                          (localAnswerResult?.IsCorrect??studentProblem.IsSolved) &&\n                          <SolvedDiagram key={JSON.stringify([viewerKey,user.Id,problemId,locale,studentProblem.PracticeScopeId,studentProblem.PracticeCycleVersion])} problemId={problemId} locale={locale}/>}\n                        {youtubeUrl && <YoutubeEmbed url={youtubeUrl}/>}"
         }
       ]
     },
