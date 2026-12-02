@@ -14,6 +14,7 @@ import subprocess
 import sys
 
 KEY = "ci-reviewed-bank-synthetic-one"
+RETIRED_KEY = "ci-reviewed-bank-synthetic-retired"
 SKILL = "ci-reviewed-bank-synthetic-skill"
 TRACK = "ci-reviewed-bank-synthetic-track"
 ID = 910001
@@ -46,7 +47,7 @@ def prepare(audit, base):
     assert audit.name=="audit" and base.name=="base" and audit.parent==base.parent
     manifest = audit/"docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json"
     raw = manifest.read_bytes()
-    assert blob(raw) == "a089af999784ae761949ab48c70742794ae3ef41"
+    assert blob(raw) == "ef93bfdabd19f06daa8f45fe32d28535ec1d186b"
     d = json.loads(raw)
     assert d["summary"]["realApprovedRows"] == 0
     assert len(d["controllerReplacements"]) == 8
@@ -81,6 +82,9 @@ def prepare(audit, base):
     encoded=base64.b64encode(json.dumps(CONTENT,ensure_ascii=False,separators=(",",":")).encode()).decode()
     init='new Dictionary<string,ReviewedBankEntry>(StringComparer.Ordinal) { ["'+KEY+'"] = SyntheticEntry() }'
     registry=registry.replace(empty,init,1)
+    retired_empty="Array.Empty<string>().ToFrozenSet(StringComparer.Ordinal)"
+    assert registry.count(retired_empty)==1
+    registry=registry.replace(retired_empty, 'new[] { "'+RETIRED_KEY+'" }.ToFrozenSet(StringComparer.Ordinal)', 1)
     close=registry.rfind("}")
     assert close>0
     registry=registry[:close]+'''
@@ -140,6 +144,13 @@ COMMIT;""")
     unknown["Content"]["Question"]=pair("سؤال اختبار آخر", "Another CI test question")
     rejected=send([unknown],False,400)
     assert "StructuredSolutionRequired" in rejected["Items"][0]["Errors"]
+    retired=copy.deepcopy(row)
+    retired["ContentKey"]=RETIRED_KEY
+    retired["Content"]["Solution"]["Unit"]=pair("عدد", "count")
+    for confirm in (False,True):
+        rejected=send([retired],confirm,400)
+        assert "ReviewedBankAuthorizationRetired" in rejected["Items"][0]["Errors"]
+    assert count()==before and markers()==0
     assert send([row],False,200)["Ready"]==1
     assert count()==before and markers()==0
     send([row,unknown],True,400)
@@ -170,6 +181,20 @@ COMMIT;""")
     rejected=call("PUT",route,400,{"Revision":0,"Content":changed["Content"]})
     assert "ReviewedBankContentMismatch" in rejected["Errors"]
     assert call("GET",route,200)["Content"]==original["Content"]
+    # Simulate a previously issued key being retired, only in the disposable DB.
+    sql(f"""UPDATE "CurriculumDraftItems" SET "ContentKey"='{RETIRED_KEY}' WHERE "Id"={did}""")
+    try:
+        retired_replay=copy.deepcopy(row)
+        retired_replay["ContentKey"]=RETIRED_KEY
+        rejected=send([retired_replay],True,400)
+        assert "ReviewedBankAuthorizationRetired" in rejected["Items"][0]["Errors"]
+        blocked=call("PUT",route,400,{"Revision":0,"Content":retired["Content"]})
+        assert "ReviewedBankAuthorizationRetired" in blocked["Errors"]
+        blocked=call("POST",route+"/submit",400,{"Revision":0})
+        assert "ReviewedBankAuthorizationRetired" in blocked["Errors"]
+        assert call("GET",route,200)["Content"]==original["Content"]
+    finally:
+        sql(f"""UPDATE "CurriculumDraftItems" SET "ContentKey"='{KEY}' WHERE "Id"={did}""")
     marker=int(sql(f"""SELECT "Id" FROM "PlatformActivityEvents" WHERE "Action"='ReviewedBankDraftImported' AND "ResourceId"='{did}'"""))
     def hide_marker():
         sql(f"""UPDATE "PlatformActivityEvents" SET "Action"='ci-marker-held' WHERE "Id"={marker}""")
@@ -212,7 +237,7 @@ COMMIT;""")
     print(json.dumps({"syntheticRegistered":1,"realApprovedRows":0,
         "unknownStrictRejected":True,"exactPreviewNoWrites":True,"atomicRollback":True,
         "changedDigestRejected":True,"exactReplay":True,"mutatedEditRejected":True,
-        "missingMarkerReplaySubmitReviewPublishRejected":True,"syntheticPublished":1,
+        "missingMarkerReplaySubmitReviewPublishRejected":True,"retiredStrictPreviewConfirmReplayEditSubmitRejected":True,"syntheticPublished":1,
         "realBankPublished":0,"productionTaxonomyVerified":False}),flush=True)
 
 if __name__=="__main__":

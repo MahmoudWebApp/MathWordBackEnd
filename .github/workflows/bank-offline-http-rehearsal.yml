@@ -55,7 +55,7 @@ jobs:
           git diff --check
           python3 -m py_compile tests/integration_editorial_wizard.py
           script="$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-reviewed-bank-policy-http-v2-offline.py"
-          test "$(git hash-object "$script")" = f142e1e671f019c4404ed1fda3927e64c2860269
+          test "$(git hash-object "$script")" = ee36c8767553b8d103183c64419f373629ddedbe
           python3 -m py_compile "$script"
           python3 "$script" prepare "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base"
           git diff --check

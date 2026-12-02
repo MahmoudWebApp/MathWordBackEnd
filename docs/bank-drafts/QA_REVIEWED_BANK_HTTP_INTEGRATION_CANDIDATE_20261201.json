@@ -34,7 +34,7 @@
     },
     {
       "before": "    private async Task<List<string>> Validate(WizardProblem p,CancellationToken ct,CurriculumDraftItem d)\n",
-      "after": "    // The approval registry is server-owned and EMPTY until explicit math/taxonomy review.\n    // The marker is written in the same transaction as the first approved addition.\n    // Missing or retired evidence fails closed; no migration or backfill is implied.\n    private const string ReviewedBankImportAction=\"ReviewedBankDraftImported\";\n    private async Task<List<string>?> ReviewedBankErrors(WizardProblem p,CurriculumDraftItem d,bool newImport,CancellationToken ct)\n    {\n        if(!ReviewedBankImportRegistry.Entries.TryGetValue(d.ContentKey,out var entry))return null;\n        if(IsReservedAdditionImportKey(d.ContentKey)||d.ContentKey.StartsWith(\"g1-wording-\",StringComparison.Ordinal)||\n            d.ContentKey.StartsWith(\"g1-hint-\",StringComparison.Ordinal)||d.SourceProblemId.HasValue||\n            d.SourceFingerprint is not null||d.TopicProposalId.HasValue||\n            !string.Equals(entry.PrimarySkillKey,d.PrimarySkillKey,StringComparison.Ordinal))\n            return new(){\"ReviewedBankProvenanceRequired\"};\n        if(newImport)\n        {\n            if(!Admin||d.Id!=0||d.OwnerUserId!=ActorId)return new(){\"ReviewedBankProvenanceRequired\"};\n        }\n        else\n        {\n            var id=d.Id.ToString();\n            if(d.Id<=0||!await db.PlatformActivityEvents.AsNoTracking().AnyAsync(e=>\n                e.Action==ReviewedBankImportAction&&e.Resource==\"EditorialProblem\"&&e.ResourceId==id&&\n                e.Origin==\"api\"&&e.ActorRole==\"Admin\",ct))\n                return new(){\"ReviewedBankProvenanceRequired\"};\n        }\n        return ReviewedBankOmissionPolicy.Validate(p,d.ContentKey,ReviewedBankImportRegistry.Authorizations);\n    }\n    private async Task<List<string>> Validate(WizardProblem p,CancellationToken ct,CurriculumDraftItem d,bool newReviewedImport=false)\n"
+      "after": "    // The approval registry is server-owned and EMPTY until explicit math/taxonomy review.\n    // The marker is written in the same transaction as the first approved addition.\n    // Missing or retired evidence fails closed; no migration or backfill is implied.\n    private const string ReviewedBankImportAction=\"ReviewedBankDraftImported\";\n    private async Task<List<string>?> ReviewedBankErrors(WizardProblem p,CurriculumDraftItem d,bool newImport,CancellationToken ct)\n    {\n        // A retired authorization must retain a permanent server-owned tombstone.\n        if(ReviewedBankImportRegistry.RetiredKeys.Contains(d.ContentKey))return new(){\"ReviewedBankAuthorizationRetired\"};\n        if(!ReviewedBankImportRegistry.Entries.TryGetValue(d.ContentKey,out var entry))return null;\n        if(IsReservedAdditionImportKey(d.ContentKey)||d.ContentKey.StartsWith(\"g1-wording-\",StringComparison.Ordinal)||\n            d.ContentKey.StartsWith(\"g1-hint-\",StringComparison.Ordinal)||d.SourceProblemId.HasValue||\n            d.SourceFingerprint is not null||d.TopicProposalId.HasValue||\n            !string.Equals(entry.PrimarySkillKey,d.PrimarySkillKey,StringComparison.Ordinal))\n            return new(){\"ReviewedBankProvenanceRequired\"};\n        if(newImport)\n        {\n            if(!Admin||d.Id!=0||d.OwnerUserId!=ActorId)return new(){\"ReviewedBankProvenanceRequired\"};\n        }\n        else\n        {\n            var id=d.Id.ToString();\n            if(d.Id<=0||!await db.PlatformActivityEvents.AsNoTracking().AnyAsync(e=>\n                e.Action==ReviewedBankImportAction&&e.Resource==\"EditorialProblem\"&&e.ResourceId==id&&\n                e.Origin==\"api\"&&e.ActorRole==\"Admin\",ct))\n                return new(){\"ReviewedBankProvenanceRequired\"};\n        }\n        return ReviewedBankOmissionPolicy.Validate(p,d.ContentKey,ReviewedBankImportRegistry.Authorizations);\n    }\n    private async Task<List<string>> Validate(WizardProblem p,CancellationToken ct,CurriculumDraftItem d,bool newReviewedImport=false)\n"
     },
     {
       "before": "        var errors=WizardProblemContract.Validate(p,allowManual,allowOptionalSolutionFields:interactive);if(errors.Count>0)return errors;",
@@ -46,7 +46,7 @@
     },
     {
       "before": "                    if(errors.Count==0 && SameAdditionImport(existing,row.PrimarySkillKey,p))",
-      "after": "                    if(ReviewedBankImportRegistry.Entries.ContainsKey(row.ContentKey))\n                        errors.AddRange(await ReviewedBankErrors(p,existing,false,ct)??new List<string>());\n                    if(errors.Count==0 && SameAdditionImport(existing,row.PrimarySkillKey,p))"
+      "after": "                    if(ReviewedBankImportRegistry.IsManagedKey(row.ContentKey))\n                        errors.AddRange(await ReviewedBankErrors(p,existing,false,ct)??new List<string>());\n                    if(errors.Count==0 && SameAdditionImport(existing,row.PrimarySkillKey,p))"
     },
     {
       "before": "                if(errors.Count==0)errors.AddRange(await Validate(p,ct,draft));",
@@ -58,7 +58,7 @@
     },
     {
       "before": "        if(reviewing){\n            var errors=await Validate(input.Content,ct,d);\n            if(errors.Count>0)return BadRequest(new{Message=\"EditorialValidationFailed\",Errors=errors});\n            d.EditorialStatus=\"PendingReview\";d.ReviewedAtUtc=null;d.ReviewedByUserId=null;d.ReviewNote=null;\n        }",
-      "after": "        if(reviewing||ReviewedBankImportRegistry.Entries.ContainsKey(d.ContentKey)){\n            var errors=await Validate(input.Content,ct,d);\n            if(errors.Count>0)return BadRequest(new{Message=\"EditorialValidationFailed\",Errors=errors});\n            if(reviewing){d.EditorialStatus=\"PendingReview\";d.ReviewedAtUtc=null;d.ReviewedByUserId=null;d.ReviewNote=null;}\n        }"
+      "after": "        if(reviewing||ReviewedBankImportRegistry.IsManagedKey(d.ContentKey)){\n            var errors=await Validate(input.Content,ct,d);\n            if(errors.Count>0)return BadRequest(new{Message=\"EditorialValidationFailed\",Errors=errors});\n            if(reviewing){d.EditorialStatus=\"PendingReview\";d.ReviewedAtUtc=null;d.ReviewedByUserId=null;d.ReviewNote=null;}\n        }"
     }
   ],
   "additionalFiles": [
@@ -68,7 +68,7 @@
     },
     {
       "path": "Services/ReviewedBankImportRegistry.cs",
-      "content": "// OFFLINE candidate only. No real approval entries. Do not populate from request/fixtures.\nusing System.Collections.ObjectModel;\nnamespace MathSuper.OfflineReview;\ninternal sealed record ReviewedBankEntry(string PrimarySkillKey,ReviewedAuthorization Authorization);\ninternal static class ReviewedBankImportRegistry\n{\n    internal static IReadOnlyDictionary<string,ReviewedBankEntry> Entries { get; } =\n        new ReadOnlyDictionary<string,ReviewedBankEntry>(new Dictionary<string,ReviewedBankEntry>(StringComparer.Ordinal));\n    internal static IReadOnlyDictionary<string,ReviewedAuthorization> Authorizations { get; } =\n        new ReadOnlyDictionary<string,ReviewedAuthorization>(Entries.ToDictionary(x=>x.Key,x=>x.Value.Authorization,StringComparer.Ordinal));\n}\n"
+      "content": "// OFFLINE candidate only. No real approval entries. Do not populate from request/fixtures.\nusing System.Collections.ObjectModel;\nusing System.Collections.Frozen;\nnamespace MathSuper.OfflineReview;\ninternal sealed record ReviewedBankEntry(string PrimarySkillKey,ReviewedAuthorization Authorization);\ninternal static class ReviewedBankImportRegistry\n{\n    internal static IReadOnlyDictionary<string,ReviewedBankEntry> Entries { get; } =\n        new ReadOnlyDictionary<string,ReviewedBankEntry>(new Dictionary<string,ReviewedBankEntry>(StringComparer.Ordinal));\n    // Never delete an issued key when retiring approval: move it here permanently.\n    // No real approved or retired keys are committed in this candidate.\n    internal static IReadOnlySet<string> RetiredKeys { get; } = Array.Empty<string>().ToFrozenSet(StringComparer.Ordinal);\n    internal static bool IsManagedKey(string key) => Entries.ContainsKey(key)||RetiredKeys.Contains(key);\n    internal static IReadOnlyDictionary<string,ReviewedAuthorization> Authorizations { get; } =\n        new ReadOnlyDictionary<string,ReviewedAuthorization>(Entries.ToDictionary(x=>x.Key,x=>x.Value.Authorization,StringComparer.Ordinal));\n}\n"
     }
   ],
   "summary": {
@@ -82,13 +82,15 @@
   "decisions": [
     "Use existing append-only editorial activity marker as candidate server-owned provenance rather than a new database column. Marker written transactionally after new exact registered draft insertion; no marker means fail closed, including replay.",
     "Only approved registered keys trigger marker lookup; all ordinary imports preserve strict validation. Registry also binds stable skill key and exact resolved content digest. Sort resolved track IDs for registered additions only.",
-    "No client flags, no registry built from incoming payload, no migration, no actual production code changes. Existing interactive routes unchanged for unregistered keys."
+    "No client flags, no registry built from incoming payload, no migration, no actual production code changes. Existing interactive routes unchanged for unregistered keys.",
+    "Retired reviewed-bank keys remain permanent server-owned tombstones; they cannot fall through to ordinary strict import/edit/replay/review/publication even when content is strict-valid. No real tombstones are populated."
   ],
   "holds": [
     "Need isolated compile and synthetic HTTP positive/negative tests for new import, missing marker, replay, edited content, submit/review/publish, rollback and old interactive flow.",
     "Audit retention/immutability and query performance must be independently reviewed before adoption; marker query only for registered keys and missing marker fails closed. If unsuitable, use explicit persisted provenance field with reviewed migration instead.",
     "Real registry must remain empty until explicit human math approval and trusted taxonomy resolution. UI optional-field presentation not changed.",
-    "Do not apply to production or authorize publication."
+    "Do not apply to production or authorize publication.",
+    "Runtime test for the new retirement guard pending; operational registry retirement must atomically retain each issued key as a tombstone; do not silently delete issued keys."
   ],
   "testMatrix": [
     "Unknown blank Unit remains rejected",
@@ -101,6 +103,7 @@
     "Mixed invalid batch rolls back drafts and markers",
     "Marker removal fails closed",
     "Reserved prefixes rejected",
-    "Nonregistered interactive and ordinary strict lifecycle unchanged"
+    "Nonregistered interactive and ordinary strict lifecycle unchanged",
+    "Retired synthetic key rejects strict-valid preview/confirm and existing draft replay/edit/submit; registry remains empty of real authorizations and tombstones."
   ]
 }
