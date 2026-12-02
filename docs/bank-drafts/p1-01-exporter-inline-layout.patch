@@ -1,0 +1,182 @@
+diff --git a/Services/ProblemDocumentExporter.cs b/Services/ProblemDocumentExporter.cs
+--- a/Services/ProblemDocumentExporter.cs
++++ b/Services/ProblemDocumentExporter.cs
+@@ -19,7 +19,8 @@
+ public static class ProblemDocumentExporter
+ {
+     private sealed record Part(string Text, string Color = "273345", bool Heading = false, byte[]? Png = null,
+-        float Width = 0, float Height = 0, string? OptionLabel = null, bool Correct = false);
++        float Width = 0, float Height = 0, string? OptionLabel = null, bool Correct = false,
++        IReadOnlyList<Part>? Runs = null);
+     private const string Purple="5C24FF", Pink="FF2399";
+     private static readonly Regex MathTokens = new(
+         @"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\r\n])+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])",
+@@ -229,27 +230,56 @@
+         void Rich(string value)
+         {
+             var line=new System.Text.StringBuilder();
+-            void Flush()
++            var runs=new List<Part>();
++            void FlushText()
+             {
+                 if(line.Length==0)return;
+-                var text=line.ToString().Trim();line.Clear();
+-                if(text.Length>0)items.Add(new Part(text));
++                runs.Add(new Part(line.ToString()));line.Clear();
+             }
++            void CheckLimit()
++            {
++                if(items.Sum(p=>p.Runs?.Count??1)+runs.Count>180)
++                    throw new InvalidDataException("Too many document elements");
++            }
++            void Flush()
++            {
++                FlushText();
++                if(runs.Count==0)return;
++                if(runs[0].Png is null)runs[0]=runs[0] with {Text=runs[0].Text.TrimStart()};
++                if(runs[^1].Png is null)runs[^1]=runs[^1] with {Text=runs[^1].Text.TrimEnd()};
++                runs.RemoveAll(r=>r.Png is null&&r.Text.Length==0);
++                CheckLimit();
++                if(runs.Count==1)items.Add(runs[0]);
++                else if(runs.Count>1)
++                    items.Add(new Part(string.Concat(runs.Select(r=>r.Text)),Runs:runs.ToArray()));
++                runs.Clear();
++            }
+             foreach(var token in MathTokens.Split(value))
+             {
+                 ct.ThrowIfCancellationRequested();
+-                if(items.Count>180)throw new InvalidDataException("Too many document elements");
++                CheckLimit();
+                 if(MathTokens.IsMatch(token))
+                 {
+                     var tex=Unwrap(token);
+-                    if(PlainMath(tex) is string plain)
++                    // Preserve explicit display equations as independent blocks.
++                    // Inline equations remain in the paragraph, including images.
++                    if(token.StartsWith("$$",StringComparison.Ordinal)||
++                       token.StartsWith(@"\[",StringComparison.Ordinal))
+                     {
+-                        line.Append(Ltr(plain));
++                        Flush();
++                        items.Add(Equation(tex));
+                     }
++                    else if(PlainMath(tex) is string plain)
++                        line.Append(Ltr(plain));
+                     else
+                     {
+-                        Flush();
+-                        items.Add(Equation(tex));
++                        var equation=Equation(tex);
++                        if(equation.Png is null)line.Append(equation.Text);
++                        else
++                        {
++                            FlushText();
++                            runs.Add(equation);
++                        }
+                     }
+                 }
+                 else
+@@ -263,6 +293,7 @@
+                 }
+             }
+             Flush();
++            CheckLimit();
+         }
+         // The title is a list preview; the question is the authoritative
+         // full prompt. Do not print the preview a second time.
+@@ -363,6 +394,18 @@
+                             if(p.Correct)row.AutoItem().AlignMiddle().Text(ar?"صحيحة":"Correct").FontSize(10).Bold().FontColor("#15803D");
+                         });
+                     }
++                    else if(p.Runs is not null)col.Item().Text(text=>{
++                        foreach(var run in p.Runs)
++                        {
++                            if(run.Png is null)text.Span(run.Text).FontColor("#"+p.Color);
++                            else
++                            {
++                                if(ar)text.Span("\u2066");
++                                text.Element().Width(run.Width).Height(run.Height).Image(run.Png).FitArea();
++                                if(ar)text.Span("\u2069");
++                            }
++                        }
++                    });
+                     else if(p.Png is not null)col.Item().AlignCenter().Width(p.Width).Height(p.Height).Image(p.Png).FitArea();
+                     else if(p.Heading)col.Item().PaddingTop(4).Text(p.Text).Bold().FontSize(13).FontColor("#"+p.Color);
+                     else col.Item().Text(p.Text).FontColor("#"+p.Color);
+@@ -392,42 +435,47 @@
+             var body=new XElement(w+"body");var n=0;
+             foreach(var p in parts)
+             {
++                var rtl=ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]");
+                 var props=new XElement(w+"pPr",
+                     p.OptionLabel!=null?new XElement(w+"shd",new XAttribute(w+"fill",p.Correct?"ECFDF5":"F8FAFC")):null,
+-                    ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]")?new XElement(w+"bidi"):null,
++                    rtl?new XElement(w+"bidi"):null,
+                     new XElement(w+"spacing",new XAttribute(w+"after","50")),
+-                    new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null&&p.OptionLabel==null?"center":ar?"right":"left")));
++                    // Logical start is the right edge of an RTL paragraph.
++                    new XElement(w+"jc",new XAttribute(w+"val",p.Png!=null&&p.OptionLabel==null?"center":rtl?"start":ar?"right":"left")));
+                 if(p.Heading)props.AddFirst(new XElement(w+"keepNext"));
+                 var paragraph=new XElement(w+"p",props);
+                 if(p.OptionLabel!=null)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val",p.Color))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.OptionLabel+" ")));
+-                if(p.Png is null)
+-                {
+-                    var sz=p.Heading?"26":"22";
+-                    paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",
+-                        new XElement(w+"rFonts",new XAttribute(w+"ascii","Arial"),new XAttribute(w+"hAnsi","Arial"),new XAttribute(w+"cs","Arial")),
+-                        p.Heading?new XElement(w+"b"):null,p.Heading?new XElement(w+"bCs"):null,
+-                        new XElement(w+"color",new XAttribute(w+"val",p.Color)),
+-                        new XElement(w+"sz",new XAttribute(w+"val",sz)),new XElement(w+"szCs",new XAttribute(w+"val",sz)),
+-                        ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]")?new XElement(w+"rtl"):null,
+-                        new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi",ar?"ar":"en-US"))),
+-                        new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.Text)));
+-                }
+-                else
++                foreach(var run in p.Runs ?? new[]{p})
+                 {
+-                    n++;var id="rId"+n;var name="image"+n+".png";
+-                    using(var stream=zip.CreateEntry("word/media/"+name).Open())stream.Write(p.Png);
+-                    relationships.Add(new XElement(rel+"Relationship",new XAttribute("Id",id),
+-                        new XAttribute("Type",r.NamespaceName+"/image"),new XAttribute("Target","media/"+name)));
+-                    var cx=(long)(p.Width*12700);var cy=(long)(p.Height*12700);
+-                    XElement Extent(XNamespace ns,string tag)=>new(ns+tag,new XAttribute("cx",cx),new XAttribute("cy",cy));
+-                    var picture=new XElement(pic+"pic",
+-                        new XElement(pic+"nvPicPr",new XElement(pic+"cNvPr",new XAttribute("id",n),new XAttribute("name",name)),new XElement(pic+"cNvPicPr")),
+-                        new XElement(pic+"blipFill",new XElement(a+"blip",new XAttribute(r+"embed",id)),new XElement(a+"stretch",new XElement(a+"fillRect"))),
+-                        new XElement(pic+"spPr",new XElement(a+"xfrm",new XElement(a+"off",new XAttribute("x",0),new XAttribute("y",0)),Extent(a,"ext")),
+-                            new XElement(a+"prstGeom",new XAttribute("prst","rect"),new XElement(a+"avLst"))));
+-                    paragraph.Add(new XElement(w+"r",new XElement(w+"drawing",new XElement(wp+"inline",
+-                        Extent(wp,"extent"),new XElement(wp+"docPr",new XAttribute("id",n),new XAttribute("name",name),new XAttribute("descr",p.Text)),
+-                        new XElement(a+"graphic",new XElement(a+"graphicData",new XAttribute("uri",pic.NamespaceName),picture))))));
++                    if(run.Png is null)
++                    {
++                        var sz=p.Heading?"26":"22";
++                        paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",
++                            new XElement(w+"rFonts",new XAttribute(w+"ascii","Arial"),new XAttribute(w+"hAnsi","Arial"),new XAttribute(w+"cs","Arial")),
++                            p.Heading?new XElement(w+"b"):null,p.Heading?new XElement(w+"bCs"):null,
++                            new XElement(w+"color",new XAttribute(w+"val",p.Color)),
++                            new XElement(w+"sz",new XAttribute(w+"val",sz)),new XElement(w+"szCs",new XAttribute(w+"val",sz)),
++                            ar&&Regex.IsMatch(run.Text,@"[\u0600-\u06FF]")?new XElement(w+"rtl"):null,
++                            new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi",ar?"ar":"en-US"))),
++                            new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),run.Text)));
++                    }
++                    else
++                    {
++                        n++;var id="rId"+n;var name="image"+n+".png";
++                        using(var stream=zip.CreateEntry("word/media/"+name).Open())stream.Write(run.Png);
++                        relationships.Add(new XElement(rel+"Relationship",new XAttribute("Id",id),
++                            new XAttribute("Type",r.NamespaceName+"/image"),new XAttribute("Target","media/"+name)));
++                        var cx=(long)(run.Width*12700);var cy=(long)(run.Height*12700);
++                        XElement Extent(XNamespace ns,string tag)=>new(ns+tag,new XAttribute("cx",cx),new XAttribute("cy",cy));
++                        var picture=new XElement(pic+"pic",
++                            new XElement(pic+"nvPicPr",new XElement(pic+"cNvPr",new XAttribute("id",n),new XAttribute("name",name)),new XElement(pic+"cNvPicPr")),
++                            new XElement(pic+"blipFill",new XElement(a+"blip",new XAttribute(r+"embed",id)),new XElement(a+"stretch",new XElement(a+"fillRect"))),
++                            new XElement(pic+"spPr",new XElement(a+"xfrm",new XElement(a+"off",new XAttribute("x",0),new XAttribute("y",0)),Extent(a,"ext")),
++                                new XElement(a+"prstGeom",new XAttribute("prst","rect"),new XElement(a+"avLst"))));
++                        paragraph.Add(new XElement(w+"r",new XElement(w+"drawing",new XElement(wp+"inline",
++                            Extent(wp,"extent"),new XElement(wp+"docPr",new XAttribute("id",n),new XAttribute("name",name),new XAttribute("descr",run.Text)),
++                            new XElement(a+"graphic",new XElement(a+"graphicData",new XAttribute("uri",pic.NamespaceName),picture))))));
++                    }
+                 }
+                 if(p.Correct)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val","15803D"))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),ar?"  صحيحة":"  Correct")));
+                 body.Add(paragraph);
