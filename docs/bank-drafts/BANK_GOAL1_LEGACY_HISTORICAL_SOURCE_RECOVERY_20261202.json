@@ -1213,11 +1213,1214 @@
       "notes": [
         "Historical SQL already contains one literal backslash before cdot. No normalization on this snapshot; compare actual current source after authorization."
       ]
+    },
+    {
+      "problemId": 2273,
+      "source": {
+        "path": "scripts/publish_reviewed_v39_school_depth_20261126.sql",
+        "commit": "38ec325caae345fd1e0d8cdec483461607edc9c9",
+        "blob": "4bad62a785208a7752c7a847370dac374b9f91e7",
+        "contentKey": "growth-v39-grade-6-two-step-equation-reverse-operation-choice-1",
+        "range": [
+          2262,
+          2276
+        ],
+        "orderDerivedProblemId": 2273,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "لحل 6x+5=47، أي تعبير عددي يعطي قيمة x؟",
+        "QuestionTextEn": "To solve 6x+5=47, which numerical expression gives x?",
+        "DetailedSolutionAr": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه.",
+        "DetailedSolutionEn": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اطرح 5 قبل القسمة.",
+              "En": "Subtract five before dividing."
+            },
+            {
+              "Ar": "اقسم الناتج على 6.",
+              "En": "Divide the result by six."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.",
+              "En": "Undo addition by subtraction first, then undo multiplication by division."
+            },
+            "FormulaLatex": "x=(47-5)/6",
+            "Steps": [
+              {
+                "Ar": "$6x=47-5=42$",
+                "En": "$6x=47-5=42$"
+              },
+              {
+                "Ar": "$x=42/6=7$",
+                "En": "$x=42/6=7$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=(47-5)/6$",
+              "En": "$x=(47-5)/6$"
+            },
+            "Result": {
+              "Ar": "$(47-5)/6$",
+              "En": "$(47-5)/6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$6\\cdot7+5=47$",
+              "En": "$6\\cdot7+5=47$"
+            },
+            "CommonError": {
+              "Ar": "يجمع 5 بدلاً من طرحه.",
+              "En": "Adds five instead of subtracting."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع 5 بدلاً من طرحه.",
+                "En": "Adds five instead of subtracting."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب العمليات.",
+                "En": "Reverses the operations in the wrong order."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبدل الثابت والمعامل.",
+                "En": "Swaps the constant and coefficient."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "لحل 6x+5=47، أي تعبير عددي يعطي قيمة x؟",
+          "after": "لحل المعادلة $6x+5=47$، أي تعبير عددي يعطي قيمة $x$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To solve 6x+5=47, which numerical expression gives x?",
+          "after": "To solve $6x+5=47$, which numerical expression gives $x$?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "x=(47-5)/6",
+          "after": "x=\\frac{47-5}{6}"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه.",
+          "after": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$x=(47-5)/6$",
+          "after": "$x=\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "Ar"
+          ],
+          "before": "$(47-5)/6$",
+          "after": "$\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه.",
+          "after": "نعكس الجمع أولاً بالطرح، ثم نعكس الضرب بالقسمة.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=\\frac{42}{6}=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nيجمع 5 بدلاً من طرحه."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "$x=42/6=7$",
+          "after": "$x=\\frac{42}{6}=7$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=(47-5)/6$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=(47-5)/6$\n\n$(47-5)/6$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting.",
+          "after": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$x=(47-5)/6$",
+          "after": "$x=\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "En"
+          ],
+          "before": "$(47-5)/6$",
+          "after": "$\\frac{47-5}{6}$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=42/6=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting.",
+          "after": "Undo addition by subtraction first, then undo multiplication by division.\n\n$x=\\frac{47-5}{6}$\n\n1. $6x=47-5=42$\n\n2. $x=\\frac{42}{6}=7$\n\n$x=\\frac{47-5}{6}$\n\n$\\frac{47-5}{6}$\n\n$6\\cdot7+5=47$\n\nAdds five instead of subtracting."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "$x=42/6=7$",
+          "after": "$x=\\frac{42}{6}=7$"
+        }
+      ],
+      "correctOptionId": 9083,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9081,
+          "order": 1,
+          "value": "(47+5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9082,
+          "order": 2,
+          "value": "47/6-5"
+        },
+        {
+          "correct": true,
+          "id": 9083,
+          "order": 3,
+          "value": "(47-5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9084,
+          "order": 4,
+          "value": "(47-6)/5"
+        }
+      ],
+      "historicalDigest": "3a7aca5870e0b52572e551da03fe8920",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Option formatting stays excluded pending client rendering. Result expression is notation-equivalent to the unchanged keyed option. Historical verification already uses one literal backslash."
+      ],
+      "excludedOptionFormatting": [
+        {
+          "id": 9081,
+          "before": "(47+5)/6",
+          "after": "\\frac{47+5}{6}",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9082,
+          "before": "47/6-5",
+          "after": "\\frac{47}{6}-5",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9083,
+          "before": "(47-5)/6",
+          "after": "\\frac{47-5}{6}",
+          "correct": true,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9084,
+          "before": "(47-6)/5",
+          "after": "\\frac{47-6}{5}",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        }
+      ]
+    },
+    {
+      "problemId": 2294,
+      "source": {
+        "path": "scripts/publish_reviewed_v40_school_depth_20261126.sql",
+        "commit": "64e2658b0eacccaed205e7499f076c044ea89f22",
+        "blob": "f56265b5199c8bf4518de607eabfd8ee7c17cc22",
+        "contentKey": "growth-v40-grade-5-estimate-choose-closest-compatible-quotient-1",
+        "range": [
+          2291,
+          2304
+        ],
+        "orderDerivedProblemId": 2294,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "نريد تقدير 612÷29. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟",
+        "QuestionTextEn": "To estimate 612÷29, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?",
+        "DetailedSolutionAr": "نتبع دقة التقريب المحددة لكل عدد على حدة.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 أقرب إلى 30.",
+        "DetailedSolutionEn": "Follow the specified rounding precision for each number.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 is closer to 30.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "قرّب المقسوم لأقرب مئة.",
+              "En": "Round the dividend to the nearest hundred."
+            },
+            {
+              "Ar": "قرّب المقسوم عليه لأقرب عشرة.",
+              "En": "Round the divisor to the nearest ten."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نتبع دقة التقريب المحددة لكل عدد على حدة.",
+              "En": "Follow the specified rounding precision for each number."
+            },
+            "FormulaLatex": "600/30",
+            "Steps": [
+              {
+                "Ar": "$612\\to600$",
+                "En": "$612\\to600$"
+              },
+              {
+                "Ar": "$29\\to30$",
+                "En": "$29\\to30$"
+              },
+              {
+                "Ar": "$600/30=20$",
+                "En": "$600/30=20$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$600/30=20$",
+              "En": "$600/30=20$"
+            },
+            "Result": {
+              "Ar": "$600/30$",
+              "En": "$600/30$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$30\\cdot20=600$",
+              "En": "$30\\cdot20=600$"
+            },
+            "CommonError": {
+              "Ar": "29 أقرب إلى 30.",
+              "En": "29 is closer to 30."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "29 أقرب إلى 30.",
+                "En": "29 is closer to 30."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "612 أقرب إلى 600.",
+                "En": "612 is closer to 600."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "610 تقريب لأقرب عشرة لا مئة.",
+                "En": "610 is rounded to tens, not hundreds."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "نريد تقدير 612÷29. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟",
+          "after": "نريد تقدير $612\\div29$. أي تعبير هو الأنسب إذا قرّبنا 612 إلى أقرب مئة و29 إلى أقرب عشرة؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "To estimate 612÷29, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?",
+          "after": "To estimate $612\\div29$, which expression is appropriate if 612 is rounded to the nearest hundred and 29 to the nearest ten?"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "600/30",
+          "after": "600\\div30"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نتبع دقة التقريب المحددة لكل عدد على حدة.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 أقرب إلى 30.",
+          "after": "نتبع دقة التقريب المحددة لكل عدد على حدة.\n\n$600\\div30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600\\div30=20$\n\n$600\\div30=20$\n\n$600\\div30$\n\n$30\\cdot20=600$\n\n29 أقرب إلى 30."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "Ar"
+          ],
+          "before": "$600/30$",
+          "after": "$600\\div30$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Follow the specified rounding precision for each number.\n\n$600/30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600/30=20$\n\n$600/30=20$\n\n$600/30$\n\n$30\\cdot20=600$\n\n29 is closer to 30.",
+          "after": "Follow the specified rounding precision for each number.\n\n$600\\div30$\n\n1. $612\\to600$\n\n2. $29\\to30$\n\n3. $600\\div30=20$\n\n$600\\div30=20$\n\n$600\\div30$\n\n$30\\cdot20=600$\n\n29 is closer to 30."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Result",
+            "En"
+          ],
+          "before": "$600/30$",
+          "after": "$600\\div30$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "$600/30=20$",
+          "after": "$600\\div30=20$"
+        }
+      ],
+      "correctOptionId": 9166,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9165,
+          "order": 1,
+          "value": "600/20"
+        },
+        {
+          "correct": true,
+          "id": 9166,
+          "order": 2,
+          "value": "600/30"
+        },
+        {
+          "correct": false,
+          "id": 9167,
+          "order": 3,
+          "value": "700/30"
+        },
+        {
+          "correct": false,
+          "id": 9168,
+          "order": 4,
+          "value": "610/30"
+        }
+      ],
+      "historicalDigest": "db1e89c177cce93f8b9b4630c64f4f5b",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Option formatting stays excluded pending client rendering. Result expression is notation-equivalent to the unchanged keyed option. Rounded values 600 and 30 give 20."
+      ],
+      "excludedOptionFormatting": [
+        {
+          "id": 9165,
+          "before": "600/20",
+          "after": "600\\div20",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9166,
+          "before": "600/30",
+          "after": "600\\div30",
+          "correct": true,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9167,
+          "before": "700/30",
+          "after": "700\\div30",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        },
+        {
+          "id": 9168,
+          "before": "610/30",
+          "after": "610\\div30",
+          "correct": false,
+          "hold": "CLIENT_RENDER_AND_VALUE_EQUIVALENCE_VALIDATION_REQUIRED"
+        }
+      ]
+    },
+    {
+      "problemId": 2295,
+      "source": {
+        "path": "scripts/publish_reviewed_v40_school_depth_20261126.sql",
+        "commit": "64e2658b0eacccaed205e7499f076c044ea89f22",
+        "blob": "f56265b5199c8bf4518de607eabfd8ee7c17cc22",
+        "contentKey": "growth-v40-grade-6-signed-rational-order-mixed-notation-1",
+        "range": [
+          2291,
+          2304
+        ],
+        "orderDerivedProblemId": 2295,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "أي عدد هو الأصغر: −0.6، −3/4، −0.5، −1/4؟",
+        "QuestionTextEn": "Which number is smallest: −0.6, −3/4, −0.5, −1/4?",
+        "DetailedSolutionAr": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75.",
+        "DetailedSolutionEn": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حوّل الكسرين إلى عشريين.",
+              "En": "Convert the fractions to decimals."
+            },
+            {
+              "Ar": "الأصغر يقع أقصى اليسار.",
+              "En": "The smallest lies farthest left."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.",
+              "En": "Use a common representation; the negative number farther from zero is smaller."
+            },
+            "FormulaLatex": " -0.75<-0.6<-0.5<-0.25",
+            "Steps": [
+              {
+                "Ar": "$-3/4=-0.75$",
+                "En": "$-3/4=-0.75$"
+              },
+              {
+                "Ar": "$-1/4=-0.25$",
+                "En": "$-1/4=-0.25$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$-1/4=-0.25$",
+              "En": "$-1/4=-0.25$"
+            },
+            "Result": {
+              "Ar": "$-\\frac34$",
+              "En": "$-\\frac34$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-0.75<-0.6$",
+              "En": "$-0.75<-0.6$"
+            },
+            "CommonError": {
+              "Ar": "−0.6 أكبر من −0.75.",
+              "En": "−0.6 is greater than −0.75."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "−0.6 أكبر من −0.75.",
+                "En": "−0.6 is greater than −0.75."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "−0.5 أكبر من −0.75.",
+                "En": "−0.5 is greater than −0.75."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "−0.25 أقرب للصفر.",
+                "En": "−0.25 is closer to zero."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "أي عدد هو الأصغر: −0.6، −3/4، −0.5، −1/4؟",
+          "after": "أي عدد هو الأصغر: $-0.6$، $-\\frac{3}{4}$، $-0.5$، $-\\frac{1}{4}$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "Which number is smallest: −0.6, −3/4, −0.5, −1/4?",
+          "after": "Which number is smallest: $-0.6$, $-\\frac{3}{4}$, $-0.5$, or $-\\frac{1}{4}$?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75.",
+          "after": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75.",
+          "after": "نوحّد التمثيل ثم نقارن؛ العدد السالب الأبعد عن الصفر هو الأصغر.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-\\frac{1}{4}=-0.25$\n\n$-\\frac{1}{4}=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 أكبر من −0.75."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "$-3/4=-0.75$",
+          "after": "$-\\frac{3}{4}=-0.75$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-3/4=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75.",
+          "after": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-1/4=-0.25$\n\n$-1/4=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75.",
+          "after": "Use a common representation; the negative number farther from zero is smaller.\n\n$ -0.75<-0.6<-0.5<-0.25$\n\n1. $-\\frac{3}{4}=-0.75$\n\n2. $-\\frac{1}{4}=-0.25$\n\n$-\\frac{1}{4}=-0.25$\n\n$-\\frac34$\n\n$-0.75<-0.6$\n\n−0.6 is greater than −0.75."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "$-3/4=-0.75$",
+          "after": "$-\\frac{3}{4}=-0.75$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$-1/4=-0.25$",
+          "after": "$-\\frac{1}{4}=-0.25$"
+        }
+      ],
+      "correctOptionId": 9170,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9169,
+          "order": 1,
+          "value": "-0.6"
+        },
+        {
+          "correct": true,
+          "id": 9170,
+          "order": 2,
+          "value": "-\\frac34"
+        },
+        {
+          "correct": false,
+          "id": 9171,
+          "order": 3,
+          "value": "-0.5"
+        },
+        {
+          "correct": false,
+          "id": 9172,
+          "order": 4,
+          "value": "-\\frac14"
+        }
+      ],
+      "historicalDigest": "840321818ee9dc38334214ecd93c94d7",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [],
+      "excludedOptionFormatting": []
+    },
+    {
+      "problemId": 2498,
+      "source": {
+        "path": "scripts/publish_reviewed_v50_school_depth_20261126.sql",
+        "commit": "d93118843cf2cab29a7b8bbba63430666eab9066",
+        "blob": "9a87882d0cca269812d51b9da7abe57b09e24ea1",
+        "contentKey": "growth-v50-grade-6-two-step-equation-missing-constant-from-solution-1",
+        "range": [
+          2486,
+          2504
+        ],
+        "orderDerivedProblemId": 2498,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "إذا كان x=7 حلاً للمعادلة 4x+b=39، فما قيمة b؟",
+        "QuestionTextEn": "If x=7 solves the equation 4x+b=39, what is b?",
+        "DetailedSolutionAr": "نعوض الحل المعروف ثم نعزل الثابت.\n\n$b=39-4x$\n\n1. $4\\cdot7=28$\n\n2. $b=39-28=11$\n\n$b=39-28=11$\n\n$11$\n\n$4\\cdot7+11=39$\n\nلا تخلط قيمة الحل بقيمة الثابت المجهول.",
+        "DetailedSolutionEn": "Substitute the known solution and isolate the constant.\n\n$b=39-4x$\n\n1. $4\\cdot7=28$\n\n2. $b=39-28=11$\n\n$b=39-28=11$\n\n$11$\n\n$4\\cdot7+11=39$\n\nDo not confuse the known solution with the unknown constant.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "عوّض x بالعدد سبعة.",
+              "En": "Substitute seven for x."
+            },
+            {
+              "Ar": "اطرح حاصل الضرب من 39.",
+              "En": "Subtract the product from 39."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نعوض الحل المعروف ثم نعزل الثابت.",
+              "En": "Substitute the known solution and isolate the constant."
+            },
+            "FormulaLatex": "b=39-4x",
+            "Steps": [
+              {
+                "Ar": "$4\\cdot7=28$",
+                "En": "$4\\cdot7=28$"
+              },
+              {
+                "Ar": "$b=39-28=11$",
+                "En": "$b=39-28=11$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$b=39-28=11$",
+              "En": "$b=39-28=11$"
+            },
+            "Result": {
+              "Ar": "$11$",
+              "En": "$11$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\cdot7+11=39$",
+              "En": "$4\\cdot7+11=39$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط قيمة الحل بقيمة الثابت المجهول.",
+              "En": "Do not confuse the known solution with the unknown constant."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه قيمة x لا b.",
+                "En": "This is x, not b."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب 4x.",
+                "En": "This is the product 4x."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح المعامل دون التعويض.",
+                "En": "Subtracts the coefficient without substitution."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "إذا كان x=7 حلاً للمعادلة 4x+b=39، فما قيمة b؟",
+          "after": "إذا كان $x=7$ حلاً للمعادلة $4x+b=39$، فما قيمة $b$؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "If x=7 solves the equation 4x+b=39, what is b?",
+          "after": "If $x=7$ solves the equation $4x+b=39$, find $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            0,
+            "Ar"
+          ],
+          "before": "عوّض x بالعدد سبعة.",
+          "after": "عوّض $x$ بالعدد سبعة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason",
+            "Ar"
+          ],
+          "before": "هذه قيمة x لا b.",
+          "after": "هذه قيمة $x$ لا $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            2,
+            "Reason",
+            "Ar"
+          ],
+          "before": "هذا حاصل ضرب 4x.",
+          "after": "هذا حاصل ضرب $4x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            0,
+            "En"
+          ],
+          "before": "Substitute seven for x.",
+          "after": "Substitute seven for $x$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason",
+            "En"
+          ],
+          "before": "This is x, not b.",
+          "after": "This is $x$, not $b$."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            2,
+            "Reason",
+            "En"
+          ],
+          "before": "This is the product 4x.",
+          "after": "This is the product $4x$."
+        }
+      ],
+      "correctOptionId": 9982,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 9981,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 9982,
+          "order": 2,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 9983,
+          "order": 3,
+          "value": "28"
+        },
+        {
+          "correct": false,
+          "id": 9984,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "historicalDigest": "7b68ad483a73c0afed545dfe4a795947",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Historical multiplication commands already contain one literal backslash; no change to them."
+      ],
+      "excludedOptionFormatting": []
+    },
+    {
+      "problemId": 2599,
+      "source": {
+        "path": "scripts/publish_reviewed_v54_school_depth_20261126.sql",
+        "commit": "f0fad4d0f4db801cc6cfebcd551fed2b7434156f",
+        "blob": "79a2bb842a75ade06dec29b2a9a2a31a6d513225",
+        "contentKey": "growth-v54-grade-6-signed-number-between-opposite-bound-count-1",
+        "range": [
+          2591,
+          2600
+        ],
+        "orderDerivedProblemId": 2599,
+        "orderedOptionsMatch": true
+      },
+      "before": {
+        "QuestionTextAr": "كم عدداً صحيحاً يقع بين −2 و2 حصراً دون الطرفين؟",
+        "QuestionTextEn": "How many integers lie strictly between −2 and 2, excluding both endpoints?",
+        "DetailedSolutionAr": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nأهمل الصفر.",
+        "DetailedSolutionEn": "List the interior integers including zero.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nOmits zero.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "ابدأ بالعدد الذي يلي −2.",
+              "En": "Start at the integer after −2."
+            },
+            {
+              "Ar": "توقف قبل 2 ولا تنس الصفر.",
+              "En": "Stop before two and include zero."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.",
+              "En": "List the interior integers including zero."
+            },
+            "FormulaLatex": "-2<x<2",
+            "Steps": [
+              {
+                "Ar": "$1+1+1=3$",
+                "En": "$1+1+1=3$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x\\in\\{-1,0,1\\}$",
+              "En": "$x\\in\\{-1,0,1\\}$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-2<-1<0<1<2$",
+              "En": "$-2<-1<0<1<2$"
+            },
+            "CommonError": {
+              "Ar": "أهمل الصفر.",
+              "En": "Omits zero."
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أهمل الصفر.",
+                "En": "Omits zero."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أدرج طرفاً واحداً.",
+                "En": "Includes one endpoint."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أدرج الطرفين.",
+                "En": "Includes both endpoints."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "QuestionTextAr"
+          ],
+          "before": "كم عدداً صحيحاً يقع بين −2 و2 حصراً دون الطرفين؟",
+          "after": "كم عدداً صحيحاً يقع بين $-2$ و$2$ حصراً دون الطرفين؟"
+        },
+        {
+          "path": [
+            "QuestionTextEn"
+          ],
+          "before": "How many integers lie strictly between −2 and 2, excluding both endpoints?",
+          "after": "How many integers lie strictly between $-2$ and $2$, excluding both endpoints?"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nأهمل الصفر.",
+          "after": "نكتب الأعداد الصحيحة الداخلية بما فيها الصفر.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nخطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "List the interior integers including zero.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nOmits zero.",
+          "after": "List the interior integers including zero.\n\n$-2<x<2$\n\n1. $1+1+1=3$\n\n$x\\in\\{-1,0,1\\}$\n\n$3$\n\n$-2<-1<0<1<2$\n\nCommon mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "Ar"
+          ],
+          "before": "أهمل الصفر.",
+          "after": "خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "CommonError",
+            "En"
+          ],
+          "before": "Omits zero.",
+          "after": "Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them."
+        }
+      ],
+      "correctOptionId": 10388,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 10385,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 10386,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 10387,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 10388,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "historicalDigest": "a35fdaa976929743b79f0bd305ae753a",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [],
+      "excludedOptionFormatting": []
     }
   ],
   "summary": {
-    "historicalSourceRecovered": 6,
-    "materializedHistoricalCandidateFields": 44,
+    "historicalSourceRecovered": 11,
+    "materializedHistoricalCandidateFields": 94,
     "currentSourceVerified": 0,
     "approved": 0,
     "productionReads": 0,
