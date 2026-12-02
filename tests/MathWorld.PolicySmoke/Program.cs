@@ -718,6 +718,47 @@ foreach (var (ar, code) in new[] { (true, "ar"), (false, "en") })
     }
 }
 Console.WriteLine("PASS: native Arabic/English branded Premium PDF generation.");
+    
+// Selected-grade journey exporters use a different DTO from the older
+// premium analytics exporter. Test it directly using synthetic data only.
+foreach(var populated in new[]{true,false})
+{
+    var gradeCategories=new[]{
+        new CurrentGradeReportsController.GradeCategory(1,"نظرية الأعداد والأسس","Number theory and powers",20,populated?8:0,populated?8:0,populated?40.0:0.0,populated?13:0,populated?69.2:null,populated?9:0,populated?80:0),
+        new CurrentGradeReportsController.GradeCategory(2,"الجبر والدوال","Algebra and functions",11,populated?1:0,populated?1:0,populated?9.1:0.0,populated?1:0,populated?100.0:null,populated?1:0,populated?10:0),
+        new CurrentGradeReportsController.GradeCategory(3,"مواضيع أخرى","Other topics",111,0,0,0,0,null,0,0)
+    };
+    var gradeRecent=populated?new[]{new CurrentGradeReportsController.Recent(101,1,"مسألة تجريبية","Sample problem",true,10,new DateTime(2026,12,2,9,0,0,DateTimeKind.Utc),"shared-practice")}:Array.Empty<CurrentGradeReportsController.Recent>();
+    var gradeReport=new CurrentGradeReportsController.GradeReport(7,2,new CurrentGradeReportsController.GradeTrack(7,"الصف السابع","Grade seven"),
+        142,populated?9:0,populated?6.3:0.0,populated?14:0,populated?71.4:null,populated?90:0,
+        gradeCategories,gradeRecent,"CurrentTrack","SharedPracticeAndRecordedTrackAttempts","SharedStagePracticeCycle",false);
+    foreach(var arabic in new[]{true,false})
+    {
+        var gradePdf=PremiumAnalyticsPdfExporter.CreateGrade(gradeReport,arabic);
+        Assert(gradePdf.Length>1500&&Encoding.ASCII.GetString(gradePdf,0,5)=="%PDF-","Selected-grade journey PDF must be real and render.");
+        var gradeXlsx=PremiumAnalyticsXlsxExporter.CreateGrade(gradeReport,arabic);
+        using var gradeBook=new ClosedXML.Excel.XLWorkbook(new MemoryStream(gradeXlsx));
+        var gradeSheet=gradeBook.Worksheet(1);
+        Assert(gradeSheet.RightToLeft==arabic&&gradeBook.Worksheets.Count==2,"Selected-grade report direction and history sheet.");
+        Assert(gradeSheet.Cell("A6").GetDouble()==gradeReport.Solved&&gradeSheet.Cell("C6").GetDouble()==142&&
+               gradeSheet.Cell("E6").GetDouble()==gradeReport.Attempts&&gradeSheet.Cell("G6").GetDouble()==gradeReport.Points,
+               "Selected-grade workbook summary must match the report DTO.");
+        Assert(Math.Abs(gradeSheet.Cell("B8").GetDouble()-(gradeReport.CompletionPercent??0)/100.0)<0.00001,"Completion must remain a numeric percentage.");
+        Assert(populated?Math.Abs(gradeSheet.Cell("D8").GetDouble()-.714)<0.00001:gradeSheet.Cell("D8").GetString()=="—",
+            "Actual accuracy and unavailable accuracy must remain distinct.");
+        Assert(gradeSheet.Cell("A13").GetString()==(arabic?gradeCategories[0].NameAr:gradeCategories[0].NameEn),"Correct bilingual topic name.");
+        Assert(gradeSheet.Cell("B16").GetDouble()==142&&gradeSheet.Cell("C16").GetDouble()==gradeReport.Solved&&
+               gradeSheet.Cell("I16").GetDouble()==gradeReport.Points,"Topic totals must match the summary.");
+        Assert(gradeBook.Worksheet(2).Cell("A2").GetString()==(populated?(arabic?"مسألة تجريبية":"Sample problem"):""),"Recent detail is preserved in exports.");
+        var journeyFolder=Environment.GetEnvironmentVariable("MATHWORLD_REPORT_SAMPLE_DIR");
+        if(!string.IsNullOrWhiteSpace(journeyFolder)){
+            Directory.CreateDirectory(journeyFolder);
+            File.WriteAllBytes(Path.Combine(journeyFolder,$"mathsuper-journey-{(arabic?"ar":"en")}-{(populated?"populated":"empty")}.pdf"),gradePdf);
+        }
+    }
+}
+Console.WriteLine("PASS: selected-grade journey PDF/XLSX, bilingual real values, totals, recent details and unknown accuracy.");
+
 foreach(var (arabic,language) in new[]{(true,"ar"),(false,"en")})
 {
     var exam = new CustomExam { StageId=1,TitleAr="الصف الأول — الأعداد",TitleEn="Grade one — Numbers",
