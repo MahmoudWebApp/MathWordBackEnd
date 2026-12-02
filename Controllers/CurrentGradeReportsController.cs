@@ -25,8 +25,8 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
     private static double? Percent(int numerator,int denominator)=>denominator==0?null:Math.Round(100.0*numerator/denominator,1);
 
     [HttpGet]
-    public Task<IActionResult> Get(CancellationToken ct,[FromQuery] bool allowSharedPractice=false)
-        => Build(ct,allowSharedPractice,null,null);
+    public Task<IActionResult> Get(CancellationToken ct,[FromQuery] bool allowSharedPractice=false,[FromQuery] bool includeRecent=true)
+        => Build(ct,allowSharedPractice,null,null,includeRecent);
 
     [HttpGet("export.pdf")]
     public Task<IActionResult> ExportPdf(CancellationToken ct,[FromQuery] string lang="ar",[FromQuery] bool allowSharedPractice=false,
@@ -51,7 +51,7 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
             $"MathSuper-grade-{report.TrackId}-{lang}.{(pdf?"pdf":"xlsx")}");
     }
 
-    private async Task<IActionResult> Build(CancellationToken ct,bool allowSharedPractice,int? expectedTrackId,int? expectedStageId)
+    private async Task<IActionResult> Build(CancellationToken ct,bool allowSharedPractice,int? expectedTrackId,int? expectedStageId,bool includeRecent=true)
     {
         if(!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var uid)||uid<=0)return Unauthorized();
         var student=await db.Users.AsNoTracking().SingleOrDefaultAsync(u=>u.Id==uid&&u.IsActive&&u.Role=="Student",ct);
@@ -97,10 +97,10 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
             return new GradeCategory(c.CategoryId,c.NameAr,c.NameEn,c.ProblemsCount,p?.Solved??0,mastered,
                 Percent(mastered,c.ProblemsCount),attempts,Percent(correct,attempts),correct,h?.Points??0L);
         }).ToList();
-        var recentOrdinary=await ordinary.OrderByDescending(a=>a.SubmittedAt).ThenByDescending(a=>a.Id).Take(10)
-            .Select(a=>new Recent(a.ProblemId,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.IsCorrect,a.PointsEarned,a.SubmittedAt,isolated?"ordinary":"shared-practice")).ToListAsync(ct);
-        var recentGuided=await guided.OrderByDescending(a=>a.Attempt.SubmittedAtUtc).ThenBy(a=>a.Attempt.RequestId).Take(10)
-            .Select(a=>new Recent(a.Problem.Id,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.Attempt.IsCorrect,a.Attempt.PointsEarned,a.Attempt.SubmittedAtUtc,"session")).ToListAsync(ct);
+        var recentOrdinary=includeRecent?await ordinary.OrderByDescending(a=>a.SubmittedAt).ThenByDescending(a=>a.Id).Take(10)
+            .Select(a=>new Recent(a.ProblemId,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.IsCorrect,a.PointsEarned,a.SubmittedAt,isolated?"ordinary":"shared-practice")).ToListAsync(ct):new List<Recent>();
+        var recentGuided=includeRecent?await guided.OrderByDescending(a=>a.Attempt.SubmittedAtUtc).ThenBy(a=>a.Attempt.RequestId).Take(10)
+            .Select(a=>new Recent(a.Problem.Id,a.Problem.CategoryId,a.Problem.TitleAr,a.Problem.TitleEn,a.Attempt.IsCorrect,a.Attempt.PointsEarned,a.Attempt.SubmittedAtUtc,"session")).ToListAsync(ct):new List<Recent>();
         var total=categories.Sum(c=>c.ProblemsCount);var solved=categories.Sum(c=>c.Solved);var count=categories.Sum(c=>c.Attempts);
         return Ok(new GradeReport(id,track.StageId,new GradeTrack(track.Id,track.NameAr,track.NameEn),total,solved,
             Percent(solved,total),count,Percent(categories.Sum(c=>c.Correct),count),categories.Sum(c=>c.Points),categories,
