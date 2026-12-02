@@ -1,0 +1,92 @@
+{
+  "status": "SOURCE_LOCKED_CLIENT_CANDIDATE_NOT_APPLIED_NOT_BUILT",
+  "date": "2026-12-02",
+  "backendEvidence": {
+    "commit": "75265e186656abdc14b7f28d4e09af6b74586d5b",
+    "run": 46908396249,
+    "job": 143556790714,
+    "sceneEndpoint": "GET /api/problems/{id}/solution-diagram"
+  },
+  "changes": [
+    {
+      "repository": "MahmoudWebApp/MathWorldFrontend",
+      "path": "src/store/api/problemsApi.ts",
+      "sourceBlob": "ea6d9cd7726f4157b1b8d3e222717eecd1478e89",
+      "replacements": [
+        {
+          "before": "    upsertAdminProblemDiagram: builder.mutation",
+          "after": "    // Answer-bearing data is intentionally not a reusable query cache.\n    getSolvedProblemDiagram: builder.mutation<GeometryScene | null, number>({\n      query: (problemId) => ({\n        url: `/problems/${problemId}/solution-diagram`,\n        method: 'GET',\n        cache: 'no-store',\n      }),\n    }),\n\n    upsertAdminProblemDiagram: builder.mutation"
+        },
+        {
+          "before": "  useGetProblemDiagramQuery,\n",
+          "after": "  useGetProblemDiagramQuery,\n  useGetSolvedProblemDiagramMutation,\n"
+        }
+      ]
+    },
+    {
+      "repository": "MahmoudWebApp/MathWorldFrontend",
+      "path": "src/app/[locale]/problems/[id]/ProblemDetailClient.tsx",
+      "sourceBlob": "586445ff028d0622a014c64cc6d2649f6f8e0bf2",
+      "replacements": [
+        {
+          "before": "  useGetProblemDiagramQuery,\n",
+          "after": "  useGetProblemDiagramQuery,\n  useGetSolvedProblemDiagramMutation,\n"
+        },
+        {
+          "before": "function isStudentProblem(",
+          "after": "// Mounted only in the authenticated correct-result dialog. No shared query\n// cache or persistent scene: cancel and discard when the owner/scope changes.\nfunction SolvedDiagram({problemId, locale}:{problemId:number;locale:string}) {\n  const [load] = useGetSolvedProblemDiagramMutation({selectFromResult:()=>({})});\n  const [scene,setScene] = useState<unknown>(null);\n  useEffect(()=>{\n    let active=true;\n    const request=load(problemId);\n    void request.unwrap().then(value=>{\n      if(active)setScene(isGeometryScene(value)?value:null);\n    }).catch(()=>{if(active)setScene(null);});\n    return ()=>{active=false;request.abort();request.reset();};\n  },[load,problemId]);\n  return isGeometryScene(scene)?<GeometryDiagram scene={scene} locale={locale}/>:null;\n}\n\nfunction isStudentProblem("
+        },
+        {
+          "before": "                        {youtubeUrl && <YoutubeEmbed url={youtubeUrl}/>}",
+          "after": "                        {resultDialog && showResult && !retryMode && !isFetching && !query.error &&\n                          isAuthenticated && user?.Role==='Student' && !!studentProblem &&\n                          (localAnswerResult?.IsCorrect??studentProblem.IsSolved) &&\n                          <SolvedDiagram key={JSON.stringify([viewerKey,user.Id,problemId,locale,studentProblem.PracticeScopeId,studentProblem.PracticeCycleVersion])} problemId={problemId} locale={locale}/>}\n                        {youtubeUrl && <YoutubeEmbed url={youtubeUrl}/>} "
+        }
+      ]
+    },
+    {
+      "repository": "MahmoudWebApp/mathworld-mobile",
+      "path": "lib/services/geometry_api_service.dart",
+      "sourceBlob": "0baf923ad104348c261519709c902db7eb516d58",
+      "replacements": [
+        {
+          "before": "  Future<Map<String, dynamic>?> getDiagram(int problemId) async {\n    if (problemId <= 0) return null;\n    try {\n      final response = await _api.get('/problems/$problemId/diagram');",
+          "after": "  Future<Map<String, dynamic>?> getDiagram(int problemId) =>\n      _getDiagram(problemId, 'diagram');\n\n  // Do not share the question diagram cache or route for answer-bearing data.\n  Future<Map<String, dynamic>?> getSolvedDiagram(int problemId) =>\n      _getDiagram(problemId, 'solution-diagram');\n\n  Future<Map<String, dynamic>?> _getDiagram(int problemId, String route) async {\n    if (problemId <= 0) return null;\n    try {\n      final response = await _api.get('/problems/$problemId/$route');"
+        }
+      ]
+    },
+    {
+      "repository": "MahmoudWebApp/mathworld-mobile",
+      "path": "lib/screens/problems/problem_details_screen.dart",
+      "sourceBlob": "0237d0395bc255b1c423ae23bef2e6ac07c760ae",
+      "replacements": [
+        {
+          "before": "          final activeState=dialogRef.watch(problemDetailsProvider(problem.id));",
+          "after": "          final activeState=dialogRef.watch(problemDetailsProvider(problem.id));\n          final diagramViewer=dialogRef.watch(studentReadScopeProvider);\n          final diagramTrack=dialogRef.watch(trackSelectionProvider);"
+        },
+        {
+          "before": "                if(solution.isEmpty&&structure==null)Text(",
+          "after": "                if (diagramViewer.id != null && diagramViewer.role == 'student' &&\n                    !activeState.problem.isLoading && !activeState.problem.hasError &&\n                    !diagramTrack.isLoading && !diagramTrack.hasError &&\n                    !activeState.isRetryMode && solved)\n                  _SolvedProblemDiagram(\n                    key: ValueKey((diagramViewer, activeProblem.id, activeProblem.practiceScopeId,\n                        activeProblem.practiceCycleVersion, diagramTrack.valueOrNull?['TrackId'], isArabic)),\n                    problemId: activeProblem.id, isArabic: isArabic),\n                if(solution.isEmpty&&structure==null)Text("
+        },
+        {
+          "before": "/// Diagram is loaded separately so older problem payloads remain compatible.",
+          "after": "// A fresh request for each mounted correct-result view. No shared or\n// persistent cache. Changing the viewer/scope/cycle disposes this widget;\n// an old future cannot render into the replacement widget.\nclass _SolvedProblemDiagram extends StatefulWidget {\n  const _SolvedProblemDiagram({super.key, required this.problemId, required this.isArabic});\n  final int problemId;\n  final bool isArabic;\n\n  @override\n  State<_SolvedProblemDiagram> createState() => _SolvedProblemDiagramState();\n}\n\nclass _SolvedProblemDiagramState extends State<_SolvedProblemDiagram> {\n  late final Future<Map<String, dynamic>?> _scene;\n\n  @override\n  void initState() {\n    super.initState();\n    _scene = GeometryApiService(ApiService()).getSolvedDiagram(widget.problemId);\n  }\n\n  @override\n  Widget build(BuildContext context) => FutureBuilder<Map<String, dynamic>?>(\n    future: _scene,\n    builder: (context, snapshot) {\n      final scene = snapshot.connectionState == ConnectionState.done ? snapshot.data : null;\n      if (scene == null) return const SizedBox.shrink();\n      return GeometryDiagram(scene: scene, isArabic: widget.isArabic);\n    },\n  );\n}\n\n/// Diagram is loaded separately so older problem payloads remain compatible."
+        }
+      ]
+    }
+  ],
+  "design": "Separate request only inside correct-result dialog for authenticated student; existing question diagram route/renderer unchanged. No answer-bearing scene prefetch or persisted cache. React discards/aborts on unmount; Flutter drops disposed future result. 404/network errors render no optional scene. Actual content still detached. Client gates are UX only; server authorization remains mandatory.",
+  "requiredTargetedTests": [
+    "TypeScript build and Flutter analyze against pinned sources; verify mutation fetch option types and hook lifecycle.",
+    "No request for wrong answer, pre-answer premium preview, closed result, or anonymous/nonstudent.",
+    "Correct result opens scene AR/EN; legacy API 404 is nonblocking; two diagram slots render independently.",
+    "Delayed response after close/logout/problem change/reset/track change must never display previous scene. Verify in real student surfaces; test cache and scope refresh; no claim that cross-device revocation is immediate.",
+    "Verify current backend candidate revision and complete missing security regression before any release."
+  ],
+  "limits": [
+    "No source repository modified; no build or runtime client test executed.",
+    "Flutter in-flight request is not canceled by this candidate, but its disposed widget cannot render it; validate lifecycle. No guarantee of immediate cross-device revocation.",
+    "Separate PDF/Word solution placement and authorized per-key visual/content decisions still pending."
+  ],
+  "productionReads": 0,
+  "productionWrites": 0,
+  "realSceneAttachments": 0
+}
