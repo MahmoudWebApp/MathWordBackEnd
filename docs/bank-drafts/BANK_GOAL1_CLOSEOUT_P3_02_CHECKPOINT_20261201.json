@@ -1,0 +1,1937 @@
+{
+  "status": "P3_02_TEXT_AND_OFFLINE_DETACHMENT_CLOSED_NOT_APPROVED",
+  "baselineHead": "5e8e803f2f07e18f4a6356164e6daf5910f92d35",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P3_01_CHECKPOINT_20261201.json",
+    "blob": "d7d7af4f8314f4203df3aa2ea064cb70100a083f"
+  },
+  "batch": "P3-02",
+  "nextBatch": "P4-01",
+  "summary": {
+    "textSufficiencyGatesClosed": 9,
+    "cumulativeP1TextSufficiencyGatesClosed": 55,
+    "cumulativeP3TextSufficiencyGatesClosed": 19,
+    "cumulativeStaticQuestionDiagramGatesClosed": 24,
+    "offlineSolutionSceneDetachmentGatesClosed": 9,
+    "cumulativeOfflineSolutionSceneDetachmentGatesClosed": 19,
+    "fullyOfflineClosed": 0,
+    "strictCandidatePayloadItems": 9,
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "changedBatchItems": 0,
+    "existingOverlayItemsMaterialized": 1,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v112-grade-8-grid-half-steps",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentLatex": "6",
+            "distinctCanonicalOptions": [
+              "n:5",
+              "n:6",
+              "n:3",
+              "n:7"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Every half-unit mark and both interval endpoint conditions are given; eligible marks -1, -0.5, 0, 0.5, 1, 1.5."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene directly identifies six qualifying marks.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-distance-tolerance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "17.6\\le L\\le18.4",
+            "independentLatex": "17.6\\le L\\le18.4",
+            "distinctCanonicalOptions": [
+              "[17.6,false,18.4,false]",
+              "[18,true,18.4,true]",
+              "[17.8,true,18.2,true]",
+              "[17.6,true,18.4,true]"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Target 18mm and maximum absolute deviation 0.4mm stated; subtract/add 0.4, both bounds inclusive."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene displays the accepted interval.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-interval-overlap-length",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "3",
+            "independentLatex": "3",
+            "distinctCanonicalOptions": [
+              "n:3",
+              "n:2",
+              "n:6",
+              "n:10"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Both strips fully specified by inequalities; common interval (1,4), length 4-1=3."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene contains a third row displaying the derived intersection.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-cropped-dice-diagonal",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "8",
+            "independentLatex": "8",
+            "distinctCanonicalOptions": [
+              "n:4",
+              "n:6",
+              "n:12",
+              "n:8"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Distinct dice, face values and absolute difference specified; exhaustive ordered pairs [[1,3],[2,4],[3,1],[3,5],[4,2],[4,6],[5,3],[6,4]]."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene circles all eight valid outcomes.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-identical-tokens-bins",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "4",
+            "independentLatex": "4",
+            "distinctCanonicalOptions": [
+              "n:4",
+              "n:2",
+              "n:3",
+              "n:8"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Identical counters and distinguishable boxes, empty allowed; enumerated distributions [[0,3],[1,2],[2,1],[3,0]]."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene lists all four valid distributions.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-two-models-interpolation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "16",
+            "independentLatex": "16",
+            "distinctCanonicalOptions": [
+              "n:12",
+              "n:16",
+              "n:11",
+              "n:8"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Initial heights, weekly rates, whole weeks and threshold specified; difference -8+0.75t >=4 gives first week 16."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene identifies threshold crossing at week 16.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-percent-mixture",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentLatex": "6",
+            "distinctCanonicalOptions": [
+              "n:18",
+              "n:6",
+              "n:4",
+              "n:12"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "12L at 30%, pure water, additive volumes, inclusive 20% and integer litres stated; 3.6/(12+x)<=0.2 gives minimum 6L."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene displays the solved volume and added amount.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-changing-length-overlap",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "25",
+            "independentLatex": "25",
+            "distinctCanonicalOptions": [
+              "n:22",
+              "n:23",
+              "n:25",
+              "n:27"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Visit begins during machine run, lasts 8 minutes and requires at least 5 minutes overlap; t<=25, attained at t=25."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Scene shows the latest start and five-minute overlap.",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v118-grade-11-time-above-height",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged effective V5 content"
+        },
+        "answerConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "2",
+            "independentLatex": "2",
+            "distinctCanonicalOptions": [
+              "n:1",
+              "n:3",
+              "n:4",
+              "n:2"
+            ]
+          }
+        },
+        "textSufficiency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Quadratic height and strict 15m threshold specified; h-15=-5(t-1)(t-3), positive only for 1<t<3 inside physical flight 0<=t<=4; duration 2s."
+        },
+        "offlineSolutionSceneDetachment": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Original source is HOLD_ANSWER_DISCLOSURE_REVIEW: crossings unlabelled but plotted geometry can assist solving; keep detached under latest consolidated hold.",
+          "heightCurveSamples": 64,
+          "maximumSampleEquationError": 0,
+          "sourceVisibility": "HOLD_ANSWER_DISCLOSURE_REVIEW",
+          "scope": "offline candidate payload contains no scene; not server-side visibility proof"
+        },
+        "solutionSceneVisibility": {
+          "status": "BLOCKED",
+          "reason": "Current question diagram API has no solved/solution-visibility check. Server-controlled solution-only delivery and tests not established."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or HTTP visibility tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v112-grade-8-distance-tolerance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Unit"
+          ],
+          "before": {
+            "Ar": "",
+            "En": ""
+          },
+          "after": {
+            "Ar": "مم",
+            "En": "mm"
+          },
+          "source": {
+            "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_UNIT_OVERLAY_V2_OFFLINE_20261201.json",
+            "blob": "03ae822826bb8e16ee2d7c1147ca1e4823d2bbac"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay, not a new edit"
+    }
+  ],
+  "candidateRequest": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v112-grade-8-grid-half-steps",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "علامات نصفية على مسطرة",
+            "En": "Half-unit marks"
+          },
+          "Question": {
+            "Ar": "على خط الأعداد علامة عند كل مضاعف للعدد $0.5$. كم علامة إحداثيها $x$ يحقق الشرط $-1.2<x\\le1.5$؟",
+            "En": "A number line has a mark at every multiple of $0.5$. How many marks have coordinates $x$ satisfying $-1.2<x\\le1.5$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي الفواصل بدلاً من العلامات.",
+                "En": "Counts gaps rather than marks."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+                "En": "Counts only whole-unit marks."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+                "En": "Adds the mark at $-1.5$, outside the interval."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+              "En": "Find the first half-unit multiple above the lower endpoint."
+            },
+            {
+              "Ar": "تحرّك بنصف وحدة في كل خطوة، وأدرج الحد الأعلى إذا كان علامة.",
+              "En": "Move half a unit per step and include the upper endpoint if it is marked."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+              "En": "Find the first half-unit multiple above the lower endpoint."
+            },
+            "FormulaLatex": "x=k/2,\\quad k\\in\\mathbb Z",
+            "Steps": [
+              {
+                "Ar": "بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.",
+                "En": "Multiplying by $2$ gives $-2.4<k\\le3$."
+              },
+              {
+                "Ar": "القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.",
+                "En": "The integer values run from $-2$ through $3$ inclusive."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3-(-2)+1=6$",
+              "En": "$3-(-2)+1=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "علامات",
+              "En": "marks"
+            },
+            "Verification": {
+              "Ar": "العلامات هي $-1,-0.5,0,0.5,1,1.5$.",
+              "En": "The marks are $-1,-0.5,0,0.5,1,1.5$."
+            },
+            "CommonError": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v112-grade-8-distance-tolerance",
+        "PrimarySkillKey": "inequality-contexts",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 325,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مجال ضبط طول قطعة",
+            "En": "Part length tolerance"
+          },
+          "Question": {
+            "Ar": "الطول المطلوب لقطعة هو $18$ مم. تُقبل القطعة إذا كان مقدار الفرق بين طولها والطول المطلوب لا يتجاوز $0.4$ مم. أي متباينة تصف الأطوال المقبولة $L$ بالمليمتر؟",
+            "En": "A part has target length $18$ mm. It is accepted if its length differs from the target by at most $0.4$ mm. Which inequality describes the accepted lengths $L$ in millimetres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "17.6<L<18.4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد الفرق الأقصى المسموح.",
+                "En": "Excludes the maximum allowed difference."
+              }
+            },
+            {
+              "LatexCode": "18\\le L\\le18.4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسقط الأطوال الأقصر المقبولة.",
+                "En": "Drops acceptable shorter lengths."
+              }
+            },
+            {
+              "LatexCode": "17.8\\le L\\le18.2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+                "En": "Splits the tolerance between the two sides although it applies in either direction."
+              }
+            },
+            {
+              "LatexCode": "17.6\\le L\\le18.4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+              "En": "The part may be shorter or longer than its target."
+            },
+            {
+              "Ar": "حدّد طرفي المجال وقرّر هل يُقبل الفرق الأقصى.",
+              "En": "Find both endpoints and decide whether the maximum difference is allowed."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+              "En": "The part may be shorter or longer than its target."
+            },
+            "FormulaLatex": "18-0.4\\le L\\le18+0.4",
+            "Steps": [
+              {
+                "Ar": "أقصر طول مقبول هو $18-0.4=17.6$ مم.",
+                "En": "The shortest accepted length is $18-0.4=17.6$ mm."
+              },
+              {
+                "Ar": "أطول طول مقبول هو $18+0.4=18.4$ مم. كلا الحدين مقبول.",
+                "En": "The longest accepted length is $18+0.4=18.4$ mm. Both endpoints are allowed."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$[17.6,18.4]$",
+              "En": "$[17.6,18.4]$"
+            },
+            "Result": {
+              "Ar": "$17.6\\le L\\le18.4$",
+              "En": "$17.6\\le L\\le18.4$"
+            },
+            "Unit": {
+              "Ar": "مم",
+              "En": "mm"
+            },
+            "Verification": {
+              "Ar": "الطولان $17.6$ و$18.4$ يبعدان بالضبط $0.4$ مم عن الهدف.",
+              "En": "Both $17.6$ and $18.4$ are exactly $0.4$ mm from target."
+            },
+            "CommonError": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v112-grade-8-interval-overlap-length",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "طول الجزء المشترك",
+            "En": "Length of an overlap"
+          },
+          "Question": {
+            "Ar": "على خط أعداد، يغطي شريط أول النقاط التي تحقق $-3\\le x<4$ ويغطي شريط ثانٍ النقاط التي تحقق $1<x\\le7$. ما طول الجزء الذي يغطيه الشريطان معاً بوحدات الخط؟",
+            "En": "On a number line one strip covers $-3\\le x<4$ and another covers $1<x\\le7$. What is the length, in number-line units, of the part covered by both?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+                "En": "Counts interior integers instead of measuring length."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا طول الشريط الثاني كله.",
+                "En": "This is the full length of the second strip."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا طول اتحاد الشريطين.",
+                "En": "This is the length of the union."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+              "En": "Identify the intersection first."
+            },
+            {
+              "Ar": "الطول فرق إحداثيين حتى إن لم تكن نقطتا الطرف مشمولتين.",
+              "En": "Length is a difference of coordinates even when endpoints are excluded."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+              "En": "Identify the intersection first."
+            },
+            "FormulaLatex": "\\ell=b-a",
+            "Steps": [
+              {
+                "Ar": "الجزء المشترك هو المجال $1<x<4$.",
+                "En": "The common part is the interval $1<x<4$."
+              },
+              {
+                "Ar": "المسافة بين حديه هي الفرق بين $4$ و$1$.",
+                "En": "The distance between its endpoints is the difference between $4$ and $1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4-1=3$",
+              "En": "$4-1=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "وحدات طول",
+              "En": "length units"
+            },
+            "Verification": {
+              "Ar": "المسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.",
+              "En": "The distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units."
+            },
+            "CommonError": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v113-grade-9-cropped-dice-diagonal",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نتائج بعد إخفاء أحد الحجرين",
+            "En": "Outcomes with a hidden die"
+          },
+          "Question": {
+            "Ar": "رُمِي حجرا نرد مختلفا اللون، أوجههما من $1$ إلى $6$. عُلم أن الفرق المطلق بين العددين يساوي $2$. كم زوجاً مرتباً يظل ممكناً؟",
+            "En": "Two differently coloured six-sided dice show numbers from $1$ to $6$. Their absolute difference is known to be $2$. How many ordered outcomes remain possible?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الترتيبات المعكوسة.",
+                "En": "Omits reversed orders."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض شريكاً واحداً لكل قيمة للحجر الأول.",
+                "En": "Assumes one partner for each first-die value."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+                "En": "Assumes two partners even at the boundaries."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+              "En": "Find the pairs in which the first die is smaller."
+            },
+            {
+              "Ar": "بدّل دوري الحجرين لكل زوج.",
+              "En": "Swap the two dice in every such pair."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الأزواج التي يكون فيها عدد الحجر الأول أصغر.",
+              "En": "Find the pairs in which the first die is smaller."
+            },
+            "FormulaLatex": "N=2(6-2)",
+            "Steps": [
+              {
+                "Ar": "الأزواج المتزايدة هي $(1,3),(2,4),(3,5),(4,6)$.",
+                "En": "The increasing pairs are $(1,3),(2,4),(3,5),(4,6)$."
+              },
+              {
+                "Ar": "ينتج عن عكس كل زوج ترتيب آخر صالح ولا يتكرر أي زوج.",
+                "En": "Reversing each produces another valid order with no duplicates."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4+4=8$",
+              "En": "$4+4=8$"
+            },
+            "Result": {
+              "Ar": "$8$",
+              "En": "$8$"
+            },
+            "Unit": {
+              "Ar": "أزواج مرتبة",
+              "En": "ordered pairs"
+            },
+            "Verification": {
+              "Ar": "أعداد الشركاء الممكنين للقيم الست هي $1,1,2,2,1,1$ ومجموعها $8$.",
+              "En": "The six values have $1,1,2,2,1,1$ possible partners, totalling $8$."
+            },
+            "CommonError": {
+              "Ar": "يفترض وجود شريكين حتى عند طرفي المجال.",
+              "En": "Assumes two partners even at the boundaries."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v113-grade-9-identical-tokens-bins",
+        "PrimarySkillKey": "sample-spaces",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 336,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "توزيع ثلاث قطع",
+            "En": "Distributing three counters"
+          },
+          "Question": {
+            "Ar": "نوزع ثلاث قطع متماثلة بين صندوقين مختلفي اللون. يجوز ترك صندوق فارغاً. إذا سجلنا عدد القطع في كل صندوق، فكم سجلاً مختلفاً يمكن أن نحصل عليه؟",
+            "En": "Distribute three identical counters between two differently coloured boxes. Empty boxes are allowed. Recording the count in each box, how many distinct records are possible?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+                "En": "Excludes the two records with an empty box."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يغفل أحد طرفي المجال.",
+                "En": "Omits one endpoint of the range."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يميز القطع الفردية رغم تسجيل الأعداد فقط.",
+                "En": "Distinguishes individual counters although only counts are recorded."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+              "En": "Start with the count in the first box."
+            },
+            {
+              "Ar": "بمجرد اختيار هذا العدد يتحدد عدد القطع في الصندوق الآخر.",
+              "En": "Once that count is chosen, the other count is fixed."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابدأ بعدد القطع في الصندوق الأول.",
+              "En": "Start with the count in the first box."
+            },
+            "FormulaLatex": "b=3-a",
+            "Steps": [
+              {
+                "Ar": "يأخذ العدد $a$ إحدى القيم $0,1,2,3$.",
+                "En": "The count $a$ can be $0,1,2,3$."
+              },
+              {
+                "Ar": "تقابل كل قيمة سجلاً واحداً لأن مجموع العددين ثلاثة.",
+                "En": "Each value gives one record because the counts sum to three."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$N=3+1=4$",
+              "En": "$N=3+1=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "سجلات",
+              "En": "records"
+            },
+            "Verification": {
+              "Ar": "السجلات هي $(0,3),(1,2),(2,1),(3,0)$.",
+              "En": "The records are $(0,3),(1,2),(2,1),(3,0)$."
+            },
+            "CommonError": {
+              "Ar": "يستبعد السجلين اللذين فيهما صندوق فارغ.",
+              "En": "Excludes the two records with an empty box."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v114-grade-9-two-models-interpolation",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "فارق نمو نبتتين",
+            "En": "A gap between two plant heights"
+          },
+          "Question": {
+            "Ar": "طول نبتة $18$ سم وتزداد $1.5$ سم أسبوعياً، وطول ثانية $10$ سم وتزداد $2.25$ سم أسبوعياً. إذا استمر المعدلان، ففي نهاية أي أسبوع كامل تصبح الثانية أطول من الأولى بمقدار $4$ سم على الأقل لأول مرة؟",
+            "En": "One plant starts at $18$ cm and grows $1.5$ cm per week. Another starts at $10$ cm and grows $2.25$ cm per week. At which week-end is the second first at least $4$ cm taller, assuming constant rates?"
+          },
+          "Options": [
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يوقف الحساب عند الفارق المطلوب تعويضه دون قسمته على معدل التغير.",
+                "En": "Stops at the required gain in height difference without dividing by the gain rate."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب متى تتجاوز الثانية الأولى فقط.",
+                "En": "Finds when the second first passes the first."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم الفارق الابتدائي وحده.",
+                "En": "Uses only the initial gap."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب الفرق بين الطولين بعد $t$ أسبوعاً.",
+              "En": "Write the second height minus the first after $t$ weeks."
+            },
+            {
+              "Ar": "يبدأ الفرق سالباً ثم يزداد كل أسبوع.",
+              "En": "The difference starts negative and increases each week."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب الفرق بين الطولين بعد $t$ أسبوعاً.",
+              "En": "Write the second height minus the first after $t$ weeks."
+            },
+            "FormulaLatex": "10+2.25t-(18+1.5t)\\ge4",
+            "Steps": [
+              {
+                "Ar": "بتجميع الحدود يصبح الشرط $-8+0.75t\\ge4$.",
+                "En": "Collecting terms gives $-8+0.75t\\ge4$."
+              },
+              {
+                "Ar": "نضيف ثمانية ثم نقسم على $0.75$ لنجد $t\\ge16$.",
+                "En": "Add eight and divide by $0.75$ to obtain $t\\ge16$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$12/0.75=16$",
+              "En": "$12/0.75=16$"
+            },
+            "Result": {
+              "Ar": "$16$",
+              "En": "$16$"
+            },
+            "Unit": {
+              "Ar": "أسبوعًا",
+              "En": "weeks"
+            },
+            "Verification": {
+              "Ar": "الفارق عند الأسبوعين $15$ و$16$ يساوي $3.25$ ثم $4$ سم.",
+              "En": "The gaps at weeks $15$ and $16$ are $3.25$ and $4$ cm."
+            },
+            "CommonError": {
+              "Ar": "يحسب متى تتجاوز الثانية الأولى فقط.",
+              "En": "Finds when the second first passes the first."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v114-grade-9-percent-mixture",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تخفيف محلول",
+            "En": "Diluting a solution"
+          },
+          "Question": {
+            "Ar": "يحتوي وعاء على $12$ لتراً من محلول تركيزه الحجمي $30\\%$. نضيف ماءً نقياً بافتراض أن حجم المزيج يساوي مجموع الحجمين. ما أقل عدد صحيح من اللترات التي يجب إضافتها حتى لا يتجاوز التركيز $20\\%$؟",
+            "En": "A container holds $12$ litres of a solution at $30\\%$ by volume. Add pure water, assuming volumes add. What is the least whole number of litres of water that makes the concentration at most $20\\%$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الحجم الكلي بدلاً من الماء المضاف.",
+                "En": "Gives final volume instead of water added."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي التركيز فوق الحد المطلوب.",
+                "En": "Leaves the concentration above the limit."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+                "En": "Doubles the volume without finding the minimum."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "كمية المادة المذابة تبقى ثابتة.",
+              "En": "The amount of solute stays constant."
+            },
+            {
+              "Ar": "قارن كمية المذاب بعشرين بالمئة من الحجم النهائي.",
+              "En": "Compare the solute volume with twenty percent of final volume."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "كمية المادة المذابة تبقى ثابتة.",
+              "En": "The amount of solute stays constant."
+            },
+            "FormulaLatex": "3.6\\le0.2(12+x)",
+            "Steps": [
+              {
+                "Ar": "كمية المذاب هي $0.30\\times12=3.6$ لتر.",
+                "En": "The solute occupies $0.30\\times12=3.6$ litres."
+              },
+              {
+                "Ar": "نحتاج حجماً كلياً لا يقل عن $3.6/0.2=18$ لتراً.",
+                "En": "The final volume must be at least $3.6/0.2=18$ litres."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x\\ge18-12=6$",
+              "En": "$x\\ge18-12=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "لترات",
+              "En": "litres"
+            },
+            "Verification": {
+              "Ar": "مع خمسة لترات يكون $3.6/17>0.2$، ومع ستة يصبح $3.6/18=0.2$.",
+              "En": "With five litres $3.6/17>0.2$; with six $3.6/18=0.2$."
+            },
+            "CommonError": {
+              "Ar": "يضيف حجماً مساوياً للحجم الأصلي دون البحث عن الحد الأدنى.",
+              "En": "Doubles the volume without finding the minimum."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v114-grade-9-changing-length-overlap",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نافذة زمنية متحركة",
+            "En": "A moving time window"
+          },
+          "Question": {
+            "Ar": "تعمل آلة من الدقيقة $10$ حتى الدقيقة $30$. تبدأ زيارة في الدقيقة $t$ وتستمر $8$ دقائق، حيث $10\\le t\\le30$. ما آخر وقت بدء يسمح بمشاهدة الآلة وهي تعمل لمدة $5$ دقائق على الأقل؟",
+            "En": "A machine runs from minute $10$ until minute $30$. An eight-minute visit begins at minute $t$, with $10\\le t\\le30$. What is the latest start that allows at least five minutes of observation while the machine runs?"
+          },
+          "Options": [
+            {
+              "LatexCode": "22",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشترط أن تقع الزيارة كلها قبل توقف الآلة.",
+                "En": "Requires the entire visit to finish before shutdown."
+              }
+            },
+            {
+              "LatexCode": "23",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يترك سبع دقائق ويغفل أوقات بدء أحدث صالحة.",
+                "En": "Leaves seven minutes and overlooks later valid starts."
+              }
+            },
+            {
+              "LatexCode": "25",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "27",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يترك سوى ثلاث دقائق من التشغيل.",
+                "En": "Leaves only three minutes of operation."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب الزمن المتاح حتى توقف الآلة.",
+              "En": "Find the running time left before shutdown."
+            },
+            {
+              "Ar": "الزيارة أطول من المدة المطلوبة، لذا يكفي أن تتسع الدقائق المتبقية لخمس دقائق.",
+              "En": "The visit lasts longer than required, so five minutes must fit before shutdown."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب الزمن المتاح حتى توقف الآلة.",
+              "En": "Find the running time left before shutdown."
+            },
+            "FormulaLatex": "t+5\\le30",
+            "Steps": [
+              {
+                "Ar": "لكي يشاهد الزائر خمس دقائق كاملة، يجب أن تظل الآلة قيد التشغيل حتى $t+5$.",
+                "En": "To observe five full minutes, the machine must run until at least $t+5$."
+              },
+              {
+                "Ar": "بطرح خمسة نجد $t\\le25$، وهذا ضمن مجال أوقات البدء.",
+                "En": "Subtracting five yields $t\\le25$, within the allowed start interval."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$30-5=25$",
+              "En": "$30-5=25$"
+            },
+            "Result": {
+              "Ar": "$25$",
+              "En": "$25$"
+            },
+            "Unit": {
+              "Ar": "دقيقة من بدء التوقيت",
+              "En": "minutes from time zero"
+            },
+            "Verification": {
+              "Ar": "الزيارة من الدقيقة $25$ إلى $33$ تتداخل مع التشغيل من $25$ إلى $30$؛ أي بدء أحدث يعطي أقل من خمس دقائق.",
+              "En": "A visit from $25$ to $33$ overlaps operation from $25$ to $30$; any later start gives less than five minutes."
+            },
+            "CommonError": {
+              "Ar": "لا يترك سوى ثلاث دقائق من التشغيل.",
+              "En": "Leaves only three minutes of operation."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-time-above-height",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مدة تجاوز ارتفاع",
+            "En": "Time above a height"
+          },
+          "Question": {
+            "Ar": "يُعطى ارتفاع كرة أثناء طيرانها بالعلاقة $h(t)=20t-5t^2$ بالمتر، حيث $t$ هو الزمن بالثواني. كم ثانية يكون ارتفاعها أكبر من $15$ متراً؟",
+            "En": "A ball's height during flight is $h(t)=20t-5t^2$ metres at time $t$ seconds. For how many seconds is it above $15$ metres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه البداية.",
+                "En": "This is the start time."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه النهاية.",
+                "En": "This is the end time."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه مدة الرحلة.",
+                "En": "This is the entire flight time."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد لحظتي عبور الارتفاع.",
+              "En": "Find the two crossing times."
+            },
+            {
+              "Ar": "اختبر إشارة الفرق بينهما.",
+              "En": "Test the height difference between the crossings."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد لحظتي عبور الارتفاع.",
+              "En": "Find the two crossing times."
+            },
+            "FormulaLatex": "h(t)-15=-5(t-1)(t-3)",
+            "Steps": [
+              {
+                "Ar": "تساوي الكرة الارتفاع المطلوب عند $1$ و$3$ ثوانٍ.",
+                "En": "The crossing times are $1$ and $3$ seconds."
+              },
+              {
+                "Ar": "الفرق موجب بين الجذرين، والمدة $3-1=2$.",
+                "En": "The difference is positive between the roots, for $3-1=2$ seconds."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$h(2)=20>15$",
+              "En": "$h(2)=20>15$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "ثوانٍ",
+              "En": "seconds"
+            },
+            "Verification": {
+              "Ar": "$h(2)=20>15$",
+              "En": "$h(2)=20>15$"
+            },
+            "CommonError": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "solutionHolds": [
+    {
+      "draftKey": "growth-v112-grade-8-grid-half-steps",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene directly identifies six qualifying marks.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v112-grade-8-distance-tolerance",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene displays the accepted interval.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v112-grade-8-interval-overlap-length",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene contains a third row displaying the derived intersection.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v113-grade-9-cropped-dice-diagonal",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene circles all eight valid outcomes.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v113-grade-9-identical-tokens-bins",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene lists all four valid distributions.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v114-grade-9-two-models-interpolation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene identifies threshold crossing at week 16.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v114-grade-9-percent-mixture",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene displays the solved volume and added amount.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v114-grade-9-changing-length-overlap",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Scene shows the latest start and five-minute overlap.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    },
+    {
+      "draftKey": "growth-v118-grade-11-time-above-height",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Original source is HOLD_ANSWER_DISCLOSURE_REVIEW: crossings unlabelled but plotted geometry can assist solving; keep detached under latest consolidated hold.",
+      "questionPayloadContainsScene": false,
+      "disposition": "DETACHED_REFERENCE_ONLY_NO_PUBLICATION"
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P3-02",
+    "nextBatch": "P4-01",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "remainingUnvisitedBatches": 17,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "answerConsistency": 9,
+    "distinctOptionValues": 36,
+    "solutionSceneReferencesOnly": 9,
+    "solutionScenesAttached": 0,
+    "actualNewRendererRuns": 0,
+    "actualNewHttpVisibilityTests": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
