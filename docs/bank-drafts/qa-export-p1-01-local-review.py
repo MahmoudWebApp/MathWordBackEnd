@@ -155,13 +155,41 @@ def main():
             '"/></ItemGroup></Project>', encoding="utf-8")
         # No production credentials/configuration are inherited. Restore contacts only NuGet;
         # the executable is the console harness, never the web application.
-        allowed = ("PATH", "SystemRoot", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "DOTNET_ROOT", "DOTNET_ROOT(x86)")
+        # Windows SDK/NuGet also need OS installation paths and AppData paths.
+        # Keep a strict allowlist; create fresh profile/cache locations instead
+        # of inheriting user NuGet settings, credentials or application secrets.
+        allowed = ("PATH", "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC",
+                   "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432",
+                   "COMMONPROGRAMFILES", "COMMONPROGRAMFILES(X86)", "COMMONPROGRAMW6432",
+                   "PROGRAMDATA", "ALLUSERSPROFILE", "PATHEXT", "OS",
+                   "PROCESSOR_ARCHITECTURE", "PROCESSOR_ARCHITEW6432",
+                   "DOTNET_ROOT", "DOTNET_ROOT(x86)", "DOTNET_ROOT(X86)", "DOTNET_ROOT_X64", "DOTNET_ROOT_X86")
         env = {k: os.environ[k] for k in allowed if k in os.environ}
+        for name, relative in {
+            "APPDATA": "AppData/Roaming", "LOCALAPPDATA": "AppData/Local",
+            "TEMP": "tmp", "TMP": "tmp", "NUGET_PACKAGES": "nuget/packages",
+            "NUGET_HTTP_CACHE_PATH": "nuget/http-cache",
+            "NUGET_PLUGINS_CACHE_PATH": "nuget/plugins-cache",
+            "NUGET_SCRATCH": "nuget/scratch",
+        }.items():
+            directory_path = work / relative
+            directory_path.mkdir(parents=True, exist_ok=True)
+            env[name] = str(directory_path)
         env.update(HOME=str(work), USERPROFILE=str(work), DOTNET_CLI_HOME=str(work),
-                   DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+                   DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1",
+                   DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="true",
+                   DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1")
+        if os.name == "nt":
+            env["HOMEDRIVE"] = work.drive
+            env["HOMEPATH"] = str(work)[len(work.drive):]
+        config = work / "NuGet.Config"
+        config.write_text('<?xml version="1.0" encoding="utf-8"?>'
+                          '<configuration><packageSources><clear/>'
+                          '<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/>'
+                          '</packageSources></configuration>', encoding="utf-8")
         def run(*command):
             subprocess.run([dotnet, *command], cwd=work, env=env, check=True)
-        run("restore", str(project), "--source", "https://api.nuget.org/v3/index.json")
+        run("restore", str(project), "--configfile", str(config))
         run("build", str(project), "--configuration", "Release", "--no-restore")
         run(str(work / "bin/Release/net10.0/ExportHarness.dll"), str(fixture), str(output))
     report = json.loads((output / "generation-results.json").read_text(encoding="utf-8"))
