@@ -107,12 +107,60 @@
     "earlyAnswerRegressionPassed": true,
     "heldScenesAttached": 0,
     "questionDiagramRouteHasSolvedGuard": false,
-    "realSolutionAttachmentAuthorized": false
+    "realSolutionAttachmentAuthorized": false,
+    "solutionDiagramIsolatedRegression": {
+      "status": "PASS_SYNTHETIC_ISOLATED_BACKEND_NOT_PRODUCTION_APPROVAL",
+      "testedCommit": "75265e186656abdc14b7f28d4e09af6b74586d5b",
+      "runId": 46908396249,
+      "jobId": 143556790714,
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46908396249",
+      "candidate": {
+        "path": "docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_ACCESS_CANDIDATE_20261202.json",
+        "blob": "3a5bac147a8eb502cfe74d8ad773930889e942ca"
+      },
+      "workflow": {
+        "path": ".github/workflows/bank-offline-solution-diagram-rehearsal.yml",
+        "blob": "d502fc0dd9fab3d6268b7ec35794d91712dbb028"
+      },
+      "verifiedFrom": "completed successful job and log PASS markers",
+      "build": true,
+      "ephemeralMigrationCreatesOnlySeparateTable": true,
+      "syntheticHttpPassed": true,
+      "covered": [
+        "anonymous/nonstudent rejected",
+        "student cannot author",
+        "invalid scene rejected",
+        "admin idempotent solution upsert",
+        "question slot and HasDiagram independent",
+        "absent and unsolved response equal",
+        "wrong attempt denied",
+        "zero attempts denied",
+        "other account denied",
+        "other track denied",
+        "outside track denied",
+        "correct scoped solve returns geometry and localized descriptions",
+        "no-store",
+        "reset revokes access",
+        "solution delete leaves question diagram unchanged",
+        "deactivation rejected"
+      ],
+      "notEstablished": [
+        "full concurrency/revocation coverage including entitlement change during request",
+        "production migration or deployment",
+        "real scene attachment",
+        "Web/Flutter full student surfaces",
+        "solution diagram document placement",
+        "per-key review and authorized approval"
+      ],
+      "actualBankScenesAttached": 0,
+      "productionReads": 0,
+      "productionWrites": 0
+    }
   },
   "remaining": [
     "Authorized human bilingual mathematical, pedagogical and curriculum decisions; use existing grouped review packets, no per-ten repetition.",
     "Full student surface acceptance and human visual inspection of exported documents as applicable; Web/Flutter tests used isolated candidate components.",
-    "No approved per-key omission exception or live visibility contract for solution-only diagrams.",
+    "Per-key omission approvals pending. Solution diagram backend candidate passed synthetic isolated HTTP regression; production contract not approved or deployed, client integration/export and targeted remaining security checks pending; keep all 38 detached.",
     "Owner authorization, hosting stability and production preflight before any live import."
   ],
   "processed": 254,
