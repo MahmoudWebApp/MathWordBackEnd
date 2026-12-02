@@ -46,7 +46,7 @@ jobs:
           createdb() { pgclient createdb -h 127.0.0.1 -U postgres "$@"; }
           pg_dump() { pgclient pg_dump -h 127.0.0.1 -U postgres "$@"; }
           pg_restore() { pgclient pg_restore -h 127.0.0.1 -U postgres "$@"; }
-          pg_dump --version | grep -E "PostgreSQL\\) 16\\."
+          pgclient pg_dump --version | grep -E "PostgreSQL\\) 16\\."
           test "$(psql -XAt -d bank_probe_source -c 'SELECT current_database()')" = bank_probe_source
           mkdir -p "$RUNNER_TEMP/synthetic-bank-probe"
           cd "$RUNNER_TEMP/synthetic-bank-probe"
@@ -71,7 +71,7 @@ jobs:
           sha256sum *.dump > SHA256SUMS
           sha256sum -c SHA256SUMS
           printf 'SYNTHETIC ONLY; no real MathSuper data, secrets, or production connection.\n' > README.txt
-          pg_dump --version > postgres-client-version.txt
+          pgclient pg_dump --version > postgres-client-version.txt
           echo 'PASS: initial restore, bilingual content, FK, identity sequence, append, second snapshot and restore'
       - uses: actions/upload-artifact@v4
         with:
