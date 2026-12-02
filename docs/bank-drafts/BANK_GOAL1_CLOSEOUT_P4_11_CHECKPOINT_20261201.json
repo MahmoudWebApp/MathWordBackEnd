@@ -1,0 +1,770 @@
+{
+  "status": "P4_11_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "a7871a2b1785173bd6994d357641b9e45e67407c",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_10_CHECKPOINT_20261201.json",
+    "blob": "381b07103f3e7efa62eacd82408adaa3186a6dcd"
+  },
+  "batch": "P4-11",
+  "nextBatch": "P5-01",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+      "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 1,
+    "cumulativeOmissionCandidatesMaterialized": 101,
+    "unitOnly": 1,
+    "twoFieldOmissions": 0,
+    "threeFieldOmissions": 0,
+    "totalOmittedFields": 1,
+    "existingOverlayItemsMaterialized": 1,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v127-grade-12-perp-plane",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "1/2",
+            "independentDerivation": "Orthogonality yields a+b=0 and 2b+1=0; b=−1/2,a=1/2.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract vector component."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v127-grade-12-perp-plane",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$(1/2,-1/2,1)\\cdot(0,2,1)=0$",
+            "En": "$(1/2,-1/2,1)\\cdot(0,2,1)=0$"
+          },
+          "after": {
+            "Ar": "$(1/2,-1/2,1)\\cdot(1,1,0)=0$، و$(1/2,-1/2,1)\\cdot(0,2,1)=0$.",
+            "En": "$(1/2,-1/2,1)\\cdot(1,1,0)=0$ and $(1/2,-1/2,1)\\cdot(0,2,1)=0$."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v127-grade-12-perp-plane",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متجه عمودي على اتجاهين",
+            "En": "A vector normal to two directions"
+          },
+          "Question": {
+            "Ar": "متجه $n=(a,b,1)$ في الفضاء عمودي على $(1,1,0)$ و$(0,2,1)$. ما قيمة $a$؟",
+            "En": "A spatial vector $n=(a,b,1)$ is perpendicular to $(1,1,0)$ and $(0,2,1)$. Find $a$."
+          },
+          "Options": [
+            {
+              "LatexCode": "-1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المركبة الثانية.",
+                "En": "Gives the second component."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب المقدار.",
+                "En": "Inverts the magnitude."
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب المقدار ويعكس الإشارة.",
+                "En": "Inverts the magnitude and reverses the sign."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب شرط تعامد لكل اتجاه.",
+              "En": "Write an orthogonality equation for each direction."
+            },
+            {
+              "Ar": "استخرج المركبة الثانية ثم اعكس إشارتها.",
+              "En": "Find the second component, then negate it."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب شرط تعامد لكل اتجاه.",
+              "En": "Write an orthogonality equation for each direction."
+            },
+            "FormulaLatex": "a+b=0,\\quad 2b+1=0",
+            "Steps": [
+              {
+                "Ar": "استخرج المركبة الثانية ثم اعكس إشارتها.",
+                "En": "Find the second component, then negate it."
+              },
+              {
+                "Ar": "$b=-1/2\\Rightarrow a=1/2$",
+                "En": "$b=-1/2\\Rightarrow a=1/2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$b=-1/2\\Rightarrow a=1/2$",
+              "En": "$b=-1/2\\Rightarrow a=1/2$"
+            },
+            "Result": {
+              "Ar": "$1/2$",
+              "En": "$1/2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(1/2,-1/2,1)\\cdot(1,1,0)=0$، و$(1/2,-1/2,1)\\cdot(0,2,1)=0$.",
+              "En": "$(1/2,-1/2,1)\\cdot(1,1,0)=0$ and $(1/2,-1/2,1)\\cdot(0,2,1)=0$."
+            },
+            "CommonError": {
+              "Ar": "يعطي المركبة الثانية.",
+              "En": "Gives the second component."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v127-grade-12-perp-plane",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract vector component."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-11",
+    "nextBatch": "P5-01",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane"
+    ],
+    "remainingUnvisitedBatches": 6,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane"
+    ]
+  },
+  "phaseTransition": {
+    "phase": "P4",
+    "materializationComplete": true,
+    "expectedKeys": 101,
+    "uniqueMaterializedKeys": 101,
+    "policyApprovalComplete": false,
+    "releaseAuthorized": false,
+    "nextPhase": "P5",
+    "nextBatch": "P5-01",
+    "additionalRequiredGate": "QUESTION_DIAGRAM_REQUIRES_APPROVAL"
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 1,
+    "exactOmissionMaskMatched": 1,
+    "mandatoryBilingualFieldsPresent": 1,
+    "distinctOptionStrings": 4,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
