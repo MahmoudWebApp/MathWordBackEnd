@@ -236,6 +236,15 @@
       "P1-01 full document regression required because shared exporter changes affect the batch; previous API and content evidence remains valid.",
       "No production Backend, Web, Flutter or database changed."
     ],
-    "next": "On isolated existing bank-base worktree only, apply patch with git apply --check then git apply; run existing local review script with --candidate and a fresh output directory. Review regenerated 40 documents, including native Word if available. Keep all human approvals and Web/Flutter visual acceptance pending."
+    "next": "Install exact tracked candidate bytes only into isolated bank-base after verifying current baseline or candidate blob, then run unchanged --candidate harness using fresh output directory (v3 if absent). Runtime/visual acceptance and authorized approvals remain pending.",
+    "delivery": {
+      "status": "EXACT_CANDIDATE_BLOB_TRACKED_AND_VERIFIED",
+      "previousWindowsAttempt": "git apply --check failed at first hunk; candidate harness rejected unchanged exporter before build. Exact reason for patch failure not established.",
+      "path": "docs/bank-drafts/p1-01-ProblemDocumentExporter.candidate.cs.txt",
+      "blob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+      "commit": "3e8431888c620c45f0833639513bee2293cf2fc7",
+      "method": "Read tracked blob using git show in Python binary subprocess; require exact candidate hash and current baseline or candidate hash before writing isolated bank-base exporter. No patch application and no bypass of pinned dependencies.",
+      "runtimeTest": "pending"
+    }
   }
 }
