@@ -1,0 +1,2291 @@
+{
+  "status": "P4_03_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "332c642960b5f9f18cd29333727bfdd127391730",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_02_CHECKPOINT_20261201.json",
+    "blob": "9ab2a3b0da9af6a83d242f0df099826c528dfc2d"
+  },
+  "batch": "P4-03",
+  "nextBatch": "P4-04",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+      "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 30,
+    "unitOnly": 10,
+    "twoFieldOmissions": 0,
+    "threeFieldOmissions": 0,
+    "totalOmittedFields": 10,
+    "existingOverlayItemsMaterialized": 2,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v105-3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "-3",
+            "independentDerivation": "Absolute values 2,3.5,1.5,3; only last satisfies 2<|x|≤3.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Requested coordinate, not physical distance; number-line units are abstract."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "C",
+            "independentDerivation": "Additive inverse of 0 equals 0; same coordinate, neither positive nor negative. A/B/D contradicted.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Logical statement, no physical unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "(-0.4,-0.3)",
+            "independentDerivation": "−1/2=−0.5 and −1/4=−0.25. Only second pair satisfies both bounds and internal ordering.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Ordered pair of rational numbers."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "v<u<w",
+            "independentDerivation": "For negatives v=−|v|<−|u|=u<0<w. Only first ordering; other choices reverse negatives or misplace positive.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Ordering abstract numbers."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "18",
+            "independentDerivation": "Multiply equation by 6: 3x+2x=90; x=18. LHS for 12,30,75 is 10,25,62.5; for 18 it is 15.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract equation; no specified physical unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-decimal-equation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4",
+            "expectedCorrectOption": "5",
+            "independentDerivation": "Multiply by 10: 15x+5=80; 75/15=5. Other choices produce 6.5, 11.75, 23 respectively.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract variable, no measurement unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4",
+            "expectedCorrectOption": "-4",
+            "independentDerivation": "−3a+5=17 gives −3a=12, a=−4. Other coefficients 4, −12, 12 yield −7,41,−31.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract coefficient."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v107-grade-7-identity-constant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4",
+            "expectedCorrectOption": "6",
+            "independentDerivation": "3(x+2)=3x+6 for every real x; comparing constants uniquely gives 6. Other constants fail even at x=0.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract constant."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4",
+            "expectedCorrectOption": "3x-5=7",
+            "independentDerivation": "Divide each coefficient, constant and RHS by −2: −6/−2=3,10/−2=−5,−14/−2=7. Although option C is equivalent as an equation, the question explicitly requires exact original expressions; only B reproduces them after multiplication by −2.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Equation expressions, not a physical quantity."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4",
+            "expectedCorrectOption": "\\mathbb{R}",
+            "independentDerivation": "Right minus left is (2x−5)−(2x−6)=1 for every real x. Thus all reals, not either half-line or empty set.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Solution set, not a measurement."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "v105-5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Question",
+            "En"
+          ],
+          "before": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero؛ B: $-0$ is a negative number different from zero؛ C: $-0=0$ and both have the same position؛ D: The position of $-0$ cannot be determined",
+          "after": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero; B: $-0$ is a negative number different from zero; C: $-0=0$ and both have the same position; D: The position of $-0$ cannot be determined",
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$-2(3x-5)=-6x+10$",
+            "En": "$-2(3x-5)=-6x+10$"
+          },
+          "after": {
+            "Ar": "بضرب الطرفين في $-2$ نحصل على $-2(3x-5)=-6x+10$، و$-2(7)=-14$؛ فتعود الصيغة المعطاة بالضبط.",
+            "En": "Multiplying both sides by $-2$ gives $-2(3x-5)=-6x+10$ and $-2(7)=-14$, exactly recovering the given expressions."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v105-3",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مجال المسافة عن الصفر",
+            "En": "A distance range from zero"
+          },
+          "Question": {
+            "Ar": "تبعد نقطة على مستقيم الأعداد عن الصفر أكثر من وحدتين، ولا تزيد مسافتها عنه على ثلاث وحدات. أي إحداثي من الخيارات يحقق الشرطين؟",
+            "En": "A point on a number line is more than two units from zero but no more than three units from it. Which listed coordinate satisfies both conditions?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقبل الحد الداخلي المستبعد، فالمسافة يجب أن تكون أكبر من 2.",
+                "En": "Includes the excluded inner boundary; distance must exceed two."
+              }
+            },
+            {
+              "LatexCode": "3.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتجاوز الحد الأعلى 3.",
+                "En": "Exceeds the upper bound of three."
+              }
+            },
+            {
+              "LatexCode": "-1.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المسافة أقل من الحد الأدنى المطلوب.",
+                "En": "Distance is below the required lower bound."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مسافة كل نقطة عن الصفر دون النظر إلى الإشارة.",
+              "En": "Find each distance from zero without using its sign."
+            },
+            {
+              "Ar": "الحد $2$ غير مسموح، والحد $3$ مسموح.",
+              "En": "The boundary $2$ is excluded and $3$ is included."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المسافة عن الصفر هي القيمة المطلقة",
+              "En": "Distance from zero is absolute value, $2<|x|\\leq3$."
+            },
+            "FormulaLatex": "2<|x|\\leq3",
+            "Steps": [
+              {
+                "Ar": "مسافات الخيارات هي $2,3.5,1.5,3$ بالترتيب. المسافة الوحيدة الأكبر من $2$ والتي لا تتجاوز $3$ هي $3$. إذن الإحداثي الصحيح $-3$.",
+                "En": "The listed distances are $2,3.5,1.5,3$, respectively. Only $3$ is greater than $2$ and at most $3$, so the correct coordinate is $-3$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2<|-3|=3\\leq3$",
+              "En": "$2<|-3|=3\\leq3$"
+            },
+            "Result": {
+              "Ar": "$-3$",
+              "En": "$-3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "القيم المطلقة للخيارات 2 و3.5 و1.5 و3، والأخيرة وحدها تحقق الشرطين.",
+              "En": "The absolute values are 2, 3.5, 1.5 and 3; only the last meets both conditions."
+            },
+            "CommonError": {
+              "Ar": "يقبل الحد الداخلي المستبعد، فالمسافة يجب أن تكون أكبر من 2.",
+              "En": "Includes the excluded inner boundary; distance must exceed two."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-5",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 1,
+          "Points": 10,
+          "Title": {
+            "Ar": "هل للصفر إشارة سالبة؟",
+            "En": "Does zero become negative?"
+          },
+          "Question": {
+            "Ar": "كتب طالب العدد $-0$ وادّعى أنه يقع يسار الصفر. أي عبارة تصحّح ادّعاءه؟\nA: يقع $-0$ يمين الصفر؛ B: $-0$ عدد سالب يختلف عن الصفر؛ C: $-0=0$، ولهما الموضع نفسه؛ D: لا يمكن تحديد موضع $-0$",
+            "En": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero; B: $-0$ is a negative number different from zero; C: $-0=0$ and both have the same position; D: The position of $-0$ cannot be determined"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الصفر لا ينتقل يميناً عند تغيير الإشارة.",
+                "En": "Zero does not move right when negated."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الصفر ليس عدداً سالباً مختلفاً عن نفسه.",
+                "En": "Zero is not a distinct negative number."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمكن تحديد الموضع تماماً لأنه الصفر نفسه.",
+                "En": "Its position is fully determined because it is zero itself."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ما العدد الذي يقابل الصفر عند الانعكاس حوله؟",
+              "En": "What is the image of zero when reflected across itself?"
+            },
+            {
+              "Ar": "هل تغيّر المسافة عن الصفر؟",
+              "En": "Does its distance from zero change?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الصفر مقابل نفسه، وليس موجبًا ولا سالبًا",
+              "En": "Zero is its own opposite and is neither positive nor negative."
+            },
+            "FormulaLatex": "-0=0",
+            "Steps": [
+              {
+                "Ar": "مقابل الصفر هو الصفر نفسه، لأن $-0=0$. كلا الرمزين يحدّد النقطة نفسها على المستقيم، ولا يقع أحدهما يسار الآخر. الصفر ليس عددًا سالبًا ولا موجبًا.",
+                "En": "Zero is its own opposite because $-0=0$. Both expressions identify the same point on the line, so neither lies to the left of the other. Zero is neither negative nor positive."
+              }
+            ],
+            "Substitution": {
+              "Ar": "النقطة المقابلة للصفر هي الصفر نفسه: $-0=0$.",
+              "En": "The opposite of zero is zero itself: $-0=0$."
+            },
+            "Result": {
+              "Ar": "$C$",
+              "En": "$C$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "القيمة المطلقة للصفر صفر؛ انعكاسه حول نفسه لا يغير موضعه.",
+              "En": "Zero has absolute value zero; reflecting it across itself leaves it fixed."
+            },
+            "CommonError": {
+              "Ar": "الصفر لا ينتقل يميناً عند تغيير الإشارة.",
+              "En": "Zero does not move right when negated."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-6",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إدراج عددين بين كسرين سالبين",
+            "En": "Inserting two numbers between negative fractions"
+          },
+          "Question": {
+            "Ar": "نريد إدراج عددين $p$ و$q$ بحيث $-\\frac12<p<q<-\\frac14$. أي زوج مرتب $(p,q)$ يحقق جميع المتباينات؟",
+            "En": "We want to insert two numbers $p$ and $q$ so that $-\\frac12<p<q<-\\frac14$. Which ordered pair $(p,q)$ satisfies all the inequalities?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(-0.3,-0.4)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب العددين، فلا يحقق p أصغر من q.",
+                "En": "Reverses the pair, so p is not less than q."
+              }
+            },
+            {
+              "LatexCode": "(-0.4,-0.3)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(-0.6,-0.3)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "القيمة -0.6 تقع خارج الحد الأدنى.",
+                "En": "The value -0.6 is below the lower bound."
+              }
+            },
+            {
+              "LatexCode": "(-0.4,-0.2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "القيمة -0.2 تقع فوق الحد الأعلى.",
+                "En": "The value -0.2 exceeds the upper bound."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حوّل الحدّين إلى عددين عشريين.",
+              "En": "Convert the endpoints to decimals."
+            },
+            {
+              "Ar": "تأكّد من ترتيب العددين ومن وقوع كل منهما داخل الفترة.",
+              "En": "Check the order of both inserted numbers and their positions within the interval."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "إدراج أعداد نسبية وترتيبها بين حدّين",
+              "En": "Inserting and ordering rational numbers between bounds."
+            },
+            "FormulaLatex": "-0.5<p<q<-0.25",
+            "Steps": [
+              {
+                "Ar": "الحدّان هما $-0.5$ و$-0.25$. الزوج الصحيح يحقق $-0.5<-0.4<-0.3<-0.25$. الزوج الأول يعكس الترتيب، والثالث والرابع يشتمل كل منهما على قيمة خارج الفترة.",
+                "En": "The endpoints are $-0.5$ and $-0.25$. The correct pair satisfies $-0.5<-0.4<-0.3<-0.25$. The first pair reverses the order; the third and fourth each contain a value outside the interval."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$-0.5<-0.4<-0.3<-0.25$",
+              "En": "$-0.5<-0.4<-0.3<-0.25$"
+            },
+            "Result": {
+              "Ar": "$(-0.4,-0.3)$",
+              "En": "$(-0.4,-0.3)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الزوج (-0.4,-0.3) يقع داخل المجال ويحقق ترتيب p ثم q.",
+              "En": "The pair (-0.4,-0.3) lies inside the interval and satisfies p before q."
+            },
+            "CommonError": {
+              "Ar": "يعكس ترتيب العددين، فلا يحقق p أصغر من q.",
+              "En": "Reverses the pair, so p is not less than q."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-7",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ترتيب دون معرفة القيم",
+            "En": "Ordering without knowing the values"
+          },
+          "Question": {
+            "Ar": "العددان $u$ و$v$ سالبان، والعدد $w$ موجب. نعلم أن $|u|<|v|$. ما الترتيب الصحيح للأعداد الثلاثة من الأصغر إلى الأكبر؟",
+            "En": "Numbers $u$ and $v$ are negative, and $w$ is positive. We know that $|u|<|v|$. Which is their correct order from least to greatest?"
+          },
+          "Options": [
+            {
+              "LatexCode": "v<u<w",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "u<v<w",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يرتب العددين السالبين حسب القيمة المطلقة تصاعدياً دون عكس الترتيب.",
+                "En": "Orders negatives by increasing magnitude without reversing the order."
+              }
+            },
+            {
+              "LatexCode": "w<v<u",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضع الموجب قبل العددين السالبين.",
+                "En": "Places the positive number before the negatives."
+              }
+            },
+            {
+              "LatexCode": "v<w<u",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضع الموجب قبل عدد سالب.",
+                "En": "Places the positive number before a negative number."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "الأعداد السالبة تقع يسار الصفر والموجبة يمينه.",
+              "En": "Negative numbers lie to the left of zero and positive ones to the right."
+            },
+            {
+              "Ar": "أي العددين السالبين أبعد عن الصفر؟",
+              "En": "Which negative number is farther from zero?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ترتيب الأعداد من إشاراتها ومقاديرها دون قيم محددة",
+              "En": "Ordering from signs and magnitudes without exact values."
+            },
+            "FormulaLatex": "v<u<0<w",
+            "Steps": [
+              {
+                "Ar": "بما أن $|v|>|u|$ وكلاهما سالب، يقع $v$ يسار $u$. والعدد الموجب $w$ يقع يمينهما. إذن $v<u<w$. مثلًا $-5<-2<1$ يحقق الشروط.",
+                "En": "Since $|v|>|u|$ and both are negative, $v$ lies to the left of $u$. The positive number $w$ lies to their right. Thus $v<u<w$. For example, $-5<-2<1$ satisfies the conditions."
+              }
+            ],
+            "Substitution": {
+              "Ar": "مثال للتحقق: $v=-5,\\ u=-2,\\ w=1$، ومنه $-5<-2<1$.",
+              "En": "Check example: $v=-5,\\ u=-2,\\ w=1$, hence $-5<-2<1$."
+            },
+            "Result": {
+              "Ar": "$v<u<w$",
+              "En": "$v<u<w$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المثال v=-5 وu=-2 وw=1 يوافق ترتيب الإشارات والمقادير.",
+              "En": "The example v=-5, u=-2, w=1 satisfies both sign and magnitude conditions."
+            },
+            "CommonError": {
+              "Ar": "يرتب العددين السالبين حسب القيمة المطلقة تصاعدياً دون عكس الترتيب.",
+              "En": "Orders negatives by increasing magnitude without reversing the order."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v106-grade-7-sum-fraction-terms",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جمع معاملات كسرية",
+            "En": "Adding fractional coefficients"
+          },
+          "Question": {
+            "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+            "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+          },
+          "Options": [
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الطرف الأيسر $10$ فقط.",
+                "En": "Gives only $10$ on the left."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعالج الحد الأول وحده ويتجاهل الثاني.",
+                "En": "Uses only the first term and ignores the second."
+              }
+            },
+            {
+              "LatexCode": "75",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع المقامين ثم يضرب الناتج في $15$.",
+                "En": "Adds denominators and multiplies by $15$."
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم المقام المشترك $6$.",
+              "En": "Use the common denominator $6$."
+            },
+            {
+              "Ar": "اجمع المعاملين ثم استخدم العملية العكسية.",
+              "En": "Add the coefficients, then use the inverse operation."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اجمع المعاملين ثم استخدم العملية العكسية.",
+              "En": "Add the coefficients, then use the inverse operation."
+            },
+            "FormulaLatex": "\\frac{x}{2}+\\frac{x}{3}=\\frac{5x}{6}",
+            "Steps": [
+              {
+                "Ar": "نكتب الحدين على صورة $\\frac{3x}{6}+\\frac{2x}{6}$.",
+                "En": "Rewrite the terms as $\\frac{3x}{6}+\\frac{2x}{6}$."
+              },
+              {
+                "Ar": "إذن $5x=90$ بعد ضرب الطرفين في $6$.",
+                "En": "Multiplying both sides by $6$ gives $5x=90$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{90}{5}=18$",
+              "En": "$x=\\frac{90}{5}=18$"
+            },
+            "Result": {
+              "Ar": "$18$",
+              "En": "$18$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{18}{2}+\\frac{18}{3}=9+6=15$.",
+              "En": "$\\frac{18}{2}+\\frac{18}{3}=9+6=15$."
+            },
+            "CommonError": {
+              "Ar": "جمع المقامات دون توحيدها.",
+              "En": "Adding denominators instead of finding a common denominator."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v106-grade-7-decimal-equation",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معادلة بمعامل عشري",
+            "En": "Equation with a decimal coefficient"
+          },
+          "Question": {
+            "Ar": "في المعادلة $1.5x+0.5=8$، ما قيمة $x$؟",
+            "En": "In the equation $1.5x+0.5=8$, what is $x$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينتج الطرف الأيسر $6.5$ لا $8$.",
+                "En": "Produces $6.5$, not $8$, on the left."
+              }
+            },
+            {
+              "LatexCode": "7.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتوقف بعد طرح الحد الثابت.",
+                "En": "Stops after subtracting the constant."
+              }
+            },
+            {
+              "LatexCode": "15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف الباقي دون قسمة صحيحة على المعامل.",
+                "En": "Doubles the remainder instead of dividing by the coefficient."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "يمكن إزالة الفواصل بضرب الطرفين في $10$.",
+              "En": "You can remove decimals by multiplying both sides by $10$."
+            },
+            {
+              "Ar": "حل المعادلة الصحيحة الناتجة.",
+              "En": "Solve the resulting integer equation."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حل المعادلة الصحيحة الناتجة.",
+              "En": "Solve the resulting integer equation."
+            },
+            "FormulaLatex": "10(1.5x+0.5)=10\\times8",
+            "Steps": [
+              {
+                "Ar": "نحصل على $15x+5=80$.",
+                "En": "This gives $15x+5=80$."
+              },
+              {
+                "Ar": "نطرح $5$ ثم نقسم على $15$.",
+                "En": "Subtract $5$, then divide by $15$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{75}{15}=5$",
+              "En": "$x=\\frac{75}{15}=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1.5\\times5+0.5=8$.",
+              "En": "$1.5\\times5+0.5=8$."
+            },
+            "CommonError": {
+              "Ar": "ضرب بعض الحدود في عشرة دون جميعها.",
+              "En": "Multiplying only some terms by ten."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v106-grade-7-unknown-coefficient-negative-root",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معامل مجهول وحل سالب",
+            "En": "Unknown coefficient with a negative root"
+          },
+          "Question": {
+            "Ar": "إذا كان $x=-3$ حلاً للمعادلة $ax+5=17$، فما قيمة المعامل $a$؟",
+            "En": "If $x=-3$ is a solution of $ax+5=17$, what is the coefficient $a$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل إشارة قيمة المجهول المعطاة.",
+                "En": "Ignores the sign of the given variable value."
+              }
+            },
+            {
+              "LatexCode": "-4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح $17$ من $5$ ولا يقسم.",
+                "En": "Subtracts $17$ from $5$ without dividing."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يكتفي بطرح $5$ من $17$.",
+                "En": "Stops after subtracting $5$ from $17$."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عوّض قيمة $x$ المعطاة في المعادلة.",
+              "En": "Substitute the given value of $x$ into the equation."
+            },
+            {
+              "Ar": "اعزل المعامل $a$ باستعمال العمليات العكسية.",
+              "En": "Isolate the coefficient $a$ using inverse operations."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعزل المعامل $a$ باستعمال العمليات العكسية.",
+              "En": "Isolate the coefficient $a$ using inverse operations."
+            },
+            "FormulaLatex": "-3a+5=17",
+            "Steps": [
+              {
+                "Ar": "نطرح $5$ من الطرفين فنحصل على $-3a=12$.",
+                "En": "Subtracting $5$ gives $-3a=12$."
+              },
+              {
+                "Ar": "نقسم الطرفين على $-3$.",
+                "En": "Divide both sides by $-3$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a=\\frac{12}{-3}=-4$",
+              "En": "$a=\\frac{12}{-3}=-4$"
+            },
+            "Result": {
+              "Ar": "$-4$",
+              "En": "$-4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(-4)(-3)+5=17$.",
+              "En": "$(-4)(-3)+5=17$."
+            },
+            "CommonError": {
+              "Ar": "إهمال الإشارة السالبة عند القسمة.",
+              "En": "Ignoring the negative sign when dividing."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v107-grade-7-identity-constant",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ثابت يجعل المعادلة متطابقة",
+            "En": "Constant that makes an identity"
+          },
+          "Question": {
+            "Ar": "ما قيمة $k$ التي تجعل المساواة $3(x+2)=3x+k$ صحيحة لكل عدد حقيقي $x$؟",
+            "En": "What value of $k$ makes $3(x+2)=3x+k$ true for every real number $x$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينسى توزيع العامل 3 على الثابت.",
+                "En": "Fails to distribute 3 over the constant."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يختار معامل المتغير بدلاً من الحد الثابت.",
+                "En": "Chooses the coefficient of the variable instead of the constant."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع 3 و2 بدلاً من ضربهما.",
+                "En": "Adds 3 and 2 instead of multiplying."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "وزّع العامل على الحدين داخل القوس.",
+              "En": "Distribute the factor to both terms."
+            },
+            {
+              "Ar": "قارن الحدين الثابتين بعد حذف حدود المتغير.",
+              "En": "Compare constants after cancelling variable terms."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "قارن الحدين الثابتين بعد حذف حدود المتغير.",
+              "En": "Compare constants after cancelling variable terms."
+            },
+            "FormulaLatex": "3(x+2)=3x+6",
+            "Steps": [
+              {
+                "Ar": "نوزّع $3$ فنحصل على $3x+6=3x+k$.",
+                "En": "Distribute $3$ to obtain $3x+6=3x+k$."
+              },
+              {
+                "Ar": "نطرح $3x$ من الطرفين فينتج $k=6$.",
+                "En": "Subtract $3x$ from both sides, giving $k=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$k=6$",
+              "En": "$k=6$"
+            },
+            "Result": {
+              "Ar": "$k=6$",
+              "En": "$k=6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "بعد التعويض يصبح الطرفان $3x+6$ لكل $x$.",
+              "En": "After substitution both sides equal $3x+6$ for every $x$."
+            },
+            "CommonError": {
+              "Ar": "عدم توزيع العامل على الحد الثابت.",
+              "En": "Not distributing the factor to the constant term."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "استرجاع المعادلة قبل الضرب",
+            "En": "Recovering an equation before scaling"
+          },
+          "Question": {
+            "Ar": "ضُرب طرفا معادلة خطية في العدد $-2$ فنتجت المعادلة $-6x+10=-14$. أي خيار يمثل الصيغة الأصلية للطرفين بالضبط قبل الضرب، دون أي ضرب أو قسمة إضافية؟",
+            "En": "Both sides of a linear equation were multiplied by $-2$, producing $-6x+10=-14$. Which option gives the exact original expressions on both sides, before multiplication and without any additional scaling?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3x+5=7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يغيّر إشارة الحد الثابت عند القسمة على سالب.",
+                "En": "Fails to change the sign of the constant when dividing by a negative."
+              }
+            },
+            {
+              "LatexCode": "3x-5=7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-3x+5=-7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على موجب اثنين بدلاً من سالب اثنين.",
+                "En": "Divides by positive two instead of negative two."
+              }
+            },
+            {
+              "LatexCode": "3x-5=-7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يغيّر إشارة الطرف الأيمن.",
+                "En": "Fails to change the sign of the right-hand side."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم العملية العكسية للضرب في عدد غير صفري.",
+              "En": "Use the inverse of multiplication by a nonzero number."
+            },
+            {
+              "Ar": "اقسم كل حد والطرف الأيمن على سالب اثنين.",
+              "En": "Divide each term and the right side by negative two."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اقسم كل حد والطرف الأيمن على سالب اثنين.",
+              "En": "Divide each term and the right side by negative two."
+            },
+            "FormulaLatex": "\\frac{-6x+10}{-2}=\\frac{-14}{-2}",
+            "Steps": [
+              {
+                "Ar": "نقسم $-6x$ على $-2$ فنحصل على $3x$.",
+                "En": "Dividing $-6x$ by $-2$ gives $3x$."
+              },
+              {
+                "Ar": "نقسم $10$ و$-14$ على $-2$ فنحصل على $-5$ و$7$.",
+                "En": "Dividing $10$ and $-14$ by $-2$ gives $-5$ and $7$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3x-5=7$",
+              "En": "$3x-5=7$"
+            },
+            "Result": {
+              "Ar": "$3x-5=7$",
+              "En": "$3x-5=7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "بضرب الطرفين في $-2$ نحصل على $-2(3x-5)=-6x+10$، و$-2(7)=-14$؛ فتعود الصيغة المعطاة بالضبط.",
+              "En": "Multiplying both sides by $-2$ gives $-2(3x-5)=-6x+10$ and $-2(7)=-14$, exactly recovering the given expressions."
+            },
+            "CommonError": {
+              "Ar": "قسمة بعض الحدود فقط أو إهمال الإشارات.",
+              "En": "Dividing only some terms or ignoring signs."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-cancellation-always-true",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متباينة تتحقق دائماً",
+            "En": "An inequality that is always true"
+          },
+          "Question": {
+            "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+            "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "x\\le1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقى قيد غير مبرر بعد حذف الحد المتغير.",
+                "En": "Leaves an unjustified restriction after cancellation."
+              }
+            },
+            {
+              "LatexCode": "x\\ge1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض وجود حد فاصل رغم اختفاء المتغير.",
+                "En": "Assumes a boundary even though the variable cancels."
+              }
+            },
+            {
+              "LatexCode": "\\varnothing",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العبارة العددية الناتجة صحيحة وليست خاطئة.",
+                "En": "The resulting numerical statement is true, not false."
+              }
+            },
+            {
+              "LatexCode": "\\mathbb{R}",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "فك القوس ثم اطرح $2x$ من الطرفين.",
+              "En": "Expand the parentheses, then subtract $2x$ from both sides."
+            },
+            {
+              "Ar": "هل العبارة العددية المتبقية صحيحة؟",
+              "En": "Is the remaining numerical statement true?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فك القوس ثم اطرح $2x$ من الطرفين.",
+              "En": "Expand the parentheses, then subtract $2x$ from both sides."
+            },
+            "FormulaLatex": "2x-6\\le2x-5",
+            "Steps": [
+              {
+                "Ar": "بعد فك القوس نحصل على $2x-6\\le2x-5$.",
+                "En": "Expansion gives $2x-6\\le2x-5$."
+              },
+              {
+                "Ar": "بطرح $2x$ من الطرفين نحصل على $-6\\le-5$، وهي صحيحة دائماً دون قيد على $x$.",
+                "En": "Subtracting $2x$ gives $-6\\le-5$, always true without a restriction on $x$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$-6\\le-5$",
+              "En": "$-6\\le-5$"
+            },
+            "Result": {
+              "Ar": "$\\mathbb{R}$",
+              "En": "$\\mathbb{R}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الفرق بين الطرف الأيمن والأيسر يساوي $1$ لأي قيمة حقيقية للمتغير.",
+              "En": "The right side exceeds the left side by $1$ for every real value of the variable."
+            },
+            "CommonError": {
+              "Ar": "الخلط بين عبارة عددية صحيحة دائماً وعبارة عددية خاطئة.",
+              "En": "Confusing an always-true numerical statement with a false one."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "v105-3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Requested coordinate, not physical distance; number-line units are abstract."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Logical statement, no physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Ordered pair of rational numbers."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Ordering abstract numbers."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract equation; no specified physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-decimal-equation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract variable, no measurement unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract coefficient."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v107-grade-7-identity-constant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract constant."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Equation expressions, not a physical quantity."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Solution set, not a measurement."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-03",
+    "nextBatch": "P4-04",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true"
+    ],
+    "remainingUnvisitedBatches": 14,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
