@@ -2416,11 +2416,547 @@
       "executionAllowed": false,
       "notes": [],
       "excludedOptionFormatting": []
+    },
+    {
+      "problemId": 852,
+      "source": {
+        "path": "scripts/apply_reviewed_legacy_779_802_20261126.sql",
+        "commit": "f879aa40e9057746a890ccc5d700e1e624257be6",
+        "blob": "16fa3fe0c07c3ed4f8da291b7449f3256e2e5ce0",
+        "draftId": 790,
+        "sourceProblemId": 852,
+        "orderedOptionsMatch": true,
+        "sourceType": "historical published amendment output (not the pre-amendment snapshot)"
+      },
+      "before": {
+        "QuestionTextAr": "يريد 145 طالباً الذهاب في رحلة، وتستوعب الحافلة الواحدة 38 طالباً. كم حافلة نحتاج على الأقل؟",
+        "QuestionTextEn": "145 pupils need transport. Each bus can hold 38. What is the minimum number of buses required?",
+        "DetailedSolutionAr": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. ثلاث حافلات تحمل 3×38=114 طالباً.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+        "DetailedSolutionEn": "The bus count must be an integer with enough capacity for all pupils.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. Three buses carry 3×38=114 pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "فكر في السعة الكلية لا في الخارج الصحيح وحده.",
+              "En": "Think about total capacity, not just the integer quotient."
+            },
+            {
+              "Ar": "اختبر أقل عدد صحيح من الحافلات تكفي سعته جميع الطلاب.",
+              "En": "Test the smallest whole number of buses with sufficient capacity."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.",
+              "En": "The bus count must be an integer with enough capacity for all pupils."
+            },
+            "Unit": {
+              "Ar": "حافلات",
+              "En": "buses"
+            },
+            "Steps": [
+              {
+                "Ar": "ثلاث حافلات تحمل 3×38=114 طالباً.",
+                "En": "Three buses carry 3×38=114 pupils."
+              },
+              {
+                "Ar": "يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.",
+                "En": "145−114=31 pupils remain and need another bus."
+              },
+              {
+                "Ar": "أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.",
+                "En": "Four buses hold up to 152 pupils, so they suffice."
+              }
+            ],
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+              "En": "Do not ignore the remainder just because the last bus is not full."
+            },
+            "FormulaLatex": "N=\\left\\lceil\\frac{145}{38}\\right\\rceil",
+            "Substitution": {
+              "Ar": "$3\\cdot38<145\\le4\\cdot38$",
+              "En": "$3\\cdot38<145\\le4\\cdot38$"
+            },
+            "Verification": {
+              "Ar": "$152-145=7$",
+              "En": "$152-145=7$"
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "ثلاث حافلات تتسع لـ114 فقط؛ يتبقى 31 طالباً.",
+                "En": "Three buses hold only 114; 31 pupils remain."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "",
+              "Reason": null,
+              "Order": 2
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "خمس حافلات تكفي لكنها ليست الحد الأدنى.",
+                "En": "Five buses suffice but are not minimal."
+              },
+              "Order": 3
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "ست حافلات تزيد على المطلوب.",
+                "En": "Six buses exceed the minimum needed."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. ثلاث حافلات تحمل 3×38=114 طالباً.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تحمل 3×38=114 طالباً.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$N=\\left\\lceil\\frac{145}{38}\\right\\rceil$\n\n1. Three buses carry 3×38=114 pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses carry 3×38=114 pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "N=\\left\\lceil\\frac{145}{38}\\right\\rceil",
+          "after": "3\\times38=114<145\\leq152=4\\times38"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تحمل 3×38=114 طالباً.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "Ar"
+          ],
+          "before": "ثلاث حافلات تحمل 3×38=114 طالباً.",
+          "after": "ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "Ar"
+          ],
+          "before": "يتبقى 145−114=31 طالباً، وهم يحتاجون حافلة إضافية.",
+          "after": "يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "أربع حافلات تحمل حتى 152 طالباً، فتكون كافية.",
+          "after": "أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\n$152-145=7$\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة.",
+          "after": "عدد الحافلات يجب أن يكون صحيحاً وأن تكفي السعة لجميع الطلاب.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. ثلاث حافلات تتسع لـ $3\\times38=114$ طالباً فقط.\n\n2. يتبقى $145-114=31$ طالباً دون مقاعد، لذلك نحتاج إلى حافلة إضافية.\n\n3. أربع حافلات تتسع لـ $4\\times38=152$ طالباً، وهذا يكفي الجميع.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ حافلات\n\nتبقى $152-145=7$ مقاعد فارغة.\n\nلا تهمل باقي القسمة حتى لو لم تمتلئ الحافلة الأخيرة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "Ar"
+          ],
+          "before": "$152-145=7$",
+          "after": "تبقى $152-145=7$ مقاعد فارغة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses carry 3×38=114 pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            0,
+            "En"
+          ],
+          "before": "Three buses carry 3×38=114 pupils.",
+          "after": "Three buses hold only $3\\times38=114$ pupils."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. 145−114=31 pupils remain and need another bus.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            1,
+            "En"
+          ],
+          "before": "145−114=31 pupils remain and need another bus.",
+          "after": "There are $145-114=31$ pupils without seats, so one more bus is necessary."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold up to 152 pupils, so they suffice.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold $4\\times38=152$ pupils, which is enough for everyone.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "Four buses hold up to 152 pupils, so they suffice.",
+          "after": "Four buses hold $4\\times38=152$ pupils, which is enough for everyone."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold $4\\times38=152$ pupils, which is enough for everyone.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\n$152-145=7$\n\nDo not ignore the remainder just because the last bus is not full.",
+          "after": "The bus count must be an integer with enough capacity for all pupils.\n\n$3\\times38=114<145\\leq152=4\\times38$\n\n1. Three buses hold only $3\\times38=114$ pupils.\n\n2. There are $145-114=31$ pupils without seats, so one more bus is necessary.\n\n3. Four buses hold $4\\times38=152$ pupils, which is enough for everyone.\n\n$3\\cdot38<145\\le4\\cdot38$\n\n$4$ buses\n\nThere are $152-145=7$ spare seats.\n\nDo not ignore the remainder just because the last bus is not full."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Verification",
+            "En"
+          ],
+          "before": "$152-145=7$",
+          "after": "There are $152-145=7$ spare seats."
+        }
+      ],
+      "correctOptionId": 3402,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 3401,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 3402,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 3403,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 3404,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "historicalDigest": "d802c1eb83f2fcdded3ff0e42662aa7c",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Original post-amendment values recovered from the pinned historically applied SQL payload; not current production proof.",
+        "Flat and structured solutions synchronized; result, unit, distractors, options and IDs unchanged."
+      ]
+    },
+    {
+      "problemId": 1589,
+      "source": {
+        "path": "scripts/apply_reviewed_legacy_832_837_20261126.sql",
+        "commit": "444bea9e789ae45cf07b129cb8231b820d13edf7",
+        "blob": "54629f87bf388a4a53404b85b8a7b9eed6404a20",
+        "draftId": 833,
+        "sourceProblemId": 1589,
+        "orderedOptionsMatch": true,
+        "sourceType": "historical published amendment output (not the pre-amendment snapshot)"
+      },
+      "before": {
+        "QuestionTextAr": "من حبل طوله 12 متراً نريد قطعاً طول كل منها 75 سم، دون هدر. كم قطعة نحصل؟",
+        "QuestionTextEn": "A 12-meter rope is cut into 75 cm pieces with no waste. How many pieces are made?",
+        "DetailedSolutionAr": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$N=L/l$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة.",
+        "DetailedSolutionEn": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$N=L/l$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide total length by piece length; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حوّل طول الحبل إلى سنتيمترات.",
+              "En": "Convert the rope length to centimeters."
+            },
+            {
+              "Ar": "اقسم الطول الموحد على طول القطعة.",
+              "En": "Divide the converted length by the piece length."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.",
+              "En": "The number of equal pieces is total length divided by piece length in a common unit."
+            },
+            "Unit": {
+              "Ar": "قطعة",
+              "En": "pieces"
+            },
+            "Steps": [
+              {
+                "Ar": "نحوّل الحبل كاملاً إلى السنتيمترات.",
+                "En": "Convert the whole rope to centimeters."
+              },
+              {
+                "Ar": "$12\\,\\mathrm m=1200\\,\\mathrm{cm}$",
+                "En": "$12\\,\\mathrm m=1200\\,\\mathrm{cm}$"
+              },
+              {
+                "Ar": "نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.",
+                "En": "Divide total length by piece length; the division is exact."
+              }
+            ],
+            "Result": {
+              "Ar": "$16$",
+              "En": "$16$"
+            },
+            "CommonError": {
+              "Ar": "وحّد الوحدات قبل القسمة.",
+              "En": "Match units before dividing."
+            },
+            "FormulaLatex": "N=L/l",
+            "Substitution": {
+              "Ar": "$1200/75=16$",
+              "En": "$1200/75=16$"
+            },
+            "Verification": {
+              "Ar": "$16\\cdot75=1200$",
+              "En": "$16\\cdot75=1200$"
+            }
+          },
+          "Distractors": [
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "12 قطعة تحتاج 900 سم فقط.",
+                "En": "Twelve pieces use only 900 cm."
+              },
+              "Order": 1
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "18 قطعة تحتاج 1350 سم، أكثر من المتاح.",
+                "En": "Eighteen pieces require 1350 cm, exceeding the available length."
+              },
+              "Order": 2
+            },
+            {
+              "ErrorType": "",
+              "Reason": null,
+              "Order": 3
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Reason": {
+                "Ar": "24 قطعة تحتاج 1800 سم.",
+                "En": "Twenty-four pieces require 1800 cm."
+              },
+              "Order": 4
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$N=L/l$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة.",
+          "after": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$N=L/l$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide total length by piece length; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing.",
+          "after": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide total length by piece length; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "FormulaLatex"
+          ],
+          "before": "N=L/l",
+          "after": "\\frac{1200}{75}=16"
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة.",
+          "after": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "Ar"
+          ],
+          "before": "نقسم الطول الكلي على طول القطعة الواحدة؛ القسمة تامة.",
+          "after": "نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة."
+        },
+        {
+          "path": [
+            "DetailedSolutionAr"
+          ],
+          "before": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة.\n\n$1200/75=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة.",
+          "after": "عدد القطع المتساوية يساوي الطول الكلي مقسوماً على طول القطعة بوحدة مشتركة.\n\n$\\frac{1200}{75}=16$\n\n1. نحوّل الحبل كاملاً إلى السنتيمترات.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. نقسم طول الحبل بالسنتيمترات على طول القطعة بالسنتيمترات؛ القسمة تامة.\n\n$\\frac{1200}{75}=16$\n\n$16$ قطعة\n\n$16\\cdot75=1200$\n\nوحّد الوحدات قبل القسمة."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "Ar"
+          ],
+          "before": "$1200/75=16$",
+          "after": "$\\frac{1200}{75}=16$"
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide total length by piece length; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing.",
+          "after": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide the rope length in centimeters by the piece length in centimeters; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Steps",
+            2,
+            "En"
+          ],
+          "before": "Divide total length by piece length; the division is exact.",
+          "after": "Divide the rope length in centimeters by the piece length in centimeters; the division is exact."
+        },
+        {
+          "path": [
+            "DetailedSolutionEn"
+          ],
+          "before": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide the rope length in centimeters by the piece length in centimeters; the division is exact.\n\n$1200/75=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing.",
+          "after": "The number of equal pieces is total length divided by piece length in a common unit.\n\n$\\frac{1200}{75}=16$\n\n1. Convert the whole rope to centimeters.\n\n2. $12\\,\\mathrm m=1200\\,\\mathrm{cm}$\n\n3. Divide the rope length in centimeters by the piece length in centimeters; the division is exact.\n\n$\\frac{1200}{75}=16$\n\n$16$ pieces\n\n$16\\cdot75=1200$\n\nMatch units before dividing."
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Solution",
+            "Substitution",
+            "En"
+          ],
+          "before": "$1200/75=16$",
+          "after": "$\\frac{1200}{75}=16$"
+        }
+      ],
+      "correctOptionId": 6347,
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 6345,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6346,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 6347,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 6348,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "historicalDigest": "98adba4874a487db460704135735df25",
+      "officialFingerprint": null,
+      "executionAllowed": false,
+      "notes": [
+        "Original post-amendment values recovered from the pinned historically applied SQL payload; not current production proof.",
+        "Flat and structured solutions synchronized; result, unit, distractors, options and IDs unchanged."
+      ]
     }
   ],
   "summary": {
-    "historicalSourceRecovered": 11,
-    "materializedHistoricalCandidateFields": 94,
+    "historicalSourceRecovered": 13,
+    "materializedHistoricalCandidateFields": 124,
     "currentSourceVerified": 0,
     "approved": 0,
     "productionReads": 0,
