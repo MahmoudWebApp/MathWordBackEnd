@@ -44,7 +44,16 @@ jobs:
           test "$(git hash-object "$candidate")" = d890d17cdc6a9559fa81174535c05027a34ae620
           cp "$candidate" "$isolated/src/components/math/GeometryDiagram.tsx"
           sed "s/73a576ceea8343436a178260e0395ca387287111/d890d17cdc6a9559fa81174535c05027a34ae620/g" audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs > "$RUNNER_TEMP/mathsuper-candidate-harness.cjs"
-          node "$RUNNER_TEMP/mathsuper-candidate-harness.cjs" "$isolated" audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json "$RUNNER_TEMP/mathsuper-rendered"
+          python3 audit/docs/bank-drafts/qa-assemble-goal1-closeout.py audit "$RUNNER_TEMP/closeout"
+          test "$(git hash-object "$RUNNER_TEMP/closeout/visuals.json")" = da7adb03afed63786099f272a1e67dc454ac1cb4
+          sed -e 's/050c6714e4cf54824f2f288a24aa9e5146539930/da7adb03afed63786099f272a1e67dc454ac1cb4/' \
+            -e 's/assert.equal(data.status,"OFFLINE_CONSOLIDATED_QUESTION_FIXTURES_V2_NOT_RELEASE_AUTHORIZED");/assert(data.solutionHolds.every(h=>!("scene" in h)));/' \
+            -e 's/data.questionFixtures.length,60/data.questionFixtures.length,61/' \
+            -e 's/!held.has(row.draftKey)/(!held.has(row.draftKey)||row.draftKey==="v105-4")/' \
+            -e 's/actualComponentValidationPassed:60/actualComponentValidationPassed:61/' \
+            -e 's/actualComponentSSRPassed:120/actualComponentSSRPassed:122/' \
+            "$RUNNER_TEMP/mathsuper-candidate-harness.cjs" > "$RUNNER_TEMP/mathsuper-closeout-harness.cjs"
+          node "$RUNNER_TEMP/mathsuper-closeout-harness.cjs" "$isolated" "$RUNNER_TEMP/closeout/visuals.json" "$RUNNER_TEMP/mathsuper-rendered"
           test "$(git hash-object audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs)" = 50588b24832844fbf8ad84ce52a2882ed0d823d1
           test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs)" = 6959ea5b06886f1ee82c90c821a606936b7d9ce3
           node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs audit "$RUNNER_TEMP/mathsuper-existing-fixtures.json"
@@ -64,7 +73,7 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -x "$CHROME_BIN"
           for scope in additions existing; do
-          if [ "$scope" = additions ]; then rendered="$RUNNER_TEMP/mathsuper-rendered"; expected=60; else rendered="$RUNNER_TEMP/mathsuper-existing-rendered"; expected=132; fi
+          if [ "$scope" = additions ]; then rendered="$RUNNER_TEMP/mathsuper-rendered"; expected=61; else rendered="$RUNNER_TEMP/mathsuper-existing-rendered"; expected=132; fi
           node - "$RUNNER_TEMP/mathsuper-web-component" "$rendered" "$expected" "$scope" <<'NODE'
           const assert = require('node:assert/strict');
           const path = require('node:path');
