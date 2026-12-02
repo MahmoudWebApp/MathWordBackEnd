@@ -1,0 +1,2157 @@
+{
+  "status": "OFFLINE_CANDIDATE_NOT_AUTHORIZED",
+  "baselineHead": "9dc6b02ce9b78e2615ba9c28a95be5c47f0a7abc",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P6_01_CHECKPOINT_20261202.json",
+    "blob": "692ec407f4243a8de9e5c2f60c4d2ff88fcfa970"
+  },
+  "batch": "P6-02",
+  "nextBatch": null,
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v113-grade-9-unequal-bag-paths",
+        "PrimarySkillKey": "simple-compound-events",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 337,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختيار الكيس أولاً",
+            "En": "Choosing a bag first"
+          },
+          "Question": {
+            "Ar": "نختار أحد كيسين باحتمالين متساويين باستعمال قطعة نقد عادلة، ثم نسحب كرة من الكيس المختار بحيث تكون جميع كراته متساوية الاحتمال في السحب. في الأول كرة حمراء وثلاث كرات زرقاء، وفي الثاني كرتان حمراوان وكرة زرقاء. ما احتمال سحب كرة حمراء؟",
+            "En": "A fair coin selects one of two bags. A ball is then drawn uniformly from that bag. The first contains one red and three blue balls, the second two red and one blue. What is the probability of red?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3/7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع الكرات كما لو كانت كلها في كيس واحد.",
+                "En": "Pools the balls as if there were one bag."
+              }
+            },
+            {
+              "LatexCode": "1/6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+                "En": "Multiplies the red fractions of both bags."
+              }
+            },
+            {
+              "LatexCode": "11/12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل وزني اختيار الكيسين.",
+                "En": "Omits both bag-selection weights."
+              }
+            },
+            {
+              "LatexCode": "11/24",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ارسم مساراً لكل كيس.",
+              "En": "Draw one path for each bag."
+            },
+            {
+              "Ar": "اضرب احتمال اختيار الكيس في احتمال الأحمر داخله.",
+              "En": "Multiply each bag's selection probability by its red fraction."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ارسم مساراً لكل كيس.",
+              "En": "Draw one path for each bag."
+            },
+            "FormulaLatex": "P(R)=P(B_1)P(R\\mid B_1)+P(B_2)P(R\\mid B_2)",
+            "Steps": [
+              {
+                "Ar": "يعطي المسار الأول $(1/2)(1/4)=1/8$.",
+                "En": "The first path contributes $(1/2)(1/4)=1/8$."
+              },
+              {
+                "Ar": "يعطي المسار الثاني $(1/2)(2/3)=1/3$. نجمع لأن المسارين لا يجتمعان.",
+                "En": "The second contributes $(1/2)(2/3)=1/3$. Add the mutually exclusive paths."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1/8+1/3=11/24$",
+              "En": "$1/8+1/3=11/24$"
+            },
+            "Result": {
+              "Ar": "$11/24$",
+              "En": "$11/24$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المتمم للأزرق يساوي $1-(3/8+1/6)=11/24$.",
+              "En": "Taking the complement of blue gives $1-(3/8+1/6)=11/24$."
+            },
+            "CommonError": {
+              "Ar": "يضرب احتمالي الأحمر من الكيسين.",
+              "En": "Multiplies the red fractions of both bags."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v113-grade-9-first-repeat-third",
+        "PrimarySkillKey": "simple-compound-events",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 337,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أول تكرار للون",
+            "En": "First repeated colour"
+          },
+          "Question": {
+            "Ar": "ندير قرصاً مقسماً إلى ثلاثة قطاعات متساوية، لكل منها لون مختلف، ثلاث مرات مستقلة. ما احتمال أن تكون نتيجتا الدوران الأول والثاني مختلفتين، وأن يطابق لون الدوران الثالث أحد اللونين السابقين؟",
+            "En": "Spin a fair three-colour spinner independently three times. What is the probability that the first repeat occurs on spin three?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفحص شرطاً واحداً فقط.",
+                "En": "Checks only one condition."
+              }
+            },
+            {
+              "LatexCode": "2/9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض وجوب تكرار اللون الأول وحده.",
+                "En": "Requires repeating only the first colour."
+              }
+            },
+            {
+              "LatexCode": "4/9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+                "En": "This is the probability of a repeat on spin two."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+              "En": "The first spin cannot repeat an earlier colour."
+            },
+            {
+              "Ar": "يجب أن يعطي الدوران الأولان لونين مختلفين.",
+              "En": "The first two spins must show different colours."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الدورة الأولى لا يمكن أن تكرّر لوناً سابقاً.",
+              "En": "The first spin cannot repeat an earlier colour."
+            },
+            "FormulaLatex": "P=P(D_2)P(R_3\\mid D_2)",
+            "Steps": [
+              {
+                "Ar": "بعد أي لون أول، يختلف عنه لونان من ثلاثة في الدورة الثانية.",
+                "En": "After any first colour, two of the three colours differ from it on spin two."
+              },
+              {
+                "Ar": "بعد لونين مختلفين، يكرّر لونان من ثلاثة أحدهما في الدورة الثالثة.",
+                "En": "After two distinct colours, two of the three repeat one of them on spin three."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(2/3)(2/3)=4/9$",
+              "En": "$(2/3)(2/3)=4/9$"
+            },
+            "Result": {
+              "Ar": "$4/9$",
+              "En": "$4/9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "توجد $3\\times2\\times2=12$ سلسلة مناسبة من $27$.",
+              "En": "There are $3\\times2\\times2=12$ suitable sequences out of $27$."
+            },
+            "CommonError": {
+              "Ar": "هذا احتمال تكرار اللون الأول في الدورة الثانية.",
+              "En": "This is the probability of a repeat on spin two."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v113-grade-9-threshold-redraw",
+        "PrimarySkillKey": "simple-compound-events",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 337,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "فرصة ثانية مشروطة",
+            "En": "A conditional second chance"
+          },
+          "Question": {
+            "Ar": "نرمي حجر نرد عادلاً. إذا ظهر $1$ أو $2$، نعيد الرمي مرة واحدة بصورة مستقلة عن الرمية الأولى ونعتمد النتيجة الثانية. وإلا نعتمد النتيجة الأولى. ما احتمال أن تكون النتيجة المعتمدة $6$؟",
+            "En": "Roll a fair die. If it shows $1$ or $2$, reroll independently once and keep the second result. Otherwise keep the first. What is the probability that the kept result is $6$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1/6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل فرصة الإعادة.",
+                "En": "Ignores the reroll."
+              }
+            },
+            {
+              "LatexCode": "1/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعامل الرمية الثانية كفرصة مضمونة.",
+                "En": "Treats the second chance as guaranteed."
+              }
+            },
+            {
+              "LatexCode": "2/9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1/18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب النجاح بعد الإعادة وحده.",
+                "En": "Counts only success after a reroll."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+              "En": "A six can be kept from either roll."
+            },
+            {
+              "Ar": "الوصول إلى الرمية الثانية له شرط.",
+              "En": "Reaching the second roll requires a trigger."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "يمكن اعتماد الستة من الرمية الأولى أو الثانية.",
+              "En": "A six can be kept from either roll."
+            },
+            "FormulaLatex": "P=P(6_1)+P(T)P(6_2\\mid T)",
+            "Steps": [
+              {
+                "Ar": "احتمال اعتماد ستة مباشرة هو $1/6$.",
+                "En": "The probability of keeping a six immediately is $1/6$."
+              },
+              {
+                "Ar": "احتمال الوصول إلى الإعادة ثم الحصول على ستة هو $(2/6)(1/6)$.",
+                "En": "The probability of triggering a reroll and then getting six is $(2/6)(1/6)$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1/6+2/36=2/9$",
+              "En": "$1/6+2/36=2/9$"
+            },
+            "Result": {
+              "Ar": "$2/9$",
+              "En": "$2/9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "من $36$ زوجاً افتراضياً ينجح ستة تبدأ بستة واثنان يبدآن بشرط الإعادة وينتهيان بستة.",
+              "En": "Of $36$ potential pairs, six start with six and two start with the trigger and end with six."
+            },
+            "CommonError": {
+              "Ar": "يهمل فرصة الإعادة.",
+              "En": "Ignores the reroll."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v113-grade-9-nested-event-bounds",
+        "PrimarySkillKey": "simple-compound-events",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 85,
+          "PrimarySkillId": 337,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متى يمكن جمع الاحتمالين؟",
+            "En": "How large can the union be?"
+          },
+          "Question": {
+            "Ar": "في يوم مختار عشوائياً، احتمال أن يتدرب فريق الرسم $0.7$ واحتمال أن يتدرب فريق الموسيقى $0.6$. ما أصغر احتمال ممكن أن يتدرب فريق واحد على الأقل؟",
+            "En": "On a randomly selected day, the art team practises with probability $0.7$ and the music team with probability $0.6$. What is the smallest possible probability that at least one practises?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0.7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0.3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا أصغر احتمال للتقاطع.",
+                "En": "This is the minimum intersection probability."
+              }
+            },
+            {
+              "LatexCode": "0.6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الأيام اللازمة لتغطية احتمال الرسم الأكبر.",
+                "En": "Does not cover the larger art probability."
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+                "En": "This is the largest possible union."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+              "En": "The union includes every practice day of each team."
+            },
+            {
+              "Ar": "تخيّل أن جميع أيام الفريق الأقل تدريباً تقع ضمن أيام الفريق الآخر.",
+              "En": "Imagine that all practice days of the less frequent team fall within those of the other."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الاتحاد يتضمن جميع أيام تدريب كل فريق.",
+              "En": "The union includes every practice day of each team."
+            },
+            "FormulaLatex": "P(A\\cup B)\\ge\\max(P(A),P(B))",
+            "Steps": [
+              {
+                "Ar": "يشمل الاتحاد كل أيام تدريب فريق الرسم، لذلك لا يمكن أن يقل احتماله عن $0.7$.",
+                "En": "The union cannot be less likely than the art-team event, since it contains every art practice day."
+              },
+              {
+                "Ar": "يمكن بلوغ الحد عندما تقع جميع أيام الموسيقى ضمن أيام الرسم.",
+                "En": "The bound is attained when all music practice days are art practice days."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\max(0.7,0.6)=0.7$",
+              "En": "$\\max(0.7,0.6)=0.7$"
+            },
+            "Result": {
+              "Ar": "$0.7$",
+              "En": "$0.7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مثال من عشرة أيام متساوية الاحتمال، يتدرب فريق الرسم في الأيام السبعة الأولى والموسيقى في الستة الأولى.",
+              "En": "In ten equally likely days, let art practise on the first seven and music on the first six."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة افتراض أن أكبر اتحاد هو المطلوب، أو جمع الاحتمالين دون مراعاة التداخل. أصغر اتحاد يتحقق عندما تكون أيام تدريب الموسيقى ضمن أيام تدريب الرسم.",
+              "En": "A common error is seeking the largest union or adding probabilities without accounting for overlap. The smallest union occurs when music practice days are contained in art practice days."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v114-grade-9-affine-inversion",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "قراءة مؤشّر معكوس",
+            "En": "An inverse gauge scale"
+          },
+          "Question": {
+            "Ar": "يعرض مؤشّر القيمة $r=14-0.8x$. أي مجال للقيم الحقيقية $x$ يجعل القراءة تحقق $2<r\\le6$؟",
+            "En": "A gauge displays $r=14-0.8x$. Which interval of real inputs $x$ produces a reading satisfying $2<r\\le6$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "[10,15)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(10,15]",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتبادل إدراج الطرفين.",
+                "En": "Swaps endpoint inclusion."
+              }
+            },
+            {
+              "LatexCode": "[10,15]",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يدخل القراءة الدنيا المستبعدة.",
+                "En": "Includes the excluded lower reading."
+              }
+            },
+            {
+              "LatexCode": "(10,15)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسقط القراءة العليا المسموح بها.",
+                "En": "Drops the allowed upper reading."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عوّض عن القراءة في الشرطين.",
+              "En": "Substitute the gauge expression in both conditions."
+            },
+            {
+              "Ar": "عند القسمة على معامل سالب ينعكس كل اتجاه.",
+              "En": "When dividing by a negative coefficient, reverse each comparison."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عوّض عن القراءة في الشرطين.",
+              "En": "Substitute the gauge expression in both conditions."
+            },
+            "FormulaLatex": "2<14-0.8x\\le6",
+            "Steps": [
+              {
+                "Ar": "من $14-0.8x\\le6$ نجد $x\\ge10$.",
+                "En": "From $14-0.8x\\le6$ we get $x\\ge10$."
+              },
+              {
+                "Ar": "من $2<14-0.8x$ نجد $x<15$. نجمع الشرطين.",
+                "En": "From $2<14-0.8x$ we get $x<15$. Intersect the bounds."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$10\\le x<15$",
+              "En": "$10\\le x<15$"
+            },
+            "Result": {
+              "Ar": "$[10,15)$",
+              "En": "$[10,15)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المدخل $10$ يعطي $6$ المقبولة، والمدخل $15$ يعطي $2$ المستبعدة.",
+              "En": "Input $10$ gives allowed reading $6$, while $15$ gives excluded reading $2$."
+            },
+            "CommonError": {
+              "Ar": "يدخل القراءة الدنيا المستبعدة.",
+              "En": "Includes the excluded lower reading."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v114-grade-9-fractional-clear-both-sides",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-9"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            9
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقارنة متوسطين جبريين",
+            "En": "Comparing two algebraic averages"
+          },
+          "Question": {
+            "Ar": "حلّ المتباينة $\\frac{2x+1}{3}<\\frac{x+5}{2}$ في الأعداد الحقيقية.",
+            "En": "Solve $\\frac{2x+1}{3}<\\frac{x+5}{2}$ over the real numbers."
+          },
+          "Options": [
+            {
+              "LatexCode": "x<13",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "x>13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الاتجاه عند الضرب في عدد موجب.",
+                "En": "Reverses direction when multiplying by a positive number."
+              }
+            },
+            {
+              "LatexCode": "x<3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب حدود المتغير فقط عند إزالة المقامين في مرحلة من الحل.",
+                "En": "Fails to distribute a factor to a constant when clearing denominators."
+              }
+            },
+            {
+              "LatexCode": "x\\le13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل الحد مع أن المقارنة صارمة.",
+                "En": "Includes the endpoint despite the strict comparison."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم المضاعف المشترك الأصغر للمقامين.",
+              "En": "Use the least common multiple of the denominators."
+            },
+            {
+              "Ar": "وزّع كل عامل على البسط كاملاً.",
+              "En": "Distribute each factor over the whole numerator."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخدم المضاعف المشترك الأصغر للمقامين.",
+              "En": "Use the least common multiple of the denominators."
+            },
+            "FormulaLatex": "2(2x+1)<3(x+5)",
+            "Steps": [
+              {
+                "Ar": "الضرب في $6$ الموجب يحافظ على الاتجاه ويعطي $4x+2<3x+15$.",
+                "En": "Multiplying by positive $6$ preserves direction and gives $4x+2<3x+15$."
+              },
+              {
+                "Ar": "نطرح $3x$ ثم $2$ من الطرفين.",
+                "En": "Subtract $3x$ and then $2$ from both sides."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x<15-2$",
+              "En": "$x<15-2$"
+            },
+            "Result": {
+              "Ar": "$x<13$",
+              "En": "$x<13$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند $x=13$ يتساوى الطرفان عند $9$، وعند $x=0$ نجد $1/3<5/2$.",
+              "En": "At $x=13$ both sides equal $9$, while at $x=0$ we have $1/3<5/2$."
+            },
+            "CommonError": {
+              "Ar": "يعكس الاتجاه عند الضرب في عدد موجب.",
+              "En": "Reverses direction when multiplying by a positive number."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v121-grade-11-nearest-point",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أقرب نقطة على مسار",
+            "En": "Nearest point on a path"
+          },
+          "Question": {
+            "Ar": "لدينا نقطة متحركة $P=(t,2t)$ ونقطة ثابتة $A=(5,0)$. عند أي قيمة لـ $t$ تكون المسافة بينهما أصغر ما يمكن؟",
+            "En": "For a moving point $P=(t,2t)$ and fixed $A=(5,0)$, which $t$ minimises their distance?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يختار أصل المسار.",
+                "En": "Chooses the path origin."
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي الإحداثيين الأفقيين فقط.",
+                "En": "Matches horizontal coordinates only."
+              }
+            },
+            {
+              "LatexCode": "2.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف إحداثي النقطة الثابتة.",
+                "En": "Halves the fixed point's coordinate."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أقصر وصلة إلى المستقيم عمودية عليه.",
+              "En": "The shortest segment to a line is perpendicular to it."
+            },
+            {
+              "Ar": "وسّع الجداء ثم اعزل المتغير.",
+              "En": "Expand the dot product and isolate the parameter."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أقصر وصلة إلى المستقيم عمودية عليه.",
+              "En": "The shortest segment to a line is perpendicular to it."
+            },
+            "FormulaLatex": "(t-5,2t)\\cdot(1,2)=0",
+            "Steps": [
+              {
+                "Ar": "وسّع الجداء ثم اعزل المتغير. $t-5+4t=0\\Rightarrow t=1$",
+                "En": "Expand the dot product and isolate the parameter. $t-5+4t=0\\Rightarrow t=1$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $1$.",
+                "En": "This gives $1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$5t^2-10t+25=5(t-1)^2+20$",
+              "En": "$5t^2-10t+25=5(t-1)^2+20$"
+            },
+            "Result": {
+              "Ar": "$1$",
+              "En": "$1$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$AP^2=5(t-1)^2+20$",
+              "En": "$AP^2=5(t-1)^2+20$"
+            },
+            "CommonError": {
+              "Ar": "ينصّف إحداثي النقطة الثابتة.",
+              "En": "Halves the fixed point's coordinate."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v125-grade-12-tangent-axis-centre",
+        "PrimarySkillKey": "circles",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 328,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مركز في الربع الثاني",
+            "En": "Centre in quadrant II"
+          },
+          "Question": {
+            "Ar": "دائرة نصف قطرها $4$ ومركزها في الربع الثاني وتمس المحورين. ما معادلتها؟",
+            "En": "A radius-$4$ circle with centre in quadrant II is tangent to both axes. What is its equation?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(x-4)^2+(y+4)^2=16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضع المركز في الربع الرابع.",
+                "En": "Places the centre in quadrant IV."
+              }
+            },
+            {
+              "LatexCode": "(x+4)^2+(y-4)^2=16",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(x+4)^2+(y-4)^2=4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يربّع نصف القطر.",
+                "En": "Does not square the radius."
+              }
+            },
+            {
+              "LatexCode": "x^2+y^2=16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل المركز عند الأصل.",
+                "En": "Centres at the origin."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "بعد المركز عن كل محور أربعة.",
+              "En": "The centre is four units from each axis."
+            },
+            {
+              "Ar": "اختر إشارتي الإحداثيين من الربع.",
+              "En": "Choose coordinate signs using the quadrant."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "بعد المركز عن كل محور أربعة.",
+              "En": "The centre is four units from each axis."
+            },
+            "FormulaLatex": "(x-h)^2+(y-k)^2=r^2",
+            "Steps": [
+              {
+                "Ar": "اختر إشارتي الإحداثيين من الربع.",
+                "En": "Choose coordinate signs using the quadrant."
+              },
+              {
+                "Ar": "$h=-4,\\quad k=4,\\quad r^2=16$",
+                "En": "$h=-4,\\quad k=4,\\quad r^2=16$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$h=-4,\\quad k=4,\\quad r^2=16$",
+              "En": "$h=-4,\\quad k=4,\\quad r^2=16$"
+            },
+            "Result": {
+              "Ar": "$(x+4)^2+(y-4)^2=16$",
+              "En": "$(x+4)^2+(y-4)^2=16$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(-4,0),(0,4)\\in C$",
+              "En": "$(-4,0),(0,4)\\in C$"
+            },
+            "CommonError": {
+              "Ar": "يضع المركز في الربع الرابع.",
+              "En": "Places the centre in quadrant IV."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-discrete-angle",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "زاوية عند رأس معلوم",
+            "En": "Angle at a specified vertex"
+          },
+          "Question": {
+            "Ar": "للنقاط $A=(2,1)$ و$B=(3,3)$ و$C=(5,2)$، ما جيب تمام الزاوية $ABC$؟",
+            "En": "For $A=(2,1)$, $B=(3,3)$ and $C=(5,2)$, find the cosine of angle $ABC$."
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض أن الاتجاهين متطابقان.",
+                "En": "Assumes identical directions."
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض زاوية ستين درجة.",
+                "En": "Assumes a sixty-degree angle."
+              }
+            },
+            {
+              "LatexCode": "-1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض اتجاهين متعاكسين.",
+                "En": "Assumes opposite directions."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابدأ المتجهين من رأس الزاوية.",
+              "En": "Start both vectors at the angle vertex."
+            },
+            {
+              "Ar": "اكتب مركبتي كل من الضلعين الخارجين من الرأس.",
+              "En": "Form the two outgoing side vectors."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابدأ المتجهين من رأس الزاوية.",
+              "En": "Start both vectors at the angle vertex."
+            },
+            "FormulaLatex": "\\cos\\angle ABC=(A-B)\\cdot(C-B)/(BA\\,BC)",
+            "Steps": [
+              {
+                "Ar": "اكتب مركبتي كل من الضلعين الخارجين من الرأس.",
+                "En": "Form the two outgoing side vectors."
+              },
+              {
+                "Ar": "$(-1,-2)\\cdot(2,-1)=-2+2=0$",
+                "En": "$(-1,-2)\\cdot(2,-1)=-2+2=0$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(-1,-2)\\cdot(2,-1)=-2+2=0$",
+              "En": "$(-1,-2)\\cdot(2,-1)=-2+2=0$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$BA^2+BC^2=5+5=AC^2$",
+              "En": "$BA^2+BC^2=5+5=AC^2$"
+            },
+            "CommonError": {
+              "Ar": "يفترض أن الاتجاهين متطابقان.",
+              "En": "Assumes identical directions."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "questionFixtures": [],
+  "solutionOnlyHolds": [
+    {
+      "draftKey": "growth-v113-grade-9-unequal-bag-paths",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-first-repeat-third",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-threshold-redraw",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-nested-event-bounds",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-affine-inversion",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-fractional-clear-both-sides",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v121-grade-11-nearest-point",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v125-grade-12-tangent-axis-centre",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-discrete-angle",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    }
+  ],
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v113-grade-9-unequal-bag-paths",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Probability is dimensionless."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-affine-inversion",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract gauge input, no specified physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-fractional-clear-both-sides",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract solution set."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-nearest-point",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract parameter."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-tangent-axis-centre",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Equation of an abstract coordinate circle."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-discrete-angle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless cosine."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "هذه أكبر قيمة ممكنة للاتحاد.",
+            "En": "This is the largest possible union."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة افتراض أن أكبر اتحاد هو المطلوب، أو جمع الاحتمالين دون مراعاة التداخل. أصغر اتحاد يتحقق عندما تكون أيام تدريب الموسيقى ضمن أيام تدريب الرسم.",
+            "En": "A common error is seeking the largest union or adding probabilities without accounting for overlap. The smallest union occurs when music practice days are contained in art practice days."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "growth-v121-grade-11-nearest-point",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Substitution"
+          ],
+          "before": {
+            "Ar": "$AP^2=5(t-1)^2+20$",
+            "En": "$AP^2=5(t-1)^2+20$"
+          },
+          "after": {
+            "Ar": "$5t^2-10t+25=5(t-1)^2+20$",
+            "En": "$5t^2-10t+25=5(t-1)^2+20$"
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+            "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "results": [
+    {
+      "key": "growth-v113-grade-9-unequal-bag-paths",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "11/24",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "expectedCorrectOption": "4/9",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "expectedCorrectOption": "2/9",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "expectedCorrectOption": "0.7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-affine-inversion",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "expectedCorrectOption": "[10,15)",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v114-grade-9-fractional-clear-both-sides",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "expectedCorrectOption": "x<13",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v121-grade-11-nearest-point",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+        "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+      },
+      "expectedCorrectOption": "1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-tangent-axis-centre",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "(x+4)^2+(y-4)^2=16",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-discrete-angle",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "0",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P6-02",
+    "nextBatch": null,
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection",
+      "growth-v113-grade-9-unequal-bag-paths",
+      "growth-v113-grade-9-first-repeat-third",
+      "growth-v113-grade-9-threshold-redraw",
+      "growth-v113-grade-9-nested-event-bounds",
+      "growth-v114-grade-9-affine-inversion",
+      "growth-v114-grade-9-fractional-clear-both-sides",
+      "growth-v121-grade-11-nearest-point",
+      "growth-v125-grade-12-tangent-axis-centre",
+      "growth-v127-grade-12-discrete-angle"
+    ],
+    "remainingUnvisitedBatches": 0,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection",
+      "growth-v113-grade-9-unequal-bag-paths",
+      "growth-v113-grade-9-first-repeat-third",
+      "growth-v113-grade-9-threshold-redraw",
+      "growth-v113-grade-9-nested-event-bounds",
+      "growth-v114-grade-9-affine-inversion",
+      "growth-v114-grade-9-fractional-clear-both-sides",
+      "growth-v121-grade-11-nearest-point",
+      "growth-v125-grade-12-tangent-axis-centre",
+      "growth-v127-grade-12-discrete-angle"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection",
+      "growth-v113-grade-9-unequal-bag-paths",
+      "growth-v113-grade-9-first-repeat-third",
+      "growth-v113-grade-9-threshold-redraw",
+      "growth-v113-grade-9-nested-event-bounds",
+      "growth-v114-grade-9-affine-inversion",
+      "growth-v114-grade-9-fractional-clear-both-sides",
+      "growth-v121-grade-11-nearest-point",
+      "growth-v125-grade-12-tangent-axis-centre",
+      "growth-v127-grade-12-discrete-angle"
+    ],
+    "closedP5StaticQuestionDiagramKeys": [
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment"
+    ]
+  },
+  "productionFreeze": true,
+  "executionAllowed": false,
+  "summary": {
+    "processed": 254,
+    "remaining": 0,
+    "strictCandidates": 98,
+    "omissionCandidates": 156,
+    "newKeys": 9,
+    "actualNewCSharpRuns": 0,
+    "actualNewRendererRuns": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "imported": 0,
+    "published": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  }
+}
