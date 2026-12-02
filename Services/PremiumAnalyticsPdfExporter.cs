@@ -240,15 +240,16 @@ public static class PremiumAnalyticsPdfExporter
         string P(double? n)=>n.HasValue?n.Value.ToString("0.0",CultureInfo.InvariantCulture)+"%":"—";
         var document=Document.Create(doc=>doc.Page(page=>{
             page.Size(PageSizes.A4.Landscape());
+            const string journeyPurple="#5C24FF", journeyInk="#251747", journeyTint="#F5F0FF";
             page.Margin(28);
             page.PageColor(Colors.White);
             page.DefaultTextStyle(s=>s.FontFamily("IBM Plex Sans Arabic").FontSize(9).FontColor(Ink));
             page.Header().BorderBottom(1).BorderColor(Border).PaddingBottom(13).Row(row=>{
                 row.ConstantItem(56).Height(56).Image(logo);
                 row.RelativeItem().PaddingLeft(14).Column(c=>{
-                    c.Item().Text("MathSuper").FontSize(20).Bold().FontColor(Navy);
-                    c.Item().Text(T("تقرير الصف الحالي","Current grade report")).FontSize(14).SemiBold().FontColor(Navy);
-                    c.Item().Text(T(report.Track.NameAr,report.Track.NameEn)).FontColor(Teal);
+                    c.Item().Text("MathSuper").FontSize(20).Bold().FontColor(journeyPurple);
+                    c.Item().Text(T("تقدم رحلتك الرياضية","Your math journey progress")).FontSize(14).SemiBold().FontColor(journeyInk);
+                    c.Item().Text(T(report.Track.NameAr,report.Track.NameEn)).FontColor(journeyInk);
                 });
                 row.ConstantItem(138).AlignRight().Text(DateTime.UtcNow.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture));
             });
@@ -259,12 +260,12 @@ public static class PremiumAnalyticsPdfExporter
                 col.Item().Border(1).BorderColor(Border).Padding(9).Text(report.TrackPracticeIsolationEnabled
                     ?T("التقدم الحالي للصف، والمحاولات المسجلة فيه.","Current grade progress and recorded attempts.")
                     :T("التقدم من التدريب المشترك للمرحلة ضمن مسائل الصف؛ المحاولات من التدريب المشترك والجلسات المسجلة للصف.","Shared-stage practice for grade problems; attempts include shared practice and recorded grade sessions."));
-                col.Item().Background(Light).Border(1).BorderColor(Border).Padding(10).Row(row=>{
+                col.Item().Background(journeyTint).Border(1).BorderColor("#E2D9FF").Padding(10).Row(row=>{
                     row.Spacing(8);
                     row.RelativeItem().Element(c=>Metric(c,T("المحلولة / الإجمالي","Solved / total"),$"{report.Solved}/{report.ProblemsCount}",Green));
-                    row.RelativeItem().Element(c=>Metric(c,T("الإنجاز","Completion"),P(report.CompletionPercent),Teal));
+                    row.RelativeItem().Element(c=>Metric(c,T("الإنجاز","Completion"),P(report.CompletionPercent),journeyPurple));
                     row.RelativeItem().Element(c=>Metric(c,T("المحاولات","Attempts"),report.Attempts,Blue));
-                    row.RelativeItem().Element(c=>Metric(c,T("الدقة","Accuracy"),P(report.AccuracyPercent),Teal));
+                    row.RelativeItem().Element(c=>Metric(c,T("الدقة","Accuracy"),P(report.AccuracyPercent),journeyPurple));
                     row.RelativeItem().Element(c=>Metric(c,T("النقاط","Points"),report.Points,Amber));
                 });
                 if(report.Categories.Count>0)
@@ -273,27 +274,27 @@ public static class PremiumAnalyticsPdfExporter
                     var max=Math.Max(1,top.Max(c=>c.Solved));
                     col.Item().Border(1).BorderColor(Border).Padding(12).Column(chart=>{
                         chart.Spacing(7);
-                        chart.Item().Text(T("المسائل المحلولة حسب الفئة","Solved problems by topic")).SemiBold().FontColor(Green);
-                        foreach(var c in top)chart.Item().Element(b=>MetricBar(b,T(c.NameAr,c.NameEn),c.Solved,max,Green));
+                        chart.Item().Text(T("محطات رحلتك — المسائل المحلولة","Your journey stations — solved problems")).SemiBold().FontColor(Green);
+                        foreach(var c in top)chart.Item().Element(b=>MetricBar(b,T(c.NameAr,c.NameEn),c.Solved,max,journeyPurple));
                     });
                 }
-                col.Item().Text(T("تفاصيل الفئات","Topic details")).Bold().FontSize(14).FontColor(Navy);
+                col.Item().Text(T("تفاصيل الفئات","Topic details")).Bold().FontSize(14).FontColor(journeyInk);
                 col.Item().Table(table=>{
                     table.ColumnsDefinition(c=>{c.RelativeColumn(2.5f);for(var i=0;i<7;i++)c.RelativeColumn();});
                     table.Header(h=>{foreach(var label in ar?new[]{"الفئة","المحلولة / الإجمالي","الإتقان","الإتقان %","المحاولات","الصحيحة","الدقة","النقاط"}:
                         new[]{"Topic","Solved / total","Mastered","Mastery %","Attempts","Correct","Accuracy","Points"})
-                        h.Cell().Background(Navy).Padding(6).Text(label).FontColor(Colors.White).SemiBold().FontSize(8);});
+                        h.Cell().Background(journeyInk).Padding(6).Text(label).FontColor(Colors.White).SemiBold().FontSize(8);});
                     foreach(var c in report.Categories){
                         AddCell(table,T(c.NameAr,c.NameEn));AddCell(table,$"{c.Solved}/{c.ProblemsCount}");AddCell(table,N(c.Mastered));
                         AddCell(table,P(c.MasteryPercent));AddCell(table,N(c.Attempts));AddCell(table,N(c.Correct));AddCell(table,P(c.AccuracyPercent));AddCell(table,N(c.Points));
                     }
                 });
-                col.Item().Text(T("آخر المحاولات","Recent attempts")).Bold().FontSize(14).FontColor(Navy);
-                if(report.RecentAttempts.Count==0)col.Item().Text(T("لا توجد محاولات","No attempts"));
+                col.Item().Text(T("آخر المحاولات","Recent attempts")).Bold().FontSize(14).FontColor(journeyInk);
+                if(report.RecentAttempts.Count==0)col.Item().Text(T("لا توجد محاولات مسجلة","No recorded attempts"));
                 else col.Item().Table(table=>{
                     table.ColumnsDefinition(c=>{c.RelativeColumn(3);c.RelativeColumn();c.RelativeColumn();c.RelativeColumn(1.4f);});
                     table.Header(h=>{foreach(var label in ar?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}:new[]{"Problem","Result","Points","Date (UTC)"})
-                        h.Cell().Background(Navy).Padding(6).Text(label).FontColor(Colors.White);});
+                        h.Cell().Background(journeyInk).Padding(6).Text(label).FontColor(Colors.White);});
                     foreach(var a in report.RecentAttempts){
                         AddCell(table,T(a.TitleAr,a.TitleEn));AddCell(table,a.IsCorrect?T("صحيحة","Correct"):T("خاطئة","Incorrect"));
                         AddCell(table,N(a.PointsEarned));AddCell(table,a.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture));
@@ -301,7 +302,7 @@ public static class PremiumAnalyticsPdfExporter
                 });
             });
             page.Footer().PaddingTop(8).BorderTop(1).BorderColor(Border).Row(row=>{
-                row.RelativeItem().Text("MathSuper").FontColor(Navy).SemiBold();
+                row.RelativeItem().Text("MathSuper").FontColor(journeyInk).SemiBold();
                 row.RelativeItem().AlignRight().Text(t=>{t.CurrentPageNumber();t.Span(" / ");t.TotalPages();});
             });
         }));
