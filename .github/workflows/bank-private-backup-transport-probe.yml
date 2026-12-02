@@ -31,9 +31,10 @@ jobs:
       PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: ci_synthetic_only
-      PG_CONTAINER: ${{ job.services.postgres.id }}
     steps:
       - name: Make and restore a synthetic PostgreSQL snapshot
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         shell: bash
         run: |
           set -euo pipefail
