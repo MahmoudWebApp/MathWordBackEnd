@@ -1,0 +1,2429 @@
+{
+  "status": "P4_02_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "a991e1f8139242cc29d4c590897afdcc7ff8b8b4",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_01_CHECKPOINT_20261201.json",
+    "blob": "2164812f14ebd29edb079d2dd7230d0b439cf244"
+  },
+  "batch": "P4-02",
+  "nextBatch": "P4-03",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+      "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 20,
+    "unitOnly": 6,
+    "twoFieldOmissions": 3,
+    "threeFieldOmissions": 1,
+    "totalOmittedFields": 15,
+    "existingOverlayItemsMaterialized": 4,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v101-hour-chime",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "10{:}00",
+            "independentDerivation": "Minute components are 30,30,0,30; only third is on the hour.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Unit"
+            ],
+            "proposedOmissionMask": 5,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Time-of-day notation already includes hour/minute positions, not a duration.",
+              "FormulaLatex": "Recognition rule, not a calculation; no separate formula needed."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-hidden-minute",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "6",
+            "independentDerivation": "Hour hand travels half the interval in 30 minutes. Minute hand rotates 180° from 12 to numeral 6, not 7,8,12.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Answer is the numeral on the clock face, not elapsed minutes."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-timetable",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "10{:}30",
+            "independentDerivation": "First stated time 10:00; second half past ten = 10:30. Other choices either first show or not scheduled.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Unit"
+            ],
+            "proposedOmissionMask": 5,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Time-of-day notation, not elapsed minutes.",
+              "FormulaLatex": "Matching a spoken time to a digital display; no separate algebraic formula needed."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "D",
+            "independentDerivation": "A returns to measured segment, B leaves a gap, C overlaps, D begins at exactly the previous end.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Substitution",
+              "Unit"
+            ],
+            "proposedOmissionMask": 7,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Choice identifies placement rather than measured length.",
+              "FormulaLatex": "Procedural measurement concept without numeric data; formula and substitution not needed.",
+              "Substitution": "Procedural measurement concept without numeric data; formula and substitution not needed."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-benchmark",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "1",
+            "independentDerivation": "Distances from 5/12 to 1/2,0,1 are 1/12,5/12,7/12; for 7/15 they are 1/30,7/15,8/15. Both nearest benchmark 1/2, sum 1. Exact sum 53/60.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract fraction sum; dimensionless."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "C",
+            "independentDerivation": "5.8 and 6.2 both round to 6, swapping reverses order, and (6,6) ties. A,B not certain; D contradicted by equal case.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Unit"
+            ],
+            "proposedOmissionMask": 5,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Answer is logical choice, not a distance in km.",
+              "FormulaLatex": "Counterexamples rather than a single formula; existing substitution examples adequate."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "920",
+            "independentDerivation": "46×3=138; 46×20=920; total 1058. 92 is ×2; 460 is ×10; 230 is ×5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract multiplication; no unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "7",
+            "independentDerivation": "222/6=37; ones digit 7. Other candidates produce 192,216,204.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Digit, not a measured quantity."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "-2",
+            "independentDerivation": "New label = old label−3; old 1 becomes −2; +2 wrong sign, 4 wrong operation, −3 old ground floor.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Floor label is a signed identifier, not the number of floors travelled."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "-c<-b<-a",
+            "independentDerivation": "Negating strict inequalities reverses each: a<b gives −b<−a; b<c gives −c<−b. Only third option.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Ordering abstract coordinates."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "v101-hour-chime",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "الدقائق 00 عند تمام الساعة.",
+            "En": "The minute digits are 00 on the hour."
+          },
+          "after": {
+            "Ar": "نفحص خانتي الدقائق في الخيارات الأربعة: $30$، $30$، $00$، $30$. الخيار الثالث وحده يطابق شرط تمام الساعة.",
+            "En": "Check the minute digits in the four options: $30$, $30$, $00$, $30$. Only the third option meets the on-the-hour condition."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "الدقائق 30، فلا يكون الوقت تمام الساعة.",
+            "En": "The minutes are 30, so it is not on the hour."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة اعتبار نصف الساعة تماماً للساعة؛ عند تمام الساعة تظهر خانتا الدقائق $00$ لا $30$.",
+            "En": "A common mistake is treating half past an hour as a whole-hour time; on the hour the minute digits are $00$, not $30$."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "v101-timetable",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "العاشرة والنصف تكتب 10:30.",
+            "En": "Half past ten is written 10:30."
+          },
+          "after": {
+            "Ar": "نقرأ $10{:}30$ على أنها العاشرة والنصف، وهي موعد العرض الثاني المذكور. أما $10{:}00$ فهو موعد العرض الأول.",
+            "En": "Read $10{:}30$ as half past ten, the stated second show. $10{:}00$ is the first show."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "هذا موعد العرض الأول.",
+            "En": "This is the first show."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة اختيار وقت الوصول بدلاً من موعد العرض المكتوب على التذكرة.",
+            "En": "A common mistake is choosing the arrival time instead of the show time printed on the ticket."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "وضع المكعب عند العلامة يمنع الفراغ والتداخل.",
+            "En": "Starting at the mark avoids gaps and overlap."
+          },
+          "after": {
+            "Ar": "إذا بدأت الوحدة التالية عند العلامة، تلتقي نهاية القياس الأول ببداية القياس التالي. قبل العلامة يحدث تداخل، وبعدها يبقى فراغ؛ وعند أول الشريط يتكرر القياس الأول.",
+            "En": "If the next unit begins at the mark, the first measurement ends exactly where the next begins. Before the mark causes overlap, after it leaves a gap, and returning to the strip's start repeats the first measurement."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "البدء من أول الشريط يعيد قياس الجزء الأول.",
+            "En": "Starting at the beginning measures the first part again."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة إعادة المكعب إلى بداية الشريط أو ترك فراغ بين الموضعين؛ يجب نقل بدايته إلى علامة النهاية السابقة.",
+            "En": "A common mistake is returning the block to the strip's start or leaving a gap between placements. Move its starting edge to the previous endpoint."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Question",
+            "En"
+          ],
+          "before": "Samer has just one block. He places it at the end of a strip and marks where the block ends. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark",
+          "after": "Samer has just one block. He starts at one end of a strip, places the block along the strip, and marks the position of its far edge. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark",
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "المسافتان 5.8 و6.2 تقربان إلى 6، وكذلك يمكن أن تكونا متساويتين.",
+            "En": "5.8 and 6.2 both round to 6; the actual distances may also be equal."
+          },
+          "after": {
+            "Ar": "في الحالات الثلاث: $(5.8,6.2)$ و$(6.2,5.8)$ و$(6,6)$ كم، يسجّل الفريقان $6$ كم بعد التقريب، مع اختلاف ترتيب المسافتين أو تساويهما. لذلك لا تكفي التقارير لتحديد الفائز.",
+            "En": "In all three cases, $(5.8,6.2)$, $(6.2,5.8)$ and $(6,6)$ km, both reports are 6 km after rounding, while the actual ordering differs or is a tie. The reports therefore cannot determine the winner."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "تساوي الناتجين المقربين لا يثبت تساوي القيم الأصلية.",
+            "En": "Equal rounded values do not prove equal original values."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة استنتاج تساوي المسافتين الأصليتين من تساوي القيم بعد التقريب.",
+            "En": "A common mistake is inferring equal original distances from equal rounded values."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Question",
+            "En"
+          ],
+          "before": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal؛ B: The first team walked farther؛ C: We cannot tell which walked farther or whether they tied؛ D: The distances differ by at least a full kilometre",
+          "after": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal; B: The first team walked farther; C: We cannot tell which walked farther or whether they tied; D: The distances differ by at least a full kilometre",
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v101-hour-chime",
+        "PrimarySkillKey": "time",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 324,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 1,
+          "Points": 10,
+          "Title": {
+            "Ar": "دقّات الساعة",
+            "En": "The clock chimes"
+          },
+          "Question": {
+            "Ar": "تدقّ ساعة الحائط عند تمام كل ساعة فقط. أي وقت من الأوقات الآتية تدقّ فيه؟",
+            "En": "A wall clock chimes only on the hour, every hour. At which of these times does it chime?"
+          },
+          "Options": [
+            {
+              "LatexCode": "8{:}30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدقائق 30، فلا يكون الوقت تمام الساعة.",
+                "En": "The minutes are 30, so it is not on the hour."
+              }
+            },
+            {
+              "LatexCode": "9{:}30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "التاسعة والنصف ليست تمام الساعة.",
+                "En": "Half past nine is not on the hour."
+              }
+            },
+            {
+              "LatexCode": "10{:}00",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "10{:}30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العاشرة والنصف بعد تمام الساعة بنصف ساعة.",
+                "En": "Half past ten is thirty minutes after the hour."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "انظر إلى الدقائق في كل وقت.",
+              "En": "Look at the minutes in each time."
+            },
+            {
+              "Ar": "ما الذي يظهر في خانتي الدقائق عند تمام الساعة؟",
+              "En": "What do the minute digits show on the hour?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تمام الساعة في العرض الرقمي",
+              "En": "Identifying a whole hour on a digital display"
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "عند تمام الساعة تكون الدقائق صفرًا. الوقت الوحيد الذي ينتهي بـ $00$ هو العاشرة تمامًا. تنتهي الأوقات الثلاثة الأخرى بـ $30$، أي بعد تمام الساعة بنصف ساعة.",
+                "En": "On the hour, zero minutes have passed. Only $10{:}00$ ends in $00$. Each of the other displays ends in $30$, half an hour after the hour."
+              }
+            ],
+            "Substitution": {
+              "Ar": "الدقائق في $10{:}00$ تساوي صفرًا.",
+              "En": "The minute component of $10{:}00$ is zero."
+            },
+            "Result": {
+              "Ar": "$10{:}00$",
+              "En": "$10{:}00$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "نفحص خانتي الدقائق في الخيارات الأربعة: $30$، $30$، $00$، $30$. الخيار الثالث وحده يطابق شرط تمام الساعة.",
+              "En": "Check the minute digits in the four options: $30$, $30$, $00$, $30$. Only the third option meets the on-the-hour condition."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة اعتبار نصف الساعة تماماً للساعة؛ عند تمام الساعة تظهر خانتا الدقائق $00$ لا $30$.",
+              "En": "A common mistake is treating half past an hour as a whole-hour time; on the hour the minute digits are $00$, not $30$."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v101-hidden-minute",
+        "PrimarySkillKey": "time",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 324,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "عقرب الدقائق المخفي",
+            "En": "The hidden minute hand"
+          },
+          "Question": {
+            "Ar": "غطّت ورقة عقرب الدقائق في ساعة تعمل بدقّة. يظهر عقرب الساعات في منتصف الطريق تمامًا بين السابعة والثامنة. إلى أي عدد يشير عقرب الدقائق المخفي؟",
+            "En": "A piece of paper hides the minute hand of a correctly working clock. The hour hand is exactly halfway between seven and eight. Which number does the hidden minute hand point to?"
+          },
+          "Options": [
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "السبعة رقم الساعة التي تجاوزها عقرب الساعات.",
+                "En": "Seven is the hour number the hour hand has passed."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الثمانية هي الساعة التالية ولم يصل إليها عقرب الساعات.",
+                "En": "Eight is the next hour, not yet reached."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشير عقرب الدقائق إلى 12 عند تمام الساعة لا نصفها.",
+                "En": "The minute hand points to 12 on the hour, not halfway."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل مرّت ساعة كاملة منذ السابعة أم جزء منها؟",
+              "En": "Has a whole hour passed since seven, or only part of one?"
+            },
+            {
+              "Ar": "فكّر أين يصل العقرب الطويل بعد نصف دورة من أعلى الساعة.",
+              "En": "Where does the long hand reach after half a turn from the top?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الربط بين حركة عقربي الساعة",
+              "En": "Coordinating the two clock hands"
+            },
+            "FormulaLatex": "\\frac{60}{2}=30",
+            "Steps": [
+              {
+                "Ar": "يحتاج عقرب الساعات ساعة كاملة للانتقال من السابعة إلى الثامنة. عندما يكون في المنتصف يكون الوقت السابعة والنصف. يكون عقرب الدقائق قد قطع نصف دورة من $12$ إلى $6$.",
+                "En": "The hour hand takes one hour to go from seven to eight. Halfway means it is half past seven. The minute hand has made half a turn from 12 to 6."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{60}{2}=30,\\quad \\frac{12}{2}=6$",
+              "En": "$\\frac{60}{2}=30,\\quad \\frac{12}{2}=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "نصف دورة عقرب الدقائق من 12 يصل إلى 6.",
+              "En": "Half a turn of the minute hand from 12 reaches 6."
+            },
+            "CommonError": {
+              "Ar": "السبعة رقم الساعة التي تجاوزها عقرب الساعات.",
+              "En": "Seven is the hour number the hour hand has passed."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v101-timetable",
+        "PrimarySkillKey": "time",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 324,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تذكرتا عرض",
+            "En": "Two show tickets"
+          },
+          "Question": {
+            "Ar": "يبدأ عرض الدمى مرتين اليوم، عند العاشرة صباحًا وعند العاشرة والنصف صباحًا. وصلت ليلى عند العاشرة، ومعها تذكرة للعرض الثاني. ما الوقت المكتوب على تذكرتها؟",
+            "En": "A puppet show starts twice today, at ten in the morning and at half past ten in the morning. Layla arrives at ten with a ticket for the second show. What time is printed on her ticket?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10{:}00",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا موعد العرض الأول.",
+                "En": "This is the first show."
+              }
+            },
+            {
+              "LatexCode": "10{:}30",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "11{:}00",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا بعد العاشرة بساعة لا بنصف ساعة.",
+                "En": "This is one hour after ten, not half an hour."
+              }
+            },
+            {
+              "LatexCode": "12{:}30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا موعد مختلف عن العرضين المذكورين.",
+                "En": "This differs from both stated show times."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أي الموعدين يخصّ العرض الثاني؟",
+              "En": "Which start belongs to the second show?"
+            },
+            {
+              "Ar": "فكّر كيف نكتب «والنصف» في ساعة رقمية.",
+              "En": "How do we write “half past” on a digital clock?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مطابقة الموعد المنطوق بالوقت الرقمي",
+              "En": "Matching a spoken appointment to its digital time"
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "العاشرة تمامًا هي موعد الوصول والعرض الأول. تذكرة ليلى للعرض التالي عند العاشرة والنصف. نكتب الساعة $10$ والدقائق $30$، فيكون الموعد $10{:}30$.",
+                "En": "Ten o’clock is her arrival time and the first show’s start. Her ticket is for the next show, at half past ten. Write 10 for the hour and 30 for the minutes to get $10{:}30$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "الساعة $10$ والدقائق $30$، أي $10{:}30$.",
+              "En": "Hour 10 and minute 30 give $10{:}30$."
+            },
+            "Result": {
+              "Ar": "$10{:}30$",
+              "En": "$10{:}30$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "نقرأ $10{:}30$ على أنها العاشرة والنصف، وهي موعد العرض الثاني المذكور. أما $10{:}00$ فهو موعد العرض الأول.",
+              "En": "Read $10{:}30$ as half past ten, the stated second show. $10{:}00$ is the first show."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة اختيار وقت الوصول بدلاً من موعد العرض المكتوب على التذكرة.",
+              "En": "A common mistake is choosing the arrival time instead of the show time printed on the ticket."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v101-repeat-one-block",
+        "PrimarySkillKey": "length",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 321,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "القياس بمكعب واحد",
+            "En": "Measuring with one block"
+          },
+          "Question": {
+            "Ar": "مع سامر مكعب واحد فقط. وضعه عند طرف شريط وحدّد بقلم مكان نهاية المكعب. أين يضع بداية المكعب ليقيس الجزء التالي من الشريط؟\nA: عند بداية الشريط مرة ثانية؛ B: بعد العلامة بفراغ صغير؛ C: قبل العلامة بقليل؛ D: عند العلامة تمامًا",
+            "En": "Samer has just one block. He starts at one end of a strip, places the block along the strip, and marks the position of its far edge. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "البدء من أول الشريط يعيد قياس الجزء الأول.",
+                "En": "Starting at the beginning measures the first part again."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "البدء بعد العلامة يترك فراغاً غير مقاس.",
+                "En": "Starting past the mark leaves an unmeasured gap."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "البدء قبل العلامة يحسب جزءاً مرتين.",
+                "En": "Starting before the mark counts some length twice."
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ما الجزء الذي قاسه بالفعل؟",
+              "En": "Which part has he already measured?"
+            },
+            {
+              "Ar": "أين يبدأ الجزء الذي لم يُقَس بعد؟",
+              "En": "Where does the unmeasured part begin?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تكرار الوحدة نفسها مع حفظ نقطة نهايتها",
+              "En": "Iterating one unit using its previous endpoint"
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "انتهت الوحدة الأولى عند العلامة. وضع بداية المكعب هناك يجعل القياس التالي يبدأ من حيث انتهى الأول. البدء قبلها يحسب جزءًا مرتين، والبدء بعدها يترك جزءًا بلا قياس.",
+                "En": "The first unit ends at the mark. Starting there makes the next unit begin exactly where the first one finished. Starting earlier counts some length twice, and starting later skips some length."
+              }
+            ],
+            "Substitution": {
+              "Ar": "",
+              "En": ""
+            },
+            "Result": {
+              "Ar": "$D$",
+              "En": "$D$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "إذا بدأت الوحدة التالية عند العلامة، تلتقي نهاية القياس الأول ببداية القياس التالي. قبل العلامة يحدث تداخل، وبعدها يبقى فراغ؛ وعند أول الشريط يتكرر القياس الأول.",
+              "En": "If the next unit begins at the mark, the first measurement ends exactly where the next begins. Before the mark causes overlap, after it leaves a gap, and returning to the strip's start repeats the first measurement."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة إعادة المكعب إلى بداية الشريط أو ترك فراغ بين الموضعين؛ يجب نقل بدايته إلى علامة النهاية السابقة.",
+              "En": "A common mistake is returning the block to the strip's start or leaving a gap between placements. Move its starting edge to the previous endpoint."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v102-benchmark",
+        "PrimarySkillKey": "estimation",
+        "ProposedTrackCodes": [
+          "grade-5"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 303,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            5
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تقدير مجموع كسرين",
+            "En": "Estimating a sum of fractions"
+          },
+          "Question": {
+            "Ar": "لتقدير $\\frac{5}{12}+\\frac{7}{15}$، استبدل كل كسر بأقرب قيمة إليه من $0$ و$\\frac{1}{2}$ و$1$. ما المجموع التقديري؟",
+            "En": "To estimate $\\frac{5}{12}+\\frac{7}{15}$, replace each fraction by its nearest benchmark among $0$, $\\frac{1}{2}$ and $1$. What is the estimated sum?"
+          },
+          "Options": [
+            {
+              "LatexCode": "\\frac{1}{2}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "احتسب نصفاً واحداً بدل نصفين.",
+                "En": "Counts only one of the two halves."
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "\\frac{3}{2}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبدل أحد الكسرين بالواحد مع أن كليهما أقرب للنصف.",
+                "En": "Rounds one fraction to one although both are closer to a half."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبدل الكسرين بالواحد رغم أن كليهما أقل من النصف.",
+                "En": "Rounds both fractions to one despite both being below a half."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ما نصف كل مقام؟",
+              "En": "What is half of each denominator?"
+            },
+            {
+              "Ar": "قارن بسط كل كسر بنصف مقامه قبل الجمع.",
+              "En": "Compare each numerator with half its denominator before adding."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "التقدير بكسور مرجعية",
+              "En": "Using benchmark fractions."
+            },
+            "FormulaLatex": "\\frac12+\\frac12=1",
+            "Steps": [
+              {
+                "Ar": "نصف $12$ هو $6$، لذا $\\frac{5}{12}$ قريب من النصف. والكسر $\\frac{7}{15}$ أقل من النصف بمقدار $\\frac{1}{30}$ فقط. في الحالتين النصف أقرب من الصفر أو الواحد. مجموع التقديرين $\\frac{1}{2}+\\frac{1}{2}=1$، والمجموع الحقيقي أقل قليلًا من ذلك.",
+                "En": "Half of 12 is 6, so five twelfths is close to a half. Seven fifteenths is just one thirtieth below a half. In both cases a half is closer than zero or one. The estimate is $\\frac{1}{2}+\\frac{1}{2}=1$, slightly above the actual sum."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac12+\\frac12=1$",
+              "En": "$\\frac12+\\frac12=1$"
+            },
+            "Result": {
+              "Ar": "$1$",
+              "En": "$1$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المجموع الدقيق $53/60$، وهو أقل من الواحد.",
+              "En": "The exact sum is $53/60$, below one."
+            },
+            "CommonError": {
+              "Ar": "احتسب نصفاً واحداً بدل نصفين.",
+              "En": "Counts only one of the two halves."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v102-rounded-comparison",
+        "PrimarySkillKey": "estimation",
+        "ProposedTrackCodes": [
+          "grade-5"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 303,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            5
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "هل يحدّد التقريب الفائز؟",
+            "En": "Can rounded results identify a winner?"
+          },
+          "Question": {
+            "Ar": "قرّب فريقان المسافة التي قطعها كل منهما إلى أقرب كيلومتر، فسجّل كل فريق $6$ كم. أي نتيجة يمكن الجزم بها من هذين التسجيلين؟\nA: قطع الفريقان المسافة نفسها بالضبط؛ B: قطع الفريق الأول مسافة أطول؛ C: لا يمكن تحديد أيّهما قطع مسافة أطول أو إن كانا متعادلين؛ D: الفرق بين المسافتين كيلومتر كامل على الأقل",
+            "En": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal; B: The first team walked farther; C: We cannot tell which walked farther or whether they tied; D: The distances differ by at least a full kilometre"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تساوي الناتجين المقربين لا يثبت تساوي القيم الأصلية.",
+                "En": "Equal rounded values do not prove equal original values."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمكن عكس ترتيب المسافتين دون تغيير التقرير.",
+                "En": "The original distances can be swapped without changing the reports."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كلتا المسافتين في مجال تقريب عرضه كيلومتر واحد؛ لا يلزم فرق كيلومتر.",
+                "En": "Both distances lie in the same one-kilometre rounding interval; a full-kilometre difference is not required."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل توجد مسافتان مختلفتان تُقرّبان إلى ستة؟",
+              "En": "Can two different distances both round to six?"
+            },
+            {
+              "Ar": "جرّب تبديل المسافتين بين الفريقين ثم فكّر في مسافتين متساويتين.",
+              "En": "Swap those distances between the teams, then consider two equal distances."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أثر التقريب في المقارنة",
+              "En": "Information lost when comparing rounded results."
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "كل من $5.8$ و$6.2$ كم يُقرّب إلى $6$ كم. يمكن إسناد المسافة الأكبر إلى أيّ الفريقين، كما يمكن أن يكون كلاهما قد قطع $6$ كم بالضبط. إذن لا تحسم القيمتان المقربتان الترتيب أو التعادل.",
+                "En": "Both $5.8$ and $6.2$ km round to 6 km. Either team could have walked the longer distance. Both could also have walked exactly 6 km. The reported values cannot settle the order or a tie."
+              }
+            ],
+            "Substitution": {
+              "Ar": "كل من $5.8$ و$6.2$ يُقرّب إلى $6$؛ ويمكن أيضًا أن تتساوى المسافتان.",
+              "En": "Both $5.8$ and $6.2$ round to $6$; the exact distances could also be equal."
+            },
+            "Result": {
+              "Ar": "$C$",
+              "En": "$C$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "في الحالات الثلاث: $(5.8,6.2)$ و$(6.2,5.8)$ و$(6,6)$ كم، يسجّل الفريقان $6$ كم بعد التقريب، مع اختلاف ترتيب المسافتين أو تساويهما. لذلك لا تكفي التقارير لتحديد الفائز.",
+              "En": "In all three cases, $(5.8,6.2)$, $(6.2,5.8)$ and $(6,6)$ km, both reports are 6 km after rounding, while the actual ordering differs or is a tie. The reports therefore cannot determine the winner."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة استنتاج تساوي المسافتين الأصليتين من تساوي القيم بعد التقريب.",
+              "En": "A common mistake is inferring equal original distances from equal rounded values."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v103-2",
+        "PrimarySkillKey": "primary-multiplication",
+        "ProposedTrackCodes": [
+          "grade-5"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 33,
+          "PrimarySkillId": 4,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            5
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "خطأ في منزلة العشرات",
+            "En": "A misplaced partial product"
+          },
+          "Question": {
+            "Ar": "لحساب $46\\times23$، جمع إياد $138+92$. العدد الأول صحيح. بأي عدد يجب أن يستبدل $92$؟",
+            "En": "To calculate $46\\times23$, Iyad adds $138+92$. The first number is correct. What should replace 92?"
+          },
+          "Options": [
+            {
+              "LatexCode": "920",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "92",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب في 2 بدلاً من 20.",
+                "En": "Multiplies by two rather than twenty."
+              }
+            },
+            {
+              "LatexCode": "460",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب في 10 بدلاً من 20.",
+                "En": "Multiplies by ten rather than twenty."
+              }
+            },
+            {
+              "LatexCode": "230",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي حاصل ضرب 46 في 20.",
+                "En": "Does not equal 46 times twenty."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "فكّك $23$ إلى عشرات وآحاد.",
+              "En": "Split 23 into tens and ones."
+            },
+            {
+              "Ar": "ماذا يمثّل الرقم اثنان في العدد $23$؟",
+              "En": "What does the digit two represent in 23?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "القيمة المكانية في الضرب",
+              "En": "Place value in multiplication"
+            },
+            "FormulaLatex": "46\\times(20+3)=920+138",
+            "Steps": [
+              {
+                "Ar": "الناتج $138$ يساوي $46\\times3$. الجزء الآخر هو $46\\times20=920$ لأن الاثنين عشرَتان. للتحقق، $920+138=1058$.",
+                "En": "The 138 accounts for $46\\times3$. The other part is $46\\times20=920$ because the two represents two tens. Together they give $920+138=1058$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$46\\times20=920$",
+              "En": "$46\\times20=920$"
+            },
+            "Result": {
+              "Ar": "$920$",
+              "En": "$920$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "حاصل الضرب الكامل 1058، ويوافق مجموع 920 و138.",
+              "En": "The full product is 1058, equal to 920 plus 138."
+            },
+            "CommonError": {
+              "Ar": "يضرب في 2 بدلاً من 20.",
+              "En": "Multiplies by two rather than twenty."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v103-6",
+        "PrimarySkillKey": "primary-multiplication",
+        "ProposedTrackCodes": [
+          "grade-5"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 33,
+          "PrimarySkillId": 4,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            5
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أرقام مطموسة",
+            "En": "Recovering a missing digit"
+          },
+          "Question": {
+            "Ar": "كتب طالب $3\\square\\times6=222$. يمثّل المربّع رقم الآحاد في عدد من رقمين. ما الرقم المطموس؟",
+            "En": "A pupil writes $3\\square\\times6=222$. The square is the ones digit of a two-digit number. Which digit is missing?"
+          },
+          "Options": [
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل العدد 32 وحاصل ضربه 192.",
+                "En": "Makes 32, whose product is 192."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل العدد 36 وحاصل ضربه 216.",
+                "En": "Makes 36, whose product is 216."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل العدد 34 وحاصل ضربه 204.",
+                "En": "Makes 34, whose product is 204."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مساهمة الثلاث عشرات في الناتج.",
+              "En": "Find the contribution of the three tens."
+            },
+            {
+              "Ar": "اقسم ما بقي من الناتج على ستة.",
+              "En": "Divide the rest of the product by six."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تفكيك العامل",
+              "En": "Decomposing a factor"
+            },
+            "FormulaLatex": "(222-30\\times6)\\div6=7",
+            "Steps": [
+              {
+                "Ar": "العشرات تعطي $30\\times6=180$. يبقى $222-180=42$، وتكون الآحاد $42\\div6=7$. التحقق: $37\\times6=222$.",
+                "En": "The tens contribute $30\\times6=180$. The remaining $222-180=42$ comes from the ones, so the missing digit is $42\\div6=7$. Check: $37\\times6=222$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{222-30\\times6}{6}=7$",
+              "En": "$\\frac{222-30\\times6}{6}=7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "التحقق المباشر: $37\\times6=222$.",
+              "En": "Direct check: $37\\times6=222$."
+            },
+            "CommonError": {
+              "Ar": "يجعل العدد 32 وحاصل ضربه 192.",
+              "En": "Makes 32, whose product is 192."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-1",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تغيير المستوى المرجعي",
+            "En": "Changing the reference level"
+          },
+          "Question": {
+            "Ar": "في مبنى، رُقّم الطابق الأرضي بالعدد صفر، وتزداد أرقام الطوابق بمقدار واحد كلما صعدنا طابقاً. أُعيد الترقيم ليصبح الطابق الذي كان رقمه $3$ هو الصفر الجديد، مع بقاء اتجاه التزايد ومقداره كما كانا. ما الرقم الجديد للطابق الذي كان رقمه $1$؟",
+            "En": "In a building, the ground floor was labelled zero, and floor labels increase by one per floor upward. The floor formerly labelled $3$ becomes the new zero, with the same direction and increment of numbering. What is the new label of the floor formerly labelled $1$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الإشارة السالبة رغم أن الطابق أسفل الصفر الجديد.",
+                "En": "Drops the negative sign although the floor is below the new zero."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف المرجع الجديد بدلاً من طرحه.",
+                "En": "Adds the new reference rather than subtracting it."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الرقم الجديد للطابق الأرضي القديم لا الطابق المطلوب.",
+                "En": "This is the new label of the old ground floor, not the requested floor."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الصفر الجديد أولًا.",
+              "En": "Locate the new zero first."
+            },
+            {
+              "Ar": "كم طابقًا يقع الطابق المطلوب أسفل هذا الصفر؟",
+              "En": "How many floors below it is the requested floor?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الإشارة بالنسبة إلى مرجع متغير",
+              "En": "Signed positions relative to a changing reference."
+            },
+            "FormulaLatex": "x_{\\mathrm{new}}=x_{\\mathrm{old}}-3",
+            "Steps": [
+              {
+                "Ar": "الطابق المطلوب يقع طابقين أسفل المرجع الجديد، لذا رقمه $1-3=-2$. إذا أضفنا $3$ إلى الرقم الجديد نحصل على رقمه القديم $1$.",
+                "En": "The requested floor is two floors below the new reference, so its label is $1-3=-2$. Adding $3$ back gives its old label, $1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1-3=-2$",
+              "En": "$1-3=-2$"
+            },
+            "Result": {
+              "Ar": "$-2$",
+              "En": "$-2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الرقم الجديد زائد 3 يعيد الرقم القديم 1.",
+              "En": "Adding 3 to the new label recovers the old label 1."
+            },
+            "CommonError": {
+              "Ar": "يهمل الإشارة السالبة رغم أن الطابق أسفل الصفر الجديد.",
+              "En": "Drops the negative sign although the floor is below the new zero."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-2",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ترتيب بعد الانعكاس",
+            "En": "Order after reflection"
+          },
+          "Question": {
+            "Ar": "تقع النقاط $A$ و$B$ و$C$ على مستقيم الأعداد عند الإحداثيات $a<b<c$. عُكست النقاط الثلاث حول الصفر. أي ترتيب لإحداثيات الصور من الأصغر إلى الأكبر صحيح؟",
+            "En": "Points $A$, $B$ and $C$ on a number line have coordinates $a<b<c$. All three points are reflected across zero. Which order of their reflected coordinates, from least to greatest, is correct?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-a<-b<-c",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي ترتيب النقاط الأصلي بعد الانعكاس.",
+                "En": "Preserves the original point order after reflection."
+              }
+            },
+            {
+              "LatexCode": "-b<-c<-a",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضع صورة B قبل صورة C رغم أن صورة C أصغر.",
+                "En": "Puts image B before image C although image C is smaller."
+              }
+            },
+            {
+              "LatexCode": "-c<-b<-a",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-c<-a<-b",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبدل موضعي صورتي A وB في الترتيب الصحيح.",
+                "En": "Swaps the images of A and B in the correct ordering."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "النقطة الأبعد يمينًا تصبح الأبعد يسارًا بعد الانعكاس.",
+              "En": "The rightmost point becomes the leftmost after reflection."
+            },
+            {
+              "Ar": "طبّق ذلك على النقاط الثلاث.",
+              "En": "Apply this to all three points."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أخذ المقابل يعكس الترتيب",
+              "En": "Taking opposites reverses order."
+            },
+            "FormulaLatex": "a<b<c\\implies -c<-b<-a",
+            "Steps": [
+              {
+                "Ar": "الانعكاس حول الصفر يحوّل كل إحداثي $x$ إلى $-x$ ويعكس ترتيب النقاط. لذلك تصبح صورة $C$ أولًا ثم صورة $B$ ثم صورة $A$، أي $-c<-b<-a$. مثلًا، من $-2<1<4$ نحصل على $-4<-1<2$.",
+                "En": "Reflection across zero maps each coordinate $x$ to $-x$ and reverses point order. The images of $C$, $B$, $A$ are therefore ordered $-c<-b<-a$. For example, $-2<1<4$ gives $-4<-1<2$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "مثال للتحقق: $-2<1<4\\Rightarrow-4<-1<2$.",
+              "En": "Check example: $-2<1<4\\Rightarrow-4<-1<2$."
+            },
+            "Result": {
+              "Ar": "$-c<-b<-a$",
+              "En": "$-c<-b<-a$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مثال: انعكاس الإحداثيات -2 و1 و4 يعطي 2 و-1 و-4؛ وترتيبها الصحيح معكوس.",
+              "En": "For -2, 1 and 4 the reflected positions are 2, -1 and -4; the sorted order is reversed."
+            },
+            "CommonError": {
+              "Ar": "يبقي ترتيب النقاط الأصلي بعد الانعكاس.",
+              "En": "Preserves the original point order after reflection."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "v101-hour-chime",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "proposedOmissionMask": 5,
+      "rationale": {
+        "Unit": "Time-of-day notation already includes hour/minute positions, not a duration.",
+        "FormulaLatex": "Recognition rule, not a calculation; no separate formula needed."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-hidden-minute",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Answer is the numeral on the clock face, not elapsed minutes."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-timetable",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "proposedOmissionMask": 5,
+      "rationale": {
+        "Unit": "Time-of-day notation, not elapsed minutes.",
+        "FormulaLatex": "Matching a spoken time to a digital display; no separate algebraic formula needed."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "proposedOmissionMask": 7,
+      "rationale": {
+        "Unit": "Choice identifies placement rather than measured length.",
+        "FormulaLatex": "Procedural measurement concept without numeric data; formula and substitution not needed.",
+        "Substitution": "Procedural measurement concept without numeric data; formula and substitution not needed."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-benchmark",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract fraction sum; dimensionless."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Unit"
+      ],
+      "proposedOmissionMask": 5,
+      "rationale": {
+        "Unit": "Answer is logical choice, not a distance in km.",
+        "FormulaLatex": "Counterexamples rather than a single formula; existing substitution examples adequate."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract multiplication; no unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v103-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Digit, not a measured quantity."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Floor label is a signed identifier, not the number of floors travelled."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Ordering abstract coordinates."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-02",
+    "nextBatch": "P4-03",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2"
+    ],
+    "remainingUnvisitedBatches": 15,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}
