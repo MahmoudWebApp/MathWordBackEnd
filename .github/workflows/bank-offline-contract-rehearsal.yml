@@ -32,5 +32,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m py_compile audit/docs/bank-drafts/qa-rehearse-254-dotnet-v5-offline.py
-          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-v5-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-bank-contract"
+          python3 audit/docs/bank-drafts/qa-rehearse-254-dotnet-v5-offline.py "$GITHUB_WORKSPACE/audit" "$GITHUB_WORKSPACE/base" "$RUNNER_TEMP/mathsuper-bank-contract" --prepare-only
+          python3 "$GITHUB_WORKSPACE/audit/docs/bank-drafts/qa-assemble-goal1-closeout.py" "$GITHUB_WORKSPACE/audit" "$RUNNER_TEMP/closeout"
+          cd "$RUNNER_TEMP/mathsuper-bank-contract"
+          dotnet restore Offline.csproj --configfile NuGet.Config
+          dotnet run --no-restore --project Offline.csproj -- "$RUNNER_TEMP/closeout/fixtures.json"
         # No secrets, production endpoints, application startup, deployment or DB access.
