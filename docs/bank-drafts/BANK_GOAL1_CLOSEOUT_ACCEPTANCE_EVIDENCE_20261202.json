@@ -121,5 +121,77 @@
   "productionReads": 0,
   "productionWrites": 0,
   "productionImports": 0,
-  "published": 0
+  "published": 0,
+  "p1_01LocalDocumentReview": {
+    "date": "2026-12-02",
+    "reviewType": "Assistant visual QA of owner-uploaded private local exports; not authorized human approval",
+    "auditCommit": "93daa6276ea2f154cbf3a856453116ade6fbc4c6",
+    "checkpointBlob": "4e71345bc008955c4ca8534389d4cf3f2e1e3c8e",
+    "exporterBlob": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
+    "archiveSha256": "4d2f5e773c2906014739b6849d75ba530125489a6c35940f49630670ac8597e3",
+    "generationReportSha256": "2a8898d5b5c32eb746dacc1283d1c569dc90bbdf7d50cbd8312233d88bae6b4b",
+    "generation": {
+      "expected": 40,
+      "failed": 0,
+      "uniqueKeyLanguageFormatCombinations": 40,
+      "reportedSizesMatch": true,
+      "counts": {
+        "arPdf": 10,
+        "enPdf": 10,
+        "arDocx": 10,
+        "enDocx": 10
+      },
+      "windowsCleanupError": "WinError 5 after successful generation; report exists and all files present"
+    },
+    "visual": {
+      "pdfPagesInspected": 20,
+      "docxPagesInspected": 20,
+      "docxRenderer": "LibreOffice headless; native Microsoft Word rendering not verified",
+      "pagesPerDocument": 1,
+      "layoutFindings": [
+        {
+          "id": "INLINE_MATH_SPLIT",
+          "keys": [
+            "v94-perimeter-square",
+            "v96-mean-transfer",
+            "v99-paired-altitudes"
+          ],
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "formats": [
+            "pdf",
+            "docx"
+          ],
+          "affectedDocuments": 12,
+          "observation": "Complex inline math rendered as separate centered blocks splitting sentences and leaving standalone punctuation; units 6 cm and 30 cm interrupt the perimeter question.",
+          "source": "ProblemDocumentExporter.cs Rich: Flush() then Equation(tex) for non-PlainMath tokens (lines 229-265 of pinned blob)."
+        },
+        {
+          "id": "AR_DOCX_ALIGNMENT",
+          "languages": [
+            "ar"
+          ],
+          "formats": [
+            "docx"
+          ],
+          "affectedDocuments": 10,
+          "observation": "Arabic headings and some prose left-aligned in LibreOffice despite explicit w:bidi and w:jc=right in XML; native Word parity pending."
+        }
+      ],
+      "overlapDocuments": 3,
+      "uniqueDocumentsWithFindings": 19,
+      "otherDocumentsWithoutTheseFindings": 21,
+      "documentVisualInspectionPerformed": true,
+      "documentVisualAcceptance": false
+    },
+    "humanApproval": false,
+    "studentWebFlutterVisualAcceptance": false,
+    "productionReads": 0,
+    "productionWrites": 0,
+    "productionImports": 0,
+    "published": 0,
+    "next": "Address shared exporter inline-math layout and verify Arabic DOCX alignment in native Word or compatible renderers using targeted regression; preserve fixture source and prior successful API/contract evidence. Do not regenerate unaffected content or claim human approval. Complete student surface acceptance and authorized per-key human decisions before seeking owner import authorization."
+  }
 }
