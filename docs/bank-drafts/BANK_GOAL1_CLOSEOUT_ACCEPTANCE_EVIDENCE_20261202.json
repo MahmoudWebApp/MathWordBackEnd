@@ -193,5 +193,49 @@
     "productionImports": 0,
     "published": 0,
     "next": "Address shared exporter inline-math layout and verify Arabic DOCX alignment in native Word or compatible renderers using targeted regression; preserve fixture source and prior successful API/contract evidence. Do not regenerate unaffected content or claim human approval. Complete student surface acceptance and authorized per-key human decisions before seeking owner import authorization."
+  },
+  "p1_01ExporterCandidate": {
+    "date": "2026-12-02",
+    "status": "OFFLINE_SOURCE_PATCH_READY_RUNTIME_AND_VISUAL_REGRESSION_PENDING",
+    "sourceBaselineBlob": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
+    "candidateBlob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+    "patch": {
+      "path": "docs/bank-drafts/p1-01-exporter-inline-layout.patch",
+      "blob": "13bf3ead2366fd244b8b201846b4d2abad1f3e80",
+      "commit": "91ef5056079b80809226ff6280cf9c246c31db00",
+      "verifiedReplayHunks": 5
+    },
+    "harness": {
+      "path": "docs/bank-drafts/qa-export-p1-01-local-review.py",
+      "blob": "adfc40917b41395b8e198988cb4cd35a12709845",
+      "commit": "ee0a3d53f2e69ab8dce0ff78179b3a393050dfdc",
+      "flag": "--candidate",
+      "checks": [
+        "pinned patched source and unchanged other dependencies",
+        "mixed Word prose/image runs for three affected fixtures",
+        "logical start alignment for RTL Word paragraphs",
+        "existing PDF and DOCX checks"
+      ],
+      "windowsCleanupMitigation": "disable persistent build servers and shared compilation; no suppression of cleanup errors"
+    },
+    "diagnosticOnly": {
+      "source": "original private v94-perimeter-square-ar.docx",
+      "renderer": "LibreOffice",
+      "changed": "w:jc from right to start in bidi paragraphs only",
+      "observed": "heading/prose right edge moved from x≈223/149 to x≈550 on A4 PDF; expected physical right alignment. Native Microsoft Word not yet tested. This was an isolated XML diagnostic, not a replacement export or acceptance."
+    },
+    "delta": {
+      "newKeysApproved": 0,
+      "newKeysImported": 0,
+      "newKeysPublished": 0,
+      "sourceCandidateFixes": 2,
+      "priorContentRepeated": 0
+    },
+    "limitations": [
+      "No .NET SDK available in this assistant runtime; candidate not compiled or executed here.",
+      "P1-01 full document regression required because shared exporter changes affect the batch; previous API and content evidence remains valid.",
+      "No production Backend, Web, Flutter or database changed."
+    ],
+    "next": "On isolated existing bank-base worktree only, apply patch with git apply --check then git apply; run existing local review script with --candidate and a fresh output directory. Review regenerated 40 documents, including native Word if available. Keep all human approvals and Web/Flutter visual acceptance pending."
   }
 }
