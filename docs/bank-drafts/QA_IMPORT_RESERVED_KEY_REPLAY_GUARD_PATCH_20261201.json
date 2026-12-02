@@ -1,0 +1,166 @@
+{
+  "status": "SOURCE_LOCKED_IMPORT_GUARD_PATCH_PROPOSAL_NOT_APPLIED",
+  "sourceHead": "fe7606b279d2840988a82ab64b493e8acb17d82b",
+  "scope": "Generic addition import only; reject reserved namespace, verify resolved replay equality, preserve non-overwrite and atomic batch failure. No optional-field authorization or migration.",
+  "summary": {
+    "sourceReplacements": 5,
+    "sourceFiles": 2,
+    "sourceMatchChecks": 5,
+    "syntheticJsReplayCasesPassed": 12,
+    "syntheticJsPrefixCasesPassed": 6,
+    "bankKeysChecked": 254,
+    "bankKeysReserved": 0,
+    "plannedNewHttpRejectionCases": 17,
+    "actualCSharpRuns": 0,
+    "actualHttpRuns": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "sources": [
+    {
+      "path": "Controllers/EditorialProblemsController.cs",
+      "blob": "8f208e3b7a1e062f8b3910f17d8038172f0fc257",
+      "replacements": [
+        {
+          "before": "                !System.Text.RegularExpressions.Regex.IsMatch(x.ContentKey,\"^[a-z0-9][a-z0-9-]{0,99}$\")||\n                !WizardProblemContract.Text(x.PrimarySkillKey,160)||x.Content is null||x.ProposedTrackCodes is null||",
+          "after": "                !System.Text.RegularExpressions.Regex.IsMatch(x.ContentKey,\"^[a-z0-9][a-z0-9-]{0,99}$\")||\n                IsReservedAdditionImportKey(x.ContentKey)||\n                !WizardProblemContract.Text(x.PrimarySkillKey,160)||x.Content is null||x.ProposedTrackCodes is null||"
+        },
+        {
+          "before": "            if(existing is not null)\n            {\n                // Do not overwrite an existing draft, including published/withdrawn.\n                results.Add(new{row.ContentKey,Status=\"AlreadyExists\",DraftId=(long?)existing.Id,Errors=Array.Empty<string>()});\n                continue;\n            }\n            var errors=new List<string>();",
+          "after": "            // Resolve the stable taxonomy before classifying a replay. A reused key\n            // is not evidence that the submitted content matches the persisted draft.\n            var errors=new List<string>();"
+        },
+        {
+          "before": "                p=p with{PrimarySkillId=skill.Id,TrackIds=ids};\n                var draft=new CurriculumDraftItem{OwnerUserId=ActorId,ContentKey=row.ContentKey,PrimarySkillKey=row.PrimarySkillKey,EditorialStatus=\"Draft\"};",
+          "after": "                p=p with{PrimarySkillId=skill.Id,TrackIds=ids};\n                if(existing is not null)\n                {\n                    if(errors.Count==0 && SameAdditionImport(existing,row.PrimarySkillKey,p))\n                    {\n                        results.Add(new{row.ContentKey,Status=\"AlreadyExists\",DraftId=(long?)existing.Id,Errors=Array.Empty<string>()});\n                        continue;\n                    }\n                    errors.Add(\"EditorialImportKeyContentConflict\");\n                    failed=true;\n                    results.Add(new{row.ContentKey,Status=\"Invalid\",DraftId=(long?)null,Errors=errors.ToArray()});\n                    continue;\n                }\n                var draft=new CurriculumDraftItem{OwnerUserId=ActorId,ContentKey=row.ContentKey,PrimarySkillKey=row.PrimarySkillKey,EditorialStatus=\"Draft\"};"
+        },
+        {
+          "before": "    // Preview first, then confirm. Only Admin can import a prepared content batch;",
+          "after": "    // This guard applies only to the generic addition import route. Dedicated\n    // interactive and amendment routes retain their own server-generated keys.\n    private static bool IsReservedAdditionImportKey(string key)=>\n        key.StartsWith(\"wizard-\",StringComparison.Ordinal)||\n        key.StartsWith(\"amend-\",StringComparison.Ordinal)||\n        key.StartsWith(\"g1-amend-\",StringComparison.Ordinal);\n\n    private static bool SameAdditionImport(CurriculumDraftItem existing,string skillKey,WizardProblem incoming)\n    {\n        if(existing.SourceProblemId.HasValue||existing.SourceFingerprint is not null||\n            existing.TopicProposalId.HasValue||string.IsNullOrWhiteSpace(existing.WizardJson)||\n            !string.Equals(existing.PrimarySkillKey,skillKey,StringComparison.Ordinal))return false;\n        try\n        {\n            var stored=WizardProblemContract.Read(existing.WizardJson);\n            if(stored is null||stored.TrackIds is null||incoming.TrackIds is null)return false;\n            // Taxonomy resolution may return the same track set in a different order.\n            // Do not normalize options, stems, solutions, hints, or any other content.\n            if(stored.TrackIds.Distinct().Count()!=stored.TrackIds.Length||\n                incoming.TrackIds.Distinct().Count()!=incoming.TrackIds.Length)return false;\n            var a=stored with{TrackIds=stored.TrackIds.Order().ToArray()};\n            var b=incoming with{TrackIds=incoming.TrackIds.Order().ToArray()};\n            return WizardProblemContract.Serialize(a)==WizardProblemContract.Serialize(b);\n        }\n        catch(JsonException){return false;}\n    }\n\n    // Preview first, then confirm. Only Admin can import a prepared content batch;"
+        }
+      ],
+      "afterLength": 53295
+    },
+    {
+      "path": "tests/integration_editorial_wizard.py",
+      "blob": "63bf2b361f2c538eb82e6e5f8ab6e9117d1bfa01",
+      "replacements": [
+        {
+          "before": "    assert expect(\"POST\",root,200,{\"Items\":[row],\"Confirm\":True},admin)[\"Created\"]==0\n    did=saved[\"DraftIds\"][0]\n    d=expect(\"GET\",f\"/api/editorial/problems/{did}\",200,token=admin)",
+          "after": "    replay=expect(\"POST\",root,200,{\"Items\":[row],\"Confirm\":True},admin)\n    assert replay[\"Created\"]==0 and replay[\"Items\"][0][\"Status\"]==\"AlreadyExists\"\n    did=saved[\"DraftIds\"][0]\n    # The test suite is disposable CI only; never invoke these cases on production.\n    original_json=sql(f'SELECT \"WizardJson\" FROM \"CurriculumDraftItems\" WHERE \"Id\"={did}')\n    draft_count=sql('SELECT COUNT(*) FROM \"CurriculumDraftItems\"')\n    for prefix in (\"wizard-\",\"amend-\",\"g1-amend-\"):\n        for confirm in (False,True):\n            bad=copy.deepcopy(row)\n            bad[\"ContentKey\"]=prefix+\"ci-import-reserved\"\n            bad[\"Content\"][\"Solution\"][\"Unit\"]={\"Ar\":\"\",\"En\":\"\"}\n            expect(\"POST\",root,400,{\"Items\":[bad],\"Confirm\":confirm},admin)\n    for mutation in (\"question\",\"solution\",\"options\",\"skill\",\"track\"):\n        bad=copy.deepcopy(row)\n        if mutation==\"question\":\n            bad[\"Content\"][\"Question\"][\"En\"]=\"Different content under the same key\"\n        elif mutation==\"solution\":\n            bad[\"Content\"][\"Solution\"][\"Verification\"][\"En\"]=\"Changed verification\"\n        elif mutation==\"options\":\n            bad[\"Content\"][\"Options\"].reverse()\n        elif mutation==\"skill\":\n            bad[\"PrimarySkillKey\"]=\"ci-nonexistent-skill\"\n        elif mutation==\"track\":\n            bad[\"ProposedTrackCodes\"]=[\"ci-nonexistent-track\"]\n        for confirm in (False,True):\n            expect(\"POST\",root,400,{\"Items\":[bad],\"Confirm\":confirm},admin)\n    # A conflict in a mixed batch must not create even its otherwise valid new row.\n    changed=copy.deepcopy(row)\n    changed[\"Content\"][\"Solution\"][\"Verification\"][\"En\"]=\"Conflicting content\"\n    fresh=copy.deepcopy(row)\n    fresh[\"ContentKey\"]=\"ci-import-atomic-fresh\"\n    fresh[\"Content\"][\"Question\"]={\"Ar\":\"ما ناتج 15 + 7 في اختبار الدفعة الذرية؟\",\"En\":\"What is 15 + 7 in the atomic import fixture?\"}\n    expect(\"POST\",root,400,{\"Items\":[fresh,changed],\"Confirm\":True},admin)\n    assert sql('SELECT COUNT(*) FROM \"CurriculumDraftItems\"')==draft_count\n    assert sql(f'SELECT \"WizardJson\" FROM \"CurriculumDraftItems\" WHERE \"Id\"={did}')==original_json\n    assert sql('SELECT COUNT(*) FROM \"Problems\"')==before\n    d=expect(\"GET\",f\"/api/editorial/problems/{did}\",200,token=admin)"
+        }
+      ],
+      "afterLength": 39403
+    }
+  ],
+  "model": {
+    "path": "Models/CurriculumDraftItem.cs",
+    "blob": "950ee3855da46e7f5c96b90330b5eb9dfefbe402"
+  },
+  "overlay": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V3_OFFLINE_20261201.json",
+    "blob": "7bdc3e66347bdb3ed6d5766a924d8944486c7294"
+  },
+  "mirror": {
+    "method": "JS illustrative comparison and prefix predicates; not C# serialization or HTTP runtime",
+    "results": [
+      {
+        "name": "exact",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "track order",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "track mismatch",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "duplicate tracks",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "stem",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "options order",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "solution",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "skill",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "amendment",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "source fingerprint",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "topic proposal",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "null legacy",
+        "expected": false,
+        "actual": false
+      }
+    ],
+    "prefixCases": [
+      {
+        "key": "wizard-x",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "key": "amend-x",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "key": "g1-amend-5",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "key": "growth-v126-test",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "key": "v100-transfer-width",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "key": "ci-wizard-import-one",
+        "expected": false,
+        "actual": false
+      }
+    ]
+  },
+  "holds": [
+    "Existing historical prefix-derived records cannot be distinguished reliably by key alone; this closes new generic-import misuse only. Historical provenance audit and reviewed omission registry require separate approved work.",
+    "Exact replay compares current persisted WizardJson after taxonomy resolution, not original immutable submission; legitimately edited existing drafts will return conflict rather than silently overwrite or claim success. No auto-reconciliation.",
+    "If current skill cannot resolve, existing-key replay fails via SkillNotFound, by design. Taxonomy/transaction behavior requires disposable DB integration tests.",
+    "Only normalize track ordering, preserve all other fields (including null vs empty secondary skill arrays). No new DB columns. No application code applied, compiled, or executed."
+  ]
+}

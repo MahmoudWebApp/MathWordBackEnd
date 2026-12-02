@@ -1,0 +1,341 @@
+{
+  "status": "ALL_28_BATCHES_MATERIALIZED_OFFLINE_HUMAN_ACCEPTANCE_PENDING",
+  "testedCommit": "8ca115699a984814b4d4570e972dd22c6dbbcc16",
+  "finalCheckpoint": {
+    "sha": "7510f999f010a7505cd24bce6c94af21c1f8f4c6",
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P6_02_CHECKPOINT_20261202.json",
+    "blob": "02d07a8f96dce5d7072c7a7926f84e91720f77bd"
+  },
+  "firstIndependentReview": {
+    "sha": "268b813b2276db8370b66054cd0fd5f4ecc7e262",
+    "path": "docs/bank-drafts/BANK_GOAL1_P1_01_HUMAN_REVIEW_20261202.md",
+    "blob": "c76d3da03dab58fd615a79b6583b1374d66dfcf7"
+  },
+  "assembly": {
+    "path": "docs/bank-drafts/qa-assemble-goal1-closeout.py",
+    "blob": "77ff9aa9c0fc5476f3a00ee38242456640a71c00",
+    "requests": 28,
+    "distinctKeys": 254,
+    "options": 1016,
+    "questionScenes": 61,
+    "solutionReferencesOnly": 38,
+    "finalVisualsBlob": "da7adb03afed63786099f272a1e67dc454ac1cb4",
+    "crossBatchFieldReplacements": 2
+  },
+  "ci": [
+    {
+      "name": "Bank offline Flutter rehearsal",
+      "run": 46858504975,
+      "job": 143381234820,
+      "conclusion": "success",
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858504975"
+    },
+    {
+      "name": "Bank offline export rehearsal",
+      "run": 46858505239,
+      "job": 143381235498,
+      "conclusion": "success",
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858505239"
+    },
+    {
+      "name": "Bank offline HTTP integration rehearsal",
+      "run": 46858505256,
+      "job": 143381236592,
+      "conclusion": "success",
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858505256"
+    },
+    {
+      "name": "Bank offline contract rehearsal",
+      "run": 46858505004,
+      "job": 143381235070,
+      "conclusion": "success",
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858505004"
+    },
+    {
+      "name": "Bank offline visual rehearsal",
+      "run": 46858505339,
+      "job": 143381237071,
+      "conclusion": "success",
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858505339"
+    }
+  ],
+  "contract": {
+    "strictPassed": 98,
+    "omissionsHeld": 156,
+    "realOmissionRegistryEntries": 0
+  },
+  "isolatedHttp": {
+    "previewed": 254,
+    "strictDraftsCreated": 98,
+    "replayedWithoutChanges": 98,
+    "mixedRequestsRejectedAtomically": 4,
+    "withdrawalLifecycleTest": true,
+    "productionTaxonomyVerified": false
+  },
+  "webCandidate": {
+    "locales": [
+      "ar",
+      "en"
+    ],
+    "widths": [
+      360,
+      1024
+    ],
+    "cases": 244,
+    "browserFindings": 0
+  },
+  "flutterCandidate": {
+    "locales": [
+      "ar",
+      "en"
+    ],
+    "widths": [
+      360,
+      1024
+    ],
+    "cases": 244,
+    "rasterCaptures": 122,
+    "layoutFindings": 0
+  },
+  "exports": {
+    "pdf": 508,
+    "docx": 508,
+    "failed": 0,
+    "documentVisualInspectionComplete": false
+  },
+  "access": {
+    "earlyAnswerRegressionPassed": true,
+    "heldScenesAttached": 0,
+    "questionDiagramRouteHasSolvedGuard": false,
+    "realSolutionAttachmentAuthorized": false,
+    "solutionDiagramIsolatedRegression": {
+      "status": "PASS_SYNTHETIC_ISOLATED_BACKEND_NOT_PRODUCTION_APPROVAL",
+      "testedCommit": "75265e186656abdc14b7f28d4e09af6b74586d5b",
+      "runId": 46908396249,
+      "jobId": 143556790714,
+      "url": "https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46908396249",
+      "candidate": {
+        "path": "docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_ACCESS_CANDIDATE_20261202.json",
+        "blob": "3a5bac147a8eb502cfe74d8ad773930889e942ca"
+      },
+      "workflow": {
+        "path": ".github/workflows/bank-offline-solution-diagram-rehearsal.yml",
+        "blob": "d502fc0dd9fab3d6268b7ec35794d91712dbb028"
+      },
+      "verifiedFrom": "completed successful job and log PASS markers",
+      "build": true,
+      "ephemeralMigrationCreatesOnlySeparateTable": true,
+      "syntheticHttpPassed": true,
+      "covered": [
+        "anonymous/nonstudent rejected",
+        "student cannot author",
+        "invalid scene rejected",
+        "admin idempotent solution upsert",
+        "question slot and HasDiagram independent",
+        "absent and unsolved response equal",
+        "wrong attempt denied",
+        "zero attempts denied",
+        "other account denied",
+        "other track denied",
+        "outside track denied",
+        "correct scoped solve returns geometry and localized descriptions",
+        "no-store",
+        "reset revokes access",
+        "solution delete leaves question diagram unchanged",
+        "deactivation rejected"
+      ],
+      "notEstablished": [
+        "full concurrency/revocation coverage including entitlement change during request",
+        "production migration or deployment",
+        "real scene attachment",
+        "Web/Flutter full student surfaces",
+        "solution diagram document placement",
+        "per-key review and authorized approval"
+      ],
+      "actualBankScenesAttached": 0,
+      "productionReads": 0,
+      "productionWrites": 0
+    }
+  },
+  "remaining": [
+    "Authorized human bilingual mathematical, pedagogical and curriculum decisions; use existing grouped review packets, no per-ten repetition.",
+    "Full student surface acceptance and human visual inspection of exported documents as applicable; Web/Flutter tests used isolated candidate components.",
+    "Per-key omission approvals pending. Solution diagram backend candidate passed synthetic isolated HTTP regression; production contract not approved or deployed, client integration/export and targeted remaining security checks pending; keep all 38 detached.",
+    "Owner authorization, hosting stability and production preflight before any live import."
+  ],
+  "processed": 254,
+  "remainingUnvisited": 0,
+  "approved": 0,
+  "productionReads": 0,
+  "productionWrites": 0,
+  "productionImports": 0,
+  "published": 0,
+  "p1_01LocalDocumentReview": {
+    "date": "2026-12-02",
+    "reviewType": "Assistant visual QA of owner-uploaded private local exports; not authorized human approval",
+    "auditCommit": "93daa6276ea2f154cbf3a856453116ade6fbc4c6",
+    "checkpointBlob": "4e71345bc008955c4ca8534389d4cf3f2e1e3c8e",
+    "exporterBlob": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
+    "archiveSha256": "4d2f5e773c2906014739b6849d75ba530125489a6c35940f49630670ac8597e3",
+    "generationReportSha256": "2a8898d5b5c32eb746dacc1283d1c569dc90bbdf7d50cbd8312233d88bae6b4b",
+    "generation": {
+      "expected": 40,
+      "failed": 0,
+      "uniqueKeyLanguageFormatCombinations": 40,
+      "reportedSizesMatch": true,
+      "counts": {
+        "arPdf": 10,
+        "enPdf": 10,
+        "arDocx": 10,
+        "enDocx": 10
+      },
+      "windowsCleanupError": "WinError 5 after successful generation; report exists and all files present"
+    },
+    "visual": {
+      "pdfPagesInspected": 20,
+      "docxPagesInspected": 20,
+      "docxRenderer": "LibreOffice headless; native Microsoft Word rendering not verified",
+      "pagesPerDocument": 1,
+      "layoutFindings": [
+        {
+          "id": "INLINE_MATH_SPLIT",
+          "keys": [
+            "v94-perimeter-square",
+            "v96-mean-transfer",
+            "v99-paired-altitudes"
+          ],
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "formats": [
+            "pdf",
+            "docx"
+          ],
+          "affectedDocuments": 12,
+          "observation": "Complex inline math rendered as separate centered blocks splitting sentences and leaving standalone punctuation; units 6 cm and 30 cm interrupt the perimeter question.",
+          "source": "ProblemDocumentExporter.cs Rich: Flush() then Equation(tex) for non-PlainMath tokens (lines 229-265 of pinned blob)."
+        },
+        {
+          "id": "AR_DOCX_ALIGNMENT",
+          "languages": [
+            "ar"
+          ],
+          "formats": [
+            "docx"
+          ],
+          "affectedDocuments": 10,
+          "observation": "Arabic headings and some prose left-aligned in LibreOffice despite explicit w:bidi and w:jc=right in XML; native Word parity pending."
+        }
+      ],
+      "overlapDocuments": 3,
+      "uniqueDocumentsWithFindings": 19,
+      "otherDocumentsWithoutTheseFindings": 21,
+      "documentVisualInspectionPerformed": true,
+      "documentVisualAcceptance": false
+    },
+    "humanApproval": false,
+    "studentWebFlutterVisualAcceptance": false,
+    "productionReads": 0,
+    "productionWrites": 0,
+    "productionImports": 0,
+    "published": 0,
+    "next": "Address shared exporter inline-math layout and verify Arabic DOCX alignment in native Word or compatible renderers using targeted regression; preserve fixture source and prior successful API/contract evidence. Do not regenerate unaffected content or claim human approval. Complete student surface acceptance and authorized per-key human decisions before seeking owner import authorization."
+  },
+  "p1_01ExporterCandidate": {
+    "date": "2026-12-02",
+    "status": "OWNER_LOCAL_CANDIDATE_GENERATION_REPORTED_PASS_ARCHIVE_VERIFIED_HUMAN_ACCEPTANCE_PENDING",
+    "sourceBaselineBlob": "5aa87ae51e739bc27d424f34156dd9d1dfc9f42b",
+    "candidateBlob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+    "patch": {
+      "path": "docs/bank-drafts/p1-01-exporter-inline-layout.patch",
+      "blob": "13bf3ead2366fd244b8b201846b4d2abad1f3e80",
+      "commit": "91ef5056079b80809226ff6280cf9c246c31db00",
+      "verifiedReplayHunks": 5
+    },
+    "harness": {
+      "path": "docs/bank-drafts/qa-export-p1-01-local-review.py",
+      "blob": "adfc40917b41395b8e198988cb4cd35a12709845",
+      "commit": "ee0a3d53f2e69ab8dce0ff78179b3a393050dfdc",
+      "flag": "--candidate",
+      "checks": [
+        "pinned patched source and unchanged other dependencies",
+        "mixed Word prose/image runs for three affected fixtures",
+        "logical start alignment for RTL Word paragraphs",
+        "existing PDF and DOCX checks"
+      ],
+      "windowsCleanupMitigation": "disable persistent build servers and shared compilation; no suppression of cleanup errors"
+    },
+    "diagnosticOnly": {
+      "source": "original private v94-perimeter-square-ar.docx",
+      "renderer": "LibreOffice",
+      "changed": "w:jc from right to start in bidi paragraphs only",
+      "observed": "heading/prose right edge moved from x≈223/149 to x≈550 on A4 PDF; expected physical right alignment. Native Microsoft Word not yet tested. This was an isolated XML diagnostic, not a replacement export or acceptance."
+    },
+    "delta": {
+      "newKeysApproved": 0,
+      "newKeysImported": 0,
+      "newKeysPublished": 0,
+      "sourceCandidateFixes": 2,
+      "priorContentRepeated": 0
+    },
+    "limitations": [
+      "No fresh .NET execution by assistant; local source provenance reported by operator, archive report does not attest source hash.",
+      "Archive CRC, sizes, headers and OOXML structural signatures independently verified; no new visual inspection or native Word test in this round.",
+      "Human visual CSV remains entirely pending; generated output is not acceptance. Full student surface acceptance remains pending.",
+      "No production Backend, Web, Flutter or database changed."
+    ],
+    "next": "Reuse local candidate generation evidence without rerunning unchanged source; collect authorized per-key human decisions and required visual/student-surface acceptance. Do not substitute optional spacing candidate; do not infer native Word rendering. If relevant source or harness changes, targeted regression only.",
+    "delivery": {
+      "status": "EXACT_CANDIDATE_BLOB_TRACKED_AND_VERIFIED",
+      "previousWindowsAttempt": "git apply --check failed at first hunk; candidate harness rejected unchanged exporter before build. Exact reason for patch failure not established.",
+      "path": "docs/bank-drafts/p1-01-ProblemDocumentExporter.candidate.cs.txt",
+      "blob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+      "commit": "3e8431888c620c45f0833639513bee2293cf2fc7",
+      "method": "Read tracked blob using git show in Python binary subprocess; require exact candidate hash and current baseline or candidate hash before writing isolated bank-base exporter. No patch application and no bypass of pinned dependencies.",
+      "runtimeTest": "owner reported successful build and candidate harness generation; private archive independently checked; not rerun by assistant"
+    },
+    "localRuntimeEvidence": {
+      "date": "2026-12-02",
+      "reviewSource": {
+        "path": "docs/bank-drafts/BANK_GOAL1_P1_01_HUMAN_REVIEW_20261202.md",
+        "blob": "bcdf23f10e39e34c84f098f4c517bdcbbd8dbf88"
+      },
+      "archiveSha256": "c4cda7e888b4d820b06207514ea436793e743ef6e9bbba851097603646bc03cc",
+      "generationReportSha256": "0271a7d6b0f1b7da2f3354182204416b63081ba80cffdc3cf592faea4dac3cc0",
+      "verifiedArchive": {
+        "zipCrcPass": true,
+        "entries": 42,
+        "expected": 40,
+        "failed": 0,
+        "uniqueKeyLanguageFormatCombinations": 40,
+        "allFileSizesMatchReport": true,
+        "pdfHeadersValid": 20,
+        "docxDocumentXmlParsed": 20,
+        "arabicDocxWithLogicalStartOnAllBidiParagraphs": 10,
+        "arabicBidiParagraphs": 108,
+        "mixedProseDrawingParagraphsByKey": {
+          "v94-perimeter-square": {
+            "ar": 2,
+            "en": 2
+          },
+          "v96-mean-transfer": {
+            "ar": 1,
+            "en": 1
+          },
+          "v99-paired-altitudes": {
+            "ar": 2,
+            "en": 2
+          }
+        },
+        "humanVisualCsvPending": 40,
+        "visualInspectionCompletedInReport": false
+      },
+      "provenance": "Source blob and local candidate invocation are operator-reported in the existing human review record. Archive has no embedded source blob attestation. Its report and Word structure independently corroborate the candidate output; no independent new .NET run claimed.",
+      "warning": "MSB3277 EF Relational version mismatch reported by operator; no new fix authorized or performed.",
+      "humanApproval": false,
+      "visualAcceptance": false,
+      "studentSurfaceAcceptance": false
+    }
+  }
+}

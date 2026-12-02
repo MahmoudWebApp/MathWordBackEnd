@@ -1,0 +1,767 @@
+{
+  "status": "OFFLINE_PATCH_STAGING_NO_DATABASE_ACCESS",
+  "date": "2026-12-01",
+  "sourceHead": "c25509eee2dbc5d7ba19adb83246350f22554ac4",
+  "baseline": {
+    "path": "docs/bank-drafts/IMPORT_REPAIR_45_BASELINE_20261201.json",
+    "blob": "0b8a20e2712e9784a20b3b606ae9e8d49163a439"
+  },
+  "summary": {
+    "staged": 8,
+    "fullFieldPatchRows": 6,
+    "conditionalOperationRows": 2,
+    "fullFields": 14,
+    "conditionalOperations": 6,
+    "cumulativeStagedIncludingConditional": 20,
+    "freshDatabaseReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "problemId": 1954,
+      "sourcePath": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "expectedContentDigest": "3a058e6b4cdcf0d2df8db1a9ecdf482a",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 7805,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7806,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 7807,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7808,
+          "order": 4,
+          "value": "8"
+        }
+      ],
+      "before": {
+        "DetailedSolutionAr": "نكتب درجة الحرارة بدلالة الزمن ونحل المتباينة الصارمة للأزمنة الصحيحة الموجبة.\n\n$23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}$\n\n1. قراءة الحرارة في نهاية الدقيقة $n$ هي $23-2n$.\n\n2. نحتاج أن يبقى الانخفاض أقل من ٨ درجات، أي n أصغر من ٤.\n\n$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$\n\n$3$ دقائق منذ البداية\n\nالقراءة في الدقيقة الثالثة ١٧°م، وفي الرابعة ١٥°م، وتستمر في الانخفاض.\n\nأدخل القراءة التي تساوي الحد.",
+        "DetailedSolutionEn": "Express temperature as a function of time and solve the strict inequality for positive integer minutes.\n\n$23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}$\n\n1. The temperature at the end of minute $n$ is $23-2n$.\n\n2. The decrease must stay below 8 degrees, so n must be less than 4.\n\n$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$\n\n$3$ minutes from the start\n\nThe third reading is 17°C and the fourth is 15°C. Readings keep decreasing.\n\nIncludes the reading equal to the threshold.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 3,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "أدخل القراءة التي تساوي الحد.",
+                "En": "Includes the reading equal to the threshold."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "اختار أول قراءة أقل من الحد.",
+                "En": "Chooses the first reading below the threshold."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 3,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "أعطى فرق درجات الحرارة كأنه عدد دقائق.",
+                "En": "Reports the temperature difference as elapsed minutes."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب قراءة الدقيقة n باستخدام مقدار الانخفاض التراكمي.",
+              "En": "Write the reading at minute n using the cumulative temperature drop."
+            },
+            {
+              "Ar": "حدّد متى تبلغ القراءة ١٥، ثم استبعد تلك الدقيقة لأن الشرط «أعلى من».",
+              "En": "Find when the reading reaches 15, then exclude that minute because the condition says “above.”"
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "أدخل القراءة التي تساوي الحد.",
+              "En": "Includes the reading equal to the threshold."
+            },
+            "FormulaLatex": "23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}",
+            "Idea": {
+              "Ar": "نكتب درجة الحرارة بدلالة الزمن ونحل المتباينة الصارمة للأزمنة الصحيحة الموجبة.",
+              "En": "Express temperature as a function of time and solve the strict inequality for positive integer minutes."
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Steps": [
+              {
+                "Ar": "قراءة الحرارة في نهاية الدقيقة $n$ هي $23-2n$.",
+                "En": "The temperature at the end of minute $n$ is $23-2n$."
+              },
+              {
+                "Ar": "نحتاج أن يبقى الانخفاض أقل من ٨ درجات، أي n أصغر من ٤.",
+                "En": "The decrease must stay below 8 degrees, so n must be less than 4."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$",
+              "En": "$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$"
+            },
+            "Unit": {
+              "Ar": "دقائق منذ البداية",
+              "En": "minutes from the start"
+            },
+            "Verification": {
+              "Ar": "القراءة في الدقيقة الثالثة ١٧°م، وفي الرابعة ١٥°م، وتستمر في الانخفاض.",
+              "En": "The third reading is 17°C and the fourth is 15°C. Readings keep decreasing."
+            }
+          }
+        }
+      },
+      "after": {
+        "DetailedSolutionAr": "نكتب درجة الحرارة بدلالة الزمن ونحل المتباينة الصارمة للأزمنة الصحيحة الموجبة.\n\n$23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}$\n\n1. قراءة الحرارة في نهاية الدقيقة $n$ هي $23-2n$.\n\n2. نحتاج أن يبقى الانخفاض أقل من ٨ درجات، أي $n$ أصغر من ٤.\n\n$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$\n\n$3$ دقائق منذ البداية\n\nالقراءة في الدقيقة الثالثة ١٧°م، وفي الرابعة ١٥°م، وتستمر في الانخفاض.\n\nخطأ شائع: احتساب الدقيقة الرابعة رغم أن قراءتها تساوي الحد وليست أعلى منه.",
+        "DetailedSolutionEn": "Express temperature as a function of time and solve the strict inequality for positive integer minutes.\n\n$23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}$\n\n1. The temperature at the end of minute $n$ is $23-2n$.\n\n2. The decrease must stay below 8 degrees, so $n$ must be less than 4.\n\n$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$\n\n$3$ minutes from the start\n\nThe third reading is 17°C and the fourth is 15°C. Readings keep decreasing.\n\nCommon mistake: including minute four even though its reading equals the threshold rather than exceeding it.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 3,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "أدخل القراءة التي تساوي الحد.",
+                "En": "Includes the reading equal to the threshold."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "اختار أول قراءة أقل من الحد.",
+                "En": "Chooses the first reading below the threshold."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 3,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "أعطى فرق درجات الحرارة كأنه عدد دقائق.",
+                "En": "Reports the temperature difference as elapsed minutes."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب قراءة الدقيقة $n$ باستخدام مقدار الانخفاض التراكمي.",
+              "En": "Write the reading at minute $n$ using the cumulative temperature drop."
+            },
+            {
+              "Ar": "حدّد متى تبلغ القراءة ١٥، ثم استبعد تلك الدقيقة لأن الشرط «أعلى من».",
+              "En": "Find when the reading reaches 15, then exclude that minute because the condition says “above.”"
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "خطأ شائع: احتساب الدقيقة الرابعة رغم أن قراءتها تساوي الحد وليست أعلى منه.",
+              "En": "Common mistake: including minute four even though its reading equals the threshold rather than exceeding it."
+            },
+            "FormulaLatex": "23-2n>15\\iff n<4,\\quad n\\in\\mathbb{Z}_{>0}",
+            "Idea": {
+              "Ar": "نكتب درجة الحرارة بدلالة الزمن ونحل المتباينة الصارمة للأزمنة الصحيحة الموجبة.",
+              "En": "Express temperature as a function of time and solve the strict inequality for positive integer minutes."
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Steps": [
+              {
+                "Ar": "قراءة الحرارة في نهاية الدقيقة $n$ هي $23-2n$.",
+                "En": "The temperature at the end of minute $n$ is $23-2n$."
+              },
+              {
+                "Ar": "نحتاج أن يبقى الانخفاض أقل من ٨ درجات، أي $n$ أصغر من ٤.",
+                "En": "The decrease must stay below 8 degrees, so $n$ must be less than 4."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$",
+              "En": "$\\max\\{n\\in\\mathbb{Z}_{>0}:n<4\\}=3$"
+            },
+            "Unit": {
+              "Ar": "دقائق منذ البداية",
+              "En": "minutes from the start"
+            },
+            "Verification": {
+              "Ar": "القراءة في الدقيقة الثالثة ١٧°م، وفي الرابعة ١٥°م، وتستمر في الانخفاض.",
+              "En": "The third reading is 17°C and the fourth is 15°C. Readings keep decreasing."
+            }
+          }
+        }
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Keep physical object wording aligned: Arabic صندوق vs English container; consider وعاء only if original context permits."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 2297,
+      "sourcePath": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "expectedContentDigest": "88f046de691a210e7faf84969009a208",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9177,
+          "order": 1,
+          "value": "-3"
+        },
+        {
+          "correct": true,
+          "id": 9178,
+          "order": 2,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 9179,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9180,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "before": {
+        "DetailedSolutionAr": "نقسم على معامل سالب فنعكس الإشارة، ثم نختار أكبر عدد صحيح يحقق الشرط.\n\n$x<-16/5$\n\n1. $x<-3.2$\n\n2. أكبر عدد صحيح أقل من −3.2 هو −4.\n\n$x<-3.2$\n\n$-4$\n\n$-5(-4)=20>16$\n\n−3 يعطي 15 فقط.",
+        "DetailedSolutionEn": "Divide by the negative coefficient, reverse the inequality, then choose the greatest integer satisfying it.\n\n$x<-16/5$\n\n1. $x<-3.2$\n\n2. The greatest integer below −3.2 is −4.\n\n$x<-3.2$\n\n$-4$\n\n$-5(-4)=20>16$\n\n−3 gives only 15.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "−3 يعطي 15 فقط.",
+                "En": "−3 gives only 15."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 2,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "3 يعطي −15.",
+                "En": "3 gives −15."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "4 يعطي −20.",
+                "En": "4 gives −20."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعكس الإشارة عند القسمة على −5.",
+              "En": "Reverse the inequality when dividing by −5."
+            },
+            {
+              "Ar": "ابحث عن العدد الصحيح الأقرب من الأسفل.",
+              "En": "Find the nearest integer below the bound."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "−3 يعطي 15 فقط.",
+              "En": "−3 gives only 15."
+            },
+            "FormulaLatex": "x<-16/5",
+            "Idea": {
+              "Ar": "نقسم على معامل سالب فنعكس الإشارة، ثم نختار أكبر عدد صحيح يحقق الشرط.",
+              "En": "Divide by the negative coefficient, reverse the inequality, then choose the greatest integer satisfying it."
+            },
+            "Result": {
+              "Ar": "$-4$",
+              "En": "$-4$"
+            },
+            "Steps": [
+              {
+                "Ar": "$x<-3.2$",
+                "En": "$x<-3.2$"
+              },
+              {
+                "Ar": "أكبر عدد صحيح أقل من −3.2 هو −4.",
+                "En": "The greatest integer below −3.2 is −4."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x<-3.2$",
+              "En": "$x<-3.2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-5(-4)=20>16$",
+              "En": "$-5(-4)=20>16$"
+            }
+          }
+        }
+      },
+      "after": {
+        "DetailedSolutionAr": "نقسم على معامل سالب فنعكس الإشارة، ثم نختار أكبر عدد صحيح يحقق الشرط.\n\n$x<-\\frac{16}{5}$\n\n1. $x<-3.2$\n\n2. أكبر عدد صحيح أقل من $-3.2$ هو $-4$.\n\n$x<-3.2$\n\n$-4$\n\n$-5(-4)=20>16$\n\nخطأ شائع: اختيار $-3$ لأنه أقرب إلى الصفر، لكنه لا يحقق الشرط؛ حاصل الضرب $15$ فقط.",
+        "DetailedSolutionEn": "Divide by the negative coefficient, reverse the inequality, then choose the greatest integer satisfying it.\n\n$x<-\\frac{16}{5}$\n\n1. $x<-3.2$\n\n2. The greatest integer below $-3.2$ is $-4$.\n\n$x<-3.2$\n\n$-4$\n\n$-5(-4)=20>16$\n\nCommon mistake: choosing $-3$ because it is closer to zero, although its product is only $15$ and fails the condition.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "−3 يعطي 15 فقط.",
+                "En": "−3 gives only 15."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 2,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "3 يعطي −15.",
+                "En": "3 gives −15."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "4 يعطي −20.",
+                "En": "4 gives −20."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعكس الإشارة عند القسمة على $-5$.",
+              "En": "Reverse the inequality when dividing by $-5$."
+            },
+            {
+              "Ar": "ابحث عن العدد الصحيح الأقرب من الأسفل.",
+              "En": "Find the nearest integer below the bound."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "خطأ شائع: اختيار $-3$ لأنه أقرب إلى الصفر، لكنه لا يحقق الشرط؛ حاصل الضرب $15$ فقط.",
+              "En": "Common mistake: choosing $-3$ because it is closer to zero, although its product is only $15$ and fails the condition."
+            },
+            "FormulaLatex": "x<-\\frac{16}{5}",
+            "Idea": {
+              "Ar": "نقسم على معامل سالب فنعكس الإشارة، ثم نختار أكبر عدد صحيح يحقق الشرط.",
+              "En": "Divide by the negative coefficient, reverse the inequality, then choose the greatest integer satisfying it."
+            },
+            "Result": {
+              "Ar": "$-4$",
+              "En": "$-4$"
+            },
+            "Steps": [
+              {
+                "Ar": "$x<-3.2$",
+                "En": "$x<-3.2$"
+              },
+              {
+                "Ar": "أكبر عدد صحيح أقل من $-3.2$ هو $-4$.",
+                "En": "The greatest integer below $-3.2$ is $-4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x<-3.2$",
+              "En": "$x<-3.2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-5(-4)=20>16$",
+              "En": "$-5(-4)=20>16$"
+            }
+          }
+        }
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Arabic wording should explicitly say أكبر عدد صحيح يحقق المتباينة, not أكبر حل صحيح (could mean correct solution). Propose separate bilingual-safe wording before import."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 2355,
+      "sourcePath": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "expectedContentDigest": "e2ec324286b5dc915fa1282bc2f5294c",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 9409,
+          "order": 1,
+          "value": "x^2-3x-10=0"
+        },
+        {
+          "correct": false,
+          "id": 9410,
+          "order": 2,
+          "value": "x^2+3x-10=0"
+        },
+        {
+          "correct": false,
+          "id": 9411,
+          "order": 3,
+          "value": "x^2-7x+10=0"
+        },
+        {
+          "correct": false,
+          "id": 9412,
+          "order": 4,
+          "value": "x^2+3x+10=0"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "أي معادلة تربيعية معامل حدها الرئيس 1 وجذراها −2 و5؟",
+        "QuestionTextEn": "Which monic quadratic equation has roots −2 and 5?"
+      },
+      "after": {
+        "QuestionTextAr": "أي معادلة تربيعية معامل $x^2$ فيها يساوي $1$ وجذراها $-2$ و$5$؟",
+        "QuestionTextEn": "Which quadratic equation has coefficient $1$ on $x^2$ and roots $-2$ and $5$?"
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Reconcile expanded notation; retain explicit monic coefficient."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 2210,
+      "sourcePath": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "expectedContentDigest": "661bd82399ba6621e89b78009c85ed05",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 8829,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 8830,
+          "order": 2,
+          "value": "\\frac65"
+        },
+        {
+          "correct": true,
+          "id": 8831,
+          "order": 3,
+          "value": "\\frac85"
+        },
+        {
+          "correct": false,
+          "id": 8832,
+          "order": 4,
+          "value": "2"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "لأي زاوية حقيقية θ، إذا كان $\\sin^2\\theta=\\frac25$ فما قيمة $\\sin^2\\theta+2\\cos^2\\theta$؟",
+        "QuestionTextEn": "For a real angle θ, if $\\sin^2\\theta=\\frac25$, what is $\\sin^2\\theta+2\\cos^2\\theta$?"
+      },
+      "after": {
+        "QuestionTextAr": "إذا حققت الزاوية الحقيقية $\\theta$ العلاقة $\\sin^2\\theta=\\frac25$، فما قيمة $\\sin^2\\theta+2\\cos^2\\theta$؟",
+        "QuestionTextEn": "For a real angle $\\theta$ satisfying $\\sin^2\\theta=\\frac25$, find $\\sin^2\\theta+2\\cos^2\\theta$."
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Retain real-angle domain and exact trigonometric identity."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 2654,
+      "sourcePath": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "expectedContentDigest": "8b6bf409668f1dc0cff7c2138bcfeb1b",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10605,
+          "order": 1,
+          "value": "3x=0"
+        },
+        {
+          "correct": true,
+          "id": 10606,
+          "order": 2,
+          "value": "2(x+3)=2x+5"
+        },
+        {
+          "correct": false,
+          "id": 10607,
+          "order": 3,
+          "value": "2x+6=10"
+        },
+        {
+          "correct": false,
+          "id": 10608,
+          "order": 4,
+          "value": "2(x+3)=2x+6"
+        }
+      ],
+      "before": {},
+      "after": {},
+      "conditionalFieldOperations": [
+        {
+          "field": "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+          "before": "حلها x=2.",
+          "after": "من الخطأ اعتبار $x=2$ حلاً للمعادلة المختارة؛ بعد حذف حدود المتغير تبقى المساواة المستحيلة $6=5$."
+        },
+        {
+          "field": "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En",
+          "before": "Its solution is x=2.",
+          "after": "Do not mistake $x=2$ for a solution of the selected equation; cancelling variable terms leaves the impossible equality $6=5$."
+        }
+      ],
+      "coordinationNotes": [
+        "Composite field paths require exact precondition checks in both detailed and structured solution; 2654 full stem not present in this repair record."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 2571,
+      "sourcePath": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "expectedContentDigest": "8704b0e490252aed6343330cf325f84c",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 10273,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 10274,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10275,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 10276,
+          "order": 4,
+          "value": "-9"
+        }
+      ],
+      "before": {},
+      "after": {},
+      "conditionalFieldOperations": [
+        {
+          "field": "QuestionTextAr",
+          "before": "طُرح عدد x من 17 ثم ضُرب الفرق في 3 فكان الناتج 24. ما x؟",
+          "after": "طُرح عدد $x$ من $17$ ثم ضُرب الفرق في $3$ فكان الناتج $24$. ما قيمة $x$؟"
+        },
+        {
+          "field": "QuestionTextEn",
+          "before": "A number x is subtracted from 17, then the difference is multiplied by 3 to give 24. Find x.",
+          "after": "A number $x$ is subtracted from $17$, then the difference is multiplied by $3$ to give $24$. Find $x$."
+        },
+        {
+          "field": "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+          "before": "هذا الفرق قبل الضرب.",
+          "after": "لا تخلط بين الفرق $8$ والعدد المطروح $x=9$."
+        },
+        {
+          "field": "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En",
+          "before": "The difference before multiplication.",
+          "after": "Do not confuse the difference $8$ with the subtracted number $x=9$."
+        }
+      ],
+      "coordinationNotes": [
+        "Composite field paths require exact precondition checks in both detailed and structured solution; 2654 full stem not present in this repair record."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 1659,
+      "sourcePath": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "expectedContentDigest": "6301ba8c939cc75a5835c57f41029549",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 6625,
+          "order": 1,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 6626,
+          "order": 2,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6627,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6628,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "قرص من أربعة أقسام متساوية أحدها أزرق، ومعه قطعة نقود عادلة. ما احتمال ظهور الأزرق ووجه الصورة معاً؟",
+        "QuestionTextEn": "A spinner has four equal sectors, one blue. A fair coin is flipped. What is the chance of blue and heads together?"
+      },
+      "after": {
+        "QuestionTextAr": "نُدير قرصاً عادلاً له أربعة أقسام متساوية أحدها أزرق، ونرمي قطعة نقد عادلة بصورة مستقلة عن دوران القرص. ما احتمال الوقوف على الأزرق وظهور وجه الصورة معاً؟",
+        "QuestionTextEn": "Spin a fair spinner with four equal sectors, one blue, and independently toss a fair coin. What is the probability of landing on blue and getting heads?"
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Preserve independence assumption when combining missing-editorial proposal.",
+        "Explicit uniform spinner stopping direction; colored scene remains renderer hold."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    },
+    {
+      "problemId": 1688,
+      "sourcePath": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "expectedContentDigest": "630e42529ab979458099ae2e48cdaf4f",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 6741,
+          "order": 1,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6742,
+          "order": 2,
+          "value": "\\frac{1}{3}"
+        },
+        {
+          "correct": true,
+          "id": 6743,
+          "order": 3,
+          "value": "\\frac{1}{2}"
+        },
+        {
+          "correct": false,
+          "id": 6744,
+          "order": 4,
+          "value": "\\frac{3}{4}"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "نرمي قطعتين نقديتين عادلتين. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "QuestionTextEn": "Two fair coins are tossed. What is the probability of obtaining exactly one head?"
+      },
+      "after": {
+        "QuestionTextAr": "نرمي قطعتين نقديتين عادلتين بصورة مستقلة. ما احتمال ظهور وجه الصورة مرة واحدة بالضبط؟",
+        "QuestionTextEn": "Two fair coins are tossed independently. What is the probability of exactly one head?"
+      },
+      "conditionalFieldOperations": [],
+      "coordinationNotes": [
+        "Preserve independence assumption when combining missing-editorial proposal."
+      ],
+      "officialSourceFingerprint": null,
+      "readOnlyBaselineDate": "2026-12-01",
+      "validation": "HISTORICAL_SNAPSHOT_ONLY_NO_FRESH_LIVE_READ",
+      "status": "OFFLINE_STAGED_REQUIRES_OVERLAP_RESOLUTION_AND_EXACT_GUARD"
+    }
+  ],
+  "holds": [
+    "No fresh database reads following owner OOM instruction.",
+    "Resolve all coordination notes and composite field operations against saved full originals; apply exact guards and official fingerprints only after owner authorizes live checks.",
+    "Do not import, publish or merge main. Runtime and visual tests require isolated environment."
+  ]
+}

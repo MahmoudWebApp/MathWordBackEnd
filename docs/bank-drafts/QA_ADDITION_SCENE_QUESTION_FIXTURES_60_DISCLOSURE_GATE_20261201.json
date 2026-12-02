@@ -1,0 +1,6431 @@
+{
+  "status": "OFFLINE_FIXTURE_PARTITION_NO_RELEASE_AUTHORIZATION",
+  "sourceHead": "34e78c5a7e1bbbbb90c1554b63051f6588fdd091",
+  "index": {
+    "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_98_UNIFIED_INDEX_20261201.json",
+    "blob": "afb959f8bce6d2ee69e2434745cf23296c6914d2"
+  },
+  "overlay": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+    "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+  },
+  "mainSourceEvidence": [
+    {
+      "path": "Controllers/ProblemDiagramsController.cs",
+      "blob": "f895cf6268be98638992a1d35c2afa9310a9fe5d",
+      "finding": "Category and track access; no solve predicate, returns geometry and both alt texts. Never put solution-only scene here."
+    },
+    {
+      "path": "Controllers/AdminProblemDiagramsController.cs",
+      "blob": "cd2b545d867167652fc15048fa27d4db92f3ca9c",
+      "finding": "One diagram per ProblemId, no question/solution visibility parameter. Stores geometry separate from alt text."
+    },
+    {
+      "path": "Controllers/PremiumProblemExportController.cs",
+      "blob": "7964f7296bda7bcc510b835b3579fd5a786d0964",
+      "finding": "Premium and scoped correct solve gates protect export; still reads same shared diagram slot."
+    },
+    {
+      "path": "Services/GeometrySceneValidator.cs",
+      "blob": "1e507ca6df4fa46fb391454f62c49ccd5e13c734",
+      "finding": "Validates primitives and bilingual description, not disclosure or pedagogical accuracy."
+    }
+  ],
+  "summary": {
+    "questionOnlyFixtures": 60,
+    "solutionOnlyDetached": 38,
+    "overlaysAppliedInFixture": 6,
+    "storageProjectionRoundTrips": 60,
+    "releaseSelectionNegativeTests": {
+      "heldRejected": 38,
+      "candidateRejected": 60,
+      "unknownRejected": 1
+    },
+    "releaseApproved": 0,
+    "actualClientTests": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "checks": [
+    "partition 60/38",
+    "partition unique",
+    "all six overlays applied in fixture copy",
+    "scene envelope allowlist",
+    "solution metadata only",
+    "question candidates explicitly offline",
+    "no solution key in question fixtures",
+    "read route lacks solved predicate",
+    "admin one slot no visibility",
+    "export has premium and solve source gates"
+  ],
+  "approved": [],
+  "questionFixtures": [
+    {
+      "draftKey": "growth-v125-grade-12-three-points",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 80,
+            "originY": 210,
+            "xLength": 245,
+            "yLength": 175
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 80,
+            "y": 210,
+            "label": "(0,0)"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 200,
+            "y": 210,
+            "label": "(6,0)"
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "x": 80,
+            "y": 50,
+            "label": "(0,8)"
+          }
+        ],
+        "altTextAr": "محوران إحداثيان وثلاث نقاط معطاة تقع على الدائرة المطلوبة، دون رسم الدائرة أو نصف قطرها.",
+        "altTextEn": "Coordinate axes and the three given points of the requested circle, without plotting the circle or radius."
+      }
+    },
+    {
+      "draftKey": "growth-v125-grade-12-tangent-parameter",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 156,
+            "cy": 138,
+            "r": 65
+          },
+          {
+            "id": "tangent",
+            "type": "segment",
+            "x1": 221,
+            "y1": 40,
+            "x2": 221,
+            "y2": 236,
+            "label": "l"
+          },
+          {
+            "id": "centre",
+            "type": "point",
+            "x": 156,
+            "y": 138,
+            "label": "O"
+          }
+        ],
+        "altTextAr": "رسم تخطيطي لدائرة ومستقيم مماس لها، دون قيم محسوبة.",
+        "altTextEn": "Schematic circle and tangent line, without computed values."
+      }
+    },
+    {
+      "draftKey": "growth-v125-grade-12-circle-intercepts",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axes",
+            "type": "axes",
+            "originX": 145,
+            "originY": 180,
+            "xLength": 185,
+            "yLength": 150
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 190,
+            "cy": 145,
+            "r": 75
+          }
+        ],
+        "altTextAr": "دائرة تقطع المحور الرأسي في نقطتين، دون تحديد إحداثيات التقاطع.",
+        "altTextEn": "Circle intersecting the vertical axis twice, without computed intersection coordinates."
+      }
+    },
+    {
+      "draftKey": "growth-v125-grade-12-diameter-opposite",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 126,
+            "y": 58,
+            "label": "A"
+          }
+        ],
+        "altTextAr": "رسم تخطيطي لدائرة ونقطة على المحيط، دون تحديد النقطة المقابلة.",
+        "altTextEn": "Schematic circle and a point on its circumference, without locating the opposite point."
+      }
+    },
+    {
+      "draftKey": "growth-v125-grade-12-outer-distance",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 125,
+            "cy": 130,
+            "r": 60
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 245,
+            "y": 130,
+            "label": "P"
+          }
+        ],
+        "altTextAr": "دائرة ونقطة خارجها على يمينها، دون تحديد المسافة القصوى.",
+        "altTextEn": "A circle with an external point to its right, without marking the greatest distance."
+      }
+    },
+    {
+      "draftKey": "growth-v125-grade-12-family-common-axis",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle-a",
+            "type": "circle",
+            "cx": 140,
+            "cy": 135,
+            "r": 90
+          },
+          {
+            "id": "circle-b",
+            "type": "circle",
+            "cx": 176,
+            "cy": 117,
+            "r": 56.92099788303083
+          }
+        ],
+        "altTextAr": "دائرتان متقاطعتان في نقطتين دون رسم المستقيم المطلوب.",
+        "altTextEn": "Two intersecting circles without the requested line."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-unit-parameter",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          },
+          {
+            "id": "anchor",
+            "type": "point",
+            "x": 90,
+            "y": 130,
+            "label": "(-1,0)"
+          }
+        ],
+        "altTextAr": "دائرة وحدة ومحوران والنقطة المعطاة على الطرف الأيسر.",
+        "altTextEn": "Unit circle, coordinate axes, and the supplied leftmost point."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-solution-count",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ],
+        "altTextAr": "دائرة وحدة مع محورين، دون تحديد نقاط الحل.",
+        "altTextEn": "Unit circle with coordinate axes and no marked solutions."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-half-angle-sign",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ],
+        "altTextAr": "محوران ودائرة وحدة لتحديد ربع نصف الزاوية.",
+        "altTextEn": "Axes and a unit circle for locating the half-angle quadrant."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-mirror-law",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "mirror",
+            "type": "segment",
+            "x1": 80,
+            "y1": 30,
+            "x2": 280,
+            "y2": 230
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 180,
+            "y1": 130,
+            "x2": 252,
+            "y2": 106,
+            "label": "v"
+          }
+        ],
+        "altTextAr": "محوران ومستقيم انعكاس ومتجه معطى، دون المتجه الناتج.",
+        "altTextEn": "Axes, the reflection line, and the given vector without the reflected vector."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-symmetry-cross-terms",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 140,
+            "y1": 240,
+            "x2": 140,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 80,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 180,
+            "label": "v"
+          }
+        ],
+        "altTextAr": "متجهان متناظران بالنسبة للمحور الأفقي دون إحداثيات عددية.",
+        "altTextEn": "Two vectors reflected across the horizontal axis, with no numerical coordinates."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-origin-moment",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "O",
+            "type": "point",
+            "x": 100,
+            "y": 210,
+            "label": "O"
+          },
+          {
+            "id": "OA",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 100,
+            "y2": 70
+          },
+          {
+            "id": "OB",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 290,
+            "y2": 150
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "x1": 100,
+            "y1": 70,
+            "x2": 290,
+            "y2": 150
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 100,
+            "y": 70,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 290,
+            "y": 150,
+            "label": "B"
+          },
+          {
+            "id": "M",
+            "type": "point",
+            "x": 195,
+            "y": 110,
+            "label": "M"
+          }
+        ],
+        "altTextAr": "نقطتان A وB ومنتصف القطعة M مع الأصل O، دون قيم عددية.",
+        "altTextEn": "Points A and B, their midpoint M, and origin O without numerical values."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-box-max",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "net",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 100,
+                "y": 20
+              },
+              {
+                "x": 260,
+                "y": 20
+              },
+              {
+                "x": 260,
+                "y": 50
+              },
+              {
+                "x": 290,
+                "y": 50
+              },
+              {
+                "x": 290,
+                "y": 210
+              },
+              {
+                "x": 260,
+                "y": 210
+              },
+              {
+                "x": 260,
+                "y": 240
+              },
+              {
+                "x": 100,
+                "y": 240
+              },
+              {
+                "x": 100,
+                "y": 210
+              },
+              {
+                "x": 70,
+                "y": 210
+              },
+              {
+                "x": 70,
+                "y": 50
+              },
+              {
+                "x": 100,
+                "y": 50
+              }
+            ]
+          },
+          {
+            "id": "fold-top",
+            "type": "segment",
+            "x1": 100,
+            "y1": 50,
+            "x2": 260,
+            "y2": 50
+          },
+          {
+            "id": "fold-bottom",
+            "type": "segment",
+            "x1": 100,
+            "y1": 210,
+            "x2": 260,
+            "y2": 210
+          },
+          {
+            "id": "fold-left",
+            "type": "segment",
+            "x1": 100,
+            "y1": 50,
+            "x2": 100,
+            "y2": 210
+          },
+          {
+            "id": "fold-right",
+            "type": "segment",
+            "x1": 260,
+            "y1": 50,
+            "x2": 260,
+            "y2": 210
+          },
+          {
+            "id": "cut-x",
+            "type": "segment",
+            "x1": 70,
+            "y1": 50,
+            "x2": 100,
+            "y2": 50,
+            "label": "x"
+          },
+          {
+            "id": "width",
+            "type": "segment",
+            "x1": 70,
+            "y1": 250,
+            "x2": 290,
+            "y2": 250,
+            "label": "12"
+          }
+        ],
+        "altTextAr": "ورقة مربعة ضلعها 12، تُقص مربعات صغيرة متساوية من الزوايا الأربع. الرسم رمزي ولا يحدد قيمة x.",
+        "altTextEn": "A square sheet of side 12, with equal corner squares removed; schematic, not a numerical value for x."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-mvt",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 50,
+            "y2": 15,
+            "label": "y"
+          },
+          {
+            "id": "cubic0",
+            "type": "segment",
+            "x1": 50,
+            "y1": 215,
+            "x2": 58,
+            "y2": 214.994
+          },
+          {
+            "id": "cubic1",
+            "type": "segment",
+            "x1": 58,
+            "y1": 214.994,
+            "x2": 66,
+            "y2": 214.952
+          },
+          {
+            "id": "cubic2",
+            "type": "segment",
+            "x1": 66,
+            "y1": 214.952,
+            "x2": 74,
+            "y2": 214.838
+          },
+          {
+            "id": "cubic3",
+            "type": "segment",
+            "x1": 74,
+            "y1": 214.838,
+            "x2": 82,
+            "y2": 214.616
+          },
+          {
+            "id": "cubic4",
+            "type": "segment",
+            "x1": 82,
+            "y1": 214.616,
+            "x2": 90,
+            "y2": 214.25
+          },
+          {
+            "id": "cubic5",
+            "type": "segment",
+            "x1": 90,
+            "y1": 214.25,
+            "x2": 98,
+            "y2": 213.704
+          },
+          {
+            "id": "cubic6",
+            "type": "segment",
+            "x1": 98,
+            "y1": 213.704,
+            "x2": 106,
+            "y2": 212.942
+          },
+          {
+            "id": "cubic7",
+            "type": "segment",
+            "x1": 106,
+            "y1": 212.942,
+            "x2": 114,
+            "y2": 211.928
+          },
+          {
+            "id": "cubic8",
+            "type": "segment",
+            "x1": 114,
+            "y1": 211.928,
+            "x2": 122,
+            "y2": 210.626
+          },
+          {
+            "id": "cubic9",
+            "type": "segment",
+            "x1": 122,
+            "y1": 210.626,
+            "x2": 130,
+            "y2": 209
+          },
+          {
+            "id": "cubic10",
+            "type": "segment",
+            "x1": 130,
+            "y1": 209,
+            "x2": 138,
+            "y2": 207.014
+          },
+          {
+            "id": "cubic11",
+            "type": "segment",
+            "x1": 138,
+            "y1": 207.014,
+            "x2": 146,
+            "y2": 204.632
+          },
+          {
+            "id": "cubic12",
+            "type": "segment",
+            "x1": 146,
+            "y1": 204.632,
+            "x2": 154,
+            "y2": 201.818
+          },
+          {
+            "id": "cubic13",
+            "type": "segment",
+            "x1": 154,
+            "y1": 201.818,
+            "x2": 162,
+            "y2": 198.536
+          },
+          {
+            "id": "cubic14",
+            "type": "segment",
+            "x1": 162,
+            "y1": 198.536,
+            "x2": 170,
+            "y2": 194.75
+          },
+          {
+            "id": "cubic15",
+            "type": "segment",
+            "x1": 170,
+            "y1": 194.75,
+            "x2": 178,
+            "y2": 190.42399999999998
+          },
+          {
+            "id": "cubic16",
+            "type": "segment",
+            "x1": 178,
+            "y1": 190.42399999999998,
+            "x2": 186,
+            "y2": 185.522
+          },
+          {
+            "id": "cubic17",
+            "type": "segment",
+            "x1": 186,
+            "y1": 185.522,
+            "x2": 194,
+            "y2": 180.00799999999998
+          },
+          {
+            "id": "cubic18",
+            "type": "segment",
+            "x1": 194,
+            "y1": 180.00799999999998,
+            "x2": 202,
+            "y2": 173.846
+          },
+          {
+            "id": "cubic19",
+            "type": "segment",
+            "x1": 202,
+            "y1": 173.846,
+            "x2": 210,
+            "y2": 167
+          },
+          {
+            "id": "cubic20",
+            "type": "segment",
+            "x1": 210,
+            "y1": 167,
+            "x2": 218,
+            "y2": 159.434
+          },
+          {
+            "id": "cubic21",
+            "type": "segment",
+            "x1": 218,
+            "y1": 159.434,
+            "x2": 226,
+            "y2": 151.11199999999997
+          },
+          {
+            "id": "cubic22",
+            "type": "segment",
+            "x1": 226,
+            "y1": 151.11199999999997,
+            "x2": 234,
+            "y2": 141.99800000000002
+          },
+          {
+            "id": "cubic23",
+            "type": "segment",
+            "x1": 234,
+            "y1": 141.99800000000002,
+            "x2": 242,
+            "y2": 132.056
+          },
+          {
+            "id": "cubic24",
+            "type": "segment",
+            "x1": 242,
+            "y1": 132.056,
+            "x2": 250,
+            "y2": 121.25
+          },
+          {
+            "id": "cubic25",
+            "type": "segment",
+            "x1": 250,
+            "y1": 121.25,
+            "x2": 258,
+            "y2": 109.544
+          },
+          {
+            "id": "cubic26",
+            "type": "segment",
+            "x1": 258,
+            "y1": 109.544,
+            "x2": 266,
+            "y2": 96.90199999999997
+          },
+          {
+            "id": "cubic27",
+            "type": "segment",
+            "x1": 266,
+            "y1": 96.90199999999997,
+            "x2": 274,
+            "y2": 83.28800000000004
+          },
+          {
+            "id": "cubic28",
+            "type": "segment",
+            "x1": 274,
+            "y1": 83.28800000000004,
+            "x2": 282,
+            "y2": 68.66600000000003
+          },
+          {
+            "id": "cubic29",
+            "type": "segment",
+            "x1": 282,
+            "y1": 68.66600000000003,
+            "x2": 290,
+            "y2": 53
+          },
+          {
+            "id": "secant",
+            "type": "segment",
+            "x1": 130,
+            "y1": 209,
+            "x2": 290,
+            "y2": 53
+          },
+          {
+            "id": "left",
+            "type": "point",
+            "x": 130,
+            "y": 209,
+            "label": "(1,1)"
+          },
+          {
+            "id": "right",
+            "type": "point",
+            "x": 290,
+            "y": 53,
+            "label": "(3,27)"
+          }
+        ],
+        "altTextAr": "منحنى الدالة التكعيبية ووتر يصل طرفي الفترة، دون تحديد نقطة التماس المطلوبة.",
+        "altTextEn": "Cubic curve and secant connecting the interval endpoints, without marking the required tangent point."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-average-integral",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 209,
+            "x2": 63,
+            "y2": 208.82
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 63,
+            "y1": 208.82,
+            "x2": 71,
+            "y2": 208.28
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 71,
+            "y1": 208.28,
+            "x2": 79,
+            "y2": 207.38
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 79,
+            "y1": 207.38,
+            "x2": 87,
+            "y2": 206.12
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 87,
+            "y1": 206.12,
+            "x2": 95,
+            "y2": 204.5
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 95,
+            "y1": 204.5,
+            "x2": 103,
+            "y2": 202.52
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 103,
+            "y1": 202.52,
+            "x2": 111,
+            "y2": 200.18
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 111,
+            "y1": 200.18,
+            "x2": 119,
+            "y2": 197.48
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 119,
+            "y1": 197.48,
+            "x2": 127,
+            "y2": 194.42
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 127,
+            "y1": 194.42,
+            "x2": 135,
+            "y2": 191
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 135,
+            "y1": 191,
+            "x2": 143,
+            "y2": 187.22
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 143,
+            "y1": 187.22,
+            "x2": 151,
+            "y2": 183.08
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 151,
+            "y1": 183.08,
+            "x2": 159,
+            "y2": 178.57999999999998
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 159,
+            "y1": 178.57999999999998,
+            "x2": 167,
+            "y2": 173.72
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 167,
+            "y1": 173.72,
+            "x2": 175,
+            "y2": 168.5
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 175,
+            "y1": 168.5,
+            "x2": 183,
+            "y2": 162.92
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 183,
+            "y1": 162.92,
+            "x2": 191,
+            "y2": 156.98000000000002
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 191,
+            "y1": 156.98000000000002,
+            "x2": 199,
+            "y2": 150.68
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 199,
+            "y1": 150.68,
+            "x2": 207,
+            "y2": 144.02
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 207,
+            "y1": 144.02,
+            "x2": 215,
+            "y2": 137
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 215,
+            "y1": 137,
+            "x2": 223,
+            "y2": 129.62
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 223,
+            "y1": 129.62,
+            "x2": 231,
+            "y2": 121.87999999999998
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 231,
+            "y1": 121.87999999999998,
+            "x2": 239,
+            "y2": 113.78000000000002
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 239,
+            "y1": 113.78000000000002,
+            "x2": 247,
+            "y2": 105.32000000000002
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 247,
+            "y1": 105.32000000000002,
+            "x2": 255,
+            "y2": 96.5
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 255,
+            "y1": 96.5,
+            "x2": 263,
+            "y2": 87.32
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 263,
+            "y1": 87.32,
+            "x2": 271,
+            "y2": 77.77999999999997
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 271,
+            "y1": 77.77999999999997,
+            "x2": 279,
+            "y2": 67.88000000000002
+          },
+          {
+            "id": "parabola28",
+            "type": "segment",
+            "x1": 279,
+            "y1": 67.88000000000002,
+            "x2": 287,
+            "y2": 57.620000000000005
+          },
+          {
+            "id": "parabola29",
+            "type": "segment",
+            "x1": 287,
+            "y1": 57.620000000000005,
+            "x2": 295,
+            "y2": 47
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 295,
+            "y": 215,
+            "label": "3"
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 55,
+            "y": 215,
+            "label": "0"
+          }
+        ],
+        "altTextAr": "منحنى الدالة على الفترة من صفر إلى ثلاثة دون خط المتوسط.",
+        "altTextEn": "Function curve over zero to three, without the average-value line."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-signed-accumulation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 45,
+            "y1": 145,
+            "x2": 330,
+            "y2": 145,
+            "label": "t"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 45,
+            "y1": 145,
+            "x2": 45,
+            "y2": 18,
+            "label": "r"
+          },
+          {
+            "id": "y-negative",
+            "type": "segment",
+            "x1": 45,
+            "y1": 145,
+            "x2": 45,
+            "y2": 235
+          },
+          {
+            "id": "rate",
+            "type": "segment",
+            "x1": 45,
+            "y1": 37,
+            "x2": 295,
+            "y2": 217
+          },
+          {
+            "id": "initial",
+            "type": "point",
+            "x": 45,
+            "y": 37,
+            "label": "6"
+          },
+          {
+            "id": "end-time",
+            "type": "point",
+            "x": 295,
+            "y": 145,
+            "label": "5"
+          },
+          {
+            "id": "origin",
+            "type": "point",
+            "x": 45,
+            "y": 145,
+            "label": "0"
+          },
+          {
+            "id": "rate-negative-four",
+            "type": "point",
+            "x": 45,
+            "y": 217,
+            "label": "-4"
+          }
+        ],
+        "altTextAr": "معدل التغير الصافي r باللتر لكل دقيقة مقابل الزمن t بالدقائق؛ يبدأ من 6 عند الزمن صفر وينخفض خطياً وفق 6−2t حتى الدقيقة 5.",
+        "altTextEn": "Net rate r in litres per minute versus time t in minutes; starts at 6 and decreases linearly according to 6−2t through minute 5."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-area-between",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 275,
+            "y2": 55,
+            "label": "y=2x"
+          },
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 62.857142857142854,
+            "y2": 214.79591836734693
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 62.857142857142854,
+            "y1": 214.79591836734693,
+            "x2": 70.71428571428571,
+            "y2": 214.18367346938774
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 70.71428571428571,
+            "y1": 214.18367346938774,
+            "x2": 78.57142857142857,
+            "y2": 213.16326530612244
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 78.57142857142857,
+            "y1": 213.16326530612244,
+            "x2": 86.42857142857143,
+            "y2": 211.73469387755102
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 86.42857142857143,
+            "y1": 211.73469387755102,
+            "x2": 94.28571428571428,
+            "y2": 209.89795918367346
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 94.28571428571428,
+            "y1": 209.89795918367346,
+            "x2": 102.14285714285714,
+            "y2": 207.6530612244898
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 102.14285714285714,
+            "y1": 207.6530612244898,
+            "x2": 110,
+            "y2": 205
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 110,
+            "y1": 205,
+            "x2": 117.85714285714286,
+            "y2": 201.9387755102041
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 117.85714285714286,
+            "y1": 201.9387755102041,
+            "x2": 125.71428571428572,
+            "y2": 198.46938775510205
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 125.71428571428572,
+            "y1": 198.46938775510205,
+            "x2": 133.57142857142856,
+            "y2": 194.59183673469389
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 133.57142857142856,
+            "y1": 194.59183673469389,
+            "x2": 141.42857142857144,
+            "y2": 190.30612244897958
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 141.42857142857144,
+            "y1": 190.30612244897958,
+            "x2": 149.28571428571428,
+            "y2": 185.6122448979592
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 149.28571428571428,
+            "y1": 185.6122448979592,
+            "x2": 157.14285714285717,
+            "y2": 180.51020408163265
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 157.14285714285717,
+            "y1": 180.51020408163265,
+            "x2": 165,
+            "y2": 175
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 165,
+            "y1": 175,
+            "x2": 172.85714285714283,
+            "y2": 169.08163265306123
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 172.85714285714283,
+            "y1": 169.08163265306123,
+            "x2": 180.71428571428572,
+            "y2": 162.75510204081633
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 180.71428571428572,
+            "y1": 162.75510204081633,
+            "x2": 188.57142857142856,
+            "y2": 156.0204081632653
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 188.57142857142856,
+            "y1": 156.0204081632653,
+            "x2": 196.42857142857144,
+            "y2": 148.87755102040816
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 196.42857142857144,
+            "y1": 148.87755102040816,
+            "x2": 204.2857142857143,
+            "y2": 141.32653061224488
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 204.2857142857143,
+            "y1": 141.32653061224488,
+            "x2": 212.14285714285714,
+            "y2": 133.36734693877548
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 212.14285714285714,
+            "y1": 133.36734693877548,
+            "x2": 220,
+            "y2": 125
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 220,
+            "y1": 125,
+            "x2": 227.85714285714286,
+            "y2": 116.22448979591837
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 227.85714285714286,
+            "y1": 116.22448979591837,
+            "x2": 235.7142857142857,
+            "y2": 107.04081632653063
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 235.7142857142857,
+            "y1": 107.04081632653063,
+            "x2": 243.57142857142856,
+            "y2": 97.44897959183675
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 243.57142857142856,
+            "y1": 97.44897959183675,
+            "x2": 251.42857142857144,
+            "y2": 87.44897959183672
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 251.42857142857144,
+            "y1": 87.44897959183672,
+            "x2": 259.28571428571433,
+            "y2": 77.0408163265306
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 259.28571428571433,
+            "y1": 77.0408163265306,
+            "x2": 267.1428571428571,
+            "y2": 66.22448979591837
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 267.1428571428571,
+            "y1": 66.22448979591837,
+            "x2": 275,
+            "y2": 55
+          },
+          {
+            "id": "origin",
+            "type": "point",
+            "x": 55,
+            "y": 215,
+            "label": "0"
+          },
+          {
+            "id": "intersection",
+            "type": "point",
+            "x": 275,
+            "y": 55
+          },
+          {
+            "id": "parabola-label",
+            "type": "point",
+            "x": 192,
+            "y": 177,
+            "label": "y=x²"
+          }
+        ],
+        "altTextAr": "منحنيان يمثلان y=2x و y=x² على المنطقة المحصورة بينهما.",
+        "altTextEn": "Curves y=2x and y=x² around the enclosed region."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-piecewise-rate",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 45,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "t"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 45,
+            "y1": 215,
+            "x2": 45,
+            "y2": 20,
+            "label": "r"
+          },
+          {
+            "id": "rise",
+            "type": "segment",
+            "x1": 45,
+            "y1": 215,
+            "x2": 145,
+            "y2": 55
+          },
+          {
+            "id": "plateau",
+            "type": "segment",
+            "x1": 145,
+            "y1": 55,
+            "x2": 295,
+            "y2": 55
+          },
+          {
+            "id": "two",
+            "type": "point",
+            "x": 145,
+            "y": 215,
+            "label": "2"
+          },
+          {
+            "id": "five",
+            "type": "point",
+            "x": 295,
+            "y": 215,
+            "label": "5"
+          },
+          {
+            "id": "four",
+            "type": "point",
+            "x": 45,
+            "y": 55,
+            "label": "4"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 215,
+            "label": "0"
+          }
+        ],
+        "altTextAr": "معدل الطلبات r بالطلبات لكل ساعة مقابل الزمن t بالساعات، يرتفع من صفر إلى 4 في أول ساعتين ثم يبقى 4 حتى الساعة الخامسة.",
+        "altTextEn": "Request rate r in requests per hour versus time t in hours; rises from zero to 4 in two hours and remains at 4 through hour five."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-density-normalisation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 325,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "p(x)"
+          },
+          {
+            "id": "density",
+            "type": "segment",
+            "x1": 55,
+            "y1": 145,
+            "x2": 215,
+            "y2": 75
+          },
+          {
+            "id": "zero-right",
+            "type": "segment",
+            "x1": 215,
+            "y1": 215,
+            "x2": 320,
+            "y2": 215
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 55,
+            "y": 145,
+            "label": "k"
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 215,
+            "y": 75,
+            "label": "2k"
+          },
+          {
+            "id": "one",
+            "type": "point",
+            "x": 215,
+            "y": 215,
+            "label": "1"
+          },
+          {
+            "id": "zero-left",
+            "type": "segment",
+            "x1": 15,
+            "y1": 215,
+            "x2": 55,
+            "y2": 215
+          }
+        ],
+        "altTextAr": "منحنى الكثافة p(x) يساوي صفراً خارج الفترة من صفر إلى واحد، ويرتفع من k عند صفر إلى 2k عند واحد. لا يرسم وصل رأسي عند طرف الفترة.",
+        "altTextEn": "Density p(x) is zero outside [0,1] and rises from k at zero to 2k at one. No vertical connecting segment is drawn at the boundary."
+      }
+    },
+    {
+      "draftKey": "growth-v123-university-level-2-max-uniform",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "interval",
+            "type": "segment",
+            "x1": 45,
+            "y1": 130,
+            "x2": 315,
+            "y2": 130
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 130,
+            "label": "0"
+          },
+          {
+            "id": "cut",
+            "type": "point",
+            "x": 261,
+            "y": 130,
+            "label": "0.8"
+          },
+          {
+            "id": "one",
+            "type": "point",
+            "x": 315,
+            "y": 130,
+            "label": "1"
+          }
+        ],
+        "altTextAr": "فترة من صفر إلى واحد وعلامة عند 0.8.",
+        "altTextEn": "Unit interval with a mark at 0.8."
+      }
+    },
+    {
+      "draftKey": "growth-v124-grade-12-two-deposits",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "timeline",
+            "type": "vector",
+            "x1": 45,
+            "y1": 140,
+            "x2": 315,
+            "y2": 140,
+            "label": "t"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 140,
+            "label": "0"
+          },
+          {
+            "id": "three",
+            "type": "point",
+            "x": 135,
+            "y": 140,
+            "label": "3"
+          },
+          {
+            "id": "nine",
+            "type": "point",
+            "x": 315,
+            "y": 140,
+            "label": "9"
+          },
+          {
+            "id": "first",
+            "type": "vector",
+            "x1": 45,
+            "y1": 60,
+            "x2": 45,
+            "y2": 135,
+            "label": "80 g"
+          },
+          {
+            "id": "second",
+            "type": "vector",
+            "x1": 135,
+            "y1": 60,
+            "x2": 135,
+            "y2": 135,
+            "label": "40 g"
+          }
+        ],
+        "altTextAr": "خط زمني يوضح إضافة 80 غراماً عند الساعة صفر وإضافة 40 غراماً عند الساعة الثالثة، ونقطة السؤال عند الساعة التاسعة.",
+        "altTextEn": "Timeline showing 80 g added at hour zero, 40 g at hour three, and the query at hour nine."
+      }
+    },
+    {
+      "draftKey": "growth-v124-grade-12-semilog-time",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-t",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 335,
+            "y2": 215,
+            "label": "t"
+          },
+          {
+            "id": "axis-lnN",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 50,
+            "y2": 20,
+            "label": "ln N"
+          },
+          {
+            "id": "given",
+            "type": "segment",
+            "x1": 110,
+            "y1": 125,
+            "x2": 230,
+            "y2": 65
+          },
+          {
+            "id": "p2",
+            "type": "point",
+            "x": 110,
+            "y": 125,
+            "label": "(2,3)"
+          },
+          {
+            "id": "p6",
+            "type": "point",
+            "x": 230,
+            "y": 65,
+            "label": "(6,5)"
+          }
+        ],
+        "altTextAr": "رسم خطي لـ ln N مقابل الزمن، يمر بالنقطتين (2,3) و(6,5)، دون امتداد إلى الزمن المطلوب.",
+        "altTextEn": "Line plot of ln N versus time through (2,3) and (6,5), without extrapolation to the requested time."
+      }
+    },
+    {
+      "draftKey": "growth-v118-grade-11-single-intersection",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55.19999999999999,
+            "y1": 31,
+            "x2": 63,
+            "y2": 51.46484375
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 63,
+            "y1": 51.46484375,
+            "x2": 70.80000000000001,
+            "y2": 70.609375
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 70.80000000000001,
+            "y1": 70.609375,
+            "x2": 78.60000000000001,
+            "y2": 88.43359375000003
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 78.60000000000001,
+            "y1": 88.43359375000003,
+            "x2": 86.39999999999999,
+            "y2": 104.93749999999997
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 86.39999999999999,
+            "y1": 104.93749999999997,
+            "x2": 94.19999999999999,
+            "y2": 120.12109375
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 94.19999999999999,
+            "y1": 120.12109375,
+            "x2": 102,
+            "y2": 133.984375
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 102,
+            "y1": 133.984375,
+            "x2": 109.8,
+            "y2": 146.52734375
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 109.8,
+            "y1": 146.52734375,
+            "x2": 117.6,
+            "y2": 157.75
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 117.6,
+            "y1": 157.75,
+            "x2": 125.4,
+            "y2": 167.65234375
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 125.4,
+            "y1": 167.65234375,
+            "x2": 133.2,
+            "y2": 176.234375
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 133.2,
+            "y1": 176.234375,
+            "x2": 141,
+            "y2": 183.49609375
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 141,
+            "y1": 183.49609375,
+            "x2": 148.8,
+            "y2": 189.4375
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 148.8,
+            "y1": 189.4375,
+            "x2": 156.60000000000002,
+            "y2": 194.05859375
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 156.60000000000002,
+            "y1": 194.05859375,
+            "x2": 164.39999999999998,
+            "y2": 197.359375
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 164.39999999999998,
+            "y1": 197.359375,
+            "x2": 172.2,
+            "y2": 199.33984375
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 172.2,
+            "y1": 199.33984375,
+            "x2": 180,
+            "y2": 200
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 180,
+            "y1": 200,
+            "x2": 187.8,
+            "y2": 199.33984375
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 187.8,
+            "y1": 199.33984375,
+            "x2": 195.60000000000002,
+            "y2": 197.359375
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 195.60000000000002,
+            "y1": 197.359375,
+            "x2": 203.39999999999998,
+            "y2": 194.05859375
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 203.39999999999998,
+            "y1": 194.05859375,
+            "x2": 211.2,
+            "y2": 189.4375
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 211.2,
+            "y1": 189.4375,
+            "x2": 219,
+            "y2": 183.49609375
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 219,
+            "y1": 183.49609375,
+            "x2": 226.8,
+            "y2": 176.234375
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 226.8,
+            "y1": 176.234375,
+            "x2": 234.60000000000002,
+            "y2": 167.65234375
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 234.60000000000002,
+            "y1": 167.65234375,
+            "x2": 242.4,
+            "y2": 157.74999999999997
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 242.4,
+            "y1": 157.74999999999997,
+            "x2": 250.2,
+            "y2": 146.52734375
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 250.2,
+            "y1": 146.52734375,
+            "x2": 258,
+            "y2": 133.98437499999994
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 258,
+            "y1": 133.98437499999994,
+            "x2": 265.8,
+            "y2": 120.12109375
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 265.8,
+            "y1": 120.12109375,
+            "x2": 273.6,
+            "y2": 104.93750000000003
+          },
+          {
+            "id": "parabola28",
+            "type": "segment",
+            "x1": 273.6,
+            "y1": 104.93750000000003,
+            "x2": 281.4,
+            "y2": 88.43359374999997
+          },
+          {
+            "id": "parabola29",
+            "type": "segment",
+            "x1": 281.4,
+            "y1": 88.43359374999997,
+            "x2": 289.2,
+            "y2": 70.609375
+          },
+          {
+            "id": "parabola30",
+            "type": "segment",
+            "x1": 289.2,
+            "y1": 70.609375,
+            "x2": 297,
+            "y2": 51.46484374999994
+          },
+          {
+            "id": "parabola31",
+            "type": "segment",
+            "x1": 297,
+            "y1": 51.46484374999994,
+            "x2": 304.8,
+            "y2": 31
+          },
+          {
+            "id": "tangent",
+            "type": "segment",
+            "x1": 55,
+            "y1": 200,
+            "x2": 305,
+            "y2": 200
+          }
+        ],
+        "altTextAr": "رسم تخطيطي لمنحنى تربيعي ومستقيم يمسه في نقطة واحدة دون إحداثيات عددية.",
+        "altTextEn": "Schematic parabola and its tangent, without numerical coordinates."
+      }
+    },
+    {
+      "draftKey": "growth-v119-grade-11-quadrant-sign",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 130,
+            "x2": 335,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 235,
+            "x2": 180,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "unit",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 88
+          }
+        ],
+        "altTextAr": "دائرة الوحدة ومحورا الإحداثيات لتحديد الربع الثاني.",
+        "altTextEn": "Unit circle and coordinate axes for locating quadrant II."
+      }
+    },
+    {
+      "draftKey": "growth-v119-grade-11-circle-radius",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 85
+          },
+          {
+            "id": "C",
+            "type": "point",
+            "x": 180,
+            "y": 130,
+            "label": "C"
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 248,
+            "y": 79,
+            "label": "P"
+          },
+          {
+            "id": "distance",
+            "type": "segment",
+            "x1": 180,
+            "y1": 130,
+            "x2": 248,
+            "y2": 79
+          }
+        ],
+        "altTextAr": "رسم رمزي لدائرة ومركزها C ونقطة P على المحيط، دون طول عددي.",
+        "altTextEn": "Schematic circle with centre C and point P on its circumference, no numerical length."
+      }
+    },
+    {
+      "draftKey": "growth-v119-grade-11-principal-radical",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 130,
+            "x2": 335,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 235,
+            "x2": 180,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "unit",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 88
+          }
+        ],
+        "altTextAr": "دائرة الوحدة ومحورا الإحداثيات لتحديد الربع الثالث.",
+        "altTextEn": "Unit circle and coordinate axes for locating quadrant III."
+      }
+    },
+    {
+      "draftKey": "growth-v120-grade-11-crossing-diagonals",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "octagon",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 38
+              },
+              {
+                "x": 245.0538238691624,
+                "y": 64.94617613083763
+              },
+              {
+                "x": 272,
+                "y": 130
+              },
+              {
+                "x": 245.0538238691624,
+                "y": 195.0538238691624
+              },
+              {
+                "x": 180,
+                "y": 222
+              },
+              {
+                "x": 114.94617613083763,
+                "y": 195.0538238691624
+              },
+              {
+                "x": 88,
+                "y": 130
+              },
+              {
+                "x": 114.94617613083761,
+                "y": 64.94617613083763
+              }
+            ]
+          },
+          {
+            "id": "diag-a",
+            "type": "segment",
+            "x1": 180,
+            "y1": 38,
+            "x2": 245.0538238691624,
+            "y2": 195.0538238691624
+          },
+          {
+            "id": "diag-b",
+            "type": "segment",
+            "x1": 245.0538238691624,
+            "y1": 64.94617613083763,
+            "x2": 114.94617613083763,
+            "y2": 195.0538238691624
+          }
+        ],
+        "altTextAr": "مثمن محدب مرسوم مع مثال لقطرين متقاطعين في الداخل، دون عرض جميع الأزواج.",
+        "altTextEn": "A convex octagon with one example of an internally crossing diagonal pair, not all pairs."
+      }
+    },
+    {
+      "draftKey": "growth-v120-grade-11-collinear-triples",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "given-line",
+            "type": "segment",
+            "x1": 28,
+            "y1": 168,
+            "x2": 266,
+            "y2": 168
+          },
+          {
+            "id": "p0",
+            "type": "point",
+            "x": 48,
+            "y": 168,
+            "label": "A"
+          },
+          {
+            "id": "p1",
+            "type": "point",
+            "x": 112,
+            "y": 168,
+            "label": "B"
+          },
+          {
+            "id": "p2",
+            "type": "point",
+            "x": 176,
+            "y": 168,
+            "label": "C"
+          },
+          {
+            "id": "p3",
+            "type": "point",
+            "x": 240,
+            "y": 168,
+            "label": "D"
+          },
+          {
+            "id": "p4",
+            "type": "point",
+            "x": 75,
+            "y": 47,
+            "label": "E"
+          },
+          {
+            "id": "p5",
+            "type": "point",
+            "x": 165,
+            "y": 83,
+            "label": "F"
+          },
+          {
+            "id": "p6",
+            "type": "point",
+            "x": 291,
+            "y": 107,
+            "label": "G"
+          }
+        ],
+        "altTextAr": "سبع نقاط، أربع منها على مستقيم واحد، ولا يوجد أي ثلاثي آخر على استقامة واحدة.",
+        "altTextEn": "Seven points, four on a common line, with no other collinear triple."
+      }
+    },
+    {
+      "draftKey": "growth-v121-grade-11-diagonal-dot",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "parallelogram",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 70,
+                "y": 185
+              },
+              {
+                "x": 210,
+                "y": 185
+              },
+              {
+                "x": 280,
+                "y": 65
+              },
+              {
+                "x": 140,
+                "y": 65
+              }
+            ]
+          },
+          {
+            "id": "sum",
+            "type": "vector",
+            "x1": 70,
+            "y1": 185,
+            "x2": 280,
+            "y2": 65,
+            "label": "u+v"
+          },
+          {
+            "id": "difference",
+            "type": "vector",
+            "x1": 140,
+            "y1": 65,
+            "x2": 210,
+            "y2": 185,
+            "label": "u-v"
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 70,
+            "y1": 185,
+            "x2": 210,
+            "y2": 185,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 70,
+            "y1": 185,
+            "x2": 140,
+            "y2": 65,
+            "label": "v"
+          }
+        ],
+        "altTextAr": "متوازي أضلاع رمزي وقطراه، دون قياس الزوايا أو الأطوال.",
+        "altTextEn": "Schematic parallelogram and both diagonals, without measured lengths or angles."
+      }
+    },
+    {
+      "draftKey": "growth-v121-grade-11-bisector-projection",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 75,
+            "y1": 130,
+            "x2": 179,
+            "y2": 52,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 75,
+            "y1": 130,
+            "x2": 231,
+            "y2": 247,
+            "label": "v"
+          },
+          {
+            "id": "e",
+            "type": "vector",
+            "x1": 75,
+            "y1": 130,
+            "x2": 125,
+            "y2": 130,
+            "label": "e"
+          }
+        ],
+        "altTextAr": "متجهان u وv مع متجه الوحدة e على منصف الزاوية الداخلي، دون قيم عددية.",
+        "altTextEn": "Vectors u and v with unit vector e along the internal angle bisector, without numerical measurements."
+      }
+    },
+    {
+      "draftKey": "growth-v121-grade-11-alignment-scores",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 105,
+            "x2": 335,
+            "y2": 105,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 145,
+            "y1": 235,
+            "x2": 145,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "A",
+            "type": "vector",
+            "x1": 145,
+            "y1": 105,
+            "x2": 199,
+            "y2": 51,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "vector",
+            "x1": 145,
+            "y1": 105,
+            "x2": 172,
+            "y2": 186,
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "type": "vector",
+            "x1": 145,
+            "y1": 105,
+            "x2": 226,
+            "y2": 51,
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "type": "vector",
+            "x1": 145,
+            "y1": 105,
+            "x2": 145,
+            "y2": 213,
+            "label": "D"
+          }
+        ],
+        "altTextAr": "المتجهات الأربعة من الأصل على محورين، مسماة A وB وC وD حسب ترتيب الخيارات.",
+        "altTextEn": "The four displacement vectors from the origin, labelled A–D in option order."
+      }
+    },
+    {
+      "draftKey": "growth-v115-grade-10-overlap-shared-observation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "cell0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 110
+              },
+              {
+                "x": 60,
+                "y": 110
+              },
+              {
+                "x": 60,
+                "y": 145
+              },
+              {
+                "x": 30,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 60,
+                "y": 110
+              },
+              {
+                "x": 90,
+                "y": 110
+              },
+              {
+                "x": 90,
+                "y": 145
+              },
+              {
+                "x": 60,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 90,
+                "y": 110
+              },
+              {
+                "x": 120,
+                "y": 110
+              },
+              {
+                "x": 120,
+                "y": 145
+              },
+              {
+                "x": 90,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 120,
+                "y": 110
+              },
+              {
+                "x": 150,
+                "y": 110
+              },
+              {
+                "x": 150,
+                "y": 145
+              },
+              {
+                "x": 120,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 150,
+                "y": 110
+              },
+              {
+                "x": 180,
+                "y": 110
+              },
+              {
+                "x": 180,
+                "y": 145
+              },
+              {
+                "x": 150,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell5",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 110
+              },
+              {
+                "x": 210,
+                "y": 110
+              },
+              {
+                "x": 210,
+                "y": 145
+              },
+              {
+                "x": 180,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell6",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 210,
+                "y": 110
+              },
+              {
+                "x": 240,
+                "y": 110
+              },
+              {
+                "x": 240,
+                "y": 145
+              },
+              {
+                "x": 210,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell7",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 240,
+                "y": 110
+              },
+              {
+                "x": 270,
+                "y": 110
+              },
+              {
+                "x": 270,
+                "y": 145
+              },
+              {
+                "x": 240,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell8",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 270,
+                "y": 110
+              },
+              {
+                "x": 300,
+                "y": 110
+              },
+              {
+                "x": 300,
+                "y": 145
+              },
+              {
+                "x": 270,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell9",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 300,
+                "y": 110
+              },
+              {
+                "x": 330,
+                "y": 110
+              },
+              {
+                "x": 330,
+                "y": 145
+              },
+              {
+                "x": 300,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "shared",
+            "type": "point",
+            "x": 195,
+            "y": 127,
+            "label": "16"
+          },
+          {
+            "id": "first",
+            "type": "segment",
+            "x1": 30,
+            "y1": 85,
+            "x2": 210,
+            "y2": 85,
+            "label": "6"
+          },
+          {
+            "id": "last",
+            "type": "segment",
+            "x1": 180,
+            "y1": 170,
+            "x2": 330,
+            "y2": 170,
+            "label": "5"
+          }
+        ],
+        "altTextAr": "عشر قراءات مرتبة؛ المجموعة الأولى تضم أول ست خلايا والثانية آخر خمس خلايا، والخلية المشتركة تحمل 16.",
+        "altTextEn": "Ten ordered readings; the first six and last five overlap at a single cell marked 16."
+      }
+    },
+    {
+      "draftKey": "growth-v115-grade-10-rolling-window",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "day0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 45,
+                "y": 105
+              },
+              {
+                "x": 90,
+                "y": 105
+              },
+              {
+                "x": 90,
+                "y": 150
+              },
+              {
+                "x": 45,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 90,
+                "y": 105
+              },
+              {
+                "x": 135,
+                "y": 105
+              },
+              {
+                "x": 135,
+                "y": 150
+              },
+              {
+                "x": 90,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 135,
+                "y": 105
+              },
+              {
+                "x": 180,
+                "y": 105
+              },
+              {
+                "x": 180,
+                "y": 150
+              },
+              {
+                "x": 135,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 105
+              },
+              {
+                "x": 225,
+                "y": 105
+              },
+              {
+                "x": 225,
+                "y": 150
+              },
+              {
+                "x": 180,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 225,
+                "y": 105
+              },
+              {
+                "x": 270,
+                "y": 105
+              },
+              {
+                "x": 270,
+                "y": 150
+              },
+              {
+                "x": 225,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day5",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 270,
+                "y": 105
+              },
+              {
+                "x": 315,
+                "y": 105
+              },
+              {
+                "x": 315,
+                "y": 150
+              },
+              {
+                "x": 270,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "leaving",
+            "type": "point",
+            "x": 67,
+            "y": 126,
+            "label": "14"
+          },
+          {
+            "id": "entering",
+            "type": "point",
+            "x": 292,
+            "y": 126,
+            "label": "?"
+          },
+          {
+            "id": "old",
+            "type": "segment",
+            "x1": 45,
+            "y1": 80,
+            "x2": 270,
+            "y2": 80,
+            "label": "5"
+          },
+          {
+            "id": "new",
+            "type": "segment",
+            "x1": 90,
+            "y1": 175,
+            "x2": 315,
+            "y2": 175,
+            "label": "5"
+          }
+        ],
+        "altTextAr": "ستة أيام مرتبة؛ نافذتان متداخلتان من خمسة أيام، مع خروج القراءة 14 ودخول قراءة مجهولة.",
+        "altTextEn": "Six consecutive days; overlapping five-day windows, with 14 leaving and an unknown entering."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-moving-origin",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 130,
+            "x2": 335,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 130,
+            "y1": 235,
+            "x2": 130,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "cart",
+            "type": "vector",
+            "x1": 130,
+            "y1": 130,
+            "x2": 280,
+            "y2": 160,
+            "label": "v1"
+          },
+          {
+            "id": "camera",
+            "type": "vector",
+            "x1": 130,
+            "y1": 130,
+            "x2": 190,
+            "y2": 40,
+            "label": "v2"
+          }
+        ],
+        "altTextAr": "محوران ومتجه سرعة العربة ومتجه سرعة مركبة التصوير، دون رسم السرعة النسبية.",
+        "altTextEn": "Axes with the cart and camera velocities, without the relative velocity."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-rotated-basis",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "E",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 320,
+            "y2": 110,
+            "label": "E"
+          },
+          {
+            "id": "W",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 35,
+            "y2": 110,
+            "label": "W"
+          },
+          {
+            "id": "N",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 170,
+            "y2": 20,
+            "label": "N"
+          },
+          {
+            "id": "S",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 170,
+            "y2": 235,
+            "label": "S"
+          },
+          {
+            "id": "d",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 270,
+            "y2": 185,
+            "label": "d"
+          }
+        ],
+        "altTextAr": "اتجاهات الشمال والجنوب والشرق والغرب ومتجه الإزاحة المعطى.",
+        "altTextEn": "Compass directions and the supplied displacement vector."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-return-path-efficiency",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "east",
+            "type": "vector",
+            "x1": 80,
+            "y1": 210,
+            "x2": 200,
+            "y2": 210,
+            "label": "6 m"
+          },
+          {
+            "id": "north",
+            "type": "vector",
+            "x1": 200,
+            "y1": 210,
+            "x2": 200,
+            "y2": 50,
+            "label": "8 m"
+          },
+          {
+            "id": "west",
+            "type": "vector",
+            "x1": 200,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50,
+            "label": "6 m"
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 80,
+            "y": 210,
+            "label": "A"
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 80,
+            "y": 50,
+            "label": "B"
+          }
+        ],
+        "altTextAr": "مسار الروبوت من نقطة البداية: 6 أمتار شرقاً، ثم 8 شمالاً، ثم 6 غرباً.",
+        "altTextEn": "Robot path from start: 6 m east, 8 m north, then 6 m west."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-fractional-segment",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "AB",
+            "type": "segment",
+            "x1": 50,
+            "y1": 210,
+            "x2": 290,
+            "y2": 50
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 50,
+            "y": 210,
+            "label": "A(-2,1)"
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 230,
+            "y": 90,
+            "label": "P"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 290,
+            "y": 50,
+            "label": "B(10,9)"
+          }
+        ],
+        "altTextAr": "قطعة من A(-2,1) إلى B(10,9) بمقياس متساوٍ في الاتجاهين. تقسمها P بنسبة AP إلى PB تساوي 3 إلى 1، دون كتابة إحداثيي P.",
+        "altTextEn": "Segment from A(-2,1) to B(10,9) at equal horizontal and vertical scale. P divides it in the ratio AP:PB=3:1; P coordinates are not labelled."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-grid-calibration",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "gx0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 40,
+            "x2": 55,
+            "y2": 220
+          },
+          {
+            "id": "gx1",
+            "type": "segment",
+            "x1": 100,
+            "y1": 40,
+            "x2": 100,
+            "y2": 220
+          },
+          {
+            "id": "gx2",
+            "type": "segment",
+            "x1": 145,
+            "y1": 40,
+            "x2": 145,
+            "y2": 220
+          },
+          {
+            "id": "gx3",
+            "type": "segment",
+            "x1": 190,
+            "y1": 40,
+            "x2": 190,
+            "y2": 220
+          },
+          {
+            "id": "gx4",
+            "type": "segment",
+            "x1": 235,
+            "y1": 40,
+            "x2": 235,
+            "y2": 220
+          },
+          {
+            "id": "gx5",
+            "type": "segment",
+            "x1": 280,
+            "y1": 40,
+            "x2": 280,
+            "y2": 220
+          },
+          {
+            "id": "gy0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 220,
+            "x2": 280,
+            "y2": 220
+          },
+          {
+            "id": "gy1",
+            "type": "segment",
+            "x1": 55,
+            "y1": 190,
+            "x2": 280,
+            "y2": 190
+          },
+          {
+            "id": "gy2",
+            "type": "segment",
+            "x1": 55,
+            "y1": 160,
+            "x2": 280,
+            "y2": 160
+          },
+          {
+            "id": "gy3",
+            "type": "segment",
+            "x1": 55,
+            "y1": 130,
+            "x2": 280,
+            "y2": 130
+          },
+          {
+            "id": "gy4",
+            "type": "segment",
+            "x1": 55,
+            "y1": 100,
+            "x2": 280,
+            "y2": 100
+          },
+          {
+            "id": "gy5",
+            "type": "segment",
+            "x1": 55,
+            "y1": 70,
+            "x2": 280,
+            "y2": 70
+          },
+          {
+            "id": "gy6",
+            "type": "segment",
+            "x1": 55,
+            "y1": 40,
+            "x2": 280,
+            "y2": 40
+          },
+          {
+            "id": "xl0",
+            "type": "point",
+            "x": 55,
+            "y": 230,
+            "label": "0"
+          },
+          {
+            "id": "xl1",
+            "type": "point",
+            "x": 100,
+            "y": 230,
+            "label": "1"
+          },
+          {
+            "id": "xl2",
+            "type": "point",
+            "x": 145,
+            "y": 230,
+            "label": "2"
+          },
+          {
+            "id": "xl3",
+            "type": "point",
+            "x": 190,
+            "y": 230,
+            "label": "3"
+          },
+          {
+            "id": "xl4",
+            "type": "point",
+            "x": 235,
+            "y": 230,
+            "label": "4"
+          },
+          {
+            "id": "xl5",
+            "type": "point",
+            "x": 280,
+            "y": 230,
+            "label": "5"
+          },
+          {
+            "id": "yl0",
+            "type": "point",
+            "x": 38,
+            "y": 220,
+            "label": "0"
+          },
+          {
+            "id": "yl1",
+            "type": "point",
+            "x": 38,
+            "y": 190,
+            "label": "1"
+          },
+          {
+            "id": "yl2",
+            "type": "point",
+            "x": 38,
+            "y": 160,
+            "label": "2"
+          },
+          {
+            "id": "yl3",
+            "type": "point",
+            "x": 38,
+            "y": 130,
+            "label": "3"
+          },
+          {
+            "id": "yl4",
+            "type": "point",
+            "x": 38,
+            "y": 100,
+            "label": "4"
+          },
+          {
+            "id": "yl5",
+            "type": "point",
+            "x": 38,
+            "y": 70,
+            "label": "5"
+          },
+          {
+            "id": "yl6",
+            "type": "point",
+            "x": 38,
+            "y": 40,
+            "label": "6"
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 100,
+            "y": 70,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 235,
+            "y": 160,
+            "label": "B"
+          }
+        ],
+        "altTextAr": "شبكة من ستة خطوط رأسية وسبعة أفقية، ونقطتا البداية (1,5) والنهاية (4,2)، كل خانة أفقية 3 أمتار وكل خانة رأسية 2 متر.",
+        "altTextEn": "Grid showing start (1,5) and end (4,2); horizontal cells represent 3 m and vertical cells 2 m."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-scale-time-speed",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 170,
+            "x2": 335,
+            "y2": 170,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 60,
+            "y1": 235,
+            "x2": 60,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "path",
+            "type": "segment",
+            "x1": 78,
+            "y1": 188,
+            "x2": 294,
+            "y2": 98
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 78,
+            "y": 188,
+            "label": "(1,-1)"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 294,
+            "y": 98,
+            "label": "(13,4)"
+          }
+        ],
+        "altTextAr": "موضعان A وB على شبكة إحداثية عند الزمنين المعطيين.",
+        "altTextEn": "Two given positions A and B at the stated times."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-basis-decomposition",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 130,
+            "x2": 335,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 70,
+            "y1": 235,
+            "x2": 70,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 98,
+            "y2": 102,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 98,
+            "y2": 158,
+            "label": "v"
+          },
+          {
+            "id": "target",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 294,
+            "y2": 74,
+            "label": "w"
+          }
+        ],
+        "altTextAr": "متجها الأساس u وv والمتجه المطلوب تمثيله، دون رسم معاملات التحليل.",
+        "altTextEn": "Basis vectors u and v and the target vector, without the decomposition coefficients."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-magnitude-two-reflections",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 90,
+            "x2": 335,
+            "y2": 90,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 235,
+            "x2": 180,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "before",
+            "type": "vector",
+            "x1": 180,
+            "y1": 90,
+            "x2": 306,
+            "y2": 126,
+            "label": "vi"
+          },
+          {
+            "id": "after",
+            "type": "vector",
+            "x1": 180,
+            "y1": 90,
+            "x2": 54,
+            "y2": 126,
+            "label": "vf"
+          }
+        ],
+        "altTextAr": "متجها السرعة قبل الارتداد وبعده من أصل مشترك، دون رسم متجه التغير.",
+        "altTextEn": "Before and after velocity vectors from a common origin, without the change vector."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-axis-reflected-line",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 110,
+            "x2": 335,
+            "y2": 110,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 150,
+            "y1": 235,
+            "x2": 150,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "original",
+            "type": "segment",
+            "x1": 140,
+            "y1": 230,
+            "x2": 240,
+            "y2": 30,
+            "label": "y=2x-5"
+          }
+        ],
+        "altTextAr": "المستقيم الأصلي على محورين، دون رسم صورته بعد الانعكاس.",
+        "altTextEn": "Original line on coordinate axes, with its reflected image omitted."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-translated-standard-form",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 150,
+            "x2": 335,
+            "y2": 150,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 105,
+            "y1": 235,
+            "x2": 105,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "original",
+            "type": "segment",
+            "x1": 85,
+            "y1": 240,
+            "x2": 205,
+            "y2": 60,
+            "label": "3x-2y=6"
+          },
+          {
+            "id": "shift",
+            "type": "vector",
+            "x1": 245,
+            "y1": 110,
+            "x2": 285,
+            "y2": 130,
+            "label": "(2,-1)"
+          }
+        ],
+        "altTextAr": "المستقيم الأصلي مع سهم يوضح اتجاه الإزاحة المعطاة دون رسم المستقيم المنقول.",
+        "altTextEn": "Original line and a separate arrow for the given translation, without the translated line."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-intercept-ratio",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 210,
+            "x2": 335,
+            "y2": 210,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 75,
+            "y1": 235,
+            "x2": 75,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 75,
+            "y1": 50,
+            "x2": 275,
+            "y2": 210
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 275,
+            "y": 210,
+            "label": "a"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 75,
+            "y": 50,
+            "label": "2a"
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 195,
+            "y": 146,
+            "label": "P"
+          }
+        ],
+        "altTextAr": "مستقيم يقطع المحورين الموجبين عند A وB، مع نقطة معطاة P على المستقيم. الرسم رمزي.",
+        "altTextEn": "A schematic line cutting positive axes at A and B, with given point P on the line."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-clip-line-square",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 210,
+            "x2": 335,
+            "y2": 210,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 75,
+            "y1": 235,
+            "x2": 75,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "square",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 75,
+                "y": 210
+              },
+              {
+                "x": 235,
+                "y": 210
+              },
+              {
+                "x": 235,
+                "y": 50
+              },
+              {
+                "x": 75,
+                "y": 50
+              }
+            ]
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 75,
+            "y1": 170,
+            "x2": 195,
+            "y2": 50,
+            "label": "y=x+1"
+          },
+          {
+            "id": "x4",
+            "type": "point",
+            "x": 235,
+            "y": 210,
+            "label": "4"
+          },
+          {
+            "id": "y4",
+            "type": "point",
+            "x": 75,
+            "y": 50,
+            "label": "4"
+          }
+        ],
+        "altTextAr": "المربع المعطى والجزء من المستقيم y=x+1 الواقع داخله، دون قياسات محسوبة.",
+        "altTextEn": "The given square and the segment of y=x+1 within it, without calculated measurements."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-reciprocal-axis-scales",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 300
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 50,
+            "y1": 215,
+            "x2": 50,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 75,
+            "y1": 190,
+            "x2": 235,
+            "y2": 70
+          },
+          {
+            "id": "run",
+            "type": "segment",
+            "x1": 75,
+            "y1": 190,
+            "x2": 235,
+            "y2": 190,
+            "label": "4 cm"
+          },
+          {
+            "id": "rise",
+            "type": "segment",
+            "x1": 235,
+            "y1": 190,
+            "x2": 235,
+            "y2": 70,
+            "label": "3 cm"
+          },
+          {
+            "id": "scale-x",
+            "type": "point",
+            "x": 85,
+            "y": 249,
+            "label": "2 x units/cm"
+          },
+          {
+            "id": "scale-y",
+            "type": "point",
+            "x": 85,
+            "y": 272,
+            "label": "5 y units/cm"
+          }
+        ],
+        "altTextAr": "رسم يوضح صعود المستقيم 3 سم مقابل حركة أفقية 4 سم، مع مقياس أفقي وحدتان لكل سم ورأسي خمس وحدات لكل سم.",
+        "altTextEn": "Line plot with rise 3 cm over run 4 cm; horizontal scale 2 x units/cm and vertical scale 5 y units/cm."
+      }
+    },
+    {
+      "draftKey": "growth-v112-grade-8-perimeter-strict-design",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 220
+        },
+        "objects": [
+          {
+            "id": "frame",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 65,
+                "y": 55
+              },
+              {
+                "x": 275,
+                "y": 55
+              },
+              {
+                "x": 275,
+                "y": 160
+              },
+              {
+                "x": 65,
+                "y": 160
+              }
+            ]
+          },
+          {
+            "id": "width-label",
+            "type": "segment",
+            "x1": 43,
+            "y1": 55,
+            "x2": 43,
+            "y2": 160,
+            "label": "w"
+          },
+          {
+            "id": "length-label",
+            "type": "segment",
+            "x1": 65,
+            "y1": 182,
+            "x2": 275,
+            "y2": 182,
+            "label": "w+3"
+          }
+        ],
+        "altTextAr": "إطار مستطيل تخطيطي عرضه w وطوله w+3، دون تحديد القيمة العددية للعرض.",
+        "altTextEn": "Schematic rectangular frame with width w and length w+3, without specifying the numerical width."
+      }
+    },
+    {
+      "draftKey": "growth-v113-grade-9-rectangular-lattice-path",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "v0",
+            "type": "segment",
+            "x1": 65,
+            "y1": 45,
+            "x2": 65,
+            "y2": 189
+          },
+          {
+            "id": "v1",
+            "type": "segment",
+            "x1": 137,
+            "y1": 45,
+            "x2": 137,
+            "y2": 189
+          },
+          {
+            "id": "v2",
+            "type": "segment",
+            "x1": 209,
+            "y1": 45,
+            "x2": 209,
+            "y2": 189
+          },
+          {
+            "id": "v3",
+            "type": "segment",
+            "x1": 281,
+            "y1": 45,
+            "x2": 281,
+            "y2": 189
+          },
+          {
+            "id": "h0",
+            "type": "segment",
+            "x1": 65,
+            "y1": 45,
+            "x2": 281,
+            "y2": 45
+          },
+          {
+            "id": "h1",
+            "type": "segment",
+            "x1": 65,
+            "y1": 117,
+            "x2": 281,
+            "y2": 117
+          },
+          {
+            "id": "h2",
+            "type": "segment",
+            "x1": 65,
+            "y1": 189,
+            "x2": 281,
+            "y2": 189
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 65,
+            "y": 189,
+            "label": "S"
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 281,
+            "y": 45,
+            "label": "L"
+          },
+          {
+            "id": "east",
+            "type": "vector",
+            "x1": 80,
+            "y1": 224,
+            "x2": 152,
+            "y2": 224,
+            "label": "E"
+          },
+          {
+            "id": "north",
+            "type": "vector",
+            "x1": 320,
+            "y1": 185,
+            "x2": 320,
+            "y2": 113,
+            "label": "N"
+          }
+        ],
+        "altTextAr": "شبكة من ثلاثة فواصل أفقية شرقاً وفاصلين رأسيين شمالاً، البداية S أسفل اليسار والمكتبة L أعلى اليمين. لا مسار محدد.",
+        "altTextEn": "Grid with three eastward and two northward intervals. Start S at bottom left and library L at top right. No route is highlighted."
+      }
+    },
+    {
+      "draftKey": "growth-v108-grade-7-strict-space-capacity",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "shelf",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 28,
+                "y": 78
+              },
+              {
+                "x": 332,
+                "y": 78
+              },
+              {
+                "x": 332,
+                "y": 148
+              },
+              {
+                "x": 28,
+                "y": 148
+              }
+            ]
+          },
+          {
+            "id": "endBookRegion",
+            "type": "segment",
+            "x1": 215,
+            "y1": 78,
+            "x2": 215,
+            "y2": 148
+          },
+          {
+            "id": "sampleBook",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 28,
+                "y": 78
+              },
+              {
+                "x": 51.64,
+                "y": 78
+              },
+              {
+                "x": 51.64,
+                "y": 148
+              },
+              {
+                "x": 28,
+                "y": 148
+              }
+            ]
+          },
+          {
+            "id": "sample",
+            "type": "point",
+            "x": 29,
+            "y": 65,
+            "label": "7 cm"
+          },
+          {
+            "id": "books",
+            "type": "point",
+            "x": 95,
+            "y": 118,
+            "label": "n books"
+          },
+          {
+            "id": "empty",
+            "type": "point",
+            "x": 229,
+            "y": 118,
+            "label": ">13 cm"
+          },
+          {
+            "id": "width",
+            "type": "segment",
+            "x1": 28,
+            "y1": 183,
+            "x2": 332,
+            "y2": 183,
+            "label": "90 cm"
+          }
+        ],
+        "altTextAr": "رسم تخطيطي لرف طوله 90 سم، جزء الكتب يضم n كتباً عرض الواحد 7 سم، والجزء الفارغ يجب أن يزيد على 13 سم. الحدود رمزية وليست حلاً مرسوماً بالمقياس.",
+        "altTextEn": "Schematic 90 cm shelf: a region of n books each 7 cm wide, and empty space greater than 13 cm. The boundaries are symbolic, not a scaled solution."
+      }
+    },
+    {
+      "draftKey": "v94-balance-weights",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "beam",
+            "type": "segment",
+            "x1": 45,
+            "y1": 100,
+            "x2": 315,
+            "y2": 100
+          },
+          {
+            "id": "pivot",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 100
+              },
+              {
+                "x": 155,
+                "y": 150
+              },
+              {
+                "x": 205,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "left1",
+            "type": "segment",
+            "x1": 70,
+            "y1": 100,
+            "x2": 50,
+            "y2": 175
+          },
+          {
+            "id": "left2",
+            "type": "segment",
+            "x1": 120,
+            "y1": 100,
+            "x2": 140,
+            "y2": 175
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 240,
+            "y1": 100,
+            "x2": 220,
+            "y2": 175
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 290,
+            "y1": 100,
+            "x2": 310,
+            "y2": 175
+          },
+          {
+            "id": "pan1",
+            "type": "segment",
+            "x1": 45,
+            "y1": 175,
+            "x2": 145,
+            "y2": 175
+          },
+          {
+            "id": "pan2",
+            "type": "segment",
+            "x1": 215,
+            "y1": 175,
+            "x2": 315,
+            "y2": 175
+          },
+          {
+            "id": "m1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 51,
+                "y": 140
+              },
+              {
+                "x": 71,
+                "y": 140
+              },
+              {
+                "x": 71,
+                "y": 170
+              },
+              {
+                "x": 51,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "m2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 73,
+                "y": 140
+              },
+              {
+                "x": 93,
+                "y": 140
+              },
+              {
+                "x": 93,
+                "y": 170
+              },
+              {
+                "x": 73,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "m3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 95,
+                "y": 140
+              },
+              {
+                "x": 115,
+                "y": 140
+              },
+              {
+                "x": 115,
+                "y": 170
+              },
+              {
+                "x": 95,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "two",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 117,
+                "y": 148
+              },
+              {
+                "x": 137,
+                "y": 148
+              },
+              {
+                "x": 137,
+                "y": 170
+              },
+              {
+                "x": 117,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "l1",
+            "type": "point",
+            "x": 54,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l2",
+            "type": "point",
+            "x": 76,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l3",
+            "type": "point",
+            "x": 98,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l4",
+            "type": "point",
+            "x": 120,
+            "y": 160,
+            "label": "2"
+          },
+          {
+            "id": "fourteen",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 238,
+                "y": 135
+              },
+              {
+                "x": 292,
+                "y": 135
+              },
+              {
+                "x": 292,
+                "y": 170
+              },
+              {
+                "x": 238,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "r",
+            "type": "point",
+            "x": 247,
+            "y": 155,
+            "label": "14 kg"
+          }
+        ],
+        "altTextAr": "ميزان متعادل، في كفة ثلاث كتل متساوية مجهولة وكتلة 2 كغ، وفي الأخرى 14 كغ. الرسم رمزي.",
+        "altTextEn": "Balanced scale: three equal unknown masses and 2 kg on one pan, 14 kg on the other. Schematic."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-error",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 190
+              },
+              {
+                "x": 312,
+                "y": 190
+              },
+              {
+                "x": 150,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 150,
+            "y1": 40,
+            "x2": 150,
+            "y2": 190,
+            "label": "5 cm"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 150,
+            "y1": 177,
+            "x2": 163,
+            "y2": 177
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 163,
+            "y1": 177,
+            "x2": 163,
+            "y2": 190
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 48,
+            "y1": 217,
+            "x2": 312,
+            "y2": 217,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مثلث قاعدته 8 سم وارتفاعه العمودي 5 سم؛ علامة الزاوية القائمة تحدد الارتفاع.",
+        "altTextEn": "Triangle with base 8 cm and perpendicular altitude 5 cm; right-angle mark identifies the altitude."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-cost",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 190
+              },
+              {
+                "x": 312,
+                "y": 190
+              },
+              {
+                "x": 150,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 150,
+            "y1": 40,
+            "x2": 150,
+            "y2": 190,
+            "label": "4 m"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 150,
+            "y1": 177,
+            "x2": 163,
+            "y2": 177
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 163,
+            "y1": 177,
+            "x2": 163,
+            "y2": 190
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 48,
+            "y1": 217,
+            "x2": 312,
+            "y2": 217,
+            "label": "6 m"
+          }
+        ],
+        "altTextAr": "لوح مثلث قاعدته 6 أمتار وارتفاعه العمودي 4 أمتار.",
+        "altTextEn": "Triangular panel with base 6 m and perpendicular height 4 m."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-tiles",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 190
+              },
+              {
+                "x": 312,
+                "y": 190
+              },
+              {
+                "x": 150,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 150,
+            "y1": 40,
+            "x2": 150,
+            "y2": 190,
+            "label": "4 cm"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 150,
+            "y1": 177,
+            "x2": 163,
+            "y2": 177
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 163,
+            "y1": 177,
+            "x2": 163,
+            "y2": 190
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 48,
+            "y1": 217,
+            "x2": 312,
+            "y2": 217,
+            "label": "5 cm"
+          }
+        ],
+        "altTextAr": "قطعة مثلثة واحدة، قاعدتها 5 سم وارتفاعها العمودي 4 سم. لا يوضح الرسم عدد القطع.",
+        "altTextEn": "One triangular piece with base 5 cm and perpendicular height 4 cm. Number of pieces is not shown."
+      }
+    },
+    {
+      "draftKey": "v98-area-bound",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 190
+              },
+              {
+                "x": 312,
+                "y": 190
+              },
+              {
+                "x": 150,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 150,
+            "y1": 40,
+            "x2": 150,
+            "y2": 190,
+            "label": "h"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 150,
+            "y1": 177,
+            "x2": 163,
+            "y2": 177
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 163,
+            "y1": 177,
+            "x2": 163,
+            "y2": 190
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 48,
+            "y1": 217,
+            "x2": 312,
+            "y2": 217,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مثلث بقاعدة 8 سم وارتفاع عمودي مجهول h. الرسم تخطيطي.",
+        "altTextEn": "Triangle with 8 cm base and unknown perpendicular height h. Schematic."
+      }
+    },
+    {
+      "draftKey": "v98-area-fraction",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "rect",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 35
+              },
+              {
+                "x": 312,
+                "y": 35
+              },
+              {
+                "x": 312,
+                "y": 211
+              },
+              {
+                "x": 48,
+                "y": 211
+              }
+            ]
+          },
+          {
+            "id": "tri",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 211
+              },
+              {
+                "x": 180,
+                "y": 211
+              },
+              {
+                "x": 110,
+                "y": 35
+              }
+            ]
+          },
+          {
+            "id": "baseHalf",
+            "type": "segment",
+            "x1": 48,
+            "y1": 234,
+            "x2": 180,
+            "y2": 234,
+            "label": "6 cm"
+          },
+          {
+            "id": "full",
+            "type": "segment",
+            "x1": 48,
+            "y1": 17,
+            "x2": 312,
+            "y2": 17,
+            "label": "12 cm"
+          },
+          {
+            "id": "height",
+            "type": "segment",
+            "x1": 330,
+            "y1": 35,
+            "x2": 330,
+            "y2": 211,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مستطيل 12 في 8 سم، بداخله مثلث قاعدته نصف طول المستطيل وارتفاعه يساوي عرضه.",
+        "altTextEn": "A 12 by 8 cm rectangle containing a triangle whose base is half the rectangle length and altitude equals its width."
+      }
+    },
+    {
+      "draftKey": "v99-grid-spacing",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "v0",
+            "type": "segment",
+            "x1": 36,
+            "y1": 25,
+            "x2": 36,
+            "y2": 201
+          },
+          {
+            "id": "v1",
+            "type": "segment",
+            "x1": 80,
+            "y1": 25,
+            "x2": 80,
+            "y2": 201
+          },
+          {
+            "id": "v2",
+            "type": "segment",
+            "x1": 124,
+            "y1": 25,
+            "x2": 124,
+            "y2": 201
+          },
+          {
+            "id": "v3",
+            "type": "segment",
+            "x1": 168,
+            "y1": 25,
+            "x2": 168,
+            "y2": 201
+          },
+          {
+            "id": "v4",
+            "type": "segment",
+            "x1": 212,
+            "y1": 25,
+            "x2": 212,
+            "y2": 201
+          },
+          {
+            "id": "v5",
+            "type": "segment",
+            "x1": 256,
+            "y1": 25,
+            "x2": 256,
+            "y2": 201
+          },
+          {
+            "id": "v6",
+            "type": "segment",
+            "x1": 300,
+            "y1": 25,
+            "x2": 300,
+            "y2": 201
+          },
+          {
+            "id": "h0",
+            "type": "segment",
+            "x1": 36,
+            "y1": 25,
+            "x2": 300,
+            "y2": 25
+          },
+          {
+            "id": "h1",
+            "type": "segment",
+            "x1": 36,
+            "y1": 69,
+            "x2": 300,
+            "y2": 69
+          },
+          {
+            "id": "h2",
+            "type": "segment",
+            "x1": 36,
+            "y1": 113,
+            "x2": 300,
+            "y2": 113
+          },
+          {
+            "id": "h3",
+            "type": "segment",
+            "x1": 36,
+            "y1": 157,
+            "x2": 300,
+            "y2": 157
+          },
+          {
+            "id": "h4",
+            "type": "segment",
+            "x1": 36,
+            "y1": 201,
+            "x2": 300,
+            "y2": 201
+          },
+          {
+            "id": "plot",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 80,
+                "y": 201
+              },
+              {
+                "x": 256,
+                "y": 201
+              },
+              {
+                "x": 168,
+                "y": 69
+              }
+            ]
+          },
+          {
+            "id": "height",
+            "type": "segment",
+            "x1": 168,
+            "y1": 69,
+            "x2": 168,
+            "y2": 201
+          },
+          {
+            "id": "scale",
+            "type": "segment",
+            "x1": 36,
+            "y1": 225,
+            "x2": 80,
+            "y2": 225,
+            "label": "2 m"
+          }
+        ],
+        "altTextAr": "شبكة مربعة، قاعدة المثلث أربعة مربعات أفقية ورأسه أعلى القاعدة بثلاثة مربعات. ضلع المربع يمثل مترين.",
+        "altTextEn": "Square grid: triangle base spans four cells and its vertex is three cells above the base. One cell edge represents two metres."
+      }
+    },
+    {
+      "draftKey": "v100-transfer-width",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "shelf",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 65
+              },
+              {
+                "x": 330,
+                "y": 65
+              },
+              {
+                "x": 330,
+                "y": 110
+              },
+              {
+                "x": 30,
+                "y": 110
+              }
+            ]
+          },
+          {
+            "id": "string",
+            "type": "segment",
+            "x1": 30,
+            "y1": 88,
+            "x2": 232,
+            "y2": 88
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 30,
+            "y": 88
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 232,
+            "y": 88
+          },
+          {
+            "id": "box",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 150
+              },
+              {
+                "x": 232,
+                "y": 150
+              },
+              {
+                "x": 232,
+                "y": 215
+              },
+              {
+                "x": 30,
+                "y": 215
+              }
+            ]
+          },
+          {
+            "id": "width",
+            "type": "segment",
+            "x1": 30,
+            "y1": 236,
+            "x2": 232,
+            "y2": 236
+          }
+        ],
+        "altTextAr": "خيط بطول عرض الصندوق، موضوع من حافة الرف اليسرى، وينتهي قبل الحافة اليمنى. عرض الصندوق ممثل أسفل الرف.",
+        "altTextEn": "String equal to the box width starts at the left shelf edge and ends before its right edge. Box width shown below."
+      }
+    },
+    {
+      "draftKey": "v101-shifted-strips",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "a0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 40,
+                "y": 48
+              },
+              {
+                "x": 96,
+                "y": 48
+              },
+              {
+                "x": 96,
+                "y": 96
+              },
+              {
+                "x": 40,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 40,
+                "y": 148
+              },
+              {
+                "x": 96,
+                "y": 148
+              },
+              {
+                "x": 96,
+                "y": 196
+              },
+              {
+                "x": 40,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an0",
+            "type": "point",
+            "x": 61,
+            "y": 74,
+            "label": "1"
+          },
+          {
+            "id": "bn0",
+            "type": "point",
+            "x": 61,
+            "y": 174,
+            "label": "1"
+          },
+          {
+            "id": "a1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 96,
+                "y": 48
+              },
+              {
+                "x": 152,
+                "y": 48
+              },
+              {
+                "x": 152,
+                "y": 96
+              },
+              {
+                "x": 96,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 96,
+                "y": 148
+              },
+              {
+                "x": 152,
+                "y": 148
+              },
+              {
+                "x": 152,
+                "y": 196
+              },
+              {
+                "x": 96,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an1",
+            "type": "point",
+            "x": 117,
+            "y": 74,
+            "label": "2"
+          },
+          {
+            "id": "bn1",
+            "type": "point",
+            "x": 117,
+            "y": 174,
+            "label": "2"
+          },
+          {
+            "id": "a2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 152,
+                "y": 48
+              },
+              {
+                "x": 208,
+                "y": 48
+              },
+              {
+                "x": 208,
+                "y": 96
+              },
+              {
+                "x": 152,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 152,
+                "y": 148
+              },
+              {
+                "x": 208,
+                "y": 148
+              },
+              {
+                "x": 208,
+                "y": 196
+              },
+              {
+                "x": 152,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an2",
+            "type": "point",
+            "x": 173,
+            "y": 74,
+            "label": "3"
+          },
+          {
+            "id": "bn2",
+            "type": "point",
+            "x": 173,
+            "y": 174,
+            "label": "3"
+          },
+          {
+            "id": "a3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 208,
+                "y": 48
+              },
+              {
+                "x": 264,
+                "y": 48
+              },
+              {
+                "x": 264,
+                "y": 96
+              },
+              {
+                "x": 208,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 208,
+                "y": 148
+              },
+              {
+                "x": 264,
+                "y": 148
+              },
+              {
+                "x": 264,
+                "y": 196
+              },
+              {
+                "x": 208,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an3",
+            "type": "point",
+            "x": 229,
+            "y": 74,
+            "label": "4"
+          },
+          {
+            "id": "bn3",
+            "type": "point",
+            "x": 229,
+            "y": 174,
+            "label": "4"
+          },
+          {
+            "id": "a4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 264,
+                "y": 48
+              },
+              {
+                "x": 320,
+                "y": 48
+              },
+              {
+                "x": 320,
+                "y": 96
+              },
+              {
+                "x": 264,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 264,
+                "y": 148
+              },
+              {
+                "x": 320,
+                "y": 148
+              },
+              {
+                "x": 320,
+                "y": 196
+              },
+              {
+                "x": 264,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an4",
+            "type": "point",
+            "x": 285,
+            "y": 74,
+            "label": "5"
+          },
+          {
+            "id": "bn4",
+            "type": "point",
+            "x": 285,
+            "y": 174,
+            "label": "5"
+          },
+          {
+            "id": "red",
+            "type": "segment",
+            "x1": 40,
+            "y1": 32,
+            "x2": 208,
+            "y2": 32,
+            "label": "R"
+          },
+          {
+            "id": "blue",
+            "type": "segment",
+            "x1": 152,
+            "y1": 132,
+            "x2": 320,
+            "y2": 132,
+            "label": "B"
+          }
+        ],
+        "altTextAr": "صفان من خمس بلاطات متساوية، الشريط R يغطي 1 إلى 3 والشريط B يغطي 3 إلى 5. R أحمر وB أزرق، ولا يعتمد التمييز على اللون.",
+        "altTextEn": "Two rows of five equal tiles. Strip R covers 1–3, strip B covers 3–5. R means red and B blue; distinction does not depend on colour."
+      }
+    },
+    {
+      "draftKey": "v104-1",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "left",
+            "type": "segment",
+            "x1": 100,
+            "y1": 30,
+            "x2": 100,
+            "y2": 225
+          },
+          {
+            "id": "bottom",
+            "type": "segment",
+            "x1": 100,
+            "y1": 225,
+            "x2": 240,
+            "y2": 225
+          },
+          {
+            "id": "right",
+            "type": "segment",
+            "x1": 240,
+            "y1": 30,
+            "x2": 240,
+            "y2": 225
+          },
+          {
+            "id": "tick0",
+            "type": "segment",
+            "x1": 100,
+            "y1": 185,
+            "x2": 123,
+            "y2": 185,
+            "label": "200"
+          },
+          {
+            "id": "tick1",
+            "type": "segment",
+            "x1": 100,
+            "y1": 157,
+            "x2": 123,
+            "y2": 157
+          },
+          {
+            "id": "tick2",
+            "type": "segment",
+            "x1": 100,
+            "y1": 129,
+            "x2": 123,
+            "y2": 129
+          },
+          {
+            "id": "tick3",
+            "type": "segment",
+            "x1": 100,
+            "y1": 101,
+            "x2": 123,
+            "y2": 101
+          },
+          {
+            "id": "tick4",
+            "type": "segment",
+            "x1": 100,
+            "y1": 73,
+            "x2": 123,
+            "y2": 73
+          },
+          {
+            "id": "tick5",
+            "type": "segment",
+            "x1": 100,
+            "y1": 45,
+            "x2": 123,
+            "y2": 45,
+            "label": "300"
+          },
+          {
+            "id": "meniscus0",
+            "type": "segment",
+            "x1": 100,
+            "y1": 119,
+            "x2": 117.5,
+            "y2": 123.375
+          },
+          {
+            "id": "meniscus1",
+            "type": "segment",
+            "x1": 117.5,
+            "y1": 123.375,
+            "x2": 135,
+            "y2": 126.5
+          },
+          {
+            "id": "meniscus2",
+            "type": "segment",
+            "x1": 135,
+            "y1": 126.5,
+            "x2": 152.5,
+            "y2": 128.375
+          },
+          {
+            "id": "meniscus3",
+            "type": "segment",
+            "x1": 152.5,
+            "y1": 128.375,
+            "x2": 170,
+            "y2": 129
+          },
+          {
+            "id": "meniscus4",
+            "type": "segment",
+            "x1": 170,
+            "y1": 129,
+            "x2": 187.5,
+            "y2": 128.375
+          },
+          {
+            "id": "meniscus5",
+            "type": "segment",
+            "x1": 187.5,
+            "y1": 128.375,
+            "x2": 205,
+            "y2": 126.5
+          },
+          {
+            "id": "meniscus6",
+            "type": "segment",
+            "x1": 205,
+            "y1": 126.5,
+            "x2": 222.5,
+            "y2": 123.375
+          },
+          {
+            "id": "meniscus7",
+            "type": "segment",
+            "x1": 222.5,
+            "y1": 123.375,
+            "x2": 240,
+            "y2": 119
+          }
+        ],
+        "altTextAr": "أسطوانة مدرجة؛ خمس فواصل متساوية بين 200 و300 مل. أدنى نقطة في السطح المقعر تقع عند التدريجة الثانية فوق 200 مل.",
+        "altTextEn": "Graduated cylinder: five equal intervals between 200 and 300 mL. The bottom of the concave meniscus is at the second tick above 200 mL."
+      }
+    },
+    {
+      "draftKey": "growth-v106-grade-7-split-three",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "bar",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 95
+              },
+              {
+                "x": 330,
+                "y": 95
+              },
+              {
+                "x": 330,
+                "y": 150
+              },
+              {
+                "x": 30,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "cut1",
+            "type": "segment",
+            "x1": 100,
+            "y1": 95,
+            "x2": 100,
+            "y2": 150
+          },
+          {
+            "id": "cut2",
+            "type": "segment",
+            "x1": 230,
+            "y1": 95,
+            "x2": 230,
+            "y2": 150
+          },
+          {
+            "id": "p1",
+            "type": "point",
+            "x": 51,
+            "y": 122,
+            "label": "x"
+          },
+          {
+            "id": "p2",
+            "type": "point",
+            "x": 144,
+            "y": 122,
+            "label": "2x"
+          },
+          {
+            "id": "p3",
+            "type": "point",
+            "x": 252,
+            "y": 122,
+            "label": "x+4"
+          },
+          {
+            "id": "total",
+            "type": "segment",
+            "x1": 30,
+            "y1": 183,
+            "x2": 330,
+            "y2": 183,
+            "label": "40 cm"
+          }
+        ],
+        "altTextAr": "شريط طوله 40 سم مقسم إلى ثلاثة أجزاء رمزية أطوالها x و2x وx+4. الرسم غير مرسوم بمقياس.",
+        "altTextEn": "A 40 cm strip split into symbolic parts x, 2x and x+4. Not to scale."
+      }
+    }
+  ],
+  "solutionHolds": [
+    {
+      "draftKey": "growth-v125-grade-12-tangent-axis-centre",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v127-grade-12-discrete-angle",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v118-grade-11-time-above-height",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v121-grade-11-nearest-point",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-nested-ray-membership",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-translate-solution-set",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-decimal-clear-scale",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-disjoint-rays-union",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-empty-overlap",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-rounding-band",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-interval-reflection",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-grid-half-steps",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-distance-tolerance",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-interval-overlap-length",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-unequal-bag-paths",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-first-repeat-third",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-cropped-dice-diagonal",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-threshold-redraw",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-nested-event-bounds",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v113-grade-9-identical-tokens-bins",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-two-models-interpolation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-percent-mixture",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-affine-inversion",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-fractional-clear-both-sides",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v114-grade-9-changing-length-overlap",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V113_V114_BATCH03_OFFLINE_20261201.json",
+        "blob": "637042855bb394c4a0aec9e53559adc93dfeafe5"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v107-grade-7-equal-service-cost",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-distribution-error-two-terms",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-deduction-order-of-expressions",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v110-grade-8-stopped-coin-records",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v111-grade-8-digit-cards-leading-zero",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v111-grade-8-one-between-lineups",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v111-grade-8-rounded-rate-compatible-count",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "v98-equal-area-rectangle",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "v99-hinged-rods",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "v105-4",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "v105-8",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    }
+  ],
+  "holds": [
+    "No production payload, ProblemId, API URL, credentials or solution scene in question fixtures. 60 fixtures are candidate data for isolated QA only, not semantically proven spoiler-free.",
+    "Tests are JS partition/projection checks, not C# or actual HTTP integration tests. No runtime Web, Flutter, PDF or Word tests.",
+    "Need independent visual review, actual renderer tests and separately designed server-controlled solution-only visibility before any attachment. Do not hide solution data with CSS."
+  ]
+}

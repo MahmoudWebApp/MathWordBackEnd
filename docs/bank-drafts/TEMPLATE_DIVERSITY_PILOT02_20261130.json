@@ -1,0 +1,685 @@
+{
+  "status": "OFFLINE_TEMPLATE_DIVERSITY_CANDIDATES_ONLY",
+  "checks": {
+    "reviewedTemplateProblems": 19,
+    "reviewedNeighboringSkillProblems": 72,
+    "skillGroups": 5,
+    "replacementCandidates": 6,
+    "checkedLearnerRecords": 0,
+    "productionWrites": false
+  },
+  "proposals": [
+    {
+      "problemId": 95,
+      "source": {
+        "CategoryId": 12,
+        "Id": 95,
+        "StageId": 3,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 369,
+            "order": 1,
+            "value": "\\frac{1}{32}"
+          },
+          {
+            "correct": false,
+            "id": 370,
+            "order": 2,
+            "value": "\\frac{5}{32}"
+          },
+          {
+            "correct": false,
+            "id": 371,
+            "order": 3,
+            "value": "\\frac{6}{32}"
+          },
+          {
+            "correct": true,
+            "id": 372,
+            "order": 4,
+            "value": "\\frac{10}{32}"
+          }
+        ],
+        "skills": [
+          {
+            "id": 55,
+            "primary": true
+          }
+        ],
+        "solution_hash": "b907e5398f7bd9498ded45ca0a8c7899",
+        "source_hash": "7a6c4c12fa2c1328fea79e6462c21440",
+        "title_hash": "7a6c4c12fa2c1328fea79e6462c21440",
+        "tracks": null
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "صورتان متتاليتان بالضبط",
+          "En": "Exactly two consecutive heads"
+        },
+        "question": {
+          "Ar": "نرمي قطعة نقد عادلة خمس مرات مستقلة. ما احتمال ظهور وجه الصورة مرتين بالضبط، على أن تكون الرميتان اللتان تظهر فيهما الصورة متتاليتين؟",
+          "En": "A fair coin is tossed independently five times. What is the probability of exactly two heads, with the two heads occurring consecutively?"
+        },
+        "options": [
+          "\\frac{1}{16}",
+          "\\frac{1}{8}",
+          "\\frac{5}{16}",
+          "\\frac{1}{4}"
+        ],
+        "key": "\\frac{1}{8}",
+        "hints": [
+          {
+            "Ar": "احسب عدد مواضع بداية زوج متتالٍ من الرميات الخمس.",
+            "En": "Count possible starting positions of a consecutive pair in five tosses."
+          },
+          {
+            "Ar": "في كل حالة يجب أن تظهر الكتابة في الرميات الثلاث الباقية.",
+            "En": "In each case the other three tosses must be tails."
+          }
+        ],
+        "idea": {
+          "Ar": "نعدّ مواضع زوج الصور المتتالي فقط، ولا نختار أي زوج من المواضع.",
+          "En": "Count consecutive head positions, not arbitrary pairs."
+        },
+        "formula": "P=\\frac{N_A}{2^5}",
+        "steps": [
+          {
+            "Ar": "يمكن أن تبدأ الصورتان عند الرمية الأولى أو الثانية أو الثالثة أو الرابعة.",
+            "En": "The head pair can start at toss 1, 2, 3 or 4."
+          },
+          {
+            "Ar": "لكل بداية ناتج واحد فقط لأن بقية الرميات كتابة، فتوجد أربعة نواتج ملائمة من 32.",
+            "En": "Each start determines one sequence because all other tosses are tails, giving four favorable outcomes out of 32."
+          }
+        ],
+        "sub": "\\frac4{32}=\\frac18",
+        "verification": "\\frac{1}{8}\\times32=4",
+        "common": {
+          "Ar": "لا تعدّ جميع اختيارات موضعي الصورة لأن المطلوب التجاور.",
+          "En": "Do not count all pairs of positions; adjacency is required."
+        },
+        "reasons": [
+          {
+            "Ar": "يمثل حالتين فقط بدلاً من أربع.",
+            "En": "Counts only two outcomes rather than four."
+          },
+          null,
+          {
+            "Ar": "هذا احتمال صورتين بالضبط دون شرط التجاور.",
+            "En": "This is the probability of exactly two heads without the adjacency condition."
+          },
+          {
+            "Ar": "يمثل ثمانية نواتج بدلاً من أربعة.",
+            "En": "Counts eight outcomes rather than four."
+          }
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    },
+    {
+      "problemId": 113,
+      "source": {
+        "CategoryId": 15,
+        "Id": 113,
+        "StageId": 4,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 441,
+            "order": 1,
+            "value": "4e^{-3x}"
+          },
+          {
+            "correct": false,
+            "id": 442,
+            "order": 2,
+            "value": "e^{3x}"
+          },
+          {
+            "correct": false,
+            "id": 443,
+            "order": 3,
+            "value": "4+3x"
+          },
+          {
+            "correct": true,
+            "id": 444,
+            "order": 4,
+            "value": "4e^{3x}"
+          }
+        ],
+        "skills": [
+          {
+            "id": 66,
+            "primary": true
+          }
+        ],
+        "solution_hash": "f441f228b9e2c65225901237aaaa88fd",
+        "source_hash": "d95cba83558bfaaf0748bda8bdd95d6f",
+        "title_hash": "bb7a555c1411df00d2d6c649251a78aa",
+        "tracks": [
+          15,
+          21
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "زمن انخفاض كمية أسية إلى النصف",
+          "En": "Half-life from an exponential differential equation"
+        },
+        "question": {
+          "Ar": "تتناقص كمية موجبة $y(t)$ وفق المعادلة $y'=-3y$، حيث $y(0)=8$. بعد كم وحدة زمنية تصبح الكمية 4؟",
+          "En": "A positive quantity $y(t)$ decreases according to $y'=-3y$, with $y(0)=8$. After how many time units does it reach 4?"
+        },
+        "options": [
+          "\\ln2",
+          "\\frac{\\ln2}{3}",
+          "3\\ln2",
+          "-\\frac{\\ln2}{3}"
+        ],
+        "key": "\\frac{\\ln2}{3}",
+        "hints": [
+          {
+            "Ar": "أوجد الحل الذي يحقق الشرط الابتدائي.",
+            "En": "Find the solution satisfying the initial condition."
+          },
+          {
+            "Ar": "ساوِ الكمية بأربعة واستخدم اللوغاريتم الطبيعي.",
+            "En": "Set the quantity to four and take natural logs."
+          }
+        ],
+        "idea": {
+          "Ar": "زمن الانخفاض للنصف ينتج عن حل المعادلة الأسية للزمن.",
+          "En": "Find the half-life by solving the exponential equation for time."
+        },
+        "formula": "y(t)=y(0)e^{-3t}",
+        "steps": [
+          {
+            "Ar": "من الشرط الابتدائي نحصل على $y(t)=8e^{-3t}$.",
+            "En": "The initial condition gives $y(t)=8e^{-3t}$."
+          },
+          {
+            "Ar": "إذا أصبحت الكمية 4، فإن $e^{-3t}=1/2$، ومنه $-3t=-\\ln2$.",
+            "En": "At quantity 4, $e^{-3t}=1/2$, hence $-3t=-\\ln2$."
+          }
+        ],
+        "sub": "t=\\frac{\\ln2}{3}",
+        "verification": "8e^{-3(\\ln2/3)}=4",
+        "common": {
+          "Ar": "لا تعكس إشارة الزمن ولا تضرب في معامل التناقص بدلاً من القسمة عليه.",
+          "En": "Do not reverse the sign of time or multiply by the decay coefficient instead of dividing."
+        },
+        "reasons": [
+          {
+            "Ar": "يهمل معامل التناقص 3.",
+            "En": "Omits the decay coefficient 3."
+          },
+          null,
+          {
+            "Ar": "يضرب في 3 بدلاً من القسمة عليه.",
+            "En": "Multiplies by 3 rather than dividing."
+          },
+          {
+            "Ar": "الزمن السالب لا يمثل لحظة لاحقة لبداية التناقص.",
+            "En": "Negative time is not after the start of decay."
+          }
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    },
+    {
+      "problemId": 202,
+      "source": {
+        "CategoryId": 2,
+        "Id": 202,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 797,
+            "order": 1,
+            "value": "12"
+          },
+          {
+            "correct": false,
+            "id": 798,
+            "order": 2,
+            "value": "14"
+          },
+          {
+            "correct": false,
+            "id": 799,
+            "order": 3,
+            "value": "9"
+          },
+          {
+            "correct": true,
+            "id": 800,
+            "order": 4,
+            "value": "11"
+          }
+        ],
+        "skills": [
+          {
+            "id": 11,
+            "primary": true
+          }
+        ],
+        "solution_hash": "b4c55d7d99bda71d92c8daec8d4114c8",
+        "source_hash": "7a188ac040311717f04d61b6a4d5341b",
+        "title_hash": "164f23e6afb8de9fa21bb9f955509513",
+        "tracks": [
+          5
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "التعويض في تعبير متناقص",
+          "En": "Substitution in a decreasing expression"
+        },
+        "question": {
+          "Ar": "في التعبير $30-4x$، إذا تغيرت قيمة $x$ من 3 إلى 5، فما مقدار انخفاض قيمة التعبير؟",
+          "En": "For the expression $30-4x$, if $x$ changes from 3 to 5, by how much does the expression decrease?"
+        },
+        "options": [
+          "2",
+          "8",
+          "10",
+          "18"
+        ],
+        "key": "8",
+        "hints": [
+          {
+            "Ar": "عوّض بالقيمة 3 أولاً ثم بالقيمة 5.",
+            "En": "Substitute 3 first, then 5."
+          },
+          {
+            "Ar": "اطرح القيمة الجديدة من القديمة لإيجاد مقدار الانخفاض.",
+            "En": "Subtract the new value from the old value to find the decrease."
+          }
+        ],
+        "idea": {
+          "Ar": "نقارن قيمتين للتعبير نفسه بعد التعويض.",
+          "En": "Compare two values of the same expression after substitution."
+        },
+        "formula": "D=f(3)-f(5)",
+        "steps": [
+          {
+            "Ar": "عند $x=3$ تكون القيمة $30-12=18$.",
+            "En": "At $x=3$, the value is $30-12=18$."
+          },
+          {
+            "Ar": "عند $x=5$ تكون القيمة $30-20=10$.",
+            "En": "At $x=5$, the value is $30-20=10$."
+          }
+        ],
+        "sub": "18-10=8",
+        "verification": "4\\times(5-3)=8",
+        "common": {
+          "Ar": "لا تخلط فرق قيم المتغير بفرق قيم التعبير.",
+          "En": "Do not confuse the input difference with the expression-value difference."
+        },
+        "reasons": [
+          {
+            "Ar": "هذا تغير قيمة المتغير فقط.",
+            "En": "This is only the input change."
+          },
+          null,
+          {
+            "Ar": "هذه قيمة التعبير الجديدة، لا مقدار الانخفاض.",
+            "En": "This is the new expression value, not the decrease."
+          },
+          {
+            "Ar": "هذه قيمة التعبير القديمة.",
+            "En": "This is the old expression value."
+          }
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    },
+    {
+      "problemId": 204,
+      "source": {
+        "CategoryId": 3,
+        "Id": 204,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 805,
+            "order": 1,
+            "value": "31"
+          },
+          {
+            "correct": false,
+            "id": 806,
+            "order": 2,
+            "value": "33"
+          },
+          {
+            "correct": false,
+            "id": 807,
+            "order": 3,
+            "value": "28"
+          },
+          {
+            "correct": true,
+            "id": 808,
+            "order": 4,
+            "value": "30"
+          }
+        ],
+        "skills": [
+          {
+            "id": 15,
+            "primary": true
+          }
+        ],
+        "solution_hash": "bdf1ff01d4e3deec892d4bc245a1906d",
+        "source_hash": "a01220c9d69423bce12c5b46b6634503",
+        "title_hash": "a01220c9d69423bce12c5b46b6634503",
+        "tracks": [
+          5
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "زاوية تساوي مجموع الزاويتين الأخريين",
+          "En": "An angle equal to the sum of the others"
+        },
+        "question": {
+          "Ar": "في مثلث، قياس إحدى الزوايا الداخلية يساوي مجموع قياسي الزاويتين الأخريين. ما قياس هذه الزاوية بالدرجات؟",
+          "En": "One interior angle of a triangle equals the sum of its other two interior angles. Find the measure of that angle in degrees."
+        },
+        "options": [
+          "45",
+          "60",
+          "90",
+          "120"
+        ],
+        "key": "90",
+        "hints": [
+          {
+            "Ar": "سمِّ قياس الزاوية المطلوبة $x$.",
+            "En": "Call the required angle $x$."
+          },
+          {
+            "Ar": "مجموع قياسي الزاويتين الأخريين يساوي $x$ أيضاً.",
+            "En": "The sum of the other two angles is also $x$."
+          }
+        ],
+        "idea": {
+          "Ar": "مجموع الزوايا الداخلية 180 درجة، وهنا يتكون من مقدارين متساويين.",
+          "En": "The interior angles sum to 180 degrees, consisting here of two equal amounts."
+        },
+        "formula": "x+\\alpha+\\beta=180^\\circ,\\quad\\alpha+\\beta=x",
+        "steps": [
+          {
+            "Ar": "نعوّض عن مجموع الزاويتين الأخريين بالزاوية المطلوبة.",
+            "En": "Replace the sum of the other two angles by the required angle."
+          },
+          {
+            "Ar": "نحصل على $2x=180^\\circ$.",
+            "En": "This gives $2x=180^\\circ$."
+          }
+        ],
+        "sub": "x=180^\\circ\\div2=90^\\circ",
+        "verification": "90^\\circ+90^\\circ=180^\\circ",
+        "common": {
+          "Ar": "لا تفترض أن الزوايا الثلاث متساوية؛ المعطى يتعلق بمجموع زاويتين.",
+          "En": "Do not assume all three angles are equal; the condition concerns a sum of two angles."
+        },
+        "reasons": [
+          {
+            "Ar": "لو كانت 45 لكان المجموع 90 فقط.",
+            "En": "If it were 45, the total would be only 90."
+          },
+          {
+            "Ar": "لو كانت 60 لكان المجموع 120 فقط.",
+            "En": "If it were 60, the total would be only 120."
+          },
+          null,
+          {
+            "Ar": "لو كانت 120 لكان المجموع 240.",
+            "En": "If it were 120, the total would be 240."
+          }
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    },
+    {
+      "problemId": 206,
+      "source": {
+        "CategoryId": 4,
+        "Id": 206,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 813,
+            "order": 1,
+            "value": "17"
+          },
+          {
+            "correct": false,
+            "id": 814,
+            "order": 2,
+            "value": "8"
+          },
+          {
+            "correct": false,
+            "id": 815,
+            "order": 3,
+            "value": "9"
+          },
+          {
+            "correct": true,
+            "id": 816,
+            "order": 4,
+            "value": "7"
+          }
+        ],
+        "skills": [
+          {
+            "id": 20,
+            "primary": true
+          }
+        ],
+        "solution_hash": "c7a0ccf08041c4ac7df92a602ee0ac64",
+        "source_hash": "c08c7db7fc1032f898e94df3a01c9499",
+        "title_hash": "c08c7db7fc1032f898e94df3a01c9499",
+        "tracks": [
+          4
+        ]
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "التمييز بين المنوال وتكراره",
+          "En": "Distinguish a mode from its frequency"
+        },
+        "question": {
+          "Ar": "في البيانات $4,4,4,4,7,7,9$، ما الفرق بين المنوال وعدد مرات ظهوره؟",
+          "En": "For the data $4,4,4,4,7,7,9$, what is the difference between the mode and its frequency?"
+        },
+        "options": [
+          "0",
+          "1",
+          "3",
+          "4"
+        ],
+        "key": "0",
+        "hints": [
+          {
+            "Ar": "حدد القيمة الأكثر تكراراً.",
+            "En": "Identify the most frequent value."
+          },
+          {
+            "Ar": "احسب عدد مرات ظهورها، ثم أوجد الفرق.",
+            "En": "Count its occurrences, then find the difference."
+          }
+        ],
+        "idea": {
+          "Ar": "المنوال قيمة من البيانات، وتكراره عدد مرات ظهورها؛ قد يتساويان عددياً.",
+          "En": "The mode is a data value and its frequency is its occurrence count; they may be numerically equal."
+        },
+        "formula": "m=4,\\quad f(m)=4",
+        "steps": [
+          {
+            "Ar": "تظهر 4 أربع مرات، و7 مرتين، و9 مرة واحدة.",
+            "En": "4 occurs four times, 7 twice and 9 once."
+          },
+          {
+            "Ar": "المنوال 4 وتكراره 4، فنطرح العددين.",
+            "En": "The mode is 4 and its frequency is 4, so subtract them."
+          }
+        ],
+        "sub": "4-4=0",
+        "verification": "4+2+1=7",
+        "common": {
+          "Ar": "لا تعتبر تكرار المنوال تعريفاً للمنوال نفسه.",
+          "En": "Do not confuse the frequency of the mode with the mode's definition."
+        },
+        "reasons": [
+          null,
+          {
+            "Ar": "القيمتان متساويتان، فلا يوجد فرق مقداره 1.",
+            "En": "The two quantities are equal, so the difference is not 1."
+          },
+          {
+            "Ar": "الفرق ليس عدد مرات ظهور 4 ناقص مرة واحدة.",
+            "En": "The difference is not four occurrences minus one."
+          },
+          {
+            "Ar": "هذا المنوال وتكراره، لا الفرق بينهما.",
+            "En": "This is the mode and its frequency, not their difference."
+          }
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    },
+    {
+      "problemId": 315,
+      "source": {
+        "CategoryId": 12,
+        "Id": 315,
+        "StageId": 3,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 1249,
+            "order": 1,
+            "value": "\\frac{1}{16}"
+          },
+          {
+            "correct": false,
+            "id": 1250,
+            "order": 2,
+            "value": "\\frac{1}{33}"
+          },
+          {
+            "correct": false,
+            "id": 1251,
+            "order": 3,
+            "value": "\\frac{3}{32}"
+          },
+          {
+            "correct": true,
+            "id": 1252,
+            "order": 4,
+            "value": "\\frac{1}{32}"
+          }
+        ],
+        "skills": [
+          {
+            "id": 55,
+            "primary": true
+          }
+        ],
+        "solution_hash": "6d53a8273750367f5ddd8c1b7645334d",
+        "source_hash": "14b255f0342eb584a20192cc8e9984b9",
+        "title_hash": "14b255f0342eb584a20192cc8e9984b9",
+        "tracks": null
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "احتمال المتمم في خمس رميات",
+          "En": "Complement probability in five tosses"
+        },
+        "question": {
+          "Ar": "نرمي قطعة نقد عادلة خمس مرات مستقلة. ما احتمال ظهور وجه الكتابة مرة واحدة على الأقل؟",
+          "En": "A fair coin is tossed independently five times. What is the probability of at least one tail?"
+        },
+        "options": [
+          "\\frac{1}{32}",
+          "\\frac{5}{32}",
+          "\\frac{15}{16}",
+          "\\frac{31}{32}"
+        ],
+        "key": "\\frac{31}{32}",
+        "hints": [
+          {
+            "Ar": "ما الحدث الذي لا تظهر فيه الكتابة أبداً؟",
+            "En": "Which event contains no tails at all?"
+          },
+          {
+            "Ar": "اطرح احتمال هذا الحدث من 1.",
+            "En": "Subtract the probability of that event from 1."
+          }
+        ],
+        "idea": {
+          "Ar": "متمم ظهور الكتابة مرة على الأقل هو ظهور الصورة في كل الرميات.",
+          "En": "The complement of at least one tail is all heads."
+        },
+        "formula": "P(A)=1-P(A^c)",
+        "steps": [
+          {
+            "Ar": "احتمال الصورة في الرميات الخمس هو $(1/2)^5=1/32$.",
+            "En": "The probability of all five heads is $(1/2)^5=1/32$."
+          },
+          {
+            "Ar": "نطرح هذا الاحتمال من الواحد.",
+            "En": "Subtract that probability from one."
+          }
+        ],
+        "sub": "1-\\frac1{32}=\\frac{31}{32}",
+        "verification": "\\frac{31}{32}+\\frac1{32}=1",
+        "common": {
+          "Ar": "لا تخلط مرة على الأقل بمرة واحدة بالضبط.",
+          "En": "Do not confuse at least one with exactly one."
+        },
+        "reasons": [
+          {
+            "Ar": "هذا احتمال الحدث المتمم.",
+            "En": "This is the complement probability."
+          },
+          {
+            "Ar": "هذا احتمال كتابة واحدة بالضبط.",
+            "En": "This is the probability of exactly one tail."
+          },
+          {
+            "Ar": "هذا احتمال كتابة واحدة على الأقل في أربع رميات.",
+            "En": "This is the at-least-one-tail probability for four tosses."
+          },
+          null
+        ],
+        "visualReview": "TEXT_SUFFICIENT_FOR_STEM; solution illustration optional, actual display not tested"
+      },
+      "reviewStatus": "REPLACEMENT_CANDIDATE_ONLY"
+    }
+  ],
+  "notes": [
+    "Reviewed actual neighboring questions for skills 11,15,20,55,66. Proposed tasks are distinct from reviewed neighbors; 202 reverses direction of an existing increase-comparison skill, so assess educational value rather than treating it as wholly new. 315 uses complement of an all-heads question in the same family; retain enough direct practice while reviewing variety. 206 concept discrimination is deliberately simple but may benefit from a later example where mode and frequency differ. Full-bank semantic search and grade fit pending. 95 and 315 have no track assignment; retain until placement review. Preserve existing skill links unless approved otherwise. Earlier editorial drafts for replaced IDs must be superseded, not combined. No official schema, visual, or import tests. No production writes, deletions or changes to student data."
+  ]
+}

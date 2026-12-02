@@ -1,0 +1,1827 @@
+{
+  "batch": "V112",
+  "sourceHead": "0940b9b588b9be02f465ebe201214ea3d3b5425b",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and repair reconciliation, final curriculum review, amendment fingerprints, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v112-grade-8-rounding-band",
+      "family": "rounding-band",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مجال قراءة الميزان",
+          "En": "Scale reading interval"
+        },
+        "Question": {
+          "Ar": "يعرض ميزان الكتلة لأقرب كيلوغرام، ويقرّب النصف إلى الأعلى. أي مجال للكتلة الحقيقية $m$ يعطي قراءة $12$ كغ؟",
+          "En": "A scale displays mass to the nearest kilogram, rounding halves up. Which interval of actual masses $m$ produces a reading of $12$ kg?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11.5<m<12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "LatexCode": "11.5\\le m<12.5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "11.5<m\\le12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "LatexCode": "12\\le m<13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+            "En": "Locate the midpoints between adjacent readings."
+          },
+          {
+            "Ar": "اختبر كيف يقرّب الميزان كل نقطة منتصف.",
+            "En": "Apply the tie rule at each midpoint."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+            "En": "Locate the midpoints between adjacent readings."
+          },
+          "FormulaLatex": "12-0.5\\le m<12+0.5",
+          "Steps": [
+            {
+              "Ar": "تُقرّب الكتلة $11.5$ إلى $12$، فهي مشمولة.",
+              "En": "A mass of $11.5$ rounds to $12$, so it is included."
+            },
+            {
+              "Ar": "تُقرّب الكتلة $12.5$ إلى $13$، فهي مستبعدة.",
+              "En": "A mass of $12.5$ rounds to $13$, so it is excluded."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$[11.5,12.5)$",
+            "En": "$[11.5,12.5)$"
+          },
+          "Result": {
+            "Ar": "$11.5\\le m<12.5$",
+            "En": "$11.5\\le m<12.5$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثلاً يعطي كل من $11.5$ و$12.49$ القراءة $12$.",
+            "En": "For example, both $11.5$ and $12.49$ display as $12$."
+          },
+          "CommonError": {
+            "Ar": "يعكس إدراج نقطتي المنتصف.",
+            "En": "Reverses which midpoint is included."
+          }
+        }
+      },
+      "flat_ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.\n\n$12-0.5\\le m<12+0.5$\n\n1. تُقرّب الكتلة $11.5$ إلى $12$، فهي مشمولة.\n\n2. تُقرّب الكتلة $12.5$ إلى $13$، فهي مستبعدة.\n\n$[11.5,12.5)$\n\n$11.5\\le m<12.5$\n\nمثلاً يعطي كل من $11.5$ و$12.49$ القراءة $12$.\n\nيعكس إدراج نقطتي المنتصف.",
+      "flat_en": "Locate the midpoints between adjacent readings.\n\n$12-0.5\\le m<12+0.5$\n\n1. A mass of $11.5$ rounds to $12$, so it is included.\n\n2. A mass of $12.5$ rounds to $13$, so it is excluded.\n\n$[11.5,12.5)$\n\n$11.5\\le m<12.5$\n\nFor example, both $11.5$ and $12.49$ display as $12$.\n\nReverses which midpoint is included.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+            "En": "Locate the midpoints between adjacent readings."
+          },
+          {
+            "Ar": "اختبر كيف يقرّب الميزان كل نقطة منتصف.",
+            "En": "Apply the tie rule at each midpoint."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد نقطتي المنتصف بين القراءات المتجاورة.",
+            "En": "Locate the midpoints between adjacent readings."
+          },
+          "FormulaLatex": "12-0.5\\le m<12+0.5",
+          "Steps": [
+            {
+              "Ar": "تُقرّب الكتلة $11.5$ إلى $12$، فهي مشمولة.",
+              "En": "A mass of $11.5$ rounds to $12$, so it is included."
+            },
+            {
+              "Ar": "تُقرّب الكتلة $12.5$ إلى $13$، فهي مستبعدة.",
+              "En": "A mass of $12.5$ rounds to $13$, so it is excluded."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$[11.5,12.5)$",
+            "En": "$[11.5,12.5)$"
+          },
+          "Result": {
+            "Ar": "$11.5\\le m<12.5$",
+            "En": "$11.5\\le m<12.5$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثلاً يعطي كل من $11.5$ و$12.49$ القراءة $12$.",
+            "En": "For example, both $11.5$ and $12.49$ display as $12$."
+          },
+          "CommonError": {
+            "Ar": "يعكس إدراج نقطتي المنتصف.",
+            "En": "Reverses which midpoint is included."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-interval-reflection",
+      "family": "interval-reflection",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "انعكاس مجال على خط الأعداد",
+          "En": "Reflecting an interval"
+        },
+        "Question": {
+          "Ar": "يمتد مجال $x$ من $-2$ مشمولاً إلى $5$ غير مشمول. إذا كان $y=-x$، فما مجال $y$؟",
+          "En": "The interval for $x$ runs from $-2$ inclusive to $5$ exclusive. If $y=-x$, what is the interval for $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "[-5,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "LatexCode": "(-2,5]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "LatexCode": "(-5,2]",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "[-5,2]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اعكس كل حد حول الصفر.",
+            "En": "Reflect each endpoint across zero."
+          },
+          {
+            "Ar": "احتفظ بحالة كل حد عند صورته.",
+            "En": "Keep inclusion attached to the reflected endpoint."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اعكس كل حد حول الصفر.",
+            "En": "Reflect each endpoint across zero."
+          },
+          "FormulaLatex": "-2\\le x<5",
+          "Steps": [
+            {
+              "Ar": "صورة $-2$ هي $2$ وهي مشمولة.",
+              "En": "The image of $-2$ is $2$, which is included."
+            },
+            {
+              "Ar": "صورة $5$ هي $-5$ وهي مستبعدة، وترتيب الحدين ينعكس.",
+              "En": "The image of $5$ is $-5$, which is excluded, and the endpoint order reverses."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-5< -x\\le2$",
+            "En": "$-5< -x\\le2$"
+          },
+          "Result": {
+            "Ar": "$(-5,2]$",
+            "En": "$(-5,2]$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "القيمة $y=2$ تقابل $x=-2$ المسموح بها، أما $y=-5$ فتقابل $x=5$ المستبعدة.",
+            "En": "The value $y=2$ corresponds to allowed $x=-2$, while $y=-5$ corresponds to excluded $x=5$."
+          },
+          "CommonError": {
+            "Ar": "يشمل صورة الحد المستبعد.",
+            "En": "Includes the image of the excluded endpoint."
+          }
+        }
+      },
+      "flat_ar": "اعكس كل حد حول الصفر.\n\n$-2\\le x<5$\n\n1. صورة $-2$ هي $2$ وهي مشمولة.\n\n2. صورة $5$ هي $-5$ وهي مستبعدة، وترتيب الحدين ينعكس.\n\n$-5< -x\\le2$\n\n$(-5,2]$\n\nالقيمة $y=2$ تقابل $x=-2$ المسموح بها، أما $y=-5$ فتقابل $x=5$ المستبعدة.\n\nيشمل صورة الحد المستبعد.",
+      "flat_en": "Reflect each endpoint across zero.\n\n$-2\\le x<5$\n\n1. The image of $-2$ is $2$, which is included.\n\n2. The image of $5$ is $-5$, which is excluded, and the endpoint order reverses.\n\n$-5< -x\\le2$\n\n$(-5,2]$\n\nThe value $y=2$ corresponds to allowed $x=-2$, while $y=-5$ corresponds to excluded $x=5$.\n\nIncludes the image of the excluded endpoint.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اعكس كل حد حول الصفر.",
+            "En": "Reflect each endpoint across zero."
+          },
+          {
+            "Ar": "احتفظ بحالة كل حد عند صورته.",
+            "En": "Keep inclusion attached to the reflected endpoint."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اعكس كل حد حول الصفر.",
+            "En": "Reflect each endpoint across zero."
+          },
+          "FormulaLatex": "-2\\le x<5",
+          "Steps": [
+            {
+              "Ar": "صورة $-2$ هي $2$ وهي مشمولة.",
+              "En": "The image of $-2$ is $2$, which is included."
+            },
+            {
+              "Ar": "صورة $5$ هي $-5$ وهي مستبعدة، وترتيب الحدين ينعكس.",
+              "En": "The image of $5$ is $-5$, which is excluded, and the endpoint order reverses."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-5< -x\\le2$",
+            "En": "$-5< -x\\le2$"
+          },
+          "Result": {
+            "Ar": "$(-5,2]$",
+            "En": "$(-5,2]$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "القيمة $y=2$ تقابل $x=-2$ المسموح بها، أما $y=-5$ فتقابل $x=5$ المستبعدة.",
+            "En": "The value $y=2$ corresponds to allowed $x=-2$, while $y=-5$ corresponds to excluded $x=5$."
+          },
+          "CommonError": {
+            "Ar": "يشمل صورة الحد المستبعد.",
+            "En": "Includes the image of the excluded endpoint."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-grid-half-steps",
+      "family": "grid-half-steps",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "علامات نصفية على مسطرة",
+          "En": "Half-unit marks"
+        },
+        "Question": {
+          "Ar": "على مسطرة علامة عند كل مضاعف للعدد $0.5$. كم علامة يقع إحداثيها $x$ ضمن $-1.2<x\\le1.5$؟",
+          "En": "A ruler has a mark at every multiple of $0.5$. How many marks have coordinates $x$ satisfying $-1.2<x\\le1.5$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+            "En": "Find the first half-unit multiple above the lower endpoint."
+          },
+          {
+            "Ar": "تحرّك بنصف وحدة في كل خطوة، وأدرج الحد الأعلى إذا كان علامة.",
+            "En": "Move half a unit per step and include the upper endpoint if it is marked."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+            "En": "Find the first half-unit multiple above the lower endpoint."
+          },
+          "FormulaLatex": "x=k/2,\\quad k\\in\\mathbb Z",
+          "Steps": [
+            {
+              "Ar": "بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.",
+              "En": "Multiplying by $2$ gives $-2.4<k\\le3$."
+            },
+            {
+              "Ar": "القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.",
+              "En": "The integer values run from $-2$ through $3$ inclusive."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$3-(-2)+1=6$",
+            "En": "$3-(-2)+1=6$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العلامات هي $-1,-0.5,0,0.5,1,1.5$.",
+            "En": "The marks are $-1,-0.5,0,0.5,1,1.5$."
+          },
+          "CommonError": {
+            "Ar": "يحصي الفواصل بدلاً من العلامات.",
+            "En": "Counts gaps rather than marks."
+          }
+        }
+      },
+      "flat_ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.\n\n$x=k/2,\\quad k\\in\\mathbb Z$\n\n1. بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.\n\n2. القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.\n\n$3-(-2)+1=6$\n\n$6$\n\nالعلامات هي $-1,-0.5,0,0.5,1,1.5$.\n\nيحصي الفواصل بدلاً من العلامات.",
+      "flat_en": "Find the first half-unit multiple above the lower endpoint.\n\n$x=k/2,\\quad k\\in\\mathbb Z$\n\n1. Multiplying by $2$ gives $-2.4<k\\le3$.\n\n2. The integer values run from $-2$ through $3$ inclusive.\n\n$3-(-2)+1=6$\n\n$6$\n\nThe marks are $-1,-0.5,0,0.5,1,1.5$.\n\nCounts gaps rather than marks.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+            "En": "Find the first half-unit multiple above the lower endpoint."
+          },
+          {
+            "Ar": "تحرّك بنصف وحدة في كل خطوة، وأدرج الحد الأعلى إذا كان علامة.",
+            "En": "Move half a unit per step and include the upper endpoint if it is marked."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابحث عن أول مضاعف لنصف الوحدة بعد الحد الأدنى.",
+            "En": "Find the first half-unit multiple above the lower endpoint."
+          },
+          "FormulaLatex": "x=k/2,\\quad k\\in\\mathbb Z",
+          "Steps": [
+            {
+              "Ar": "بضرب الشرط في $2$ نحصل على $-2.4<k\\le3$.",
+              "En": "Multiplying by $2$ gives $-2.4<k\\le3$."
+            },
+            {
+              "Ar": "القيم الصحيحة تمتد من $-2$ حتى $3$ شاملة الطرفين.",
+              "En": "The integer values run from $-2$ through $3$ inclusive."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$3-(-2)+1=6$",
+            "En": "$3-(-2)+1=6$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العلامات هي $-1,-0.5,0,0.5,1,1.5$.",
+            "En": "The marks are $-1,-0.5,0,0.5,1,1.5$."
+          },
+          "CommonError": {
+            "Ar": "يحصي الفواصل بدلاً من العلامات.",
+            "En": "Counts gaps rather than marks."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-uniform-cap-coefficient",
+      "family": "uniform-cap-coefficient",
+      "skill_key": "solve-linear-inequalities",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 327,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 327,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "معامل يحقق الشرط على مجال كامل",
+          "En": "A coefficient that works throughout an interval"
+        },
+        "Question": {
+          "Ar": "يُضبط معامل غير سالب $a$ بحيث يبقى $ax\\le18$ لكل قيمة حقيقية $x$ تحقق $2\\le x\\le6$. ما أكبر قيمة ممكنة لـ $a$؟",
+          "En": "A nonnegative coefficient $a$ must satisfy $ax\\le18$ for every real $x$ with $2\\le x\\le6$. What is the greatest possible $a$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "LatexCode": "4.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد أين يكون حاصل الضرب أكبر ما يمكن لمعامل ثابت.",
+            "En": "Find where the product is largest for a fixed coefficient."
+          },
+          {
+            "Ar": "يضمن الحد الأقصى للضرب تحقق الشرط على المجال كله.",
+            "En": "Bounding the largest product controls the whole interval."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد أين يكون حاصل الضرب أكبر ما يمكن لمعامل ثابت.",
+            "En": "Find where the product is largest for a fixed coefficient."
+          },
+          "FormulaLatex": "\\max_{2\\le x\\le6}ax=6a",
+          "Steps": [
+            {
+              "Ar": "لأن $a\\ge0$، يكون الضرب عند $x=6$ أكبر من أو مساوياً للضرب عند أي قيمة أخرى في المجال.",
+              "En": "Since $a\\ge0$, the product at $x=6$ is at least as large as at any other allowed input."
+            },
+            {
+              "Ar": "نحل $6a\\le18$ فنحصل على $a\\le3$، وتُقبل المساواة.",
+              "En": "Solving $6a\\le18$ gives $a\\le3$, with equality allowed."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$18/6=3$",
+            "En": "$18/6=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "عند $a=3$ لا يتجاوز حاصل الضرب $18$، وأي زيادة تخالف الشرط عند $x=6$.",
+            "En": "At $a=3$ the product never exceeds $18$, and any increase fails at $x=6$."
+          },
+          "CommonError": {
+            "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+            "En": "This coefficient works but is below the maximum."
+          }
+        }
+      },
+      "flat_ar": "حدّد أين يكون حاصل الضرب أكبر ما يمكن لمعامل ثابت.\n\n$\\max_{2\\le x\\le6}ax=6a$\n\n1. لأن $a\\ge0$، يكون الضرب عند $x=6$ أكبر من أو مساوياً للضرب عند أي قيمة أخرى في المجال.\n\n2. نحل $6a\\le18$ فنحصل على $a\\le3$، وتُقبل المساواة.\n\n$18/6=3$\n\n$3$\n\nعند $a=3$ لا يتجاوز حاصل الضرب $18$، وأي زيادة تخالف الشرط عند $x=6$.\n\nمعامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+      "flat_en": "Find where the product is largest for a fixed coefficient.\n\n$\\max_{2\\le x\\le6}ax=6a$\n\n1. Since $a\\ge0$, the product at $x=6$ is at least as large as at any other allowed input.\n\n2. Solving $6a\\le18$ gives $a\\le3$, with equality allowed.\n\n$18/6=3$\n\n$3$\n\nAt $a=3$ the product never exceeds $18$, and any increase fails at $x=6$.\n\nThis coefficient works but is below the maximum.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد أين يكون حاصل الضرب أكبر ما يمكن لمعامل ثابت.",
+            "En": "Find where the product is largest for a fixed coefficient."
+          },
+          {
+            "Ar": "يضمن الحد الأقصى للضرب تحقق الشرط على المجال كله.",
+            "En": "Bounding the largest product controls the whole interval."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد أين يكون حاصل الضرب أكبر ما يمكن لمعامل ثابت.",
+            "En": "Find where the product is largest for a fixed coefficient."
+          },
+          "FormulaLatex": "\\max_{2\\le x\\le6}ax=6a",
+          "Steps": [
+            {
+              "Ar": "لأن $a\\ge0$، يكون الضرب عند $x=6$ أكبر من أو مساوياً للضرب عند أي قيمة أخرى في المجال.",
+              "En": "Since $a\\ge0$, the product at $x=6$ is at least as large as at any other allowed input."
+            },
+            {
+              "Ar": "نحل $6a\\le18$ فنحصل على $a\\le3$، وتُقبل المساواة.",
+              "En": "Solving $6a\\le18$ gives $a\\le3$, with equality allowed."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$18/6=3$",
+            "En": "$18/6=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "عند $a=3$ لا يتجاوز حاصل الضرب $18$، وأي زيادة تخالف الشرط عند $x=6$.",
+            "En": "At $a=3$ the product never exceeds $18$, and any increase fails at $x=6$."
+          },
+          "CommonError": {
+            "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+            "En": "This coefficient works but is below the maximum."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-perimeter-strict-design",
+      "family": "perimeter-strict-design",
+      "skill_key": "inequality-contexts",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 325,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 325,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "حد عرض إطار",
+          "En": "Frame width limit"
+        },
+        "Question": {
+          "Ar": "محيط إطار مستطيل أقل من $50$ سم. طوله يزيد على عرضه بمقدار $3$ سم، وعرضه عدد صحيح موجب من السنتيمترات. ما أكبر عرض ممكن؟",
+          "En": "A rectangular frame has perimeter below $50$ cm. Its length is $3$ cm more than its width, and its width is a positive whole number of centimetres. What is the greatest possible width?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "LatexCode": "23",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+            "En": "Express length in terms of width $w$."
+          },
+          {
+            "Ar": "يدخل كل من الطول والعرض مرتين في المحيط.",
+            "En": "Length and width each appear twice in the perimeter."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+            "En": "Express length in terms of width $w$."
+          },
+          "FormulaLatex": "2w+2(w+3)<50",
+          "Steps": [
+            {
+              "Ar": "بجمع الحدود نحصل على $4w+6<50$.",
+              "En": "Collecting terms gives $4w+6<50$."
+            },
+            {
+              "Ar": "إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.",
+              "En": "Thus $w<11$, and the largest integer below $11$ is $10$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4w<44$",
+            "En": "$4w<44$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.",
+            "En": "Width $10$ gives perimeter $46$, while width $11$ gives exactly $50$."
+          },
+          "CommonError": {
+            "Ar": "يتجاوز المحيط المسموح.",
+            "En": "Exceeds the perimeter limit."
+          }
+        }
+      },
+      "flat_ar": "عبّر عن الطول بدلالة العرض $w$.\n\n$2w+2(w+3)<50$\n\n1. بجمع الحدود نحصل على $4w+6<50$.\n\n2. إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.\n\n$4w<44$\n\n$10$\n\nالعرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.\n\nيتجاوز المحيط المسموح.",
+      "flat_en": "Express length in terms of width $w$.\n\n$2w+2(w+3)<50$\n\n1. Collecting terms gives $4w+6<50$.\n\n2. Thus $w<11$, and the largest integer below $11$ is $10$.\n\n$4w<44$\n\n$10$\n\nWidth $10$ gives perimeter $46$, while width $11$ gives exactly $50$.\n\nExceeds the perimeter limit.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+            "En": "Express length in terms of width $w$."
+          },
+          {
+            "Ar": "يدخل كل من الطول والعرض مرتين في المحيط.",
+            "En": "Length and width each appear twice in the perimeter."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+            "En": "Express length in terms of width $w$."
+          },
+          "FormulaLatex": "2w+2(w+3)<50",
+          "Steps": [
+            {
+              "Ar": "بجمع الحدود نحصل على $4w+6<50$.",
+              "En": "Collecting terms gives $4w+6<50$."
+            },
+            {
+              "Ar": "إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.",
+              "En": "Thus $w<11$, and the largest integer below $11$ is $10$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4w<44$",
+            "En": "$4w<44$"
+          },
+          "Result": {
+            "Ar": "$10$",
+            "En": "$10$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "العرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.",
+            "En": "Width $10$ gives perimeter $46$, while width $11$ gives exactly $50$."
+          },
+          "CommonError": {
+            "Ar": "يتجاوز المحيط المسموح.",
+            "En": "Exceeds the perimeter limit."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-growth-drain-window",
+      "family": "growth-drain-window",
+      "skill_key": "inequality-contexts",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 325,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 325,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مدة تشغيل مضختين",
+          "En": "Two pumps and a time window"
+        },
+        "Question": {
+          "Ar": "يحوي حوض $31$ لتراً. تدخل مضخة $6$ لترات في الدقيقة وتُخرج أخرى $2$ في الدقيقة في الوقت نفسه بمعدلين ثابتين. بعد كم دقيقة كاملة لأول مرة يصبح الحجم أكبر من $55$ لتراً؟",
+          "En": "A tank starts with $31$ litres. One pump adds $6$ litres per minute while another removes $2$ per minute, both at constant rates. At which whole minute does the volume first exceed $55$ litres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب التغير الصافي في دقيقة.",
+            "En": "Find the net change in one minute."
+          },
+          {
+            "Ar": "اختبر لحظة المساواة والقراءة التالية لها.",
+            "En": "Check the equality time and the next reading."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب التغير الصافي في دقيقة.",
+            "En": "Find the net change in one minute."
+          },
+          "FormulaLatex": "31+(6-2)t>55",
+          "Steps": [
+            {
+              "Ar": "يزداد الحجم بمقدار $4$ لترات في الدقيقة.",
+              "En": "Volume increases by $4$ litres per minute."
+            },
+            {
+              "Ar": "من $4t>24$ نجد $t>6$، وأول دقيقة كاملة بعدها هي السابعة.",
+              "En": "From $4t>24$ we get $t>6$, so the first whole minute afterward is minute seven."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$31+4\\times7=59$",
+            "En": "$31+4\\times7=59$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الحجم عند الدقيقتين السادسة والسابعة هو $55$ ثم $59$ لتراً.",
+            "En": "The volumes at minutes six and seven are $55$ and $59$ litres."
+          },
+          "CommonError": {
+            "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+            "En": "Skips the first valid reading by one minute."
+          }
+        }
+      },
+      "flat_ar": "احسب التغير الصافي في دقيقة.\n\n$31+(6-2)t>55$\n\n1. يزداد الحجم بمقدار $4$ لترات في الدقيقة.\n\n2. من $4t>24$ نجد $t>6$، وأول دقيقة كاملة بعدها هي السابعة.\n\n$31+4\\times7=59$\n\n$7$\n\nالحجم عند الدقيقتين السادسة والسابعة هو $55$ ثم $59$ لتراً.\n\nيتجاوز أول قراءة صالحة بدقيقة.",
+      "flat_en": "Find the net change in one minute.\n\n$31+(6-2)t>55$\n\n1. Volume increases by $4$ litres per minute.\n\n2. From $4t>24$ we get $t>6$, so the first whole minute afterward is minute seven.\n\n$31+4\\times7=59$\n\n$7$\n\nThe volumes at minutes six and seven are $55$ and $59$ litres.\n\nSkips the first valid reading by one minute.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب التغير الصافي في دقيقة.",
+            "En": "Find the net change in one minute."
+          },
+          {
+            "Ar": "اختبر لحظة المساواة والقراءة التالية لها.",
+            "En": "Check the equality time and the next reading."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب التغير الصافي في دقيقة.",
+            "En": "Find the net change in one minute."
+          },
+          "FormulaLatex": "31+(6-2)t>55",
+          "Steps": [
+            {
+              "Ar": "يزداد الحجم بمقدار $4$ لترات في الدقيقة.",
+              "En": "Volume increases by $4$ litres per minute."
+            },
+            {
+              "Ar": "من $4t>24$ نجد $t>6$، وأول دقيقة كاملة بعدها هي السابعة.",
+              "En": "From $4t>24$ we get $t>6$, so the first whole minute afterward is minute seven."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$31+4\\times7=59$",
+            "En": "$31+4\\times7=59$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الحجم عند الدقيقتين السادسة والسابعة هو $55$ ثم $59$ لتراً.",
+            "En": "The volumes at minutes six and seven are $55$ and $59$ litres."
+          },
+          "CommonError": {
+            "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+            "En": "Skips the first valid reading by one minute."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-distance-tolerance",
+      "family": "distance-tolerance",
+      "skill_key": "inequality-contexts",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 325,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 325,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "مجال ضبط طول قطعة",
+          "En": "Part length tolerance"
+        },
+        "Question": {
+          "Ar": "الطول المطلوب لقطعة $18$ مم. تُقبل القطعة إذا كان الفرق بين طولها والطول المطلوب لا يتجاوز $0.4$ مم. أي متباينة تصف الأطوال المقبولة $L$؟",
+          "En": "A part has target length $18$ mm. It is accepted if its length differs from the target by at most $0.4$ mm. Which inequality describes the accepted lengths $L$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "17.6<L<18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "LatexCode": "18\\le L\\le18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "LatexCode": "17.8\\le L\\le18.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "LatexCode": "17.6\\le L\\le18.4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+            "En": "The part may be shorter or longer than its target."
+          },
+          {
+            "Ar": "حدّد طرفي المجال وقرّر هل يُقبل الفرق الأقصى.",
+            "En": "Find both endpoints and decide whether the maximum difference is allowed."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+            "En": "The part may be shorter or longer than its target."
+          },
+          "FormulaLatex": "18-0.4\\le L\\le18+0.4",
+          "Steps": [
+            {
+              "Ar": "أقصر طول مقبول هو $18-0.4=17.6$ مم.",
+              "En": "The shortest accepted length is $18-0.4=17.6$ mm."
+            },
+            {
+              "Ar": "أطول طول مقبول هو $18+0.4=18.4$ مم. كلا الحدين مقبول.",
+              "En": "The longest accepted length is $18+0.4=18.4$ mm. Both endpoints are allowed."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$[17.6,18.4]$",
+            "En": "$[17.6,18.4]$"
+          },
+          "Result": {
+            "Ar": "$17.6\\le L\\le18.4$",
+            "En": "$17.6\\le L\\le18.4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الطولان $17.6$ و$18.4$ يبعدان بالضبط $0.4$ مم عن الهدف.",
+            "En": "Both $17.6$ and $18.4$ are exactly $0.4$ mm from target."
+          },
+          "CommonError": {
+            "Ar": "يستبعد الفرق الأقصى المسموح.",
+            "En": "Excludes the maximum allowed difference."
+          }
+        }
+      },
+      "flat_ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.\n\n$18-0.4\\le L\\le18+0.4$\n\n1. أقصر طول مقبول هو $18-0.4=17.6$ مم.\n\n2. أطول طول مقبول هو $18+0.4=18.4$ مم. كلا الحدين مقبول.\n\n$[17.6,18.4]$\n\n$17.6\\le L\\le18.4$\n\nالطولان $17.6$ و$18.4$ يبعدان بالضبط $0.4$ مم عن الهدف.\n\nيستبعد الفرق الأقصى المسموح.",
+      "flat_en": "The part may be shorter or longer than its target.\n\n$18-0.4\\le L\\le18+0.4$\n\n1. The shortest accepted length is $18-0.4=17.6$ mm.\n\n2. The longest accepted length is $18+0.4=18.4$ mm. Both endpoints are allowed.\n\n$[17.6,18.4]$\n\n$17.6\\le L\\le18.4$\n\nBoth $17.6$ and $18.4$ are exactly $0.4$ mm from target.\n\nExcludes the maximum allowed difference.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+            "En": "The part may be shorter or longer than its target."
+          },
+          {
+            "Ar": "حدّد طرفي المجال وقرّر هل يُقبل الفرق الأقصى.",
+            "En": "Find both endpoints and decide whether the maximum difference is allowed."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قد تكون القطعة أقصر أو أطول من الطول المطلوب.",
+            "En": "The part may be shorter or longer than its target."
+          },
+          "FormulaLatex": "18-0.4\\le L\\le18+0.4",
+          "Steps": [
+            {
+              "Ar": "أقصر طول مقبول هو $18-0.4=17.6$ مم.",
+              "En": "The shortest accepted length is $18-0.4=17.6$ mm."
+            },
+            {
+              "Ar": "أطول طول مقبول هو $18+0.4=18.4$ مم. كلا الحدين مقبول.",
+              "En": "The longest accepted length is $18+0.4=18.4$ mm. Both endpoints are allowed."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$[17.6,18.4]$",
+            "En": "$[17.6,18.4]$"
+          },
+          "Result": {
+            "Ar": "$17.6\\le L\\le18.4$",
+            "En": "$17.6\\le L\\le18.4$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "الطولان $17.6$ و$18.4$ يبعدان بالضبط $0.4$ مم عن الهدف.",
+            "En": "Both $17.6$ and $18.4$ are exactly $0.4$ mm from target."
+          },
+          "CommonError": {
+            "Ar": "يستبعد الفرق الأقصى المسموح.",
+            "En": "Excludes the maximum allowed difference."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-recover-erased-symbol",
+      "family": "recover-erased-symbol",
+      "skill_key": "solve-linear-inequalities",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 327,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 327,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "استعادة إشارة ممحوة",
+          "En": "Recovering an erased sign"
+        },
+        "Question": {
+          "Ar": "مُحيت إشارة المقارنة بين $5-2x$ و$1$. عند $x=2$ تكون العبارة صحيحة، وعند $x=3$ تكون خاطئة. ما الإشارة التي كانت بين الطرفين؟",
+          "En": "The comparison sign between $5-2x$ and $1$ was erased. The statement is true at $x=2$ and false at $x=3$. Which sign was between the two sides?"
+        },
+        "Options": [
+          {
+            "LatexCode": "\\ge",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\le",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "LatexCode": ">",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "LatexCode": "<",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ابدأ بالحالة التي يتساوى فيها الطرفان.",
+            "En": "Start with the input that makes the sides equal."
+          },
+          {
+            "Ar": "استخدم الحالة الثانية للتمييز بين الإشارتين اللتين تسمحان بالمساواة.",
+            "En": "Use the second input to distinguish the two signs that allow equality."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابدأ بالحالة التي يتساوى فيها الطرفان.",
+            "En": "Start with the input that makes the sides equal."
+          },
+          "FormulaLatex": "L(x)=5-2x",
+          "Steps": [
+            {
+              "Ar": "عند $x=2$ نحصل على $1$ في الطرفين، لذا تكون الإشارة شاملة للمساواة.",
+              "En": "At $x=2$ both sides equal $1$, so the sign must allow equality."
+            },
+            {
+              "Ar": "عند $x=3$ يصبح الطرف الأيسر $-1$. المطلوب عبارة خاطئة، ولذلك نختار $\\ge$.",
+              "En": "At $x=3$ the left side becomes $-1$. The statement must be false, selecting $\\ge$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-1\\not\\ge1$",
+            "En": "$-1\\not\\ge1$"
+          },
+          "Result": {
+            "Ar": "$\\ge$",
+            "En": "$\\ge$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تتحقق $5-2x\\ge1$ بالضبط عندما $x\\le2$، بما يطابق الاختبارين.",
+            "En": "The inequality $5-2x\\ge1$ holds exactly when $x\\le2$, matching both tests."
+          },
+          "CommonError": {
+            "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+            "En": "Makes the second test true."
+          }
+        }
+      },
+      "flat_ar": "ابدأ بالحالة التي يتساوى فيها الطرفان.\n\n$L(x)=5-2x$\n\n1. عند $x=2$ نحصل على $1$ في الطرفين، لذا تكون الإشارة شاملة للمساواة.\n\n2. عند $x=3$ يصبح الطرف الأيسر $-1$. المطلوب عبارة خاطئة، ولذلك نختار $\\ge$.\n\n$-1\\not\\ge1$\n\n$\\ge$\n\nتتحقق $5-2x\\ge1$ بالضبط عندما $x\\le2$، بما يطابق الاختبارين.\n\nتكون العبارة صحيحة عند المدخل الثاني.",
+      "flat_en": "Start with the input that makes the sides equal.\n\n$L(x)=5-2x$\n\n1. At $x=2$ both sides equal $1$, so the sign must allow equality.\n\n2. At $x=3$ the left side becomes $-1$. The statement must be false, selecting $\\ge$.\n\n$-1\\not\\ge1$\n\n$\\ge$\n\nThe inequality $5-2x\\ge1$ holds exactly when $x\\le2$, matching both tests.\n\nMakes the second test true.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ابدأ بالحالة التي يتساوى فيها الطرفان.",
+            "En": "Start with the input that makes the sides equal."
+          },
+          {
+            "Ar": "استخدم الحالة الثانية للتمييز بين الإشارتين اللتين تسمحان بالمساواة.",
+            "En": "Use the second input to distinguish the two signs that allow equality."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ابدأ بالحالة التي يتساوى فيها الطرفان.",
+            "En": "Start with the input that makes the sides equal."
+          },
+          "FormulaLatex": "L(x)=5-2x",
+          "Steps": [
+            {
+              "Ar": "عند $x=2$ نحصل على $1$ في الطرفين، لذا تكون الإشارة شاملة للمساواة.",
+              "En": "At $x=2$ both sides equal $1$, so the sign must allow equality."
+            },
+            {
+              "Ar": "عند $x=3$ يصبح الطرف الأيسر $-1$. المطلوب عبارة خاطئة، ولذلك نختار $\\ge$.",
+              "En": "At $x=3$ the left side becomes $-1$. The statement must be false, selecting $\\ge$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-1\\not\\ge1$",
+            "En": "$-1\\not\\ge1$"
+          },
+          "Result": {
+            "Ar": "$\\ge$",
+            "En": "$\\ge$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "تتحقق $5-2x\\ge1$ بالضبط عندما $x\\le2$، بما يطابق الاختبارين.",
+            "En": "The inequality $5-2x\\ge1$ holds exactly when $x\\le2$, matching both tests."
+          },
+          "CommonError": {
+            "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+            "En": "Makes the second test true."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-interval-overlap-length",
+      "family": "interval-overlap-length",
+      "skill_key": "number-line-solutions",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 84,
+      "skill": 326,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 84,
+        "PrimarySkillId": 326,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "طول الجزء المشترك",
+          "En": "Length of an overlap"
+        },
+        "Question": {
+          "Ar": "على خط أعداد، يغطي شريط أول النقاط التي تحقق $-3\\le x<4$ ويغطي شريط ثانٍ النقاط التي تحقق $1<x\\le7$. ما طول الجزء الذي يغطيه الشريطان معاً بوحدات الخط؟",
+          "En": "On a number line one strip covers $-3\\le x<4$ and another covers $1<x\\le7$. What is the length, in number-line units, of the part covered by both?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+            "En": "Identify the intersection first."
+          },
+          {
+            "Ar": "الطول فرق إحداثيين حتى إن لم تكن نقطتا الطرف مشمولتين.",
+            "En": "Length is a difference of coordinates even when endpoints are excluded."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+            "En": "Identify the intersection first."
+          },
+          "FormulaLatex": "\\ell=b-a",
+          "Steps": [
+            {
+              "Ar": "الجزء المشترك هو المجال $1<x<4$.",
+              "En": "The common part is the interval $1<x<4$."
+            },
+            {
+              "Ar": "المسافة بين حديه هي الفرق بين $4$ و$1$.",
+              "En": "The distance between its endpoints is the difference between $4$ and $1$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4-1=3$",
+            "En": "$4-1=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.",
+            "En": "The distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units."
+          },
+          "CommonError": {
+            "Ar": "هذا طول الشريط الثاني كله.",
+            "En": "This is the full length of the second strip."
+          }
+        }
+      },
+      "flat_ar": "عيّن نقاط الجزء المشترك أولاً.\n\n$\\ell=b-a$\n\n1. الجزء المشترك هو المجال $1<x<4$.\n\n2. المسافة بين حديه هي الفرق بين $4$ و$1$.\n\n$4-1=3$\n\n$3$\n\nالمسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.\n\nهذا طول الشريط الثاني كله.",
+      "flat_en": "Identify the intersection first.\n\n$\\ell=b-a$\n\n1. The common part is the interval $1<x<4$.\n\n2. The distance between its endpoints is the difference between $4$ and $1$.\n\n$4-1=3$\n\n$3$\n\nThe distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units.\n\nThis is the full length of the second strip.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+            "En": "Identify the intersection first."
+          },
+          {
+            "Ar": "الطول فرق إحداثيين حتى إن لم تكن نقطتا الطرف مشمولتين.",
+            "En": "Length is a difference of coordinates even when endpoints are excluded."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عيّن نقاط الجزء المشترك أولاً.",
+            "En": "Identify the intersection first."
+          },
+          "FormulaLatex": "\\ell=b-a",
+          "Steps": [
+            {
+              "Ar": "الجزء المشترك هو المجال $1<x<4$.",
+              "En": "The common part is the interval $1<x<4$."
+            },
+            {
+              "Ar": "المسافة بين حديه هي الفرق بين $4$ و$1$.",
+              "En": "The distance between its endpoints is the difference between $4$ and $1$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$4-1=3$",
+            "En": "$4-1=3$"
+          },
+          "Result": {
+            "Ar": "$3$",
+            "En": "$3$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "المسافات من $1$ إلى $2$، ومن $2$ إلى $3$، ومن $3$ إلى $4$ مجموعها ثلاث وحدات.",
+            "En": "The distances from $1$ to $2$, $2$ to $3$ and $3$ to $4$ total three units."
+          },
+          "CommonError": {
+            "Ar": "هذا طول الشريط الثاني كله.",
+            "En": "This is the full length of the second strip."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [],
+  "review": {
+    "checksPassed": 9,
+    "checks": [
+      "rounding band including ties",
+      "reflection endpoint membership",
+      "half-grid enumeration",
+      "binding upper input for nonnegative coefficient",
+      "enumerated integer widths",
+      "first qualifying minute",
+      "tolerance endpoints",
+      "unique comparison satisfying two tests",
+      "intersection length"
+    ],
+    "screen": "Live category 84/85 and filtered open database stems from V110 inspected. Full cross-branch, curricular and renderer review pending."
+  }
+}

@@ -1,0 +1,144 @@
+// OFFLINE SOURCE CANDIDATE ONLY. Not compiled into the application.
+// Target main WizardProblemContract.cs blob 0e1ea6af5d47523ad95256a51d324cf1c7dc291a.
+// Target main EditorialProblemsController.cs blob 8f208e3b7a1e062f8b3910f17d8038172f0fc257.
+// Source overlay commit 8b2af81ec0e9b2281ef683fedab511a81e34fc73.
+// No production calls, database access, client-controlled flags, or approved real entries.
+// Build with the real main contract in an isolated console project, not the older audit contract.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using MathWorldAPI.Services;
+
+namespace MathSuper.OfflineReview;
+
+[Flags]
+internal enum Omission { None = 0, Formula = 1, Substitution = 2, Unit = 4 }
+
+// This record and registry must be deployment-owned, immutable, reviewed, and inaccessible to clients.
+// Digest covers the complete canonical WizardProblem AFTER trusted server taxonomy resolution.
+internal sealed record ReviewedAuthorization(string ResolvedContentSha256, Omission Allowed);
+
+internal static class ReviewedBankOmissionPolicy
+{
+    internal static bool ReservedImportKey(string key) =>
+        key.StartsWith("wizard-", StringComparison.Ordinal) ||
+        key.StartsWith("amend-", StringComparison.Ordinal);
+
+    internal static string Digest(WizardProblem p) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(WizardProblemContract.Serialize(p))));
+
+    private static bool BlankPair(BilingualText? value) =>
+        value is null || (string.IsNullOrWhiteSpace(value.Ar) && string.IsNullOrWhiteSpace(value.En));
+
+    internal static Omission Missing(WizardSolution s) =>
+        (string.IsNullOrWhiteSpace(s.FormulaLatex) ? Omission.Formula : Omission.None) |
+        (BlankPair(s.Substitution) ? Omission.Substitution : Omission.None) |
+        (BlankPair(s.Unit) ? Omission.Unit : Omission.None);
+
+    internal static List<string> Validate(WizardProblem p, string key,
+        IReadOnlyDictionary<string, ReviewedAuthorization> trustedServerRegistry)
+    {
+        if (ReservedImportKey(key)) return new() { "ReservedEditorialImportKey" };
+        if (!trustedServerRegistry.TryGetValue(key, out var authorization))
+            return WizardProblemContract.Validate(p);
+        if (!string.Equals(Digest(p), authorization.ResolvedContentSha256, StringComparison.Ordinal))
+            return new() { "ReviewedBankContentMismatch" };
+        if (p.Solution is null || authorization.Allowed == Omission.None ||
+            (authorization.Allowed & ~(Omission.Formula | Omission.Substitution | Omission.Unit)) != Omission.None ||
+            Missing(p.Solution) != authorization.Allowed)
+            return new() { "ReviewedBankOmissionMismatch" };
+
+        // Preserve the actual main contract's validation (classification, language, options, hints,
+        // idea, steps, result, max lengths, URL and bilingual completeness).
+        var errors = WizardProblemContract.Validate(p, allowManual: false, allowOptionalSolutionFields: true);
+        // The existing optional mode also relaxes Verification and CommonError. Restore these
+        // mandatory checks explicitly; reviewed bank exceptions cover ONLY the three fields.
+        if (!WizardProblemContract.Pair(p.Solution.Verification, 2000) ||
+            !WizardProblemContract.Pair(p.Solution.CommonError, 2000))
+            if (!errors.Contains("StructuredSolutionRequired")) errors.Add("StructuredSolutionRequired");
+        return errors;
+    }
+}
+
+// Self-contained C# candidate tests. No xUnit dependency, DB, networking, or actual bank approvals.
+// Call Run() from an isolated console entry point after referencing the exact main contract.
+internal static class ReviewedBankOmissionPolicyTests
+{
+    private static BilingualText T(string ar, string en) => new(ar, en);
+    private static WizardProblem Fixture() => new(
+        StageId: 1, CategoryId: 2, PrimarySkillId: 3, TrackIds: new[] { 4 },
+        Title: T("جمع", "Addition"), Question: T("ما ناتج ٢ + ٣؟", "What is 2 + 3?"),
+        Options: new[] {
+            new WizardOption("4", false, "arithmetic", T("ناقص واحد", "One too low")),
+            new WizardOption("5", true),
+            new WizardOption("6", false, "arithmetic", T("زائد واحد", "One too high")),
+            new WizardOption("7", false, "arithmetic", T("زائد اثنان", "Two too high")) },
+        Hints: new[] { T("ابدأ بالعدد ٢", "Start at two"), T("أضف ثلاثة", "Add three") },
+        Solution: new WizardSolution(Idea: T("نجمع العددين", "Add the numbers"),
+            FormulaLatex: "2+3=5", Steps: new[] { T("نجمع ٢ و٣", "Add two and three") },
+            Substitution: T("٢ + ٣", "2 + 3"), Result: T("٥", "5"), Unit: T("", ""),
+            Verification: T("٥ - ٣ = ٢", "5 - 3 = 2"),
+            CommonError: T("الخلط بين الجمع والطرح", "Confusing addition with subtraction")));
+    private const string Key = "offline-synthetic-only";
+    private static Dictionary<string, ReviewedAuthorization> Approve(WizardProblem p, Omission allowed) =>
+        new(StringComparer.Ordinal) { [Key] = new(ReviewedBankOmissionPolicy.Digest(p), allowed) };
+    private static void Assert(bool condition, string name)
+    { if (!condition) throw new Exception(name); Console.WriteLine("PASS: " + name); }
+    internal static void Run()
+    {
+        var p = Fixture();
+        var registry = Approve(p, Omission.Unit);
+        List<string> V(WizardProblem item, string key = Key) =>
+            ReviewedBankOmissionPolicy.Validate(item, key, registry);
+        Assert(V(p).Count == 0, "exact reviewed content and mask");
+        Assert(V(p, "unknown-key").Count > 0, "unknown key remains strict");
+        Assert(V(p, "wizard-arbitrary").Contains("ReservedEditorialImportKey"), "reserved wizard prefix");
+        Assert(V(p, "amend-arbitrary").Contains("ReservedEditorialImportKey"), "reserved amendment prefix");
+        Assert(V(p with { Points = 11 }).Contains("ReviewedBankContentMismatch"), "changed points");
+        Assert(V(p with { TrackIds = new[] { 99 } }).Contains("ReviewedBankContentMismatch"), "changed track");
+        Assert(V(p with { Question = T("سؤال آخر", "Another question") }).Contains("ReviewedBankContentMismatch"), "changed stem");
+        Assert(V(p with { Options = p.Options!.Reverse().ToArray() }).Contains("ReviewedBankContentMismatch"), "changed option order");
+        Assert(ReviewedBankOmissionPolicy.Validate(p, Key, Approve(p, Omission.Formula)).Contains("ReviewedBankOmissionMismatch"), "wrong omission mask");
+        Assert(ReviewedBankOmissionPolicy.Validate(p, Key, Approve(p, (Omission)8)).Contains("ReviewedBankOmissionMismatch"), "undefined omission");
+        void Invalid(WizardProblem bad, string name, Omission mask = Omission.Unit)
+        {
+            Assert(ReviewedBankOmissionPolicy.Validate(bad, Key, Approve(bad, mask)).Count > 0, name);
+        }
+        Invalid(p with { Solution = p.Solution! with { Verification = T("", "") } }, "missing verification");
+        Invalid(p with { Solution = p.Solution! with { CommonError = T("", "") } }, "missing common error");
+        Invalid(p with { Solution = p.Solution! with { Idea = T("", "") } }, "missing idea");
+        Invalid(p with { Solution = p.Solution! with { Result = T("", "") } }, "missing result");
+        Invalid(p with { Solution = p.Solution! with { Steps = Array.Empty<BilingualText>() } }, "missing steps");
+        Invalid(p with { Solution = p.Solution! with { Substitution = T("٢", "") } }, "one-sided substitution");
+        Invalid(p with { Solution = p.Solution! with { Unit = T("م", "") } }, "one-sided unit");
+        Invalid(p with { Hints = new[] { p.Hints![0] } }, "missing hint");
+        Invalid(p with { Hints = new[] { p.Hints![0], p.Hints![0] } }, "duplicate hints");
+        Invalid(p with { Options = p.Options!.Take(3).ToArray() }, "missing option");
+        Invalid(p with { Options = p.Options!.Select(o => o with { IsCorrect = true }).ToArray() }, "multiple correct options");
+        Invalid(p with { Title = T("جمع", "") }, "missing English title");
+        Invalid(p with { Solution = p.Solution! with { ManualExplanation = T("شرح", "Explanation") } }, "manual mode forbidden");
+        Invalid(p with { Solution = p.Solution! with { FormulaLatex = new string('x', 2001) } }, "formula length");
+        var conceptual = p with { Solution = p.Solution! with { FormulaLatex = "", Substitution = T("", "") } };
+        Assert(ReviewedBankOmissionPolicy.Validate(conceptual, Key,
+            Approve(conceptual, Omission.Formula | Omission.Substitution | Omission.Unit)).Count == 0,
+            "exact three-field omission (synthetic structural case, not semantic acceptance)");
+    }
+}
+
+// INTEGRATION HOLD:
+// 1. Reject reserved interactive keys at the public import entry point before any transaction.
+// 2. Add a server-owned provenance discriminator; never let imported rows masquerade as interactive drafts.
+// 3. Resolve taxonomy on server; construct reviewed registry from explicitly approved, immutable resolved rows.
+//    Registry is EMPTY until real human math review and approved taxonomy resolution. Never accept a digest,
+//    omission mask or approval supplied by a client. Do not generate registry from incoming payloads.
+// 4. Use this same narrow validation in import, edit/review, submit and publish for reviewed-bank provenance;
+//    preserve existing manual/admin/interactive behavior for genuine interactive drafts.
+//    Content or taxonomy changes invalidate the exemption; require re-review or a strict-valid revision
+//    through an explicit server-owned transition, not automatic fallback on mismatch.
+// 5. Existing imports remain strict; preserve classification checks and duplicate/transaction/review protections.
+// 6. Review existing prefix-based drafts before changing routing; no migration is authorized.
+// 7. Tests above are authored only; no actual C# compilation/run yet. Add actual 254-row harness,
+//    LaTeX/rendering checks (main validator only checks length), integration tests and provenance persistence tests.
+// 8. This .cs.txt is intentionally excluded from application compilation. Never deploy from this candidate.

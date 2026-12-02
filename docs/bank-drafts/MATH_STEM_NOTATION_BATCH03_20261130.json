@@ -1,0 +1,1244 @@
+{
+  "status": "OFFLINE_STEM_NOTATION_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "screened": 30,
+    "formattedProposals": 29,
+    "unitOnlyRetained": 1,
+    "originalOptions": 120,
+    "unchangedOptionIds": 120,
+    "changedCorrectKeys": 0,
+    "productionWrites": false
+  },
+  "cursor": 1756,
+  "notes": [
+    "1577–1583 coordinate with editorial batch08; 1582 fixes Arabic parity by explicitly stating independent identically distributed sampling. 1703 matches editorial batch09. 1732 retains conventional cm² notation; this does not certify the actual visual render. 1672 clarifies real-number domain. 1746 requires review of all normal-vector options (parallel nonzero vectors also qualify). Exact live source options and keys are preserved; this is not full mathematical or renderer certification. Review title and diagram draft overlaps; verify real web/Flutter/PDF/Word rendering and import contract before approval. No production writes."
+  ],
+  "rows": [
+    {
+      "problemId": 1577,
+      "sourceGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "originalStems": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6297,
+          "order": 1,
+          "value": "0.3%"
+        },
+        {
+          "correct": false,
+          "id": 6298,
+          "order": 2,
+          "value": "30%"
+        },
+        {
+          "correct": true,
+          "id": 6299,
+          "order": 3,
+          "value": "3%"
+        },
+        {
+          "correct": false,
+          "id": 6300,
+          "order": 4,
+          "value": "103%"
+        }
+      ],
+      "correctOptionId": 6299,
+      "proposedChanges": {
+        "QuestionTextAr": "ما نسبة النمو لكل فترة زمنية واحدة في النموذج $N(t)=450(1.03)^t$؟",
+        "QuestionTextEn": "What is the growth rate per unit time period in $N(t)=450(1.03)^t$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1578,
+      "sourceGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "originalStems": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6301,
+          "order": 1,
+          "value": "a_n=2+3(n-1)"
+        },
+        {
+          "correct": true,
+          "id": 6302,
+          "order": 2,
+          "value": "a_n=2\\cdot3^{n-1}"
+        },
+        {
+          "correct": false,
+          "id": 6303,
+          "order": 3,
+          "value": "a_n=3n"
+        },
+        {
+          "correct": false,
+          "id": 6304,
+          "order": 4,
+          "value": "a_n=2\\cdot2^{n-1}"
+        }
+      ],
+      "correctOptionId": 6302,
+      "proposedChanges": {
+        "QuestionTextAr": "ما صيغة الحد العام للمتتالية الهندسية $2,6,18,54,\\ldots$، إذا بدأ الترقيم من $n=1$؟",
+        "QuestionTextEn": "Which nth-term formula describes the geometric sequence $2,6,18,54,\\ldots$, indexed from $n=1$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1580,
+      "sourceGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "originalStems": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6309,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6310,
+          "order": 2,
+          "value": "0.6"
+        },
+        {
+          "correct": true,
+          "id": 6311,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 6311,
+      "proposedChanges": {
+        "QuestionTextAr": "لعينة من $n=25$ مشاهدة مستقلة ومتطابقة التوزيع، والانحراف المعياري للمجتمع $\\sigma=15$، ما الخطأ المعياري لمتوسط العينة؟",
+        "QuestionTextEn": "For a sample of $n=25$ independent identically distributed observations from a population with $\\sigma=15$, what is the standard error of the sample mean?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1582,
+      "sourceGuard": "81ff52f117121594af9a103e493e5108",
+      "originalStems": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6317,
+          "order": 1,
+          "value": "[90,110]"
+        },
+        {
+          "correct": true,
+          "id": 6318,
+          "order": 2,
+          "value": "[98.04,101.96]"
+        },
+        {
+          "correct": false,
+          "id": 6319,
+          "order": 3,
+          "value": "[99.04,100.96]"
+        },
+        {
+          "correct": false,
+          "id": 6320,
+          "order": 4,
+          "value": "[96,104]"
+        }
+      ],
+      "correctOptionId": 6318,
+      "proposedChanges": {
+        "QuestionTextAr": "متوسط عينة من 100 مشاهدة مستقلة ومتطابقة التوزيع يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+        "QuestionTextEn": "An independent identically distributed sample of 100 observations has mean 100, with known population standard deviation 10. Assuming the normal approximation to the sampling distribution is valid, find the 95% confidence interval for the population mean using $z=1.96$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1583,
+      "sourceGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "originalStems": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6321,
+          "order": 1,
+          "value": "0.98"
+        },
+        {
+          "correct": true,
+          "id": 6322,
+          "order": 2,
+          "value": "1.96"
+        },
+        {
+          "correct": false,
+          "id": 6323,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6324,
+          "order": 4,
+          "value": "15.68"
+        }
+      ],
+      "correctOptionId": 6322,
+      "proposedChanges": {
+        "QuestionTextAr": "في فترة ثقة طبيعية لمتوسط مجتمع من عينة مستقلة متطابقة التوزيع، إذا كان $\\sigma=8$ و$n=64$ و$z=1.96$، فما هامش الخطأ؟",
+        "QuestionTextEn": "For a normal confidence interval for a population mean based on independent identically distributed observations, with $\\sigma=8$, $n=64$, and $z=1.96$, find the margin of error."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1585,
+      "sourceGuard": "38ad9b7289a8ef61fa744b33eb1d4708",
+      "originalStems": {
+        "Ar": "عندما p=0.02 ومستوى الدلالة α=0.05، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "En": "When p=0.02 and significance level α=0.05, which inequality justifies rejecting the null hypothesis?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6329,
+          "order": 1,
+          "value": "p>\\alpha"
+        },
+        {
+          "correct": true,
+          "id": 6330,
+          "order": 2,
+          "value": "p<\\alpha"
+        },
+        {
+          "correct": false,
+          "id": 6331,
+          "order": 3,
+          "value": "p=\\alpha"
+        },
+        {
+          "correct": false,
+          "id": 6332,
+          "order": 4,
+          "value": "p=1"
+        }
+      ],
+      "correctOptionId": 6330,
+      "proposedChanges": {
+        "QuestionTextAr": "عندما تكون القيمة الاحتمالية $p=0.02$ ومستوى الدلالة $\\alpha=0.05$، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "QuestionTextEn": "When the p-value is $p=0.02$ and the significance level is $\\alpha=0.05$, which inequality justifies rejecting the null hypothesis?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1663,
+      "sourceGuard": "4d5c45b0fe9aefbcaaeb0a288a4e2ec3",
+      "originalStems": {
+        "Ar": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "En": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6641,
+          "order": 1,
+          "value": "(3,-6)"
+        },
+        {
+          "correct": false,
+          "id": 6642,
+          "order": 2,
+          "value": "(-3,4)"
+        },
+        {
+          "correct": true,
+          "id": 6643,
+          "order": 3,
+          "value": "(-3,6)"
+        },
+        {
+          "correct": false,
+          "id": 6644,
+          "order": 4,
+          "value": "(1,4)"
+        }
+      ],
+      "correctOptionId": 6643,
+      "proposedChanges": {
+        "QuestionTextAr": "نقطة البداية $A(2,-1)$ ونقطة النهاية $B(-1,5)$. ما مركبتا متجه الإزاحة $\\overrightarrow{AB}$؟",
+        "QuestionTextEn": "Given $A(2,-1)$ and $B(-1,5)$, find the components of the displacement vector $\\overrightarrow{AB}$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1664,
+      "sourceGuard": "f0326eebe548b83dff3c6dd3fe3ee35a",
+      "originalStems": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6645,
+          "order": 1,
+          "value": "(-3,1)"
+        },
+        {
+          "correct": false,
+          "id": 6646,
+          "order": 2,
+          "value": "(7,-7)"
+        },
+        {
+          "correct": false,
+          "id": 6647,
+          "order": 3,
+          "value": "(-7,1)"
+        },
+        {
+          "correct": false,
+          "id": 6648,
+          "order": 4,
+          "value": "(3,-1)"
+        }
+      ],
+      "correctOptionId": 6645,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(2,-3)$ و$\\mathbf{v}=(-5,4)$، فما المتجه $\\mathbf{u}+\\mathbf{v}$؟",
+        "QuestionTextEn": "If $\\mathbf{u}=(2,-3)$ and $\\mathbf{v}=(-5,4)$, find $\\mathbf{u}+\\mathbf{v}$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1669,
+      "sourceGuard": "315f82bb73e4a65bdec1cb260e5355f8",
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x-3)^2+2 على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لـf؟",
+        "En": "For f(x)=(x-3)^2+2 over all real x, what is its minimum value?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6665,
+          "order": 1,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 6666,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 6667,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6668,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 6667,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(x-3)^2+2$ على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لها؟",
+        "QuestionTextEn": "For $f(x)=(x-3)^2+2$ over the real numbers, what is its minimum value?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1670,
+      "sourceGuard": "e93ae68e717a2942043262ea26f73618",
+      "originalStems": {
+        "Ar": "أوجد قيمة x التي تحقق f'(x)=0 للدالة f(x)=x^2-6x+5.",
+        "En": "Find x where f'(x)=0 for f(x)=x^2-6x+5."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6669,
+          "order": 1,
+          "value": "-3"
+        },
+        {
+          "correct": false,
+          "id": 6670,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6671,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6672,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6671,
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد قيمة $x$ التي تحقق $f'(x)=0$ للدالة $f(x)=x^2-6x+5$.",
+        "QuestionTextEn": "Find $x$ such that $f'(x)=0$ for $f(x)=x^2-6x+5$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1672,
+      "sourceGuard": "630c7a40146d3e6f947e430870ef50fb",
+      "originalStems": {
+        "Ar": "إذا كان x وy غير سالبين ومجموعهما 10، فما أكبر قيمة للجداء xy؟",
+        "En": "For nonnegative x and y with x+y=10, what is the greatest possible value of xy?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6677,
+          "order": 1,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 6678,
+          "order": 2,
+          "value": "24"
+        },
+        {
+          "correct": true,
+          "id": 6679,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 6680,
+          "order": 4,
+          "value": "50"
+        }
+      ],
+      "correctOptionId": 6679,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $x,y$ عددين حقيقيين غير سالبين ويحققان $x+y=10$، فما أكبر قيمة للجداء $xy$؟",
+        "QuestionTextEn": "For nonnegative real numbers $x,y$ satisfying $x+y=10$, what is the greatest possible value of $xy$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1691,
+      "sourceGuard": "885dae5b9b1edbe60caee2584ebbc4d6",
+      "originalStems": {
+        "Ar": "إذا كان u=(4,-2) وv=(-1,3)، فما مركبتا المتجه 2u-v؟",
+        "En": "For u=(4,-2) and v=(-1,3), what are the components of 2u−v?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6753,
+          "order": 1,
+          "value": "(7,-1)"
+        },
+        {
+          "correct": true,
+          "id": 6754,
+          "order": 2,
+          "value": "(9,-7)"
+        },
+        {
+          "correct": false,
+          "id": 6755,
+          "order": 3,
+          "value": "(8,-6)"
+        },
+        {
+          "correct": false,
+          "id": 6756,
+          "order": 4,
+          "value": "(9,-1)"
+        }
+      ],
+      "correctOptionId": 6754,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(4,-2)$ و$\\mathbf{v}=(-1,3)$، فما مركبتا المتجه $2\\mathbf{u}-\\mathbf{v}$؟",
+        "QuestionTextEn": "For $\\mathbf{u}=(4,-2)$ and $\\mathbf{v}=(-1,3)$, find the components of $2\\mathbf{u}-\\mathbf{v}$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1694,
+      "sourceGuard": "14e7c38302718c925ffc5a1ab3fb9bd9",
+      "originalStems": {
+        "Ar": "للمتجهين a=(1,-2) وb=(-2,1)، ما قيمة ضربهما القياسي التي تدل على أن الزاوية بينهما منفرجة؟",
+        "En": "For a=(1,-2) and b=(-2,1), what is their dot product, indicating that the angle between them is obtuse?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6765,
+          "order": 1,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 6766,
+          "order": 2,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 6767,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 6768,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 6765,
+      "proposedChanges": {
+        "QuestionTextAr": "للمتجهين $\\mathbf{a}=(1,-2)$ و$\\mathbf{b}=(-2,1)$، ما قيمة الضرب القياسي $\\mathbf{a}\\cdot\\mathbf{b}$ التي تدل على أن الزاوية بينهما منفرجة؟",
+        "QuestionTextEn": "For $\\mathbf{a}=(1,-2)$ and $\\mathbf{b}=(-2,1)$, what is their dot product, indicating an obtuse angle between them?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1699,
+      "sourceGuard": "4c3a40b994e23503ce27cb807665b1d2",
+      "originalStems": {
+        "Ar": "ما القيمة الصغرى للدالة f(x)=x²−4x+1 على مجموعة الأعداد الحقيقية؟",
+        "En": "What is the global minimum value of f(x)=x²−4x+1 over the real numbers?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6785,
+          "order": 1,
+          "value": "-4"
+        },
+        {
+          "correct": true,
+          "id": 6786,
+          "order": 2,
+          "value": "-3"
+        },
+        {
+          "correct": false,
+          "id": 6787,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 6788,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 6786,
+      "proposedChanges": {
+        "QuestionTextAr": "ما القيمة الصغرى المطلقة للدالة $f(x)=x^2-4x+1$ على مجموعة الأعداد الحقيقية؟",
+        "QuestionTextEn": "What is the global minimum value of $f(x)=x^2-4x+1$ over the real numbers?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1700,
+      "sourceGuard": "8030676a3cc5085a6743e8f95ea6161b",
+      "originalStems": {
+        "Ar": "للدالة f(x)=x³ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "En": "For f(x)=x³ over real numbers, on which interval is its second derivative positive?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6789,
+          "order": 1,
+          "value": "x<0"
+        },
+        {
+          "correct": false,
+          "id": 6790,
+          "order": 2,
+          "value": "x=0"
+        },
+        {
+          "correct": true,
+          "id": 6791,
+          "order": 3,
+          "value": "x>0"
+        },
+        {
+          "correct": false,
+          "id": 6792,
+          "order": 4,
+          "value": "x\\le0"
+        }
+      ],
+      "correctOptionId": 6791,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=x^3$ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "QuestionTextEn": "For $f(x)=x^3$ over the real numbers, on which interval is its second derivative positive?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1701,
+      "sourceGuard": "6d11126240369b224a4749643c1c2c21",
+      "originalStems": {
+        "Ar": "للدالة f(x)=−(x−1)²+9 على المجال المغلق [0,4]، ما أكبر قيمة لها؟",
+        "En": "For f(x)=−(x−1)²+9 on the closed interval [0,4], what is its maximum value?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6793,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6794,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 6795,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 6796,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "correctOptionId": 6795,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=-(x-1)^2+9$ على المجال المغلق $[0,4]$، ما أكبر قيمة لها؟",
+        "QuestionTextEn": "For $f(x)=-(x-1)^2+9$ on the closed interval $[0,4]$, what is its maximum value?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1702,
+      "sourceGuard": "885c922c249e90a724377375e33b4607",
+      "originalStems": {
+        "Ar": "على الدائرة x²+y²=2، ما أكبر قيمة ممكنة للمجموع x+y حيث x وy حقيقيان؟",
+        "En": "Subject to x²+y²=2 for real x and y, what is the maximum possible value of x+y?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6797,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 6798,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6799,
+          "order": 3,
+          "value": "\\sqrt{2}"
+        },
+        {
+          "correct": false,
+          "id": 6800,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 6798,
+      "proposedChanges": {
+        "QuestionTextAr": "على الدائرة $x^2+y^2=2$، ما أكبر قيمة ممكنة للمجموع $x+y$ حيث $x,y$ حقيقيان؟",
+        "QuestionTextEn": "Subject to $x^2+y^2=2$ for real $x,y$, what is the maximum possible value of $x+y$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1703,
+      "sourceGuard": "c18585de9c9063db095053ef5a138d04",
+      "originalStems": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6801,
+          "order": 1,
+          "value": "(2,-4)"
+        },
+        {
+          "correct": false,
+          "id": 6802,
+          "order": 2,
+          "value": "(2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6803,
+          "order": 3,
+          "value": "(-2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6804,
+          "order": 4,
+          "value": "(1,-2)"
+        }
+      ],
+      "correctOptionId": 6801,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2y^2$، فما متجه التدرج $\\nabla f$ عند النقطة $(1,-1)$؟",
+        "QuestionTextEn": "If $f(x,y)=x^2+2y^2$, find $\\nabla f$ at $(1,-1)$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "MERGE_WITH_MISSING_EDITORIAL_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1704,
+      "sourceGuard": "c9aa26b0600d995a6e315aa344df84ee",
+      "originalStems": {
+        "Ar": "للدالة f(x,y)=2x²+xy+3y²، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "En": "For f(x,y)=2x²+xy+3y², what is the determinant of its constant Hessian matrix?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6805,
+          "order": 1,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 6806,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": true,
+          "id": 6807,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": false,
+          "id": 6808,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6807,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x,y)=2x^2+xy+3y^2$، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "QuestionTextEn": "For $f(x,y)=2x^2+xy+3y^2$, what is the determinant of its constant Hessian matrix?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1705,
+      "sourceGuard": "090788c6d0308adff616f12b1f81c54d",
+      "originalStems": {
+        "Ar": "نصغّر x²+y² بشرط 2x+y=10 حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "En": "Minimize x²+y² subject to 2x+y=10 for real x and y. What is the minimum objective value?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6809,
+          "order": 1,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 6810,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 6811,
+          "order": 3,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 6812,
+          "order": 4,
+          "value": "25"
+        }
+      ],
+      "correctOptionId": 6811,
+      "proposedChanges": {
+        "QuestionTextAr": "نصغّر $x^2+y^2$ بشرط $2x+y=10$ حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "QuestionTextEn": "Minimize $x^2+y^2$ subject to $2x+y=10$ for real $x,y$. What is the minimum objective value?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1706,
+      "sourceGuard": "573eb4c82adf58572c76e55289681c7e",
+      "originalStems": {
+        "Ar": "للدالة f(x)=(a−1)x² حيث a ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على كامل خط الأعداد؟",
+        "En": "For f(x)=(a−1)x² with real parameter a, which necessary and sufficient condition makes f convex on the entire real line?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6813,
+          "order": 1,
+          "value": "a>2"
+        },
+        {
+          "correct": false,
+          "id": 6814,
+          "order": 2,
+          "value": "a\\le1"
+        },
+        {
+          "correct": true,
+          "id": 6815,
+          "order": 3,
+          "value": "a\\ge1"
+        },
+        {
+          "correct": false,
+          "id": 6816,
+          "order": 4,
+          "value": "a<0"
+        }
+      ],
+      "correctOptionId": 6815,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(a-1)x^2$ حيث $a$ ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على مجموعة الأعداد الحقيقية؟",
+        "QuestionTextEn": "For $f(x)=(a-1)x^2$ with real parameter $a$, what necessary and sufficient condition makes $f$ convex on the entire real line?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1712,
+      "sourceGuard": "c72eb9b276ff3e6df8d3b214d529809f",
+      "originalStems": {
+        "Ar": "إذا كان u=(1,2) وv=(3,0) وw=(−1,1)، فما قيمة u·(v+w)؟",
+        "En": "If u=(1,2), v=(3,0), and w=(−1,1), compute u·(v+w)."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6837,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": false,
+          "id": 6838,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6839,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 6840,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6839,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(1,2)$ و$\\mathbf{v}=(3,0)$ و$\\mathbf{w}=(-1,1)$، فما قيمة $\\mathbf{u}\\cdot(\\mathbf{v}+\\mathbf{w})$؟",
+        "QuestionTextEn": "If $\\mathbf{u}=(1,2)$, $\\mathbf{v}=(3,0)$, and $\\mathbf{w}=(-1,1)$, compute $\\mathbf{u}\\cdot(\\mathbf{v}+\\mathbf{w})$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1713,
+      "sourceGuard": "43cdc022d88017c44f2ae2edaf56523a",
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x+2)²+5 مع القيد x≥0، ما أصغر قيمة ممكنة؟",
+        "En": "For f(x)=(x+2)²+5 restricted to x≥0, what is the minimum value?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6841,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6842,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 6843,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 6844,
+          "order": 4,
+          "value": "13"
+        }
+      ],
+      "correctOptionId": 6843,
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(x+2)^2+5$ مع القيد $x\\ge0$، ما أصغر قيمة ممكنة؟",
+        "QuestionTextEn": "For $f(x)=(x+2)^2+5$ restricted to $x\\ge0$, what is the minimum value?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1714,
+      "sourceGuard": "786ff634c7bd911f318e5adae408860d",
+      "originalStems": {
+        "Ar": "إذا كان f(x,y)=x²+2xy+3y²−4x−8y، فما قيمتها الصغرى على المستوى الحقيقي؟",
+        "En": "For f(x,y)=x²+2xy+3y²−4x−8y, find its global minimum value over all real x and y."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6845,
+          "order": 1,
+          "value": "-8"
+        },
+        {
+          "correct": true,
+          "id": 6846,
+          "order": 2,
+          "value": "-6"
+        },
+        {
+          "correct": false,
+          "id": 6847,
+          "order": 3,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 6848,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6846,
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2xy+3y^2-4x-8y$، فما قيمتها الصغرى المطلقة على المستوى الحقيقي؟",
+        "QuestionTextEn": "For $f(x,y)=x^2+2xy+3y^2-4x-8y$, find its global minimum over all real $x,y$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1732,
+      "sourceGuard": "0c0c3388d16f34f148c7558b09fb7d90",
+      "originalStems": {
+        "Ar": "مساحة مثلث 54 سم². قُسمت قاعدته إلى قطعتين طولهما 4 سم و5 سم، ووصلت نقطة التقسيم بالرأس المقابل. ما مساحة المثلث الذي قاعدته 4 سم؟",
+        "En": "A triangle has area 54 cm². Its base is divided into lengths of 4 cm and 5 cm, and the division point is joined to the opposite vertex. What is the area of the triangle with the 4 cm base?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6917,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 6918,
+          "order": 2,
+          "value": "24"
+        },
+        {
+          "correct": false,
+          "id": 6919,
+          "order": 3,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 6920,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6918,
+      "reviewStatus": "UNIT_SUPERSCRIPT_ONLY_RETAIN_STEM",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1744,
+      "sourceGuard": "605632fd6e1e91a00f8d345fbd111340",
+      "originalStems": {
+        "Ar": "نطبّق التنصيف لإيجاد جذر f(x) = x² − 14 في [2، 4]. ما الحد الأدنى للفترة المحتفَظ بها بعد تقييم نقطتي المنتصف الأوليين واختيار فترة تغيّر الإشارة في كل مرة؟",
+        "En": "Apply bisection to find a root of f(x) = x² − 14 in [2, 4]. What is the lower endpoint of the retained interval after evaluating the first two midpoints and choosing the sign-changing subinterval each time?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6965,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 6966,
+          "order": 2,
+          "value": "3.5"
+        },
+        {
+          "correct": false,
+          "id": 6967,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6968,
+          "order": 4,
+          "value": "2.5"
+        }
+      ],
+      "correctOptionId": 6966,
+      "proposedChanges": {
+        "QuestionTextAr": "نطبّق طريقة التنصيف لإيجاد جذر $f(x)=x^2-14$ في المجال $[2,4]$. ما الطرف الأدنى للفترة المحتفَظ بها بعد تقييم نقطتي المنتصف الأوليين واختيار فترة تغيّر الإشارة في كل مرة؟",
+        "QuestionTextEn": "Apply bisection to find a root of $f(x)=x^2-14$ in $[2,4]$. What is the lower endpoint of the retained interval after evaluating the first two midpoints and choosing the sign-changing subinterval each time?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1745,
+      "sourceGuard": "c3a0f25fb808d028a25a7baaf5e69a46",
+      "originalStems": {
+        "Ar": "يقطع المستقيم x = 5 الدائرة (x − 2)² + (y + 1)² = 25. كم وحدة يبلغ طول الوتر بين نقطتي التقاطع؟",
+        "En": "The line x = 5 crosses the circle (x − 2)² + (y + 1)² = 25. How many units long is the chord between the intersection points?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6969,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6970,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 6971,
+          "order": 3,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 6972,
+          "order": 4,
+          "value": "16"
+        }
+      ],
+      "correctOptionId": 6969,
+      "proposedChanges": {
+        "QuestionTextAr": "يقطع المستقيم $x=5$ الدائرة $(x-2)^2+(y+1)^2=25$. كم وحدة طول يبلغ الوتر بين نقطتي التقاطع؟",
+        "QuestionTextEn": "The line $x=5$ intersects the circle $(x-2)^2+(y+1)^2=25$. How many units long is the chord between the intersection points?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1746,
+      "sourceGuard": "f95785c5b1837206d52f688a44bb602b",
+      "originalStems": {
+        "Ar": "لتكن f(x,y) = x² + 2y². أيٌّ من المتجهات الآتية عمودي على منحنى المستوى f = 6 عند (2، 1)؟",
+        "En": "Let f(x,y) = x² + 2y². Which listed vector is normal to the level curve f = 6 at (2, 1)?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6973,
+          "order": 1,
+          "value": "(1,-1)"
+        },
+        {
+          "correct": true,
+          "id": 6974,
+          "order": 2,
+          "value": "(4,4)"
+        },
+        {
+          "correct": false,
+          "id": 6975,
+          "order": 3,
+          "value": "(4,2)"
+        },
+        {
+          "correct": false,
+          "id": 6976,
+          "order": 4,
+          "value": "(2,1)"
+        }
+      ],
+      "correctOptionId": 6974,
+      "proposedChanges": {
+        "QuestionTextAr": "لتكن $f(x,y)=x^2+2y^2$. أيٌّ من المتجهات الآتية عمودي على منحنى المستوى $f=6$ عند النقطة $(2,1)$؟",
+        "QuestionTextEn": "Let $f(x,y)=x^2+2y^2$. Which listed vector is normal to the level curve $f=6$ at $(2,1)$?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1755,
+      "sourceGuard": "4d05ecec633dda4a2d63a03364681907",
+      "originalStems": {
+        "Ar": "لدينا المتتالية aₙ₊₁ = (aₙ + 12)/3 لكل n ≥ 1. ما القيمة الابتدائية a₁ التي تجعل جميع الحدود متساوية؟",
+        "En": "A sequence satisfies aₙ₊₁ = (aₙ + 12)/3 for every n ≥ 1. What initial value a₁ makes every term equal?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7009,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7010,
+          "order": 2,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 7011,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 7012,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 7012,
+      "proposedChanges": {
+        "QuestionTextAr": "لدينا المتتالية $a_{n+1}=\\frac{a_n+12}{3}$ لكل $n\\ge1$. ما القيمة الابتدائية $a_1$ التي تجعل جميع الحدود متساوية؟",
+        "QuestionTextEn": "A sequence satisfies $a_{n+1}=\\frac{a_n+12}{3}$ for every $n\\ge1$. What initial value $a_1$ makes every term equal?"
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1756,
+      "sourceGuard": "c0bbfc9c45cf09e8cede4e312bf07f8b",
+      "originalStems": {
+        "Ar": "احسب مجموع المتسلسلة من n = 4 إلى ما لا نهاية، عندما يكون الحد 1/n − 1/(n+1).",
+        "En": "Find the sum from n = 4 to infinity of the series with term 1/n − 1/(n+1)."
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 7013,
+          "order": 1,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 7014,
+          "order": 2,
+          "value": "\\frac{1}{20}"
+        },
+        {
+          "correct": false,
+          "id": 7015,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 7016,
+          "order": 4,
+          "value": "0"
+        }
+      ],
+      "correctOptionId": 7013,
+      "proposedChanges": {
+        "QuestionTextAr": "احسب مجموع المتسلسلة $\\sum_{n=4}^{\\infty}\\left(\\frac1n-\\frac1{n+1}\\right)$.",
+        "QuestionTextEn": "Find the sum $\\sum_{n=4}^{\\infty}\\left(\\frac1n-\\frac1{n+1}\\right)$."
+      },
+      "reviewStatus": "FORMATTING_PROPOSAL_RENDER_PENDING",
+      "coordination": "RECONCILE_TITLE_DIAGRAM_AND_OTHER_DRAFTS_BEFORE_IMPORT"
+    }
+  ]
+}

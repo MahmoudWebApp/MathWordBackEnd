@@ -1,0 +1,913 @@
+{
+  "batch": "V110",
+  "sourceHead": "1b535cb2d894f740d46916a5549f441b339d6374",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and repair reconciliation, final curriculum review, amendment fingerprints, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v110-grade-8-stopped-coin-records",
+      "family": "stopped-coin-records",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متى ينتهي سجل الرميات؟",
+          "En": "When does a toss record end?"
+        },
+        "Question": {
+          "Ar": "نرمي قطعة نقد حتى يظهر الوجه الأول مرة واحدة أو نصل إلى ثلاث رميات، أيهما أسبق. كم سجلاً مختلفاً يمكن تدوينه إذا سجلنا الرميات بالترتيب؟",
+          "En": "Toss a coin until the first heads or the third toss, whichever comes first. How many different ordered records are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+            "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+          },
+          {
+            "Ar": "افصل السجلات حسب طولها.",
+            "En": "Group the records by length."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+            "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+          },
+          "FormulaLatex": "N=N_1+N_2+N_3",
+          "Steps": [
+            {
+              "Ar": "لنرمز للوجه الأول بـ $H$ وللآخر بـ $T$. السجل الوحيد بطول واحد هو $H$، وبطول اثنين هو $TH$.",
+              "En": "Write $H$ for heads and $T$ for tails. The only length-one record is $H$ and the only length-two record is $TH$."
+            },
+            {
+              "Ar": "بعد $TT$ تجوز النهايتان $TTH$ و$TTT$.",
+              "En": "After $TT$, both $TTH$ and $TTT$ are terminal records."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=1+1+2$",
+            "En": "$N=1+1+2$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "سجلات",
+            "En": "records"
+          },
+          "Verification": {
+            "Ar": "تغطي السجلات الأربع جميع فروع الشجرة عند توقفها.",
+            "En": "The four records exhaust the terminal branches of the tree."
+          },
+          "CommonError": {
+            "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+            "En": "Assumes all experiments last three tosses."
+          }
+        }
+      },
+      "flat_ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.\n\n$N=N_1+N_2+N_3$\n\n1. لنرمز للوجه الأول بـ $H$ وللآخر بـ $T$. السجل الوحيد بطول واحد هو $H$، وبطول اثنين هو $TH$.\n\n2. بعد $TT$ تجوز النهايتان $TTH$ و$TTT$.\n\n$N=1+1+2$\n\n$4$ سجلات\n\nتغطي السجلات الأربع جميع فروع الشجرة عند توقفها.\n\nيفترض أن التجربة تستمر ثلاث رميات دائماً.",
+      "flat_en": "Draw a branch for each outcome and end it as soon as the stopping rule is met.\n\n$N=N_1+N_2+N_3$\n\n1. Write $H$ for heads and $T$ for tails. The only length-one record is $H$ and the only length-two record is $TH$.\n\n2. After $TT$, both $TTH$ and $TTT$ are terminal records.\n\n$N=1+1+2$\n\n$4$ records\n\nThe four records exhaust the terminal branches of the tree.\n\nAssumes all experiments last three tosses.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+            "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+          },
+          {
+            "Ar": "افصل السجلات حسب طولها.",
+            "En": "Group the records by length."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ارسم فرعاً لكل نتيجة وأوقف الفرع عند تحقق شرط التوقف.",
+            "En": "Draw a branch for each outcome and end it as soon as the stopping rule is met."
+          },
+          "FormulaLatex": "N=N_1+N_2+N_3",
+          "Steps": [
+            {
+              "Ar": "لنرمز للوجه الأول بـ $H$ وللآخر بـ $T$. السجل الوحيد بطول واحد هو $H$، وبطول اثنين هو $TH$.",
+              "En": "Write $H$ for heads and $T$ for tails. The only length-one record is $H$ and the only length-two record is $TH$."
+            },
+            {
+              "Ar": "بعد $TT$ تجوز النهايتان $TTH$ و$TTT$.",
+              "En": "After $TT$, both $TTH$ and $TTT$ are terminal records."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=1+1+2$",
+            "En": "$N=1+1+2$"
+          },
+          "Result": {
+            "Ar": "$4$",
+            "En": "$4$"
+          },
+          "Unit": {
+            "Ar": "سجلات",
+            "En": "records"
+          },
+          "Verification": {
+            "Ar": "تغطي السجلات الأربع جميع فروع الشجرة عند توقفها.",
+            "En": "The four records exhaust the terminal branches of the tree."
+          },
+          "CommonError": {
+            "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+            "En": "Assumes all experiments last three tosses."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "family": "unlabelled-pair-with-repeats",
+      "skill_key": "sample-spaces",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 85,
+      "skill": 336,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 336,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "لونان في كيس هدية",
+          "En": "Colours in a gift bag"
+        },
+        "Question": {
+          "Ar": "نضع خرزتين في كيس من مخزون يحوي خرزاً أحمر وأزرق وأخضر، مع خرزتين على الأقل من كل لون. نميّز الأكياس بحسب اللونين فقط، ويمكن تكرار اللون. كم نوعاً من الأكياس يمكن صنعه؟",
+          "En": "Place two beads in a bag from a supply with at least two each of red, blue and green. Bags are distinguished only by their pair of colours, and colours may repeat. How many bag types are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+            "En": "Separate matching pairs from mixed pairs."
+          },
+          {
+            "Ar": "تبديل ترتيب الخرزتين لا يغيّر الكيس.",
+            "En": "Switching the order of the beads leaves the bag unchanged."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+            "En": "Separate matching pairs from mixed pairs."
+          },
+          "FormulaLatex": "N=N_{same}+N_{mixed}",
+          "Steps": [
+            {
+              "Ar": "توجد ثلاثة أزواج متطابقة، زوج لكل لون.",
+              "En": "There are three matching pairs, one per colour."
+            },
+            {
+              "Ar": "الأزواج المختلطة هي أحمر وأزرق، وأحمر وأخضر، وأزرق وأخضر.",
+              "En": "The mixed pairs are red and blue, red and green, and blue and green."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=3+3$",
+            "En": "$N=3+3$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "أنواع",
+            "En": "types"
+          },
+          "Verification": {
+            "Ar": "من الأزواج التسعة المرتبة نحذف نسخة مكررة لكل زوج مختلط، فنحصل على $9-3=6$.",
+            "En": "From nine ordered pairs remove one duplicate per mixed pair, giving $9-3=6$."
+          },
+          "CommonError": {
+            "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+            "En": "Adds matching pairs to the nine ordered pairs that already include them."
+          }
+        }
+      },
+      "flat_ar": "افصل الأزواج المتطابقة عن المختلفة.\n\n$N=N_{same}+N_{mixed}$\n\n1. توجد ثلاثة أزواج متطابقة، زوج لكل لون.\n\n2. الأزواج المختلطة هي أحمر وأزرق، وأحمر وأخضر، وأزرق وأخضر.\n\n$N=3+3$\n\n$6$ أنواع\n\nمن الأزواج التسعة المرتبة نحذف نسخة مكررة لكل زوج مختلط، فنحصل على $9-3=6$.\n\nيضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+      "flat_en": "Separate matching pairs from mixed pairs.\n\n$N=N_{same}+N_{mixed}$\n\n1. There are three matching pairs, one per colour.\n\n2. The mixed pairs are red and blue, red and green, and blue and green.\n\n$N=3+3$\n\n$6$ types\n\nFrom nine ordered pairs remove one duplicate per mixed pair, giving $9-3=6$.\n\nAdds matching pairs to the nine ordered pairs that already include them.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+            "En": "Separate matching pairs from mixed pairs."
+          },
+          {
+            "Ar": "تبديل ترتيب الخرزتين لا يغيّر الكيس.",
+            "En": "Switching the order of the beads leaves the bag unchanged."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افصل الأزواج المتطابقة عن المختلفة.",
+            "En": "Separate matching pairs from mixed pairs."
+          },
+          "FormulaLatex": "N=N_{same}+N_{mixed}",
+          "Steps": [
+            {
+              "Ar": "توجد ثلاثة أزواج متطابقة، زوج لكل لون.",
+              "En": "There are three matching pairs, one per colour."
+            },
+            {
+              "Ar": "الأزواج المختلطة هي أحمر وأزرق، وأحمر وأخضر، وأزرق وأخضر.",
+              "En": "The mixed pairs are red and blue, red and green, and blue and green."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$N=3+3$",
+            "En": "$N=3+3$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "أنواع",
+            "En": "types"
+          },
+          "Verification": {
+            "Ar": "من الأزواج التسعة المرتبة نحذف نسخة مكررة لكل زوج مختلط، فنحصل على $9-3=6$.",
+            "En": "From nine ordered pairs remove one duplicate per mixed pair, giving $9-3=6$."
+          },
+          "CommonError": {
+            "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+            "En": "Adds matching pairs to the nine ordered pairs that already include them."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v110-grade-8-misclassified-trials",
+      "family": "misclassified-trials",
+      "skill_key": "frequency",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 85,
+      "skill": 335,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 335,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "تصحيح سجل الرميات",
+          "En": "Correcting a toss log"
+        },
+        "Question": {
+          "Ar": "سُجِّلت $12$ إصابة في $40$ رمية. كشف التسجيل المصوّر أن رميتين عُدّتا إصابتين كانتا إخفاقين. ما النسبة المئوية المصححة للإصابات؟",
+          "En": "A log shows $12$ hits in $40$ throws. Video shows that two throws counted as hits were misses. What is the corrected hit percentage?"
+        },
+        "Options": [
+          {
+            "LatexCode": "30\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم السجل قبل التصحيح.",
+              "En": "Uses the uncorrected log."
+            }
+          },
+          {
+            "LatexCode": "25\\%",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "35\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الإصابتين بدلاً من طرحهما.",
+              "En": "Adds the two hits instead of subtracting them."
+            }
+          },
+          {
+            "LatexCode": "20\\%",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الرميتين مرتين من عدد الإصابات.",
+              "En": "Subtracts the two throws twice from the hit count."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "ما الذي تغيّر عند مراجعة التسجيل؟",
+            "En": "Which count changed during the review?"
+          },
+          {
+            "Ar": "جرت الرميات الأربعون كلها حتى بعد تصحيح تصنيف اثنتين منها.",
+            "En": "All forty throws still took place after two outcomes were reclassified."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ما الذي تغيّر عند مراجعة التسجيل؟",
+            "En": "Which count changed during the review?"
+          },
+          "FormulaLatex": "p=100\\frac{h}{n}",
+          "Steps": [
+            {
+              "Ar": "ينخفض عدد الإصابات من $12$ إلى $10$.",
+              "En": "The hit count falls from $12$ to $10$."
+            },
+            {
+              "Ar": "يبقى المقام $40$ لأن التصحيح أعاد تصنيف رميتين.",
+              "En": "The denominator stays at $40$ because two throws were reclassified."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$100\\times10/40=25$",
+            "En": "$100\\times10/40=25$"
+          },
+          "Result": {
+            "Ar": "$25\\%$",
+            "En": "$25\\%$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بعد التصحيح لدينا $10$ إصابات و$30$ إخفاقاً، فالإصابات ربع الرميات.",
+            "En": "The corrected counts are $10$ hits and $30$ misses, so hits make up one quarter of all throws."
+          },
+          "CommonError": {
+            "Ar": "يضيف الإصابتين بدلاً من طرحهما.",
+            "En": "Adds the two hits instead of subtracting them."
+          }
+        }
+      },
+      "flat_ar": "ما الذي تغيّر عند مراجعة التسجيل؟\n\n$p=100\\frac{h}{n}$\n\n1. ينخفض عدد الإصابات من $12$ إلى $10$.\n\n2. يبقى المقام $40$ لأن التصحيح أعاد تصنيف رميتين.\n\n$100\\times10/40=25$\n\n$25\\%$ \n\nبعد التصحيح لدينا $10$ إصابات و$30$ إخفاقاً، فالإصابات ربع الرميات.\n\nيضيف الإصابتين بدلاً من طرحهما.",
+      "flat_en": "Which count changed during the review?\n\n$p=100\\frac{h}{n}$\n\n1. The hit count falls from $12$ to $10$.\n\n2. The denominator stays at $40$ because two throws were reclassified.\n\n$100\\times10/40=25$\n\n$25\\%$ \n\nThe corrected counts are $10$ hits and $30$ misses, so hits make up one quarter of all throws.\n\nAdds the two hits instead of subtracting them.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "ما الذي تغيّر عند مراجعة التسجيل؟",
+            "En": "Which count changed during the review?"
+          },
+          {
+            "Ar": "جرت الرميات الأربعون كلها حتى بعد تصحيح تصنيف اثنتين منها.",
+            "En": "All forty throws still took place after two outcomes were reclassified."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "ما الذي تغيّر عند مراجعة التسجيل؟",
+            "En": "Which count changed during the review?"
+          },
+          "FormulaLatex": "p=100\\frac{h}{n}",
+          "Steps": [
+            {
+              "Ar": "ينخفض عدد الإصابات من $12$ إلى $10$.",
+              "En": "The hit count falls from $12$ to $10$."
+            },
+            {
+              "Ar": "يبقى المقام $40$ لأن التصحيح أعاد تصنيف رميتين.",
+              "En": "The denominator stays at $40$ because two throws were reclassified."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$100\\times10/40=25$",
+            "En": "$100\\times10/40=25$"
+          },
+          "Result": {
+            "Ar": "$25\\%$",
+            "En": "$25\\%$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "بعد التصحيح لدينا $10$ إصابات و$30$ إخفاقاً، فالإصابات ربع الرميات.",
+            "En": "The corrected counts are $10$ hits and $30$ misses, so hits make up one quarter of all throws."
+          },
+          "CommonError": {
+            "Ar": "يضيف الإصابتين بدلاً من طرحهما.",
+            "En": "Adds the two hits instead of subtracting them."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم السجل قبل التصحيح.",
+              "En": "Uses the uncorrected log."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الإصابتين بدلاً من طرحهما.",
+              "En": "Adds the two hits instead of subtracting them."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الرميتين مرتين من عدد الإصابات.",
+              "En": "Subtracts the two throws twice from the hit count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v110-grade-8-success-run-target-frequency",
+      "family": "success-run-target-frequency",
+      "skill_key": "frequency",
+      "track_code": "grade-8",
+      "track": 8,
+      "stage": 2,
+      "category": 85,
+      "skill": 335,
+      "wizard": {
+        "StageId": 2,
+        "CategoryId": 85,
+        "PrimarySkillId": 335,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          8
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "بلوغ تكرار نسبي مستهدف",
+          "En": "Reaching a target relative frequency"
+        },
+        "Question": {
+          "Ar": "نجح حساس في $6$ اختبارات من أصل $10$. إذا نجح في كل اختبار تالٍ، فما أقل عدد من الاختبارات الإضافية اللازمة ليبلغ معدل النجاح $75\\%$ على الأقل؟",
+          "En": "A sensor passed $6$ of $10$ tests. If it passes every subsequent test, what is the fewest additional tests needed to reach a pass rate of at least $75\\%$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "عند كل نجاح جديد يزيد عدد النجاحات وعدد الاختبارات معاً.",
+            "En": "Each new pass increases both the pass count and the test count."
+          },
+          {
+            "Ar": "عبّر عن العدد الإضافي بالرمز $k$ وقارن الكسر الجديد بثلاثة أرباع.",
+            "En": "Write $k$ for the additional tests and compare the updated fraction with three quarters."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عند كل نجاح جديد يزيد عدد النجاحات وعدد الاختبارات معاً.",
+            "En": "Each new pass increases both the pass count and the test count."
+          },
+          "FormulaLatex": "\\frac{6+k}{10+k}\\ge\\frac34",
+          "Steps": [
+            {
+              "Ar": "المقام موجب، لذا نضرب الطرفين فنحصل على $4(6+k)\\ge3(10+k)$.",
+              "En": "The denominator is positive, so cross-multiplying gives $4(6+k)\\ge3(10+k)$."
+            },
+            {
+              "Ar": "بالتوسيع والتجميع نحصل على $24+4k\\ge30+3k$، ومنه $k\\ge6$.",
+              "En": "Expanding gives $24+4k\\ge30+3k$, hence $k\\ge6$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$12/16=3/4$",
+            "En": "$12/16=3/4$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "اختبارات",
+            "En": "tests"
+          },
+          "Verification": {
+            "Ar": "خمسة نجاحات تعطي $11/15<3/4$، وستة تعطي $12/16=3/4$.",
+            "En": "Five passes give $11/15<3/4$, while six give $12/16=3/4$."
+          },
+          "CommonError": {
+            "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+            "En": "Holds the denominator at ten while adding passes."
+          }
+        }
+      },
+      "flat_ar": "عند كل نجاح جديد يزيد عدد النجاحات وعدد الاختبارات معاً.\n\n$\\frac{6+k}{10+k}\\ge\\frac34$\n\n1. المقام موجب، لذا نضرب الطرفين فنحصل على $4(6+k)\\ge3(10+k)$.\n\n2. بالتوسيع والتجميع نحصل على $24+4k\\ge30+3k$، ومنه $k\\ge6$.\n\n$12/16=3/4$\n\n$6$ اختبارات\n\nخمسة نجاحات تعطي $11/15<3/4$، وستة تعطي $12/16=3/4$.\n\nيثبت المقام عند عشرة أثناء إضافة النجاحات.",
+      "flat_en": "Each new pass increases both the pass count and the test count.\n\n$\\frac{6+k}{10+k}\\ge\\frac34$\n\n1. The denominator is positive, so cross-multiplying gives $4(6+k)\\ge3(10+k)$.\n\n2. Expanding gives $24+4k\\ge30+3k$, hence $k\\ge6$.\n\n$12/16=3/4$\n\n$6$ tests\n\nFive passes give $11/15<3/4$, while six give $12/16=3/4$.\n\nHolds the denominator at ten while adding passes.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "عند كل نجاح جديد يزيد عدد النجاحات وعدد الاختبارات معاً.",
+            "En": "Each new pass increases both the pass count and the test count."
+          },
+          {
+            "Ar": "عبّر عن العدد الإضافي بالرمز $k$ وقارن الكسر الجديد بثلاثة أرباع.",
+            "En": "Write $k$ for the additional tests and compare the updated fraction with three quarters."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "عند كل نجاح جديد يزيد عدد النجاحات وعدد الاختبارات معاً.",
+            "En": "Each new pass increases both the pass count and the test count."
+          },
+          "FormulaLatex": "\\frac{6+k}{10+k}\\ge\\frac34",
+          "Steps": [
+            {
+              "Ar": "المقام موجب، لذا نضرب الطرفين فنحصل على $4(6+k)\\ge3(10+k)$.",
+              "En": "The denominator is positive, so cross-multiplying gives $4(6+k)\\ge3(10+k)$."
+            },
+            {
+              "Ar": "بالتوسيع والتجميع نحصل على $24+4k\\ge30+3k$، ومنه $k\\ge6$.",
+              "En": "Expanding gives $24+4k\\ge30+3k$, hence $k\\ge6$."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$12/16=3/4$",
+            "En": "$12/16=3/4$"
+          },
+          "Result": {
+            "Ar": "$6$",
+            "En": "$6$"
+          },
+          "Unit": {
+            "Ar": "اختبارات",
+            "En": "tests"
+          },
+          "Verification": {
+            "Ar": "خمسة نجاحات تعطي $11/15<3/4$، وستة تعطي $12/16=3/4$.",
+            "En": "Five passes give $11/15<3/4$, while six give $12/16=3/4$."
+          },
+          "CommonError": {
+            "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+            "En": "Holds the denominator at ten while adding passes."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "problemId": 2301,
+      "sourceRowMd5": "d3efe72aa428a77944506aeb5ca78286",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "0.1",
+          "correct": false,
+          "id": 9193
+        },
+        {
+          "code": "0.2",
+          "correct": false,
+          "id": 9194
+        },
+        {
+          "code": "0.3",
+          "correct": true,
+          "id": 9195
+        },
+        {
+          "code": "0.5",
+          "correct": false,
+          "id": 9196
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "إذا كان P(A)=0.6 وP(B)=0.5 وP(A∪B)=0.8، فما P(A∩B)؟",
+        "QuestionTextEn": "If P(A)=0.6, P(B)=0.5 and P(A∪B)=0.8, what is P(A∩B)?"
+      },
+      "after": {
+        "QuestionTextAr": "إذا كان $P(A)=0.6$ و$P(B)=0.5$ و$P(A\\cup B)=0.8$، فما قيمة $P(A\\cap B)$؟",
+        "QuestionTextEn": "If $P(A)=0.6$, $P(B)=0.5$ and $P(A\\cup B)=0.8$, what is $P(A\\cap B)$?"
+      },
+      "review": "Stem-only notation proposal. Preserve all other fields and options."
+    },
+    {
+      "problemId": 2520,
+      "sourceRowMd5": "b82d0da30a2bdd3280da2a531342282b",
+      "sourceRowMd5Method": "md5(row_to_json(p)::text)",
+      "officialSourceFingerprint": null,
+      "options": [
+        {
+          "code": "6",
+          "correct": false,
+          "id": 10069
+        },
+        {
+          "code": "8",
+          "correct": false,
+          "id": 10070
+        },
+        {
+          "code": "5",
+          "correct": true,
+          "id": 10071
+        },
+        {
+          "code": "3",
+          "correct": false,
+          "id": 10072
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "تُختار قيمة من {1,2,3} وقيمة من {2,4}، ثم تضرب القيمتان. كم حاصل ضرب مختلفاً يمكن الحصول عليه؟",
+        "QuestionTextEn": "Choose one value from {1,2,3} and one from {2,4}, then multiply. How many distinct products are possible?"
+      },
+      "after": {
+        "QuestionTextAr": "اختر عدداً من المجموعة $\\{1,2,3\\}$ وآخر من المجموعة $\\{2,4\\}$، ثم اضربهما. كم قيمة مختلفة يمكن أن يأخذها حاصل الضرب؟",
+        "QuestionTextEn": "Choose one number from $\\{1,2,3\\}$ and one from $\\{2,4\\}$, then multiply them. How many distinct product values are possible?"
+      },
+      "review": "Stem-only notation proposal. Preserve all other fields and options."
+    }
+  ],
+  "review": {
+    "track": 8,
+    "liveCounts": {
+      "5": 20,
+      "6": 20,
+      "7": 20,
+      "8": 20,
+      "22": 20,
+      "34": 20,
+      "84": 11,
+      "85": 11
+    },
+    "skillIdsVerified": [
+      335,
+      336
+    ],
+    "newAnswers": [
+      4,
+      6,
+      25,
+      6
+    ],
+    "liveCategoryStemsCompared": 78,
+    "filteredUnpublishedDraftStemsCompared": 16,
+    "checks": "Independent stopping-tree enumeration, unordered pair enumeration, corrected rate and minimum extra test search. Both repair keys checked."
+  }
+}

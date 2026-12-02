@@ -1,0 +1,1788 @@
+{
+  "status": "OFFLINE_RULER_SPINNER_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "sourceAuditCommit": "780443e261788af06859064e5509a80714fafc20",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 7,
+    "optionsRead": 28,
+    "uniqueCorrectOptionVerified": 7,
+    "geometryMathVerified": 7,
+    "viewportBoundsStaticCheck": 7,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Uses existing geometry primitives only; label positioning is approximate and must be visually checked. 1822 new endpoint intentionally omitted. 1863/2238 depict schematic equal-sized sectors for outcome counting only, not a probability assertion. 1811 guide lines may overlap objects: review and refine visually. No production changes."
+  ],
+  "rows": [
+    {
+      "problemId": 1811,
+      "sourceGuard": "fe55f41750d83574aee96465657e93af",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7233,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7234,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 7235,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 7236,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 7235,
+      "correctValue": "2",
+      "originalStems": {
+        "Ar": "وُضع طرف قلم عند علامة ٣ سم على مسطرة، وطرفه الآخر عند علامة ١١ سم. ووُضع طرف قلم آخر عند علامة ١ سم وطرفه الآخر عند علامة ٧ سم. بكم يزيد طول القلم الأول على الثاني؟",
+        "En": "One pencil starts at the 3 cm mark of a ruler and ends at 11 cm. Another starts at 1 cm and ends at 7 cm. By how much is the first pencil longer?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 380,
+            "height": 164
+          },
+          "objects": [
+            {
+              "id": "ruler",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 25,
+                  "y": 100
+                },
+                {
+                  "x": 333,
+                  "y": 100
+                },
+                {
+                  "x": 333,
+                  "y": 150
+                },
+                {
+                  "x": 25,
+                  "y": 150
+                }
+              ]
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 35,
+              "y1": 100,
+              "x2": 35,
+              "y2": 116
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 59,
+              "y1": 100,
+              "x2": 59,
+              "y2": 116
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 83,
+              "y1": 100,
+              "x2": 83,
+              "y2": 116
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 107,
+              "y1": 100,
+              "x2": 107,
+              "y2": 116
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 131,
+              "y1": 100,
+              "x2": 131,
+              "y2": 116
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 155,
+              "y1": 100,
+              "x2": 155,
+              "y2": 116
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 179,
+              "y1": 100,
+              "x2": 179,
+              "y2": 116
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 203,
+              "y1": 100,
+              "x2": 203,
+              "y2": 116
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 227,
+              "y1": 100,
+              "x2": 227,
+              "y2": 116
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 251,
+              "y1": 100,
+              "x2": 251,
+              "y2": 116
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 275,
+              "y1": 100,
+              "x2": 275,
+              "y2": 116
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 299,
+              "y1": 100,
+              "x2": 299,
+              "y2": 116
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 323,
+              "y1": 100,
+              "x2": 323,
+              "y2": 116
+            },
+            {
+              "id": "number-0",
+              "type": "segment",
+              "x1": 24,
+              "y1": 144,
+              "x2": 24.25,
+              "y2": 144,
+              "label": "0"
+            },
+            {
+              "id": "number-1",
+              "type": "segment",
+              "x1": 48,
+              "y1": 144,
+              "x2": 48.25,
+              "y2": 144,
+              "label": "1"
+            },
+            {
+              "id": "number-2",
+              "type": "segment",
+              "x1": 72,
+              "y1": 144,
+              "x2": 72.25,
+              "y2": 144,
+              "label": "2"
+            },
+            {
+              "id": "number-3",
+              "type": "segment",
+              "x1": 96,
+              "y1": 144,
+              "x2": 96.25,
+              "y2": 144,
+              "label": "3"
+            },
+            {
+              "id": "number-4",
+              "type": "segment",
+              "x1": 120,
+              "y1": 144,
+              "x2": 120.25,
+              "y2": 144,
+              "label": "4"
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 144,
+              "y1": 144,
+              "x2": 144.25,
+              "y2": 144,
+              "label": "5"
+            },
+            {
+              "id": "number-6",
+              "type": "segment",
+              "x1": 168,
+              "y1": 144,
+              "x2": 168.25,
+              "y2": 144,
+              "label": "6"
+            },
+            {
+              "id": "number-7",
+              "type": "segment",
+              "x1": 192,
+              "y1": 144,
+              "x2": 192.25,
+              "y2": 144,
+              "label": "7"
+            },
+            {
+              "id": "number-8",
+              "type": "segment",
+              "x1": 216,
+              "y1": 144,
+              "x2": 216.25,
+              "y2": 144,
+              "label": "8"
+            },
+            {
+              "id": "number-9",
+              "type": "segment",
+              "x1": 240,
+              "y1": 144,
+              "x2": 240.25,
+              "y2": 144,
+              "label": "9"
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 260,
+              "y1": 144,
+              "x2": 260.25,
+              "y2": 144,
+              "label": "10"
+            },
+            {
+              "id": "number-11",
+              "type": "segment",
+              "x1": 284,
+              "y1": 144,
+              "x2": 284.25,
+              "y2": 144,
+              "label": "11"
+            },
+            {
+              "id": "number-12",
+              "type": "segment",
+              "x1": 308,
+              "y1": 144,
+              "x2": 308.25,
+              "y2": 144,
+              "label": "12"
+            },
+            {
+              "id": "unit",
+              "type": "segment",
+              "x1": 332,
+              "y1": 144,
+              "x2": 332.25,
+              "y2": 144,
+              "label": "cm"
+            },
+            {
+              "id": "pencil-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 107,
+                  "y": 18
+                },
+                {
+                  "x": 289,
+                  "y": 18
+                },
+                {
+                  "x": 299,
+                  "y": 23
+                },
+                {
+                  "x": 289,
+                  "y": 28
+                },
+                {
+                  "x": 107,
+                  "y": 28
+                }
+              ]
+            },
+            {
+              "id": "pencil-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 59,
+                  "y": 55
+                },
+                {
+                  "x": 193,
+                  "y": 55
+                },
+                {
+                  "x": 203,
+                  "y": 60
+                },
+                {
+                  "x": 193,
+                  "y": 65
+                },
+                {
+                  "x": 59,
+                  "y": 65
+                }
+              ]
+            },
+            {
+              "id": "first-start",
+              "type": "segment",
+              "x1": 107,
+              "y1": 29,
+              "x2": 107,
+              "y2": 100
+            },
+            {
+              "id": "first-end",
+              "type": "segment",
+              "x1": 299,
+              "y1": 29,
+              "x2": 299,
+              "y2": 100
+            },
+            {
+              "id": "second-start",
+              "type": "segment",
+              "x1": 59,
+              "y1": 66,
+              "x2": 59,
+              "y2": 100
+            },
+            {
+              "id": "second-end",
+              "type": "segment",
+              "x1": 203,
+              "y1": 66,
+              "x2": 203,
+              "y2": 100
+            }
+          ],
+          "altTextAr": "مسطرة بالسنتيمتر؛ القلم الأول بين 3 و11، والثاني بين 1 و7.",
+          "altTextEn": "Centimetre ruler; first pencil extends from 3 to 11, second from 1 to 7."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1822,
+      "sourceGuard": "bdddbffb8a7643e5e25a7ede490dada6",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7277,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 7278,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": true,
+          "id": 7279,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 7280,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 7279,
+      "correctValue": "16",
+      "originalStems": {
+        "Ar": "بداية شريط مستقيم عند 4 سم ونهايته عند 11 سم على مسطرة. حُرّك الشريط على امتداد المسطرة حتى صارت بدايته عند 9 سم. عند أي قراءة أصبحت نهايته؟",
+        "En": "A straight strip starts at 4 cm and ends at 11 cm on a ruler. The strip is slid along the ruler until its start is at 9 cm. At what reading is its end now?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 560,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "ruler",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 25,
+                  "y": 95
+                },
+                {
+                  "x": 525,
+                  "y": 95
+                },
+                {
+                  "x": 525,
+                  "y": 145
+                },
+                {
+                  "x": 25,
+                  "y": 145
+                }
+              ]
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 35,
+              "y1": 95,
+              "x2": 35,
+              "y2": 111
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 59,
+              "y1": 95,
+              "x2": 59,
+              "y2": 104
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 83,
+              "y1": 95,
+              "x2": 83,
+              "y2": 104
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 107,
+              "y1": 95,
+              "x2": 107,
+              "y2": 104
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 131,
+              "y1": 95,
+              "x2": 131,
+              "y2": 104
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 155,
+              "y1": 95,
+              "x2": 155,
+              "y2": 111
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 179,
+              "y1": 95,
+              "x2": 179,
+              "y2": 104
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 203,
+              "y1": 95,
+              "x2": 203,
+              "y2": 104
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 227,
+              "y1": 95,
+              "x2": 227,
+              "y2": 104
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 251,
+              "y1": 95,
+              "x2": 251,
+              "y2": 104
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 275,
+              "y1": 95,
+              "x2": 275,
+              "y2": 111
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 299,
+              "y1": 95,
+              "x2": 299,
+              "y2": 104
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 323,
+              "y1": 95,
+              "x2": 323,
+              "y2": 104
+            },
+            {
+              "id": "tick-13",
+              "type": "segment",
+              "x1": 347,
+              "y1": 95,
+              "x2": 347,
+              "y2": 104
+            },
+            {
+              "id": "tick-14",
+              "type": "segment",
+              "x1": 371,
+              "y1": 95,
+              "x2": 371,
+              "y2": 104
+            },
+            {
+              "id": "tick-15",
+              "type": "segment",
+              "x1": 395,
+              "y1": 95,
+              "x2": 395,
+              "y2": 111
+            },
+            {
+              "id": "tick-16",
+              "type": "segment",
+              "x1": 419,
+              "y1": 95,
+              "x2": 419,
+              "y2": 104
+            },
+            {
+              "id": "tick-17",
+              "type": "segment",
+              "x1": 443,
+              "y1": 95,
+              "x2": 443,
+              "y2": 104
+            },
+            {
+              "id": "tick-18",
+              "type": "segment",
+              "x1": 467,
+              "y1": 95,
+              "x2": 467,
+              "y2": 104
+            },
+            {
+              "id": "tick-19",
+              "type": "segment",
+              "x1": 491,
+              "y1": 95,
+              "x2": 491,
+              "y2": 104
+            },
+            {
+              "id": "tick-20",
+              "type": "segment",
+              "x1": 515,
+              "y1": 95,
+              "x2": 515,
+              "y2": 111
+            },
+            {
+              "id": "number-0",
+              "type": "segment",
+              "x1": 24,
+              "y1": 139,
+              "x2": 24.25,
+              "y2": 139,
+              "label": "0"
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 144,
+              "y1": 139,
+              "x2": 144.25,
+              "y2": 139,
+              "label": "5"
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 260,
+              "y1": 139,
+              "x2": 260.25,
+              "y2": 139,
+              "label": "10"
+            },
+            {
+              "id": "number-15",
+              "type": "segment",
+              "x1": 380,
+              "y1": 139,
+              "x2": 380.25,
+              "y2": 139,
+              "label": "15"
+            },
+            {
+              "id": "number-20",
+              "type": "segment",
+              "x1": 500,
+              "y1": 139,
+              "x2": 500.25,
+              "y2": 139,
+              "label": "20"
+            },
+            {
+              "id": "unit",
+              "type": "segment",
+              "x1": 524,
+              "y1": 139,
+              "x2": 524.25,
+              "y2": 139,
+              "label": "cm"
+            },
+            {
+              "id": "original-strip",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 131,
+                  "y": 20
+                },
+                {
+                  "x": 299,
+                  "y": 20
+                },
+                {
+                  "x": 299,
+                  "y": 32
+                },
+                {
+                  "x": 131,
+                  "y": 32
+                }
+              ]
+            },
+            {
+              "id": "start-original",
+              "type": "segment",
+              "x1": 131,
+              "y1": 32,
+              "x2": 131,
+              "y2": 95
+            },
+            {
+              "id": "end-original",
+              "type": "segment",
+              "x1": 299,
+              "y1": 32,
+              "x2": 299,
+              "y2": 95
+            },
+            {
+              "id": "new-start",
+              "type": "point",
+              "x": 251,
+              "y": 72
+            },
+            {
+              "id": "new-start-guide",
+              "type": "segment",
+              "x1": 251,
+              "y1": 76,
+              "x2": 251,
+              "y2": 95
+            },
+            {
+              "id": "start-label",
+              "type": "segment",
+              "x1": 240,
+              "y1": 66,
+              "x2": 240.25,
+              "y2": 66,
+              "label": "A"
+            }
+          ],
+          "altTextAr": "شريط أصلي من 4 إلى 11 سم؛ علامة A تحدد بداية الشريط بعد تحريكه إلى 9 سم. النهاية الجديدة غير مرسومة.",
+          "altTextEn": "Original strip from 4 to 11 cm; marker A indicates the shifted start at 9 cm. The new endpoint is not drawn."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1863,
+      "sourceGuard": "4ee48470806da4753dece7c757fd5eeb",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7441,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 7442,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 7443,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 7444,
+          "order": 4,
+          "value": "7"
+        }
+      ],
+      "correctOptionId": 7444,
+      "correctValue": "7",
+      "originalStems": {
+        "Ar": "يدور قرصان مرة واحدة لكل منهما. يحمل الأول الأعداد ٠ و٣ و٥، ويحمل الثاني الأعداد ٠ و٢ و٥. كل عدد مدوّن نتيجة ممكنة. كم قيمة مختلفة يمكن أن يأخذها مجموع الرقمين؟",
+        "En": "Two spinners are spun once each. The first is labelled 0, 3 and 5, and the second is labelled 0, 2 and 5. Every label is possible. How many distinct values can the sum take?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 440,
+            "height": 220
+          },
+          "objects": [
+            {
+              "id": "first-circle",
+              "type": "circle",
+              "cx": 115,
+              "cy": 115,
+              "r": 80
+            },
+            {
+              "id": "first-ray-0",
+              "type": "segment",
+              "x1": 115,
+              "y1": 115,
+              "x2": 115,
+              "y2": 35
+            },
+            {
+              "id": "first-ray-1",
+              "type": "segment",
+              "x1": 115,
+              "y1": 115,
+              "x2": 184.2820323027551,
+              "y2": 155
+            },
+            {
+              "id": "first-ray-2",
+              "type": "segment",
+              "x1": 115,
+              "y1": 115,
+              "x2": 45.71796769724493,
+              "y2": 155.00000000000003
+            },
+            {
+              "id": "first-label-0",
+              "type": "segment",
+              "x1": 151.11178196587346,
+              "y1": 95.79999999999998,
+              "x2": 151.36178196587346,
+              "y2": 95.79999999999998,
+              "label": "0"
+            },
+            {
+              "id": "first-label-1",
+              "type": "segment",
+              "x1": 104,
+              "y1": 177.4,
+              "x2": 104.25,
+              "y2": 177.4,
+              "label": "3"
+            },
+            {
+              "id": "first-label-2",
+              "type": "segment",
+              "x1": 56.88821803412654,
+              "y1": 95.79999999999998,
+              "x2": 57.13821803412654,
+              "y2": 95.79999999999998,
+              "label": "5"
+            },
+            {
+              "id": "first-pivot",
+              "type": "point",
+              "x": 115,
+              "y": 115
+            },
+            {
+              "id": "second-circle",
+              "type": "circle",
+              "cx": 325,
+              "cy": 115,
+              "r": 80
+            },
+            {
+              "id": "second-ray-0",
+              "type": "segment",
+              "x1": 325,
+              "y1": 115,
+              "x2": 325,
+              "y2": 35
+            },
+            {
+              "id": "second-ray-1",
+              "type": "segment",
+              "x1": 325,
+              "y1": 115,
+              "x2": 394.2820323027551,
+              "y2": 155
+            },
+            {
+              "id": "second-ray-2",
+              "type": "segment",
+              "x1": 325,
+              "y1": 115,
+              "x2": 255.71796769724494,
+              "y2": 155.00000000000003
+            },
+            {
+              "id": "second-label-0",
+              "type": "segment",
+              "x1": 361.11178196587343,
+              "y1": 95.79999999999998,
+              "x2": 361.36178196587343,
+              "y2": 95.79999999999998,
+              "label": "0"
+            },
+            {
+              "id": "second-label-1",
+              "type": "segment",
+              "x1": 314,
+              "y1": 177.4,
+              "x2": 314.25,
+              "y2": 177.4,
+              "label": "2"
+            },
+            {
+              "id": "second-label-2",
+              "type": "segment",
+              "x1": 266.88821803412657,
+              "y1": 95.79999999999998,
+              "x2": 267.13821803412657,
+              "y2": 95.79999999999998,
+              "label": "5"
+            },
+            {
+              "id": "second-pivot",
+              "type": "point",
+              "x": 325,
+              "y": 115
+            },
+            {
+              "id": "first-name",
+              "type": "segment",
+              "x1": 104,
+              "y1": 30,
+              "x2": 104.25,
+              "y2": 30,
+              "label": "1"
+            },
+            {
+              "id": "second-name",
+              "type": "segment",
+              "x1": 314,
+              "y1": 30,
+              "x2": 314.25,
+              "y2": 30,
+              "label": "2"
+            }
+          ],
+          "altTextAr": "قرصان تخطيطيان؛ الأول يحمل 0 و3 و5 والثاني 0 و2 و5. الرسم لا يحدد احتمالات النتائج.",
+          "altTextEn": "Two schematic spinners: first labeled 0, 3, 5; second 0, 2, 5. The drawing does not specify outcome probabilities."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1990,
+      "sourceGuard": "123d1633d6a9851c34326f56d198a93c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7949,
+          "order": 1,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 7950,
+          "order": 2,
+          "value": "12"
+        },
+        {
+          "correct": true,
+          "id": 7951,
+          "order": 3,
+          "value": "13"
+        },
+        {
+          "correct": false,
+          "id": 7952,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 7951,
+      "correctValue": "13",
+      "originalStems": {
+        "Ar": "مسطرة تبدأ من 0 سم، وتظهر الأرقام عند 0 و5 و10 و15 فقط، لكن توجد علامة عند كل سنتيمتر. يبدأ قلم عند 0 وتنتهي حافته عند العلامة الثالثة بعد 10. كم طول القلم؟",
+        "En": "A ruler starts at 0 cm and has labels only at 0, 5, 10 and 15, but a tick at every centimetre. A pencil starts at 0 and ends at the third tick after 10. How long is the pencil?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 440,
+            "height": 140
+          },
+          "objects": [
+            {
+              "id": "ruler",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 25,
+                  "y": 72
+                },
+                {
+                  "x": 405,
+                  "y": 72
+                },
+                {
+                  "x": 405,
+                  "y": 122
+                },
+                {
+                  "x": 25,
+                  "y": 122
+                }
+              ]
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 35,
+              "y1": 72,
+              "x2": 35,
+              "y2": 88
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 59,
+              "y1": 72,
+              "x2": 59,
+              "y2": 81
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 83,
+              "y1": 72,
+              "x2": 83,
+              "y2": 81
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 107,
+              "y1": 72,
+              "x2": 107,
+              "y2": 81
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 131,
+              "y1": 72,
+              "x2": 131,
+              "y2": 81
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 155,
+              "y1": 72,
+              "x2": 155,
+              "y2": 88
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 179,
+              "y1": 72,
+              "x2": 179,
+              "y2": 81
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 203,
+              "y1": 72,
+              "x2": 203,
+              "y2": 81
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 227,
+              "y1": 72,
+              "x2": 227,
+              "y2": 81
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 251,
+              "y1": 72,
+              "x2": 251,
+              "y2": 81
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 275,
+              "y1": 72,
+              "x2": 275,
+              "y2": 88
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 299,
+              "y1": 72,
+              "x2": 299,
+              "y2": 81
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 323,
+              "y1": 72,
+              "x2": 323,
+              "y2": 81
+            },
+            {
+              "id": "tick-13",
+              "type": "segment",
+              "x1": 347,
+              "y1": 72,
+              "x2": 347,
+              "y2": 81
+            },
+            {
+              "id": "tick-14",
+              "type": "segment",
+              "x1": 371,
+              "y1": 72,
+              "x2": 371,
+              "y2": 81
+            },
+            {
+              "id": "tick-15",
+              "type": "segment",
+              "x1": 395,
+              "y1": 72,
+              "x2": 395,
+              "y2": 88
+            },
+            {
+              "id": "number-0",
+              "type": "segment",
+              "x1": 24,
+              "y1": 116,
+              "x2": 24.25,
+              "y2": 116,
+              "label": "0"
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 144,
+              "y1": 116,
+              "x2": 144.25,
+              "y2": 116,
+              "label": "5"
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 260,
+              "y1": 116,
+              "x2": 260.25,
+              "y2": 116,
+              "label": "10"
+            },
+            {
+              "id": "number-15",
+              "type": "segment",
+              "x1": 380,
+              "y1": 116,
+              "x2": 380.25,
+              "y2": 116,
+              "label": "15"
+            },
+            {
+              "id": "unit",
+              "type": "segment",
+              "x1": 404,
+              "y1": 116,
+              "x2": 404.25,
+              "y2": 116,
+              "label": "cm"
+            },
+            {
+              "id": "pencil",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 21
+                },
+                {
+                  "x": 337,
+                  "y": 21
+                },
+                {
+                  "x": 347,
+                  "y": 26
+                },
+                {
+                  "x": 337,
+                  "y": 31
+                },
+                {
+                  "x": 35,
+                  "y": 31
+                }
+              ]
+            },
+            {
+              "id": "start",
+              "type": "segment",
+              "x1": 35,
+              "y1": 31,
+              "x2": 35,
+              "y2": 72
+            },
+            {
+              "id": "end",
+              "type": "segment",
+              "x1": 347,
+              "y1": 31,
+              "x2": 347,
+              "y2": 72
+            }
+          ],
+          "altTextAr": "مسطرة بعلامة عند كل سنتيمتر، وأرقام عند 0 و5 و10 و15 فقط. القلم يبدأ عند الصفر وينتهي عند العلامة الثالثة بعد 10.",
+          "altTextEn": "Ruler with centimetre ticks and labels only at 0, 5, 10 and 15. Pencil starts at zero and ends at the third tick after 10."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2179,
+      "sourceGuard": "e2cd24050f67d43029935449c0e22c2d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8705,
+          "order": 1,
+          "value": "\\frac15"
+        },
+        {
+          "correct": true,
+          "id": 8706,
+          "order": 2,
+          "value": "\\frac25"
+        },
+        {
+          "correct": false,
+          "id": 8707,
+          "order": 3,
+          "value": "\\frac35"
+        },
+        {
+          "correct": false,
+          "id": 8708,
+          "order": 4,
+          "value": "\\frac45"
+        }
+      ],
+      "correctOptionId": 8706,
+      "correctValue": "\\frac25",
+      "originalStems": {
+        "Ar": "قرص دوّار له 10 قطاعات متساوية، مرقمة من 1 إلى 10. ما احتمال ظهور عدد أقل من 3 أو أكبر من 8 في دورة واحدة؟",
+        "En": "A spinner has 10 equal sectors numbered 1 through 10. What is the probability of landing on a number less than 3 or greater than 8 in one spin?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "wheel-circle",
+              "type": "circle",
+              "cx": 180,
+              "cy": 125,
+              "r": 108
+            },
+            {
+              "id": "wheel-ray-0",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 180,
+              "y2": 17
+            },
+            {
+              "id": "wheel-ray-1",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 243.4808072475871,
+              "y2": 37.62616460750567
+            },
+            {
+              "id": "wheel-ray-2",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 282.7141037598766,
+              "y2": 91.62616460750567
+            },
+            {
+              "id": "wheel-ray-3",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 282.7141037598766,
+              "y2": 158.3738353924943
+            },
+            {
+              "id": "wheel-ray-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 243.4808072475871,
+              "y2": 212.3738353924943
+            },
+            {
+              "id": "wheel-ray-5",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 180,
+              "y2": 233
+            },
+            {
+              "id": "wheel-ray-6",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 116.51919275241292,
+              "y2": 212.37383539249436
+            },
+            {
+              "id": "wheel-ray-7",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 77.28589624012342,
+              "y2": 158.37383539249433
+            },
+            {
+              "id": "wheel-ray-8",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 77.2858962401234,
+              "y2": 91.6261646075057
+            },
+            {
+              "id": "wheel-ray-9",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 116.51919275241288,
+              "y2": 37.626164607505686
+            },
+            {
+              "id": "wheel-label-0",
+              "type": "segment",
+              "x1": 191.69420806689615,
+              "y1": 63.15440944328391,
+              "x2": 191.94420806689615,
+              "y2": 63.15440944328391,
+              "label": "1"
+            },
+            {
+              "id": "wheel-label-1",
+              "type": "segment",
+              "x1": 228.41420806689615,
+              "y1": 89.83305107164077,
+              "x2": 228.66420806689615,
+              "y2": 89.83305107164077,
+              "label": "2"
+            },
+            {
+              "id": "wheel-label-2",
+              "type": "segment",
+              "x1": 242.44,
+              "y1": 133,
+              "x2": 242.69,
+              "y2": 133,
+              "label": "3"
+            },
+            {
+              "id": "wheel-label-3",
+              "type": "segment",
+              "x1": 228.41420806689615,
+              "y1": 176.16694892835923,
+              "x2": 228.66420806689615,
+              "y2": 176.16694892835923,
+              "label": "4"
+            },
+            {
+              "id": "wheel-label-4",
+              "type": "segment",
+              "x1": 191.69420806689615,
+              "y1": 202.8455905567161,
+              "x2": 191.94420806689615,
+              "y2": 202.8455905567161,
+              "label": "5"
+            },
+            {
+              "id": "wheel-label-5",
+              "type": "segment",
+              "x1": 146.30579193310382,
+              "y1": 202.8455905567161,
+              "x2": 146.55579193310382,
+              "y2": 202.8455905567161,
+              "label": "6"
+            },
+            {
+              "id": "wheel-label-6",
+              "type": "segment",
+              "x1": 109.58579193310385,
+              "y1": 176.16694892835923,
+              "x2": 109.83579193310385,
+              "y2": 176.16694892835923,
+              "label": "7"
+            },
+            {
+              "id": "wheel-label-7",
+              "type": "segment",
+              "x1": 95.55999999999999,
+              "y1": 133,
+              "x2": 95.80999999999999,
+              "y2": 133,
+              "label": "8"
+            },
+            {
+              "id": "wheel-label-8",
+              "type": "segment",
+              "x1": 109.58579193310385,
+              "y1": 89.83305107164078,
+              "x2": 109.83579193310385,
+              "y2": 89.83305107164078,
+              "label": "9"
+            },
+            {
+              "id": "wheel-label-9",
+              "type": "segment",
+              "x1": 142.30579193310385,
+              "y1": 63.15440944328391,
+              "x2": 142.55579193310385,
+              "y2": 63.15440944328391,
+              "label": "10"
+            },
+            {
+              "id": "wheel-pivot",
+              "type": "point",
+              "x": 180,
+              "y": 125
+            }
+          ],
+          "altTextAr": "قرص مقسّم إلى عشرة قطاعات متساوية، مرقمة من 1 إلى 10، دون تمييز أي قطاع.",
+          "altTextEn": "Spinner divided into ten equal sectors numbered 1 through 10, with none highlighted."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2238,
+      "sourceGuard": "9e0079289c6abaad730af7b250b30c4a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8941,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 8942,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 8943,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 8944,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 8943,
+      "correctValue": "4",
+      "originalStems": {
+        "Ar": "تُرمى قطعة نقدية مرة واحدة ويُدار قرص مرقم 1 و2 و3 مرة واحدة. كم نتيجة مختلفة تحتوي العدد 2 أو 3 بغض النظر عن وجه القطعة؟",
+        "En": "A coin is tossed once and a spinner numbered 1, 2, 3 is spun once. How many distinct outcomes contain number 2 or 3 regardless of the coin face?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 440,
+            "height": 220
+          },
+          "objects": [
+            {
+              "id": "wheel-circle",
+              "type": "circle",
+              "cx": 315,
+              "cy": 110,
+              "r": 88
+            },
+            {
+              "id": "wheel-ray-0",
+              "type": "segment",
+              "x1": 315,
+              "y1": 110,
+              "x2": 315,
+              "y2": 22
+            },
+            {
+              "id": "wheel-ray-1",
+              "type": "segment",
+              "x1": 315,
+              "y1": 110,
+              "x2": 391.21023553303064,
+              "y2": 153.99999999999997
+            },
+            {
+              "id": "wheel-ray-2",
+              "type": "segment",
+              "x1": 315,
+              "y1": 110,
+              "x2": 238.78976446696942,
+              "y2": 154.00000000000006
+            },
+            {
+              "id": "wheel-label-0",
+              "type": "segment",
+              "x1": 355.8229601624608,
+              "y1": 88.07999999999998,
+              "x2": 356.0729601624608,
+              "y2": 88.07999999999998,
+              "label": "1"
+            },
+            {
+              "id": "wheel-label-1",
+              "type": "segment",
+              "x1": 304,
+              "y1": 177.84,
+              "x2": 304.25,
+              "y2": 177.84,
+              "label": "2"
+            },
+            {
+              "id": "wheel-label-2",
+              "type": "segment",
+              "x1": 252.1770398375392,
+              "y1": 88.07999999999998,
+              "x2": 252.4270398375392,
+              "y2": 88.07999999999998,
+              "label": "3"
+            },
+            {
+              "id": "wheel-pivot",
+              "type": "point",
+              "x": 315,
+              "y": 110
+            },
+            {
+              "id": "coin-H",
+              "type": "circle",
+              "cx": 62,
+              "cy": 100,
+              "r": 36
+            },
+            {
+              "id": "coin-T",
+              "type": "circle",
+              "cx": 155,
+              "cy": 100,
+              "r": 36
+            },
+            {
+              "id": "heads",
+              "type": "segment",
+              "x1": 51,
+              "y1": 113,
+              "x2": 51.25,
+              "y2": 113,
+              "label": "H"
+            },
+            {
+              "id": "tails",
+              "type": "segment",
+              "x1": 144,
+              "y1": 113,
+              "x2": 144.25,
+              "y2": 113,
+              "label": "T"
+            }
+          ],
+          "altTextAr": "وجها قطعة نقدية ممثلان بالحرفين H وT، وقرص تخطيطي يحمل 1 و2 و3.",
+          "altTextEn": "Two faces of a coin represented by H and T, and a schematic spinner labeled 1, 2, 3."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2441,
+      "sourceGuard": "e8ebf0b3a39c295d2f5a51e71c21e3b5",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9753,
+          "order": 1,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 9754,
+          "order": 2,
+          "value": "\\frac16"
+        },
+        {
+          "correct": false,
+          "id": 9755,
+          "order": 3,
+          "value": "\\frac13"
+        },
+        {
+          "correct": false,
+          "id": 9756,
+          "order": 4,
+          "value": "\\frac12"
+        }
+      ],
+      "correctOptionId": 9754,
+      "correctValue": "\\frac16",
+      "originalStems": {
+        "Ar": "على قرص بستة قطاعات متساوية مرقمة من 1 إلى 6، يفوز A إذا ظهر عدد أولي ويفوز B إذا ظهر عدد أكبر من 4. ما الفرق بين احتمالَي الفوز A وB؟",
+        "En": "On a spinner with six equal sectors numbered 1 to 6, A wins on a prime number and B wins on a number above 4. What is P(A)−P(B)?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "wheel-circle",
+              "type": "circle",
+              "cx": 180,
+              "cy": 125,
+              "r": 108
+            },
+            {
+              "id": "wheel-ray-0",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 180,
+              "y2": 17
+            },
+            {
+              "id": "wheel-ray-1",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 273.5307436087194,
+              "y2": 70.99999999999999
+            },
+            {
+              "id": "wheel-ray-2",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 273.5307436087194,
+              "y2": 178.99999999999997
+            },
+            {
+              "id": "wheel-ray-3",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 180,
+              "y2": 233
+            },
+            {
+              "id": "wheel-ray-4",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 86.46925639128065,
+              "y2": 179.00000000000006
+            },
+            {
+              "id": "wheel-ray-5",
+              "type": "segment",
+              "x1": 180,
+              "y1": 125,
+              "x2": 86.46925639128064,
+              "y2": 70.99999999999999
+            },
+            {
+              "id": "wheel-label-0",
+              "type": "segment",
+              "x1": 205.72,
+              "y1": 69.39909434607081,
+              "x2": 205.97,
+              "y2": 69.39909434607081,
+              "label": "1"
+            },
+            {
+              "id": "wheel-label-1",
+              "type": "segment",
+              "x1": 242.44,
+              "y1": 133,
+              "x2": 242.69,
+              "y2": 133,
+              "label": "2"
+            },
+            {
+              "id": "wheel-label-2",
+              "type": "segment",
+              "x1": 205.72,
+              "y1": 196.6009056539292,
+              "x2": 205.97,
+              "y2": 196.6009056539292,
+              "label": "3"
+            },
+            {
+              "id": "wheel-label-3",
+              "type": "segment",
+              "x1": 132.27999999999997,
+              "y1": 196.60090565392917,
+              "x2": 132.52999999999997,
+              "y2": 196.60090565392917,
+              "label": "4"
+            },
+            {
+              "id": "wheel-label-4",
+              "type": "segment",
+              "x1": 95.55999999999999,
+              "y1": 133,
+              "x2": 95.80999999999999,
+              "y2": 133,
+              "label": "5"
+            },
+            {
+              "id": "wheel-label-5",
+              "type": "segment",
+              "x1": 132.27999999999997,
+              "y1": 69.39909434607083,
+              "x2": 132.52999999999997,
+              "y2": 69.39909434607083,
+              "label": "6"
+            },
+            {
+              "id": "wheel-pivot",
+              "type": "point",
+              "x": 180,
+              "y": 125
+            }
+          ],
+          "altTextAr": "قرص بستة قطاعات متساوية، مرقمة من 1 إلى 6، دون تمييز أي قطاع.",
+          "altTextEn": "Spinner with six equal sectors numbered 1 to 6, none highlighted."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}

@@ -1,0 +1,3266 @@
+{
+  "status": "P2_01_STATIC_SCENE_SEMANTICS_CLOSED_OFFLINE_NOT_APPROVED",
+  "baselineHead": "dc3f8214d103addd8a5b19042043480686f48837",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P1_06_CHECKPOINT_20261201.json",
+    "blob": "288dc783860f6abde531058bc2169a5ca9c99556"
+  },
+  "batch": "P2-01",
+  "nextBatch": "P2-02",
+  "summary": {
+    "textSufficiencyGatesClosed": 0,
+    "cumulativeTextSufficiencyGatesClosed": 55,
+    "staticQuestionDiagramGatesClosed": 10,
+    "cumulativeStaticQuestionDiagramGatesClosed": 10,
+    "fullyOfflineClosed": 0,
+    "strictCandidatePayloadItems": 10,
+    "cumulativeStrictCandidatePayloadItems": 65,
+    "changedBatchItems": 0,
+    "changedSceneItems": 3,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v94-balance-weights",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "4",
+            "independentValue": 4,
+            "distinctOptionValues": [
+              4,
+              12,
+              6,
+              16
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Three equal unknown blocks and 2 kg opposite 14 kg on balanced beam; schematic; (14-2)/3=4.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v97-triangle-error",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "5",
+            "independentValue": 5,
+            "distinctOptionValues": [
+              2,
+              5,
+              20,
+              25
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Given triangle base 8 and perpendicular height 5; erroneous area 25 is stem given; 25-8*5/2=5.",
+          "scaleCorrection": true,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Changed geometry needs targeted renderer regression and human acceptance."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v97-triangle-cost",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "36",
+            "independentValue": 36,
+            "distinctOptionValues": [
+              12,
+              18,
+              36,
+              72
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Base 6 and height 4 are givens, area and cost are absent; 6*4/2*3=36.",
+          "scaleCorrection": true,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Changed geometry needs targeted renderer regression and human acceptance."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v97-triangle-tiles",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentValue": 6,
+            "distinctOptionValues": [
+              3,
+              6,
+              10,
+              12
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "One triangle only with given base 5 and height 4, not six copies; 60/(5*4/2)=6.",
+          "scaleCorrection": true,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Changed geometry needs targeted renderer regression and human acceptance."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v98-area-bound",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "6",
+            "independentValue": 6,
+            "distinctOptionValues": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Unknown altitude h and base 8 only; explicitly schematic in alt; strict 20<4h<28 means 5<h<7.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v99-grid-spacing",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "24",
+            "independentValue": 24,
+            "distinctOptionValues": [
+              6,
+              12,
+              48,
+              24
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Grid has equal 44px cells; base 176px, altitude 132px, scale 44px=2m; 8*6/2=24.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v104-1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "240",
+            "independentValue": 240,
+            "distinctOptionValues": [
+              220,
+              240,
+              250,
+              260
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Five 28px intervals from y185 to y45; meniscus minimum physical height at y129 (second tick); 200+2*(300-200)/5=240.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v106-grade-7-split-three",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "9",
+            "independentValue": 9,
+            "distinctOptionValues": [
+              10,
+              9,
+              12,
+              18
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Three labelled symbolic parts x,2x,x+4 and total 40; not to scale in alt; (40-4)/4=9.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-strict-space-capacity",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "10",
+            "independentValue": 10,
+            "distinctOptionValues": [
+              9,
+              11,
+              10,
+              12
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "One sample book, n books region and >13cm free; symbolic boundary and sample width ~304*7/90; integer n<11, max 10.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-perimeter-strict-design",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "10",
+            "independentValue": 10,
+            "distinctOptionValues": [
+              11,
+              12,
+              10,
+              23
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Rectangle labelled w and w+3, schematic in alt; 4w+6<50 implies w<11, max 10.",
+          "scaleCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering in this batch; visible label localization and schematic indication require verification."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [
+    {
+      "key": "v97-triangle-error",
+      "sourceFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "reason": "Use same pixels per unit for labelled base and altitude; preserve labels, answer and alt text. Targeted rendering retest required.",
+      "beforeObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 48,
+              "y": 190
+            },
+            {
+              "x": 312,
+              "y": 190
+            },
+            {
+              "x": 150,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 150,
+          "y1": 40,
+          "x2": 150,
+          "y2": 190,
+          "label": "5 cm"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 150,
+          "y1": 177,
+          "x2": 163,
+          "y2": 177
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 163,
+          "y1": 177,
+          "x2": 163,
+          "y2": 190
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 48,
+          "y1": 217,
+          "x2": 312,
+          "y2": 217,
+          "label": "8 cm"
+        }
+      ],
+      "afterObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 36,
+              "y": 220
+            },
+            {
+              "x": 324,
+              "y": 220
+            },
+            {
+              "x": 156.95999999999998,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 156.95999999999998,
+          "y1": 40,
+          "x2": 156.95999999999998,
+          "y2": 220,
+          "label": "5 cm"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 156.95999999999998,
+          "y1": 207,
+          "x2": 169.95999999999998,
+          "y2": 207
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 169.95999999999998,
+          "y1": 207,
+          "x2": 169.95999999999998,
+          "y2": 220
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 36,
+          "y1": 241,
+          "x2": 324,
+          "y2": 241,
+          "label": "8 cm"
+        }
+      ],
+      "pixelsPerUnit": 36
+    },
+    {
+      "key": "v97-triangle-cost",
+      "sourceFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "reason": "Use same pixels per unit for labelled base and altitude; preserve labels, answer and alt text. Targeted rendering retest required.",
+      "beforeObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 48,
+              "y": 190
+            },
+            {
+              "x": 312,
+              "y": 190
+            },
+            {
+              "x": 150,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 150,
+          "y1": 40,
+          "x2": 150,
+          "y2": 190,
+          "label": "4 m"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 150,
+          "y1": 177,
+          "x2": 163,
+          "y2": 177
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 163,
+          "y1": 177,
+          "x2": 163,
+          "y2": 190
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 48,
+          "y1": 217,
+          "x2": 312,
+          "y2": 217,
+          "label": "6 m"
+        }
+      ],
+      "afterObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 72,
+              "y": 220
+            },
+            {
+              "x": 288,
+              "y": 220
+            },
+            {
+              "x": 162.72,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 162.72,
+          "y1": 76,
+          "x2": 162.72,
+          "y2": 220,
+          "label": "4 m"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 162.72,
+          "y1": 207,
+          "x2": 175.72,
+          "y2": 207
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 175.72,
+          "y1": 207,
+          "x2": 175.72,
+          "y2": 220
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 72,
+          "y1": 241,
+          "x2": 288,
+          "y2": 241,
+          "label": "6 m"
+        }
+      ],
+      "pixelsPerUnit": 36
+    },
+    {
+      "key": "v97-triangle-tiles",
+      "sourceFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "reason": "Use same pixels per unit for labelled base and altitude; preserve labels, answer and alt text. Targeted rendering retest required.",
+      "beforeObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 48,
+              "y": 190
+            },
+            {
+              "x": 312,
+              "y": 190
+            },
+            {
+              "x": 150,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 150,
+          "y1": 40,
+          "x2": 150,
+          "y2": 190,
+          "label": "4 cm"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 150,
+          "y1": 177,
+          "x2": 163,
+          "y2": 177
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 163,
+          "y1": 177,
+          "x2": 163,
+          "y2": 190
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 48,
+          "y1": 217,
+          "x2": 312,
+          "y2": 217,
+          "label": "5 cm"
+        }
+      ],
+      "afterObjects": [
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            {
+              "x": 90,
+              "y": 220
+            },
+            {
+              "x": 270,
+              "y": 220
+            },
+            {
+              "x": 165.6,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "id": "altitude",
+          "type": "segment",
+          "x1": 165.6,
+          "y1": 76,
+          "x2": 165.6,
+          "y2": 220,
+          "label": "4 cm"
+        },
+        {
+          "id": "right1",
+          "type": "segment",
+          "x1": 165.6,
+          "y1": 207,
+          "x2": 178.6,
+          "y2": 207
+        },
+        {
+          "id": "right2",
+          "type": "segment",
+          "x1": 178.6,
+          "y1": 207,
+          "x2": 178.6,
+          "y2": 220
+        },
+        {
+          "id": "base",
+          "type": "segment",
+          "x1": 90,
+          "y1": 241,
+          "x2": 270,
+          "y2": 241,
+          "label": "5 cm"
+        }
+      ],
+      "pixelsPerUnit": 36
+    }
+  ],
+  "candidateRequest": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v94-balance-weights",
+        "PrimarySkillKey": "primary-two-step-equations",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 2,
+          "PrimarySkillId": 10,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ميزان بكتل متساوية",
+            "En": "Balance with equal masses"
+          },
+          "Question": {
+            "Ar": "على كفة ميزان ثلاث كتل متساوية وكتلة مقدارها $2\\,\\mathrm{kg}$، وعلى الكفة الأخرى كتلة مقدارها $14\\,\\mathrm{kg}$. الميزان متوازن. ما كتلة كل واحدة من الكتل الثلاث بالكيلوغرام؟",
+            "En": "One pan of a balanced scale holds three equal masses and a $2\\,\\mathrm{kg}$ mass; the other holds $14\\,\\mathrm{kg}$. What is each of the three equal masses in kilograms?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مجموع الكتل الثلاث.",
+                "En": "combined equal masses."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "قسمة الباقي على اثنين بدلاً من ثلاثة.",
+                "En": "divides remainder by two."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "جمع الكتلة المعلومة بدلاً من طرحها.",
+                "En": "adds instead of subtracting."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "الكفتان لهما الكتلة نفسها.",
+              "En": "Both pans have the same total mass."
+            },
+            {
+              "Ar": "أزل الكتلة المعلومة من الطرفين.",
+              "En": "Remove the known mass from both sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نمثل المعطيات بمعادلة ونستخدم العمليات العكسية.",
+              "En": "Model the givens with an equation and use inverse operations."
+            },
+            "FormulaLatex": "3x+2=14",
+            "Steps": [
+              {
+                "Ar": "$3x=14-2=12$، ثم $x=\\frac{12}{3}=4\\,\\mathrm{kg}$.",
+                "En": "$3x=14-2=12$, then $x=\\frac{12}{3}=4\\,\\mathrm{kg}$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{14-2}{3}=4$",
+              "En": "$x=\\frac{14-2}{3}=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "كغ",
+              "En": "kg"
+            },
+            "Verification": {
+              "Ar": "$3(4)+2=14$.",
+              "En": "$3(4)+2=14$."
+            },
+            "CommonError": {
+              "Ar": "مجموع الكتل الثلاث.",
+              "En": "combined equal masses."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v97-triangle-error",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اكتشاف خطأ في مساحة مثلث",
+            "En": "Identifying a triangle area error"
+          },
+          "Question": {
+            "Ar": "حسب طالب مساحة مثلث قاعدته $8\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ فقرأ طول القاعدة خطأً على أنه $10\\,\\mathrm{cm}$ وسجّل مساحة قدرها $25\\,\\mathrm{cm}^2$. بمقدار كم تزيد إجابته على المساحة الصحيحة؟",
+            "En": "A pupil calculates the area of a triangle with base $8\\,\\mathrm{cm}$ and perpendicular height $5\\,\\mathrm{cm}$ but misreads the base as $10\\,\\mathrm{cm}$ and records $25\\,\\mathrm{cm}^2$. By how much does this answer exceed the correct area?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب خطأ طول القاعدة.",
+                "En": "gives the base error."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المساحة الصحيحة.",
+                "En": "gives the correct area."
+              }
+            },
+            {
+              "LatexCode": "25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يكرر المساحة المسجلة.",
+                "En": "repeats the recorded area."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "تذكر عامل النصف.",
+              "En": "Remember the factor of one half."
+            },
+            {
+              "Ar": "اطرح المساحة الصحيحة من إجابة الطالب.",
+              "En": "Subtract the correct area from the pupil's answer."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "المساحة الصحيحة $\\frac{8\\times5}{2}=20$. الفرق $25-20=5\\,\\mathrm{cm}^2$.",
+                "En": "Correct area $\\frac{8\\times5}{2}=20$. Excess $25-20=5\\,\\mathrm{cm}^2$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$25-\\frac{8\\times5}{2}=5$",
+              "En": "$25-\\frac{8\\times5}{2}=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "سم²",
+              "En": "cm²"
+            },
+            "Verification": {
+              "Ar": "$20+5=25$.",
+              "En": "$20+5=25$."
+            },
+            "CommonError": {
+              "Ar": "يحسب خطأ طول القاعدة.",
+              "En": "gives the base error."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v97-triangle-cost",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تكلفة طلاء مثلث",
+            "En": "Cost of painting a triangle"
+          },
+          "Question": {
+            "Ar": "لوحة مثلثة قاعدتها $6\\,\\mathrm{m}$ وارتفاعها العمودي $4\\,\\mathrm{m}$. تكلفة طلاء كل متر مربع $3$ وحدات نقدية. ما التكلفة الكلية؟",
+            "En": "A triangular panel has base $6\\,\\mathrm{m}$ and perpendicular height $4\\,\\mathrm{m}$. Painting costs $3$ currency units per square metre. What is the total cost?"
+          },
+          "Options": [
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المساحة فقط.",
+                "En": "area only."
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب القاعدة بالسعر.",
+                "En": "multiplies base by rate."
+              }
+            },
+            {
+              "LatexCode": "36",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "72",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل النصف.",
+                "En": "omits half."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مساحة اللوحة أولاً.",
+              "En": "Find the panel area first."
+            },
+            {
+              "Ar": "اضرب المساحة في تكلفة المتر المربع.",
+              "En": "Multiply area by the cost per square metre."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "C=\\frac{bh}{2}r",
+            "Steps": [
+              {
+                "Ar": "المساحة $12\\,\\mathrm{m}^2$ والتكلفة $12\\times3=36$.",
+                "En": "Area $12\\,\\mathrm{m}^2$; cost $12\\times3=36$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$C=\\frac{6\\times4}{2}\\times3=36$",
+              "En": "$C=\\frac{6\\times4}{2}\\times3=36$"
+            },
+            "Result": {
+              "Ar": "$36$",
+              "En": "$36$"
+            },
+            "Unit": {
+              "Ar": "وحدة نقدية",
+              "En": "currency units"
+            },
+            "Verification": {
+              "Ar": "$36\\div3=12$.",
+              "En": "$36\\div3=12$."
+            },
+            "CommonError": {
+              "Ar": "المساحة فقط.",
+              "En": "area only."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v97-triangle-tiles",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "عدد المثلثات اللازمة للتغطية",
+            "En": "Number of triangles needed for coverage"
+          },
+          "Question": {
+            "Ar": "يراد تغطية سطح مساحته $60\\,\\mathrm{cm}^2$ بقطع مثلثة متطابقة، قاعدة كل منها $5\\,\\mathrm{cm}$ وارتفاعها العمودي $4\\,\\mathrm{cm}$. بافتراض إمكان التغطية دون فراغ أو تداخل، كم قطعة تلزم؟",
+            "En": "A surface of area $60\\,\\mathrm{cm}^2$ is to be covered with identical triangular pieces, each with base $5\\,\\mathrm{cm}$ and perpendicular height $4\\,\\mathrm{cm}$. Assuming coverage without gaps or overlaps is possible, how many pieces are needed?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل النصف.",
+                "En": "omits half."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مساحة القطعة.",
+                "En": "area of piece."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على القاعدة.",
+                "En": "divides by base."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مساحة القطعة الواحدة.",
+              "En": "Calculate one piece's area."
+            },
+            {
+              "Ar": "اقسم المساحة الكلية على مساحة القطعة.",
+              "En": "Divide total area by one piece's area."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "n=\\frac{S}{bh/2}",
+            "Steps": [
+              {
+                "Ar": "مساحة القطعة $10\\,\\mathrm{cm}^2$. العدد $\\frac{60}{10}=6$.",
+                "En": "Piece area $10\\,\\mathrm{cm}^2$. Count $\\frac{60}{10}=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n=\\frac{60}{\\frac{5\\times4}{2}}=6$",
+              "En": "$n=\\frac{60}{\\frac{5\\times4}{2}}=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "قطع مثلثة",
+              "En": "triangular pieces"
+            },
+            "Verification": {
+              "Ar": "$6\\times10=60$.",
+              "En": "$6\\times10=60$."
+            },
+            "CommonError": {
+              "Ar": "يهمل النصف.",
+              "En": "omits half."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v98-area-bound",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختيار ارتفاع يحقق شرط المساحة",
+            "En": "Choosing a height meeting an area bound"
+          },
+          "Question": {
+            "Ar": "قاعدة مثلث طولها $8\\,\\mathrm{cm}$. أي ارتفاع عمودي من الخيارات يجعل مساحته أكبر من $20\\,\\mathrm{cm}^2$ وأصغر من $28\\,\\mathrm{cm}^2$؟",
+            "En": "A triangle has base $8\\,\\mathrm{cm}$. Which listed perpendicular height makes its area greater than $20\\,\\mathrm{cm}^2$ and less than $28\\,\\mathrm{cm}^2$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أقل من الحد الأدنى.",
+                "En": "below lower bound."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي الحد الأدنى المستبعد.",
+                "En": "equals excluded lower bound."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي الحد الأعلى المستبعد.",
+                "En": "equals excluded upper bound."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عبّر عن المساحة بدلالة الارتفاع.",
+              "En": "Express area in terms of height."
+            },
+            {
+              "Ar": "اختبر الشرطين معاً.",
+              "En": "Test both strict bounds."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "المساحة $4h$؛ المساحات بالترتيب $16,20,24,28$. وحدها $24$ تحقق الشرطين، إذن الارتفاع $6\\,\\mathrm{cm}$.",
+                "En": "Area is $4h$; the areas are $16,20,24,28$ respectively. Only $24$ meets both bounds, so height is $6\\,\\mathrm{cm}$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$20<4h<28\\Longrightarrow 5<h<7$",
+              "En": "$20<4h<28\\Longrightarrow 5<h<7$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "سم",
+              "En": "cm"
+            },
+            "Verification": {
+              "Ar": "$20<24<28$.",
+              "En": "$20<24<28$."
+            },
+            "CommonError": {
+              "Ar": "أقل من الحد الأدنى.",
+              "En": "below lower bound."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v99-grid-spacing",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مساحة رقعة على مخطط شبكي",
+            "En": "Area on a grid plan"
+          },
+          "Question": {
+            "Ar": "على مخطط حديقة، تمتد قاعدة رقعة مثلثة أفقيًا عبر أربع خانات، ويقع الرأس المقابل أعلى خط القاعدة بثلاث خانات. تمثل حافة كل خانة مترين في الحديقة. ما مساحة الرقعة بالمتر المربع؟",
+            "En": "On a garden plan, a triangular plot has a horizontal base four grid squares long. The opposite vertex is three squares above the base line. Each grid edge represents two metres in the garden. What is the plot’s area in square metres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدّ الخانات دون تحويل مساحة كل خانة إلى أربعة أمتار مربعة.",
+                "En": "Counts grid squares without converting each square to four square metres."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب مساحة الخانات في 2 بدلاً من 4.",
+                "En": "Scales area by 2 instead of 4."
+              }
+            },
+            {
+              "LatexCode": "48",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب حاصل ضرب القاعدة والارتفاع دون التنصيف.",
+                "En": "Multiplies base and height without halving."
+              }
+            },
+            {
+              "LatexCode": "24",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل تمثل الخانة مترًا مربعًا واحدًا؟",
+              "En": "Does one square represent one square metre?"
+            },
+            {
+              "Ar": "حوّل القاعدة والارتفاع إلى متر قبل حساب المساحة.",
+              "En": "Convert both base and height to metres before calculating area."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف حاصل ضرب القاعدة في الارتفاع العمودي",
+              "En": "Triangle area is half the product of base and perpendicular height"
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "القاعدة $4\\times2=8$ أمتار، والارتفاع $3\\times2=6$ أمتار. إذن المساحة $\\frac{8\\times6}{2}=24$ مترًا مربعًا. للتحقق، يشغل المثلث ما يعادل ست خانات، تمثل كل منها أربعة أمتار مربعة.",
+                "En": "The base is $4\\times2=8$ metres and the height is $3\\times2=6$ metres. The area is $\\frac{8\\times6}{2}=24$ square metres. As a check, six grid squares of four square metres each give the same area."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{(4\\times2)(3\\times2)}{2}=24$",
+              "En": "$\\frac{(4\\times2)(3\\times2)}{2}=24$"
+            },
+            "Result": {
+              "Ar": "$24$",
+              "En": "$24$"
+            },
+            "Unit": {
+              "Ar": "م²",
+              "En": "m²"
+            },
+            "Verification": {
+              "Ar": "ست خانات، كل منها 4 أمتار مربعة، تعطي 24 متراً مربعاً.",
+              "En": "Six squares of four square metres give 24 square metres."
+            },
+            "CommonError": {
+              "Ar": "عدّ الخانات دون تحويل مساحة كل خانة إلى أربعة أمتار مربعة.",
+              "En": "Counts grid squares without converting each square to four square metres."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v104-1",
+        "PrimarySkillKey": "capacity",
+        "ProposedTrackCodes": [
+          "grade-5"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 320,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            5
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تدريج المخبار",
+            "En": "Reading a graduated cylinder"
+          },
+          "Question": {
+            "Ar": "بين علامتي $200$ و$300$ مل على مخبار مدرّج خمس مسافات متساوية. يقع أسفل السطح المقعّر للماء عند العلامة الثانية فوق $200$ مل. ما القراءة بالملليلتر؟",
+            "En": "There are five equal intervals between the 200 mL and 300 mL marks on a graduated cylinder. The bottom of the water meniscus reaches the second mark above 200 mL. What is the reading in millilitres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "220",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقرأ العلامة الأولى فوق 200 بدلاً من الثانية.",
+                "En": "Reads the first mark above 200 rather than the second."
+              }
+            },
+            {
+              "LatexCode": "240",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "250",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يقع على علامة من التدريج ذي الفواصل 20 مل.",
+                "En": "Not a mark on the 20 mL interval scale."
+              }
+            },
+            {
+              "LatexCode": "260",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقرأ العلامة الثالثة فوق 200.",
+                "En": "Reads the third mark above 200."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ما الفرق بين القراءتين المعلومتين؟",
+              "En": "Find the difference between the labelled readings."
+            },
+            {
+              "Ar": "اقسمه على عدد المسافات ثم تقدّم مسافتين.",
+              "En": "Divide by the number of intervals and move up two intervals."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "قيمة الفاصل على التدريج",
+              "En": "Scale intervals"
+            },
+            "FormulaLatex": "200+2\\frac{300-200}{5}=240",
+            "Steps": [
+              {
+                "Ar": "تمثّل المسافة الواحدة $(300-200)\\div5=20$ مل. بعد مسافتين تصبح القراءة $200+2\\times20=240$ مل. العلامة الثالثة عند $260$ مل.",
+                "En": "One interval represents $(300-200)\\div5=20$ mL. Two intervals above 200 gives $200+2\\times20=240$ mL. The next mark would be 260 mL."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$200+2\\times\\frac{300-200}{5}=240$",
+              "En": "$200+2\\times\\frac{300-200}{5}=240$"
+            },
+            "Result": {
+              "Ar": "$240$",
+              "En": "$240$"
+            },
+            "Unit": {
+              "Ar": "مل",
+              "En": "mL"
+            },
+            "Verification": {
+              "Ar": "العلامات فوق 200 هي 220 و240 و260 و280 و300.",
+              "En": "Marks above 200 are 220, 240, 260, 280 and 300."
+            },
+            "CommonError": {
+              "Ar": "يقرأ العلامة الأولى فوق 200 بدلاً من الثانية.",
+              "En": "Reads the first mark above 200 rather than the second."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v106-grade-7-split-three",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تقسيم كمية إلى ثلاثة أجزاء",
+            "En": "Splitting a quantity into three parts"
+          },
+          "Question": {
+            "Ar": "قُسّم شريط طوله $40$ سم إلى ثلاث قطع، أطوالها $x$ و$2x$ و$x+4$ بالسنتيمتر. ما قيمة $x$؟",
+            "En": "A $40$ cm strip is divided into three pieces of lengths $x$, $2x$, and $x+4$ cm. What is $x$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الزيادة البالغة أربعة سنتيمترات.",
+                "En": "Ignores the extra four centimetres."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم الباقي على ثلاثة بدلاً من جمع معاملات المجهول.",
+                "En": "Divides the remainder by three instead of adding the variable coefficients."
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم الباقي على اثنين فقط.",
+                "En": "Divides the remainder by only two."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اجمع أطوال الأجزاء الثلاثة.",
+              "En": "Add the lengths of the three pieces."
+            },
+            {
+              "Ar": "اجمع الحدود المتشابهة ثم اعزل المجهول.",
+              "En": "Combine like terms, then isolate the unknown."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اجمع الحدود المتشابهة ثم اعزل المجهول.",
+              "En": "Combine like terms, then isolate the unknown."
+            },
+            "FormulaLatex": "x+2x+(x+4)=40",
+            "Steps": [
+              {
+                "Ar": "بجمع معاملات المجهول نحصل على $4x+4=40$.",
+                "En": "Combining like terms gives $4x+4=40$."
+              },
+              {
+                "Ar": "نطرح $4$ من الطرفين ثم نقسم على $4$.",
+                "En": "Subtract $4$ from both sides, then divide by $4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{40-4}{4}=9$",
+              "En": "$x=\\frac{40-4}{4}=9$"
+            },
+            "Result": {
+              "Ar": "$9$",
+              "En": "$9$"
+            },
+            "Unit": {
+              "Ar": "سم",
+              "En": "cm"
+            },
+            "Verification": {
+              "Ar": "الأطوال $9,18,13$ ومجموعها $40$.",
+              "En": "The lengths are $9,18,13$, whose sum is $40$."
+            },
+            "CommonError": {
+              "Ar": "اعتبار الأجزاء الثلاثة متساوية رغم اختلاف تعبيراتها.",
+              "En": "Treating the three pieces as equal despite their different expressions."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v108-grade-7-strict-space-capacity",
+        "PrimarySkillKey": "inequality-contexts",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 325,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "سعة مع شرط صارم",
+            "En": "Capacity with a strict limit"
+          },
+          "Question": {
+            "Ar": "طول رف $90$ سم. يوضع عليه عدد صحيح $n$ من الكتب، عرض كل منها $7$ سم. نريد أن يبقى فراغ يزيد على $13$ سم. ما أكبر عدد كتب ممكن؟",
+            "En": "A shelf is $90$ cm long. It holds an integer number $n$ of books, each $7$ cm wide. More than $13$ cm must remain empty. What is the greatest possible number of books?"
+          },
+          "Options": [
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمكن إضافة كتاب آخر مع بقاء الشرط محققاً.",
+                "En": "One more book can fit while satisfying the condition."
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقى $13$ سم بالضبط، والشرط صارم.",
+                "En": "Exactly $13$ cm remains, but the condition is strict."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقى $6$ سم فقط.",
+                "En": "Only $6$ cm remains."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب طول الفراغ المتبقي.",
+              "En": "Write the length of the empty space."
+            },
+            {
+              "Ar": "انتبه إلى أن المساواة مع الحد غير مسموحة.",
+              "En": "Notice that equality at the boundary is excluded."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب طول الفراغ المتبقي.",
+              "En": "Write the length of the empty space."
+            },
+            "FormulaLatex": "90-7n>13",
+            "Steps": [
+              {
+                "Ar": "نحصل على $7n<77$.",
+                "En": "This gives $7n<77$."
+              },
+              {
+                "Ar": "إذن $n<11$ ونبحث عن أكبر عدد صحيح غير سالب.",
+                "En": "Thus $n<11$; find the greatest nonnegative integer."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n_{\\max}=10$",
+              "En": "$n_{\\max}=10$"
+            },
+            "Result": {
+              "Ar": "$10$",
+              "En": "$10$"
+            },
+            "Unit": {
+              "Ar": "كتب",
+              "En": "books"
+            },
+            "Verification": {
+              "Ar": "مع عشرة كتب يبقى $20$ سم، ومع أحد عشر يبقى $13$ سم فقط.",
+              "En": "Ten books leave $20$ cm; eleven leave exactly $13$ cm."
+            },
+            "CommonError": {
+              "Ar": "قبول الحد رغم أن المطلوب أكبر منه تماماً.",
+              "En": "Including the boundary despite a strict condition."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v112-grade-8-perimeter-strict-design",
+        "PrimarySkillKey": "inequality-contexts",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 325,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "حد عرض إطار",
+            "En": "Frame width limit"
+          },
+          "Question": {
+            "Ar": "محيط إطار مستطيل أقل من $50$ سم. طوله يزيد على عرضه بمقدار $3$ سم، وعرضه عدد صحيح موجب من السنتيمترات. ما أكبر عرض ممكن؟",
+            "En": "A rectangular frame has perimeter below $50$ cm. Its length is $3$ cm more than its width, and its width is a positive whole number of centimetres. What is the greatest possible width?"
+          },
+          "Options": [
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل الحد الصارم شاملاً.",
+                "En": "Treats the strict bound as inclusive."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتجاوز المحيط المسموح.",
+                "En": "Exceeds the perimeter limit."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "23",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+                "En": "Counts length and width only once each."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+              "En": "Express length in terms of width $w$."
+            },
+            {
+              "Ar": "يدخل كل من الطول والعرض مرتين في المحيط.",
+              "En": "Length and width each appear twice in the perimeter."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عبّر عن الطول بدلالة العرض $w$.",
+              "En": "Express length in terms of width $w$."
+            },
+            "FormulaLatex": "2w+2(w+3)<50",
+            "Steps": [
+              {
+                "Ar": "بجمع الحدود نحصل على $4w+6<50$.",
+                "En": "Collecting terms gives $4w+6<50$."
+              },
+              {
+                "Ar": "إذن $w<11$، وأكبر عرض صحيح أصغر من $11$ هو $10$.",
+                "En": "Thus $w<11$, and the largest integer below $11$ is $10$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4w<44$",
+              "En": "$4w<44$"
+            },
+            "Result": {
+              "Ar": "$10$",
+              "En": "$10$"
+            },
+            "Unit": {
+              "Ar": "سم",
+              "En": "cm"
+            },
+            "Verification": {
+              "Ar": "العرض $10$ يعطي محيطاً $46$، بينما العرض $11$ يعطي $50$ بالضبط.",
+              "En": "Width $10$ gives perimeter $46$, while width $11$ gives exactly $50$."
+            },
+            "CommonError": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "questionFixtures": [
+    {
+      "draftKey": "v94-balance-weights",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "beam",
+            "type": "segment",
+            "x1": 45,
+            "y1": 100,
+            "x2": 315,
+            "y2": 100
+          },
+          {
+            "id": "pivot",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 100
+              },
+              {
+                "x": 155,
+                "y": 150
+              },
+              {
+                "x": 205,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "left1",
+            "type": "segment",
+            "x1": 70,
+            "y1": 100,
+            "x2": 50,
+            "y2": 175
+          },
+          {
+            "id": "left2",
+            "type": "segment",
+            "x1": 120,
+            "y1": 100,
+            "x2": 140,
+            "y2": 175
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 240,
+            "y1": 100,
+            "x2": 220,
+            "y2": 175
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 290,
+            "y1": 100,
+            "x2": 310,
+            "y2": 175
+          },
+          {
+            "id": "pan1",
+            "type": "segment",
+            "x1": 45,
+            "y1": 175,
+            "x2": 145,
+            "y2": 175
+          },
+          {
+            "id": "pan2",
+            "type": "segment",
+            "x1": 215,
+            "y1": 175,
+            "x2": 315,
+            "y2": 175
+          },
+          {
+            "id": "m1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 51,
+                "y": 140
+              },
+              {
+                "x": 71,
+                "y": 140
+              },
+              {
+                "x": 71,
+                "y": 170
+              },
+              {
+                "x": 51,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "m2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 73,
+                "y": 140
+              },
+              {
+                "x": 93,
+                "y": 140
+              },
+              {
+                "x": 93,
+                "y": 170
+              },
+              {
+                "x": 73,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "m3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 95,
+                "y": 140
+              },
+              {
+                "x": 115,
+                "y": 140
+              },
+              {
+                "x": 115,
+                "y": 170
+              },
+              {
+                "x": 95,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "two",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 117,
+                "y": 148
+              },
+              {
+                "x": 137,
+                "y": 148
+              },
+              {
+                "x": 137,
+                "y": 170
+              },
+              {
+                "x": 117,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "l1",
+            "type": "point",
+            "x": 54,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l2",
+            "type": "point",
+            "x": 76,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l3",
+            "type": "point",
+            "x": 98,
+            "y": 155,
+            "label": "x"
+          },
+          {
+            "id": "l4",
+            "type": "point",
+            "x": 120,
+            "y": 160,
+            "label": "2"
+          },
+          {
+            "id": "fourteen",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 238,
+                "y": 135
+              },
+              {
+                "x": 292,
+                "y": 135
+              },
+              {
+                "x": 292,
+                "y": 170
+              },
+              {
+                "x": 238,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "id": "r",
+            "type": "point",
+            "x": 247,
+            "y": 155,
+            "label": "14 kg"
+          }
+        ],
+        "altTextAr": "ميزان متعادل، في كفة ثلاث كتل متساوية مجهولة وكتلة 2 كغ، وفي الأخرى 14 كغ. الرسم رمزي.",
+        "altTextEn": "Balanced scale: three equal unknown masses and 2 kg on one pan, 14 kg on the other. Schematic."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-error",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 36,
+                "y": 220
+              },
+              {
+                "x": 324,
+                "y": 220
+              },
+              {
+                "x": 156.95999999999998,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 156.95999999999998,
+            "y1": 40,
+            "x2": 156.95999999999998,
+            "y2": 220,
+            "label": "5 cm"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 156.95999999999998,
+            "y1": 207,
+            "x2": 169.95999999999998,
+            "y2": 207
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 169.95999999999998,
+            "y1": 207,
+            "x2": 169.95999999999998,
+            "y2": 220
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 36,
+            "y1": 241,
+            "x2": 324,
+            "y2": 241,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مثلث قاعدته 8 سم وارتفاعه العمودي 5 سم؛ علامة الزاوية القائمة تحدد الارتفاع.",
+        "altTextEn": "Triangle with base 8 cm and perpendicular altitude 5 cm; right-angle mark identifies the altitude."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-cost",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 72,
+                "y": 220
+              },
+              {
+                "x": 288,
+                "y": 220
+              },
+              {
+                "x": 162.72,
+                "y": 76
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 162.72,
+            "y1": 76,
+            "x2": 162.72,
+            "y2": 220,
+            "label": "4 m"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 162.72,
+            "y1": 207,
+            "x2": 175.72,
+            "y2": 207
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 175.72,
+            "y1": 207,
+            "x2": 175.72,
+            "y2": 220
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 72,
+            "y1": 241,
+            "x2": 288,
+            "y2": 241,
+            "label": "6 m"
+          }
+        ],
+        "altTextAr": "لوح مثلث قاعدته 6 أمتار وارتفاعه العمودي 4 أمتار.",
+        "altTextEn": "Triangular panel with base 6 m and perpendicular height 4 m."
+      }
+    },
+    {
+      "draftKey": "v97-triangle-tiles",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 90,
+                "y": 220
+              },
+              {
+                "x": 270,
+                "y": 220
+              },
+              {
+                "x": 165.6,
+                "y": 76
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 165.6,
+            "y1": 76,
+            "x2": 165.6,
+            "y2": 220,
+            "label": "4 cm"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 165.6,
+            "y1": 207,
+            "x2": 178.6,
+            "y2": 207
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 178.6,
+            "y1": 207,
+            "x2": 178.6,
+            "y2": 220
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 90,
+            "y1": 241,
+            "x2": 270,
+            "y2": 241,
+            "label": "5 cm"
+          }
+        ],
+        "altTextAr": "قطعة مثلثة واحدة، قاعدتها 5 سم وارتفاعها العمودي 4 سم. لا يوضح الرسم عدد القطع.",
+        "altTextEn": "One triangular piece with base 5 cm and perpendicular height 4 cm. Number of pieces is not shown."
+      }
+    },
+    {
+      "draftKey": "v98-area-bound",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "triangle",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 190
+              },
+              {
+                "x": 312,
+                "y": 190
+              },
+              {
+                "x": 150,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "id": "altitude",
+            "type": "segment",
+            "x1": 150,
+            "y1": 40,
+            "x2": 150,
+            "y2": 190,
+            "label": "h"
+          },
+          {
+            "id": "right1",
+            "type": "segment",
+            "x1": 150,
+            "y1": 177,
+            "x2": 163,
+            "y2": 177
+          },
+          {
+            "id": "right2",
+            "type": "segment",
+            "x1": 163,
+            "y1": 177,
+            "x2": 163,
+            "y2": 190
+          },
+          {
+            "id": "base",
+            "type": "segment",
+            "x1": 48,
+            "y1": 217,
+            "x2": 312,
+            "y2": 217,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مثلث بقاعدة 8 سم وارتفاع عمودي مجهول h. الرسم تخطيطي.",
+        "altTextEn": "Triangle with 8 cm base and unknown perpendicular height h. Schematic."
+      }
+    },
+    {
+      "draftKey": "v99-grid-spacing",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "v0",
+            "type": "segment",
+            "x1": 36,
+            "y1": 25,
+            "x2": 36,
+            "y2": 201
+          },
+          {
+            "id": "v1",
+            "type": "segment",
+            "x1": 80,
+            "y1": 25,
+            "x2": 80,
+            "y2": 201
+          },
+          {
+            "id": "v2",
+            "type": "segment",
+            "x1": 124,
+            "y1": 25,
+            "x2": 124,
+            "y2": 201
+          },
+          {
+            "id": "v3",
+            "type": "segment",
+            "x1": 168,
+            "y1": 25,
+            "x2": 168,
+            "y2": 201
+          },
+          {
+            "id": "v4",
+            "type": "segment",
+            "x1": 212,
+            "y1": 25,
+            "x2": 212,
+            "y2": 201
+          },
+          {
+            "id": "v5",
+            "type": "segment",
+            "x1": 256,
+            "y1": 25,
+            "x2": 256,
+            "y2": 201
+          },
+          {
+            "id": "v6",
+            "type": "segment",
+            "x1": 300,
+            "y1": 25,
+            "x2": 300,
+            "y2": 201
+          },
+          {
+            "id": "h0",
+            "type": "segment",
+            "x1": 36,
+            "y1": 25,
+            "x2": 300,
+            "y2": 25
+          },
+          {
+            "id": "h1",
+            "type": "segment",
+            "x1": 36,
+            "y1": 69,
+            "x2": 300,
+            "y2": 69
+          },
+          {
+            "id": "h2",
+            "type": "segment",
+            "x1": 36,
+            "y1": 113,
+            "x2": 300,
+            "y2": 113
+          },
+          {
+            "id": "h3",
+            "type": "segment",
+            "x1": 36,
+            "y1": 157,
+            "x2": 300,
+            "y2": 157
+          },
+          {
+            "id": "h4",
+            "type": "segment",
+            "x1": 36,
+            "y1": 201,
+            "x2": 300,
+            "y2": 201
+          },
+          {
+            "id": "plot",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 80,
+                "y": 201
+              },
+              {
+                "x": 256,
+                "y": 201
+              },
+              {
+                "x": 168,
+                "y": 69
+              }
+            ]
+          },
+          {
+            "id": "height",
+            "type": "segment",
+            "x1": 168,
+            "y1": 69,
+            "x2": 168,
+            "y2": 201
+          },
+          {
+            "id": "scale",
+            "type": "segment",
+            "x1": 36,
+            "y1": 225,
+            "x2": 80,
+            "y2": 225,
+            "label": "2 m"
+          }
+        ],
+        "altTextAr": "شبكة مربعة، قاعدة المثلث أربعة مربعات أفقية ورأسه أعلى القاعدة بثلاثة مربعات. ضلع المربع يمثل مترين.",
+        "altTextEn": "Square grid: triangle base spans four cells and its vertex is three cells above the base. One cell edge represents two metres."
+      }
+    },
+    {
+      "draftKey": "v104-1",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "left",
+            "type": "segment",
+            "x1": 100,
+            "y1": 30,
+            "x2": 100,
+            "y2": 225
+          },
+          {
+            "id": "bottom",
+            "type": "segment",
+            "x1": 100,
+            "y1": 225,
+            "x2": 240,
+            "y2": 225
+          },
+          {
+            "id": "right",
+            "type": "segment",
+            "x1": 240,
+            "y1": 30,
+            "x2": 240,
+            "y2": 225
+          },
+          {
+            "id": "tick0",
+            "type": "segment",
+            "x1": 100,
+            "y1": 185,
+            "x2": 123,
+            "y2": 185,
+            "label": "200"
+          },
+          {
+            "id": "tick1",
+            "type": "segment",
+            "x1": 100,
+            "y1": 157,
+            "x2": 123,
+            "y2": 157
+          },
+          {
+            "id": "tick2",
+            "type": "segment",
+            "x1": 100,
+            "y1": 129,
+            "x2": 123,
+            "y2": 129
+          },
+          {
+            "id": "tick3",
+            "type": "segment",
+            "x1": 100,
+            "y1": 101,
+            "x2": 123,
+            "y2": 101
+          },
+          {
+            "id": "tick4",
+            "type": "segment",
+            "x1": 100,
+            "y1": 73,
+            "x2": 123,
+            "y2": 73
+          },
+          {
+            "id": "tick5",
+            "type": "segment",
+            "x1": 100,
+            "y1": 45,
+            "x2": 123,
+            "y2": 45,
+            "label": "300"
+          },
+          {
+            "id": "meniscus0",
+            "type": "segment",
+            "x1": 100,
+            "y1": 119,
+            "x2": 117.5,
+            "y2": 123.375
+          },
+          {
+            "id": "meniscus1",
+            "type": "segment",
+            "x1": 117.5,
+            "y1": 123.375,
+            "x2": 135,
+            "y2": 126.5
+          },
+          {
+            "id": "meniscus2",
+            "type": "segment",
+            "x1": 135,
+            "y1": 126.5,
+            "x2": 152.5,
+            "y2": 128.375
+          },
+          {
+            "id": "meniscus3",
+            "type": "segment",
+            "x1": 152.5,
+            "y1": 128.375,
+            "x2": 170,
+            "y2": 129
+          },
+          {
+            "id": "meniscus4",
+            "type": "segment",
+            "x1": 170,
+            "y1": 129,
+            "x2": 187.5,
+            "y2": 128.375
+          },
+          {
+            "id": "meniscus5",
+            "type": "segment",
+            "x1": 187.5,
+            "y1": 128.375,
+            "x2": 205,
+            "y2": 126.5
+          },
+          {
+            "id": "meniscus6",
+            "type": "segment",
+            "x1": 205,
+            "y1": 126.5,
+            "x2": 222.5,
+            "y2": 123.375
+          },
+          {
+            "id": "meniscus7",
+            "type": "segment",
+            "x1": 222.5,
+            "y1": 123.375,
+            "x2": 240,
+            "y2": 119
+          }
+        ],
+        "altTextAr": "أسطوانة مدرجة؛ خمس فواصل متساوية بين 200 و300 مل. أدنى نقطة في السطح المقعر تقع عند التدريجة الثانية فوق 200 مل.",
+        "altTextEn": "Graduated cylinder: five equal intervals between 200 and 300 mL. The bottom of the concave meniscus is at the second tick above 200 mL."
+      }
+    },
+    {
+      "draftKey": "growth-v106-grade-7-split-three",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "bar",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 95
+              },
+              {
+                "x": 330,
+                "y": 95
+              },
+              {
+                "x": 330,
+                "y": 150
+              },
+              {
+                "x": 30,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "cut1",
+            "type": "segment",
+            "x1": 100,
+            "y1": 95,
+            "x2": 100,
+            "y2": 150
+          },
+          {
+            "id": "cut2",
+            "type": "segment",
+            "x1": 230,
+            "y1": 95,
+            "x2": 230,
+            "y2": 150
+          },
+          {
+            "id": "p1",
+            "type": "point",
+            "x": 51,
+            "y": 122,
+            "label": "x"
+          },
+          {
+            "id": "p2",
+            "type": "point",
+            "x": 144,
+            "y": 122,
+            "label": "2x"
+          },
+          {
+            "id": "p3",
+            "type": "point",
+            "x": 252,
+            "y": 122,
+            "label": "x+4"
+          },
+          {
+            "id": "total",
+            "type": "segment",
+            "x1": 30,
+            "y1": 183,
+            "x2": 330,
+            "y2": 183,
+            "label": "40 cm"
+          }
+        ],
+        "altTextAr": "شريط طوله 40 سم مقسم إلى ثلاثة أجزاء رمزية أطوالها x و2x وx+4. الرسم غير مرسوم بمقياس.",
+        "altTextEn": "A 40 cm strip split into symbolic parts x, 2x and x+4. Not to scale."
+      }
+    },
+    {
+      "draftKey": "growth-v108-grade-7-strict-space-capacity",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "shelf",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 28,
+                "y": 78
+              },
+              {
+                "x": 332,
+                "y": 78
+              },
+              {
+                "x": 332,
+                "y": 148
+              },
+              {
+                "x": 28,
+                "y": 148
+              }
+            ]
+          },
+          {
+            "id": "endBookRegion",
+            "type": "segment",
+            "x1": 215,
+            "y1": 78,
+            "x2": 215,
+            "y2": 148
+          },
+          {
+            "id": "sampleBook",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 28,
+                "y": 78
+              },
+              {
+                "x": 51.64,
+                "y": 78
+              },
+              {
+                "x": 51.64,
+                "y": 148
+              },
+              {
+                "x": 28,
+                "y": 148
+              }
+            ]
+          },
+          {
+            "id": "sample",
+            "type": "point",
+            "x": 29,
+            "y": 65,
+            "label": "7 cm"
+          },
+          {
+            "id": "books",
+            "type": "point",
+            "x": 95,
+            "y": 118,
+            "label": "n books"
+          },
+          {
+            "id": "empty",
+            "type": "point",
+            "x": 229,
+            "y": 118,
+            "label": ">13 cm"
+          },
+          {
+            "id": "width",
+            "type": "segment",
+            "x1": 28,
+            "y1": 183,
+            "x2": 332,
+            "y2": 183,
+            "label": "90 cm"
+          }
+        ],
+        "altTextAr": "رسم تخطيطي لرف طوله 90 سم، جزء الكتب يضم n كتباً عرض الواحد 7 سم، والجزء الفارغ يجب أن يزيد على 13 سم. الحدود رمزية وليست حلاً مرسوماً بالمقياس.",
+        "altTextEn": "Schematic 90 cm shelf: a region of n books each 7 cm wide, and empty space greater than 13 cm. The boundaries are symbolic, not a scaled solution."
+      }
+    },
+    {
+      "draftKey": "growth-v112-grade-8-perimeter-strict-design",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 220
+        },
+        "objects": [
+          {
+            "id": "frame",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 65,
+                "y": 55
+              },
+              {
+                "x": 275,
+                "y": 55
+              },
+              {
+                "x": 275,
+                "y": 160
+              },
+              {
+                "x": 65,
+                "y": 160
+              }
+            ]
+          },
+          {
+            "id": "width-label",
+            "type": "segment",
+            "x1": 43,
+            "y1": 55,
+            "x2": 43,
+            "y2": 160,
+            "label": "w"
+          },
+          {
+            "id": "length-label",
+            "type": "segment",
+            "x1": 65,
+            "y1": 182,
+            "x2": 275,
+            "y2": 182,
+            "label": "w+3"
+          }
+        ],
+        "altTextAr": "إطار مستطيل تخطيطي عرضه w وطوله w+3، دون تحديد القيمة العددية للعرض.",
+        "altTextEn": "Schematic rectangular frame with width w and length w+3, without specifying the numerical width."
+      }
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P2-01",
+    "nextBatch": "P2-02",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design"
+    ],
+    "remainingUnvisitedBatches": 21,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "numericAnswerConsistency": 10,
+    "distinctOptionValues": 40,
+    "sceneCoordinateBounds": 10,
+    "questionOnlySceneFixtures": 10,
+    "solutionScenesAttached": 0,
+    "actualNewRendererRuns": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

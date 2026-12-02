@@ -1,0 +1,464 @@
+{
+  "status": "TWO_TARGETED_LOCALIZATION_SEMANTIC_CANDIDATES_CORRECTED_OFFLINE",
+  "sourceHead": "31545979d67796f8902b9a3ac548cf19e7f43f2d",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_CANONICAL_EDITORIAL_NOTATION_OVERLAY_20261201.json",
+      "blob": "4cf58dd1c58a0ed0558ae0f35167a30b19936ddd"
+    },
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_VISUAL_LOCALIZATION_DEPENDENCY_DELTA_20261201.json",
+      "blob": "c6422fb161f57f8f364860a2bd3e484ef3a1f74e"
+    },
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_OFFLINE_RELEASE_GATE_MATRIX_20261201.json",
+      "blob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c"
+    }
+  ],
+  "scope": "Only guarded changes to proposed localized options and proposed editorial fields. Original persisted options and correct flags remain unchanged. Model mathematical semantic check does not satisfy human OPTION_SEMANTIC_APPROVAL or renderer contract. No production authorization.",
+  "rows": [
+    {
+      "problemId": 783,
+      "sourceGuards": [
+        {
+          "source": 1,
+          "stem": "4eaaf7fa9097865d3dfa797a9b77612f",
+          "solution": "6f725fe6431567576a861653344f0b3d",
+          "officialFingerprint": null
+        },
+        {
+          "source": 2,
+          "stem": "4eaaf7fa9097865d3dfa797a9b77612f",
+          "officialFingerprint": null
+        }
+      ],
+      "originalStem": {
+        "Ar": "ما تصنيف المتسلسلة ∑ من n=1 إلى ∞ لـ (−1)^(n+1)/n؟",
+        "En": "Classify the series ∑ from n=1 to ∞ of (−1)^(n+1)/n."
+      },
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 3121,
+          "order": 1,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3122,
+          "order": 2,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3123,
+          "order": 3,
+          "value": "\\text{تتقارب شرطياً (Conditionally convergent)}"
+        },
+        {
+          "correct": false,
+          "id": 3124,
+          "order": 4,
+          "value": "\\text{حدودها منتهية (Finite terms)}"
+        }
+      ],
+      "correctOptionId": 3123,
+      "priorCandidateExpectedEdits": [
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            3,
+            "Reason"
+          ],
+          "before": {
+            "Ar": "للمتسلسلة عدد لا نهائي من الحدود؛ كون كل حد منتهياً لا يصنف التقارب.",
+            "En": "There are infinitely many terms; finite individual terms do not classify convergence."
+          },
+          "after": {
+            "Ar": "الفهرس $n$ يمتد من 1 إلى ما لا نهاية؛ لذلك للمتسلسلة عدد لا نهائي من الحدود. لا يُعد كون كل حد منتهياً دليلاً على التقارب.",
+            "En": "The index $n$ runs from 1 to infinity, so the series has infinitely many terms. Finite individual terms do not imply convergence."
+          }
+        }
+      ],
+      "correctedEditorialDetailsJson": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اختبر شروط التقارب للمتسلسلة المتناوبة.",
+            "En": "Check the alternating-series test."
+          },
+          {
+            "Ar": "افحص متسلسلة القيم المطلقة أيضاً.",
+            "En": "Also examine the series of absolute values."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.",
+            "En": "The alternating-series test establishes convergence; absolute convergence requires a separate test."
+          },
+          "FormulaLatex": "b_n=\\frac1n\\searrow0",
+          "Steps": [
+            {
+              "Ar": "الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.",
+              "En": "The positive magnitudes decrease to zero, so the alternating series converges."
+            },
+            {
+              "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+              "En": "The absolute-value series is the divergent harmonic series."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$",
+            "En": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$"
+          },
+          "Result": {
+            "Ar": "تقارب شرطي.",
+            "En": "Conditional convergence."
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.",
+            "En": "Each dyadic harmonic block contributes at least one half, so absolute convergence fails."
+          },
+          "CommonError": {
+            "Ar": "التناوب لا يعني بالضرورة التقارب المطلق.",
+            "En": "Alternation does not imply absolute convergence."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "شروط اختبار المتسلسلة المتناوبة متحققة.",
+              "En": "The alternating-series test applies."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+              "En": "The absolute-value series is divergent harmonic."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الفهرس $n$ يمتد من 1 إلى ما لا نهاية؛ لذلك للمتسلسلة عدد لا نهائي من الحدود. لا يُعد كون كل حد منتهياً دليلاً على التقارب.",
+              "En": "The index $n$ runs from 1 to infinity, so the series has infinitely many terms. Finite individual terms do not imply convergence."
+            }
+          }
+        ]
+      },
+      "localizedOptionCandidate": {
+        "status": "SEMANTIC_REVIEW_HOLD",
+        "options": [
+          {
+            "optionId": 3121,
+            "order": 1,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتباعد (Diverges)}",
+            "proposedLatexCodeAr": "\\text{تتباعد}",
+            "proposedLatexCodeEn": "\\text{Diverges}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3122,
+            "order": 2,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{تتقارب مطلقاً (Absolutely convergent)}",
+            "proposedLatexCodeAr": "\\text{تتقارب مطلقاً}",
+            "proposedLatexCodeEn": "\\text{Absolutely convergent}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3123,
+            "order": 3,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{تتقارب شرطياً (Conditionally convergent)}",
+            "proposedLatexCodeAr": "\\text{تتقارب شرطياً}",
+            "proposedLatexCodeEn": "\\text{Conditionally convergent}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3124,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{حدودها منتهية (Finite terms)}",
+            "proposedLatexCodeAr": "\\text{عدد حدودها منتهٍ}",
+            "proposedLatexCodeEn": "\\text{Has finitely many terms}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "derivation": "For b_n=1/n, b_n>0, b_(n+1)<b_n and lim b_n=0. The alternating-series test gives convergence. For each dyadic block n=2^k+1,...,2^(k+1), the sum of absolute values is >=1/2, proving divergence of the harmonic series. Infinitely many nonzero terms. The prior localized fourth option already says finitely many terms; accept that wording at model semantic QA only.",
+      "optionTruth": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "modelSemanticQa": "PASSED",
+      "humanApproval": false,
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL",
+        "BILINGUAL_OPTION_CONTRACT_RENDER_APPROVAL",
+        "OPTION_SEMANTIC_APPROVAL",
+        "OTHER_FAMILY_DEPENDENCIES"
+      ],
+      "executionAllowed": false
+    },
+    {
+      "problemId": 796,
+      "sourceGuards": [
+        {
+          "source": 1,
+          "stem": "3cfce7e287ad8e75cdd240438298b9ba",
+          "solution": "c714d7eee8e42176343c2195976a4f11",
+          "officialFingerprint": null
+        }
+      ],
+      "originalStem": {
+        "Ar": "عرّف على الأعداد الصحيحة الموجبة aRb عندما يقسم a العدد b. ما تصنيف العلاقة؟",
+        "En": "On positive integers, define aRb iff a divides b. Which classification is correct?"
+      },
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 3173,
+          "order": 1,
+          "value": "\\text{علاقة تكافؤ (Equivalence)}"
+        },
+        {
+          "correct": false,
+          "id": 3174,
+          "order": 2,
+          "value": "\\text{ترتيب كلي (Total order)}"
+        },
+        {
+          "correct": true,
+          "id": 3175,
+          "order": 3,
+          "value": "\\text{ترتيب جزئي غير كلي (Partial, not total)}"
+        },
+        {
+          "correct": false,
+          "id": 3176,
+          "order": 4,
+          "value": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً (Neither)}"
+        }
+      ],
+      "correctOptionId": 3175,
+      "priorCandidateExpectedEdits": [
+        {
+          "path": [
+            "localizedOptions",
+            2,
+            "proposedLatexCodeEn"
+          ],
+          "before": "\\text{Partial, not total}",
+          "after": "\\text{Partial order, not total}"
+        },
+        {
+          "path": [
+            "localizedOptions",
+            3,
+            "proposedLatexCodeEn"
+          ],
+          "before": "\\text{Neither}",
+          "after": "\\text{Neither a partial order nor an equivalence relation}"
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Hints",
+            1
+          ],
+          "before": {
+            "Ar": "هل كل عددين قابلان للمقارنة بالقسمة؟",
+            "En": "Are every two numbers comparable by divisibility?"
+          },
+          "after": {
+            "Ar": "هل يمكن مقارنة أي عددين موجبين بالقسمة؟",
+            "En": "Are any two positive integers comparable by divisibility?"
+          }
+        }
+      ],
+      "correctedEditorialDetailsJson": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "افحص الانعكاسية والتعدي ومضاد التماثل.",
+            "En": "Check reflexivity, transitivity and antisymmetry."
+          },
+          {
+            "Ar": "هل يمكن مقارنة أي عددين موجبين بالقسمة؟",
+            "En": "Are any two positive integers comparable by divisibility?"
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "الترتيب الجزئي يحتاج الانعكاسية والتعدي ومضاد التماثل.",
+            "En": "A partial order is reflexive, transitive and antisymmetric."
+          },
+          "FormulaLatex": "a\\mid b,\\ b\\mid a\\Rightarrow a=b\\quad(a,b>0)",
+          "Steps": [
+            {
+              "Ar": "كل عدد موجب يقسم نفسه؛ والقسمة متعدية.",
+              "En": "Every positive integer divides itself; divisibility is transitive."
+            },
+            {
+              "Ar": "إذا قسم كل عدد الآخر، فإنهما متساويان لكونهما موجبين.",
+              "En": "Mutual divisibility of positive integers implies equality."
+            },
+            {
+              "Ar": "لكن 2 و3 غير قابلين للمقارنة بالقسمة.",
+              "En": "However, 2 and 3 are incomparable by divisibility."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$2\\nmid3,\\quad3\\nmid2$",
+            "En": "$2\\nmid3,\\quad3\\nmid2$"
+          },
+          "Result": {
+            "Ar": "ترتيب جزئي غير كلي.",
+            "En": "Partial order, not total."
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2\\mid4,\\quad4\\nmid2$",
+            "En": "$2\\mid4,\\quad4\\nmid2$"
+          },
+          "CommonError": {
+            "Ar": "لا تخلط مضاد التماثل بالتماثل.",
+            "En": "Do not confuse antisymmetry with symmetry."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "العلاقة غير متماثلة كما يظهر من 2 و4.",
+              "En": "The relation is not symmetric, as 2 and 4 show."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "العددان 2 و3 غير قابلين للمقارنة.",
+              "En": "2 and 3 are incomparable."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الشروط الثلاثة للترتيب الجزئي متحققة.",
+              "En": "All three partial-order properties hold."
+            }
+          }
+        ]
+      },
+      "localizedOptionCandidate": {
+        "status": "SEMANTIC_REVIEW_HOLD",
+        "options": [
+          {
+            "optionId": 3173,
+            "order": 1,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{علاقة تكافؤ (Equivalence)}",
+            "proposedLatexCodeAr": "\\text{علاقة تكافؤ}",
+            "proposedLatexCodeEn": "\\text{Equivalence}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3174,
+            "order": 2,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{ترتيب كلي (Total order)}",
+            "proposedLatexCodeAr": "\\text{ترتيب كلي}",
+            "proposedLatexCodeEn": "\\text{Total order}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3175,
+            "order": 3,
+            "isCorrect": true,
+            "originalLatexCode": "\\text{ترتيب جزئي غير كلي (Partial, not total)}",
+            "proposedLatexCodeAr": "\\text{ترتيب جزئي غير كلي}",
+            "proposedLatexCodeEn": "\\text{Partial order, not total}",
+            "needsLocalization": true
+          },
+          {
+            "optionId": 3176,
+            "order": 4,
+            "isCorrect": false,
+            "originalLatexCode": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً (Neither)}",
+            "proposedLatexCodeAr": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً}",
+            "proposedLatexCodeEn": "\\text{Neither a partial order nor an equivalence relation}",
+            "needsLocalization": true
+          }
+        ],
+        "apply": false
+      },
+      "derivation": "For a,b,c positive integers: a|a; a|b and b|c imply a|c by multiplying integer quotients; a|b and b|a imply ab's positive integer quotient product is 1, hence a=b. 2|4 and 4∤2 refute symmetry, while neither 2|3 nor 3|2 refutes totality. Exactly option 3 is correct. The original shortened English 'Neither' does not specify which properties; expand to match Arabic without altering the stored option.",
+      "optionTruth": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "modelSemanticQa": "PASSED",
+      "humanApproval": false,
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL",
+        "BILINGUAL_OPTION_CONTRACT_RENDER_APPROVAL",
+        "OPTION_SEMANTIC_APPROVAL",
+        "OTHER_FAMILY_DEPENDENCIES"
+      ],
+      "executionAllowed": false
+    }
+  ],
+  "summary": {
+    "correctedProblems": 2,
+    "localizedOptionCandidatesClarified": 2,
+    "editorialFieldsCorrected": 2,
+    "modelSemanticQaPassed": 2,
+    "changedStoredOptions": 0,
+    "humanApproved": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "next": "P1-01 private visual inspection and human decisions remain the shortest path to authorized import. No repeat audit or reopening completed student API gate."
+}

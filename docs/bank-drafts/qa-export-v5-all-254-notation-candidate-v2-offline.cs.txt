@@ -1,0 +1,178 @@
+// Isolated export generation smoke test. Never calls application entry point, API or DB.
+// Uses actual main exporter for every V5 row; existing question scenes only where present.
+// Held solution diagrams remain detached; successful generation is not release approval.
+// Runs sequentially, no answer text in logs, no generated documents uploaded or published.
+using System.IO.Compression;
+using System.Text.Json;
+using System.Xml.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using MathWorldAPI.Services;
+
+if (args.Length != 3) throw new Exception("fixture, scenes, new output directory required");
+var data = JsonSerializer.Deserialize<Fixture[]>(File.ReadAllText(args[0])) ?? throw new Exception("fixture");
+using var geometry = JsonDocument.Parse(File.ReadAllText(args[1]));
+var root = geometry.RootElement;
+if (data.Length != 254 || root.GetProperty("approved").GetArrayLength()!=0 ||
+    root.GetProperty("solutionHolds").GetArrayLength()!=38) throw new Exception("fixture cardinality");
+var rows = root.GetProperty("questionFixtures").EnumerateArray().ToArray();
+if (rows.Length != 60) throw new Exception("scene cardinality");
+var keys = data.Select(x=>x.Key).ToHashSet(StringComparer.Ordinal);
+if(keys.Count!=254 || rows.Select(x=>x.GetProperty("draftKey").GetString()).Distinct().Count()!=60)
+    throw new Exception("fixture identity");
+var sceneByKey=rows.ToDictionary(r=>r.GetProperty("draftKey").GetString()!,StringComparer.Ordinal);
+var byKey = data.ToDictionary(x=>x.Key,StringComparer.Ordinal);
+var held = root.GetProperty("solutionHolds").EnumerateArray().Select(x=>x.GetProperty("draftKey").GetString()).ToHashSet();
+if(sceneByKey.Keys.Any(k=>!keys.Contains(k)) || held.Count!=38 || held.Any(k=>k is null || !keys.Contains(k) || sceneByKey.ContainsKey(k)))
+    throw new Exception("scene partition");
+if(Directory.Exists(args[2])) throw new Exception("new output required");
+Directory.CreateDirectory(args[2]);
+var results = new List<object>();
+var notationDiagnostics = new List<object>();
+int candidateRows=0, candidateFiles=0;
+var equation=typeof(ProblemDocumentExporter).GetMethod("Equation",BindingFlags.NonPublic|BindingFlags.Static) ?? throw new Exception("Actual equation renderer missing");
+bool CanRender(string key,string field,string variant,string tex)
+{
+    try { equation.Invoke(null,new object[]{tex}); notationDiagnostics.Add(new{key,field,variant,ok=true}); return true; }
+    catch(TargetInvocationException e) { notationDiagnostics.Add(new{key,field,variant,ok=false,errorType=e.InnerException?.GetType().Name}); return false; }
+}
+string Choose(string key,string field,string original,params string[] alternatives)
+{
+    if(CanRender(key,field,"original",original))return original;
+    for(int i=0;i<alternatives.Length;i++)if(CanRender(key,field,"equivalent-"+(i+1),alternatives[i]))return alternatives[i];
+    return original; // fail closed: the original exporter will report failure again.
+}
+string ReplaceExact(string source,string before,string after)
+{
+    if(source.Split(before,StringSplitOptions.None).Length!=2)throw new Exception("Exact token guard failed");
+    return source.Replace(before,after,StringComparison.Ordinal);
+}
+BilingualText ReplacePair(BilingualText pair,string before,string after)=>pair with {Ar=ReplaceExact(pair.Ar,before,after),En=ReplaceExact(pair.En,before,after)};
+int valid = 0, storedValid = 0, pdf = 0, word = 0, failed = 0, wordDirection = 0;
+foreach(var key in keys.OrderBy(x=>x,StringComparer.Ordinal))
+{
+    JsonElement? stored=null;
+    string? arAlt=null,enAlt=null;
+    if(sceneByKey.TryGetValue(key,out var row))
+    {
+        if(held.Contains(key) || !row.GetProperty("fixtureOnly").GetBoolean() ||
+            row.GetProperty("executionAllowed").GetBoolean()) throw new Exception("unsafe fixture selection");
+        var scene = row.GetProperty("scene");
+        if(!GeometrySceneValidator.TryParse(scene.GetRawText(), out var parsed))
+            throw new Exception("Geometry authoring validation failed: "+key);
+        valid++;
+        arAlt=scene.GetProperty("altTextAr").GetString()!;
+        enAlt=scene.GetProperty("altTextEn").GetString()!;
+        var projection=JsonSerializer.Serialize(new{schemaVersion=1,viewport=scene.GetProperty("viewport"),objects=scene.GetProperty("objects")});
+        if(!GeometrySceneValidator.TryParseStored(projection,arAlt,enAlt,out var storedValue))
+            throw new Exception("Geometry stored validation failed: "+key);
+        stored=storedValue;
+        storedValid++;
+    }
+    var p=byKey[key].Content;
+    bool candidate=key is "growth-v112-grade-8-interval-overlap-length" or "growth-v123-university-level-2-difference-expectation";
+    if(candidate)
+    {
+        candidateRows++;
+        // Diagnose every distinct math token from the unchanged input using the actual exporter.
+        var tokens=new[]{p.Title!.Ar,p.Title.En,p.Question!.Ar,p.Question.En,
+            WizardProblemContract.FlatSolution(p.Solution!,true),WizardProblemContract.FlatSolution(p.Solution!,false)}
+            .SelectMany(t=>Regex.Matches(t,@"\$(?:\\.|[^$\r\n])+?\$").Cast<Match>().Select(m=>m.Value[1..^1]))
+            .Concat(p.Options!.Select(o=>o.LatexCode)).Distinct(StringComparer.Ordinal).ToArray();
+        for(int i=0;i<tokens.Length;i++)CanRender(key,"original-token-"+i,"original",tokens[i]);
+        if(key=="growth-v112-grade-8-interval-overlap-length")
+        {
+            if(p.Solution!.FormulaLatex!=@"\ell=b-a"||p.Options!.Single(o=>o.IsCorrect).LatexCode!="3")
+                throw new Exception("Interval source guard");
+            var left=Choose(key,"question-first-interval",@"-3\le x<4",@"-3\leq x<4","-3≤x<4");
+            var right=Choose(key,"question-second-interval",@"1<x\le7",@"1<x\leq 7","1<x≤7");
+            var formula=Choose(key,"length-formula",@"\ell=b-a","L=b-a");
+            var q=ReplacePair(p.Question!,"$-3\\le x<4$","$"+left+"$");
+            q=ReplacePair(q,"$1<x\\le7$","$"+right+"$");
+            p=p with {Question=q,Solution=p.Solution with {FormulaLatex=formula}};
+        }
+        else
+        {
+            if(p.Solution!.FormulaLatex!=@"E[\bar X]=\mu"||p.Options!.Single(o=>o.IsCorrect).LatexCode!="1")
+                throw new Exception("Expectation source guard");
+            string[] meanForms={@"\bar X",@"\bar{X}",@"\overline{X}","M"};
+            string? selected=null;
+            for(int i=0;i<meanForms.Length;i++)
+            {
+                var form=meanForms[i];
+                bool a=CanRender(key,"estimator","mean-"+i,"T=0.9"+form+"+2");
+                bool b=CanRender(key,"expectation-formula","mean-"+i,"E["+form+"]=\\mu");
+                if(a&&b){selected=form;break;}
+            }
+            selected??=meanForms[0];
+            var q=ReplacePair(p.Question!,"$T=0.9\\bar X+2$","$T=0.9"+selected+"+2$");
+            // Previous isolated run confirmed the estimator and expectation
+            // formula render correctly; the first original token is \mu=10.
+            // Preserve the population mean numerically and semantically.
+            var meanAssignment=Choose(key,"population-mean-assignment",@"\mu=10",@"\mu = 10",@"\mu= 10","10");
+            q=ReplacePair(q,"$\\mu=10$","$"+meanAssignment+"$");
+            if(meanAssignment=="10")
+            {
+                // In prose explicitly distinguish population mean from sample mean.
+                q=q with {Ar=ReplaceExact(q.Ar,"في عينة مستقلة متطابقة التوزيع بمتوسط $10$،","لدينا عينة من متغيرات مستقلة ومتطابقة التوزيع من مجتمع متوسطه $10$،")};
+                if(!q.En.Contains("population mean $10$",StringComparison.Ordinal))throw new Exception("Population mean English guard");
+            }
+            if(selected=="M")
+            {
+                // Explicitly define the new symbol before it is used in either language.
+                q=q with {Ar="ليكن $M$ متوسط العينة. "+q.Ar,En="Let $M$ denote the sample mean. "+q.En};
+            }
+            p=p with {Question=q,Solution=p.Solution with {FormulaLatex="E["+selected+"]=\\mu"}};
+        }
+        // These are test-only exact equivalents, not an edit of any V5 artifact.
+    }
+    foreach(var ar in new[]{true,false})
+    {
+        string L(BilingualText? t)=>ar?t?.Ar??"":t?.En??"";
+        var language=ar?"ar":"en";
+        var document=new ProblemDocument(L(p.Title),L(p.Question),WizardProblemContract.FlatSolution(p.Solution!,ar),
+            ar?"مرحلة اختبار":"Fixture stage",ar?"فئة اختبار":"Fixture category",p.Points,
+            p.Options!.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),stored,ar,ar?arAlt:enAlt);
+        foreach(var format in new[]{"pdf","docx"})
+        {
+            try
+            {
+                var bytes=ProblemDocumentExporter.Create(document,format,CancellationToken.None);
+                if(bytes.Length<1000)throw new InvalidDataException("Output too small");
+                if(format=="pdf")
+                {
+                    if(!bytes.AsSpan().StartsWith("%PDF-"u8))throw new InvalidDataException("Invalid PDF signature");
+                    pdf++;
+                }
+                else
+                {
+                    using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
+                    var entry=zip.GetEntry("word/document.xml")??throw new InvalidDataException("Missing Word document");
+                    using var stream=entry.Open();
+                    var xml=XDocument.Load(stream);
+                    XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+                    if(xml.Root?.Name!=w+"document"||(stored.HasValue&&!zip.Entries.Any(e=>e.FullName.StartsWith("word/media/"))))
+                        throw new InvalidDataException("Missing document/image structure");
+                    if(xml.Descendants(w+"bidi").Any()!=ar)
+                        throw new InvalidDataException("Word paragraph direction mismatch");
+                    wordDirection++;
+                    word++;
+                }
+                File.WriteAllBytes(Path.Combine(args[2],key+"-"+language+"."+format),bytes);
+                if(candidate)candidateFiles++;
+                results.Add(new{key,language,format,ok=true,size=bytes.Length});
+            }
+            catch(Exception e)
+            {
+                failed++;
+                // Never log arbitrary exception text (may contain content).
+                results.Add(new{key,language,format,ok=false,errorType=e.GetType().Name});
+            }
+        }
+    }
+}
+Console.WriteLine("=== OFFLINE EXPORT GENERATION REPORT ===");
+Console.WriteLine(JsonSerializer.Serialize(new{rows=keys.Count,valid,storedValid,pdf,word,failed,
+    expected=1016,wordDirection,candidateRows,candidateFiles,notationDiagnostics,questionScenes=valid,solutionScenesAttached=0,detachedSolutionHolds=held.Count,visualInspectionCompleted=false,hintsAndDistractorReasonRendererCovered=false,releaseApproved=0,results},new JsonSerializerOptions{WriteIndented=true}));
+return valid==60&&storedValid==60&&pdf==508&&word==508&&wordDirection==508&&candidateRows==2&&candidateFiles==8&&failed==0?0:1;
+internal sealed record Fixture(string Key,WizardProblem Content,string[] ExpectedOmissions);

@@ -1,0 +1,89 @@
+{
+  "status": "OFFLINE_CANDIDATE_DELTA_NOT_EXECUTABLE",
+  "date": "2026-12-02",
+  "base": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CANONICAL_LEGACY_DELTA_20261201.json",
+    "blob": "4ff05b523c57b014bb7efe77850a033e586add9c"
+  },
+  "problemId": 1688,
+  "originalOptions": [
+    {
+      "correct": false,
+      "id": 6741,
+      "order": 1,
+      "value": "\\frac{1}{4}"
+    },
+    {
+      "correct": false,
+      "id": 6742,
+      "order": 2,
+      "value": "\\frac{1}{3}"
+    },
+    {
+      "correct": true,
+      "id": 6743,
+      "order": 3,
+      "value": "\\frac{1}{2}"
+    },
+    {
+      "correct": false,
+      "id": 6744,
+      "order": 4,
+      "value": "\\frac{3}{4}"
+    }
+  ],
+  "correctOptionId": 6743,
+  "changes": [
+    {
+      "path": [
+        "EditorialDetailsJson",
+        "Solution",
+        "Idea",
+        "Ar"
+      ],
+      "before": "الصورة مرة واحدة تعني صورتين محتملتين لترتيب الوجهين.",
+      "after": "ظهور وجه الصورة مرة واحدة بالضبط يتحقق في نتيجتين مرتبتين: صورة-كتابة وكتابة-صورة."
+    },
+    {
+      "path": [
+        "DetailedSolutionAr"
+      ],
+      "before": "الصورة مرة واحدة تعني صورتين محتملتين لترتيب الوجهين.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. النواتج: صورة-صورة، صورة-كتابة، كتابة-صورة، كتابة-كتابة.\n\n2. النتيجتان الوسطيتان فقط تحققان المطلوب.\n\n$\\frac24=\\frac12$\n\n$\\frac12$\n\n$\\frac14+\\frac14=\\frac12$\n\nلا تخلط مرة واحدة بالضبط مع مرة واحدة على الأقل.",
+      "after": "ظهور وجه الصورة مرة واحدة بالضبط يتحقق في نتيجتين مرتبتين: صورة-كتابة وكتابة-صورة.\n\n$P(A)=\\frac{N_A}{N}$\n\n1. النواتج: صورة-صورة، صورة-كتابة، كتابة-صورة، كتابة-كتابة.\n\n2. النتيجتان الوسطيتان فقط تحققان المطلوب.\n\n$\\frac24=\\frac12$\n\n$\\frac12$\n\n$\\frac14+\\frac14=\\frac12$\n\nلا تخلط مرة واحدة بالضبط مع مرة واحدة على الأقل."
+    },
+    {
+      "path": [
+        "EditorialDetailsJson",
+        "Distractors",
+        1,
+        "Reason"
+      ],
+      "before": {
+        "Ar": "النواتج الأربعة المرتبة هي المتساوية الاحتمال.",
+        "En": "The four ordered outcomes are equally likely."
+      },
+      "after": {
+        "Ar": "قد ينتج هذا الاختيار من اعتبار أعداد مرات ظهور الصورة (صفر، مرة، مرتان) متساوية الاحتمال. النتيجتان المرتبتان صورة-كتابة وكتابة-صورة من أصل أربع نتائج متساوية الاحتمال، لذا الاحتمال $\\frac{1}{2}$.",
+        "En": "This choice may treat the head counts (zero, one, two) as equally likely. Exactly one head has two ordered outcomes out of four equally likely outcomes, so the probability is $\\frac{1}{2}$."
+      }
+    }
+  ],
+  "mathEvidence": {
+    "orderedOutcomes": [
+      "HH",
+      "HT",
+      "TH",
+      "TT"
+    ],
+    "favorable": [
+      "HT",
+      "TH"
+    ],
+    "probability": "1/2",
+    "incorrectCountModel": "P(0 heads)=1/4, P(1 head)=1/2, P(2 heads)=1/4; counts are not equally likely."
+  },
+  "guard": "Exact before values refer to the materialized candidate, not full original production metadata. Overlay on the existing merged candidate only; never execute both independently. No change to question, options, correct flags, hints, formula, result or unrelated fields. Original full metadata fingerprint, scoped human approval and required validation remain pending.",
+  "executionAllowed": false,
+  "productionReads": 0,
+  "productionWrites": 0
+}

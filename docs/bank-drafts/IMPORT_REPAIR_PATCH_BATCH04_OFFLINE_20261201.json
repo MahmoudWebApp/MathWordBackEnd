@@ -1,0 +1,857 @@
+{
+  "status": "OFFLINE_FIELD_PATCHES_NOT_AUTHORIZED_FOR_EXECUTION",
+  "date": "2026-12-01",
+  "sourceHead": "7e99891a531a1f7695debb70e6c82354c39e63ff",
+  "baseline": {
+    "path": "docs/bank-drafts/IMPORT_REPAIR_45_BASELINE_20261201.json",
+    "blob": "0b8a20e2712e9784a20b3b606ae9e8d49163a439"
+  },
+  "summary": {
+    "staged": 6,
+    "fullFieldPatchRows": 6,
+    "changedFields": 21,
+    "cumulativeStagedIncludingConditional": 26,
+    "freshDatabaseReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "problemId": 2209,
+      "expectedContentDigest": "cc91fa1071e32e3f6793a7c8689c70c8",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 8825,
+          "order": 1,
+          "value": "x-2=7"
+        },
+        {
+          "correct": false,
+          "id": 8826,
+          "order": 2,
+          "value": "x-2=35"
+        },
+        {
+          "correct": false,
+          "id": 8827,
+          "order": 3,
+          "value": "x=7"
+        },
+        {
+          "correct": false,
+          "id": 8828,
+          "order": 4,
+          "value": "x-10=7"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "لحل المعادلة 5(x−2)=35، أي معادلة تنتج مباشرة عن قسمة الطرفين على 5 دون إجراء أي عملية أخرى؟",
+        "QuestionTextEn": "To solve 5(x−2)=35, which equation follows immediately from dividing both sides by 5, without any other operation?",
+        "DetailedSolutionAr": "قسمة طرفي المعادلة على العدد غير الصفري نفسه تحافظ على تكافؤ المعادلة.\n\n$\\frac{5(x-2)}5=\\frac{35}5$\n\n1. يُختزل العامل 5 في الطرف الأيسر.\n\n2. نحسب 35÷5 في الطرف الأيمن.\n\n$x-2=7$\n\n$x-2=7$\n\n$x=9\\Rightarrow5(9-2)=35$\n\nلا تحذف −2 عند اختزال العامل 5.",
+        "DetailedSolutionEn": "Dividing both sides by the same nonzero number preserves equivalence.\n\n$\\frac{5(x-2)}5=\\frac{35}5$\n\n1. The factor 5 cancels on the left.\n\n2. Calculate 35÷5 on the right.\n\n$x-2=7$\n\n$x-2=7$\n\n$x=9\\Rightarrow5(9-2)=35$\n\nDo not remove −2 when cancelling the factor 5.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "لم يُقسم الطرف الأيمن.",
+                "En": "The right side was not divided."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "تم حذف −2 دون عملية مبررة.",
+                "En": "The −2 was removed without a justified operation."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "لا ينتج −10 بعد قسمة العامل الخارجي.",
+                "En": "−10 does not follow from cancelling the outside factor."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اقسم التعبير كاملاً، لا جزءاً منه.",
+              "En": "Divide the entire expression, not one part."
+            },
+            {
+              "Ar": "أبقِ ما داخل القوس دون تغيير.",
+              "En": "Keep the expression inside the parentheses unchanged."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "لا تحذف −2 عند اختزال العامل 5.",
+              "En": "Do not remove −2 when cancelling the factor 5."
+            },
+            "FormulaLatex": "\\frac{5(x-2)}5=\\frac{35}5",
+            "Idea": {
+              "Ar": "قسمة طرفي المعادلة على العدد غير الصفري نفسه تحافظ على تكافؤ المعادلة.",
+              "En": "Dividing both sides by the same nonzero number preserves equivalence."
+            },
+            "Result": {
+              "Ar": "$x-2=7$",
+              "En": "$x-2=7$"
+            },
+            "Steps": [
+              {
+                "Ar": "يُختزل العامل 5 في الطرف الأيسر.",
+                "En": "The factor 5 cancels on the left."
+              },
+              {
+                "Ar": "نحسب 35÷5 في الطرف الأيمن.",
+                "En": "Calculate 35÷5 on the right."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x-2=7$",
+              "En": "$x-2=7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$x=9\\Rightarrow5(9-2)=35$",
+              "En": "$x=9\\Rightarrow5(9-2)=35$"
+            }
+          }
+        }
+      },
+      "after": {
+        "QuestionTextAr": "لحل المعادلة $5(x-2)=35$، أي معادلة تنتج مباشرة عن قسمة الطرفين على 5 دون إجراء أي عملية أخرى؟",
+        "QuestionTextEn": "To solve $5(x-2)=35$, which equation follows immediately from dividing both sides by 5, without any other operation?",
+        "DetailedSolutionAr": "قسمة طرفي المعادلة على العدد غير الصفري نفسه تحافظ على تكافؤ المعادلة.\n\n$\\frac{5(x-2)}5=\\frac{35}5$\n\n1. يُختزل العامل 5 في الطرف الأيسر.\n\n2. نحسب $35\\div5$ في الطرف الأيمن.\n\n$x-2=7$\n\n$x-2=7$\n\n$x=9\\Rightarrow5(9-2)=35$\n\nلا تحذف $-2$ عند اختزال العامل 5.",
+        "DetailedSolutionEn": "Dividing both sides by the same nonzero number preserves equivalence.\n\n$\\frac{5(x-2)}5=\\frac{35}5$\n\n1. The factor 5 cancels on the left.\n\n2. Calculate $35\\div5$ on the right.\n\n$x-2=7$\n\n$x-2=7$\n\n$x=9\\Rightarrow5(9-2)=35$\n\nDo not remove $-2$ when cancelling the factor 5.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "لم يُقسم الطرف الأيمن.",
+                "En": "The right side was not divided."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "تم حذف −2 دون عملية مبررة.",
+                "En": "The −2 was removed without a justified operation."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "لا ينتج −10 بعد قسمة العامل الخارجي.",
+                "En": "−10 does not follow from cancelling the outside factor."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اقسم التعبير كاملاً، لا جزءاً منه.",
+              "En": "Divide the entire expression, not one part."
+            },
+            {
+              "Ar": "أبقِ ما داخل القوس دون تغيير.",
+              "En": "Keep the expression inside the parentheses unchanged."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "لا تحذف $-2$ عند اختزال العامل 5.",
+              "En": "Do not remove $-2$ when cancelling the factor 5."
+            },
+            "FormulaLatex": "\\frac{5(x-2)}5=\\frac{35}5",
+            "Idea": {
+              "Ar": "قسمة طرفي المعادلة على العدد غير الصفري نفسه تحافظ على تكافؤ المعادلة.",
+              "En": "Dividing both sides by the same nonzero number preserves equivalence."
+            },
+            "Result": {
+              "Ar": "$x-2=7$",
+              "En": "$x-2=7$"
+            },
+            "Steps": [
+              {
+                "Ar": "يُختزل العامل 5 في الطرف الأيسر.",
+                "En": "The factor 5 cancels on the left."
+              },
+              {
+                "Ar": "نحسب $35\\div5$ في الطرف الأيمن.",
+                "En": "Calculate $35\\div5$ on the right."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x-2=7$",
+              "En": "$x-2=7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$x=9\\Rightarrow5(9-2)=35$",
+              "En": "$x=9\\Rightarrow5(9-2)=35$"
+            }
+          }
+        }
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+          "blob": "40e3046c4eeb93a6677876ef385310271e9f3a0a"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+          "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Preserve fuller legacy repair and one canonical bilingual stem; overlap source original stems and options match."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    },
+    {
+      "problemId": 2236,
+      "expectedContentDigest": "f97aeb66e3afe8b81d5248aed72b5127",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 8933,
+          "order": 1,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 8934,
+          "order": 2,
+          "value": "-1.9"
+        },
+        {
+          "correct": false,
+          "id": 8935,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 8936,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "مجموعة الحل على خط الأعداد تبدأ عند −2 بدائرة غير مملوءة وتمتد يميناً. أي عدد لا ينتمي إليها؟",
+        "QuestionTextEn": "A solution set starts at −2 with an open circle on the number line and extends right. Which number is not in the set?",
+        "DetailedSolutionAr": "الدائرة غير المملوءة تستبعد الطرف، والامتداد يميناً يعني أكبر منه.\n\n$x>-2$\n\n1. −2 غير مشمول بسبب الدائرة المفتوحة.\n\n2. باقي الخيارات جميعها أكبر من −2.\n\n$x>-2$\n\n$-2$\n\n$-1.9>-2$\n\n−1.9 أكبر من −2.",
+        "DetailedSolutionEn": "An open circle excludes the endpoint, and rightward shading means greater than it.\n\n$x>-2$\n\n1. −2 is excluded by the open circle.\n\n2. All other options are greater than −2.\n\n$x>-2$\n\n$-2$\n\n$-1.9>-2$\n\n−1.9 is greater than −2.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "−1.9 أكبر من −2.",
+                "En": "−1.9 is greater than −2."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "0 أكبر من −2.",
+                "En": "0 is greater than −2."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "3 أكبر من −2.",
+                "En": "3 is greater than −2."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل الطرف نفسه مشمول؟",
+              "En": "Is the endpoint included?"
+            },
+            {
+              "Ar": "قارن كل عدد مع −2.",
+              "En": "Compare each value with −2."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "−1.9 أكبر من −2.",
+              "En": "−1.9 is greater than −2."
+            },
+            "FormulaLatex": "x>-2",
+            "Idea": {
+              "Ar": "الدائرة غير المملوءة تستبعد الطرف، والامتداد يميناً يعني أكبر منه.",
+              "En": "An open circle excludes the endpoint, and rightward shading means greater than it."
+            },
+            "Result": {
+              "Ar": "$-2$",
+              "En": "$-2$"
+            },
+            "Steps": [
+              {
+                "Ar": "−2 غير مشمول بسبب الدائرة المفتوحة.",
+                "En": "−2 is excluded by the open circle."
+              },
+              {
+                "Ar": "باقي الخيارات جميعها أكبر من −2.",
+                "En": "All other options are greater than −2."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x>-2$",
+              "En": "$x>-2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-1.9>-2$",
+              "En": "$-1.9>-2$"
+            }
+          }
+        }
+      },
+      "after": {
+        "QuestionTextAr": "مجموعة الحل على خط الأعداد تبدأ عند $-2$ بدائرة غير مملوءة وتمتد يميناً. أي عدد لا ينتمي إليها؟",
+        "QuestionTextEn": "A solution set starts at $-2$ with an open circle on the number line and extends right. Which number is not in the set?",
+        "DetailedSolutionAr": "الدائرة غير المملوءة تستبعد الطرف، والامتداد يميناً يعني أكبر منه.\n\n$x>-2$\n\n1. $-2$ غير مشمول بسبب الدائرة المفتوحة.\n\n2. باقي الخيارات جميعها أكبر من $-2$.\n\n$x>-2$\n\n$-2$\n\n$-1.9>-2$\n\nخطأ شائع: اعتبار الحد $-2$ مشمولاً رغم أن الدائرة مفتوحة.",
+        "DetailedSolutionEn": "An open circle excludes the endpoint, and rightward shading means greater than it.\n\n$x>-2$\n\n1. $-2$ is excluded by the open circle.\n\n2. All other options are greater than $-2$.\n\n$x>-2$\n\n$-2$\n\n$-1.9>-2$\n\nCommon mistake: including the endpoint $-2$ despite the open circle.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "−1.9 أكبر من −2.",
+                "En": "−1.9 is greater than −2."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "0 أكبر من −2.",
+                "En": "0 is greater than −2."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "3 أكبر من −2.",
+                "En": "3 is greater than −2."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل الطرف نفسه مشمول؟",
+              "En": "Is the endpoint included?"
+            },
+            {
+              "Ar": "قارن كل عدد مع $-2$.",
+              "En": "Compare each value with $-2$."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "خطأ شائع: اعتبار الحد $-2$ مشمولاً رغم أن الدائرة مفتوحة.",
+              "En": "Common mistake: including the endpoint $-2$ despite the open circle."
+            },
+            "FormulaLatex": "x>-2",
+            "Idea": {
+              "Ar": "الدائرة غير المملوءة تستبعد الطرف، والامتداد يميناً يعني أكبر منه.",
+              "En": "An open circle excludes the endpoint, and rightward shading means greater than it."
+            },
+            "Result": {
+              "Ar": "$-2$",
+              "En": "$-2$"
+            },
+            "Steps": [
+              {
+                "Ar": "$-2$ غير مشمول بسبب الدائرة المفتوحة.",
+                "En": "$-2$ is excluded by the open circle."
+              },
+              {
+                "Ar": "باقي الخيارات جميعها أكبر من $-2$.",
+                "En": "All other options are greater than $-2$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x>-2$",
+              "En": "$x>-2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-1.9>-2$",
+              "En": "$-1.9>-2$"
+            }
+          }
+        }
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+          "blob": "49c16d8e88a4d790d604253a30e2b3402405e0ee"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_EXPANDED_BATCH02_20261130.json",
+          "blob": "46b2047e1c3da81d12c9b9423e312b0371026ac9"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Preserve fuller legacy repair and one canonical bilingual stem; overlap source original stems and options match.",
+        "Number line scene dependency: open endpoint, ray right; no renderer validation."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    },
+    {
+      "problemId": 1603,
+      "expectedContentDigest": "27ff45a15568cac742c9c5558ea2801e",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 6401,
+          "order": 1,
+          "value": "x>-3"
+        },
+        {
+          "correct": false,
+          "id": 6402,
+          "order": 2,
+          "value": "x\\ge-3"
+        },
+        {
+          "correct": false,
+          "id": 6403,
+          "order": 3,
+          "value": "x<-3"
+        },
+        {
+          "correct": false,
+          "id": 6404,
+          "order": 4,
+          "value": "x\\le-3"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "خط أعداد عليه دائرة مفتوحة عند -3 وتظليل إلى اليمين. ما المتباينة الممثلة؟",
+        "QuestionTextEn": "A number line has an open circle at -3 and is shaded to the right. Which inequality is represented?",
+        "DetailedSolutionAr": "الدائرة المفتوحة تستبعد الحد والتظليل إلى اليمين يمثل القيم الأكبر.\n\n$(-3,\\infty)$\n\n1. التظليل إلى اليمين يمثل جميع الأعداد الأكبر من −3.\n\n2. $-2>-3,\\quad0>-3$\n\n3. الدائرة المفتوحة تعني أن −3 نفسه غير مشمول.\n\n$x>-3$\n\n$x>-3$ بلا وحدة قياس\n\n$-3\\notin(-3,\\infty)$\n\nانتبه لاتجاه التظليل ونوع الدائرة معاً.",
+        "DetailedSolutionEn": "An open circle excludes the boundary; right shading represents larger values.\n\n$(-3,\\infty)$\n\n1. Rightward shading represents all numbers greater than −3.\n\n2. $-2>-3,\\quad0>-3$\n\n3. The open circle excludes −3 itself.\n\n$x>-3$\n\n$x>-3$ Dimensionless\n\n$-3\\notin(-3,\\infty)$\n\nCheck both shading direction and circle type.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": null
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 2,
+              "Reason": {
+                "Ar": "x≥−3 يشمل الحد المستبعد.",
+                "En": "x≥−3 includes the excluded boundary."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 3,
+              "Reason": {
+                "Ar": "x<−3 يمثل التظليل إلى اليسار.",
+                "En": "x<−3 represents shading to the left."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 4,
+              "Reason": {
+                "Ar": "x≤−3 يمثل اليسار مع حد مغلق.",
+                "En": "x≤−3 represents left shading with a closed boundary."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدد ما إذا كانت الدائرة مفتوحة أو مغلقة.",
+              "En": "Check whether the circle is open or closed."
+            },
+            {
+              "Ar": "اربط اتجاه التظليل بجهة المقارنة واستبعد نقطة الحد.",
+              "En": "Match shading direction to the comparison and exclude the boundary."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "انتبه لاتجاه التظليل ونوع الدائرة معاً.",
+              "En": "Check both shading direction and circle type."
+            },
+            "FormulaLatex": "(-3,\\infty)",
+            "Idea": {
+              "Ar": "الدائرة المفتوحة تستبعد الحد والتظليل إلى اليمين يمثل القيم الأكبر.",
+              "En": "An open circle excludes the boundary; right shading represents larger values."
+            },
+            "Result": {
+              "Ar": "$x>-3$",
+              "En": "$x>-3$"
+            },
+            "Steps": [
+              {
+                "Ar": "التظليل إلى اليمين يمثل جميع الأعداد الأكبر من −3.",
+                "En": "Rightward shading represents all numbers greater than −3."
+              },
+              {
+                "Ar": "$-2>-3,\\quad0>-3$",
+                "En": "$-2>-3,\\quad0>-3$"
+              },
+              {
+                "Ar": "الدائرة المفتوحة تعني أن −3 نفسه غير مشمول.",
+                "En": "The open circle excludes −3 itself."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x>-3$",
+              "En": "$x>-3$"
+            },
+            "Unit": {
+              "Ar": "بلا وحدة قياس",
+              "En": "Dimensionless"
+            },
+            "Verification": {
+              "Ar": "$-3\\notin(-3,\\infty)$",
+              "En": "$-3\\notin(-3,\\infty)$"
+            }
+          }
+        }
+      },
+      "after": {
+        "QuestionTextAr": "خط أعداد عليه دائرة مفتوحة عند $-3$ وتظليل إلى اليمين. ما المتباينة الممثلة؟",
+        "QuestionTextEn": "A number line has an open circle at $-3$ and is shaded to the right. Which inequality is represented?",
+        "DetailedSolutionAr": "الدائرة المفتوحة تستبعد الحد والتظليل إلى اليمين يمثل القيم الأكبر.\n\n$(-3,\\infty)$\n\n1. التظليل إلى اليمين يمثل جميع الأعداد الأكبر من $-3$.\n\n2. $-2>-3,\\quad0>-3$\n\n3. الدائرة المفتوحة تعني أن $-3$ نفسه غير مشمول.\n\n$x>-3$\n\n$x>-3$ بلا وحدة قياس\n\n$-3\\notin(-3,\\infty)$\n\nانتبه لاتجاه التظليل ونوع الدائرة معاً.",
+        "DetailedSolutionEn": "An open circle excludes the boundary; right shading represents larger values.\n\n$(-3,\\infty)$\n\n1. Rightward shading represents all numbers greater than $-3$.\n\n2. $-2>-3,\\quad0>-3$\n\n3. The open circle excludes $-3$ itself.\n\n$x>-3$\n\n$x>-3$ Dimensionless\n\n$-3\\notin(-3,\\infty)$\n\nCheck both shading direction and circle type.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Distractors": [
+            {
+              "ErrorType": "",
+              "Order": 1,
+              "Reason": null
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 2,
+              "Reason": {
+                "Ar": "$x\\ge-3$ يشمل الحد المستبعد.",
+                "En": "$x\\ge-3$ includes the excluded boundary."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 3,
+              "Reason": {
+                "Ar": "$x<-3$ يمثل التظليل إلى اليسار.",
+                "En": "$x<-3$ represents shading to the left."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 4,
+              "Reason": {
+                "Ar": "$x\\le-3$ يمثل اليسار مع حد مغلق.",
+                "En": "$x\\le-3$ represents left shading with a closed boundary."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدد ما إذا كانت الدائرة مفتوحة أو مغلقة.",
+              "En": "Check whether the circle is open or closed."
+            },
+            {
+              "Ar": "اربط اتجاه التظليل بجهة المقارنة واستبعد نقطة الحد.",
+              "En": "Match shading direction to the comparison and exclude the boundary."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "انتبه لاتجاه التظليل ونوع الدائرة معاً.",
+              "En": "Check both shading direction and circle type."
+            },
+            "FormulaLatex": "(-3,\\infty)",
+            "Idea": {
+              "Ar": "الدائرة المفتوحة تستبعد الحد والتظليل إلى اليمين يمثل القيم الأكبر.",
+              "En": "An open circle excludes the boundary; right shading represents larger values."
+            },
+            "Result": {
+              "Ar": "$x>-3$",
+              "En": "$x>-3$"
+            },
+            "Steps": [
+              {
+                "Ar": "التظليل إلى اليمين يمثل جميع الأعداد الأكبر من $-3$.",
+                "En": "Rightward shading represents all numbers greater than $-3$."
+              },
+              {
+                "Ar": "$-2>-3,\\quad0>-3$",
+                "En": "$-2>-3,\\quad0>-3$"
+              },
+              {
+                "Ar": "الدائرة المفتوحة تعني أن $-3$ نفسه غير مشمول.",
+                "En": "The open circle excludes $-3$ itself."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x>-3$",
+              "En": "$x>-3$"
+            },
+            "Unit": {
+              "Ar": "بلا وحدة قياس",
+              "En": "Dimensionless"
+            },
+            "Verification": {
+              "Ar": "$-3\\notin(-3,\\infty)$",
+              "En": "$-3\\notin(-3,\\infty)$"
+            }
+          }
+        }
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+          "blob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Number line scene dependency: open endpoint, ray right; no renderer validation."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    },
+    {
+      "problemId": 2301,
+      "expectedContentDigest": "ca9732d07e9de5ce848a38b932b6e374",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9193,
+          "order": 1,
+          "value": "0.1"
+        },
+        {
+          "correct": false,
+          "id": 9194,
+          "order": 2,
+          "value": "0.2"
+        },
+        {
+          "correct": true,
+          "id": 9195,
+          "order": 3,
+          "value": "0.3"
+        },
+        {
+          "correct": false,
+          "id": 9196,
+          "order": 4,
+          "value": "0.5"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "إذا كان P(A)=0.6 وP(B)=0.5 وP(A∪B)=0.8، فما P(A∩B)؟",
+        "QuestionTextEn": "If P(A)=0.6, P(B)=0.5 and P(A∪B)=0.8, what is P(A∩B)?"
+      },
+      "after": {
+        "QuestionTextAr": "إذا كان $P(A)=0.6$ و$P(B)=0.5$ و$P(A\\cup B)=0.8$، فما قيمة $P(A\\cap B)$؟",
+        "QuestionTextEn": "If $P(A)=0.6$, $P(B)=0.5$ and $P(A\\cup B)=0.8$, what is $P(A\\cap B)$?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+          "blob": "2d1782774a812335d5e1295286121f985d24f0e2"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+          "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Preserve fuller legacy repair and one canonical bilingual stem; overlap source original stems and options match."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    },
+    {
+      "problemId": 1764,
+      "expectedContentDigest": "d213dcca798e140b3234f6fe6d51da6d",
+      "expectedOptions": [
+        {
+          "correct": true,
+          "id": 7045,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7046,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7047,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 7048,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "كم عدداً صحيحاً x يحقق الشرطين معاً: 3x − 2 > 7 و2x + 1 ≤ 13؟",
+        "QuestionTextEn": "How many integers x satisfy both 3x − 2 > 7 and 2x + 1 ≤ 13?"
+      },
+      "after": {
+        "QuestionTextAr": "كم عدداً صحيحاً $x$ يحقق المتراجحتين $3x-2>7$ و$2x+1\\le13$ معاً؟",
+        "QuestionTextEn": "How many integers $x$ satisfy both $3x-2>7$ and $2x+1\\le13$?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+          "blob": "c1d07b93937d66267826bda14bb8f4dace271264"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+          "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Preserve fuller legacy repair and one canonical bilingual stem; overlap source original stems and options match.",
+        "Explicit two inequalities, integers 4,5,6."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    },
+    {
+      "problemId": 2299,
+      "expectedContentDigest": "2417657a490d66c0bc7e59dc6b9be254",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9185,
+          "order": 1,
+          "value": "-1<x<4"
+        },
+        {
+          "correct": true,
+          "id": 9186,
+          "order": 2,
+          "value": "-1\\le x<4"
+        },
+        {
+          "correct": false,
+          "id": 9187,
+          "order": 3,
+          "value": "-1\\le x\\le4"
+        },
+        {
+          "correct": false,
+          "id": 9188,
+          "order": 4,
+          "value": "x\\ge4"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "أي متراجحة واحدة تصف الأعداد الحقيقية التي تحقق معاً x≥−1 وx<4؟",
+        "QuestionTextEn": "Which single inequality describes all real numbers satisfying both x≥−1 and x<4?"
+      },
+      "after": {
+        "QuestionTextAr": "أي متباينة مركّبة تصف جميع الأعداد الحقيقية التي تحقق الشرطين $x\\ge-1$ و$x<4$ معاً؟",
+        "QuestionTextEn": "Which compound inequality describes all real numbers satisfying both $x\\ge-1$ and $x<4$?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+          "blob": "c1d07b93937d66267826bda14bb8f4dace271264"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH04_20261130.json",
+          "blob": "5bda08cb5662e1cc73945e903943ea4599c788f3"
+        }
+      ],
+      "officialSourceFingerprint": null,
+      "notes": [
+        "Preserve fuller legacy repair and one canonical bilingual stem; overlap source original stems and options match."
+      ],
+      "verification": "OFFLINE_SAVED_SOURCE_ONLY"
+    }
+  ],
+  "holds": [
+    "All originals from saved snapshots, not fresh comparisons. Future authorized preflight must check content digest, exact fields, options and official fingerprint.",
+    "Number-line visuals remain renderer hold. No writes or production tests."
+  ]
+}

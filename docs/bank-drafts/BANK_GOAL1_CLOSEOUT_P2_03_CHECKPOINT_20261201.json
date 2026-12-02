@@ -1,0 +1,2172 @@
+{
+  "status": "P2_03_STATIC_SCENE_SEMANTICS_CLOSED_OFFLINE_NOT_APPROVED",
+  "baselineHead": "a6ca30daa3c2c3591e8d7bc959566f510ede2ef9",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P2_02_CHECKPOINT_20261201.json",
+    "blob": "6360189d9fe610002f86800e7845ed682ee4525a"
+  },
+  "batch": "P2-03",
+  "nextBatch": "P3-01",
+  "summary": {
+    "textSufficiencyGatesClosed": 0,
+    "cumulativeTextSufficiencyGatesClosed": 55,
+    "staticQuestionDiagramGatesClosed": 4,
+    "cumulativeStaticQuestionDiagramGatesClosed": 24,
+    "fullyOfflineClosed": 0,
+    "strictCandidatePayloadItems": 4,
+    "cumulativeStrictCandidatePayloadItems": 79,
+    "changedBatchItems": 0,
+    "changedSceneItems": 2,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v122-university-level-1-area-between",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "4/3",
+            "independentValue": 1.3333333333333333,
+            "distinctOptionValues": [
+              -1.3333333333333333,
+              1.3333333333333333,
+              2.6666666666666665,
+              4
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Intersection equation x(2-x)=0; on [0,2], line >= parabola; antiderivative x²-x³/3 gives 4/3. Graph uses 110px/x unit, 40px/y unit and depicts both equations exactly at sample points.",
+          "parabolaSampleCount": 56,
+          "maximumSampleEquationError": 1.7763568394002505e-15,
+          "sceneCorrection": true,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or screen-reader tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v122-university-level-1-piecewise-rate",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "16",
+            "independentValue": 16,
+            "distinctOptionValues": [
+              16,
+              12,
+              20,
+              25
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "For first two hours integrate 2t: 4; plateau 4 for three hours: 12; total 16. Graph has 50px/h, 40px/(request/h), with corner (2,4) and end (5,4).",
+          "corner": [
+            2,
+            4
+          ],
+          "endpoint": [
+            5,
+            4
+          ],
+          "sceneCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or screen-reader tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-two-deposits",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "20",
+            "independentValue": 20,
+            "distinctOptionValues": [
+              15,
+              30,
+              50,
+              20
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "First deposit survives three half-lives (80/8=10); second survives two (40/4=10); sum 20. Timeline distances 90px for 3h and 180px for 6h; arrows mark events, not surviving amounts.",
+          "pixelsPerHour": 30,
+          "sceneCorrection": true,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or screen-reader tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-solution-count",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "strictContract": {
+          "status": "OFFLINE_CLOSED",
+          "priorRun": 46658534705,
+          "scope": "unchanged V5 content"
+        },
+        "answerNumericConsistency": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "correctLatex": "2",
+            "independentValue": 2,
+            "distinctOptionValues": [
+              1,
+              3,
+              4,
+              2
+            ]
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "u=sin t gives u²+u-1=0. Only (sqrt(5)-1)/2 lies in [-1,1], strictly between 0 and 1; exactly two angles in [0,2pi). Unit circle shows no solution points.",
+          "circleCenteredOnAxes": true,
+          "markedSolutionPoints": 0,
+          "sceneCorrection": false,
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established; source-only semantic check."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "real reviewer approval not recorded"
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual Web/Flutter/PDF/Word rendering or screen-reader tests in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [
+    {
+      "key": "growth-v122-university-level-1-area-between",
+      "sourceFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "reason": "Make unequal axis scales explicit through one unit tick on each axis; do not mark calculated intersections or area.",
+      "beforeScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 275,
+            "y2": 55,
+            "label": "y=2x"
+          },
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 62.857142857142854,
+            "y2": 214.79591836734693
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 62.857142857142854,
+            "y1": 214.79591836734693,
+            "x2": 70.71428571428571,
+            "y2": 214.18367346938774
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 70.71428571428571,
+            "y1": 214.18367346938774,
+            "x2": 78.57142857142857,
+            "y2": 213.16326530612244
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 78.57142857142857,
+            "y1": 213.16326530612244,
+            "x2": 86.42857142857143,
+            "y2": 211.73469387755102
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 86.42857142857143,
+            "y1": 211.73469387755102,
+            "x2": 94.28571428571428,
+            "y2": 209.89795918367346
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 94.28571428571428,
+            "y1": 209.89795918367346,
+            "x2": 102.14285714285714,
+            "y2": 207.6530612244898
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 102.14285714285714,
+            "y1": 207.6530612244898,
+            "x2": 110,
+            "y2": 205
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 110,
+            "y1": 205,
+            "x2": 117.85714285714286,
+            "y2": 201.9387755102041
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 117.85714285714286,
+            "y1": 201.9387755102041,
+            "x2": 125.71428571428572,
+            "y2": 198.46938775510205
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 125.71428571428572,
+            "y1": 198.46938775510205,
+            "x2": 133.57142857142856,
+            "y2": 194.59183673469389
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 133.57142857142856,
+            "y1": 194.59183673469389,
+            "x2": 141.42857142857144,
+            "y2": 190.30612244897958
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 141.42857142857144,
+            "y1": 190.30612244897958,
+            "x2": 149.28571428571428,
+            "y2": 185.6122448979592
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 149.28571428571428,
+            "y1": 185.6122448979592,
+            "x2": 157.14285714285717,
+            "y2": 180.51020408163265
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 157.14285714285717,
+            "y1": 180.51020408163265,
+            "x2": 165,
+            "y2": 175
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 165,
+            "y1": 175,
+            "x2": 172.85714285714283,
+            "y2": 169.08163265306123
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 172.85714285714283,
+            "y1": 169.08163265306123,
+            "x2": 180.71428571428572,
+            "y2": 162.75510204081633
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 180.71428571428572,
+            "y1": 162.75510204081633,
+            "x2": 188.57142857142856,
+            "y2": 156.0204081632653
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 188.57142857142856,
+            "y1": 156.0204081632653,
+            "x2": 196.42857142857144,
+            "y2": 148.87755102040816
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 196.42857142857144,
+            "y1": 148.87755102040816,
+            "x2": 204.2857142857143,
+            "y2": 141.32653061224488
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 204.2857142857143,
+            "y1": 141.32653061224488,
+            "x2": 212.14285714285714,
+            "y2": 133.36734693877548
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 212.14285714285714,
+            "y1": 133.36734693877548,
+            "x2": 220,
+            "y2": 125
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 220,
+            "y1": 125,
+            "x2": 227.85714285714286,
+            "y2": 116.22448979591837
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 227.85714285714286,
+            "y1": 116.22448979591837,
+            "x2": 235.7142857142857,
+            "y2": 107.04081632653063
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 235.7142857142857,
+            "y1": 107.04081632653063,
+            "x2": 243.57142857142856,
+            "y2": 97.44897959183675
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 243.57142857142856,
+            "y1": 97.44897959183675,
+            "x2": 251.42857142857144,
+            "y2": 87.44897959183672
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 251.42857142857144,
+            "y1": 87.44897959183672,
+            "x2": 259.28571428571433,
+            "y2": 77.0408163265306
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 259.28571428571433,
+            "y1": 77.0408163265306,
+            "x2": 267.1428571428571,
+            "y2": 66.22448979591837
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 267.1428571428571,
+            "y1": 66.22448979591837,
+            "x2": 275,
+            "y2": 55
+          },
+          {
+            "id": "origin",
+            "type": "point",
+            "x": 55,
+            "y": 215,
+            "label": "0"
+          },
+          {
+            "id": "intersection",
+            "type": "point",
+            "x": 275,
+            "y": 55
+          },
+          {
+            "id": "parabola-label",
+            "type": "point",
+            "x": 192,
+            "y": 177,
+            "label": "y=x²"
+          }
+        ],
+        "altTextAr": "منحنيان يمثلان y=2x و y=x² على المنطقة المحصورة بينهما.",
+        "altTextEn": "Curves y=2x and y=x² around the enclosed region."
+      },
+      "afterScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 275,
+            "y2": 55,
+            "label": "y=2x"
+          },
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 62.857142857142854,
+            "y2": 214.79591836734693
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 62.857142857142854,
+            "y1": 214.79591836734693,
+            "x2": 70.71428571428571,
+            "y2": 214.18367346938774
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 70.71428571428571,
+            "y1": 214.18367346938774,
+            "x2": 78.57142857142857,
+            "y2": 213.16326530612244
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 78.57142857142857,
+            "y1": 213.16326530612244,
+            "x2": 86.42857142857143,
+            "y2": 211.73469387755102
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 86.42857142857143,
+            "y1": 211.73469387755102,
+            "x2": 94.28571428571428,
+            "y2": 209.89795918367346
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 94.28571428571428,
+            "y1": 209.89795918367346,
+            "x2": 102.14285714285714,
+            "y2": 207.6530612244898
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 102.14285714285714,
+            "y1": 207.6530612244898,
+            "x2": 110,
+            "y2": 205
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 110,
+            "y1": 205,
+            "x2": 117.85714285714286,
+            "y2": 201.9387755102041
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 117.85714285714286,
+            "y1": 201.9387755102041,
+            "x2": 125.71428571428572,
+            "y2": 198.46938775510205
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 125.71428571428572,
+            "y1": 198.46938775510205,
+            "x2": 133.57142857142856,
+            "y2": 194.59183673469389
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 133.57142857142856,
+            "y1": 194.59183673469389,
+            "x2": 141.42857142857144,
+            "y2": 190.30612244897958
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 141.42857142857144,
+            "y1": 190.30612244897958,
+            "x2": 149.28571428571428,
+            "y2": 185.6122448979592
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 149.28571428571428,
+            "y1": 185.6122448979592,
+            "x2": 157.14285714285717,
+            "y2": 180.51020408163265
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 157.14285714285717,
+            "y1": 180.51020408163265,
+            "x2": 165,
+            "y2": 175
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 165,
+            "y1": 175,
+            "x2": 172.85714285714283,
+            "y2": 169.08163265306123
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 172.85714285714283,
+            "y1": 169.08163265306123,
+            "x2": 180.71428571428572,
+            "y2": 162.75510204081633
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 180.71428571428572,
+            "y1": 162.75510204081633,
+            "x2": 188.57142857142856,
+            "y2": 156.0204081632653
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 188.57142857142856,
+            "y1": 156.0204081632653,
+            "x2": 196.42857142857144,
+            "y2": 148.87755102040816
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 196.42857142857144,
+            "y1": 148.87755102040816,
+            "x2": 204.2857142857143,
+            "y2": 141.32653061224488
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 204.2857142857143,
+            "y1": 141.32653061224488,
+            "x2": 212.14285714285714,
+            "y2": 133.36734693877548
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 212.14285714285714,
+            "y1": 133.36734693877548,
+            "x2": 220,
+            "y2": 125
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 220,
+            "y1": 125,
+            "x2": 227.85714285714286,
+            "y2": 116.22448979591837
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 227.85714285714286,
+            "y1": 116.22448979591837,
+            "x2": 235.7142857142857,
+            "y2": 107.04081632653063
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 235.7142857142857,
+            "y1": 107.04081632653063,
+            "x2": 243.57142857142856,
+            "y2": 97.44897959183675
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 243.57142857142856,
+            "y1": 97.44897959183675,
+            "x2": 251.42857142857144,
+            "y2": 87.44897959183672
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 251.42857142857144,
+            "y1": 87.44897959183672,
+            "x2": 259.28571428571433,
+            "y2": 77.0408163265306
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 259.28571428571433,
+            "y1": 77.0408163265306,
+            "x2": 267.1428571428571,
+            "y2": 66.22448979591837
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 267.1428571428571,
+            "y1": 66.22448979591837,
+            "x2": 275,
+            "y2": 55
+          },
+          {
+            "id": "origin",
+            "type": "point",
+            "x": 55,
+            "y": 215,
+            "label": "0"
+          },
+          {
+            "id": "intersection",
+            "type": "point",
+            "x": 275,
+            "y": 55
+          },
+          {
+            "id": "parabola-label",
+            "type": "point",
+            "x": 192,
+            "y": 177,
+            "label": "y=x²"
+          },
+          {
+            "id": "x-unit-tick",
+            "type": "segment",
+            "x1": 165,
+            "y1": 210,
+            "x2": 165,
+            "y2": 220
+          },
+          {
+            "id": "x-unit-label",
+            "type": "point",
+            "x": 165,
+            "y": 226,
+            "label": "1"
+          },
+          {
+            "id": "y-unit-tick",
+            "type": "segment",
+            "x1": 50,
+            "y1": 175,
+            "x2": 60,
+            "y2": 175
+          },
+          {
+            "id": "y-unit-label",
+            "type": "point",
+            "x": 35,
+            "y": 175,
+            "label": "1"
+          }
+        ],
+        "altTextAr": "محورا إحداثيات مع تدريجة الوحدة على كل محور، ومنحنيان يمثلان y=2x وy=x² في الجزء الذي يحيط بالمنطقة المطلوبة، دون قيمة المساحة.",
+        "altTextEn": "Coordinate axes with a unit tick on each axis, and the curves y=2x and y=x² on the portion enclosing the requested region; no area value is given."
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-two-deposits",
+      "sourceFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "reason": "Separate terminal time marker from axis arrowhead; specify hours and clarify that deposit arrows mark events rather than mass scale.",
+      "beforeScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "timeline",
+            "type": "vector",
+            "x1": 45,
+            "y1": 140,
+            "x2": 315,
+            "y2": 140,
+            "label": "t"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 140,
+            "label": "0"
+          },
+          {
+            "id": "three",
+            "type": "point",
+            "x": 135,
+            "y": 140,
+            "label": "3"
+          },
+          {
+            "id": "nine",
+            "type": "point",
+            "x": 315,
+            "y": 140,
+            "label": "9"
+          },
+          {
+            "id": "first",
+            "type": "vector",
+            "x1": 45,
+            "y1": 60,
+            "x2": 45,
+            "y2": 135,
+            "label": "80 g"
+          },
+          {
+            "id": "second",
+            "type": "vector",
+            "x1": 135,
+            "y1": 60,
+            "x2": 135,
+            "y2": 135,
+            "label": "40 g"
+          }
+        ],
+        "altTextAr": "خط زمني يوضح إضافة 80 غراماً عند الساعة صفر وإضافة 40 غراماً عند الساعة الثالثة، ونقطة السؤال عند الساعة التاسعة.",
+        "altTextEn": "Timeline showing 80 g added at hour zero, 40 g at hour three, and the query at hour nine."
+      },
+      "afterScene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "timeline",
+            "type": "vector",
+            "x1": 45,
+            "y1": 140,
+            "x2": 335,
+            "y2": 140,
+            "label": "t (h)"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 140,
+            "label": "0"
+          },
+          {
+            "id": "three",
+            "type": "point",
+            "x": 135,
+            "y": 140,
+            "label": "3"
+          },
+          {
+            "id": "nine",
+            "type": "point",
+            "x": 315,
+            "y": 140,
+            "label": "9"
+          },
+          {
+            "id": "first",
+            "type": "vector",
+            "x1": 45,
+            "y1": 60,
+            "x2": 45,
+            "y2": 135,
+            "label": "80 g"
+          },
+          {
+            "id": "second",
+            "type": "vector",
+            "x1": 135,
+            "y1": 60,
+            "x2": 135,
+            "y2": 135,
+            "label": "40 g"
+          }
+        ],
+        "altTextAr": "خط زمني بالساعات؛ سهمان رمزيان يشيران إلى وقت إضافة 80 غراماً عند الساعة صفر و40 غراماً عند الساعة الثالثة. ارتفاع السهم لا يمثل الكتلة. السؤال عند الساعة التاسعة.",
+        "altTextEn": "Timeline in hours; two symbolic arrows mark the addition of 80 g at hour zero and 40 g at hour three. Arrow height does not represent mass. The query is at hour nine."
+      }
+    }
+  ],
+  "candidateRequest": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v122-university-level-1-area-between",
+        "PrimarySkillKey": "u-single-calculus-integration",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 349,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "المساحة بين منحنيين",
+            "En": "Area between curves"
+          },
+          "Question": {
+            "Ar": "ما مساحة المنطقة المحصورة بين $y=2x$ و$y=x^2$؟",
+            "En": "What area is enclosed by $y=2x$ and $y=x^2$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-4/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب المنحنيين.",
+                "En": "Reverses curve order."
+              }
+            },
+            {
+              "LatexCode": "4/3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب مساحة أسفل القطع وحده.",
+                "En": "Uses just the parabola's area."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب المثلث كله.",
+                "En": "Uses the whole triangle."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابدأ بنقطتي التقاطع.",
+              "En": "Start with the intersections."
+            },
+            {
+              "Ar": "اطرح الدالة الأدنى من الأعلى ضمن الفترة.",
+              "En": "Subtract the lower curve from the upper on the interval."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابدأ بنقطتي التقاطع.",
+              "En": "Start with the intersections."
+            },
+            "FormulaLatex": "2x=x^2\\Rightarrow x=0,2",
+            "Steps": [
+              {
+                "Ar": "اطرح الدالة الأدنى من الأعلى ضمن الفترة.",
+                "En": "Subtract the lower curve from the upper on the interval."
+              },
+              {
+                "Ar": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$",
+                "En": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$",
+              "En": "$\\int_0^2(2x-x^2)\\,dx=[x^2-x^3/3]_0^2=4/3$"
+            },
+            "Result": {
+              "Ar": "$4/3$",
+              "En": "$4/3$"
+            },
+            "Unit": {
+              "Ar": "وحدات مربعة",
+              "En": "square units"
+            },
+            "Verification": {
+              "Ar": "$4-8/3=4/3$",
+              "En": "$4-8/3=4/3$"
+            },
+            "CommonError": {
+              "Ar": "يعكس ترتيب المنحنيين.",
+              "En": "Reverses curve order."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v122-university-level-1-piecewise-rate",
+        "PrimarySkillKey": "u-single-calculus-integration",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 349,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معدل على فترتين",
+            "En": "A two-stage rate"
+          },
+          "Question": {
+            "Ar": "تصل طلبات بمعدل $2t$ طلب/ساعة لأول ساعتين ثم بمعدل ثابت $4$ لثلاث ساعات. كم طلباً يعطي نموذج التراكم خلال الساعات الخمس؟",
+            "En": "Requests arrive at model rate $2t$ per hour for two hours, then at constant rate $4$ for three hours. What five-hour total does the model give?"
+          },
+          "Options": [
+            {
+              "LatexCode": "16",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل المرحلة الأولى.",
+                "En": "Omits the first stage."
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض المعدل النهائي طوال الزمن.",
+                "En": "Uses the final rate throughout."
+              }
+            },
+            {
+              "LatexCode": "25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمدد المعدل الأول طوال الزمن.",
+                "En": "Extends the first rate throughout."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "قسّم التكامل عند تغير المعدل.",
+              "En": "Split the integral at the rate change."
+            },
+            {
+              "Ar": "اجمع مساحة المثلث والمستطيل.",
+              "En": "Add the triangular and rectangular areas."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "قسّم التكامل عند تغير المعدل.",
+              "En": "Split the integral at the rate change."
+            },
+            "FormulaLatex": "N=\\int_0^2 2t\\,dt+\\int_2^5 4\\,dt",
+            "Steps": [
+              {
+                "Ar": "اجمع مساحة المثلث والمستطيل.",
+                "En": "Add the triangular and rectangular areas."
+              },
+              {
+                "Ar": "$N=4+12=16$",
+                "En": "$N=4+12=16$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$N=4+12=16$",
+              "En": "$N=4+12=16$"
+            },
+            "Result": {
+              "Ar": "$16$",
+              "En": "$16$"
+            },
+            "Unit": {
+              "Ar": "طلبًا",
+              "En": "requests"
+            },
+            "Verification": {
+              "Ar": "$(2)(4)/2+(3)(4)=16$",
+              "En": "$(2)(4)/2+(3)(4)=16$"
+            },
+            "CommonError": {
+              "Ar": "يهمل المرحلة الأولى.",
+              "En": "Omits the first stage."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v124-grade-12-two-deposits",
+        "PrimarySkillKey": "decay-half-life",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 86,
+          "PrimarySkillId": 310,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "دفعتان بزمنين مختلفين",
+            "En": "Two deposits at different times"
+          },
+          "Question": {
+            "Ar": "تنخفض كتلة مادة إلى نصف قيمتها كل ثلاث ساعات. وُضع $80$ غراماً عند الزمن صفر، ثم أضيف $40$ غراماً بعد ثلاث ساعات. كم غراماً يبقى بعد تسع ساعات؟",
+            "En": "An amount halves every three hours. Add $80$ g at hour zero and another $40$ g at hour three. How many grams remain at hour nine?"
+          },
+          "Options": [
+            {
+              "LatexCode": "15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الدفعتين العمر الأطول.",
+                "En": "Applies the longer age to both."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الدفعتين العمر الأقصر.",
+                "En": "Applies the shorter age to both."
+              }
+            },
+            {
+              "LatexCode": "50",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل تناقص الدفعة الثانية.",
+                "En": "Leaves the second deposit undecayed."
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب عمر كل دفعة عند القياس.",
+              "En": "Find each deposit's age when measured."
+            },
+            {
+              "Ar": "اجمع ما تبقى من الدفعتين.",
+              "En": "Add the two surviving amounts."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب عمر كل دفعة عند القياس.",
+              "En": "Find each deposit's age when measured."
+            },
+            "FormulaLatex": "M=80(1/2)^{9/3}+40(1/2)^{6/3}",
+            "Steps": [
+              {
+                "Ar": "اجمع ما تبقى من الدفعتين.",
+                "En": "Add the two surviving amounts."
+              },
+              {
+                "Ar": "$80/8+40/4=20$",
+                "En": "$80/8+40/4=20$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$80/8+40/4=20$",
+              "En": "$80/8+40/4=20$"
+            },
+            "Result": {
+              "Ar": "$20$",
+              "En": "$20$"
+            },
+            "Unit": {
+              "Ar": "غرام",
+              "En": "g"
+            },
+            "Verification": {
+              "Ar": "$M(3)=80,\\quad M(9)=80/4$",
+              "En": "$M(3)=80,\\quad M(9)=80/4$"
+            },
+            "CommonError": {
+              "Ar": "يعطي الدفعتين العمر الأطول.",
+              "En": "Applies the longer age to both."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-solution-count",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "عدد حلول متطابقة محوّلة",
+            "En": "Counting solutions after an identity"
+          },
+          "Question": {
+            "Ar": "كم حلاً للمعادلة $\\sin^2t=1-\\sin t$ في الفترة $0\\le t<2\\pi$؟",
+            "En": "How many solutions does $\\sin^2t=1-\\sin t$ have on $0\\le t<2\\pi$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد قيمة الجيب ولا يعد الزوايا.",
+                "En": "Counts the sine value instead of angles."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف زاوية لجذر غير مقبول.",
+                "En": "Adds an angle for an invalid root."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقبل الجذرين.",
+                "En": "Accepts both roots."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ضع $u=\\sin t$ وراعِ مجال الجيب.",
+              "En": "Set $u=\\sin t$ and keep the sine range."
+            },
+            {
+              "Ar": "الجذر الموجب بين صفر وواحد، والسالب أصغر من سالب واحد.",
+              "En": "The positive root lies between zero and one; the negative root lies below minus one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ضع $u=\\sin t$ وراعِ مجال الجيب.",
+              "En": "Set $u=\\sin t$ and keep the sine range."
+            },
+            "FormulaLatex": "u^2+u-1=0",
+            "Steps": [
+              {
+                "Ar": "الجذر الموجب بين صفر وواحد، والسالب أصغر من سالب واحد.",
+                "En": "The positive root lies between zero and one; the negative root lies below minus one."
+              },
+              {
+                "Ar": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$",
+                "En": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$",
+              "En": "$u=(-1+\\sqrt5)/2\\Rightarrow N=2$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "حلول",
+              "En": "solutions"
+            },
+            "Verification": {
+              "Ar": "$0<(\\sqrt5-1)/2<1$",
+              "En": "$0<(\\sqrt5-1)/2<1$"
+            },
+            "CommonError": {
+              "Ar": "يعد قيمة الجيب ولا يعد الزوايا.",
+              "En": "Counts the sine value instead of angles."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "questionFixtures": [
+    {
+      "draftKey": "growth-v122-university-level-1-area-between",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 55,
+            "y1": 215,
+            "x2": 55,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "line",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 275,
+            "y2": 55,
+            "label": "y=2x"
+          },
+          {
+            "id": "parabola0",
+            "type": "segment",
+            "x1": 55,
+            "y1": 215,
+            "x2": 62.857142857142854,
+            "y2": 214.79591836734693
+          },
+          {
+            "id": "parabola1",
+            "type": "segment",
+            "x1": 62.857142857142854,
+            "y1": 214.79591836734693,
+            "x2": 70.71428571428571,
+            "y2": 214.18367346938774
+          },
+          {
+            "id": "parabola2",
+            "type": "segment",
+            "x1": 70.71428571428571,
+            "y1": 214.18367346938774,
+            "x2": 78.57142857142857,
+            "y2": 213.16326530612244
+          },
+          {
+            "id": "parabola3",
+            "type": "segment",
+            "x1": 78.57142857142857,
+            "y1": 213.16326530612244,
+            "x2": 86.42857142857143,
+            "y2": 211.73469387755102
+          },
+          {
+            "id": "parabola4",
+            "type": "segment",
+            "x1": 86.42857142857143,
+            "y1": 211.73469387755102,
+            "x2": 94.28571428571428,
+            "y2": 209.89795918367346
+          },
+          {
+            "id": "parabola5",
+            "type": "segment",
+            "x1": 94.28571428571428,
+            "y1": 209.89795918367346,
+            "x2": 102.14285714285714,
+            "y2": 207.6530612244898
+          },
+          {
+            "id": "parabola6",
+            "type": "segment",
+            "x1": 102.14285714285714,
+            "y1": 207.6530612244898,
+            "x2": 110,
+            "y2": 205
+          },
+          {
+            "id": "parabola7",
+            "type": "segment",
+            "x1": 110,
+            "y1": 205,
+            "x2": 117.85714285714286,
+            "y2": 201.9387755102041
+          },
+          {
+            "id": "parabola8",
+            "type": "segment",
+            "x1": 117.85714285714286,
+            "y1": 201.9387755102041,
+            "x2": 125.71428571428572,
+            "y2": 198.46938775510205
+          },
+          {
+            "id": "parabola9",
+            "type": "segment",
+            "x1": 125.71428571428572,
+            "y1": 198.46938775510205,
+            "x2": 133.57142857142856,
+            "y2": 194.59183673469389
+          },
+          {
+            "id": "parabola10",
+            "type": "segment",
+            "x1": 133.57142857142856,
+            "y1": 194.59183673469389,
+            "x2": 141.42857142857144,
+            "y2": 190.30612244897958
+          },
+          {
+            "id": "parabola11",
+            "type": "segment",
+            "x1": 141.42857142857144,
+            "y1": 190.30612244897958,
+            "x2": 149.28571428571428,
+            "y2": 185.6122448979592
+          },
+          {
+            "id": "parabola12",
+            "type": "segment",
+            "x1": 149.28571428571428,
+            "y1": 185.6122448979592,
+            "x2": 157.14285714285717,
+            "y2": 180.51020408163265
+          },
+          {
+            "id": "parabola13",
+            "type": "segment",
+            "x1": 157.14285714285717,
+            "y1": 180.51020408163265,
+            "x2": 165,
+            "y2": 175
+          },
+          {
+            "id": "parabola14",
+            "type": "segment",
+            "x1": 165,
+            "y1": 175,
+            "x2": 172.85714285714283,
+            "y2": 169.08163265306123
+          },
+          {
+            "id": "parabola15",
+            "type": "segment",
+            "x1": 172.85714285714283,
+            "y1": 169.08163265306123,
+            "x2": 180.71428571428572,
+            "y2": 162.75510204081633
+          },
+          {
+            "id": "parabola16",
+            "type": "segment",
+            "x1": 180.71428571428572,
+            "y1": 162.75510204081633,
+            "x2": 188.57142857142856,
+            "y2": 156.0204081632653
+          },
+          {
+            "id": "parabola17",
+            "type": "segment",
+            "x1": 188.57142857142856,
+            "y1": 156.0204081632653,
+            "x2": 196.42857142857144,
+            "y2": 148.87755102040816
+          },
+          {
+            "id": "parabola18",
+            "type": "segment",
+            "x1": 196.42857142857144,
+            "y1": 148.87755102040816,
+            "x2": 204.2857142857143,
+            "y2": 141.32653061224488
+          },
+          {
+            "id": "parabola19",
+            "type": "segment",
+            "x1": 204.2857142857143,
+            "y1": 141.32653061224488,
+            "x2": 212.14285714285714,
+            "y2": 133.36734693877548
+          },
+          {
+            "id": "parabola20",
+            "type": "segment",
+            "x1": 212.14285714285714,
+            "y1": 133.36734693877548,
+            "x2": 220,
+            "y2": 125
+          },
+          {
+            "id": "parabola21",
+            "type": "segment",
+            "x1": 220,
+            "y1": 125,
+            "x2": 227.85714285714286,
+            "y2": 116.22448979591837
+          },
+          {
+            "id": "parabola22",
+            "type": "segment",
+            "x1": 227.85714285714286,
+            "y1": 116.22448979591837,
+            "x2": 235.7142857142857,
+            "y2": 107.04081632653063
+          },
+          {
+            "id": "parabola23",
+            "type": "segment",
+            "x1": 235.7142857142857,
+            "y1": 107.04081632653063,
+            "x2": 243.57142857142856,
+            "y2": 97.44897959183675
+          },
+          {
+            "id": "parabola24",
+            "type": "segment",
+            "x1": 243.57142857142856,
+            "y1": 97.44897959183675,
+            "x2": 251.42857142857144,
+            "y2": 87.44897959183672
+          },
+          {
+            "id": "parabola25",
+            "type": "segment",
+            "x1": 251.42857142857144,
+            "y1": 87.44897959183672,
+            "x2": 259.28571428571433,
+            "y2": 77.0408163265306
+          },
+          {
+            "id": "parabola26",
+            "type": "segment",
+            "x1": 259.28571428571433,
+            "y1": 77.0408163265306,
+            "x2": 267.1428571428571,
+            "y2": 66.22448979591837
+          },
+          {
+            "id": "parabola27",
+            "type": "segment",
+            "x1": 267.1428571428571,
+            "y1": 66.22448979591837,
+            "x2": 275,
+            "y2": 55
+          },
+          {
+            "id": "origin",
+            "type": "point",
+            "x": 55,
+            "y": 215,
+            "label": "0"
+          },
+          {
+            "id": "intersection",
+            "type": "point",
+            "x": 275,
+            "y": 55
+          },
+          {
+            "id": "parabola-label",
+            "type": "point",
+            "x": 192,
+            "y": 177,
+            "label": "y=x²"
+          },
+          {
+            "id": "x-unit-tick",
+            "type": "segment",
+            "x1": 165,
+            "y1": 210,
+            "x2": 165,
+            "y2": 220
+          },
+          {
+            "id": "x-unit-label",
+            "type": "point",
+            "x": 165,
+            "y": 226,
+            "label": "1"
+          },
+          {
+            "id": "y-unit-tick",
+            "type": "segment",
+            "x1": 50,
+            "y1": 175,
+            "x2": 60,
+            "y2": 175
+          },
+          {
+            "id": "y-unit-label",
+            "type": "point",
+            "x": 35,
+            "y": 175,
+            "label": "1"
+          }
+        ],
+        "altTextAr": "محورا إحداثيات مع تدريجة الوحدة على كل محور، ومنحنيان يمثلان y=2x وy=x² في الجزء الذي يحيط بالمنطقة المطلوبة، دون قيمة المساحة.",
+        "altTextEn": "Coordinate axes with a unit tick on each axis, and the curves y=2x and y=x² on the portion enclosing the requested region; no area value is given."
+      }
+    },
+    {
+      "draftKey": "growth-v122-university-level-1-piecewise-rate",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 45,
+            "y1": 215,
+            "x2": 330,
+            "y2": 215,
+            "label": "t"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 45,
+            "y1": 215,
+            "x2": 45,
+            "y2": 20,
+            "label": "r"
+          },
+          {
+            "id": "rise",
+            "type": "segment",
+            "x1": 45,
+            "y1": 215,
+            "x2": 145,
+            "y2": 55
+          },
+          {
+            "id": "plateau",
+            "type": "segment",
+            "x1": 145,
+            "y1": 55,
+            "x2": 295,
+            "y2": 55
+          },
+          {
+            "id": "two",
+            "type": "point",
+            "x": 145,
+            "y": 215,
+            "label": "2"
+          },
+          {
+            "id": "five",
+            "type": "point",
+            "x": 295,
+            "y": 215,
+            "label": "5"
+          },
+          {
+            "id": "four",
+            "type": "point",
+            "x": 45,
+            "y": 55,
+            "label": "4"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 215,
+            "label": "0"
+          }
+        ],
+        "altTextAr": "معدل الطلبات r بالطلبات لكل ساعة مقابل الزمن t بالساعات، يرتفع من صفر إلى 4 في أول ساعتين ثم يبقى 4 حتى الساعة الخامسة.",
+        "altTextEn": "Request rate r in requests per hour versus time t in hours; rises from zero to 4 in two hours and remains at 4 through hour five."
+      }
+    },
+    {
+      "draftKey": "growth-v124-grade-12-two-deposits",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "timeline",
+            "type": "vector",
+            "x1": 45,
+            "y1": 140,
+            "x2": 335,
+            "y2": 140,
+            "label": "t (h)"
+          },
+          {
+            "id": "zero",
+            "type": "point",
+            "x": 45,
+            "y": 140,
+            "label": "0"
+          },
+          {
+            "id": "three",
+            "type": "point",
+            "x": 135,
+            "y": 140,
+            "label": "3"
+          },
+          {
+            "id": "nine",
+            "type": "point",
+            "x": 315,
+            "y": 140,
+            "label": "9"
+          },
+          {
+            "id": "first",
+            "type": "vector",
+            "x1": 45,
+            "y1": 60,
+            "x2": 45,
+            "y2": 135,
+            "label": "80 g"
+          },
+          {
+            "id": "second",
+            "type": "vector",
+            "x1": 135,
+            "y1": 60,
+            "x2": 135,
+            "y2": 135,
+            "label": "40 g"
+          }
+        ],
+        "altTextAr": "خط زمني بالساعات؛ سهمان رمزيان يشيران إلى وقت إضافة 80 غراماً عند الساعة صفر و40 غراماً عند الساعة الثالثة. ارتفاع السهم لا يمثل الكتلة. السؤال عند الساعة التاسعة.",
+        "altTextEn": "Timeline in hours; two symbolic arrows mark the addition of 80 g at hour zero and 40 g at hour three. Arrow height does not represent mass. The query is at hour nine."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-solution-count",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ],
+        "altTextAr": "دائرة وحدة مع محورين، دون تحديد نقاط الحل.",
+        "altTextEn": "Unit circle with coordinate axes and no marked solutions."
+      }
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P2-03",
+    "nextBatch": "P3-01",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "remainingUnvisitedBatches": 19,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "numericAnswerConsistency": 4,
+    "distinctOptionValues": 16,
+    "sceneCoordinateBounds": 4,
+    "questionOnlySceneFixtures": 4,
+    "solutionScenesAttached": 0,
+    "actualNewRendererRuns": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

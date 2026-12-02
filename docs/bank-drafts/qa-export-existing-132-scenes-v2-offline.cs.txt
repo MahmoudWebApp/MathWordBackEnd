@@ -1,0 +1,79 @@
+// Real exporter, existing scene plus source-locked original stems/options only.
+// The original solution is not available in this fixture. A QA-only notice replaces it.
+// Never run the web entry point, connect to services, or publish generated files.
+using System.IO.Compression;
+using System.Text.Json;
+using System.Xml.Linq;
+using MathWorldAPI.Services;
+if(args.Length!=2 || Directory.Exists(args[1]))throw new Exception("local fixture, new output directory");
+using var json=JsonDocument.Parse(File.ReadAllText(args[0]));
+var root=json.RootElement;
+if(root.GetProperty("status").GetString()!="OFFLINE_EXISTING_132_EXPORT_FIXTURES_NOT_RELEASE_AUTHORIZED" ||
+    root.GetProperty("approved").GetArrayLength()!=0 || root.GetProperty("solutionHolds").GetArrayLength()!=1 ||
+    root.GetProperty("designHolds").GetArrayLength()!=9)throw new Exception("unsafe fixture");
+var rows=root.GetProperty("questionFixtures").EnumerateArray().ToArray();
+if(rows.Length!=132 || rows.Select(r=>r.GetProperty("draftKey").GetString()).Distinct().Count()!=132)throw new Exception("identity");
+Directory.CreateDirectory(args[1]);
+var result=new List<object>();
+int valid=0,storedValid=0,pdf=0,word=0,wordAlt=0,wordDirection=0,missing=0,failed=0;
+var expectedMissing=new HashSet<string>{"existing-2176","existing-2267","existing-3128","existing-3129","existing-477"};
+var observedMissing=new HashSet<string>();
+foreach(var row in rows)
+{
+    var key=row.GetProperty("draftKey").GetString()!;
+    if(!System.Text.RegularExpressions.Regex.IsMatch(key,@"^existing-[0-9]+$")||key=="existing-3055"||
+        !row.GetProperty("fixtureOnly").GetBoolean()||row.GetProperty("executionAllowed").GetBoolean())throw new Exception("unsafe row");
+    var scene=row.GetProperty("scene");
+    if(!GeometrySceneValidator.TryParse(scene.GetRawText(),out _))throw new Exception("invalid scene "+key);
+    valid++;
+    var arAlt=scene.GetProperty("altTextAr").GetString()!;
+    var enAlt=scene.GetProperty("altTextEn").GetString()!;
+    var projection=JsonSerializer.Serialize(new{schemaVersion=1,viewport=scene.GetProperty("viewport"),objects=scene.GetProperty("objects")});
+    if(!GeometrySceneValidator.TryParseStored(projection,arAlt,enAlt,out var stored))throw new Exception("invalid stored scene "+key);
+    storedValid++;
+    if(!row.GetProperty("contentAvailable").GetBoolean()){missing++;observedMissing.Add(key);result.Add(new{key,ok=false,reason="SOURCE_STEM_UNAVAILABLE_HOLD"});continue;}
+    var options=row.GetProperty("options").EnumerateArray().Select(o=>new ProblemDocumentOption(o.GetProperty("value").GetString()!,o.GetProperty("correct").GetBoolean())).ToArray();
+    if(options.Length!=4||options.Count(o=>o.Correct)!=1)throw new Exception("options");
+    foreach(var ar in new[]{true,false})
+    {
+        var lang=ar?"ar":"en";var alt=ar?arAlt:enAlt;
+        var stem=row.GetProperty("stems").GetProperty(ar?"Ar":"En").GetString()!;
+        var doc=new ProblemDocument("",stem,ar?"اختبار معزول: الحل الأصلي غير متاح في هذه العينة.":"Offline QA: original solution not included in this fixture.",
+            ar?"اختبار":"QA",ar?"اختبار":"QA",0,options,stored,ar,alt);
+        foreach(var format in new[]{"pdf","docx"})
+        {
+            try{
+                var bytes=ProblemDocumentExporter.Create(doc,format,CancellationToken.None);
+                if(bytes.Length<1000)throw new InvalidDataException("small output");
+                if(format=="pdf"){
+                    if(!bytes.AsSpan().StartsWith("%PDF-"u8))throw new InvalidDataException("PDF header");
+                    pdf++;
+                }else{
+                    using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
+                    using var xmlStream=(zip.GetEntry("word/document.xml")??throw new InvalidDataException("XML")).Open();
+                    var xml=XDocument.Load(xmlStream);
+                    XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main", wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
+                        a="http://schemas.openxmlformats.org/drawingml/2006/main",r="http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+                        rel="http://schemas.openxmlformats.org/package/2006/relationships";
+                    if(xml.Descendants(w+"bidi").Any()!=ar)throw new InvalidDataException("direction");
+                    var drawings=xml.Descendants(wp+"inline").Where(x=>(string?)x.Element(wp+"docPr")?.Attribute("descr")==alt).ToArray();
+                    if(drawings.Length!=1)throw new InvalidDataException("diagram alt");
+                    var id=(string?)drawings[0].Descendants(a+"blip").Single().Attribute(r+"embed");
+                    using var relStream=(zip.GetEntry("word/_rels/document.xml.rels")??throw new InvalidDataException("relationships")).Open();
+                    var relationships=XDocument.Load(relStream);
+                    var target=(string?)relationships.Descendants(rel+"Relationship").Single(x=>(string?)x.Attribute("Id")==id).Attribute("Target");
+                    if(target is null||!target.StartsWith("media/",StringComparison.Ordinal))throw new InvalidDataException("diagram link");
+                    using var png=(zip.GetEntry("word/"+target)??throw new InvalidDataException("diagram image")).Open();
+                    var header=new byte[8];png.ReadExactly(header);
+                    if(!header.SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))throw new InvalidDataException("PNG signature");
+                    word++;wordAlt++;wordDirection++;
+                }
+                File.WriteAllBytes(Path.Combine(args[1],key+"-"+lang+"."+format),bytes);
+                result.Add(new{key,lang,format,ok=true});
+            }catch(Exception ex){failed++;result.Add(new{key,lang,format,ok=false,errorType=ex.GetType().Name});}
+        }
+    }
+}
+Console.WriteLine("=== EXISTING SCENE EXPORT REPORT ===");
+Console.WriteLine(JsonSerializer.Serialize(new{scenes=132,valid,storedValid,missing,pdf,word,wordAlt,wordDirection,failed,expected=528,eligibleExpected=508,knownSourceHolds=5,originalSolutionsTested=0,visualInspectionCompleted=false,approved=0,result}));
+return valid==132&&storedValid==132&&missing==5&&observedMissing.SetEquals(expectedMissing)&&pdf==254&&word==254&&wordAlt==254&&wordDirection==254&&failed==0?0:1;

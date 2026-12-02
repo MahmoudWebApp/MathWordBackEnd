@@ -1,0 +1,214 @@
+{
+  "status": "OFFLINE_STEM_CONFLICTS_ADJUDICATED_LOCALIZATION_HOLD",
+  "sourceHead": "08069e3cb9b1646017ee0cc2a1b404259e3a0fad",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/BANK_EXISTING_CONTENT_LEDGER_STAGE2_SOURCE_CHECK_20261201.json",
+      "blob": "2ec076659b0184f61085dfdac5c102407096f0ad"
+    },
+    {
+      "path": "docs/bank-drafts/CONTENT_REPLACEMENT_LOCALIZATION_DEPENDENCY_INDEX_20261130.json",
+      "blob": "b5e7497d1ed642a5c6898591e51b9f7539265b10"
+    },
+    {
+      "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+      "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+    }
+  ],
+  "summary": {
+    "ids": 4,
+    "fields": 7,
+    "remainingStemConflictsInStage2": 0,
+    "localizationHolds": 4,
+    "productionWrites": 0,
+    "approved": 0
+  },
+  "rows": [
+    {
+      "problemId": 783,
+      "selected": [
+        {
+          "field": "QuestionTextEn",
+          "selected": {
+            "kind": "notation",
+            "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+            "value": "Classify the convergence of the series $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$."
+          },
+          "rejected": [
+            {
+              "kind": "editorial",
+              "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+              "value": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$."
+            }
+          ],
+          "reason": "Alternating harmonic series: converges by alternating-series test but absolute series diverges. English notation candidate explicitly names the series and preserves the same sum."
+        }
+      ],
+      "identicalFields": [
+        "QuestionTextAr"
+      ],
+      "preserveQA": [],
+      "correctOptionId": 3123,
+      "sourceOptionsUnchanged": true,
+      "localizationHold": "KEEP_ORIGINAL_CONTENT_LOCALIZATION_CONTRACT_HOLD",
+      "executionAllowed": false
+    },
+    {
+      "problemId": 789,
+      "selected": [
+        {
+          "field": "QuestionTextAr",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟"
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "لعدد صحيح $n$، نريد إثبات العبارة: إذا كان $n^2$ زوجياً فإن $n$ زوجي. ما العبارة التي يكفي إثباتها بعكس النقيض؟"
+            }
+          ],
+          "reason": "Contrapositive of even square implies even integer is odd integer implies odd square. Editorial bilingual pair is aligned with the verified parity proof; preserve all four QA patches in solution."
+        },
+        {
+          "field": "QuestionTextEn",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?"
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "For an integer $n$, to prove that if $n^2$ is even then $n$ is even, which contrapositive statement suffices?"
+            }
+          ],
+          "reason": "Contrapositive of even square implies even integer is odd integer implies odd square. Editorial bilingual pair is aligned with the verified parity proof; preserve all four QA patches in solution."
+        }
+      ],
+      "identicalFields": [],
+      "preserveQA": [
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.Ar",
+          "qaBlob": "47261c75ef278ec593b8f8a1db426840e30f5515",
+          "sourceBlob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+          "beforeMatches": true
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionAr",
+          "qaBlob": "47261c75ef278ec593b8f8a1db426840e30f5515",
+          "sourceBlob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+          "beforeMatches": true
+        },
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.En",
+          "qaBlob": "47261c75ef278ec593b8f8a1db426840e30f5515",
+          "sourceBlob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+          "beforeMatches": true
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionEn",
+          "qaBlob": "47261c75ef278ec593b8f8a1db426840e30f5515",
+          "sourceBlob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+          "beforeMatches": true
+        }
+      ],
+      "correctOptionId": 3145,
+      "sourceOptionsUnchanged": true,
+      "localizationHold": "KEEP_ORIGINAL_CONTENT_LOCALIZATION_CONTRACT_HOLD",
+      "executionAllowed": false
+    },
+    {
+      "problemId": 791,
+      "selected": [
+        {
+          "field": "QuestionTextAr",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟"
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$ حيث $a,b$ عددان صحيحان أوليان فيما بينهما و$b\\ne0$. ما التناقض الذي يصل إليه البرهان؟"
+            }
+          ],
+          "reason": "Lowest-terms assumption is precisely gcd(|a|,|b|)=1. Editorial pair is explicit and mathematically equivalent to coprime integers; contradiction is both even."
+        },
+        {
+          "field": "QuestionTextEn",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?"
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "In the proof that $\\sqrt2$ is irrational, suppose $\\sqrt2=\\frac ab$, where $a,b$ are coprime integers and $b\\ne0$. What contradiction follows?"
+            }
+          ],
+          "reason": "Lowest-terms assumption is precisely gcd(|a|,|b|)=1. Editorial pair is explicit and mathematically equivalent to coprime integers; contradiction is both even."
+        }
+      ],
+      "identicalFields": [],
+      "preserveQA": [],
+      "correctOptionId": 3153,
+      "sourceOptionsUnchanged": true,
+      "localizationHold": "KEEP_ORIGINAL_CONTENT_LOCALIZATION_CONTRACT_HOLD",
+      "executionAllowed": false
+    },
+    {
+      "problemId": 798,
+      "selected": [
+        {
+          "field": "QuestionTextAr",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟"
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "ما قيمة $f'(0)$ إذا كانت $f(x)=x|x|$؟"
+            }
+          ],
+          "reason": "Difference quotient at zero is |h|, tending to zero. Editorial pair retains the same task and result."
+        },
+        {
+          "field": "QuestionTextEn",
+          "selected": {
+            "kind": "editorial",
+            "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88",
+            "value": "Find $f'(0)$ for $f(x)=x|x|$."
+          },
+          "rejected": [
+            {
+              "kind": "notation",
+              "blob": "dffc136a260abe3896f3c05d0f295805da1d3578",
+              "value": "What is $f'(0)$ when $f(x)=x|x|$?"
+            }
+          ],
+          "reason": "Difference quotient at zero is |h|, tending to zero. Editorial pair retains the same task and result."
+        }
+      ],
+      "identicalFields": [],
+      "preserveQA": [],
+      "correctOptionId": 3182,
+      "sourceOptionsUnchanged": true,
+      "localizationHold": "KEEP_ORIGINAL_CONTENT_LOCALIZATION_CONTRACT_HOLD",
+      "executionAllowed": false
+    }
+  ],
+  "notes": [
+    "Select exact saved candidate values, not newly authored stems. Source files unchanged. These decisions resolve only conflicts between the editorial and notation families; localization, rendering, official source checks and approval remain blocked."
+  ]
+}

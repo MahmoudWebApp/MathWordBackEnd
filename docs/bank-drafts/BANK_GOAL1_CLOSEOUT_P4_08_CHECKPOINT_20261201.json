@@ -1,0 +1,2358 @@
+{
+  "status": "P4_08_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "497032daa91a9031daa78ce44e8b3b90b4c55515",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_07_CHECKPOINT_20261201.json",
+    "blob": "924aa539128451e1d253bde20570f306740d063b"
+  },
+  "batch": "P4-08",
+  "nextBatch": "P4-09",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+      "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+      "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 80,
+    "unitOnly": 10,
+    "twoFieldOmissions": 0,
+    "threeFieldOmissions": 0,
+    "totalOmittedFields": 10,
+    "existingOverlayItemsMaterialized": 0,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "4",
+            "independentDerivation": "Primitive F=x²+3x+C; at 2, 10+C=14, so F(0)=4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract function value."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-power",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "0.82",
+            "independentDerivation": "Power is probability of rejection under alternative, 1−0.18.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless probability."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-family-error",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "0.271",
+            "independentDerivation": "Independent complements give P(no false rejection)=0.9³=0.729; complement=0.271.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless probability."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-exact-binomial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "9/256",
+            "independentDerivation": "Under p=1/2, tail at 7 and 8 has 8+1 equally likely sequences out of 256.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless probability."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-pooled-null",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "0.3",
+            "independentDerivation": "Total successes 12+18=30; pooled trials 30+70=100, estimate 0.3.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless proportion."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-chi-cell",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "3",
+            "independentDerivation": "Expected count 40×30/100=12; contribution (18−12)²/12=3.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless chi-square statistic."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-welch-se",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "2.5",
+            "independentDerivation": "Variance of estimated mean difference=36/16+100/25=6.25; square root 2.5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Standard error inherits underlying measurement unit, but none specified."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-finite-population",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "1",
+            "independentDerivation": "S² uses N−1; exact SRSWOR variance=(1−20/100)25/20=1.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Squared underlying unit unspecified."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-iid-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+            "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5",
+            "expectedCorrectOption": "72",
+            "independentDerivation": "Independence gives zero covariance; 3²×4+(−2)²×9=72.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Squared underlying unit unspecified."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-median",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+            "blob": "33a7a17067742b19f329bf573b611a715bb3a594",
+            "expectedCorrectOption": "0.216",
+            "independentDerivation": "At least two successes: 3(0.3)^2(0.7)+(0.3)^3=0.189+0.027=0.216.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless probability."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v122-university-level-1-recover-initial",
+        "PrimarySkillKey": "u-single-calculus-integration",
+        "ProposedTrackCodes": [
+          "university-level-1"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 93,
+          "PrimarySkillId": 349,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            20
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "استرجاع شرط ابتدائي",
+            "En": "Recovering an initial value"
+          },
+          "Question": {
+            "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+            "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي التغير فقط.",
+                "En": "Gives only the change."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "24",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف التغير ثانية.",
+                "En": "Adds the change again."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتجاهل التغير.",
+                "En": "Ignores the change."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب تغير الدالة من صفر إلى اثنين.",
+              "En": "Find the change from zero to two."
+            },
+            {
+              "Ar": "اطرح التغير من القيمة النهائية.",
+              "En": "Subtract the change from the final value."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب تغير الدالة من صفر إلى اثنين.",
+              "En": "Find the change from zero to two."
+            },
+            "FormulaLatex": "F(2)-F(0)=\\int_0^2(2x+3)\\,dx",
+            "Steps": [
+              {
+                "Ar": "اطرح التغير من القيمة النهائية.",
+                "En": "Subtract the change from the final value."
+              },
+              {
+                "Ar": "$F(0)=14-[x^2+3x]_0^2=4$",
+                "En": "$F(0)=14-[x^2+3x]_0^2=4$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$F(0)=14-[x^2+3x]_0^2=4$",
+              "En": "$F(0)=14-[x^2+3x]_0^2=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4+4+6=14$",
+              "En": "$4+4+6=14$"
+            },
+            "CommonError": {
+              "Ar": "يعطي التغير فقط.",
+              "En": "Gives only the change."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-power",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "قوة الاختبار",
+            "En": "Test power"
+          },
+          "Question": {
+            "Ar": "عند بديل محدد، احتمال عدم رفض فرضية العدم $0.18$. ما قوة الاختبار عند هذا البديل؟",
+            "En": "At a specified alternative the probability of failing to reject the null is $0.18$. What is the power at that alternative?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0.18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي احتمال الإخفاق في الرفض.",
+                "En": "Gives the nonrejection probability."
+              }
+            },
+            {
+              "LatexCode": "0.09",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف الاحتمال المعطى.",
+                "En": "Halves the given probability."
+              }
+            },
+            {
+              "LatexCode": "0.91",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ متمم نصف الاحتمال.",
+                "En": "Complements half of the probability."
+              }
+            },
+            {
+              "LatexCode": "0.82",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ميّز بين القرارين تحت البديل نفسه.",
+              "En": "Distinguish the two decisions under the same alternative."
+            },
+            {
+              "Ar": "خذ متمم احتمال الخطأ من النوع الثاني.",
+              "En": "Take the complement of the type II error probability."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ميّز بين القرارين تحت البديل نفسه.",
+              "En": "Distinguish the two decisions under the same alternative."
+            },
+            "FormulaLatex": "1=\\beta+\\mathrm{power}",
+            "Steps": [
+              {
+                "Ar": "خذ متمم احتمال الخطأ من النوع الثاني.",
+                "En": "Take the complement of the type II error probability."
+              },
+              {
+                "Ar": "$1-0.18=0.82$",
+                "En": "$1-0.18=0.82$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1-0.18=0.82$",
+              "En": "$1-0.18=0.82$"
+            },
+            "Result": {
+              "Ar": "$0.82$",
+              "En": "$0.82$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.18+0.82=1$",
+              "En": "$0.18+0.82=1$"
+            },
+            "CommonError": {
+              "Ar": "يعطي احتمال الإخفاق في الرفض.",
+              "En": "Gives the nonrejection probability."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-family-error",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "رفض خاطئ في عائلة اختبارات",
+            "En": "A false rejection across tests"
+          },
+          "Question": {
+            "Ar": "ثلاثة اختبارات مستقلة، وجميع فرضيات العدم صحيحة، ولكل اختبار احتمال رفض خاطئ $0.1$. ما احتمال رفض خاطئ واحد على الأقل؟",
+            "En": "Three tests are independent, all nulls are true, and each has false rejection probability $0.1$. What is the probability of at least one false rejection?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0.3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع دون تصحيح التقاطعات.",
+                "En": "Adds probabilities without accounting for overlaps."
+              }
+            },
+            {
+              "LatexCode": "0.001",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي احتمال الرفض في الثلاثة.",
+                "En": "Gives three rejections."
+              }
+            },
+            {
+              "LatexCode": "0.271",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0.729",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي احتمال غيابها.",
+                "En": "Gives no rejections."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب أولاً احتمال غياب الرفض الخاطئ.",
+              "En": "First find the probability of no false rejection."
+            },
+            {
+              "Ar": "استخدم الاستقلال ثم خذ المتمم.",
+              "En": "Use independence and take the complement."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب أولاً احتمال غياب الرفض الخاطئ.",
+              "En": "First find the probability of no false rejection."
+            },
+            "FormulaLatex": "P(\\text{none})=(1-\\alpha)^3",
+            "Steps": [
+              {
+                "Ar": "استخدم الاستقلال ثم خذ المتمم.",
+                "En": "Use independence and take the complement."
+              },
+              {
+                "Ar": "$1-0.9^3=0.271$",
+                "En": "$1-0.9^3=0.271$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1-0.9^3=0.271$",
+              "En": "$1-0.9^3=0.271$"
+            },
+            "Result": {
+              "Ar": "$0.271$",
+              "En": "$0.271$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.729+0.271=1$",
+              "En": "$0.729+0.271=1$"
+            },
+            "CommonError": {
+              "Ar": "يجمع دون تصحيح التقاطعات.",
+              "En": "Adds probabilities without accounting for overlaps."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-exact-binomial",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختبار ثنائي الحدين دقيق",
+            "En": "Exact binomial tail"
+          },
+          "Question": {
+            "Ar": "في ثماني رميات مستقلة ظهرت الصورة سبع مرات. تحت فرضية قطعة نقد عادلة، ما القيمة الاحتمالية لاختبار أحادي الجانب لصالح زيادة احتمال الصورة؟",
+            "En": "Seven heads occur in eight independent tosses. Under a fair-coin null, what is the one-sided p-value for increased probability of heads?"
+          },
+          "Options": [
+            {
+              "LatexCode": "9/256",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8/256",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل ثماني صور.",
+                "En": "Omits eight heads."
+              }
+            },
+            {
+              "LatexCode": "18/256",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف الذيل لاختبار ثنائي الجانب.",
+                "En": "Doubles the tail for a two-sided test."
+              }
+            },
+            {
+              "LatexCode": "1/256",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد الحالة القصوى وحدها.",
+                "En": "Counts only the most extreme outcome."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ضم النتيجة المرصودة وكل ما هو أشد في اتجاه البديل.",
+              "En": "Include the observation and more extreme outcomes in the alternative direction."
+            },
+            {
+              "Ar": "عدّ تسلسلات النتائج المناسبة.",
+              "En": "Count the qualifying sequences."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ضم النتيجة المرصودة وكل ما هو أشد في اتجاه البديل.",
+              "En": "Include the observation and more extreme outcomes in the alternative direction."
+            },
+            "FormulaLatex": "P(X\\ge7)=P(X=7)+P(X=8)",
+            "Steps": [
+              {
+                "Ar": "عدّ تسلسلات النتائج المناسبة.",
+                "En": "Count the qualifying sequences."
+              },
+              {
+                "Ar": "$(\\binom87+\\binom88)/2^8=9/256$",
+                "En": "$(\\binom87+\\binom88)/2^8=9/256$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(\\binom87+\\binom88)/2^8=9/256$",
+              "En": "$(\\binom87+\\binom88)/2^8=9/256$"
+            },
+            "Result": {
+              "Ar": "$9/256$",
+              "En": "$9/256$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$8+1=9$",
+              "En": "$8+1=9$"
+            },
+            "CommonError": {
+              "Ar": "يهمل ثماني صور.",
+              "En": "Omits eight heads."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-pooled-null",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تقدير مشترك تحت فرضية العدم",
+            "En": "Pooled null estimate"
+          },
+          "Question": {
+            "Ar": "في اختبار تساوي نسبتين، سجلت عينتان مستقلتان $12$ نجاحاً من $30$ و$18$ من $70$. ما التقدير المشترك لاحتمال النجاح تحت فرضية العدم؟",
+            "En": "In a test of equal proportions, two independent samples give $12$ successes in $30$ and $18$ in $70$. Find the pooled null estimate."
+          },
+          "Options": [
+            {
+              "LatexCode": "0.4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم العينة الأولى.",
+                "En": "Uses only the first sample."
+              }
+            },
+            {
+              "LatexCode": "18/70",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم العينة الثانية.",
+                "En": "Uses only the second sample."
+              }
+            },
+            {
+              "LatexCode": "0.6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم عدد النجاحات على متوسط حجمي العينتين.",
+                "En": "Divides total successes by the average sample size."
+              }
+            },
+            {
+              "LatexCode": "0.3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اجمع النجاحات وأحجام العينات.",
+              "En": "Pool the successes and the sample sizes."
+            },
+            {
+              "Ar": "لكل مشاهدة الوزن نفسه في التقدير.",
+              "En": "Weight each observation equally."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اجمع النجاحات وأحجام العينات.",
+              "En": "Pool the successes and the sample sizes."
+            },
+            "FormulaLatex": "\\hat p=(x_1+x_2)/(n_1+n_2)",
+            "Steps": [
+              {
+                "Ar": "لكل مشاهدة الوزن نفسه في التقدير.",
+                "En": "Weight each observation equally."
+              },
+              {
+                "Ar": "$(12+18)/(30+70)=0.30$",
+                "En": "$(12+18)/(30+70)=0.30$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(12+18)/(30+70)=0.30$",
+              "En": "$(12+18)/(30+70)=0.30$"
+            },
+            "Result": {
+              "Ar": "$0.3$",
+              "En": "$0.3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.30(100)=30$",
+              "En": "$0.30(100)=30$"
+            },
+            "CommonError": {
+              "Ar": "يستخدم العينة الأولى.",
+              "En": "Uses only the first sample."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-chi-cell",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إسهام خلية في إحصاء بيرسون",
+            "En": "One Pearson cell contribution"
+          },
+          "Question": {
+            "Ar": "في اختبار بيرسون للاستقلال، مجموع صف $40$ ومجموع عمود $30$ والمجموع الكلي $100$. إذا كان العدد المرصود في خلية التقاطع $18$، فما إسهامها في إحصاء كاي تربيع؟",
+            "En": "In a Pearson independence test a row total is $40$, a column total $30$, and the grand total $100$. With observed cell count $18$, what is this cell's chi-square contribution?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الفرق الخام.",
+                "En": "Gives the raw discrepancy."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "36",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل المقام.",
+                "En": "Drops the denominator."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على المرصود.",
+                "En": "Divides by the observed count."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب العدد المتوقع تحت الاستقلال.",
+              "En": "Compute the expected count under independence."
+            },
+            {
+              "Ar": "اقسم مربع الفرق على العدد المتوقع.",
+              "En": "Divide squared discrepancy by expected count."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب العدد المتوقع تحت الاستقلال.",
+              "En": "Compute the expected count under independence."
+            },
+            "FormulaLatex": "E=RC/N,\\quad c=(O-E)^2/E",
+            "Steps": [
+              {
+                "Ar": "اقسم مربع الفرق على العدد المتوقع.",
+                "En": "Divide squared discrepancy by expected count."
+              },
+              {
+                "Ar": "$E=12,\\quad c=(18-12)^2/12=3$",
+                "En": "$E=12,\\quad c=(18-12)^2/12=3$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$E=12,\\quad c=(18-12)^2/12=3$",
+              "En": "$E=12,\\quad c=(18-12)^2/12=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3(12)=36$",
+              "En": "$3(12)=36$"
+            },
+            "CommonError": {
+              "Ar": "يعطي الفرق الخام.",
+              "En": "Gives the raw discrepancy."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-welch-se",
+        "PrimarySkillKey": "hypothesis-testing",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 318,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "الخطأ المعياري لاختبار ويلش",
+            "En": "Welch test standard error"
+          },
+          "Question": {
+            "Ar": "عينتان مستقلتان حجماهما $16,25$ وتبايناهما العينيان $36,100$ بالترتيب. ما الخطأ المعياري التقديري لفرق المتوسطين في اختبار ويلش؟",
+            "En": "Independent samples of sizes $16,25$ have sample variances $36,100$, respectively. What estimated standard error of the mean difference is used in Welch's test?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6.25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي تباين الفرق.",
+                "En": "Gives the variance."
+              }
+            },
+            {
+              "LatexCode": "2.5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع الخطأين المعياريين.",
+                "En": "Adds standard errors."
+              }
+            },
+            {
+              "LatexCode": "0.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح الخطأين المعياريين.",
+                "En": "Subtracts standard errors."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "لا تدمج التباينين في تقدير مشترك.",
+              "En": "Keep the variance estimates separate."
+            },
+            {
+              "Ar": "اجمع تبايني المتوسطين ثم خذ الجذر.",
+              "En": "Sum the estimated variances of the means and take the square root."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "لا تدمج التباينين في تقدير مشترك.",
+              "En": "Keep the variance estimates separate."
+            },
+            "FormulaLatex": "SE=\\sqrt{s_1^2/n_1+s_2^2/n_2}",
+            "Steps": [
+              {
+                "Ar": "اجمع تبايني المتوسطين ثم خذ الجذر.",
+                "En": "Sum the estimated variances of the means and take the square root."
+              },
+              {
+                "Ar": "$\\sqrt{36/16+100/25}=\\sqrt{6.25}=2.5$",
+                "En": "$\\sqrt{36/16+100/25}=\\sqrt{6.25}=2.5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sqrt{36/16+100/25}=\\sqrt{6.25}=2.5$",
+              "En": "$\\sqrt{36/16+100/25}=\\sqrt{6.25}=2.5$"
+            },
+            "Result": {
+              "Ar": "$2.5$",
+              "En": "$2.5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2.5^2=2.25+4$",
+              "En": "$2.5^2=2.25+4$"
+            },
+            "CommonError": {
+              "Ar": "يعطي تباين الفرق.",
+              "En": "Gives the variance."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-finite-population",
+        "PrimarySkillKey": "sampling-distribution",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 319,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تصحيح المجتمع المحدود",
+            "En": "Finite population correction"
+          },
+          "Question": {
+            "Ar": "مجتمع من $100$ قيمة تباينها $25$ محسوب بالمقام $N-1$. سُحبت عينة عشوائية بسيطة من $20$ قيمة دون إرجاع. ما تباين متوسط العينة؟",
+            "En": "A population of $100$ values has variance $25$ computed with denominator $N-1$. A simple random sample of $20$ is drawn without replacement. Find the variance of its mean."
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1.25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل تصحيح المجتمع.",
+                "En": "Omits the correction."
+              }
+            },
+            {
+              "LatexCode": "0.8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي عامل التصحيح فقط.",
+                "En": "Gives the correction factor only."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي انحراف القيم الأصلية.",
+                "En": "Gives the population spread."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أدخل نسبة المعاينة في التباين.",
+              "En": "Include the sampling fraction in the variance."
+            },
+            {
+              "Ar": "اضرب تباين المتوسط غير المصحح في عامل المجتمع المحدود.",
+              "En": "Multiply the uncorrected variance by the finite population factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أدخل نسبة المعاينة في التباين.",
+              "En": "Include the sampling fraction in the variance."
+            },
+            "FormulaLatex": "\\mathrm{Var}(\\bar X)=(1-n/N)S^2/n",
+            "Steps": [
+              {
+                "Ar": "اضرب تباين المتوسط غير المصحح في عامل المجتمع المحدود.",
+                "En": "Multiply the uncorrected variance by the finite population factor."
+              },
+              {
+                "Ar": "$(1-20/100)(25/20)=1$",
+                "En": "$(1-20/100)(25/20)=1$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(1-20/100)(25/20)=1$",
+              "En": "$(1-20/100)(25/20)=1$"
+            },
+            "Result": {
+              "Ar": "$1$",
+              "En": "$1$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.8(1.25)=1$",
+              "En": "$0.8(1.25)=1$"
+            },
+            "CommonError": {
+              "Ar": "يهمل تصحيح المجتمع.",
+              "En": "Omits the correction."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-iid-sum",
+        "PrimarySkillKey": "sampling-distribution",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 319,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تباين مجموع موزون",
+            "En": "Variance of a weighted sum"
+          },
+          "Question": {
+            "Ar": "المتغيران المستقلان $X,Y$ تبايناهما $4,9$. ما تباين $3X-2Y$؟",
+            "En": "Independent variables $X,Y$ have variances $4,9$. What is the variance of $3X-2Y$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح التباينين الموزونين.",
+                "En": "Subtracts weighted variances."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم المعاملين دون تربيع.",
+                "En": "Uses unsquared coefficient magnitudes."
+              }
+            },
+            {
+              "LatexCode": "72",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "36",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل أحد المصدرين.",
+                "En": "Omits one variance contribution."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ربّع معاملي التركيب.",
+              "En": "Square both coefficients."
+            },
+            {
+              "Ar": "الاستقلال يلغي حد التغاير.",
+              "En": "Independence removes the covariance term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ربّع معاملي التركيب.",
+              "En": "Square both coefficients."
+            },
+            "FormulaLatex": "\\mathrm{Var}(aX+bY)=a^2\\mathrm{Var}(X)+b^2\\mathrm{Var}(Y)",
+            "Steps": [
+              {
+                "Ar": "الاستقلال يلغي حد التغاير.",
+                "En": "Independence removes the covariance term."
+              },
+              {
+                "Ar": "$9(4)+4(9)=72$",
+                "En": "$9(4)+4(9)=72$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$9(4)+4(9)=72$",
+              "En": "$9(4)+4(9)=72$"
+            },
+            "Result": {
+              "Ar": "$72$",
+              "En": "$72$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$72=36+36$",
+              "En": "$72=36+36$"
+            },
+            "CommonError": {
+              "Ar": "يطرح التباينين الموزونين.",
+              "En": "Subtracts weighted variances."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v123-university-level-2-sample-median",
+        "PrimarySkillKey": "sampling-distribution",
+        "ProposedTrackCodes": [
+          "university-level-2"
+        ],
+        "Content": {
+          "StageId": 4,
+          "CategoryId": 89,
+          "PrimarySkillId": 319,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            21
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "وسيط عينة من ثلاث قيم",
+            "En": "Median of three observations"
+          },
+          "Question": {
+            "Ar": "في ثلاث مشاهدات مستقلة من توزيع متصل، احتمال أن تقل كل مشاهدة على حدة عن $a$ هو $0.3$. ما احتمال أن يقل وسيط العينة عن $a$؟",
+            "En": "In three independent observations from a continuous distribution, each observation has probability $0.3$ of falling below $a$. What is the probability the sample median is below $a$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0.027",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشترط أن تقل الثلاث كلها.",
+                "En": "Requires all three below."
+              }
+            },
+            {
+              "LatexCode": "0.189",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب اثنتين بالضبط.",
+                "En": "Counts exactly two."
+              }
+            },
+            {
+              "LatexCode": "0.216",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "0.3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعامل الوسيط كمشاهدة واحدة.",
+                "En": "Treats the median as one original observation."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "رتّب المشاهدات وحدّد موقع الوسيط.",
+              "En": "Order the observations and locate the median."
+            },
+            {
+              "Ar": "يكفي وقوع اثنتين على الأقل تحت الحد.",
+              "En": "At least two observations must fall below the threshold."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "رتّب المشاهدات وحدّد موقع الوسيط.",
+              "En": "Order the observations and locate the median."
+            },
+            "FormulaLatex": "P(M<a)=P(K\\ge2),\\quad K\\sim\\mathrm{Bin}(3,0.3)",
+            "Steps": [
+              {
+                "Ar": "يكفي وقوع اثنتين على الأقل تحت الحد.",
+                "En": "At least two observations must fall below the threshold."
+              },
+              {
+                "Ar": "$3(0.3)^2(0.7)+(0.3)^3=0.216$",
+                "En": "$3(0.3)^2(0.7)+(0.3)^3=0.216$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3(0.3)^2(0.7)+(0.3)^3=0.216$",
+              "En": "$3(0.3)^2(0.7)+(0.3)^3=0.216$"
+            },
+            "Result": {
+              "Ar": "$0.216$",
+              "En": "$0.216$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0.189+0.027=0.216$",
+              "En": "$0.189+0.027=0.216$"
+            },
+            "CommonError": {
+              "Ar": "يشترط أن تقل الثلاث كلها.",
+              "En": "Requires all three below."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract function value."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-power",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-family-error",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-exact-binomial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-pooled-null",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless proportion."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-chi-cell",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless chi-square statistic."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-welch-se",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Standard error inherits underlying measurement unit, but none specified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-finite-population",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Squared underlying unit unspecified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-iid-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Squared underlying unit unspecified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+        "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-median",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless probability."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+        "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-08",
+    "nextBatch": "P4-09",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median"
+    ],
+    "remainingUnvisitedBatches": 9,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

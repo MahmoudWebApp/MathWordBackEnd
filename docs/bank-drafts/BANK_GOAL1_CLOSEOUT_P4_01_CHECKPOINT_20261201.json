@@ -1,0 +1,2287 @@
+{
+  "status": "P4_01_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "05eb4a1d5a3d01242e6ded8849c7e33ed02cc50b",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P3_02_CHECKPOINT_20261201.json",
+    "blob": "1c37cae0ec67a7609ef8cb3a6a9e370aed369426"
+  },
+  "batch": "P4-01",
+  "nextBatch": "P4-02",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+      "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 10,
+    "unitOnly": 9,
+    "threeFieldOmissions": 1,
+    "totalOmittedFields": 12,
+    "existingOverlayItemsMaterialized": 3,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v94-table-rule",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "9",
+            "independentDerivation": "3×2+5=11; 3×4+5=17; 3×9+5=32. Other inputs produce 17,86,116.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract machine input; no physical unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-corrected-mean",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "7",
+            "independentDerivation": "Recorded sum 48; corrected 42; mean 7. Distractors 2,8,9 match direct mean subtraction, unchanged mean, reversed correction.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Readings have no specified measurement unit; mean uses the unspecified unit of the readings, not an invented one."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-remove-reading",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "10",
+            "independentDerivation": "60−20=40; 40/4=10. Distractors 8,12,15 are old count, unchanged mean, old sum/new count.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "No measurement unit specified for readings."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-outlier",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "11",
+            "independentDerivation": "Fourth of seven is 11, with three lower and three higher. 8/14 are neighboring positions, 100 maximum.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract data values, no specified unit."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "1",
+            "independentDerivation": "Medians 8 and 9; difference 1. 0 assumes equality; 2 uses 7 instead of 8; 3 uses 6 instead of 8.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Difference of unspecified abstract data; no unit can be inferred."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-shift",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "12",
+            "independentDerivation": "Original total 63, increase 21, total 84, mean 12. Distractors 9/21/30 represent unchanged mean/total increase/add total increase to mean.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "No measurement unit specified."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-scale",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "18",
+            "independentDerivation": "Doubled middle entries 16 and 20 average 18; 9 is old median.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract data, no unit stated."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-repeated",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "m=4",
+            "independentDerivation": "Middle positions 3 and 4 both 4. Removing duplicates leaves [1,4,9,12] with median 6.5; minimum 1 and fifth 9 are distinct distractors.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract data, no unit stated."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-possible-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "(6,10)",
+            "independentDerivation": "Required pair sum 5×8−24=16; pair sums 10,14,16,20, so only (6,10).",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Answer is a pair of abstract numbers."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-unlike-units",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "D",
+            "independentDerivation": "For small/large unit lengths 2/3: 6×2=4×3=12; 2/4: 12<16; 3/4:18>16. All three possibilities respect larger second unit.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Substitution",
+              "Unit"
+            ],
+            "proposedOmissionMask": 7,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Choice identifies missing information; no single measured quantity.",
+              "FormulaLatex": "Grade 1 counterexamples establish why counts cannot be compared; no mandatory symbolic formula or numerical substitution into a known measurement.",
+              "Substitution": "Grade 1 counterexamples establish why counts cannot be compared; no mandatory symbolic formula or numerical substitution into a known measurement."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "v95-median-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Options",
+            0,
+            "Reason"
+          ],
+          "before": {
+            "Ar": "استخدام متوسطين وسطيين غير صحيحين.",
+            "En": "assumes equal medians."
+          },
+          "after": {
+            "Ar": "يفترض تساوي الوسيطين، لكن وسيط المجموعة الأولى 8 والثانية 9.",
+            "En": "Assumes equal medians, but the first median is 8 and the second is 9."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "v96-median-repeated",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "حذف التكرار يغير مجموعة البيانات ولا يجوز.",
+            "En": "removing repeats changes the data set and is not allowed."
+          },
+          "after": {
+            "Ar": "بالترتيب الأصلي، الموضعان الثالث والرابع كلاهما $4$؛ لذا وسيط القيم الست هو $4$.",
+            "En": "In the original ordered list, positions three and four are both $4$; the median of the six values is therefore $4$."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "v100-unlike-units",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "لا بد من وحدة مشتركة أو معرفة طول كل وحدة للمقارنة.",
+            "En": "A common unit or both unit lengths are required for comparison."
+          },
+          "after": {
+            "Ar": "مثال للتأكد: إذا كان طول المكعب الصغير وحدتين والكبير ثلاث وحدات، فالصفان بطول $12$ وحدة. وإذا كان الكبير أربع وحدات بدلاً من ثلاث، يصبح صف الدفتر أطول. وقد يكون صف الكتاب أطول أيضاً إذا كان الصغير ثلاث وحدات والكبير أربعاً. هذه أمثلة مفترضة لا قياسات للكتاب والدفتر.",
+            "En": "Check with imagined block sizes: small blocks of 2 units and large blocks of 3 units give two rows of 12 units. If the large blocks instead have length 4, the notebook row is longer. The book row can also be longer if the small blocks have length 3 and the large ones length 4. These are hypothetical examples, not measured sizes."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "عدد المكعبات الأكبر لا يضمن طولاً أكبر عند اختلاف حجم الوحدة.",
+            "En": "A larger count does not guarantee a greater length when units differ."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة مقارنة عدد المكعبات فقط، مع تجاهل اختلاف طول الوحدة.",
+            "En": "A common mistake is comparing only the number of blocks and ignoring their different lengths."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v94-table-rule",
+        "PrimarySkillKey": "primary-two-step-equations",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 2,
+          "PrimarySkillId": 10,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "قاعدة جدول المدخلات والمخرجات",
+            "En": "Input-output table rule"
+          },
+          "Question": {
+            "Ar": "تحوّل آلة الأعداد المدخل $2$ إلى $11$ والمدخل $4$ إلى $17$ وفق القاعدة $3x+5$. ما المدخل الذي يعطي المخرج $32$؟",
+            "En": "A number machine maps input $2$ to $11$ and input $4$ to $17$ using the rule $3x+5$. Which input produces output $32$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "قسمة المخرج على مجموع المعامل والثابت.",
+                "En": "divides the output by the sum of the coefficient and constant."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "27",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نسيان القسمة.",
+                "En": "omits division."
+              }
+            },
+            {
+              "LatexCode": "37",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "جمع خمسة بالمخرج ثم التوقف.",
+                "En": "adds five to the output and stops."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ساوِ القاعدة بالمخرج المطلوب.",
+              "En": "Set the rule equal to the desired output."
+            },
+            {
+              "Ar": "اطرح خمسة ثم اقسم على ثلاثة.",
+              "En": "Subtract five, then divide by three."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نمثل المعطيات بمعادلة ونستخدم العمليات العكسية.",
+              "En": "Model the givens with an equation and use inverse operations."
+            },
+            "FormulaLatex": "3x+5=32",
+            "Steps": [
+              {
+                "Ar": "$3x=32-5=27$، ثم $x=\\frac{27}{3}=9$.",
+                "En": "$3x=32-5=27$, then $x=\\frac{27}{3}=9$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{32-5}{3}=9$",
+              "En": "$x=\\frac{32-5}{3}=9$"
+            },
+            "Result": {
+              "Ar": "$9$",
+              "En": "$9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3(9)+5=32$.",
+              "En": "$3(9)+5=32$."
+            },
+            "CommonError": {
+              "Ar": "قسمة المخرج على مجموع المعامل والثابت.",
+              "En": "divides the output by the sum of the coefficient and constant."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v95-corrected-mean",
+        "PrimarySkillKey": "primary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 19,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تصحيح متوسط بعد خطأ تسجيل",
+            "En": "Correcting a mean after a recording error"
+          },
+          "Question": {
+            "Ar": "متوسط ست قراءات هو $8$. تبيّن أن إحدى القراءات سُجلت $13$ بدلاً من $7$. ما المتوسط الصحيح؟",
+            "En": "Six readings have a mean of $8$. One reading was recorded as $13$ instead of $7$. What is the corrected mean?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "طرح فرق القراءتين من المتوسط مباشرة.",
+                "En": "subtracts difference directly from mean."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تجاهل التصحيح.",
+                "En": "ignores correction."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عكس اتجاه التصحيح.",
+                "En": "reverses correction."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استرجع المجموع المسجل من المتوسط.",
+              "En": "Recover the recorded sum from the mean."
+            },
+            {
+              "Ar": "اطرح القيمة الخاطئة وأضف الصحيحة قبل القسمة.",
+              "En": "Remove the incorrect value and add the correct one before dividing."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم العلاقة بين المتوسط والمجموع وعدد القيم.",
+              "En": "Use the relationship between mean, total and number of observations."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum x_i}{n}",
+            "Steps": [
+              {
+                "Ar": "المجموع المسجل $6\\times8=48$. المجموع الصحيح $48-13+7=42$. المتوسط $\\frac{42}{6}=7$.",
+                "En": "Recorded sum $6\\times8=48$. Corrected sum $48-13+7=42$. Mean $\\frac{42}{6}=7$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\bar{x}=\\frac{6\\times8-13+7}{6}=7$",
+              "En": "$\\bar{x}=\\frac{6\\times8-13+7}{6}=7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$6\\times7+13-7=48$.",
+              "En": "$6\\times7+13-7=48$."
+            },
+            "CommonError": {
+              "Ar": "طرح فرق القراءتين من المتوسط مباشرة.",
+              "En": "subtracts difference directly from mean."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v95-remove-reading",
+        "PrimarySkillKey": "primary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 19,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "المتوسط بعد حذف قراءة",
+            "En": "Mean after removing a reading"
+          },
+          "Question": {
+            "Ar": "متوسط خمس قراءات هو $12$. حُذفت قراءة قيمتها $20$. ما متوسط القراءات الأربع الباقية؟",
+            "En": "Five readings have a mean of $12$. A reading of $20$ is removed. What is the mean of the remaining four?"
+          },
+          "Options": [
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "القسمة على العدد القديم.",
+                "En": "divides by old count."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "إبقاء المتوسط دون تغيير.",
+                "En": "leaves mean unchanged."
+              }
+            },
+            {
+              "LatexCode": "15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "قسمة المجموع القديم على أربعة.",
+                "En": "divides old sum by four."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب مجموع القراءات الخمس.",
+              "En": "Find the sum of the five readings."
+            },
+            {
+              "Ar": "اطرح القراءة المحذوفة ثم اقسم على العدد الجديد.",
+              "En": "Subtract the removed reading, then divide by the new count."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم العلاقة بين المتوسط والمجموع وعدد القيم.",
+              "En": "Use the relationship between mean, total and number of observations."
+            },
+            "FormulaLatex": "\\bar{x}_{new}=\\frac{n\\bar{x}-a}{n-1}",
+            "Steps": [
+              {
+                "Ar": "المجموع $5\\times12=60$. المتبقي $60-20=40$. المتوسط $\\frac{40}{4}=10$.",
+                "En": "Sum $5\\times12=60$. Remaining sum $60-20=40$. Mean $\\frac{40}{4}=10$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\bar{x}=\\frac{5\\times12-20}{4}=10$",
+              "En": "$\\bar{x}=\\frac{5\\times12-20}{4}=10$"
+            },
+            "Result": {
+              "Ar": "$10$",
+              "En": "$10$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\times10+20=60$.",
+              "En": "$4\\times10+20=60$."
+            },
+            "CommonError": {
+              "Ar": "القسمة على العدد القديم.",
+              "En": "divides by old count."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v95-median-outlier",
+        "PrimarySkillKey": "primary-median",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 18,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أثر تغيير القيمة الكبرى على الوسيط",
+            "En": "Effect of changing the largest value on median"
+          },
+          "Question": {
+            "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+            "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+          },
+          "Options": [
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الرتبة الثالثة.",
+                "En": "third position."
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الرتبة الخامسة.",
+                "En": "fifth position."
+              }
+            },
+            {
+              "LatexCode": "100",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "القيمة الكبرى وليست الوسطى.",
+                "En": "maximum rather than middle."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عدد القيم فردي.",
+              "En": "The number of values is odd."
+            },
+            {
+              "Ar": "حدد رتبة القيمة الوسطى بعد التغيير.",
+              "En": "Identify the middle position after the change."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نرتب القيم ونحدد الموضع الأوسط مع احتساب التكرار.",
+              "En": "Use the ordered data and middle position, retaining repeated observations."
+            },
+            "FormulaLatex": "k=\\frac{n+1}{2}",
+            "Steps": [
+              {
+                "Ar": "عدد القيم $7$، ورتبة الوسيط $\\frac{7+1}{2}=4$. القيمة الرابعة ما زالت $11$.",
+                "En": "There are $7$ values; the median position is $\\frac{7+1}{2}=4$. The fourth value remains $11$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$k=\\frac{7+1}{2}=4$",
+              "En": "$k=\\frac{7+1}{2}=4$"
+            },
+            "Result": {
+              "Ar": "$11$",
+              "En": "$11$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "ثلاث قيم أصغر وثلاث أكبر.",
+              "En": "three values are smaller and three larger."
+            },
+            "CommonError": {
+              "Ar": "الرتبة الثالثة.",
+              "En": "third position."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v95-median-comparison",
+        "PrimarySkillKey": "primary-median",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 18,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقارنة وسيطي مجموعتين",
+            "En": "Comparing two medians"
+          },
+          "Question": {
+            "Ar": "المجموعة الأولى $2,6,10,18$ والثانية $3,7,9,11,20$. بمقدار كم يزيد وسيط الثانية على وسيط الأولى؟",
+            "En": "The first data set is $2,6,10,18$ and the second is $3,7,9,11,20$. By how much does the second median exceed the first?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض تساوي الوسيطين، لكن وسيط المجموعة الأولى 8 والثانية 9.",
+                "En": "Assumes equal medians, but the first median is 8 and the second is 9."
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "استخدام 7 بدلاً من 8 للأولى.",
+                "En": "uses 7 instead of 8."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "استخدام 6 بدلاً من متوسط الوسطين.",
+                "En": "uses lower middle only."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب وسيط كل مجموعة على حدة.",
+              "En": "Find each median separately."
+            },
+            {
+              "Ar": "للمجموعة الزوجية احسب متوسط القيمتين الوسطيتين.",
+              "En": "For the even-sized set, average the two middle values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نرتب القيم ونحدد الموضع الأوسط مع احتساب التكرار.",
+              "En": "Use the ordered data and middle position, retaining repeated observations."
+            },
+            "FormulaLatex": "m_A=\\frac{6+10}{2},\\quad m_B=9",
+            "Steps": [
+              {
+                "Ar": "وسيط الأولى $\\frac{6+10}{2}=8$، ووسيط الثانية $9$. الفرق $9-8=1$.",
+                "En": "First median $\\frac{6+10}{2}=8$; second median $9$. Difference $9-8=1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m_B-m_A=9-\\frac{6+10}{2}=1$",
+              "En": "$m_B-m_A=9-\\frac{6+10}{2}=1$"
+            },
+            "Result": {
+              "Ar": "$1$",
+              "En": "$1$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$8+1=9$.",
+              "En": "$8+1=9$."
+            },
+            "CommonError": {
+              "Ar": "استخدام متوسطين وسطيين غير صحيحين.",
+              "En": "assumes equal medians."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v96-mean-shift",
+        "PrimarySkillKey": "primary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 19,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أثر زيادة جميع القيم",
+            "En": "Effect of increasing every value"
+          },
+          "Question": {
+            "Ar": "متوسط سبع قراءات هو $9$. زادت كل قراءة بمقدار $3$. ما المتوسط الجديد؟",
+            "En": "Seven readings have mean $9$. Each reading increases by $3$. What is the new mean?"
+          },
+          "Options": [
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الزيادة.",
+                "En": "ignores increase."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "21",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مجموع الزيادة.",
+                "En": "total increase."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف مجموع الزيادة للمتوسط.",
+                "En": "adds total increase to mean."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب المجموع الأصلي.",
+              "En": "Find the original total."
+            },
+            {
+              "Ar": "أضف الزيادة لكل قراءة ثم اقسم على العدد نفسه.",
+              "En": "Add the increase for every reading, then divide by the same count."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم العلاقة بين المتوسط والمجموع وعدد القيم.",
+              "En": "Use the relationship between mean, total and number of observations."
+            },
+            "FormulaLatex": "\\bar{x}_{new}=\\frac{n\\bar{x}+nc}{n}",
+            "Steps": [
+              {
+                "Ar": "المجموع $63$ والزيادة $21$، إذن المتوسط $\\frac{84}{7}=12$.",
+                "En": "Total $63$, increase $21$, so mean $\\frac{84}{7}=12$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\bar{x}=\\frac{7\\times9+7\\times3}{7}=12$",
+              "En": "$\\bar{x}=\\frac{7\\times9+7\\times3}{7}=12$"
+            },
+            "Result": {
+              "Ar": "$12$",
+              "En": "$12$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$12-3=9$.",
+              "En": "$12-3=9$."
+            },
+            "CommonError": {
+              "Ar": "يهمل الزيادة.",
+              "En": "ignores increase."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v96-median-scale",
+        "PrimarySkillKey": "primary-median",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 18,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مضاعفة القيم والوسيط",
+            "En": "Scaling values and median"
+          },
+          "Question": {
+            "Ar": "القيم المرتبة $2,5,8,10,13,16$. ضُربت كل قيمة في $2$. ما الوسيط الجديد؟",
+            "En": "The ordered values are $2,5,8,10,13,16$. Each value is multiplied by $2$. What is the new median?"
+          },
+          "Options": [
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الوسيط الأصلي.",
+                "En": "original median."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الوسط الأدنى.",
+                "En": "lower middle."
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الوسط الأعلى.",
+                "En": "upper middle."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدد القيمتين الوسطيتين.",
+              "En": "Identify the two middle values."
+            },
+            {
+              "Ar": "احسب متوسطهما بعد المضاعفة.",
+              "En": "Average them after doubling."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نرتب القيم ونحدد الموضع الأوسط مع احتساب التكرار.",
+              "En": "Use the ordered data and middle position, retaining repeated observations."
+            },
+            "FormulaLatex": "m=\\frac{a_3+a_4}{2}",
+            "Steps": [
+              {
+                "Ar": "الوسطان بعد المضاعفة $16,20$، والوسيط $\\frac{16+20}{2}=18$.",
+                "En": "Doubled middle values are $16,20$; median $\\frac{16+20}{2}=18$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m=\\frac{2\\times8+2\\times10}{2}=18$",
+              "En": "$m=\\frac{2\\times8+2\\times10}{2}=18$"
+            },
+            "Result": {
+              "Ar": "$18$",
+              "En": "$18$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الوسيط الأصلي $9$ ومضاعفه $18$.",
+              "En": "original median $9$, doubled $18$."
+            },
+            "CommonError": {
+              "Ar": "الوسيط الأصلي.",
+              "En": "original median."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v96-median-repeated",
+        "PrimarySkillKey": "primary-median",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 18,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "وسيط القيم المتكررة",
+            "En": "Median with repeated values"
+          },
+          "Question": {
+            "Ar": "القيم المرتبة $1,4,4,4,9,12$. أي عبارة صحيحة عن الوسيط؟",
+            "En": "The ordered values are $1,4,4,4,9,12$. Which statement about the median is correct?"
+          },
+          "Options": [
+            {
+              "LatexCode": "m=1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الأصغر.",
+                "En": "minimum."
+              }
+            },
+            {
+              "LatexCode": "m=4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "m=6.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "وسيط بعد حذف التكرار.",
+                "En": "median after removing repeats."
+              }
+            },
+            {
+              "LatexCode": "m=9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الخامسة.",
+                "En": "fifth value."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "العدد زوجي.",
+              "En": "The count is even."
+            },
+            {
+              "Ar": "استخدم الرتبتين الثالثة والرابعة مع احتساب التكرار.",
+              "En": "Use positions three and four, counting repeats."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نرتب القيم ونحدد الموضع الأوسط مع احتساب التكرار.",
+              "En": "Use the ordered data and middle position, retaining repeated observations."
+            },
+            "FormulaLatex": "m=\\frac{a_3+a_4}{2}",
+            "Steps": [
+              {
+                "Ar": "القيمتان الوسطيتان $4,4$، إذن $m=4$.",
+                "En": "Middle values $4,4$, hence $m=4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m=\\frac{4+4}{2}=4$",
+              "En": "$m=\\frac{4+4}{2}=4$"
+            },
+            "Result": {
+              "Ar": "$m=4$",
+              "En": "$m=4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "بالترتيب الأصلي، الموضعان الثالث والرابع كلاهما $4$؛ لذا وسيط القيم الست هو $4$.",
+              "En": "In the original ordered list, positions three and four are both $4$; the median of the six values is therefore $4$."
+            },
+            "CommonError": {
+              "Ar": "الأصغر.",
+              "En": "minimum."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v96-mean-possible-pair",
+        "PrimarySkillKey": "primary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 4,
+          "PrimarySkillId": 19,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختيار زوج يحافظ على المتوسط",
+            "En": "Choosing a pair that preserves the mean"
+          },
+          "Question": {
+            "Ar": "متوسط القيم الثلاث $4,8,12$ هو $8$. أي زوج يمكن إضافته ليبقى المتوسط $8$؟",
+            "En": "The three values $4,8,12$ have mean $8$. Which pair can be added so the mean remains $8$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(2,8)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مجموع الزوج 10 وليس 16.",
+                "En": "The pair sums to 10, not 16."
+              }
+            },
+            {
+              "LatexCode": "(5,9)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مجموع الزوج 14 وليس 16.",
+                "En": "The pair sums to 14, not 16."
+              }
+            },
+            {
+              "LatexCode": "(6,10)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(8,12)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مجموع الزوج 20 وليس 16.",
+                "En": "The pair sums to 20, not 16."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب المجموع المطلوب لخمس قيم.",
+              "En": "Find the required total for five values."
+            },
+            {
+              "Ar": "اطرح مجموع القيم الثلاث.",
+              "En": "Subtract the original total."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم العلاقة بين المتوسط والمجموع وعدد القيم.",
+              "En": "Use the relationship between mean, total and number of observations."
+            },
+            "FormulaLatex": "a+b=5\\times8-3\\times8",
+            "Steps": [
+              {
+                "Ar": "المجموع المطلوب $40$ والأصلي $24$، فيلزم $a+b=16$. الزوج $(6,10)$ وحده يحقق ذلك.",
+                "En": "Required total $40$, original $24$, so $a+b=16$. Only $(6,10)$ works."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a+b=40-24=16$",
+              "En": "$a+b=40-24=16$"
+            },
+            "Result": {
+              "Ar": "$(6,10)$",
+              "En": "$(6,10)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{24+6+10}{5}=8$.",
+              "En": "$\\frac{24+6+10}{5}=8$."
+            },
+            "CommonError": {
+              "Ar": "مجموع الزوج 10 وليس 16.",
+              "En": "The pair sums to 10, not 16."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v100-unlike-units",
+        "PrimarySkillKey": "length",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 321,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "هل يكفي عدّ المكعبات؟",
+            "En": "Is counting the blocks enough?"
+          },
+          "Question": {
+            "Ar": "قاست نور طول كتاب بمكعبات صغيرة متساوية فاحتاجت إلى ستة. وقاس علي طول دفتر بمكعبات كبيرة متساوية فاحتاج إلى أربعة. وضع كلٌّ منهما المكعبات في صف متلاصق غطّى الطول تمامًا. ماذا نعرف عن طول الكتاب مقارنةً بالدفتر؟\nA: الكتاب أطول حتمًا؛ B: الدفتر أطول حتمًا؛ C: الطولان متساويان حتمًا؛ D: نحتاج إلى المقارنة باستعمال وحدة واحدة أو معرفة طولي الوحدتين",
+            "En": "Noor measures a book with six equal small blocks. Ali measures a notebook with four equal large blocks. Each row fits the object’s length exactly, with the blocks touching. What do we know about the two lengths?\nA: The book must be longer; B: The notebook must be longer; C: The lengths must be equal; D: We need to compare using the same unit or know how long both units are"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد المكعبات الأكبر لا يضمن طولاً أكبر عند اختلاف حجم الوحدة.",
+                "En": "A larger count does not guarantee a greater length when units differ."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المكعبات الكبيرة قد تعوض فرق العدد أو لا تعوضه.",
+                "En": "The larger blocks may or may not offset the difference in count."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يوجد معطى يثبت تساوي حاصل ضرب العدد في طول الوحدة.",
+                "En": "Nothing establishes that the products of count and unit length are equal."
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل يغطّي كل مكعب الطول نفسه في الصفين؟",
+              "En": "Does each block cover the same length in both rows?"
+            },
+            {
+              "Ar": "ماذا يحدث لو قاس الطفلان بالمكعبات الصغيرة نفسها؟",
+              "En": "What if both children used the same small blocks?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مقارنة القياسين بالعد تتطلب تساوي الوحدات",
+              "En": "Counts of length units can be compared directly when the units have the same length"
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "استعملت نور عددًا أكبر من المكعبات، لكن مكعباتها أصغر. لا يخبرنا العدد وحده بأي الصفين أطول. إذا قسنا الكتاب والدفتر بالمكعبات نفسها أمكننا مقارنة الطولين.",
+                "En": "Noor used more blocks, but each one was smaller. The counts alone cannot tell us which row was longer. Measuring both objects with the same blocks would allow a fair comparison."
+              }
+            ],
+            "Substitution": {
+              "Ar": "",
+              "En": ""
+            },
+            "Result": {
+              "Ar": "$D$",
+              "En": "$D$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مثال للتأكد: إذا كان طول المكعب الصغير وحدتين والكبير ثلاث وحدات، فالصفان بطول $12$ وحدة. وإذا كان الكبير أربع وحدات بدلاً من ثلاث، يصبح صف الدفتر أطول. وقد يكون صف الكتاب أطول أيضاً إذا كان الصغير ثلاث وحدات والكبير أربعاً. هذه أمثلة مفترضة لا قياسات للكتاب والدفتر.",
+              "En": "Check with imagined block sizes: small blocks of 2 units and large blocks of 3 units give two rows of 12 units. If the large blocks instead have length 4, the notebook row is longer. The book row can also be longer if the small blocks have length 3 and the large ones length 4. These are hypothetical examples, not measured sizes."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة مقارنة عدد المكعبات فقط، مع تجاهل اختلاف طول الوحدة.",
+              "En": "A common mistake is comparing only the number of blocks and ignoring their different lengths."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "v94-table-rule",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract machine input; no physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-corrected-mean",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Readings have no specified measurement unit; mean uses the unspecified unit of the readings, not an invented one."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-remove-reading",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "No measurement unit specified for readings."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-outlier",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract data values, no specified unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v95-median-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Difference of unspecified abstract data; no unit can be inferred."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-shift",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "No measurement unit specified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-scale",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract data, no unit stated."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-median-repeated",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract data, no unit stated."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v96-mean-possible-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Answer is a pair of abstract numbers."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-unlike-units",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "proposedOmissionMask": 7,
+      "rationale": {
+        "Unit": "Choice identifies missing information; no single measured quantity.",
+        "FormulaLatex": "Grade 1 counterexamples establish why counts cannot be compared; no mandatory symbolic formula or numerical substitution into a known measurement.",
+        "Substitution": "Grade 1 counterexamples establish why counts cannot be compared; no mandatory symbolic formula or numerical substitution into a known measurement."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-01",
+    "nextBatch": "P4-02",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units"
+    ],
+    "remainingUnvisitedBatches": 16,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

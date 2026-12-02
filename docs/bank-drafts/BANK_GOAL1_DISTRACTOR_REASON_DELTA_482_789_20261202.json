@@ -1,0 +1,402 @@
+{
+  "status": "TWO_TARGETED_DISTRACTOR_REASON_CORRECTIONS_OFFLINE",
+  "sourceHead": "1875d345e92cc0f3fc04f1693ffd4bc3568a251e",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_CANONICAL_EDITORIAL_NOTATION_OVERLAY_20261201.json",
+      "blob": "4cf58dd1c58a0ed0558ae0f35167a30b19936ddd"
+    },
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_OFFLINE_RELEASE_GATE_MATRIX_20261201.json",
+      "blob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c"
+    },
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_VISUAL_LOCALIZATION_DEPENDENCY_DELTA_20261201.json",
+      "blob": "c6422fb161f57f8f364860a2bd3e484ef3a1f74e"
+    }
+  ],
+  "scope": "Apply only to the canonical proposed EditorialDetailsJson with exact prior-candidate guard. Do not patch live rows. Prior source null metadata, options and other candidate fields preserved. No new approval; all existing release gates remain.",
+  "rows": [
+    {
+      "problemId": 482,
+      "sourceGuards": [
+        {
+          "source": 1,
+          "stem": "517d3125d336dcf7b61fa5b719039c8f",
+          "solution": "206be37fb9875eee977e91ef35ed9f3a",
+          "officialFingerprint": null
+        }
+      ],
+      "originalStem": {
+        "Ar": "إذا أضفنا 5 إلى كل قيمة في مجموعة بيانات، ماذا يحدث للمدى؟",
+        "En": "If 5 is added to every value in a dataset, what happens to the range?"
+      },
+      "originalOptions": [
+        {
+          "correct": false,
+          "id": 1917,
+          "order": 1,
+          "value": "\\text{يزيد بمقدار 5 (Increases by 5)}"
+        },
+        {
+          "correct": false,
+          "id": 1918,
+          "order": 2,
+          "value": "\\text{ينقص بمقدار 5 (Decreases by 5)}"
+        },
+        {
+          "correct": true,
+          "id": 1919,
+          "order": 3,
+          "value": "\\text{لا يتغير (Unchanged)}"
+        },
+        {
+          "correct": false,
+          "id": 1920,
+          "order": 4,
+          "value": "\\text{يتضاعف (Doubles)}"
+        }
+      ],
+      "correctOptionId": 1919,
+      "priorCandidateExpectedEdits": [
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            0,
+            "Reason"
+          ],
+          "optionId": 1917,
+          "order": 1,
+          "before": {
+            "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+            "En": "The shift cancels when subtracting the minimum from the maximum."
+          },
+          "after": {
+            "Ar": "إضافة 5 إلى جميع القيم ترفع الطرفين معاً، فلا تزيد الفرق بينهما بمقدار 5.",
+            "En": "Adding 5 to every value raises both extremes equally; it does not add 5 to their difference."
+          }
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            1,
+            "Reason"
+          ],
+          "optionId": 1918,
+          "order": 2,
+          "before": {
+            "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+            "En": "The shift cancels when subtracting the minimum from the maximum."
+          },
+          "after": {
+            "Ar": "لا نطرح 5 من المدى؛ القيمة الصغرى والعظمى كلتاهما زادت بالمقدار نفسه.",
+            "En": "Do not subtract 5 from the range; both the minimum and maximum increased by the same amount."
+          }
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            3,
+            "Reason"
+          ],
+          "optionId": 1920,
+          "order": 4,
+          "before": {
+            "Ar": "يُلغى مقدار الإزاحة عند طرح القيمة الصغرى من العظمى.",
+            "En": "The shift cancels when subtracting the minimum from the maximum."
+          },
+          "after": {
+            "Ar": "الإضافة ليست ضرباً في 2. مثلاً، المدى بين 2 و8 يساوي 6، وبعد الإضافة يبقى مدى 7 و13 مساوياً 6.",
+            "En": "Adding a constant is not multiplication by 2. For example, the range of 2 and 8 is 6, and the range of 7 and 13 is still 6."
+          }
+        }
+      ],
+      "correctedEditorialDetailsJson": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب تعريف المدى.",
+            "En": "Write the definition of the range."
+          },
+          {
+            "Ar": "أضف 5 إلى القيمتين العظمى والصغرى.",
+            "En": "Add 5 to both extrema."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "إزاحة كل البيانات بالمقدار نفسه لا تغير الفرق بين الطرفين.",
+            "En": "Shifting every observation by the same amount preserves the difference between extremes."
+          },
+          "FormulaLatex": "R=x_{\\max}-x_{\\min}",
+          "Steps": [
+            {
+              "Ar": "القيمة العظمى الجديدة هي العظمى القديمة زائد 5.",
+              "En": "The new maximum is the old maximum plus 5."
+            },
+            {
+              "Ar": "القيمة الصغرى الجديدة هي الصغرى القديمة زائد 5.",
+              "En": "The new minimum is the old minimum plus 5."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$",
+            "En": "$R'=(x_{\\max}+5)-(x_{\\min}+5)=R$"
+          },
+          "Result": {
+            "Ar": "لا يتغير المدى.",
+            "En": "The range is unchanged."
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "مثلاً: مدى 2 و8 هو 6، ومدى 7 و13 هو 6 أيضاً.",
+            "En": "For example, the range of 2 and 8 is 6, and that of 7 and 13 is also 6."
+          },
+          "CommonError": {
+            "Ar": "لا تضف 5 إلى المدى نفسه؛ الإضافة تطبق على الطرفين.",
+            "En": "Do not add 5 to the range itself; both extremes shift."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "إضافة 5 إلى جميع القيم ترفع الطرفين معاً، فلا تزيد الفرق بينهما بمقدار 5.",
+              "En": "Adding 5 to every value raises both extremes equally; it does not add 5 to their difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا نطرح 5 من المدى؛ القيمة الصغرى والعظمى كلتاهما زادت بالمقدار نفسه.",
+              "En": "Do not subtract 5 from the range; both the minimum and maximum increased by the same amount."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "الإضافة ليست ضرباً في 2. مثلاً، المدى بين 2 و8 يساوي 6، وبعد الإضافة يبقى مدى 7 و13 مساوياً 6.",
+              "En": "Adding a constant is not multiplication by 2. For example, the range of 2 and 8 is 6, and the range of 7 and 13 is still 6."
+            }
+          }
+        ]
+      },
+      "derivation": "Translation of a data set preserves the range: (max+5)-(min+5)=max-min. The original three distractor reasons are identical, and do not distinguish treating a translation as an increase, decrease or scaling. A zero range remains zero; doubling is not a general rule.",
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL",
+        "BILINGUAL_OPTION_CONTRACT_RENDER_APPROVAL",
+        "OPTION_SEMANTIC_APPROVAL",
+        "OTHER_FAMILY_DEPENDENCIES"
+      ],
+      "executionAllowed": false,
+      "humanApproval": false
+    },
+    {
+      "problemId": 789,
+      "sourceGuards": [
+        {
+          "source": 1,
+          "stem": "b34be4e7f30b0e76c5955b892cef61fd",
+          "solution": "ecffc3d081a6ba5890c66dbce809956c",
+          "officialFingerprint": null
+        },
+        {
+          "source": 2,
+          "stem": "b34be4e7f30b0e76c5955b892cef61fd",
+          "officialFingerprint": null
+        }
+      ],
+      "originalStem": {
+        "Ar": "لإثبات: إذا كان n² زوجياً فإن n زوجي، ما العبارة التي تكفي لإثباتها بالمقابل المنطقي؟",
+        "En": "To prove 'if n² is even, then n is even', which contrapositive statement can be proved instead?"
+      },
+      "originalOptions": [
+        {
+          "correct": true,
+          "id": 3145,
+          "order": 1,
+          "value": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3146,
+          "order": 2,
+          "value": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3147,
+          "order": 3,
+          "value": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}"
+        },
+        {
+          "correct": false,
+          "id": 3148,
+          "order": 4,
+          "value": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}"
+        }
+      ],
+      "correctOptionId": 3145,
+      "priorCandidateExpectedEdits": [
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            2,
+            "Reason"
+          ],
+          "optionId": 3147,
+          "order": 3,
+          "before": {
+            "Ar": "هذه العبارة تعكس نتيجة الاستلزام الأصلي دون نفي المقدمة.",
+            "En": "This reverses the original conclusion without negating the premise."
+          },
+          "after": {
+            "Ar": "هذه العبارة تنفي النتيجة فقط وتُبقي المقدمة كما هي، وليست المقابل المنطقي. فعند $n=2$ يكون مربعه زوجياً والعدد نفسه زوجياً.",
+            "En": "This negates only the conclusion and keeps the premise; it is not the contrapositive. For $n=2$, both the square and the integer are even."
+          }
+        },
+        {
+          "path": [
+            "EditorialDetailsJson",
+            "Distractors",
+            3,
+            "Reason"
+          ],
+          "optionId": 3148,
+          "order": 4,
+          "before": {
+            "Ar": "مربع العدد الزوجي لا يكون فردياً، وهذه ليست صيغة المقابل.",
+            "En": "An even integer cannot have an odd square, and this is not the contrapositive."
+          },
+          "after": {
+            "Ar": "هذه العبارة تنفي المقدمة فقط وتُبقي النتيجة كما هي. عند $n=1$ يكون المربع فردياً والعدد نفسه فردياً، لا زوجياً.",
+            "En": "This negates only the premise and keeps the conclusion. For $n=1$, both the square and the integer are odd, not even."
+          }
+        }
+      ],
+      "correctedEditorialDetailsJson": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد المقدمة والنتيجة.",
+            "En": "Identify the antecedent and consequent."
+          },
+          {
+            "Ar": "بدّل موضعيهما وانفِ كليهما.",
+            "En": "Reverse and negate both."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "المقابل المنطقي مكافئ للاستلزام الأصلي.",
+            "En": "The contrapositive is logically equivalent to the original implication."
+          },
+          "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+          "Steps": [
+            {
+              "Ar": "نفي زوجية العدد الصحيح هو فرديته.",
+              "En": "An integer is not even exactly when it is odd."
+            },
+            {
+              "Ar": "نبدأ بفردية العدد ونثبت فردية مربعه.",
+              "En": "Start with oddness of the integer and prove oddness of its square."
+            }
+          ],
+          "Substitution": {
+            "Ar": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$",
+            "En": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$"
+          },
+          "Result": {
+            "Ar": "إذا كان العدد فردياً فمربعه فردي.",
+            "En": "If the integer is odd, its square is odd."
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "إذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.",
+            "En": "If $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd."
+          },
+          "CommonError": {
+            "Ar": "لا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+            "En": "Do not confuse contraposition with the converse or negating only the antecedent."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "مربع العدد الزوجي زوجي لا فردي.",
+              "En": "An even integer has an even square."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه العبارة تنفي النتيجة فقط وتُبقي المقدمة كما هي، وليست المقابل المنطقي. فعند $n=2$ يكون مربعه زوجياً والعدد نفسه زوجياً.",
+              "En": "This negates only the conclusion and keeps the premise; it is not the contrapositive. For $n=2$, both the square and the integer are even."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه العبارة تنفي المقدمة فقط وتُبقي النتيجة كما هي. عند $n=1$ يكون المربع فردياً والعدد نفسه فردياً، لا زوجياً.",
+              "En": "This negates only the premise and keeps the conclusion. For $n=1$, both the square and the integer are odd, not even."
+            }
+          }
+        ]
+      },
+      "derivation": "For P = n² is even and Q = n is even, option 3 is P ⇒ ¬Q, not a reversal of either premise or conclusion. The correct contrapositive is ¬Q ⇒ ¬P. Example n=2 refutes option 3. Option 4 is ¬P ⇒ Q, refuted by n=1.",
+      "remainingGates": [
+        "PRODUCTION_FREEZE",
+        "OFFICIAL_SOURCE_FINGERPRINT_AND_APPROVAL",
+        "BILINGUAL_OPTION_CONTRACT_RENDER_APPROVAL",
+        "OPTION_SEMANTIC_APPROVAL",
+        "OTHER_FAMILY_DEPENDENCIES"
+      ],
+      "executionAllowed": false,
+      "humanApproval": false
+    }
+  ],
+  "summary": {
+    "correctedProblems": 2,
+    "correctedDistractorReasons": 5,
+    "changedCorrectOptions": 0,
+    "changedOriginalOptionValues": 0,
+    "humanApproved": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "next": "Continue only on independent actionable gates. P1-01 visual and human acceptance remain blocked on review environment and human reviewer."
+}

@@ -1,0 +1,627 @@
+{
+  "status": "PUBLISHED_BANK_STEM_SCREEN_COMPLETE_EDITORIAL_AND_NEAR_REVIEW_HOLD",
+  "sourceHead": "4f55da3f9df85ef23083911d5ef9b2c906b6c3c2",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V94_V98_PREFLIGHT_20261201.json",
+      "blob": "0b075445740a3b54192542fd44b7774754bbff57"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V99_V101_PREFLIGHT_20261201.json",
+      "blob": "bda9a74efd5fc3ee8f798e7489bb157f8c888829"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V102_V105_OFFLINE_20261201.json",
+      "blob": "16b348b177b2b73f7f921ece6b121eb594b842d9"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "blob": "5eca385c8f877e370e2e3164690012daa7623803"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "blob": "cd63e69b8eacb54a90e078a630240c97ac53aa22"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "blob": "d15edce4a15fc1db9e032928d8431aa37bd61906"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "blob": "aff063aac3f419e075dd98d881d94595960a5048"
+    }
+  ],
+  "summary": {
+    "additions": 254,
+    "liveProblemRows": 1617,
+    "uniqueLiveIds": 1617,
+    "liveMissingOrRedacted": 0,
+    "pairsCompared": 410718,
+    "exactMatches": 0,
+    "nearCandidates": 29,
+    "nearAdditionKeys": 11,
+    "countsAndMaxIdStable": true,
+    "productionWrites": 0
+  },
+  "pages": [
+    {
+      "first": 3,
+      "last": 303,
+      "count": 300,
+      "truncated": false
+    },
+    {
+      "first": 304,
+      "last": 865,
+      "count": 300,
+      "truncated": false
+    },
+    {
+      "first": 866,
+      "last": 1905,
+      "count": 300,
+      "truncated": false
+    },
+    {
+      "first": 1906,
+      "last": 2504,
+      "count": 300,
+      "truncated": false
+    },
+    {
+      "first": 2518,
+      "last": 3123,
+      "count": 300,
+      "truncated": false
+    },
+    {
+      "first": 3124,
+      "last": 3331,
+      "count": 117,
+      "truncated": false
+    }
+  ],
+  "snapshotBounds": {
+    "expectedCount": 1617,
+    "maxProblemId": 3331,
+    "after": {
+      "max_id": 3331,
+      "n": 1617
+    }
+  },
+  "method": {
+    "exact": "normalized NFKC, case, Arabic diacritics/alef, whitespace; current full stems, pre-choice stems and source stems when present",
+    "near": "numeric-masked Jaccard token set, threshold 0.72 global or 0.58 same category, current stem only",
+    "limitation": "Not transactional snapshot; count/max stability does not detect same-row edits. Near screen is not proof of semantic uniqueness."
+  },
+  "exact": [],
+  "near": [
+    {
+      "key": "v95-median-outlier",
+      "liveId": 2120,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.727,
+        "En": 0.643
+      },
+      "question": {
+        "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+        "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+      },
+      "liveQuestion": {
+        "Ar": "البيانات المرتبة هي 2، 5، 7، 9، 12. أضيفت القيمة 20. ما الوسيط الجديد؟",
+        "En": "The sorted data are 2,5,7,9,12. The value 20 is added. What is the new median?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "v95-median-outlier",
+      "liveId": 2327,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.357,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+        "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+      },
+      "liveQuestion": {
+        "Ar": "القيم 2،4،7،9،13. استُبدلت 4 بالقيمة 11. ما الوسيط بعد إعادة الترتيب؟",
+        "En": "The values are 2,4,7,9,13. The value 4 is replaced by 11. What is the median after reordering?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 613,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.25,
+        "En": 0.609
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مساحة مثلث 42 سم² وقاعدته 12 سم. ما ارتفاعه بالسنتيمتر؟",
+        "En": "A triangle has area 42 cm² and base 12 cm. What is its height in centimeters?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 615,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.154,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 3313,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.318,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مساحة مثلث $45\\,\\mathrm{cm}^2$ وارتفاعه العمودي $9\\,\\mathrm{cm}$. ما طول قاعدته بوحدة $\\mathrm{cm}$؟",
+        "En": "A triangle has area $45\\,\\mathrm{cm}^2$ and perpendicular height $9\\,\\mathrm{cm}$. What is its base length in $\\mathrm{cm}$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 14,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة: $3x - 5 = 16$",
+        "En": "Solve the equation: $3x - 5 = 16$"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 58,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 621,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.714,
+        "En": 0.5
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة: 4(x − 3) = 28.",
+        "En": "Solve 4(x − 3) = 28."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 2164,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.444
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة $\\frac34x-2=7$.",
+        "En": "Solve $\\frac34x-2=7$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "liveId": 1994,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.667,
+        "En": 0.818
+      },
+      "question": {
+        "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما مجموعة حلول المتباينة $4x+5\\le2x+13$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $4x+5\\le2x+13$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "liveId": 2049,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.538,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما مجموعة حلول المتباينة $3(x+2)<3x+5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $3(x+2)<3x+5$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "liveId": 1664,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.429,
+        "En": 0.727
+      },
+      "question": {
+        "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+        "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+      },
+      "liveQuestion": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 21,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.6,
+        "En": 0.286
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_2 32$.",
+        "En": "Find the value of $\\log_2 32$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 41,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.75,
+        "En": 0.2
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $2^5$؟",
+        "En": "What is $2^5$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 61,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.6,
+        "En": 1
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_3 81$.",
+        "En": "Evaluate $\\log_3 81$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 637,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.75
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_5(\\frac{1}{125})$.",
+        "En": "Evaluate $\\log_5(\\frac{1}{125})$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 638,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 1,
+        "En": 0.4
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $\\log_4(2)$؟",
+        "En": "What is $\\log_4(2)$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 765,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.75,
+        "En": 0.125
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة (−4)³؟",
+        "En": "What is the value of (−4)³?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "liveId": 25,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.778,
+        "En": 0.545
+      },
+      "question": {
+        "Ar": "أوجد $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+        "En": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد التكامل $\\int (2x + 3) \\, dx$.",
+        "En": "Find the integral $\\int (2x + 3) \\, dx$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "liveId": 2082,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.455,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "أوجد $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+        "En": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$."
+      },
+      "liveQuestion": {
+        "Ar": "احسب $\\int_0^1\\frac{2x}{(1+x^2)^2}\\,dx$.",
+        "En": "Evaluate $\\int_0^1\\frac{2x}{(1+x^2)^2}\\,dx$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 74,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=2x+3\\)، أوجد \\(f(2)\\).",
+        "En": "If \\(f(x)=2x+3\\), find \\(f(2)\\)."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 89,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=3x+4\\)، أوجد \\(f(3)\\).",
+        "En": "If \\(f(x)=3x+4\\), find \\(f(3)\\)."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 104,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=4x+5\\)، أوجد \\(f(4)\\).",
+        "En": "If \\(f(x)=4x+5\\), find \\(f(4)\\)."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 119,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=5x+6\\)، أوجد \\(f(5)\\).",
+        "En": "If \\(f(x)=5x+6\\), find \\(f(5)\\)."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 134,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=6x+7\\)، أوجد \\(f(6)\\).",
+        "En": "If \\(f(x)=6x+7\\), find \\(f(6)\\)."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v124-grade-12-different-bases",
+      "liveId": 2630,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.636,
+        "En": 0.636
+      },
+      "question": {
+        "Ar": "حل $8^{x-1}=4^{x+2}$ في الأعداد الحقيقية.",
+        "En": "Solve $8^{x-1}=4^{x+2}$ over the reals."
+      },
+      "liveQuestion": {
+        "Ar": "حل $\\log_2(x)+\\log_2(x-2)=3$ في الأعداد الحقيقية.",
+        "En": "Solve $\\log_2(x)+\\log_2(x-2)=3$ over the reals."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "liveId": 61,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.75
+      },
+      "question": {
+        "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+        "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_3 81$.",
+        "En": "Evaluate $\\log_3 81$."
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "liveId": 638,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.8,
+        "En": 0.333
+      },
+      "question": {
+        "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+        "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $\\log_4(2)$؟",
+        "En": "What is $\\log_4(2)$?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    },
+    {
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "liveId": 2503,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.2,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "ما القيمة العظمى لـ $3\\cos t+4\\sin t$ لجميع قيم $t$؟",
+        "En": "What is the maximum of $3\\cos t+4\\sin t$ over real $t$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما أكبر قيمة لـ $\\sin^2\\theta\\cos^2\\theta$ عندما تكون θ زاوية حقيقية؟",
+        "En": "What is the maximum of $\\sin^2\\theta\\cos^2\\theta$ over real θ?"
+      },
+      "decision": "REVIEW_REQUIRED"
+    }
+  ],
+  "holds": [
+    "Editorial draft/Wizard stems not screened in this run.",
+    "Manually adjudicate near candidates; do not assume duplicates.",
+    "Runtime, import and visual checks remain pending. No production writes."
+  ]
+}

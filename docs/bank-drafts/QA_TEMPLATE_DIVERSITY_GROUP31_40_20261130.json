@@ -1,0 +1,2130 @@
+{
+  "status": "READ_ONLY_SOURCE_QA_AND_OFFLINE_CONCEPTS",
+  "sourceHead": "c35d28d496c46889804d3d9fcfa9b45c67dabe42",
+  "templateSourceBlob": "b08e0f1840a63ce0d053196d9acb32b8ac5974da",
+  "summary": {
+    "groupsReviewed": 10,
+    "uniqueQuestionsReviewed": 50,
+    "keysVerifiedUnderIntendedAssumptions": 50,
+    "uniqueOptionsPassed": 50,
+    "highPriorityGroups": 7,
+    "sourceHoldsGroups": 3,
+    "conceptDrafts": 10,
+    "cumulativeGroups": 40,
+    "cumulativeUniqueQuestions": 200,
+    "remainingGroups": 28
+  },
+  "records": [
+    {
+      "groupIndex": 31,
+      "ids": [
+        83,
+        98,
+        113,
+        128,
+        143
+      ],
+      "skill": "Exponential differential equation",
+      "finding": "All growth coefficients positive and initial time zero; #83 already has a semantic duplicate proposal, so do not replace or create a competing patch.",
+      "retainExampleId": 98,
+      "priority": "HIGH",
+      "sourceHolds": [
+        "Coordinate #83 with SEMANTIC_DUPLICATE_REMEDIATION_20261130.json; candidate is an independent concept, not a competing patch."
+      ],
+      "reviewedMembers": [
+        {
+          "id": 83,
+          "stage": 4,
+          "category": 15,
+          "stemGuard": "b351fd988e493dcb39328f7a3d31e2bd",
+          "options": [
+            {
+              "c": false,
+              "id": 321,
+              "v": "2+1x"
+            },
+            {
+              "c": true,
+              "id": 322,
+              "v": "2e^{1x}"
+            },
+            {
+              "c": false,
+              "id": 323,
+              "v": "2e^{-1x}"
+            },
+            {
+              "c": false,
+              "id": 324,
+              "v": "e^{1x}"
+            }
+          ],
+          "derivedAnswer": "2e^{1x}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 98,
+          "stage": 4,
+          "category": 15,
+          "stemGuard": "de38631400436688b3120171036695ab",
+          "options": [
+            {
+              "c": true,
+              "id": 381,
+              "v": "3e^{2x}"
+            },
+            {
+              "c": false,
+              "id": 382,
+              "v": "3e^{-2x}"
+            },
+            {
+              "c": false,
+              "id": 383,
+              "v": "e^{2x}"
+            },
+            {
+              "c": false,
+              "id": 384,
+              "v": "3+2x"
+            }
+          ],
+          "derivedAnswer": "3e^{2x}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 113,
+          "stage": 4,
+          "category": 15,
+          "stemGuard": "bb7a555c1411df00d2d6c649251a78aa",
+          "options": [
+            {
+              "c": false,
+              "id": 441,
+              "v": "4e^{-3x}"
+            },
+            {
+              "c": false,
+              "id": 442,
+              "v": "e^{3x}"
+            },
+            {
+              "c": false,
+              "id": 443,
+              "v": "4+3x"
+            },
+            {
+              "c": true,
+              "id": 444,
+              "v": "4e^{3x}"
+            }
+          ],
+          "derivedAnswer": "4e^{3x}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 128,
+          "stage": 4,
+          "category": 15,
+          "stemGuard": "ad9c8081f10b92d93d1ba01ab4d3a1d0",
+          "options": [
+            {
+              "c": false,
+              "id": 501,
+              "v": "e^{4x}"
+            },
+            {
+              "c": false,
+              "id": 502,
+              "v": "5+4x"
+            },
+            {
+              "c": true,
+              "id": 503,
+              "v": "5e^{4x}"
+            },
+            {
+              "c": false,
+              "id": 504,
+              "v": "5e^{-4x}"
+            }
+          ],
+          "derivedAnswer": "5e^{4x}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 143,
+          "stage": 4,
+          "category": 15,
+          "stemGuard": "7438d1cc17adfdf5a774420f56e60ae3",
+          "options": [
+            {
+              "c": false,
+              "id": 561,
+              "v": "6+5x"
+            },
+            {
+              "c": true,
+              "id": 562,
+              "v": "6e^{5x}"
+            },
+            {
+              "c": false,
+              "id": 563,
+              "v": "6e^{-5x}"
+            },
+            {
+              "c": false,
+              "id": 564,
+              "v": "e^{5x}"
+            }
+          ],
+          "derivedAnswer": "6e^{5x}",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $y'=-2y$ و$y(1)=3$، فما الحل؟",
+        "en": "Given $y'=-2y$ and $y(1)=3$, find the solution.",
+        "options": [
+          {
+            "value": "3e^{-2(x-1)}",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "3e^{-2x}",
+            "correct": false,
+            "reason": {
+              "ar": "لم يراعِ الشرط عند x=1.",
+              "en": "Ignores the initial condition at x=1."
+            }
+          },
+          {
+            "value": "3e^{2(x-1)}",
+            "correct": false,
+            "reason": {
+              "ar": "عكس إشارة معامل المعادلة.",
+              "en": "Reverses the differential coefficient's sign."
+            }
+          },
+          {
+            "value": "3-2(x-1)",
+            "correct": false,
+            "reason": {
+              "ar": "افترض معدل تغير ثابتاً بدلاً من تناسبه مع y.",
+              "en": "Assumes a constant derivative instead of one proportional to y."
+            }
+          }
+        ],
+        "key": "3e^{-2(x-1)}",
+        "proof": "y=C e^{-2x}; initial condition yields C=3e^2.",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 32,
+      "ids": [
+        271,
+        283,
+        295,
+        307,
+        319
+      ],
+      "skill": "Quadratic factorization",
+      "finding": "All factors consecutive positive integers; no mixed signs or non-monic examples.",
+      "retainExampleId": 271,
+      "priority": "HIGH",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 271,
+          "stage": 3,
+          "category": 9,
+          "stemGuard": "33267a4192a71c9ff5a6fde6624e525b",
+          "options": [
+            {
+              "c": true,
+              "id": 1073,
+              "v": "(x+2)(x+3)"
+            },
+            {
+              "c": false,
+              "id": 1074,
+              "v": "(x-2)(x-3)"
+            },
+            {
+              "c": false,
+              "id": 1075,
+              "v": "(x+2)(x-3)"
+            },
+            {
+              "c": false,
+              "id": 1076,
+              "v": "(x+1)(x+6)"
+            }
+          ],
+          "derivedAnswer": "(x+2)(x+3)",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 283,
+          "stage": 3,
+          "category": 9,
+          "stemGuard": "33fb21e1f087e9f0c938701a187b2e30",
+          "options": [
+            {
+              "c": false,
+              "id": 1121,
+              "v": "(x-3)(x-4)"
+            },
+            {
+              "c": false,
+              "id": 1122,
+              "v": "(x+3)(x-4)"
+            },
+            {
+              "c": false,
+              "id": 1123,
+              "v": "(x+1)(x+12)"
+            },
+            {
+              "c": true,
+              "id": 1124,
+              "v": "(x+3)(x+4)"
+            }
+          ],
+          "derivedAnswer": "(x+3)(x+4)",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 295,
+          "stage": 3,
+          "category": 9,
+          "stemGuard": "3169ad8442d044c51e4061113ba9a2b2",
+          "options": [
+            {
+              "c": false,
+              "id": 1169,
+              "v": "(x+4)(x-5)"
+            },
+            {
+              "c": false,
+              "id": 1170,
+              "v": "(x+1)(x+20)"
+            },
+            {
+              "c": true,
+              "id": 1171,
+              "v": "(x+4)(x+5)"
+            },
+            {
+              "c": false,
+              "id": 1172,
+              "v": "(x-4)(x-5)"
+            }
+          ],
+          "derivedAnswer": "(x+4)(x+5)",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 307,
+          "stage": 3,
+          "category": 9,
+          "stemGuard": "396409f4afb5c3cbb127e53e5ba1431c",
+          "options": [
+            {
+              "c": false,
+              "id": 1217,
+              "v": "(x+1)(x+30)"
+            },
+            {
+              "c": true,
+              "id": 1218,
+              "v": "(x+5)(x+6)"
+            },
+            {
+              "c": false,
+              "id": 1219,
+              "v": "(x-5)(x-6)"
+            },
+            {
+              "c": false,
+              "id": 1220,
+              "v": "(x+5)(x-6)"
+            }
+          ],
+          "derivedAnswer": "(x+5)(x+6)",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 319,
+          "stage": 3,
+          "category": 9,
+          "stemGuard": "110c9994d247f36d5cb55980195e0b45",
+          "options": [
+            {
+              "c": true,
+              "id": 1265,
+              "v": "(x+6)(x+7)"
+            },
+            {
+              "c": false,
+              "id": 1266,
+              "v": "(x-6)(x-7)"
+            },
+            {
+              "c": false,
+              "id": 1267,
+              "v": "(x+6)(x-7)"
+            },
+            {
+              "c": false,
+              "id": 1268,
+              "v": "(x+1)(x+42)"
+            }
+          ],
+          "derivedAnswer": "(x+6)(x+7)",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "حلّل $2x^2+x-6$ إلى عوامل.",
+        "en": "Factor $2x^2+x-6$.",
+        "options": [
+          {
+            "value": "(2x-3)(x+2)",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "(2x+3)(x-2)",
+            "correct": false,
+            "reason": {
+              "ar": "ينتج الحد الخطي -x.",
+              "en": "Produces linear term -x."
+            }
+          },
+          {
+            "value": "(2x-2)(x+3)",
+            "correct": false,
+            "reason": {
+              "ar": "ينتج الحد الخطي 4x.",
+              "en": "Produces linear term 4x."
+            }
+          },
+          {
+            "value": "(2x+3)(x+2)",
+            "correct": false,
+            "reason": {
+              "ar": "ينتج ثابتاً موجباً.",
+              "en": "Produces a positive constant term."
+            }
+          }
+        ],
+        "key": "(2x-3)(x+2)",
+        "proof": "Expansion gives 2x²+x-6; other middle coefficients -1,4,7 respectively; last constant +6.",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 33,
+      "ids": [
+        215,
+        227,
+        239,
+        251,
+        263
+      ],
+      "skill": "Percentage discount amount",
+      "finding": "Rates and prices vary, but distractors mostly numeric offsets and no reverse calculation.",
+      "retainExampleId": 215,
+      "priority": "MEDIUM",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 215,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "503a5ff5414ee5c8562f35d40ffbf0ba",
+          "options": [
+            {
+              "c": true,
+              "id": 849,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 850,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 851,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 852,
+              "v": "8"
+            }
+          ],
+          "derivedAnswer": "10",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 227,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "81b81f21f1a4567528c712e3967bd814",
+          "options": [
+            {
+              "c": false,
+              "id": 897,
+              "v": "25"
+            },
+            {
+              "c": false,
+              "id": 898,
+              "v": "27"
+            },
+            {
+              "c": false,
+              "id": 899,
+              "v": "22"
+            },
+            {
+              "c": true,
+              "id": 900,
+              "v": "24"
+            }
+          ],
+          "derivedAnswer": "24",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 239,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "bb98cfe577a43b64acd20806f30e25ef",
+          "options": [
+            {
+              "c": false,
+              "id": 945,
+              "v": "38"
+            },
+            {
+              "c": false,
+              "id": 946,
+              "v": "33"
+            },
+            {
+              "c": true,
+              "id": 947,
+              "v": "35"
+            },
+            {
+              "c": false,
+              "id": 948,
+              "v": "36"
+            }
+          ],
+          "derivedAnswer": "35",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 251,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "3b8925b90580c95f107441e0ddfde3a1",
+          "options": [
+            {
+              "c": false,
+              "id": 993,
+              "v": "62"
+            },
+            {
+              "c": true,
+              "id": 994,
+              "v": "64"
+            },
+            {
+              "c": false,
+              "id": 995,
+              "v": "65"
+            },
+            {
+              "c": false,
+              "id": 996,
+              "v": "67"
+            }
+          ],
+          "derivedAnswer": "64",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 263,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "3b0b0ae9bc9381c5482d279c9a198d64",
+          "options": [
+            {
+              "c": true,
+              "id": 1041,
+              "v": "90"
+            },
+            {
+              "c": false,
+              "id": 1042,
+              "v": "91"
+            },
+            {
+              "c": false,
+              "id": 1043,
+              "v": "93"
+            },
+            {
+              "c": false,
+              "id": 1044,
+              "v": "88"
+            }
+          ],
+          "derivedAnswer": "90",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "خُفّض ثمن سلعة بنسبة $15\\%$ فبلغ مقدار الخصم 18 وحدة نقدية. ما الثمن قبل الخصم؟",
+        "en": "A 15% discount amounts to 18 currency units. What was the original price?",
+        "options": [
+          {
+            "value": "102",
+            "correct": false,
+            "reason": {
+              "ar": "حسب الثمن بعد الخصم بدلاً من الأصلي.",
+              "en": "Gives the discounted price rather than the original."
+            }
+          },
+          {
+            "value": "120",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "138",
+            "correct": false,
+            "reason": {
+              "ar": "أضاف مقدار الخصم إلى الثمن الأصلي الصحيح.",
+              "en": "Adds the discount to the correct original price."
+            }
+          },
+          {
+            "value": "270",
+            "correct": false,
+            "reason": {
+              "ar": "ضرب 18 في 15 بدلاً من القسمة على 0.15.",
+              "en": "Multiplies 18 by 15 rather than dividing by 0.15."
+            }
+          }
+        ],
+        "key": "120",
+        "proof": "0.15p=18 => p=120",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 34,
+      "ids": [
+        156,
+        168,
+        180,
+        192,
+        204
+      ],
+      "skill": "Triangle angle sum",
+      "finding": "All given angles rise and third decreases; no consistency or inverse angle relation.",
+      "retainExampleId": 156,
+      "priority": "MEDIUM",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 156,
+          "stage": 1,
+          "category": 3,
+          "stemGuard": "5e85baaf08d7ba2de797654810934cdc",
+          "options": [
+            {
+              "c": false,
+              "id": 613,
+              "v": "71"
+            },
+            {
+              "c": false,
+              "id": 614,
+              "v": "73"
+            },
+            {
+              "c": false,
+              "id": 615,
+              "v": "68"
+            },
+            {
+              "c": true,
+              "id": 616,
+              "v": "70"
+            }
+          ],
+          "derivedAnswer": "70",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 168,
+          "stage": 1,
+          "category": 3,
+          "stemGuard": "515347844146d39f09c4863f1574ccb5",
+          "options": [
+            {
+              "c": false,
+              "id": 661,
+              "v": "63"
+            },
+            {
+              "c": false,
+              "id": 662,
+              "v": "58"
+            },
+            {
+              "c": true,
+              "id": 663,
+              "v": "60"
+            },
+            {
+              "c": false,
+              "id": 664,
+              "v": "61"
+            }
+          ],
+          "derivedAnswer": "60",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 180,
+          "stage": 1,
+          "category": 3,
+          "stemGuard": "9570888846cf999d747674ae84d03a4e",
+          "options": [
+            {
+              "c": false,
+              "id": 709,
+              "v": "48"
+            },
+            {
+              "c": true,
+              "id": 710,
+              "v": "50"
+            },
+            {
+              "c": false,
+              "id": 711,
+              "v": "51"
+            },
+            {
+              "c": false,
+              "id": 712,
+              "v": "53"
+            }
+          ],
+          "derivedAnswer": "50",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 192,
+          "stage": 1,
+          "category": 3,
+          "stemGuard": "2f2b44ea35f8515e601ed64af7a8889e",
+          "options": [
+            {
+              "c": true,
+              "id": 757,
+              "v": "40"
+            },
+            {
+              "c": false,
+              "id": 758,
+              "v": "41"
+            },
+            {
+              "c": false,
+              "id": 759,
+              "v": "43"
+            },
+            {
+              "c": false,
+              "id": 760,
+              "v": "38"
+            }
+          ],
+          "derivedAnswer": "40",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 204,
+          "stage": 1,
+          "category": 3,
+          "stemGuard": "a01220c9d69423bce12c5b46b6634503",
+          "options": [
+            {
+              "c": false,
+              "id": 805,
+              "v": "31"
+            },
+            {
+              "c": false,
+              "id": 806,
+              "v": "33"
+            },
+            {
+              "c": false,
+              "id": 807,
+              "v": "28"
+            },
+            {
+              "c": true,
+              "id": 808,
+              "v": "30"
+            }
+          ],
+          "derivedAnswer": "30",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "في مثلث، قياس زاويتين متساوٍ، وقياس الزاوية الثالثة $40^\\circ$. ما قياس كل زاوية من الزاويتين المتساويتين؟",
+        "en": "Two angles of a triangle are equal and the third is 40°. What is the measure of each equal angle?",
+        "options": [
+          {
+            "value": "40",
+            "correct": false,
+            "reason": {
+              "ar": "كرر الزاوية المعطاة.",
+              "en": "Repeats the given angle."
+            }
+          },
+          {
+            "value": "70",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "80",
+            "correct": false,
+            "reason": {
+              "ar": "طرح 40 من نصف غير صحيح للمجموع.",
+              "en": "Incorrectly partitions the angle sum."
+            }
+          },
+          {
+            "value": "140",
+            "correct": false,
+            "reason": {
+              "ar": "لم يقسم مجموع الزاويتين على 2.",
+              "en": "Does not halve the remaining angle sum."
+            }
+          }
+        ],
+        "key": "70",
+        "proof": "(180-40)/2=70",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 35,
+      "ids": [
+        159,
+        171,
+        183,
+        195,
+        207
+      ],
+      "skill": "Single-draw probability",
+      "finding": "Both counts rise together; original stems do not explicitly say uniform random draw, and singular/dual Arabic forms need review.",
+      "retainExampleId": 159,
+      "priority": "HIGH",
+      "sourceHolds": [
+        "Specify uniformly random draw; reconcile Arabic count grammar and prior #159 editorial repair."
+      ],
+      "reviewedMembers": [
+        {
+          "id": 159,
+          "stage": 1,
+          "category": 4,
+          "stemGuard": "b71a221ba015f11993decce17c7ff956",
+          "options": [
+            {
+              "c": false,
+              "id": 625,
+              "v": "\\frac{2}{7}"
+            },
+            {
+              "c": false,
+              "id": 626,
+              "v": "\\frac{1}{8}"
+            },
+            {
+              "c": true,
+              "id": 627,
+              "v": "\\frac{1}{7}"
+            },
+            {
+              "c": false,
+              "id": 628,
+              "v": "\\frac{6}{7}"
+            }
+          ],
+          "derivedAnswer": "\\frac{1}{7}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 171,
+          "stage": 1,
+          "category": 4,
+          "stemGuard": "4013e765ee589aa7d0cd517f483db733",
+          "options": [
+            {
+              "c": false,
+              "id": 673,
+              "v": "\\frac{2}{10}"
+            },
+            {
+              "c": true,
+              "id": 674,
+              "v": "\\frac{2}{9}"
+            },
+            {
+              "c": false,
+              "id": 675,
+              "v": "\\frac{7}{9}"
+            },
+            {
+              "c": false,
+              "id": 676,
+              "v": "\\frac{3}{9}"
+            }
+          ],
+          "derivedAnswer": "\\frac{2}{9}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 183,
+          "stage": 1,
+          "category": 4,
+          "stemGuard": "981e94d4f807e5d1b7745027e1193332",
+          "options": [
+            {
+              "c": true,
+              "id": 721,
+              "v": "\\frac{3}{11}"
+            },
+            {
+              "c": false,
+              "id": 722,
+              "v": "\\frac{8}{11}"
+            },
+            {
+              "c": false,
+              "id": 723,
+              "v": "\\frac{4}{11}"
+            },
+            {
+              "c": false,
+              "id": 724,
+              "v": "\\frac{3}{12}"
+            }
+          ],
+          "derivedAnswer": "\\frac{3}{11}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 195,
+          "stage": 1,
+          "category": 4,
+          "stemGuard": "0f020fdc9a884b8876190be8836545bd",
+          "options": [
+            {
+              "c": false,
+              "id": 769,
+              "v": "\\frac{9}{13}"
+            },
+            {
+              "c": false,
+              "id": 770,
+              "v": "\\frac{5}{13}"
+            },
+            {
+              "c": false,
+              "id": 771,
+              "v": "\\frac{4}{14}"
+            },
+            {
+              "c": true,
+              "id": 772,
+              "v": "\\frac{4}{13}"
+            }
+          ],
+          "derivedAnswer": "\\frac{4}{13}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 207,
+          "stage": 1,
+          "category": 4,
+          "stemGuard": "f4de73394424dea47358517cd5a01779",
+          "options": [
+            {
+              "c": false,
+              "id": 817,
+              "v": "\\frac{6}{15}"
+            },
+            {
+              "c": false,
+              "id": 818,
+              "v": "\\frac{5}{16}"
+            },
+            {
+              "c": true,
+              "id": 819,
+              "v": "\\frac{5}{15}"
+            },
+            {
+              "c": false,
+              "id": 820,
+              "v": "\\frac{10}{15}"
+            }
+          ],
+          "derivedAnswer": "\\frac{5}{15}",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "في كيس 3 كرات حمراء و5 زرقاء متماثلة عدا اللون. كم كرة حمراء يجب إضافتها ليصبح احتمال سحب كرة حمراء عشوائياً $\\frac12$؟",
+        "en": "A bag contains 3 red and 5 blue balls identical except for color. How many red balls must be added so that a uniformly random draw is red with probability 1/2?",
+        "options": [
+          {
+            "value": "1",
+            "correct": false,
+            "reason": {
+              "ar": "إضافة واحدة تجعل العددين 4 و5.",
+              "en": "One addition leaves counts 4 and 5."
+            }
+          },
+          {
+            "value": "2",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "3",
+            "correct": false,
+            "reason": {
+              "ar": "إضافة ثلاث تجعل العددين 6 و5.",
+              "en": "Three additions leave counts 6 and 5."
+            }
+          },
+          {
+            "value": "5",
+            "correct": false,
+            "reason": {
+              "ar": "خلط عدد الكرات الزرقاء بعدد الكرات المضافة.",
+              "en": "Confuses blue count with the number to add."
+            }
+          }
+        ],
+        "key": "2",
+        "proof": "(3+k)/(8+k)=1/2 => k=2",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 36,
+      "ids": [
+        278,
+        290,
+        302,
+        314,
+        326
+      ],
+      "skill": "Unordered pairs",
+      "finding": "Same choose-two operation; no restrictions or counting argument variation.",
+      "retainExampleId": 278,
+      "priority": "HIGH",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 278,
+          "stage": 3,
+          "category": 12,
+          "stemGuard": "ecf7a38fa64269a122b61e994b45270e",
+          "options": [
+            {
+              "c": false,
+              "id": 1101,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 1102,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 1103,
+              "v": "4"
+            },
+            {
+              "c": true,
+              "id": 1104,
+              "v": "6"
+            }
+          ],
+          "derivedAnswer": "6",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 290,
+          "stage": 3,
+          "category": 12,
+          "stemGuard": "1c6d47f77bf4cc347d38ec56f9eda114",
+          "options": [
+            {
+              "c": false,
+              "id": 1149,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 1150,
+              "v": "8"
+            },
+            {
+              "c": true,
+              "id": 1151,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 1152,
+              "v": "11"
+            }
+          ],
+          "derivedAnswer": "10",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 302,
+          "stage": 3,
+          "category": 12,
+          "stemGuard": "ac5af753833a1f0302b4f4c6bed272bb",
+          "options": [
+            {
+              "c": false,
+              "id": 1197,
+              "v": "13"
+            },
+            {
+              "c": true,
+              "id": 1198,
+              "v": "15"
+            },
+            {
+              "c": false,
+              "id": 1199,
+              "v": "16"
+            },
+            {
+              "c": false,
+              "id": 1200,
+              "v": "18"
+            }
+          ],
+          "derivedAnswer": "15",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 314,
+          "stage": 3,
+          "category": 12,
+          "stemGuard": "94d5637da0a51219656bc7a1e7d7b7cf",
+          "options": [
+            {
+              "c": true,
+              "id": 1245,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 1246,
+              "v": "22"
+            },
+            {
+              "c": false,
+              "id": 1247,
+              "v": "24"
+            },
+            {
+              "c": false,
+              "id": 1248,
+              "v": "19"
+            }
+          ],
+          "derivedAnswer": "21",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 326,
+          "stage": 3,
+          "category": 12,
+          "stemGuard": "ca6f22d7148f381247a079166c7998bb",
+          "options": [
+            {
+              "c": false,
+              "id": 1293,
+              "v": "29"
+            },
+            {
+              "c": false,
+              "id": 1294,
+              "v": "31"
+            },
+            {
+              "c": false,
+              "id": 1295,
+              "v": "26"
+            },
+            {
+              "c": true,
+              "id": 1296,
+              "v": "28"
+            }
+          ],
+          "derivedAnswer": "28",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "من بين 6 طلاب، لا يجوز اختيار الطالبين أحمد وسامي معاً في زوج واحد. كم زوجاً غير مرتب يمكن اختياره؟",
+        "en": "Among 6 students, Ahmed and Sami may not be selected together in one pair. How many unordered pairs are possible?",
+        "options": [
+          {
+            "value": "10",
+            "correct": false,
+            "reason": {
+              "ar": "استبعد أحد الطالبين تماماً.",
+              "en": "Excludes one student entirely."
+            }
+          },
+          {
+            "value": "14",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "15",
+            "correct": false,
+            "reason": {
+              "ar": "لم يستبعد الزوج الممنوع.",
+              "en": "Does not remove the forbidden pair."
+            }
+          },
+          {
+            "value": "28",
+            "correct": false,
+            "reason": {
+              "ar": "عدّ كل زوج صالح بترتيبين.",
+              "en": "Counts each valid pair in two orders."
+            }
+          }
+        ],
+        "key": "14",
+        "proof": "C(6,2)-1=15-1=14",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 37,
+      "ids": [
+        212,
+        224,
+        236,
+        248,
+        260
+      ],
+      "skill": "Inverse evaluation of linear function",
+      "finding": "All coefficients and positive inputs grow together; near-equivalent task to linear equation group 29.",
+      "retainExampleId": 212,
+      "priority": "MEDIUM",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 212,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "ad963a62c832a8fc722a2240e9442e26",
+          "options": [
+            {
+              "c": false,
+              "id": 837,
+              "v": "1"
+            },
+            {
+              "c": true,
+              "id": 838,
+              "v": "3"
+            },
+            {
+              "c": false,
+              "id": 839,
+              "v": "4"
+            },
+            {
+              "c": false,
+              "id": 840,
+              "v": "6"
+            }
+          ],
+          "derivedAnswer": "3",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 224,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "618d70cd1f21a51f1295696a128dcbe6",
+          "options": [
+            {
+              "c": true,
+              "id": 885,
+              "v": "4"
+            },
+            {
+              "c": false,
+              "id": 886,
+              "v": "5"
+            },
+            {
+              "c": false,
+              "id": 887,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 888,
+              "v": "2"
+            }
+          ],
+          "derivedAnswer": "4",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 236,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "0db60c0fa4c11540b5958324b4eaba62",
+          "options": [
+            {
+              "c": false,
+              "id": 933,
+              "v": "6"
+            },
+            {
+              "c": false,
+              "id": 934,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 935,
+              "v": "3"
+            },
+            {
+              "c": true,
+              "id": 936,
+              "v": "5"
+            }
+          ],
+          "derivedAnswer": "5",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 248,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "9362b9424f2fa42f89c9e251fa4045b0",
+          "options": [
+            {
+              "c": false,
+              "id": 981,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 982,
+              "v": "4"
+            },
+            {
+              "c": true,
+              "id": 983,
+              "v": "6"
+            },
+            {
+              "c": false,
+              "id": 984,
+              "v": "7"
+            }
+          ],
+          "derivedAnswer": "6",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 260,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "21686d5be3f88250787330269d990be5",
+          "options": [
+            {
+              "c": false,
+              "id": 1029,
+              "v": "5"
+            },
+            {
+              "c": true,
+              "id": 1030,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 1031,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 1032,
+              "v": "10"
+            }
+          ],
+          "derivedAnswer": "7",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $f(x)=5-2x$ و$f(x)=11$، فما قيمة $x$؟",
+        "en": "If $f(x)=5-2x$ and $f(x)=11$, find x.",
+        "options": [
+          {
+            "value": "-3",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "3",
+            "correct": false,
+            "reason": {
+              "ar": "أهمل إشارة المعامل السالبة.",
+              "en": "Ignores the negative coefficient."
+            }
+          },
+          {
+            "value": "-8",
+            "correct": false,
+            "reason": {
+              "ar": "جمع 5 و11 ثم قسم على -2.",
+              "en": "Adds 5 and 11 before dividing by -2."
+            }
+          },
+          {
+            "value": "6",
+            "correct": false,
+            "reason": {
+              "ar": "لم يقسم على المعامل.",
+              "en": "Does not divide by the coefficient."
+            }
+          }
+        ],
+        "key": "-3",
+        "proof": "-2x=6 => x=-3",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 38,
+      "ids": [
+        331,
+        343,
+        355,
+        367,
+        379
+      ],
+      "skill": "Directional derivative",
+      "finding": "Same function and positive x-axis direction, so task reduces to partial derivative, ignoring y.",
+      "retainExampleId": 331,
+      "priority": "HIGH",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 331,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "cfdf1e203cc44561adc8e2d9ad9b9e15",
+          "options": [
+            {
+              "c": true,
+              "id": 1313,
+              "v": "2"
+            },
+            {
+              "c": false,
+              "id": 1314,
+              "v": "3"
+            },
+            {
+              "c": false,
+              "id": 1315,
+              "v": "5"
+            },
+            {
+              "c": false,
+              "id": 1316,
+              "v": "0"
+            }
+          ],
+          "derivedAnswer": "2",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 343,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "f003422b9e2d2bb4412150379362da50",
+          "options": [
+            {
+              "c": false,
+              "id": 1361,
+              "v": "5"
+            },
+            {
+              "c": false,
+              "id": 1362,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 1363,
+              "v": "2"
+            },
+            {
+              "c": true,
+              "id": 1364,
+              "v": "4"
+            }
+          ],
+          "derivedAnswer": "4",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 355,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "1faa6d999497d5988aab83d8f1413f85",
+          "options": [
+            {
+              "c": false,
+              "id": 1409,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 1410,
+              "v": "4"
+            },
+            {
+              "c": true,
+              "id": 1411,
+              "v": "6"
+            },
+            {
+              "c": false,
+              "id": 1412,
+              "v": "7"
+            }
+          ],
+          "derivedAnswer": "6",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 367,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "3e986262331ec8277faa1e7c2a49ca1d",
+          "options": [
+            {
+              "c": false,
+              "id": 1457,
+              "v": "6"
+            },
+            {
+              "c": true,
+              "id": 1458,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 1459,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 1460,
+              "v": "11"
+            }
+          ],
+          "derivedAnswer": "8",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 379,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "cacb33aca52a20f258d78993b5deb49c",
+          "options": [
+            {
+              "c": true,
+              "id": 1505,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 1506,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 1507,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 1508,
+              "v": "8"
+            }
+          ],
+          "derivedAnswer": "10",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $f(x,y)=x^2+3y^2$، فما مشتقتها الاتجاهية عند $(1,2)$ في اتجاه متجه الوحدة $(\\frac35,\\frac45)$؟",
+        "en": "For $f(x,y)=x^2+3y^2$, find the directional derivative at $(1,2)$ along unit vector $(3/5,4/5)$.",
+        "options": [
+          {
+            "value": "2",
+            "correct": false,
+            "reason": {
+              "ar": "حسب المشتقة الجزئية بالنسبة إلى x فقط.",
+              "en": "Uses only the x partial."
+            }
+          },
+          {
+            "value": "12",
+            "correct": false,
+            "reason": {
+              "ar": "حسب المشتقة الجزئية بالنسبة إلى y فقط.",
+              "en": "Uses only the y partial."
+            }
+          },
+          {
+            "value": "\\frac{54}{5}",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "14",
+            "correct": false,
+            "reason": {
+              "ar": "جمع مركبتي التدرج دون الأوزان الاتجاهية.",
+              "en": "Adds gradient components without directional weights."
+            }
+          }
+        ],
+        "key": "\\frac{54}{5}",
+        "proof": "grad f=(2,12); dot with (3/5,4/5)=6/5+48/5",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 39,
+      "ids": [
+        340,
+        352,
+        364,
+        376,
+        388
+      ],
+      "skill": "Intermediate value theorem",
+      "finding": "Identical answer wording and option set in all five; changes in endpoint values do not change reasoning. One option contradicts given f(1), another merely restates known finiteness. Endpoint differentiability phrasing is weak.",
+      "retainExampleId": 340,
+      "priority": "HIGH",
+      "sourceHolds": [
+        "Localize bilingual options using established option contract; coordinate #68/#144 IVT cluster and existing editorial proposals."
+      ],
+      "reviewedMembers": [
+        {
+          "id": 340,
+          "stage": 4,
+          "category": 16,
+          "stemGuard": "09116392a3e9ff46c73e1ca4013492f1",
+          "options": [
+            {
+              "c": false,
+              "id": 1349,
+              "v": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+            },
+            {
+              "c": true,
+              "id": 1350,
+              "v": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+            },
+            {
+              "c": false,
+              "id": 1351,
+              "v": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1352,
+              "v": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+            }
+          ],
+          "derivedAnswer": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 352,
+          "stage": 4,
+          "category": 16,
+          "stemGuard": "22613e8f429f4357cd2a49b1a86f9579",
+          "options": [
+            {
+              "c": true,
+              "id": 1397,
+              "v": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+            },
+            {
+              "c": false,
+              "id": 1398,
+              "v": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1399,
+              "v": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1400,
+              "v": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+            }
+          ],
+          "derivedAnswer": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 364,
+          "stage": 4,
+          "category": 16,
+          "stemGuard": "ec7e6ec3abcc1f57ee048159d8deb299",
+          "options": [
+            {
+              "c": false,
+              "id": 1445,
+              "v": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1446,
+              "v": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1447,
+              "v": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+            },
+            {
+              "c": true,
+              "id": 1448,
+              "v": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+            }
+          ],
+          "derivedAnswer": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 376,
+          "stage": 4,
+          "category": 16,
+          "stemGuard": "b8e3fa1829f4808267f2f0ad17623027",
+          "options": [
+            {
+              "c": false,
+              "id": 1493,
+              "v": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1494,
+              "v": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+            },
+            {
+              "c": true,
+              "id": 1495,
+              "v": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+            },
+            {
+              "c": false,
+              "id": 1496,
+              "v": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+            }
+          ],
+          "derivedAnswer": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 388,
+          "stage": 4,
+          "category": 16,
+          "stemGuard": "55343e047a3373b4cc2aa89fe05ee762",
+          "options": [
+            {
+              "c": false,
+              "id": 1541,
+              "v": "\\text{الدالة قابلة للاشتقاق عند 1 فقط (Differentiable only at 1)}"
+            },
+            {
+              "c": true,
+              "id": 1542,
+              "v": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}"
+            },
+            {
+              "c": false,
+              "id": 1543,
+              "v": "\\text{الدالة معرّفة عند 0 فقط (Defined only at 0)}"
+            },
+            {
+              "c": false,
+              "id": 1544,
+              "v": "\\text{قيمة الدالة عند 0 منتهية (Finite value at 0)}"
+            }
+          ],
+          "derivedAnswer": "\\text{الدالة متصلة على [0,1] (Continuous on [0,1])}",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "دالة متصلة على $[0,2]$ تحقق $f(0)=1$ و$f(2)=5$. أي عبارة تضمنها نظرية القيمة الوسيطة؟",
+        "en": "A continuous function on [0,2] satisfies f(0)=1 and f(2)=5. Which statement is guaranteed by the intermediate value theorem?",
+        "options": [
+          {
+            "value": "\\exists c\\in(0,2): f(c)=3",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "f(1)=3",
+            "correct": false,
+            "reason": {
+              "ar": "لا تحدد النظرية موضع القيمة عند المنتصف.",
+              "en": "The theorem does not locate the value at the midpoint."
+            }
+          },
+          {
+            "value": "f'(1)=2",
+            "correct": false,
+            "reason": {
+              "ar": "الاتصال لا يضمن الاشتقاق.",
+              "en": "Continuity does not guarantee differentiability."
+            }
+          },
+          {
+            "value": "f(x)>0\\;\\forall x\\in[0,2]",
+            "correct": false,
+            "reason": {
+              "ar": "قد تنخفض الدالة تحت الصفر بين الطرفين.",
+              "en": "The function may dip below zero between endpoints."
+            }
+          }
+        ],
+        "key": "\\exists c\\in(0,2): f(c)=3",
+        "proof": "3 lies strictly between endpoint values; continuity ensures an interior preimage.",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 40,
+      "ids": [
+        332,
+        344,
+        356,
+        368,
+        380
+      ],
+      "skill": "Matrix trace",
+      "finding": "All matrices diagonal and positive; trace equals sum of all entries, so misconception is never tested.",
+      "retainExampleId": 332,
+      "priority": "HIGH",
+      "sourceHolds": [],
+      "reviewedMembers": [
+        {
+          "id": 332,
+          "stage": 4,
+          "category": 14,
+          "stemGuard": "da0d53d828757fd2d893bf56a3a7ce34",
+          "options": [
+            {
+              "c": false,
+              "id": 1317,
+              "v": "4"
+            },
+            {
+              "c": true,
+              "id": 1318,
+              "v": "6"
+            },
+            {
+              "c": false,
+              "id": 1319,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 1320,
+              "v": "9"
+            }
+          ],
+          "derivedAnswer": "6",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 344,
+          "stage": 4,
+          "category": 14,
+          "stemGuard": "0058fae69fe6c20633ee8d2fee5ccce0",
+          "options": [
+            {
+              "c": true,
+              "id": 1365,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 1366,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 1367,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 1368,
+              "v": "6"
+            }
+          ],
+          "derivedAnswer": "8",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 356,
+          "stage": 4,
+          "category": 14,
+          "stemGuard": "c7125d351af76f392c253b4c43122cc8",
+          "options": [
+            {
+              "c": false,
+              "id": 1413,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 1414,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 1415,
+              "v": "8"
+            },
+            {
+              "c": true,
+              "id": 1416,
+              "v": "10"
+            }
+          ],
+          "derivedAnswer": "10",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 368,
+          "stage": 4,
+          "category": 14,
+          "stemGuard": "caf80699d140da436ba97f753cccb4fd",
+          "options": [
+            {
+              "c": false,
+              "id": 1461,
+              "v": "15"
+            },
+            {
+              "c": false,
+              "id": 1462,
+              "v": "10"
+            },
+            {
+              "c": true,
+              "id": 1463,
+              "v": "12"
+            },
+            {
+              "c": false,
+              "id": 1464,
+              "v": "13"
+            }
+          ],
+          "derivedAnswer": "12",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 380,
+          "stage": 4,
+          "category": 14,
+          "stemGuard": "d2aee663ed576b1686a5c22807ee8b8f",
+          "options": [
+            {
+              "c": false,
+              "id": 1509,
+              "v": "12"
+            },
+            {
+              "c": true,
+              "id": 1510,
+              "v": "14"
+            },
+            {
+              "c": false,
+              "id": 1511,
+              "v": "15"
+            },
+            {
+              "c": false,
+              "id": 1512,
+              "v": "17"
+            }
+          ],
+          "derivedAnswer": "14",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "ما أثر المصفوفة $\\begin{pmatrix}4&7\\\\2&-3\\end{pmatrix}$؟",
+        "en": "Find the trace of $\\begin{pmatrix}4&7\\\\2&-3\\end{pmatrix}$.",
+        "options": [
+          {
+            "value": "1",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "10",
+            "correct": false,
+            "reason": {
+              "ar": "جمع جميع عناصر المصفوفة.",
+              "en": "Sums all matrix entries."
+            }
+          },
+          {
+            "value": "9",
+            "correct": false,
+            "reason": {
+              "ar": "جمع عناصر القطر الآخر.",
+              "en": "Sums off-diagonal entries."
+            }
+          },
+          {
+            "value": "-26",
+            "correct": false,
+            "reason": {
+              "ar": "حسب المحدد بدلاً من الأثر.",
+              "en": "Computes determinant instead of trace."
+            }
+          }
+        ],
+        "key": "1",
+        "proof": "trace=4+(-3)=1; sum all entries=10; off-diagonal sum=9; determinant=-26.",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    }
+  ],
+  "holds": [
+    "All concept drafts require curriculum mapping, bilingual full solution and hints, independent distractor QA and cross-bank duplicate screening. No replacement authorization.",
+    "Randomness assumption and option localization must be reconciled. Source option distinctness is textual, not proof of semantic uniqueness across entire bank.",
+    "No production writes."
+  ]
+}

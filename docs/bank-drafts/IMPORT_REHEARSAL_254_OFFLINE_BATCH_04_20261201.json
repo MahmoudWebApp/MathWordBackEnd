@@ -1,0 +1,5503 @@
+{
+  "status": "OFFLINE_FIXTURE_ONLY_NOT_AUTHORIZED_FOR_API",
+  "sourceHead": "658cd739b329d9fad4459e8436f39aa97467ee9d",
+  "batch": 4,
+  "requestBytes": 101330,
+  "request": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v116-grade-10-return-path-efficiency",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "المسافة والإزاحة",
+            "En": "Distance and displacement"
+          },
+          "Question": {
+            "Ar": "يسير روبوت $6$ م شرقاً ثم $8$ م شمالاً ثم $6$ م غرباً. ما نسبة مقدار الإزاحة النهائية إلى طول المسار المقطوع؟",
+            "En": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب النسبة.",
+                "En": "Inverts the ratio."
+              }
+            },
+            {
+              "LatexCode": "2/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي بين الإزاحة وطول المسار.",
+                "En": "Equates displacement and path length."
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+                "En": "Uses the displacement magnitude after only two legs."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+              "En": "Find path length by adding the leg lengths."
+            },
+            {
+              "Ar": "اجمع الإزاحات مع مراعاة الاتجاه قبل حساب مقدارها.",
+              "En": "Add directed displacements before finding the magnitude."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+              "En": "Find path length by adding the leg lengths."
+            },
+            "FormulaLatex": "r=\\|d\\|/L",
+            "Steps": [
+              {
+                "Ar": "تلغي الحركتان الأفقيتان إحداهما الأخرى فتبقى إزاحة مقدارها $8$ م.",
+                "En": "The horizontal movements cancel, leaving a displacement of magnitude $8$ m."
+              },
+              {
+                "Ar": "طول المسار $6+8+6=20$ م.",
+                "En": "The path length is $6+8+6=20$ m."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$8/20=2/5$",
+              "En": "$8/20=2/5$"
+            },
+            "Result": {
+              "Ar": "$2/5$",
+              "En": "$2/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "تقع نقطة النهاية على بعد ثمانية أمتار شمال البداية، رغم قطع عشرين متراً.",
+              "En": "The endpoint is eight metres north of the start despite twenty metres of travel."
+            },
+            "CommonError": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-fractional-segment",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقطة تقسم قطعة بنسبة",
+            "En": "Internal division of a segment"
+          },
+          "Question": {
+            "Ar": "تقع $P$ على القطعة من $A=(-2,1)$ إلى $B=(10,9)$ بحيث $AP:PB=3:1$. ما إحداثيا $P$؟",
+            "En": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates."
+          },
+          "Options": [
+            {
+              "LatexCode": "(7,7)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(9,6)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+                "En": "Gives the displacement instead of the point."
+              }
+            },
+            {
+              "LatexCode": "(1,3)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ ربع القطعة من البداية.",
+                "En": "Takes one quarter from the start."
+              }
+            },
+            {
+              "LatexCode": "(4,5)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب المنتصف.",
+                "En": "Finds the midpoint."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+              "En": "Determine the fraction of the entire segment represented by $AP$."
+            },
+            {
+              "Ar": "أضف جزء الإزاحة المناسب إلى نقطة البداية.",
+              "En": "Add that fraction of the displacement to the starting point."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+              "En": "Determine the fraction of the entire segment represented by $AP$."
+            },
+            "FormulaLatex": "P=A+\\frac34(B-A)",
+            "Steps": [
+              {
+                "Ar": "الإزاحة من $A$ إلى $B$ هي $(12,8)$.",
+                "En": "The displacement from $A$ to $B$ is $(12,8)$."
+              },
+              {
+                "Ar": "ثلاثة أرباعها $(9,6)$، نضيفها إلى $A$.",
+                "En": "Three quarters of it is $(9,6)$, which is added to $A$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(-2,1)+(9,6)=(7,7)$",
+              "En": "$(-2,1)+(9,6)=(7,7)$"
+            },
+            "Result": {
+              "Ar": "$(7,7)$",
+              "En": "$(7,7)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الإزاحتان $(9,6)$ و$(3,2)$ لهما الاتجاه نفسه ونسبتهما ثلاثة إلى واحد.",
+              "En": "The displacements $(9,6)$ and $(3,2)$ point the same way and have ratio three to one."
+            },
+            "CommonError": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-axis-nearest-vector",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أقصر إزاحة ضمن عائلة",
+            "En": "Shortest displacement in a family"
+          },
+          "Question": {
+            "Ar": "تأخذ إزاحة الشكل $(t-4,7)$ حيث $t$ عدد حقيقي. ما أصغر مقدار ممكن لها؟",
+            "En": "A displacement has the form $(t-4,7)$ for a real $t$. What is its smallest possible magnitude?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل المركبة الثابتة.",
+                "En": "Ignores the fixed component."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي قيمة المتغير عند الحد الأدنى.",
+                "En": "Gives the minimising parameter."
+              }
+            },
+            {
+              "LatexCode": "49",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع المقدار.",
+                "En": "Gives the squared magnitude."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "افحص مربع المقدار أولاً.",
+              "En": "Inspect the squared magnitude first."
+            },
+            {
+              "Ar": "أي حد في المجموع يمكن جعله صفراً؟",
+              "En": "Which term in the sum can be made zero?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "افحص مربع المقدار أولاً.",
+              "En": "Inspect the squared magnitude first."
+            },
+            "FormulaLatex": "\\|v\\|^2=(t-4)^2+49",
+            "Steps": [
+              {
+                "Ar": "المربع الأول غير سالب، فمربع المقدار لا يقل عن $49$.",
+                "En": "The first square is nonnegative, so the squared magnitude is at least $49$."
+              },
+              {
+                "Ar": "عند $t=4$ يتحقق الحد، ونأخذ جذره الموجب.",
+                "En": "At $t=4$ this bound is attained; take its positive square root."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sqrt{49}=7$",
+              "En": "$\\sqrt{49}=7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الإزاحة $(0,7)$ مقدارها سبعة، وأي مركبة أفقية غير صفرية تزيده.",
+              "En": "The vector $(0,7)$ has length seven, and any nonzero horizontal component increases it."
+            },
+            "CommonError": {
+              "Ar": "يهمل المركبة الثابتة.",
+              "En": "Ignores the fixed component."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-grid-calibration",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مركبات بإحداثيات ذات مقياسين",
+            "En": "Components on a two-scale grid"
+          },
+          "Question": {
+            "Ar": "تمثّل كل وحدة أفقية على شبكة الإحداثيات $3$ أمتار نحو الشرق، وكل وحدة رأسية $2$ متر نحو الشمال. تحركت علامة من الموضع $(1,5)$ إلى الموضع $(4,2)$. ما مركبتا إزاحتها بالمتر؟",
+            "En": "One horizontal grid unit represents $3$ m east and one vertical unit represents $2$ m north. A marker moves from grid position $(1,5)$ to $(4,2)$. What are its displacement components in metres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(3,-3)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي القياس بخانات الشبكة.",
+                "En": "Leaves the result in grid units."
+              }
+            },
+            {
+              "LatexCode": "(6,-9)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتبادل مقياسي المحورين.",
+                "En": "Swaps the axis scales."
+              }
+            },
+            {
+              "LatexCode": "(9,-6)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(9,6)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفقد اتجاه الحركة جنوباً.",
+                "En": "Loses the southward direction."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+              "En": "Compute the coordinate differences in grid units."
+            },
+            {
+              "Ar": "استخدم مقياس كل محور على حدة.",
+              "En": "Use each axis's own scale."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب فرق الإحداثيين بوحدات الشبكة.",
+              "En": "Compute the coordinate differences in grid units."
+            },
+            "FormulaLatex": "d=(3\\Delta x,2\\Delta y)",
+            "Steps": [
+              {
+                "Ar": "التغير على الشبكة $(4-1,2-5)=(3,-3)$.",
+                "En": "The grid change is $(4-1,2-5)=(3,-3)$."
+              },
+              {
+                "Ar": "نضرب المركبة الأولى في ثلاثة والثانية في اثنين.",
+                "En": "Multiply the first component by three and the second by two."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(3\\times3,2\\times(-3))=(9,-6)$",
+              "En": "$(3\\times3,2\\times(-3))=(9,-6)$"
+            },
+            "Result": {
+              "Ar": "$(9,-6)$",
+              "En": "$(9,-6)$"
+            },
+            "Unit": {
+              "Ar": "متر",
+              "En": "m"
+            },
+            "Verification": {
+              "Ar": "ثلاث خانات شرقاً وتسع أمتار شرقاً تمثلان الإزاحة الأفقية نفسها.",
+              "En": "Three grid units east and nine metres east represent the same horizontal displacement."
+            },
+            "CommonError": {
+              "Ar": "يبقي القياس بخانات الشبكة.",
+              "En": "Leaves the result in grid units."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-scale-time-speed",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "سرعة من تتبع موقعين",
+            "En": "Speed from two tracked positions"
+          },
+          "Question": {
+            "Ar": "يتحرك جسم بخط مستقيم بسرعة متجهة ثابتة. عند الثانية $2$ كان موضعه $(1,-1)$ م، وعند الثانية $6$ صار $(13,4)$ م. ما مقدار سرعته بالمتر في الثانية؟",
+            "En": "An object moves with constant velocity. Its position at second $2$ is $(1,-1)$ m and at second $6$ is $(13,4)$ m. What is its speed in metres per second?"
+          },
+          "Options": [
+            {
+              "LatexCode": "13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المسافة فقط.",
+                "En": "Gives only distance."
+              }
+            },
+            {
+              "LatexCode": "2.6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+                "En": "Counts both timestamps as full seconds and divides by five."
+              }
+            },
+            {
+              "LatexCode": "3.25",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4.25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع مقداري المركبتين بدلاً من حساب طول المتجه.",
+                "En": "Adds the component magnitudes instead of finding vector length."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب طول الإزاحة بين الرصدين.",
+              "En": "Find the displacement length between observations."
+            },
+            {
+              "Ar": "استخدم الزمن المنقضي بينهما.",
+              "En": "Use elapsed time between them."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب طول الإزاحة بين الرصدين.",
+              "En": "Find the displacement length between observations."
+            },
+            "FormulaLatex": "s=\\|B-A\\|/(t_2-t_1)",
+            "Steps": [
+              {
+                "Ar": "الإزاحة $(12,5)$ طولها $\\sqrt{144+25}=13$ م.",
+                "En": "The displacement $(12,5)$ has length $\\sqrt{144+25}=13$ m."
+              },
+              {
+                "Ar": "الزمن المنقضي $4$ ثوانٍ، فنقسم الطول عليه.",
+                "En": "Four seconds elapsed, so divide the length by four."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$13/4=3.25$",
+              "En": "$13/4=3.25$"
+            },
+            "Result": {
+              "Ar": "$3.25$",
+              "En": "$3.25$"
+            },
+            "Unit": {
+              "Ar": "م/ث",
+              "En": "m/s"
+            },
+            "Verification": {
+              "Ar": "مركبتا السرعة $(3,1.25)$ ومقدارها $\\sqrt{9+1.5625}=3.25$.",
+              "En": "Velocity components are $(3,1.25)$, giving magnitude $\\sqrt{9+1.5625}=3.25$."
+            },
+            "CommonError": {
+              "Ar": "يقسم على خمس ثوانٍ بعد عد طرفي الفترة.",
+              "En": "Counts both timestamps as full seconds and divides by five."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-basis-decomposition",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تفكيك متجه على اتجاهين",
+            "En": "Resolving along two directions"
+          },
+          "Question": {
+            "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+            "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي معامل الاتجاه الأول.",
+                "En": "Gives the first direction's coefficient."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتوقف قبل القسمة على اثنين.",
+                "En": "Stops before dividing by two."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+                "En": "Reverses one side of the subtraction only."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب معادلة لكل مركبة.",
+              "En": "Write one equation per component."
+            },
+            {
+              "Ar": "اطرح معادلة المركبة الرأسية من معادلة الأفقية.",
+              "En": "Subtract the vertical-component equation from the horizontal one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب معادلة لكل مركبة.",
+              "En": "Write one equation per component."
+            },
+            "FormulaLatex": "(a+b,a-b)=(8,2)",
+            "Steps": [
+              {
+                "Ar": "المعادلتان هما $a+b=8$ و$a-b=2$.",
+                "En": "The equations are $a+b=8$ and $a-b=2$."
+              },
+              {
+                "Ar": "بطرح الثانية من الأولى نحصل على $2b=6$.",
+                "En": "Subtracting the second from the first gives $2b=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$b=6/2=3$",
+              "En": "$b=6/2=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "نعوّض $5u+3v=(5,5)+(3,-3)=(8,2)$.",
+              "En": "Substitute $5u+3v=(5,5)+(3,-3)=(8,2)$."
+            },
+            "CommonError": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-magnitude-two-reflections",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقدار التغير بعد انعكاس",
+            "En": "Magnitude of change after reflection"
+          },
+          "Question": {
+            "Ar": "متجه سرعة قبل ارتداد جسم عن جدار رأسي هو $(7,-2)$، وبعده $(-7,-2)$ بالمتر في الثانية. ما مقدار التغير في متجه السرعة؟",
+            "En": "Before bouncing off a vertical wall, an object's velocity is $(7,-2)$ m/s. Afterwards it is $(-7,-2)$ m/s. What is the magnitude of the change in velocity?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح مقداري السرعتين بدلاً من طرح المتجهين.",
+                "En": "Subtracts speeds instead of velocity vectors."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مقدار المركبة الأفقية الأولية فقط.",
+                "En": "Gives only the initial horizontal component magnitude."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+                "En": "Gives a signed component rather than a magnitude."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+              "En": "Calculate the change vector before its magnitude."
+            },
+            {
+              "Ar": "المركبة التي لم تتغير تساهم بصفر في الفرق.",
+              "En": "An unchanged component contributes zero to the difference."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب متجه التغير قبل أخذ مقداره.",
+              "En": "Calculate the change vector before its magnitude."
+            },
+            "FormulaLatex": "\\Delta v=v_f-v_i",
+            "Steps": [
+              {
+                "Ar": "المركبة الأفقية تتغير بمقدار $-7-7=-14$، والرأسية بمقدار صفر.",
+                "En": "The horizontal change is $-7-7=-14$ and the vertical change is zero."
+              },
+              {
+                "Ar": "مقدار المتجه $(-14,0)$ موجب.",
+                "En": "The magnitude of $(-14,0)$ is positive."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sqrt{(-14)^2+0^2}=14$",
+              "En": "$\\sqrt{(-14)^2+0^2}=14$"
+            },
+            "Result": {
+              "Ar": "$14$",
+              "En": "$14$"
+            },
+            "Unit": {
+              "Ar": "م/ث",
+              "En": "m/s"
+            },
+            "Verification": {
+              "Ar": "السرعة العددية ثابتة لكن الاتجاه الأفقي انعكس، فتغيرت المركبة بمثلي مقدارها الأول.",
+              "En": "Speed is unchanged, but the horizontal reversal changes that component by twice its original magnitude."
+            },
+            "CommonError": {
+              "Ar": "يعطي مركبة موقعة بدلاً من مقدار.",
+              "En": "Gives a signed component rather than a magnitude."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-axis-reflected-line",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "صورة مستقيم في محور رأسي",
+            "En": "Reflecting a line in the vertical axis"
+          },
+          "Question": {
+            "Ar": "ينعكس المستقيم $y=2x-5$ في محور $y$. ما معادلة صورته؟",
+            "En": "The line $y=2x-5$ is reflected across the $y$-axis. What is the equation of its image?"
+          },
+          "Options": [
+            {
+              "LatexCode": "y=-2x-5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "y=-2x+5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+                "En": "Reflects across the horizontal axis."
+              }
+            },
+            {
+              "LatexCode": "y=2x+5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارتي الإحداثيين.",
+                "En": "Reverses both coordinates."
+              }
+            },
+            {
+              "LatexCode": "y=2x-5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي المستقيم كما هو.",
+                "En": "Leaves the line unchanged."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الإحداثي الذي تتغير إشارته.",
+              "En": "Identify which coordinate changes sign."
+            },
+            {
+              "Ar": "نقطة الصورة $(x,y)$ تقابل الأصل $(-x,y)$.",
+              "En": "An image point $(x,y)$ comes from $(-x,y)$."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الإحداثي الذي تتغير إشارته.",
+              "En": "Identify which coordinate changes sign."
+            },
+            "FormulaLatex": "y=2(-x)-5",
+            "Steps": [
+              {
+                "Ar": "نعوّض $-x$ عن الإحداثي الأفقي في معادلة الأصل.",
+                "En": "Replace the original horizontal coordinate by $-x$."
+              },
+              {
+                "Ar": "يتغير الميل من $2$ إلى $-2$ ويبقى المقطع الرأسي ثابتاً.",
+                "En": "The slope changes from $2$ to $-2$ and the vertical intercept stays fixed."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2(-x)-5=-2x-5$",
+              "En": "$2(-x)-5=-2x-5$"
+            },
+            "Result": {
+              "Ar": "$y=-2x-5$",
+              "En": "$y=-2x-5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النقطة $(1,-3)$ تنعكس إلى $(-1,-3)$ التي تحقق معادلة الصورة.",
+              "En": "Point $(1,-3)$ maps to $(-1,-3)$, which satisfies the image equation."
+            },
+            "CommonError": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-translated-standard-form",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقل مستقيم",
+            "En": "Translating a line"
+          },
+          "Question": {
+            "Ar": "نُقلت كل نقطة على المستقيم $3x-2y=6$ وحدتين إلى اليمين ووحدة واحدة إلى الأسفل. ما معادلة المستقيم الناتج؟",
+            "En": "Every point on $3x-2y=6$ moves two units right and one unit down. What equation describes the resulting line?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3x-2y=-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم النقل المعاكس.",
+                "En": "Uses the inverse translation."
+              }
+            },
+            {
+              "LatexCode": "3x-2y=10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس أثر الإزاحة الرأسية فقط.",
+                "En": "Reverses only the vertical contribution."
+              }
+            },
+            {
+              "LatexCode": "3x-2y=6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل النقل كله.",
+                "En": "Ignores the translation."
+              }
+            },
+            {
+              "LatexCode": "3x-2y=14",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استرجع إحداثيي النقطة قبل النقل.",
+              "En": "Recover the coordinates before the translation."
+            },
+            {
+              "Ar": "اطرح الإزاحة من إحداثيي الصورة.",
+              "En": "Subtract the translation from the image coordinates."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استرجع إحداثيي النقطة قبل النقل.",
+              "En": "Recover the coordinates before the translation."
+            },
+            "FormulaLatex": "3(x-2)-2(y+1)=6",
+            "Steps": [
+              {
+                "Ar": "أصل النقطة $(x,y)$ هو $(x-2,y+1)$.",
+                "En": "The preimage of $(x,y)$ is $(x-2,y+1)$."
+              },
+              {
+                "Ar": "بالتوزيع نجد $3x-2y-8=6$.",
+                "En": "Expanding gives $3x-2y-8=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3x-2y=6+8$",
+              "En": "$3x-2y=6+8$"
+            },
+            "Result": {
+              "Ar": "$3x-2y=14$",
+              "En": "$3x-2y=14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "تنتقل $(2,0)$ إلى $(4,-1)$، ونجد $3(4)-2(-1)=14$.",
+              "En": "Point $(2,0)$ moves to $(4,-1)$, and $3(4)-2(-1)=14$."
+            },
+            "CommonError": {
+              "Ar": "يستخدم النقل المعاكس.",
+              "En": "Uses the inverse translation."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-parametric-line-member",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقطة من تمثيل وسيطي",
+            "En": "A point on a parametric line"
+          },
+          "Question": {
+            "Ar": "تُعطى نقاط مسار مستقيم بالعلاقتين $x=1+3t$ و$y=4-2t$ لكل $t$ حقيقي. أي نقطة تقع عليه؟",
+            "En": "A straight path is given by $x=1+3t$ and $y=4-2t$ for real $t$. Which point lies on it?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(7,0)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(4,6)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يزيد الإحداثي الرأسي بدلاً من إنقاصه عند $t=1$.",
+                "En": "Increases the vertical coordinate instead of decreasing it at $t=1$."
+              }
+            },
+            {
+              "LatexCode": "(7,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+                "En": "Uses different parameter values for the coordinates."
+              }
+            },
+            {
+              "LatexCode": "(-2,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الإزاحة الأفقية فقط عند $t=1$.",
+                "En": "Reverses only the horizontal displacement at $t=1$."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "يجب أن تعطي المعادلتان قيمة المعلمة نفسها.",
+              "En": "Both equations must give the same parameter value."
+            },
+            {
+              "Ar": "يمكن حذف المعلمة بضرب فرق الإحداثي الأفقي في اثنين.",
+              "En": "Eliminate the parameter by doubling the horizontal coordinate difference."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "يجب أن تعطي المعادلتان قيمة المعلمة نفسها.",
+              "En": "Both equations must give the same parameter value."
+            },
+            "FormulaLatex": "2(x-1)+3(y-4)=0",
+            "Steps": [
+              {
+                "Ar": "شرط المسار بعد التبسيط هو $2x+3y=14$.",
+                "En": "Simplifying the path condition gives $2x+3y=14$."
+              },
+              {
+                "Ar": "للنقطة $(7,0)$ نجد $2(7)+3(0)=14$.",
+                "En": "For $(7,0)$, $2(7)+3(0)=14$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$t=(7-1)/3=2$",
+              "En": "$t=(7-1)/3=2$"
+            },
+            "Result": {
+              "Ar": "$(7,0)$",
+              "En": "$(7,0)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "بالتعويض عن $t=2$ نحصل على $(1+6,4-4)=(7,0)$.",
+              "En": "Setting $t=2$ gives $(1+6,4-4)=(7,0)$."
+            },
+            "CommonError": {
+              "Ar": "يستخدم قيمتين مختلفتين للمعلمة.",
+              "En": "Uses different parameter values for the coordinates."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-intercept-ratio",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقطعان بينهما نسبة",
+            "En": "Related axis intercepts"
+          },
+          "Question": {
+            "Ar": "يقطع مستقيم الجزأين الموجبين من محوري الإحداثيات عند $(a,0)$ و$(0,2a)$ ويمر بالنقطة $(3,4)$. ما قيمة $a$؟",
+            "En": "A line meets the positive axes at $(a,0)$ and $(0,2a)$ and passes through $(3,4)$. Find $a$."
+          },
+          "Options": [
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل المقطعين متساويين.",
+                "En": "Treats the intercepts as equal."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المقطع الرأسي.",
+                "En": "Gives the vertical intercept."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+                "En": "Doubles the vertical coordinate instead of halving it."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم صيغة المستقيم بمقطعيه.",
+              "En": "Use intercept form."
+            },
+            {
+              "Ar": "عوّض إحداثيي النقطة المعلومة.",
+              "En": "Substitute the known point."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخدم صيغة المستقيم بمقطعيه.",
+              "En": "Use intercept form."
+            },
+            "FormulaLatex": "x/a+y/(2a)=1",
+            "Steps": [
+              {
+                "Ar": "عند $(3,4)$ نجد $3/a+4/(2a)=1$.",
+                "En": "At $(3,4)$, $3/a+4/(2a)=1$."
+              },
+              {
+                "Ar": "الطرف الأيسر يساوي $5/a$، ومن ثم $a=5$.",
+                "En": "The left side is $5/a$, hence $a=5$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3/5+4/10=1$",
+              "En": "$3/5+4/10=1$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المستقيم بين $(5,0)$ و$(0,10)$ معادلته $y=10-2x$ وتعطي $4$ عند $x=3$.",
+              "En": "The line through $(5,0)$ and $(0,10)$ has equation $y=10-2x$, giving $4$ at $x=3$."
+            },
+            "CommonError": {
+              "Ar": "يضرب الإحداثي الرأسي في اثنين بدلاً من قسمته.",
+              "En": "Doubles the vertical coordinate instead of halving it."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-grid-integer-points",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقاط شبكية على قطعة",
+            "En": "Lattice points on a segment"
+          },
+          "Question": {
+            "Ar": "كم نقطة ذات إحداثيين صحيحين تقع على القطعة من $(1,2)$ إلى $(7,6)$، بما في ذلك الطرفان؟",
+            "En": "How many points with two integer coordinates lie on the segment from $(1,2)$ to $(7,6)$, including both endpoints?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحصي الخطوات دون نقطة البداية.",
+                "En": "Counts steps without the starting point."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض نقطة صحيحة لكل قيمة رأسية صحيحة.",
+                "En": "Assumes every integer vertical coordinate yields a lattice point."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض نقطة صحيحة لكل قيمة أفقية صحيحة.",
+                "En": "Assumes every integer horizontal coordinate yields a lattice point."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اختزل نسبة التغير الرأسي إلى الأفقي.",
+              "En": "Reduce the ratio of rise to run."
+            },
+            {
+              "Ar": "حدّد أصغر خطوة صحيحة على المستقيم.",
+              "En": "Find the smallest integer step along the line."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختزل نسبة التغير الرأسي إلى الأفقي.",
+              "En": "Reduce the ratio of rise to run."
+            },
+            "FormulaLatex": "\\Delta y/\\Delta x=4/6=2/3",
+            "Steps": [
+              {
+                "Ar": "كل انتقال بين نقطتين شبكيتين على المستقيم يحتاج إلى تغير أفقي من مضاعفات $3$.",
+                "En": "Moving between lattice points on this line requires a horizontal change divisible by $3$."
+              },
+              {
+                "Ar": "تتسع القطعة لخطوتين $(3,2)$، أي لثلاث نقاط مع نقطة البداية.",
+                "En": "Two steps of $(3,2)$ fit on the segment, giving three points including the start."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(1,2),(4,4),(7,6)$",
+              "En": "$(1,2),(4,4),(7,6)$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "نقاط",
+              "En": "points"
+            },
+            "Verification": {
+              "Ar": "عند القيم الأفقية الأخرى بين الطرفين لا يكون $2+2(x-1)/3$ صحيحاً.",
+              "En": "At the other integer horizontal coordinates, $2+2(x-1)/3$ is not an integer."
+            },
+            "CommonError": {
+              "Ar": "يفترض نقطة صحيحة لكل قيمة رأسية صحيحة.",
+              "En": "Assumes every integer vertical coordinate yields a lattice point."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-fixed-pencil-point",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقطة ثابتة لعائلة مستقيمات",
+            "En": "A point common to a family"
+          },
+          "Question": {
+            "Ar": "تتغير قيمة $m$ في المعادلة $y=m(x-3)+2$. أي نقطة تقع على المستقيم لكل قيمة حقيقية لـ $m$؟",
+            "En": "In $y=m(x-3)+2$, the parameter $m$ varies. Which point lies on the line for every real $m$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(0,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تصلح عند الميل صفر فقط.",
+                "En": "Works only for zero slope."
+              }
+            },
+            {
+              "LatexCode": "(3,2)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(3,0)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الثابت الرأسي.",
+                "En": "Omits the vertical constant."
+              }
+            },
+            {
+              "LatexCode": "(-3,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم إشارة خاطئة لحل $x-3=0$.",
+                "En": "Uses the wrong sign when solving $x-3=0$."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اختر قيمة أفقية تلغي أثر المعلمة.",
+              "En": "Choose a horizontal coordinate that removes the parameter."
+            },
+            {
+              "Ar": "تأكّد من ثبات الإحداثي الرأسي حين يتغير الميل.",
+              "En": "Check that the vertical coordinate stays fixed when the slope varies."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختر قيمة أفقية تلغي أثر المعلمة.",
+              "En": "Choose a horizontal coordinate that removes the parameter."
+            },
+            "FormulaLatex": "x-3=0",
+            "Steps": [
+              {
+                "Ar": "عند $x=3$ يختفي الحد الذي يضم $m$.",
+                "En": "At $x=3$, the term involving $m$ vanishes."
+              },
+              {
+                "Ar": "يتبقى $y=2$ مهما كان الميل.",
+                "En": "This leaves $y=2$ for any slope."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m(3-3)+2=2$",
+              "En": "$m(3-3)+2=2$"
+            },
+            "Result": {
+              "Ar": "$(3,2)$",
+              "En": "$(3,2)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المستقيمان الناتجان عند $m=0$ و$m=1$ يلتقيان عند $(3,2)$، والتعويض يؤكدها لكل $m$.",
+              "En": "The lines for $m=0$ and $m=1$ meet at $(3,2)$, and substitution confirms it for all $m$."
+            },
+            "CommonError": {
+              "Ar": "تصلح عند الميل صفر فقط.",
+              "En": "Works only for zero slope."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-clip-line-square",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جزء مستقيم داخل مربع",
+            "En": "Line segment inside a square"
+          },
+          "Question": {
+            "Ar": "ما طول الجزء من المستقيم $y=x+1$ الواقع داخل المربع المحدد بالشرطين $0\\le x\\le4$ و$0\\le y\\le4$؟",
+            "En": "Inside the square $0\\le x\\le4$, $0\\le y\\le4$, what is the length of the part of $y=x+1$ inside the square?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الطول الأفقي فقط.",
+                "En": "Gives horizontal length only."
+              }
+            },
+            {
+              "LatexCode": "4\\sqrt2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب قطر المربع كله.",
+                "En": "Gives the whole square's diagonal."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+                "En": "Adds coordinate differences instead of measuring straight-line distance."
+              }
+            },
+            {
+              "LatexCode": "3\\sqrt2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابحث عن نقطتي دخول المستقيم وخروجه.",
+              "En": "Locate the line's entry and exit points."
+            },
+            {
+              "Ar": "استبعد تقاطعات امتدادات الأضلاع الواقعة خارج المربع.",
+              "En": "Discard intersections on side extensions outside the square."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابحث عن نقطتي دخول المستقيم وخروجه.",
+              "En": "Locate the line's entry and exit points."
+            },
+            "FormulaLatex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+            "Steps": [
+              {
+                "Ar": "يلتقي المستقيم الضلع الأيسر عند $(0,1)$ والعلوي عند $(3,4)$.",
+                "En": "The line meets the left side at $(0,1)$ and the top at $(3,4)$."
+              },
+              {
+                "Ar": "الفرق في كل إحداثي ثلاث وحدات.",
+                "En": "Both coordinate differences are three units."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$d=\\sqrt{9+9}=3\\sqrt2$",
+              "En": "$d=\\sqrt{9+9}=3\\sqrt2$"
+            },
+            "Result": {
+              "Ar": "$3\\sqrt2$",
+              "En": "$3\\sqrt2$"
+            },
+            "Unit": {
+              "Ar": "وحدات طول",
+              "En": "length units"
+            },
+            "Verification": {
+              "Ar": "مربع طول القطعة $18$، وهو أصغر من مربع طول القطر $32$.",
+              "En": "The squared length is $18$, below the squared diagonal length $32$."
+            },
+            "CommonError": {
+              "Ar": "يجمع الفرقين بدلاً من استخدام المسافة المستقيمة.",
+              "En": "Adds coordinate differences instead of measuring straight-line distance."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-affine-linear-map",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إزاحة تُبقي المستقيم منطبقاً على نفسه",
+            "En": "A translation that preserves a line"
+          },
+          "Question": {
+            "Ar": "ننقل جميع نقاط المستقيم $y=-2x+4$ بالإزاحة $(3,k)$. لأي قيمة من $k$ ينطبق المستقيم المنقول على المستقيم الأصلي نفسه؟",
+            "En": "Translate all points of $y=-2x+4$ by $(3,k)$. For what value of $k$ does the translated line coincide with the original line?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس اتجاه التغير الرأسي.",
+                "En": "Reverses the vertical change."
+              }
+            },
+            {
+              "LatexCode": "-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الميل فقط.",
+                "En": "Gives only the slope."
+              }
+            },
+            {
+              "LatexCode": "-6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المقطع الرأسي.",
+                "En": "Gives the vertical intercept."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "يجب أن تسير الإزاحة في اتجاه المستقيم.",
+              "En": "The translation must follow the direction of the line."
+            },
+            {
+              "Ar": "طبّق الميل على التغير الأفقي المعلوم.",
+              "En": "Apply the slope to the known horizontal change."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "يجب أن تسير الإزاحة في اتجاه المستقيم.",
+              "En": "The translation must follow the direction of the line."
+            },
+            "FormulaLatex": "k=m\\Delta x",
+            "Steps": [
+              {
+                "Ar": "الميل $-2$ يعني أن كل وحدة نحو اليمين تخفض الإحداثي الرأسي بمقدار وحدتين.",
+                "En": "Slope $-2$ means each unit to the right lowers the vertical coordinate by two."
+              },
+              {
+                "Ar": "لانتقال أفقي مقداره $3$ يكون التغير الرأسي $-6$.",
+                "En": "A horizontal move of $3$ requires vertical change $-6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$k=(-2)(3)=-6$",
+              "En": "$k=(-2)(3)=-6$"
+            },
+            "Result": {
+              "Ar": "$-6$",
+              "En": "$-6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "تنتقل $(0,4)$ إلى $(3,-2)$ التي تحقق $-2=-2(3)+4$، والإزاحة تحفظ الميل.",
+              "En": "The point $(0,4)$ moves to $(3,-2)$, satisfying $-2=-2(3)+4$, and translation preserves slope."
+            },
+            "CommonError": {
+              "Ar": "يعطي المقطع الرأسي.",
+              "En": "Gives the vertical intercept."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-reciprocal-axis-scales",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ميل الرسم بعد تغيير المقياس",
+            "En": "Slope under a change of plot scale"
+          },
+          "Question": {
+            "Ar": "في رسم لمستقيم، كل سنتيمتر أفقي يمثل وحدتين من $x$ وكل سنتيمتر رأسي يمثل خمس وحدات من $y$. يصعد الرسم $3$ سم لكل $4$ سم نحو اليمين. ما ميل العلاقة بوحدات $y$ لكل وحدة من $x$؟",
+            "En": "On a line plot, each horizontal centimetre represents two $x$ units and each vertical centimetre five $y$ units. The plotted line rises $3$ cm over a $4$ cm run. What is its slope in $y$ units per $x$ unit?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقرأ الميل بالسنتيمترات دون تحويل.",
+                "En": "Uses the centimetre slope without conversion."
+              }
+            },
+            {
+              "LatexCode": "8/15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب نسبة التغيرين.",
+                "En": "Inverts the coordinate ratio."
+              }
+            },
+            {
+              "LatexCode": "3/10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتبادل مقياسي المحورين.",
+                "En": "Swaps the two axis scales."
+              }
+            },
+            {
+              "LatexCode": "15/8",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حوّل الطولين المرسومين إلى تغيرين في الإحداثيات.",
+              "En": "Convert both plotted lengths into coordinate changes."
+            },
+            {
+              "Ar": "اقسم التغير الرأسي الحقيقي على التغير الأفقي الحقيقي.",
+              "En": "Divide the actual vertical change by the actual horizontal change."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حوّل الطولين المرسومين إلى تغيرين في الإحداثيات.",
+              "En": "Convert both plotted lengths into coordinate changes."
+            },
+            "FormulaLatex": "m=(3s_y)/(4s_x)",
+            "Steps": [
+              {
+                "Ar": "التغير الرأسي $3\\times5=15$ وحدة من $y$.",
+                "En": "The vertical change is $3\\times5=15$ units of $y$."
+              },
+              {
+                "Ar": "التغير الأفقي $4\\times2=8$ وحدات من $x$.",
+                "En": "The horizontal change is $4\\times2=8$ units of $x$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$m=15/8$",
+              "En": "$m=15/8$"
+            },
+            "Result": {
+              "Ar": "$15/8$",
+              "En": "$15/8$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "من نقطة الأصل مثلاً تصل الإزاحة المرسومة إلى $(8,15)$، وميل الخط الواصل $15/8$.",
+              "En": "Starting at the origin, for example, the plotted displacement reaches $(8,15)$, giving slope $15/8$."
+            },
+            "CommonError": {
+              "Ar": "يقرأ الميل بالسنتيمترات دون تحويل.",
+              "En": "Uses the centimetre slope without conversion."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-root-separation",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "المسافة بين جذرين",
+            "En": "Distance between roots"
+          },
+          "Question": {
+            "Ar": "جذرا $x^2-8x+c=0$ حقيقيان والمسافة بينهما $6$. ما $c$؟",
+            "En": "The real roots of $x^2-8x+c=0$ are six units apart. Find $c$."
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الفرق.",
+                "En": "Gives the difference."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المجموع.",
+                "En": "Gives the sum."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف الجذر الأكبر.",
+                "En": "Doubles the larger root."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخرج مجموع الجذرين من المعاملات.",
+              "En": "Read the sum of the roots from the coefficients."
+            },
+            {
+              "Ar": "رتّب الجذرين لتكتب فرقهما.",
+              "En": "Order the roots to write their difference."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخرج مجموع الجذرين من المعاملات.",
+              "En": "Read the sum of the roots from the coefficients."
+            },
+            "FormulaLatex": "r+s=8,\\quad s-r=6",
+            "Steps": [
+              {
+                "Ar": "بجمع المعادلتين نجد $s=7$ ومنه $r=1$.",
+                "En": "Adding gives $s=7$, so $r=1$."
+              },
+              {
+                "Ar": "حاصل ضرب الجذرين هو الحد الثابت، أي $7$.",
+                "En": "The product of the roots is the constant term, hence $7$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(x-1)(x-7)=x^2-8x+7$",
+              "En": "$(x-1)(x-7)=x^2-8x+7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(x-1)(x-7)=x^2-8x+7$",
+              "En": "$(x-1)(x-7)=x^2-8x+7$"
+            },
+            "CommonError": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-common-root",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جذر مشترك",
+            "En": "A common root"
+          },
+          "Question": {
+            "Ar": "للمعادلتين $x^2-5x+6=0$ و$x^2-kx+10=0$ جذر مشترك، و$k$ عدد صحيح. فما قيمته؟",
+            "En": "The equations $x^2-5x+6=0$ and $x^2-kx+10=0$ share a root, and $k$ is an integer. Find $k$."
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يختار معامل الأولى.",
+                "En": "Uses the first coefficient."
+              }
+            },
+            {
+              "LatexCode": "19/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يخالف شرط العدد الصحيح.",
+                "En": "Fails the integer condition."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الحد الثابت.",
+                "En": "Gives the constant."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حلّل الأولى.",
+              "En": "Factor the first quadratic."
+            },
+            {
+              "Ar": "اختبر الجذرين في الثانية.",
+              "En": "Test both roots in the second."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حلّل الأولى.",
+              "En": "Factor the first quadratic."
+            },
+            "FormulaLatex": "(x-2)(x-3)=0",
+            "Steps": [
+              {
+                "Ar": "عند $x=2$ نحصل على $14-2k=0$ أي $k=7$.",
+                "En": "At $x=2$, $14-2k=0$ gives $k=7$."
+              },
+              {
+                "Ar": "عند $x=3$ نجد $k=19/3$ وهي ليست صحيحة.",
+                "En": "At $x=3$, $k=19/3$ fails the integer condition."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x^2-7x+10=(x-2)(x-5)$",
+              "En": "$x^2-7x+10=(x-2)(x-5)$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$x^2-7x+10=(x-2)(x-5)$",
+              "En": "$x^2-7x+10=(x-2)(x-5)$"
+            },
+            "CommonError": {
+              "Ar": "يعطي الحد الثابت.",
+              "En": "Gives the constant."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-time-above-height",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مدة تجاوز ارتفاع",
+            "En": "Time above a height"
+          },
+          "Question": {
+            "Ar": "يُعطى ارتفاع كرة أثناء طيرانها بالعلاقة $h(t)=20t-5t^2$ بالمتر، حيث $t$ هو الزمن بالثواني. كم ثانية يكون ارتفاعها أكبر من $15$ متراً؟",
+            "En": "A ball's height during flight is $h(t)=20t-5t^2$ metres at time $t$ seconds. For how many seconds is it above $15$ metres?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه البداية.",
+                "En": "This is the start time."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه النهاية.",
+                "En": "This is the end time."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه مدة الرحلة.",
+                "En": "This is the entire flight time."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد لحظتي عبور الارتفاع.",
+              "En": "Find the two crossing times."
+            },
+            {
+              "Ar": "اختبر إشارة الفرق بينهما.",
+              "En": "Test the height difference between the crossings."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد لحظتي عبور الارتفاع.",
+              "En": "Find the two crossing times."
+            },
+            "FormulaLatex": "h(t)-15=-5(t-1)(t-3)",
+            "Steps": [
+              {
+                "Ar": "تساوي الكرة الارتفاع المطلوب عند $1$ و$3$ ثوانٍ.",
+                "En": "The crossing times are $1$ and $3$ seconds."
+              },
+              {
+                "Ar": "الفرق موجب بين الجذرين، والمدة $3-1=2$.",
+                "En": "The difference is positive between the roots, for $3-1=2$ seconds."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$h(2)=20>15$",
+              "En": "$h(2)=20>15$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "ثوانٍ",
+              "En": "seconds"
+            },
+            "Verification": {
+              "Ar": "$h(2)=20>15$",
+              "En": "$h(2)=20>15$"
+            },
+            "CommonError": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-single-intersection",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "التقاء في نقطة واحدة",
+            "En": "A single intersection"
+          },
+          "Question": {
+            "Ar": "لأي قيمة من $b$ يلتقي المستقيم $y=6x+b$ بالمنحنى $y=x^2$ في نقطة واحدة فقط؟",
+            "En": "For which $b$ does $y=6x+b$ meet $y=x^2$ at exactly one point?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الإشارة.",
+                "En": "Reverses the sign."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسالب إحداثي التماس.",
+                "En": "Negates the contact coordinate."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي إحداثي التماس.",
+                "En": "Gives the contact coordinate."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ساوِ التعبيرين.",
+              "En": "Equate the two expressions."
+            },
+            {
+              "Ar": "أكمل المربع.",
+              "En": "Complete the square."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ساوِ التعبيرين.",
+              "En": "Equate the two expressions."
+            },
+            "FormulaLatex": "(x-3)^2=b+9",
+            "Steps": [
+              {
+                "Ar": "تنتج المعادلة من $x^2-6x=b$ بإضافة تسعة.",
+                "En": "Add nine to $x^2-6x=b$ to obtain the squared form."
+              },
+              {
+                "Ar": "يلزم $b+9=0$ ليكون هناك حل حقيقي واحد.",
+                "En": "Exactly one real solution requires $b+9=0$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3^2=6(3)-9$",
+              "En": "$3^2=6(3)-9$"
+            },
+            "Result": {
+              "Ar": "$-9$",
+              "En": "$-9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3^2=6(3)-9$",
+              "En": "$3^2=6(3)-9$"
+            },
+            "CommonError": {
+              "Ar": "يعكس الإشارة.",
+              "En": "Reverses the sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-shift-product",
+        "PrimarySkillKey": "secondary-quadratic-roots",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 41,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إزاحة الجذرين",
+            "En": "Shifting both roots"
+          },
+          "Question": {
+            "Ar": "إذا كان $r,s$ جذري $x^2-5x+1=0$، فما $(r+2)(s+2)$؟",
+            "En": "If $r,s$ are the roots of $x^2-5x+1=0$, find $(r+2)(s+2)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "15",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "11",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل حاصل ضرب الثابتين.",
+                "En": "Omits the constant product."
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يوسع الحدين المتقاطعين بدقة.",
+                "En": "Miscalculates the cross terms."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مجموع الجذرين.",
+                "En": "Gives the root sum."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "فك حاصل الضرب.",
+              "En": "Expand the product."
+            },
+            {
+              "Ar": "اجمع الحدين المتقاطعين.",
+              "En": "Group the cross terms."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فك حاصل الضرب.",
+              "En": "Expand the product."
+            },
+            "FormulaLatex": "(r+2)(s+2)=rs+2(r+s)+4",
+            "Steps": [
+              {
+                "Ar": "من المعاملات $r+s=5$ و$rs=1$.",
+                "En": "The coefficients give $r+s=5$ and $rs=1$."
+              },
+              {
+                "Ar": "ينتج $1+2(5)+4=15$.",
+                "En": "Substitution yields $1+2(5)+4=15$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(y-2)^2-5(y-2)+1=y^2-9y+15$",
+              "En": "$(y-2)^2-5(y-2)+1=y^2-9y+15$"
+            },
+            "Result": {
+              "Ar": "$15$",
+              "En": "$15$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(y-2)^2-5(y-2)+1=y^2-9y+15$",
+              "En": "$(y-2)^2-5(y-2)+1=y^2-9y+15$"
+            },
+            "CommonError": {
+              "Ar": "يهمل حاصل ضرب الثابتين.",
+              "En": "Omits the constant product."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-base-recovery",
+        "PrimarySkillKey": "secondary-logarithm-evaluation",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 42,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "استنتاج الأساس",
+            "En": "Recovering the base"
+          },
+          "Question": {
+            "Ar": "إذا كان $b>1$ و$\\log_b64=3/2$، فما $b$؟",
+            "En": "If $b>1$ and $\\log_b64=3/2$, find $b$."
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتوقف عند الجذر التكعيبي.",
+                "En": "Stops at the cube root."
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يكتفي بالجذر التربيعي.",
+                "En": "Uses only the square root."
+              }
+            },
+            {
+              "LatexCode": "32",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف العدد.",
+                "En": "Halves the argument."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب علاقة أسية.",
+              "En": "Write an exponential equation."
+            },
+            {
+              "Ar": "ارفع الطرفين إلى مقلوب الأس.",
+              "En": "Use the reciprocal exponent."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب علاقة أسية.",
+              "En": "Write an exponential equation."
+            },
+            "FormulaLatex": "b^{3/2}=64",
+            "Steps": [
+              {
+                "Ar": "نحصل على $b=64^{2/3}$.",
+                "En": "This gives $b=64^{2/3}$."
+              },
+              {
+                "Ar": "الجذر التكعيبي أربعة ومربعه ستة عشر.",
+                "En": "The cube root is four and its square is sixteen."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$16^{3/2}=4^3=64$",
+              "En": "$16^{3/2}=4^3=64$"
+            },
+            "Result": {
+              "Ar": "$16$",
+              "En": "$16$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$16^{3/2}=4^3=64$",
+              "En": "$16^{3/2}=4^3=64$"
+            },
+            "CommonError": {
+              "Ar": "ينصّف العدد.",
+              "En": "Halves the argument."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-scale-ratio",
+        "PrimarySkillKey": "secondary-logarithm-evaluation",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 42,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تغير مؤشر لوغاريتمي",
+            "En": "Change on a logarithmic scale"
+          },
+          "Question": {
+            "Ar": "يُعطى مؤشر الشدة بالعلاقة $L=10\\log_{10}(I/I_0)$ لمرجع موجب ثابت. إذا تغير من $30$ إلى $50$ فما نسبة الشدة النهائية إلى الابتدائية؟",
+            "En": "An intensity index is $L=10\\log_{10}(I/I_0)$ with fixed positive reference. If it rises from $30$ to $50$, what is the final-to-initial intensity ratio?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي لوغاريتم النسبة.",
+                "En": "Gives the log ratio."
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي فرق المؤشرين.",
+                "En": "Gives the index difference."
+              }
+            },
+            {
+              "LatexCode": "100",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1000",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض ثلاثة مراتب عشرية.",
+                "En": "Assumes three orders of magnitude."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اطرح القراءتين.",
+              "En": "Subtract the readings."
+            },
+            {
+              "Ar": "اقسم الفرق على عشرة قبل عكس اللوغاريتم.",
+              "En": "Divide by ten before undoing the logarithm."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اطرح القراءتين.",
+              "En": "Subtract the readings."
+            },
+            "FormulaLatex": "L_2-L_1=10\\log_{10}(I_2/I_1)",
+            "Steps": [
+              {
+                "Ar": "فرق القراءتين $20$، فلوغاريتم النسبة $2$.",
+                "En": "The index difference is $20$, so the log of the ratio is $2$."
+              },
+              {
+                "Ar": "النسبة هي $10^2=100$.",
+                "En": "The ratio is $10^2=100$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$10^5/10^3=100$",
+              "En": "$10^5/10^3=100$"
+            },
+            "Result": {
+              "Ar": "$100$",
+              "En": "$100$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$10^5/10^3=100$",
+              "En": "$10^5/10^3=100$"
+            },
+            "CommonError": {
+              "Ar": "يفترض ثلاثة مراتب عشرية.",
+              "En": "Assumes three orders of magnitude."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-change-base-chain",
+        "PrimarySkillKey": "secondary-logarithm-evaluation",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 42,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "سلسلة تغيير الأساس",
+            "En": "A change-of-base chain"
+          },
+          "Question": {
+            "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+            "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم العدد على الأساس.",
+                "En": "Divides the argument by the base."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي العدد داخل اللوغاريتم.",
+                "En": "Gives the argument."
+              }
+            },
+            {
+              "LatexCode": "1/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب نسبة تغيير الأساس.",
+                "En": "Inverts the change-of-base ratio."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم أساساً مشتركاً.",
+              "En": "Use a common base."
+            },
+            {
+              "Ar": "اختزل العوامل المتكررة.",
+              "En": "Cancel repeated factors."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخدم أساساً مشتركاً.",
+              "En": "Use a common base."
+            },
+            "FormulaLatex": "\\log_a b=\\ln b/\\ln a",
+            "Steps": [
+              {
+                "Ar": "بعد الاختزال يبقى $\\ln16/\\ln2$.",
+                "En": "Cancellation leaves $\\ln16/\\ln2$."
+              },
+              {
+                "Ar": "هذا يساوي $\\log_2 16=4$.",
+                "En": "This equals $\\log_2 16=4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2^4=16$",
+              "En": "$2^4=16$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^4=16$",
+              "En": "$2^4=16$"
+            },
+            "CommonError": {
+              "Ar": "يقسم العدد على الأساس.",
+              "En": "Divides the argument by the base."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v118-grade-11-log-of-sum",
+        "PrimarySkillKey": "secondary-logarithm-evaluation",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 9,
+          "PrimarySkillId": 42,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "لوغاريتم مجموع",
+            "En": "Logarithm of a sum"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\log_3u=2$ و$\\log_3v=3$، فما قيمة $\\log_3(u+v)-\\log_3 4$؟",
+            "En": "If $\\log_3u=2$ and $\\log_3v=3$, find $\\log_3(u+v)-\\log_3 4$."
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع لوغاريتمي القيمتين.",
+                "En": "Adds the two logs."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي ناتج القسمة فقط.",
+                "En": "Gives the quotient only."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي لوغاريتم القيمة الأكبر.",
+                "En": "Uses the log of the larger value."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أوجد القيمتين قبل جمعهما.",
+              "En": "Find the arguments before adding them."
+            },
+            {
+              "Ar": "حوّل الفرق إلى لوغاريتم نسبة.",
+              "En": "Use the quotient rule for the difference."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أوجد القيمتين قبل جمعهما.",
+              "En": "Find the arguments before adding them."
+            },
+            "FormulaLatex": "\\log_3((u+v)/4)",
+            "Steps": [
+              {
+                "Ar": "القيمتان $u=9$ و$v=27$.",
+                "En": "The values are $u=9$ and $v=27$."
+              },
+              {
+                "Ar": "نحسب $\\log_3(36/4)=2$.",
+                "En": "Compute $\\log_3(36/4)=2$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3^2=(9+27)/4$",
+              "En": "$3^2=(9+27)/4$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3^2=(9+27)/4$",
+              "En": "$3^2=(9+27)/4$"
+            },
+            "CommonError": {
+              "Ar": "يجمع لوغاريتمي القيمتين.",
+              "En": "Adds the two logs."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-quadrant-sign",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إشارة الظل",
+            "En": "Tangent sign"
+          },
+          "Question": {
+            "Ar": "زاوية في الربع الثاني جيبها $5/13$. ما قيمة ظل هذه الزاوية؟",
+            "En": "An angle in quadrant II has sine $5/13$. Find its tangent."
+          },
+          "Options": [
+            {
+              "LatexCode": "5/12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الإشارة.",
+                "En": "Drops the sign."
+              }
+            },
+            {
+              "LatexCode": "-12/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب النسبة.",
+                "En": "Inverts the ratio."
+              }
+            },
+            {
+              "LatexCode": "-12/13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي جيب التمام.",
+                "En": "Gives cosine."
+              }
+            },
+            {
+              "LatexCode": "-5/12",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "جيب التمام سالب في هذا الربع.",
+              "En": "Cosine is negative in this quadrant."
+            },
+            {
+              "Ar": "استخرج جيب التمام ثم اقسم الجيب عليه.",
+              "En": "Find cosine and divide sine by it."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "جيب التمام سالب في هذا الربع.",
+              "En": "Cosine is negative in this quadrant."
+            },
+            "FormulaLatex": "\\cos^2t=1-\\sin^2t",
+            "Steps": [
+              {
+                "Ar": "استخرج جيب التمام ثم اقسم الجيب عليه. $\\cos t=-12/13,\\quad(5/13)/(-12/13)=-5/12$",
+                "En": "Find cosine and divide sine by it. $\\cos t=-12/13,\\quad(5/13)/(-12/13)=-5/12$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $-5/12$.",
+                "En": "This gives $-5/12$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(-5/12)(-12/13)=5/13$",
+              "En": "$(-5/12)(-12/13)=5/13$"
+            },
+            "Result": {
+              "Ar": "$-5/12$",
+              "En": "$-5/12$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(-5/12)(-12/13)=5/13$",
+              "En": "$(-5/12)(-12/13)=5/13$"
+            },
+            "CommonError": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-product-from-sum",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "حاصل ضرب من مجموع",
+            "En": "Product from a sum"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\sin t+\\cos t=6/5$ فما قيمة $\\sin t\\cos t$؟",
+            "En": "If $\\sin t+\\cos t=6/5$, find $\\sin t\\cos t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "11/25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل القسمة على اثنين.",
+                "En": "Omits division by two."
+              }
+            },
+            {
+              "LatexCode": "11/50",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح الواحد قبل التربيع.",
+                "En": "Subtracts one before squaring."
+              }
+            },
+            {
+              "LatexCode": "6/25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يربّع البسط.",
+                "En": "Does not square the numerator."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ربّع المجموع.",
+              "En": "Square the whole sum."
+            },
+            {
+              "Ar": "اطرح الواحد ثم اقسم على اثنين.",
+              "En": "Subtract one and halve the result."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ربّع المجموع.",
+              "En": "Square the whole sum."
+            },
+            "FormulaLatex": "(\\sin t+\\cos t)^2=1+2\\sin t\\cos t",
+            "Steps": [
+              {
+                "Ar": "اطرح الواحد ثم اقسم على اثنين. $((6/5)^2-1)/2=11/50$",
+                "En": "Subtract one and halve the result. $((6/5)^2-1)/2=11/50$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $11/50$.",
+                "En": "This gives $11/50$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1+2(11/50)=36/25$",
+              "En": "$1+2(11/50)=36/25$"
+            },
+            "Result": {
+              "Ar": "$11/50$",
+              "En": "$11/50$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1+2(11/50)=36/25$",
+              "En": "$1+2(11/50)=36/25$"
+            },
+            "CommonError": {
+              "Ar": "يطرح الواحد قبل التربيع.",
+              "En": "Subtracts one before squaring."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-cos-square-from-tan",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مربع جيب التمام",
+            "En": "Cosine squared"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\tan t=-3/2$، فما $\\cos^2t$؟",
+            "En": "If $\\tan t=-3/2$, find $\\cos^2t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "9/13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع الجيب.",
+                "En": "Gives sine squared."
+              }
+            },
+            {
+              "LatexCode": "-4/13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل المربع سالباً.",
+                "En": "Makes a square negative."
+              }
+            },
+            {
+              "LatexCode": "4/9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب مربع الظل وحده.",
+                "En": "Inverts tangent squared alone."
+              }
+            },
+            {
+              "LatexCode": "4/13",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عوّض عن الجيب بحاصل ضرب الظل وجيب التمام.",
+              "En": "Replace sine by tangent times cosine."
+            },
+            {
+              "Ar": "خذ مقلوب معامل مربع جيب التمام.",
+              "En": "Take the reciprocal of the coefficient of cosine squared."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عوّض عن الجيب بحاصل ضرب الظل وجيب التمام.",
+              "En": "Replace sine by tangent times cosine."
+            },
+            "FormulaLatex": "(1+\\tan^2t)\\cos^2t=1",
+            "Steps": [
+              {
+                "Ar": "خذ مقلوب معامل مربع جيب التمام. $1/(1+9/4)=4/13$",
+                "En": "Take the reciprocal of the coefficient of cosine squared. $1/(1+9/4)=4/13$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $4/13$.",
+                "En": "This gives $4/13$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(9/13)/(4/13)=9/4$",
+              "En": "$(9/13)/(4/13)=9/4$"
+            },
+            "Result": {
+              "Ar": "$4/13$",
+              "En": "$4/13$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(9/13)/(4/13)=9/4$",
+              "En": "$(9/13)/(4/13)=9/4$"
+            },
+            "CommonError": {
+              "Ar": "يقلب مربع الظل وحده.",
+              "En": "Inverts tangent squared alone."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-conjugates",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مقامات مترافقة",
+            "En": "Conjugate denominators"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\cos t\\ne0$ فبسّط $1/(1-\\sin t)+1/(1+\\sin t)$.",
+            "En": "For $\\cos t\\ne0$, simplify $1/(1-\\sin t)+1/(1+\\sin t)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "2/\\cos^2t",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل المقام.",
+                "En": "Drops the denominator."
+              }
+            },
+            {
+              "LatexCode": "1/\\cos^2t",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفقد عامل الاثنين.",
+                "En": "Loses the factor two."
+              }
+            },
+            {
+              "LatexCode": "2\\cos^2t",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضرب في المقام.",
+                "En": "Multiplies by the denominator."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "وحّد المقامين.",
+              "En": "Use a common denominator."
+            },
+            {
+              "Ar": "اجمع البسطين وبسّط المقام.",
+              "En": "Add the numerators and simplify the denominator."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "وحّد المقامين.",
+              "En": "Use a common denominator."
+            },
+            "FormulaLatex": "(1-\\sin t)(1+\\sin t)=1-\\sin^2t",
+            "Steps": [
+              {
+                "Ar": "اجمع البسطين وبسّط المقام. $(1+\\sin t+1-\\sin t)/(1-\\sin^2t)=2/\\cos^2t$",
+                "En": "Add the numerators and simplify the denominator. $(1+\\sin t+1-\\sin t)/(1-\\sin^2t)=2/\\cos^2t$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $2/\\cos^2t$.",
+                "En": "This gives $2/\\cos^2t$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sin t=1/2\\Rightarrow 2+2/3=8/3$",
+              "En": "$\\sin t=1/2\\Rightarrow 2+2/3=8/3$"
+            },
+            "Result": {
+              "Ar": "$2/\\cos^2t$",
+              "En": "$2/\\cos^2t$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\sin t=1/2\\Rightarrow 2+2/3=8/3$",
+              "En": "$\\sin t=1/2\\Rightarrow 2+2/3=8/3$"
+            },
+            "CommonError": {
+              "Ar": "يضرب في المقام.",
+              "En": "Multiplies by the denominator."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-paired-readings",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متوسط قراءتين",
+            "En": "Mean of paired readings"
+          },
+          "Question": {
+            "Ar": "يعرض جهاز القيمة $8\\cos^2t$. نأخذ قراءتين عند $t$ و$t+90^\\circ$. ما متوسطهما لكل زاوية؟",
+            "En": "A device displays $8\\cos^2t$. Read it at $t$ and $t+90^\\circ$. What is their mean for any angle?"
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يلغي الإشارتين بعد التربيع.",
+                "En": "Cancels signs after squaring."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على أربعة.",
+                "En": "Divides by four."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المجموع.",
+                "En": "Gives the sum."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخدم علاقة الزاويتين.",
+              "En": "Use the angle shift."
+            },
+            {
+              "Ar": "ربّع ثم اجمع واقسم على اثنين.",
+              "En": "Square before adding, then divide by two."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخدم علاقة الزاويتين.",
+              "En": "Use the angle shift."
+            },
+            "FormulaLatex": "\\cos(t+90^\\circ)=-\\sin t",
+            "Steps": [
+              {
+                "Ar": "ربّع ثم اجمع واقسم على اثنين. $8(\\cos^2t+\\sin^2t)/2=4$",
+                "En": "Square before adding, then divide by two. $8(\\cos^2t+\\sin^2t)/2=4$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $4$.",
+                "En": "This gives $4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$t=0\\Rightarrow (8+0)/2=4$",
+              "En": "$t=0\\Rightarrow (8+0)/2=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$t=0\\Rightarrow (8+0)/2=4$",
+              "En": "$t=0\\Rightarrow (8+0)/2=4$"
+            },
+            "CommonError": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-circle-radius",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "بعد نقطة متحركة",
+            "En": "Distance of a moving point"
+          },
+          "Question": {
+            "Ar": "إذا كان $x=3+4\\cos t$ و$y=-2+4\\sin t$ فما المسافة الثابتة بين $(x,y)$ و$(3,-2)$؟",
+            "En": "Given $x=3+4\\cos t$ and $y=-2+4\\sin t$, find the constant distance from $(x,y)$ to $(3,-2)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع المسافة.",
+                "En": "Gives squared distance."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ الجذر مرتين.",
+                "En": "Takes two square roots."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي القطر.",
+                "En": "Gives the diameter."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اطرح إحداثيي المركز.",
+              "En": "Subtract the centre coordinates."
+            },
+            {
+              "Ar": "عوّض عن الفرقين واستخدم متطابقة فيثاغورس.",
+              "En": "Substitute the differences and use the Pythagorean identity."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اطرح إحداثيي المركز.",
+              "En": "Subtract the centre coordinates."
+            },
+            "FormulaLatex": "d^2=(x-3)^2+(y+2)^2",
+            "Steps": [
+              {
+                "Ar": "عوّض عن الفرقين واستخدم متطابقة فيثاغورس. $d^2=16(\\cos^2t+\\sin^2t)=16$",
+                "En": "Substitute the differences and use the Pythagorean identity. $d^2=16(\\cos^2t+\\sin^2t)=16$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $4$.",
+                "En": "This gives $4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$t=0\\Rightarrow d=7-3=4$",
+              "En": "$t=0\\Rightarrow d=7-3=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$t=0\\Rightarrow d=7-3=4$",
+              "En": "$t=0\\Rightarrow d=7-3=4$"
+            },
+            "CommonError": {
+              "Ar": "يأخذ الجذر مرتين.",
+              "En": "Takes two square roots."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-principal-radical",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إشارة الجذر الرئيسي",
+            "En": "Sign of a principal root"
+          },
+          "Question": {
+            "Ar": "إذا كانت الزاوية $t$ في الربع الثالث وكان $\\sin t=-4/5$، فما قيمة $\\sqrt{1-\\sin^2t}+\\cos t$؟",
+            "En": "In quadrant III, $\\sin t=-4/5$. Evaluate $\\sqrt{1-\\sin^2t}+\\cos t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "-6/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل الجذر سالباً.",
+                "En": "Takes a negative principal root."
+              }
+            },
+            {
+              "LatexCode": "6/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل جيب التمام موجباً.",
+                "En": "Takes cosine as positive."
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الحد الثاني.",
+                "En": "Omits the second term."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "الجذر الرئيسي غير سالب.",
+              "En": "The principal root is nonnegative."
+            },
+            {
+              "Ar": "اختر إشارة جيب التمام من الربع.",
+              "En": "Use the quadrant to choose the sign of cosine."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الجذر الرئيسي غير سالب.",
+              "En": "The principal root is nonnegative."
+            },
+            "FormulaLatex": "\\cos^2t=1-\\sin^2t",
+            "Steps": [
+              {
+                "Ar": "اختر إشارة جيب التمام من الربع. $\\sqrt{1-16/25}+(-3/5)=3/5-3/5$",
+                "En": "Use the quadrant to choose the sign of cosine. $\\sqrt{1-16/25}+(-3/5)=3/5-3/5$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $0$.",
+                "En": "This gives $0$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\cos t<0\\Rightarrow\\sqrt{\\cos^2t}=-\\cos t$",
+              "En": "$\\cos t<0\\Rightarrow\\sqrt{\\cos^2t}=-\\cos t$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\cos t<0\\Rightarrow\\sqrt{\\cos^2t}=-\\cos t$",
+              "En": "$\\cos t<0\\Rightarrow\\sqrt{\\cos^2t}=-\\cos t$"
+            },
+            "CommonError": {
+              "Ar": "يجعل الجذر سالباً.",
+              "En": "Takes a negative principal root."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-acute-square-equation",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معادلة لزاوية حادة",
+            "En": "An acute-angle equation"
+          },
+          "Question": {
+            "Ar": "زاوية حادة تحقق $2\\sin^2t=\\cos^2t$. ما قيمة $\\sin t$؟",
+            "En": "An acute angle satisfies $2\\sin^2t=\\cos^2t$. Find $\\sin t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "1/\\sqrt3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع الجيب.",
+                "En": "Gives sine squared."
+              }
+            },
+            {
+              "LatexCode": "\\sqrt{2/3}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي جيب التمام.",
+                "En": "Gives cosine."
+              }
+            },
+            {
+              "LatexCode": "-1/\\sqrt3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتجاهل شرط الزاوية الحادة.",
+                "En": "Ignores the acute-angle condition."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب الطرفين بدلالة الجيب.",
+              "En": "Write both sides using sine."
+            },
+            {
+              "Ar": "اجمع الحدود واختر الجذر الموجب.",
+              "En": "Collect terms and choose the positive root."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب الطرفين بدلالة الجيب.",
+              "En": "Write both sides using sine."
+            },
+            "FormulaLatex": "2\\sin^2t=1-\\sin^2t",
+            "Steps": [
+              {
+                "Ar": "اجمع الحدود واختر الجذر الموجب. $3\\sin^2t=1\\Rightarrow\\sin t=1/\\sqrt3$",
+                "En": "Collect terms and choose the positive root. $3\\sin^2t=1\\Rightarrow\\sin t=1/\\sqrt3$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $1/\\sqrt3$.",
+                "En": "This gives $1/\\sqrt3$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2(1/3)=2/3=1-1/3$",
+              "En": "$2(1/3)=2/3=1-1/3$"
+            },
+            "Result": {
+              "Ar": "$1/\\sqrt3$",
+              "En": "$1/\\sqrt3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2(1/3)=2/3=1-1/3$",
+              "En": "$2(1/3)=2/3=1-1/3$"
+            },
+            "CommonError": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-quartic-product",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "حاصل ضرب مربّعين",
+            "En": "Product of two squares"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+            "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "4/25",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8/25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا ينصّف الحد المتقاطع.",
+                "En": "Does not halve the cross term."
+              }
+            },
+            {
+              "LatexCode": "17/50",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف المعطى دون طرحه.",
+                "En": "Halves the given sum directly."
+              }
+            },
+            {
+              "LatexCode": "2/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ جذر الناتج.",
+                "En": "Takes the square root."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ربّع متطابقة فيثاغورس.",
+              "En": "Square the Pythagorean identity."
+            },
+            {
+              "Ar": "اعزل الحد المتقاطع ثم نصّفه.",
+              "En": "Isolate and halve the cross term."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ربّع متطابقة فيثاغورس.",
+              "En": "Square the Pythagorean identity."
+            },
+            "FormulaLatex": "1=(\\sin^2t+\\cos^2t)^2",
+            "Steps": [
+              {
+                "Ar": "اعزل الحد المتقاطع ثم نصّفه. $(1-17/25)/2=4/25$",
+                "En": "Isolate and halve the cross term. $(1-17/25)/2=4/25$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $4/25$.",
+                "En": "This gives $4/25$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$17/25+2(4/25)=1$",
+              "En": "$17/25+2(4/25)=1$"
+            },
+            "Result": {
+              "Ar": "$4/25$",
+              "En": "$4/25$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$17/25+2(4/25)=1$",
+              "En": "$17/25+2(4/25)=1$"
+            },
+            "CommonError": {
+              "Ar": "ينصّف المعطى دون طرحه.",
+              "En": "Halves the given sum directly."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v119-grade-11-constant-coefficient",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "معامل متطابقة",
+            "En": "Coefficient in an identity"
+          },
+          "Question": {
+            "Ar": "لأي $k$ تتحقق $(k+1)\\sin^2t+4\\cos^2t=4$ لجميع الزوايا؟",
+            "En": "For which $k$ does $(k+1)\\sin^2t+4\\cos^2t=4$ hold for all angles?"
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الواحد المضاف.",
+                "En": "Ignores the added one."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يخلط مع مجموع المربعين.",
+                "En": "Uses the sum of squares."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع بدلاً من الطرح.",
+                "En": "Adds instead of subtracting."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اختر زاوية تعزل المعامل.",
+              "En": "Choose an angle that isolates the coefficient."
+            },
+            {
+              "Ar": "عوّض بالزاوية القائمة ثم تحقق من كفاية القيمة.",
+              "En": "Use a right angle, then check sufficiency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختر زاوية تعزل المعامل.",
+              "En": "Choose an angle that isolates the coefficient."
+            },
+            "FormulaLatex": "\\sin^2(90^\\circ)=1,\\quad\\cos^2(90^\\circ)=0",
+            "Steps": [
+              {
+                "Ar": "عوّض بالزاوية القائمة ثم تحقق من كفاية القيمة. $k+1=4\\Rightarrow k=3$",
+                "En": "Use a right angle, then check sufficiency. $k+1=4\\Rightarrow k=3$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $3$.",
+                "En": "This gives $3$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4\\sin^2t+4\\cos^2t=4$",
+              "En": "$4\\sin^2t+4\\cos^2t=4$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\sin^2t+4\\cos^2t=4$",
+              "En": "$4\\sin^2t+4\\cos^2t=4$"
+            },
+            "CommonError": {
+              "Ar": "يهمل الواحد المضاف.",
+              "En": "Ignores the added one."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-reverse-handshakes",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "الحضور من عدد المصافحات",
+            "En": "Attendance from handshakes"
+          },
+          "Question": {
+            "Ar": "صافح كل مشارك كل مشارك آخر مرة واحدة، فبلغت المصافحات $45$. كم شخصاً حضر؟",
+            "En": "Every participant shook hands once with every other participant. There were $45$ handshakes. How many attended?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي شركاء الشخص الواحد.",
+                "En": "Counts one person's partners."
+              }
+            },
+            {
+              "LatexCode": "45",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي عدد الأزواج.",
+                "En": "Gives the pair count."
+              }
+            },
+            {
+              "LatexCode": "90",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد طرفي كل مصافحة.",
+                "En": "Counts both ends of each handshake."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "كل مصافحة تقابل زوجاً غير مرتب.",
+              "En": "Each handshake is an unordered pair."
+            },
+            {
+              "Ar": "ابحث عن عددين متتاليين حاصل ضربهما ضعف عدد المصافحات.",
+              "En": "Find consecutive positive factors of twice the handshake count."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "كل مصافحة تقابل زوجاً غير مرتب.",
+              "En": "Each handshake is an unordered pair."
+            },
+            "FormulaLatex": "\\binom n2=n(n-1)/2",
+            "Steps": [
+              {
+                "Ar": "ابحث عن عددين متتاليين حاصل ضربهما ضعف عدد المصافحات. $n(n-1)=90=10\\times9$",
+                "En": "Find consecutive positive factors of twice the handshake count. $n(n-1)=90=10\\times9$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $10$.",
+                "En": "This gives $10$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom{10}{2}=45$",
+              "En": "$\\binom{10}{2}=45$"
+            },
+            "Result": {
+              "Ar": "$10$",
+              "En": "$10$"
+            },
+            "Unit": {
+              "Ar": "مشاركين",
+              "En": "participants"
+            },
+            "Verification": {
+              "Ar": "$\\binom{10}{2}=45$",
+              "En": "$\\binom{10}{2}=45$"
+            },
+            "CommonError": {
+              "Ar": "يعطي عدد الأزواج.",
+              "En": "Gives the pair count."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-nested-selection",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختيار داخل اختيار",
+            "En": "Choosing within a selection"
+          },
+          "Question": {
+            "Ar": "نختار ثلاث لوحات من خمس مختلفة للمعرض، ثم اثنتين من المعروضات لغلاف الدليل. نهمل الترتيب. كم نتيجة مختلفة للمعرض والغلاف معاً؟",
+            "En": "Choose three of five distinct paintings to exhibit, then two of the exhibits for a cover. Ignore order. How many exhibition-and-cover outcomes are possible?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الغلاف.",
+                "En": "Omits the cover."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجمع عددَي الاختيارين.",
+                "En": "Adds the counts."
+              }
+            },
+            {
+              "LatexCode": "100",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+                "En": "Allows unexhibited paintings on the cover."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد المعروضات أولاً.",
+              "En": "Choose the exhibits first."
+            },
+            {
+              "Ar": "اضرب عدد المعارض في عدد الأغلفة الممكنة لكل معرض.",
+              "En": "Multiply the exhibit choices by the cover choices for each."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد المعروضات أولاً.",
+              "En": "Choose the exhibits first."
+            },
+            "FormulaLatex": "N=\\binom53\\binom32",
+            "Steps": [
+              {
+                "Ar": "اضرب عدد المعارض في عدد الأغلفة الممكنة لكل معرض. $N=10\\times3=30$",
+                "En": "Multiply the exhibit choices by the cover choices for each. $N=10\\times3=30$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $30$.",
+                "En": "This gives $30$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom52\\binom31=30$",
+              "En": "$\\binom52\\binom31=30$"
+            },
+            "Result": {
+              "Ar": "$30$",
+              "En": "$30$"
+            },
+            "Unit": {
+              "Ar": "اختيارًا",
+              "En": "outcomes"
+            },
+            "Verification": {
+              "Ar": "$\\binom52\\binom31=30$",
+              "En": "$\\binom52\\binom31=30$"
+            },
+            "CommonError": {
+              "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+              "En": "Allows unexhibited paintings on the cover."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-crossing-diagonals",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تقاطع أقطار مثمّن",
+            "En": "Crossing octagon diagonals"
+          },
+          "Question": {
+            "Ar": "في مثمّن محدّب، كم زوجاً غير مرتب من الأقطار يتقاطع داخله؟ نعدّ الأزواج ولو مرّت عدة أقطار بنقطة واحدة.",
+            "En": "In a convex octagon, how many unordered pairs of diagonals cross in its interior? Count pairs even if several diagonals pass through one point."
+          },
+          "Options": [
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب الأقطار المفردة.",
+                "En": "Counts individual diagonals."
+              }
+            },
+            {
+              "LatexCode": "35",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف مجموعات الرؤوس مرة إضافية.",
+                "En": "Halves the vertex sets again."
+              }
+            },
+            {
+              "LatexCode": "70",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "140",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يرتّب القطرين.",
+                "En": "Orders the two diagonals."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد نهايات زوج الأقطار.",
+              "En": "Identify the endpoints of a crossing pair."
+            },
+            {
+              "Ar": "كل أربع قمم تحدد رباعياً له زوج واحد فقط من الأقطار المتقاطعة.",
+              "En": "Each four vertices form a quadrilateral with exactly one crossing pair."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد نهايات زوج الأقطار.",
+              "En": "Identify the endpoints of a crossing pair."
+            },
+            "FormulaLatex": "N=\\binom84",
+            "Steps": [
+              {
+                "Ar": "كل أربع قمم تحدد رباعياً له زوج واحد فقط من الأقطار المتقاطعة. $N=8\\times7\\times6\\times5/24=70$",
+                "En": "Each four vertices form a quadrilateral with exactly one crossing pair. $N=8\\times7\\times6\\times5/24=70$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $70$.",
+                "En": "This gives $70$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom84=\\binom74+\\binom73=35+35$",
+              "En": "$\\binom84=\\binom74+\\binom73=35+35$"
+            },
+            "Result": {
+              "Ar": "$70$",
+              "En": "$70$"
+            },
+            "Unit": {
+              "Ar": "زوجًا من الأقطار",
+              "En": "pairs of diagonals"
+            },
+            "Verification": {
+              "Ar": "$\\binom84=\\binom74+\\binom73=35+35$",
+              "En": "$\\binom84=\\binom74+\\binom73=35+35$"
+            },
+            "CommonError": {
+              "Ar": "يرتّب القطرين.",
+              "En": "Orders the two diagonals."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-unnamed-teams",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "فريقان بلا أسماء",
+            "En": "Two unnamed teams"
+          },
+          "Question": {
+            "Ar": "بكم طريقة يُقسَّم ستة طلاب مختلفين إلى فريقين غير مسمّيين من ثلاثة؟",
+            "En": "How many ways can six distinct students be split into two unnamed teams of three?"
+          },
+          "Options": [
+            {
+              "LatexCode": "10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسمّي الفريقين.",
+                "En": "Labels the teams."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يختار زميلاً واحداً فقط.",
+                "En": "Chooses only one teammate."
+              }
+            },
+            {
+              "LatexCode": "40",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف حتى عدد الفرق المسماة.",
+                "En": "Doubles even the labelled count."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ثبّت طالباً في فريقه.",
+              "En": "Fix one student on their team."
+            },
+            {
+              "Ar": "اختر زميلي الطالب من الخمسة الباقين، فيتحدد الفريق الثاني.",
+              "En": "Choose the fixed student's two teammates; the other team is then forced."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ثبّت طالباً في فريقه.",
+              "En": "Fix one student on their team."
+            },
+            "FormulaLatex": "N=\\binom52",
+            "Steps": [
+              {
+                "Ar": "اختر زميلي الطالب من الخمسة الباقين، فيتحدد الفريق الثاني. $5\\times4/2=10$",
+                "En": "Choose the fixed student's two teammates; the other team is then forced. $5\\times4/2=10$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $10$.",
+                "En": "This gives $10$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom63/2=10$",
+              "En": "$\\binom63/2=10$"
+            },
+            "Result": {
+              "Ar": "$10$",
+              "En": "$10$"
+            },
+            "Unit": {
+              "Ar": "طرق",
+              "En": "ways"
+            },
+            "Verification": {
+              "Ar": "$\\binom63/2=10$",
+              "En": "$\\binom63/2=10$"
+            },
+            "CommonError": {
+              "Ar": "يضاعف حتى عدد الفرق المسماة.",
+              "En": "Doubles even the labelled count."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-both-or-neither",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "شرط التوأمين",
+            "En": "Both twins or neither"
+          },
+          "Question": {
+            "Ar": "نختار أربعة من ثمانية طلاب. يجب أن يشارك توأمان محددان معاً أو يغيبا معاً. كم مجموعة ممكنة؟",
+            "En": "Choose four of eight students. A specified pair of twins must both be included or both excluded. How many groups qualify?"
+          },
+          "Options": [
+            {
+              "LatexCode": "15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد حالة واحدة.",
+                "En": "Counts one case."
+              }
+            },
+            {
+              "LatexCode": "40",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد وجود توأم واحد فقط.",
+                "En": "Counts exactly one twin."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "70",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الشرط.",
+                "En": "Ignores the condition."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "افصل حالتي المشاركة والغياب.",
+              "En": "Split into the cases of inclusion and exclusion."
+            },
+            {
+              "Ar": "عند مشاركتهما نختار اثنين آخرين وعند غيابهما نختار أربعة.",
+              "En": "With the twins choose two more, and without them choose four."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "افصل حالتي المشاركة والغياب.",
+              "En": "Split into the cases of inclusion and exclusion."
+            },
+            "FormulaLatex": "N=\\binom62+\\binom64",
+            "Steps": [
+              {
+                "Ar": "عند مشاركتهما نختار اثنين آخرين وعند غيابهما نختار أربعة. $15+15=30$",
+                "En": "With the twins choose two more, and without them choose four. $15+15=30$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $30$.",
+                "En": "This gives $30$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom84-2\\binom63=30$",
+              "En": "$\\binom84-2\\binom63=30$"
+            },
+            "Result": {
+              "Ar": "$30$",
+              "En": "$30$"
+            },
+            "Unit": {
+              "Ar": "مجموعات",
+              "En": "groups"
+            },
+            "Verification": {
+              "Ar": "$\\binom84-2\\binom63=30$",
+              "En": "$\\binom84-2\\binom63=30$"
+            },
+            "CommonError": {
+              "Ar": "يعد وجود توأم واحد فقط.",
+              "En": "Counts exactly one twin."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-two-flavours",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نكهتان بالضبط",
+            "En": "Exactly two flavours"
+          },
+          "Question": {
+            "Ar": "نختار ثلاث كرات مثلجات من أربع نكهات متاحة دون حد، مع إهمال الترتيب. كم اختياراً يستخدم نكهتين بالضبط؟",
+            "En": "Choose three scoops from four unlimited flavours, ignoring order. How many selections use exactly two flavours?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يحدد النكهة المتكررة.",
+                "En": "Leaves the repeated flavour unspecified."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "24",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف العد بعد تحديد النكهة المتكررة.",
+                "En": "Doubles the count after identifying the repeated flavour."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يختار نكهة واحدة فقط.",
+                "En": "Chooses just one flavour."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "إحدى النكهتين ستظهر مرتين.",
+              "En": "One flavour must appear twice."
+            },
+            {
+              "Ar": "اختر زوج النكهات ثم حدّد النكهة التي تتكرر.",
+              "En": "Choose the flavour pair and designate the repeated flavour."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "إحدى النكهتين ستظهر مرتين.",
+              "En": "One flavour must appear twice."
+            },
+            "FormulaLatex": "N=\\binom42\\times2",
+            "Steps": [
+              {
+                "Ar": "اختر زوج النكهات ثم حدّد النكهة التي تتكرر. $6\\times2=12$",
+                "En": "Choose the flavour pair and designate the repeated flavour. $6\\times2=12$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $12$.",
+                "En": "This gives $12$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4\\times3=12$",
+              "En": "$4\\times3=12$"
+            },
+            "Result": {
+              "Ar": "$12$",
+              "En": "$12$"
+            },
+            "Unit": {
+              "Ar": "اختيارًا",
+              "En": "selections"
+            },
+            "Verification": {
+              "Ar": "$4\\times3=12$",
+              "En": "$4\\times3=12$"
+            },
+            "CommonError": {
+              "Ar": "يضاعف العد بعد تحديد النكهة المتكررة.",
+              "En": "Doubles the count after identifying the repeated flavour."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-positive-even-subsets",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مجموعة كتب زوجية الحجم",
+            "En": "An even-sized book set"
+          },
+          "Question": {
+            "Ar": "من ستة كتب مختلفة نختار عدداً زوجياً موجباً منها دون ترتيب. كم مجموعة ممكنة؟",
+            "En": "From six different books choose a positive even number, ignoring order. How many sets are possible?"
+          },
+          "Options": [
+            {
+              "LatexCode": "32",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل المجموعة الفارغة.",
+                "En": "Includes the empty set."
+              }
+            },
+            {
+              "LatexCode": "31",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسقط اختيار الكتب كلها.",
+                "En": "Excludes all six books together."
+              }
+            },
+            {
+              "LatexCode": "63",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل الأحجام الفردية.",
+                "En": "Includes odd sizes."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الأحجام المسموحة.",
+              "En": "List the allowed sizes."
+            },
+            {
+              "Ar": "اجمع أعداد المجموعات ذات الحجم اثنين وأربعة وستة.",
+              "En": "Add the counts for sizes two, four and six."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الأحجام المسموحة.",
+              "En": "List the allowed sizes."
+            },
+            "FormulaLatex": "N=\\binom62+\\binom64+\\binom66",
+            "Steps": [
+              {
+                "Ar": "اجمع أعداد المجموعات ذات الحجم اثنين وأربعة وستة. $15+15+1=31$",
+                "En": "Add the counts for sizes two, four and six. $15+15+1=31$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $31$.",
+                "En": "This gives $31$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2^5-1=31$",
+              "En": "$2^5-1=31$"
+            },
+            "Result": {
+              "Ar": "$31$",
+              "En": "$31$"
+            },
+            "Unit": {
+              "Ar": "مجموعات",
+              "En": "sets"
+            },
+            "Verification": {
+              "Ar": "$2^5-1=31$",
+              "En": "$2^5-1=31$"
+            },
+            "CommonError": {
+              "Ar": "يشمل المجموعة الفارغة.",
+              "En": "Includes the empty set."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-collinear-triples",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مثلثات من سبع نقاط",
+            "En": "Triangles from seven points"
+          },
+          "Question": {
+            "Ar": "تقع أربع من سبع نقاط مختلفة على مستقيم واحد، ولا توجد أي ثلاث نقاط على استقامة واحدة إلا إذا كانت من هذه النقاط الأربع. كم مثلثاً غير منعدم المساحة تحدده النقاط؟",
+            "En": "Four of seven distinct points lie on one line, with no other collinear triple. How many nondegenerate triangles do the points determine?"
+          },
+          "Options": [
+            {
+              "LatexCode": "34",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستبعد ثلاثية واحدة فقط.",
+                "En": "Excludes just one triple."
+              }
+            },
+            {
+              "LatexCode": "35",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل المثلثات المنعدمة.",
+                "En": "Includes degenerate triangles."
+              }
+            },
+            {
+              "LatexCode": "21",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد الأزواج.",
+                "En": "Counts pairs."
+              }
+            },
+            {
+              "LatexCode": "31",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ابدأ بجميع ثلاثيات النقاط.",
+              "En": "Start with all point triples."
+            },
+            {
+              "Ar": "استبعد كل ثلاثية تقع بكاملها على المستقيم الخاص.",
+              "En": "Remove every triple entirely on the specified line."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ابدأ بجميع ثلاثيات النقاط.",
+              "En": "Start with all point triples."
+            },
+            "FormulaLatex": "N=\\binom73-\\binom43",
+            "Steps": [
+              {
+                "Ar": "استبعد كل ثلاثية تقع بكاملها على المستقيم الخاص. $35-4=31$",
+                "En": "Remove every triple entirely on the specified line. $35-4=31$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $31$.",
+                "En": "This gives $31$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\binom33+4\\binom32+3\\binom42=31$",
+              "En": "$\\binom33+4\\binom32+3\\binom42=31$"
+            },
+            "Result": {
+              "Ar": "$31$",
+              "En": "$31$"
+            },
+            "Unit": {
+              "Ar": "مثلثًا",
+              "En": "triangles"
+            },
+            "Verification": {
+              "Ar": "$\\binom33+4\\binom32+3\\binom42=31$",
+              "En": "$\\binom33+4\\binom32+3\\binom42=31$"
+            },
+            "CommonError": {
+              "Ar": "يشمل المثلثات المنعدمة.",
+              "En": "Includes degenerate triangles."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v120-grade-11-pair-partition",
+        "PrimarySkillKey": "secondary-combinations",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 12,
+          "PrimarySkillId": 56,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تقسيم إلى أزواج",
+            "En": "Partition into pairs"
+          },
+          "Question": {
+            "Ar": "يُقسَّم ستة مشاركين مختلفين إلى ثلاثة أزواج غير مسمّاة. كم تقسيماً يوجد؟",
+            "En": "Six distinct participants are split into three unnamed pairs. How many pairings exist?"
+          },
+          "Options": [
+            {
+              "LatexCode": "90",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+                "En": "Orders the three pairs."
+              }
+            },
+            {
+              "LatexCode": "30",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يميّز اتجاه زوج واحد.",
+                "En": "Orders one pair unnecessarily."
+              }
+            },
+            {
+              "LatexCode": "45",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتيح ثلاث إمكانات للزوج الأخير.",
+                "En": "Allows three possibilities for the forced last pair."
+              }
+            },
+            {
+              "LatexCode": "15",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اختر شريكاً لشخص محدد.",
+              "En": "Choose the partner of one fixed person."
+            },
+            {
+              "Ar": "للشخص الأول خمسة شركاء، ولشخص محدد من الأربعة الباقين ثلاثة، ويتحدد الزوج الأخير.",
+              "En": "There are five partners for the first person, then three for a fixed remaining person, and the last pair is forced."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختر شريكاً لشخص محدد.",
+              "En": "Choose the partner of one fixed person."
+            },
+            "FormulaLatex": "N=5\\times3\\times1",
+            "Steps": [
+              {
+                "Ar": "للشخص الأول خمسة شركاء، ولشخص محدد من الأربعة الباقين ثلاثة، ويتحدد الزوج الأخير. $5\\times3\\times1=15$",
+                "En": "There are five partners for the first person, then three for a fixed remaining person, and the last pair is forced. $5\\times3\\times1=15$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $15$.",
+                "En": "This gives $15$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$6!/(2^3\\,3!)=15$",
+              "En": "$6!/(2^3\\,3!)=15$"
+            },
+            "Result": {
+              "Ar": "$15$",
+              "En": "$15$"
+            },
+            "Unit": {
+              "Ar": "تقسيمًا إلى أزواج",
+              "En": "pairings"
+            },
+            "Verification": {
+              "Ar": "$6!/(2^3\\,3!)=15$",
+              "En": "$6!/(2^3\\,3!)=15$"
+            },
+            "CommonError": {
+              "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+              "En": "Orders the three pairs."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v121-grade-11-diagonal-dot",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-11"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            11
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جداء من طولَي القطرين",
+            "En": "Dot product from diagonal lengths"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\lVert u+v\\rVert=9$ و$\\lVert u-v\\rVert=5$، فما $u\\cdot v$؟",
+            "En": "If $\\lVert u+v\\rVert=9$ and $\\lVert u-v\\rVert=5$, find $u\\cdot v$."
+          },
+          "Options": [
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح الطولين.",
+                "En": "Subtracts lengths."
+              }
+            },
+            {
+              "LatexCode": "28",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم على اثنين.",
+                "En": "Divides by two."
+              }
+            },
+            {
+              "LatexCode": "56",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يغفل القسمة على أربعة.",
+                "En": "Omits division by four."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "فك مربعي المقدارين.",
+              "En": "Expand both squared lengths."
+            },
+            {
+              "Ar": "اطرح المربعين ثم اقسم على أربعة.",
+              "En": "Subtract the squares, then divide by four."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فك مربعي المقدارين.",
+              "En": "Expand both squared lengths."
+            },
+            "FormulaLatex": "\\lVert u+v\\rVert^2-\\lVert u-v\\rVert^2=4u\\cdot v",
+            "Steps": [
+              {
+                "Ar": "اطرح المربعين ثم اقسم على أربعة. $(81-25)/4=14$",
+                "En": "Subtract the squares, then divide by four. $(81-25)/4=14$"
+              },
+              {
+                "Ar": "بذلك تكون النتيجة $14$.",
+                "En": "This gives $14$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$25+4(14)=81$",
+              "En": "$25+4(14)=81$"
+            },
+            "Result": {
+              "Ar": "$14$",
+              "En": "$14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$25+4(14)=81$",
+              "En": "$25+4(14)=81$"
+            },
+            "CommonError": {
+              "Ar": "يقسم على اثنين.",
+              "En": "Divides by two."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v116-grade-10-axis-nearest-vector",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v116-grade-10-grid-calibration",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v116-grade-10-scale-time-speed",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v116-grade-10-magnitude-two-reflections",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v117-grade-10-axis-reflected-line",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-translated-standard-form",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-parametric-line-member",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-intercept-ratio",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-grid-integer-points",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v117-grade-10-fixed-pencil-point",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-clip-line-square",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v117-grade-10-affine-linear-map",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v117-grade-10-reciprocal-axis-scales",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "sourceBlob": "cd63e69b8eacb54a90e078a630240c97ac53aa22",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-root-separation",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-common-root",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-time-above-height",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v118-grade-11-single-intersection",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-shift-product",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-base-recovery",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-scale-ratio",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v118-grade-11-log-of-sum",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-quadrant-sign",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-product-from-sum",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-cos-square-from-tan",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-conjugates",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-paired-readings",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-circle-radius",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-principal-radical",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-acute-square-equation",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-quartic-product",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v119-grade-11-constant-coefficient",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    },
+    {
+      "key": "growth-v120-grade-11-reverse-handshakes",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-nested-selection",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-crossing-diagonals",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-unnamed-teams",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-both-or-neither",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-two-flavours",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-positive-even-subsets",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-collinear-triples",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v120-grade-11-pair-partition",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": "docs/bank-drafts/IMPORT_CONTRACT_REPAIR_MEANINGFUL_UNITS_V108_V127_OFFLINE_20261201.json",
+      "overlayBlob": "9a2def86eeadd32969f62801259ea474f34a6626",
+      "changes": [
+        "Unit"
+      ],
+      "remainingStrictFields": []
+    },
+    {
+      "key": "growth-v121-grade-11-diagonal-dot",
+      "source": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "sourceBlob": "d15edce4a15fc1db9e032928d8431aa37bd61906",
+      "overlay": null,
+      "overlayBlob": null,
+      "changes": [],
+      "remainingStrictFields": [
+        "Unit"
+      ]
+    }
+  ]
+}

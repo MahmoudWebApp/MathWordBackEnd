@@ -1,0 +1,83 @@
+{
+  "status": "SOURCE_LOCKED_EXPORT_CANDIDATE_NOT_COMPILED_NOT_APPLIED",
+  "date": "2026-12-02",
+  "referenceMainCommit": "c67272b6e52a673851c76efa6d47ce3b43df5129",
+  "requiredPriorCandidates": [
+    {
+      "path": "docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_ACCESS_CANDIDATE_20261202.json",
+      "blob": "3a5bac147a8eb502cfe74d8ad773930889e942ca",
+      "reason": "separate EF entity and table, verified isolated regression"
+    },
+    {
+      "path": "docs/bank-drafts/p1-01-ProblemDocumentExporter.candidate.cs.txt",
+      "blob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+      "reason": "reuse locally generated inline-equation/RTL candidate; do not substitute spacing follow-up"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "Services/ProblemDocumentExporter.cs",
+      "sourceBlob": "bd9c8d675f15bafa568ab590faa1d5179a22ac4d",
+      "sourceKind": "previously generated P1-01 candidate; materialize exact candidate before applying these replacements",
+      "replacements": [
+        {
+          "before": "    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null);",
+          "after": "    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null)\n{\n    // Independent, answer-bearing scene. Keep existing positional constructor\n    // and deconstruction unchanged for all existing export callers.\n    public JsonElement? SolutionGeometry { get; init; }\n    public string? SolutionGeometryAltText { get; init; }\n}"
+        },
+        {
+          "before": "        items.Add(new(T(\"طريقة الحل\",\"Solution\"),Purple,true));Rich(data.Solution);\n        return items;",
+          "after": "        items.Add(new(T(\"طريقة الحل\",\"Solution\"),Purple,true));Rich(data.Solution);\n        if(data.SolutionGeometry is JsonElement solutionScene)\n        {\n            ct.ThrowIfCancellationRequested();\n            var alt=data.SolutionGeometryAltText??(solutionScene.TryGetProperty(ar?\"altTextAr\":\"altTextEn\",out var label)?label.GetString():null)??\"\";\n            // Fail closed on missing localized description. Preserve the existing\n            // overall element limit; this branch is the only new document content.\n            if(string.IsNullOrWhiteSpace(alt)||alt.Length>500||\n                items.Sum(p=>p.Runs?.Count??1)+3>180)\n                throw new InvalidDataException(\"Invalid solution diagram\");\n            items.Add(new(T(\"رسم الحل\",\"Solution diagram\"),Purple,true));\n            items.Add(Diagram(solutionScene,alt));\n            items.Add(new Part(alt));\n        }\n        return items;"
+        }
+      ]
+    },
+    {
+      "path": "Controllers/PremiumProblemExportController.cs",
+      "sourceBlob": "7964f7296bda7bcc510b835b3579fd5a786d0964",
+      "sourceKind": "pinned main source",
+      "replacements": [
+        {
+          "before": "        var scope = TrackPractice.Scope(configuration, membership.TrackId);\n        var ar = language == \"ar\";",
+          "after": "        var scope = TrackPractice.Scope(configuration, membership.TrackId);\n        // No answer-bearing scene from the legacy scope if isolation requires\n        // a selected track. Preserve the existing text export contract.\n        var mayReadSolutionDiagram = !TrackPractice.Enabled(configuration) || membership.TrackId != null;\n        var ar = language == \"ar\";"
+        },
+        {
+          "before": "                p.Points,\n                Options = p.Options.OrderBy(o => o.Order).ThenBy(o => o.Id)",
+          "after": "                p.Points,\n                // The answer-bearing scene is projected only by the same SQL\n                // query that checks the active premium account and scoped solve.\n                SolutionDiagram = db.ProblemSolutionDiagrams.AsNoTracking()\n                    .Where(d => mayReadSolutionDiagram && d.ProblemId == p.Id)\n                    .Select(d => new { d.SchemaVersion, d.DiagramJson, d.AltTextAr, d.AltTextEn })\n                    .FirstOrDefault(),\n                Options = p.Options.OrderBy(o => o.Order).ThenBy(o => o.Id)"
+        },
+        {
+          "before": "        if (format is not null)\n        {\n            if (!await RenderSlot.WaitAsync(0, ct))",
+          "after": "        object? solutionScene = null;\n        System.Text.Json.JsonElement? solutionGeometry = null;\n        var solutionDiagram = source.SolutionDiagram;\n        if (solutionDiagram is not null)\n        {\n            if (solutionDiagram.SchemaVersion != 1 || solutionDiagram.DiagramJson.Length > 30000 ||\n                !GeometrySceneValidator.TryParseStored(solutionDiagram.DiagramJson,\n                    solutionDiagram.AltTextAr, solutionDiagram.AltTextEn, out var parsedSolution))\n                return Conflict(new { Message = \"ExportDiagramUnavailable\" });\n            solutionGeometry = parsedSolution;\n            solutionScene = new {\n                schemaVersion = 1, viewport = parsedSolution.GetProperty(\"viewport\"),\n                objects = parsedSolution.GetProperty(\"objects\"),\n                altTextAr = solutionDiagram.AltTextAr, altTextEn = solutionDiagram.AltTextEn\n            };\n        }\n        if (format is not null)\n        {\n            if (!await RenderSlot.WaitAsync(0, ct))"
+        },
+        {
+          "before": "                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn);",
+          "after": "                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn)\n                {\n                    SolutionGeometry = solutionGeometry,\n                    SolutionGeometryAltText = solutionDiagram is null ? null : ar ? solutionDiagram.AltTextAr : solutionDiagram.AltTextEn\n                };"
+        },
+        {
+          "before": "            source.Stage, source.Category, source.Points, source.Options, Diagram = scene });",
+          "after": "            source.Stage, source.Category, source.Points, source.Options, Diagram = scene,\n            SolutionDiagram = solutionScene });"
+        }
+      ]
+    }
+  ],
+  "syntheticHarness": {
+    "target": "temporary console Program.cs referencing isolated MathWorldAPI.csproj",
+    "content": "using System.IO.Compression;\nusing System.Reflection;\nusing System.Text.Json;\nusing System.Xml.Linq;\nusing MathWorldAPI.Services;\n\n// Synthetic data only. Call on the isolated composed exporter candidate.\nstatic void Check(bool condition,string name)\n{\n    if(!condition)throw new InvalidDataException(name);\n}\nstatic JsonElement Scene(string label)\n{\n    return JsonSerializer.SerializeToElement(new {\n        schemaVersion=1,viewport=new {width=240,height=120},\n        objects=new[]{new {id=\"P\",type=\"point\",x=60,y=40,label}}\n    });\n}\nvar dir=args.Single();\nDirectory.CreateDirectory(dir);\nvar compose=typeof(ProblemDocumentExporter).GetMethod(\"Compose\",BindingFlags.Static|BindingFlags.NonPublic)\n    ??throw new InvalidDataException(\"missing compose\");\nvar cases=0;\nforeach(var ar in new[]{true,false})\n{\n    var qAlt=ar?\"رسم المعطيات الاصطناعي\":\"SYNTHETIC_QUESTION_CAPTION\";\n    var sAlt=ar?\"رسم النتيجة الاصطناعي\":\"SYNTHETIC_SOLUTION_CAPTION\";\n    var questionHeading=ar?\"السؤال\":\"Question\";\n    var optionsHeading=ar?\"الخيارات\":\"Options\";\n    var solutionHeading=ar?\"طريقة الحل\":\"Solution\";\n    var solutionDiagramHeading=ar?\"رسم الحل\":\"Solution diagram\";\n    var baseDoc=new ProblemDocument(\"Synthetic\",ar?\"أوجد الناتج\":\"Find the result\",\n        ar?\"الناتج ثلاثة\":\"The result is three\",\"CI\",\"CI\",1,\n        new[]{new ProblemDocumentOption(\"1\",false),new ProblemDocumentOption(\"2\",false),\n            new ProblemDocumentOption(\"3\",true),new ProblemDocumentOption(\"4\",false)},null,ar);\n    foreach(var q in new[]{false,true})\n    foreach(var s in new[]{false,true})\n    {\n        var doc=baseDoc with {\n            Geometry=q?Scene(\"GIVEN\"):null,GeometryAltText=q?qAlt:null,\n            SolutionGeometry=s?Scene(\"ANSWER\"):null,SolutionGeometryAltText=s?sAlt:null\n        };\n        var parts=(System.Collections.IEnumerable)(compose.Invoke(null,new object[]{doc,CancellationToken.None})\n            ??throw new InvalidDataException(\"missing parts\"));\n        var labels=parts.Cast<object>().Select(p=>(string?)p.GetType().GetProperty(\"Text\")?.GetValue(p)??\"\").ToList();\n        var qi=labels.IndexOf(questionHeading);var oi=labels.IndexOf(optionsHeading);var si=labels.IndexOf(solutionHeading);\n        Check(qi>=0&&qi<oi&&oi<si,\"document section order\");\n        Check(labels.Contains(qAlt)==q,\"question caption presence\");\n        Check(labels.Contains(sAlt)==s,\"solution caption presence\");\n        Check(labels.Contains(solutionDiagramHeading)==s,\"solution heading presence\");\n        if(q)Check(labels.LastIndexOf(qAlt)>qi&&labels.LastIndexOf(qAlt)<oi,\"question caption placement\");\n        if(s)Check(labels.IndexOf(solutionDiagramHeading)>si&&labels.LastIndexOf(sAlt)>labels.IndexOf(solutionDiagramHeading),\"solution caption placement\");\n        foreach(var format in new[]{\"pdf\",\"docx\"})\n        {\n            var bytes=ProblemDocumentExporter.Create(doc,format,CancellationToken.None);\n            Check(bytes.Length>1000,\"empty output\");\n            if(format==\"pdf\")Check(bytes.AsSpan(0,5).SequenceEqual(\"%PDF-\"u8),\"PDF header\");\n            else\n            {\n                using var archive=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);\n                var entry=archive.GetEntry(\"word/document.xml\")??throw new InvalidDataException(\"document xml\");\n                using var stream=entry.Open();\n                var xml=XDocument.Load(stream);\n                XNamespace w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\";\n                XNamespace wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\";\n                var paragraphs=xml.Descendants(w+\"p\").ToList();\n                string Text(XElement p)=>string.Concat(p.Descendants(w+\"t\").Select(t=>t.Value));\n                var texts=paragraphs.Select(Text).ToList();\n                int qh=texts.IndexOf(questionHeading),oh=texts.IndexOf(optionsHeading),sh=texts.IndexOf(solutionHeading);\n                Check(qh>=0&&qh<oh&&oh<sh,\"OOXML section order\");\n                Check(texts.Contains(qAlt)==q&&texts.Contains(sAlt)==s,\"OOXML caption presence\");\n                if(q)Check(texts.IndexOf(qAlt)>qh&&texts.IndexOf(qAlt)<oh&&paragraphs[texts.IndexOf(qAlt)-1].Descendants(wp+\"docPr\").Any(),\"OOXML question image placement\");\n                if(s)Check(texts.IndexOf(solutionDiagramHeading)>sh&&texts.IndexOf(sAlt)>texts.IndexOf(solutionDiagramHeading)&&paragraphs[texts.IndexOf(sAlt)-1].Descendants(wp+\"docPr\").Any(),\"OOXML solution image placement\");\n            }\n            File.WriteAllBytes(Path.Combine(dir,$\"{(ar?\"ar\":\"en\")}-q{(q?1:0)}-s{(s?1:0)}.{format}\"),bytes);\n            cases++;\n        }\n    }\n}\nCheck(cases==16,\"unexpected case count\");\nConsole.WriteLine(\"PASS: 16 synthetic exports with independent question/solution placement, both languages and formats; PDF header only, OOXML structural checks\");\n",
+    "expectedDocuments": 16,
+    "execution": "pending"
+  },
+  "notes": [
+    "Keep positional constructor/deconstruction compatible. No-scene branch is unchanged from the pinned candidate.",
+    "Question diagram remains in question section. Solution scene and localized caption follow solution prose in both formats.",
+    "Existing Premium and scoped solve gates retained; solution geometry is fetched in the same authorized source projection, not via a second unguarded query. SolutionDiagram JSON property is separate from Diagram. Existing text export behavior preserved if track selection unavailable; no solution scene in that case.",
+    "One extra optional scene bounded by existing validator/element limits. No real data embedded.",
+    "Need isolated EF translation/HTTP regression for export-content and binary exports, invalid scene, Free/Premium, wrong/current-scope/reset and no extra solution data before solve. Synthetic document harness must be compiled and run; PDF visual/order inspection and Word visual acceptance still required."
+  ],
+  "checks": {
+    "uniqueReplacements": 7,
+    "compileExecuted": false,
+    "httpTestExecuted": false,
+    "generatedDocuments": 0,
+    "realSceneAttachments": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  }
+}

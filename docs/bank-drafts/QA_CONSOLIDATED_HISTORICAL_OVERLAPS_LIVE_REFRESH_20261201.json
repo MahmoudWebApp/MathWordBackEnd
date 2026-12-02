@@ -1,0 +1,5100 @@
+{
+  "status": "CONSOLIDATED_39_HISTORICAL_OVERLAPS_LIVE_SOURCE_REFRESH_IMPORT_HOLD",
+  "sourceHead": "41292a76b1f0bf215894e5b59ef444c317dba084",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/QA_EDITORIAL_NOTATION_TITLE_OVERLAP_INDEX_20261130.json",
+      "blob": "5fe9a5015cb3ba0094788c2263a0add73624ed55"
+    },
+    {
+      "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+      "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+    },
+    {
+      "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+      "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+    },
+    {
+      "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+      "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+    }
+  ],
+  "summary": {
+    "overlapIds": 39,
+    "exactBilingualStemMatches": 39,
+    "exactBilingualTitleMatches": 31,
+    "optionSetMatches": 39,
+    "solutionGuardMatches": 15,
+    "oldStemGuardMatchesPipeMd5": 15,
+    "oldStemGuardMethodUnresolved": 24,
+    "editorialPatches": 15,
+    "optionIdsPreserved": 156,
+    "balancedDelimiters": 39
+  },
+  "rows": [
+    {
+      "problemId": 614,
+      "sourceGuard": "fc14fa740eb3c13743364ced539bdd1b",
+      "solutionGuard": "3c97f12a8fc1bbed97ef7dd50351f77e",
+      "originalStems": {
+        "Ar": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "En": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH06_20261130.json",
+          "blob": "75a9ba4537980bac845520f4e9ea8cb756b4dc54"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 9 سم والارتفاع العمودي 8 سم.",
+                "En": "The base is 9 cm and perpendicular height is 8 cm."
+              },
+              {
+                "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                "En": "The two perpendicular sides serve as base and height."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{9\\times8}2=36$",
+              "En": "$\\frac{9\\times8}2=36$"
+            },
+            "Result": {
+              "Ar": "$36$ سم².",
+              "En": "$36$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times36=9\\times8$",
+              "En": "$2\\times36=9\\times8$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                "En": "This adds the sides instead of finding area."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                "En": "This is the product before halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الضلع 9.",
+                "En": "This squares the 9 cm side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 9 سم والارتفاع العمودي 8 سم.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$\\frac{9\\times8}2=36$\n\n$36$ سم².\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 9 cm and perpendicular height is 8 cm.\n\n2. The two perpendicular sides serve as base and height.\n\n$\\frac{9\\times8}2=36$\n\n$36$ cm².\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "fc14fa740eb3c13743364ced539bdd1b",
+        "diagnosticTitleMd5": "226cbbe19bfa1b281712f24edebc0268",
+        "diagnosticSolutionMd5": "3c97f12a8fc1bbed97ef7dd50351f77e",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 615,
+      "sourceGuard": "3ea870479f2d15cbfaacffa7faac8d20",
+      "solutionGuard": "e9464e59e44b01cffcfbbc1665890c0a",
+      "originalStems": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH06_20261130.json",
+          "blob": "75a9ba4537980bac845520f4e9ea8cb756b4dc54"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 14 سم والارتفاع العمودي 5 سم.",
+                "En": "The base is 14 cm and perpendicular height is 5 cm."
+              },
+              {
+                "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                "En": "The 12 cm side is not the given perpendicular height and is not used."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{14\\times5}2=35$",
+              "En": "$\\frac{14\\times5}2=35$"
+            },
+            "Result": {
+              "Ar": "$35$ سم².",
+              "En": "$35$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times35=14\\times5$",
+              "En": "$2\\times35=14\\times5$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                "En": "This halves 12 times 5 instead of the given base times height."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                "En": "This multiplies 12 by 5 without halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                "En": "This halves the product of the base and oblique side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 14 سم والارتفاع العمودي 5 سم.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$\\frac{14\\times5}2=35$\n\n$35$ سم².\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 14 cm and perpendicular height is 5 cm.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$\\frac{14\\times5}2=35$\n\n$35$ cm².\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "3ea870479f2d15cbfaacffa7faac8d20",
+        "diagnosticTitleMd5": "f15e951776e46639fb4fa84f91a45323",
+        "diagnosticSolutionMd5": "e9464e59e44b01cffcfbbc1665890c0a",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 768,
+      "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+      "solutionGuard": "7b44817e4b835ae8e775c83068925d6d",
+      "originalStems": {
+        "Ar": "صندوق مكعب طول حرفه 3 سم. ما حجمه بالسم³؟",
+        "En": "A cube-shaped box has an edge length of 3 cm. What is its volume in cm³?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3061,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 3062,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 3063,
+          "order": 3,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 3064,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 3063,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "للمكعب ثلاثة أبعاد متساوية.",
+              "En": "A cube has three equal dimensions."
+            },
+            {
+              "Ar": "اضرب طول الحرف في نفسه ثلاث مرات.",
+              "En": "Multiply the edge length by itself three times."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.",
+              "En": "The volume is the product of its three equal dimensions."
+            },
+            "FormulaLatex": "V=a^3",
+            "Steps": [
+              {
+                "Ar": "طول كل حرف 3 سم.",
+                "En": "Each edge is 3 cm."
+              },
+              {
+                "Ar": "نضرب الأبعاد الثلاثة.",
+                "En": "Multiply the three dimensions."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3^3=3\\times3\\times3=27$",
+              "En": "$3^3=3\\times3\\times3=27$"
+            },
+            "Result": {
+              "Ar": "$27$ سم³.",
+              "En": "$27$ cm³."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$27\\div9=3$",
+              "En": "$27\\div9=3$"
+            },
+            "CommonError": {
+              "Ar": "الحجم يقاس بوحدات مكعبة، لا مربعة.",
+              "En": "Volume uses cubic, not square, units."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الحرف، أي مساحة وجه.",
+                "En": "This is the area of one face."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا لا يمثل حاصل ضرب الأبعاد الثلاثة.",
+                "En": "This is not the product of the three dimensions."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج رفع 3 للقوة الرابعة بدلاً من الثالثة.",
+                "En": "This raises 3 to the fourth instead of third power."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.\n\n$V=a^3$\n\n1. طول كل حرف 3 سم.\n\n2. نضرب الأبعاد الثلاثة.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ سم³.\n\n$27\\div9=3$\n\nالحجم يقاس بوحدات مكعبة، لا مربعة.",
+        "DetailedSolutionEn": "The volume is the product of its three equal dimensions.\n\n$V=a^3$\n\n1. Each edge is 3 cm.\n\n2. Multiply the three dimensions.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ cm³.\n\n$27\\div9=3$\n\nVolume uses cubic, not square, units."
+      },
+      "mergeDecisions": [],
+      "visualDependency": {
+        "path": "docs/bank-drafts/VISUAL_ANGLE_CUBE_PILOT_20261130.json",
+        "blob": "73acc558b00ce555dd1dde08a8b61765a5745e7e",
+        "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+        "guardMatches": true,
+        "optionsMatch": true,
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 75,
+              "y1": 85,
+              "x2": 205,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 205,
+              "y1": 85,
+              "x2": 205,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 205,
+              "y1": 215,
+              "x2": 75,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 75,
+              "y1": 215,
+              "x2": 75,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 125,
+              "y1": 40,
+              "x2": 255,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 255,
+              "y1": 40,
+              "x2": 255,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 75,
+              "y1": 85,
+              "x2": 125,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 205,
+              "y1": 85,
+              "x2": 255,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 205,
+              "y1": 215,
+              "x2": 255,
+              "y2": 170
+            },
+            {
+              "id": "length",
+              "type": "segment",
+              "x1": 111,
+              "y1": 237,
+              "x2": 111.25,
+              "y2": 237,
+              "label": "3 cm"
+            }
+          ],
+          "altTextAr": "مكعب مرسوم بمنظور، طول حرفه الأمامي السفلي 3 سم.",
+          "altTextEn": "Cube in perspective; the front lower edge is labeled 3 cm."
+        }
+      },
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Cube visual must depict given edge length, not computed volume; actual rendering pending."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "69cfb72c28484ce473e01ed93b78f9ea",
+        "diagnosticTitleMd5": "d91ad5d1d0764d8086216718aa81d2c9",
+        "diagnosticSolutionMd5": "7b44817e4b835ae8e775c83068925d6d",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 782,
+      "sourceGuard": "e576e2b26fae17a7343387be128a6b57",
+      "solutionGuard": "f983f83b1d2d8f1eb7ddd4549e061c7e",
+      "originalStems": {
+        "Ar": "ما مصير المتسلسلة ∑ من n=1 إلى ∞ لـ 1/n؟",
+        "En": "Does the series ∑ from n=1 to ∞ of 1/n converge or diverge?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3117,
+          "order": 1,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3118,
+          "order": 2,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3119,
+          "order": 3,
+          "value": "\\text{تتقارب إلى 1 (Converges to 1)}"
+        },
+        {
+          "correct": false,
+          "id": 3120,
+          "order": 4,
+          "value": "\\text{تتقارب إلى 0 (Converges to 0)}"
+        }
+      ],
+      "correctOptionId": 3118,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "هل تتقارب المتسلسلة $\\sum_{n=1}^{\\infty}\\frac1n$ أم تتباعد؟",
+        "QuestionTextEn": "Does the series $\\sum_{n=1}^{\\infty}\\frac1n$ converge or diverge?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "جمّع الحدود في مجموعات أطوالها تتضاعف.",
+              "En": "Group terms in blocks of doubling length."
+            },
+            {
+              "Ar": "أوجد حداً سفلياً لمجموع كل مجموعة.",
+              "En": "Find a lower bound for each block sum."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.",
+              "En": "The harmonic series has unbounded partial sums."
+            },
+            "FormulaLatex": "\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)",
+            "Steps": [
+              {
+                "Ar": "كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.",
+                "En": "Each block contains $2^{j-1}$ terms, each at least $1/2^j$."
+              },
+              {
+                "Ar": "لذلك كل مجموعة تضيف نصفاً على الأقل.",
+                "En": "Thus each block adds at least one half."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2^m}\\ge1+\\frac m2$",
+              "En": "$S_{2^m}\\ge1+\\frac m2$"
+            },
+            "Result": {
+              "Ar": "تتباعد إلى ما لا نهاية.",
+              "En": "It diverges to positive infinity."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac13+\\frac14\\ge\\frac12$",
+              "En": "$\\frac13+\\frac14\\ge\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "اقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+              "En": "Terms tending to zero do not suffice for convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتسلسلة موجبة ومتباعدة، فلا تتقارب مطلقاً.",
+                "En": "The positive series diverges, so it cannot converge absolutely."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تتجاوز أي عدد ثابت.",
+                "En": "Partial sums exceed every fixed bound."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تبدأ من 1 وتزداد بلا حد.",
+                "En": "Partial sums start at 1 and grow without bound."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.\n\n2. لذلك كل مجموعة تضيف نصفاً على الأقل.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nتتباعد إلى ما لا نهاية.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nاقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+        "DetailedSolutionEn": "The harmonic series has unbounded partial sums.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. Each block contains $2^{j-1}$ terms, each at least $1/2^j$.\n\n2. Thus each block adds at least one half.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nIt diverges to positive infinity.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nTerms tending to zero do not suffice for convergence."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "e576e2b26fae17a7343387be128a6b57",
+        "diagnosticTitleMd5": "4c327bea2ce5f1f95e2ac5f7163997de",
+        "diagnosticSolutionMd5": "f983f83b1d2d8f1eb7ddd4549e061c7e",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 783,
+      "sourceGuard": "4eaaf7fa9097865d3dfa797a9b77612f",
+      "solutionGuard": "6f725fe6431567576a861653344f0b3d",
+      "originalStems": {
+        "Ar": "ما تصنيف المتسلسلة ∑ من n=1 إلى ∞ لـ (−1)^(n+1)/n؟",
+        "En": "Classify the series ∑ from n=1 to ∞ of (−1)^(n+1)/n."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3121,
+          "order": 1,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3122,
+          "order": 2,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3123,
+          "order": 3,
+          "value": "\\text{تتقارب شرطياً (Conditionally convergent)}"
+        },
+        {
+          "correct": false,
+          "id": 3124,
+          "order": 4,
+          "value": "\\text{حدودها منتهية (Finite terms)}"
+        }
+      ],
+      "correctOptionId": 3123,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما تصنيف المتسلسلة $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$ من حيث التقارب؟",
+        "QuestionTextEn": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اختبر شروط التقارب للمتسلسلة المتناوبة.",
+              "En": "Check the alternating-series test."
+            },
+            {
+              "Ar": "افحص متسلسلة القيم المطلقة أيضاً.",
+              "En": "Also examine the series of absolute values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.",
+              "En": "The alternating-series test establishes convergence; absolute convergence requires a separate test."
+            },
+            "FormulaLatex": "b_n=\\frac1n\\searrow0",
+            "Steps": [
+              {
+                "Ar": "الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.",
+                "En": "The positive magnitudes decrease to zero, so the alternating series converges."
+              },
+              {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is the divergent harmonic series."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$",
+              "En": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$"
+            },
+            "Result": {
+              "Ar": "تقارب شرطي.",
+              "En": "Conditional convergence."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.",
+              "En": "Each dyadic harmonic block contributes at least one half, so absolute convergence fails."
+            },
+            "CommonError": {
+              "Ar": "التناوب لا يعني بالضرورة التقارب المطلق.",
+              "En": "Alternation does not imply absolute convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "شروط اختبار المتسلسلة المتناوبة متحققة.",
+                "En": "The alternating-series test applies."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is divergent harmonic."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "للمتسلسلة عدد لا نهائي من الحدود؛ كون كل حد منتهياً لا يصنف التقارب.",
+                "En": "There are infinitely many terms; finite individual terms do not classify convergence."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.\n\n$b_n=\\frac1n\\searrow0$\n\n1. الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.\n\n2. متسلسلة القيم المطلقة توافقية متباعدة.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nتقارب شرطي.\n\nمجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.\n\nالتناوب لا يعني بالضرورة التقارب المطلق.",
+        "DetailedSolutionEn": "The alternating-series test establishes convergence; absolute convergence requires a separate test.\n\n$b_n=\\frac1n\\searrow0$\n\n1. The positive magnitudes decrease to zero, so the alternating series converges.\n\n2. The absolute-value series is the divergent harmonic series.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nConditional convergence.\n\nEach dyadic harmonic block contributes at least one half, so absolute convergence fails.\n\nAlternation does not imply absolute convergence."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "notationValue": "Classify the convergence of the series $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "selected": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Ambiguous distractor option 3124; review replacement wording and matching reason before import."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "4eaaf7fa9097865d3dfa797a9b77612f",
+        "diagnosticTitleMd5": "ae38f27c58b55ee394adedb07a4112a1",
+        "diagnosticSolutionMd5": "6f725fe6431567576a861653344f0b3d",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 789,
+      "sourceGuard": "b34be4e7f30b0e76c5955b892cef61fd",
+      "solutionGuard": "ecffc3d081a6ba5890c66dbce809956c",
+      "originalStems": {
+        "Ar": "لإثبات: إذا كان n² زوجياً فإن n زوجي، ما العبارة التي تكفي لإثباتها بالمقابل المنطقي؟",
+        "En": "To prove 'if n² is even, then n is even', which contrapositive statement can be proved instead?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3145,
+          "order": 1,
+          "value": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3146,
+          "order": 2,
+          "value": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3147,
+          "order": 3,
+          "value": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}"
+        },
+        {
+          "correct": false,
+          "id": 3148,
+          "order": 4,
+          "value": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}"
+        }
+      ],
+      "correctOptionId": 3145,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+        "QuestionTextEn": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حدّد المقدمة والنتيجة.",
+              "En": "Identify the antecedent and consequent."
+            },
+            {
+              "Ar": "بدّل موضعيهما وانفِ كليهما.",
+              "En": "Reverse and negate both."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المقابل المنطقي مكافئ للاستلزام الأصلي.",
+              "En": "The contrapositive is logically equivalent to the original implication."
+            },
+            "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+            "Steps": [
+              {
+                "Ar": "نفي زوجية العدد الصحيح هو فرديته.",
+                "En": "An integer is not even exactly when it is odd."
+              },
+              {
+                "Ar": "نبدأ بفردية العدد ونثبت فردية مربعه.",
+                "En": "Start with oddness of the integer and prove oddness of its square."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$",
+              "En": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$"
+            },
+            "Result": {
+              "Ar": "إذا كان العدد فردياً فمربعه فردي.",
+              "En": "If the integer is odd, its square is odd."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "إذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.",
+              "En": "If $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd."
+            },
+            "CommonError": {
+              "Ar": "لا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+              "En": "Do not confuse contraposition with the converse or negating only the antecedent."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي زوجي لا فردي.",
+                "En": "An even integer has an even square."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه العبارة تعكس نتيجة الاستلزام الأصلي دون نفي المقدمة.",
+                "En": "This reverses the original conclusion without negating the premise."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي لا يكون فردياً، وهذه ليست صيغة المقابل.",
+                "En": "An even integer cannot have an odd square, and this is not the contrapositive."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المقابل المنطقي مكافئ للاستلزام الأصلي.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. نفي زوجية العدد الصحيح هو فرديته.\n\n2. نبدأ بفردية العدد ونثبت فردية مربعه.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nإذا كان العدد فردياً فمربعه فردي.\n\nإذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.\n\nلا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+        "DetailedSolutionEn": "The contrapositive is logically equivalent to the original implication.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. An integer is not even exactly when it is odd.\n\n2. Start with oddness of the integer and prove oddness of its square.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nIf the integer is odd, its square is odd.\n\nIf $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd.\n\nDo not confuse contraposition with the converse or negating only the antecedent."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+          "notationValue": "لعدد صحيح $n$، نريد إثبات العبارة: إذا كان $n^2$ زوجياً فإن $n$ زوجي. ما العبارة التي يكفي إثباتها بعكس النقيض؟",
+          "selected": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+          "notationValue": "For an integer $n$, to prove that if $n^2$ is even then $n$ is even, which contrapositive statement suffices?",
+          "selected": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.Ar",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionAr",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.En",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionEn",
+          "reason": "Apply independently reviewed general proof correction."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "b34be4e7f30b0e76c5955b892cef61fd",
+        "diagnosticTitleMd5": "c5f2377eb452759d8d7d554b468471b0",
+        "diagnosticSolutionMd5": "ecffc3d081a6ba5890c66dbce809956c",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 791,
+      "sourceGuard": "51902a03ccbd47378ca2d0c3003ae28a",
+      "solutionGuard": "d0bd0ebcd8375fe37a2125990abae76f",
+      "originalStems": {
+        "Ar": "في برهان أن √2 عدد غير نسبي نفترض √2=a/b حيث a وb عددان صحيحان متباينان أولياً. ما التناقض الذي يصل إليه البرهان؟",
+        "En": "In the proof that sqrt(2) is irrational, suppose sqrt(2)=a/b with a,b integers in lowest terms. What contradiction follows?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3153,
+          "order": 1,
+          "value": "\\text{a وb زوجيان (Both even)}"
+        },
+        {
+          "correct": false,
+          "id": 3154,
+          "order": 2,
+          "value": "\\text{a وb فرديان (Both odd)}"
+        },
+        {
+          "correct": false,
+          "id": 3155,
+          "order": 3,
+          "value": "\\text{a=0 وb=1}"
+        },
+        {
+          "correct": false,
+          "id": 3156,
+          "order": 4,
+          "value": "\\text{a وb متساويان (Equal)}"
+        }
+      ],
+      "correctOptionId": 3153,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+        "QuestionTextEn": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "ربّع الطرفين ثم افحص زوجية البسط.",
+              "En": "Square both sides and examine the numerator's parity."
+            },
+            {
+              "Ar": "عوّض عن البسط بعد إثبات زوجيته.",
+              "En": "Substitute after proving the numerator is even."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "برهان بالتناقض باستعمال زوجية المربعات.",
+              "En": "Proof by contradiction using parity of squares."
+            },
+            "FormulaLatex": "a^2=2b^2",
+            "Steps": [
+              {
+                "Ar": "لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.",
+                "En": "The numerator's square is even, so $a=2k$."
+              },
+              {
+                "Ar": "بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.",
+                "En": "Substituting gives $b^2=2k^2$, hence the denominator is even too."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4k^2=2b^2\\Rightarrow b^2=2k^2$",
+              "En": "$4k^2=2b^2\\Rightarrow b^2=2k^2$"
+            },
+            "Result": {
+              "Ar": "كلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.",
+              "En": "Both are even, contradicting lowest terms."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$",
+              "En": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+              "En": "Do not omit the nonzero denominator or coprimality assumption."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المعادلة تفرض زوجية البسط، لا فرديته.",
+                "En": "The equation forces an even numerator, not an odd one."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه القيم لا تحقق المساواة مع جذر 2.",
+                "En": "These values do not equal the square root of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاستنتاج اللازم هو القاسم المشترك 2، لا تساوي البسط والمقام.",
+                "En": "The necessary contradiction is a common factor of 2, not equality."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "برهان بالتناقض باستعمال زوجية المربعات.\n\n$a^2=2b^2$\n\n1. لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.\n\n2. بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nكلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nلا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+        "DetailedSolutionEn": "Proof by contradiction using parity of squares.\n\n$a^2=2b^2$\n\n1. The numerator's square is even, so $a=2k$.\n\n2. Substituting gives $b^2=2k^2$, hence the denominator is even too.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nBoth are even, contradicting lowest terms.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nDo not omit the nonzero denominator or coprimality assumption."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+          "notationValue": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$ حيث $a,b$ عددان صحيحان أوليان فيما بينهما و$b\\ne0$. ما التناقض الذي يصل إليه البرهان؟",
+          "selected": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+          "notationValue": "In the proof that $\\sqrt2$ is irrational, suppose $\\sqrt2=\\frac ab$, where $a,b$ are coprime integers and $b\\ne0$. What contradiction follows?",
+          "selected": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "51902a03ccbd47378ca2d0c3003ae28a",
+        "diagnosticTitleMd5": "332c37f6ddf2be0204ffbaf06c835e05",
+        "diagnosticSolutionMd5": "d0bd0ebcd8375fe37a2125990abae76f",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 798,
+      "sourceGuard": "a28842a4b87d6faa404cdfe235dce1cf",
+      "solutionGuard": "1510e94794ff11532551ae106e5e1e4e",
+      "originalStems": {
+        "Ar": "ما قيمة مشتقة f(x)=x|x| عند x=0؟",
+        "En": "What is f'(0) when f(x)=x|x|?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3181,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": true,
+          "id": 3182,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 3183,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 3184,
+          "order": 4,
+          "value": "\\text{غير موجودة (Does not exist)}"
+        }
+      ],
+      "correctOptionId": 3182,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+        "QuestionTextEn": "Find $f'(0)$ for $f(x)=x|x|$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "استخدم تعريف المشتقة عند الصفر.",
+              "En": "Use the derivative definition at zero."
+            },
+            {
+              "Ar": "اختصر العامل المشترك قبل أخذ النهاية.",
+              "En": "Cancel the common factor before taking the limit."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.",
+              "En": "Compute the difference quotient directly without assuming absolute value is differentiable."
+            },
+            "FormulaLatex": "f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h",
+            "Steps": [
+              {
+                "Ar": "قيمة الدالة عند الصفر تساوي صفراً.",
+                "En": "The function value at zero is zero."
+              },
+              {
+                "Ar": "عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.",
+                "En": "For $h\\ne0$, the difference quotient equals $|h|$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$",
+              "En": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.",
+              "En": "Both one-sided difference-quotient limits equal zero."
+            },
+            "CommonError": {
+              "Ar": "وجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+              "En": "An absolute-value symbol does not automatically prevent differentiability."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق غير سالب ويؤول إلى صفر.",
+                "En": "The quotient is nonnegative and tends to zero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق يساوي مقدار الخطوة، لا العدد 1.",
+                "En": "The quotient equals the step magnitude, not 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النهايتان الجانبيتان متساويتان ومنتهيتان.",
+                "En": "The one-sided limits agree and are finite."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. قيمة الدالة عند الصفر تساوي صفراً.\n\n2. عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nالنهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.\n\nوجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+        "DetailedSolutionEn": "Compute the difference quotient directly without assuming absolute value is differentiable.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. The function value at zero is zero.\n\n2. For $h\\ne0$, the difference quotient equals $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nBoth one-sided difference-quotient limits equal zero.\n\nAn absolute-value symbol does not automatically prevent differentiability."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+          "notationValue": "ما قيمة $f'(0)$ إذا كانت $f(x)=x|x|$؟",
+          "selected": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Find $f'(0)$ for $f(x)=x|x|$.",
+          "notationValue": "What is $f'(0)$ when $f(x)=x|x|$?",
+          "selected": "Find $f'(0)$ for $f(x)=x|x|$.",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_EIGHT_20261130.json",
+        "blob": "105eeccc489affe3e1b07e63ef6a63e19d70ea09"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": null,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": null,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "a28842a4b87d6faa404cdfe235dce1cf",
+        "diagnosticTitleMd5": "a2aedb244650a0d8e43e0d37677ebe38",
+        "diagnosticSolutionMd5": "1510e94794ff11532551ae106e5e1e4e",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1576,
+      "sourceGuard": "b20fa7865b9599a9af24083a07712d59",
+      "solutionGuard": "e1792609910afc5e8209901e2ed935f7",
+      "titleGuard": "b20fa7865b9599a9af24083a07712d59",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6293,
+          "order": 1,
+          "value": "70%"
+        },
+        {
+          "correct": false,
+          "id": 6294,
+          "order": 2,
+          "value": "20%"
+        },
+        {
+          "correct": false,
+          "id": 6295,
+          "order": 3,
+          "value": "7%"
+        },
+        {
+          "correct": true,
+          "id": 6296,
+          "order": 4,
+          "value": "30%"
+        }
+      ],
+      "correctOptionId": 6296,
+      "originalStems": {
+        "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $Q(t)=200(0.7)^t$، فما نسبة النقص في كل فترة زمنية واحدة؟",
+        "QuestionTextEn": "For $Q(t)=200(0.7)^t$, what is the percentage decrease per unit time period?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "عامل التناقص يحدد الجزء المتبقي.",
+              "En": "The decay factor gives the retained fraction."
+            },
+            {
+              "Ar": "اطرح الجزء المتبقي من الواحد.",
+              "En": "Subtract the retained fraction from one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل التناقص هو واحد ناقص معدل النقص النسبي.",
+              "En": "The decay factor is one minus the fractional decay rate."
+            },
+            "FormulaLatex": "Q(t)=Q_0(1-r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل التناقص هو 0.7، أي يبقى 70% كل فترة.",
+                "En": "The factor is 0.7, so 70% remains each period."
+              },
+              {
+                "Ar": "نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.",
+                "En": "Subtract 0.7 from 1 and convert to a percentage."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1-0.7=0.3$",
+              "En": "$r=1-0.7=0.3$"
+            },
+            "Result": {
+              "Ar": "$30\\%$",
+              "En": "$30\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$",
+              "En": "$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط النسبة المتبقية بنسبة النقص.",
+              "En": "Do not confuse retention with loss."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه النسبة المتبقية، وليست المفقودة.",
+                "En": "This is the retained percentage, not the loss."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "20% تعني عامل تناقص 0.8.",
+                "En": "A 20% decrease gives factor 0.8."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "7% تعني عامل تناقص 0.93.",
+                "En": "A 7% decrease gives factor 0.93."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل التناقص هو واحد ناقص معدل النقص النسبي.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. عامل التناقص هو 0.7، أي يبقى 70% كل فترة.\n\n2. نطرح 0.7 من 1 ونحوّل إلى نسبة مئوية.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nلا تخلط النسبة المتبقية بنسبة النقص.",
+        "DetailedSolutionEn": "The decay factor is one minus the fractional decay rate.\n\n$Q(t)=Q_0(1-r)^t$\n\n1. The factor is 0.7, so 70% remains each period.\n\n2. Subtract 0.7 from 1 and convert to a percentage.\n\n$r=1-0.7=0.3$\n\n$30\\%$\n\n$Q(1)=140,\\quad\\frac{200-140}{200}=0.3$\n\nDo not confuse retention with loss.",
+        "TitleAr": "استنتاج معدل التناقص الأسّي",
+        "TitleEn": "Infer the exponential decay rate"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "b20fa7865b9599a9af24083a07712d59",
+        "diagnosticTitleMd5": "b20fa7865b9599a9af24083a07712d59",
+        "diagnosticSolutionMd5": "e1792609910afc5e8209901e2ed935f7",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1577,
+      "sourceGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "solutionGuard": "0df7bfdadccdf42112033a228996ac3e",
+      "titleGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6297,
+          "order": 1,
+          "value": "0.3%"
+        },
+        {
+          "correct": false,
+          "id": 6298,
+          "order": 2,
+          "value": "30%"
+        },
+        {
+          "correct": true,
+          "id": 6299,
+          "order": 3,
+          "value": "3%"
+        },
+        {
+          "correct": false,
+          "id": 6300,
+          "order": 4,
+          "value": "103%"
+        }
+      ],
+      "correctOptionId": 6299,
+      "originalStems": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "originalTitles": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما نسبة النمو لكل فترة زمنية واحدة في النموذج $N(t)=450(1.03)^t$؟",
+        "QuestionTextEn": "What is the growth rate per unit time period in $N(t)=450(1.03)^t$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد عامل النمو الأسّي.",
+              "En": "Identify the exponential growth factor."
+            },
+            {
+              "Ar": "اطرح 1 من هذا العامل.",
+              "En": "Subtract 1 from this factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.",
+              "En": "The growth factor equals one plus the fractional growth rate."
+            },
+            "FormulaLatex": "N(t)=N_0(1+r)^t",
+            "Steps": [
+              {
+                "Ar": "عامل النمو هو 1.03.",
+                "En": "The growth factor is 1.03."
+              },
+              {
+                "Ar": "معدل النمو هو الفرق بين العامل والواحد.",
+                "En": "The growth rate is the factor minus one."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=1.03-1=0.03$",
+              "En": "$r=1.03-1=0.03$"
+            },
+            "Result": {
+              "Ar": "$3\\%$",
+              "En": "$3\\%$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$",
+              "En": "$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$"
+            },
+            "CommonError": {
+              "Ar": "لا تعتبر عامل النمو نفسه نسبة الزيادة.",
+              "En": "Do not treat the growth factor itself as the percentage increase."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "0.3% تعطي العامل 1.003.",
+                "En": "0.3% gives factor 1.003."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "30% تعطي العامل 1.3.",
+                "En": "30% gives factor 1.3."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "103% تمثل الكمية الجديدة بالنسبة للقديمة، لا الزيادة.",
+                "En": "103% is the new amount relative to the old, not the increase."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "عامل النمو يساوي واحداً زائد معدل النمو النسبي.\n\n$N(t)=N_0(1+r)^t$\n\n1. عامل النمو هو 1.03.\n\n2. معدل النمو هو الفرق بين العامل والواحد.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nلا تعتبر عامل النمو نفسه نسبة الزيادة.",
+        "DetailedSolutionEn": "The growth factor equals one plus the fractional growth rate.\n\n$N(t)=N_0(1+r)^t$\n\n1. The growth factor is 1.03.\n\n2. The growth rate is the factor minus one.\n\n$r=1.03-1=0.03$\n\n$3\\%$\n\n$\\frac{N(1)-N(0)}{N(0)}=\\frac{463.5-450}{450}=0.03$\n\nDo not treat the growth factor itself as the percentage increase.",
+        "TitleAr": "استنتاج معدل النمو الأسّي",
+        "TitleEn": "Infer the exponential growth rate"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "20226ee1d3b837642b994d6ad860dce6",
+        "diagnosticTitleMd5": "20226ee1d3b837642b994d6ad860dce6",
+        "diagnosticSolutionMd5": "0df7bfdadccdf42112033a228996ac3e",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1578,
+      "sourceGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "solutionGuard": "ec4399c574185c9e2f59fb3a51a6550a",
+      "titleGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6301,
+          "order": 1,
+          "value": "a_n=2+3(n-1)"
+        },
+        {
+          "correct": true,
+          "id": 6302,
+          "order": 2,
+          "value": "a_n=2\\cdot3^{n-1}"
+        },
+        {
+          "correct": false,
+          "id": 6303,
+          "order": 3,
+          "value": "a_n=3n"
+        },
+        {
+          "correct": false,
+          "id": 6304,
+          "order": 4,
+          "value": "a_n=2\\cdot2^{n-1}"
+        }
+      ],
+      "correctOptionId": 6302,
+      "originalStems": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "originalTitles": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما صيغة الحد العام للمتتالية الهندسية $2,6,18,54,\\ldots$، إذا بدأ الترقيم من $n=1$؟",
+        "QuestionTextEn": "Which nth-term formula describes the geometric sequence $2,6,18,54,\\ldots$, indexed from $n=1$?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اقسم كل حد على الحد السابق.",
+              "En": "Divide each term by the previous term."
+            },
+            {
+              "Ar": "استخدم الحد الأول والنسبة المشتركة.",
+              "En": "Use the first term and common ratio."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.",
+              "En": "A geometric sequence multiplies each term by a constant common ratio."
+            },
+            "FormulaLatex": "a_n=a_1r^{n-1}",
+            "Steps": [
+              {
+                "Ar": "الحد الأول 2 والنسبة المشتركة $6/2=3$.",
+                "En": "The first term is 2 and the common ratio is $6/2=3$."
+              },
+              {
+                "Ar": "نعوّض في صيغة الحد العام.",
+                "En": "Substitute into the nth-term formula."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Result": {
+              "Ar": "$a_n=2\\cdot3^{n-1}$",
+              "En": "$a_n=2\\cdot3^{n-1}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$",
+              "En": "$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$"
+            },
+            "CommonError": {
+              "Ar": "عند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+              "En": "When indexing starts at 1, use exponent $n-1$, not $n$."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه صيغة حسابية تعطي الحد الثاني 5.",
+                "En": "This arithmetic formula gives second term 5."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الأول 3 بدلاً من 2.",
+                "En": "This gives first term 3 instead of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تعطي الحد الثاني 4 بدلاً من 6.",
+                "En": "This gives second term 4 instead of 6."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتتالية الهندسية تضرب كل حد في نسبة مشتركة ثابتة.\n\n$a_n=a_1r^{n-1}$\n\n1. الحد الأول 2 والنسبة المشتركة $6/2=3$.\n\n2. نعوّض في صيغة الحد العام.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nعند بدء الترقيم من 1 يكون الأس $n-1$ لا $n$.",
+        "DetailedSolutionEn": "A geometric sequence multiplies each term by a constant common ratio.\n\n$a_n=a_1r^{n-1}$\n\n1. The first term is 2 and the common ratio is $6/2=3$.\n\n2. Substitute into the nth-term formula.\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_n=2\\cdot3^{n-1}$\n\n$a_1=2,\\quad a_2=6,\\quad a_3=18,\\quad a_4=54$\n\nWhen indexing starts at 1, use exponent $n-1$, not $n$.",
+        "TitleAr": "الحد العام لمتتالية هندسية",
+        "TitleEn": "Find the nth term of a geometric sequence"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "2e3eae8b38eea38dc90015545b6733d7",
+        "diagnosticTitleMd5": "2e3eae8b38eea38dc90015545b6733d7",
+        "diagnosticSolutionMd5": "ec4399c574185c9e2f59fb3a51a6550a",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1580,
+      "sourceGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "solutionGuard": "a650df5a26ee286af875d9d6b6910d95",
+      "titleGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6309,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6310,
+          "order": 2,
+          "value": "0.6"
+        },
+        {
+          "correct": true,
+          "id": 6311,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 6311,
+      "originalStems": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "لعينة من $n=25$ مشاهدة مستقلة ومتطابقة التوزيع، والانحراف المعياري للمجتمع $\\sigma=15$، ما الخطأ المعياري لمتوسط العينة؟",
+        "QuestionTextEn": "For a sample of $n=25$ independent identically distributed observations from a population with $\\sigma=15$, what is the standard error of the sample mean?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "الخطأ المعياري للمتوسط يختلف عن الانحراف المعياري للأفراد.",
+              "En": "The mean's standard error differs from individual standard deviation."
+            },
+            {
+              "Ar": "اقسم على الجذر التربيعي لحجم العينة.",
+              "En": "Divide by the square root of the sample size."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.",
+              "En": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size."
+            },
+            "FormulaLatex": "\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "نحسب $\\sqrt{25}=5$.",
+                "En": "Compute $\\sqrt{25}=5$."
+              },
+              {
+                "Ar": "نقسم 15 على 5.",
+                "En": "Divide 15 by 5."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{15}{\\sqrt{25}}=3$",
+              "En": "$\\frac{15}{\\sqrt{25}}=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$",
+              "En": "$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$"
+            },
+            "CommonError": {
+              "Ar": "لا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+              "En": "Do not divide the standard deviation directly by the sample size."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا جذر حجم العينة فقط.",
+                "En": "This is only the square root of the sample size."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج القسمة على 25 بدلاً من جذرها.",
+                "En": "This divides by 25 rather than its square root."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "في العينة المستقلة المتطابقة التوزيع، تباين المتوسط يساوي تباين المجتمع مقسوماً على حجم العينة.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. نحسب $\\sqrt{25}=5$.\n\n2. نقسم 15 على 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nلا تقسم الانحراف المعياري على حجم العينة مباشرة.",
+        "DetailedSolutionEn": "For independent identically distributed observations, the mean's variance equals population variance divided by sample size.\n\n$\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}$\n\n1. Compute $\\sqrt{25}=5$.\n\n2. Divide 15 by 5.\n\n$\\frac{15}{\\sqrt{25}}=3$\n\n$3$\n\n$\\operatorname{Var}(\\bar X)=\\frac{225}{25}=9$\n\nDo not divide the standard deviation directly by the sample size.",
+        "TitleAr": "حساب الخطأ المعياري لمتوسط العينة",
+        "TitleEn": "Calculate the standard error of a sample mean"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "2bb782d8d7ee7bbf606b70292754123d",
+        "diagnosticTitleMd5": "2bb782d8d7ee7bbf606b70292754123d",
+        "diagnosticSolutionMd5": "a650df5a26ee286af875d9d6b6910d95",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1582,
+      "sourceGuard": "81ff52f117121594af9a103e493e5108",
+      "solutionGuard": "f836f619728453e7b6521c4a3bff025e",
+      "titleGuard": "91764dad5ff0332b41c210c6ebb0885e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6317,
+          "order": 1,
+          "value": "[90,110]"
+        },
+        {
+          "correct": true,
+          "id": 6318,
+          "order": 2,
+          "value": "[98.04,101.96]"
+        },
+        {
+          "correct": false,
+          "id": 6319,
+          "order": 3,
+          "value": "[99.04,100.96]"
+        },
+        {
+          "correct": false,
+          "id": 6320,
+          "order": 4,
+          "value": "[96,104]"
+        }
+      ],
+      "correctOptionId": 6318,
+      "originalStems": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval."
+      },
+      "originalTitles": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الث",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the "
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "متوسط عينة من 100 مشاهدة مستقلة ومتطابقة التوزيع يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+        "QuestionTextEn": "An independent identically distributed sample of 100 observations has mean 100, with known population standard deviation 10. Assuming the normal approximation to the sampling distribution is valid, find the 95% confidence interval for the population mean using $z=1.96$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري للمتوسط أولاً.",
+              "En": "Compute the standard error first."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة ثم أضف الهامش واطرحه من المتوسط.",
+              "En": "Multiply by the critical value and add/subtract the margin from the mean."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.",
+              "En": "A normal confidence interval with known population standard deviation is centered at the sample mean."
+            },
+            "FormulaLatex": "\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "الخطأ المعياري $10/\\sqrt{100}=1$.",
+                "En": "The standard error is $10/\\sqrt{100}=1$."
+              },
+              {
+                "Ar": "هامش الخطأ $1.96\\times1=1.96$.",
+                "En": "The margin is $1.96\\times1=1.96$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$100\\pm1.96$",
+              "En": "$100\\pm1.96$"
+            },
+            "Result": {
+              "Ar": "$[98.04,101.96]$",
+              "En": "$[98.04,101.96]$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$",
+              "En": "$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+              "En": "Do not use the individual standard deviation instead of the mean's standard error."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 10 وليس 1.96.",
+                "En": "This interval has margin 10, not 1.96."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 0.96، وليس 1.96.",
+                "En": "This interval has margin 0.96, not 1.96."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هامش هذه الفترة 4، وليس 1.96.",
+                "En": "This interval has margin 4, not 1.96."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "فترة الثقة الطبيعية ذات الانحراف المعياري المعلوم تتمركز حول متوسط العينة.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. الخطأ المعياري $10/\\sqrt{100}=1$.\n\n2. هامش الخطأ $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$\n\nلا تستخدم الانحراف المعياري للأفراد بدلاً من الخطأ المعياري للمتوسط.",
+        "DetailedSolutionEn": "A normal confidence interval with known population standard deviation is centered at the sample mean.\n\n$\\bar x\\pm z\\frac{\\sigma}{\\sqrt n}$\n\n1. The standard error is $10/\\sqrt{100}=1$.\n\n2. The margin is $1.96\\times1=1.96$.\n\n$100\\pm1.96$\n\n$[98.04,101.96]$\n\n$\\frac{101.96+98.04}{2}=100,\\quad\\frac{101.96-98.04}{2}=1.96$\n\nDo not use the individual standard deviation instead of the mean's standard error.",
+        "TitleAr": "حساب فترة ثقة لمتوسط المجتمع",
+        "TitleEn": "Calculate a confidence interval for a population mean"
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "متوسط عينة مستقلة من 100 مشاهدة يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+          "notationValue": "متوسط عينة من 100 مشاهدة مستقلة ومتطابقة التوزيع يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+          "qaPatch": {
+            "problemId": 1582,
+            "sourceBlob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d",
+            "field": "proposedChanges.QuestionTextAr",
+            "old": "متوسط عينة مستقلة من 100 مشاهدة يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟",
+            "new": "متوسط عينة من 100 مشاهدة مستقلة ومتطابقة التوزيع يساوي 100، والانحراف المعياري المعلوم للمجتمع 10. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة 95% لمتوسط المجتمع باستخدام $z=1.96$؟"
+          },
+          "reason": "Retain explicit independent identically distributed observations in Arabic, matching English."
+        },
+        {
+          "field": "Solution.Verification.Ar/En and DetailedSolutionAr/En",
+          "reason": "Verify both midpoint and half-width, not midpoint alone."
+        }
+      ],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "81ff52f117121594af9a103e493e5108",
+        "diagnosticTitleMd5": "91764dad5ff0332b41c210c6ebb0885e",
+        "diagnosticSolutionMd5": "f836f619728453e7b6521c4a3bff025e",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1583,
+      "sourceGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "solutionGuard": "9cd2936860f440884926f9ce726c52bf",
+      "titleGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6321,
+          "order": 1,
+          "value": "0.98"
+        },
+        {
+          "correct": true,
+          "id": 6322,
+          "order": 2,
+          "value": "1.96"
+        },
+        {
+          "correct": false,
+          "id": 6323,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6324,
+          "order": 4,
+          "value": "15.68"
+        }
+      ],
+      "correctOptionId": 6322,
+      "originalStems": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "originalTitles": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH08_20261130.json",
+          "blob": "4b28013de7d815b46e3ac8c7f3f5e5c0dbf96a8d"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "في فترة ثقة طبيعية لمتوسط مجتمع من عينة مستقلة متطابقة التوزيع، إذا كان $\\sigma=8$ و$n=64$ و$z=1.96$، فما هامش الخطأ؟",
+        "QuestionTextEn": "For a normal confidence interval for a population mean based on independent identically distributed observations, with $\\sigma=8$, $n=64$, and $z=1.96$, find the margin of error.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "احسب الخطأ المعياري من الانحراف المعياري وحجم العينة.",
+              "En": "Calculate the standard error from the standard deviation and sample size."
+            },
+            {
+              "Ar": "اضربه في القيمة الحرجة.",
+              "En": "Multiply it by the critical value."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.",
+              "En": "The margin of error is half the normal confidence-interval width."
+            },
+            "FormulaLatex": "E=z\\frac{\\sigma}{\\sqrt n}",
+            "Steps": [
+              {
+                "Ar": "$\\sqrt{64}=8$، والخطأ المعياري يساوي 1.",
+                "En": "$\\sqrt{64}=8$, so the standard error is 1."
+              },
+              {
+                "Ar": "نضرب 1 في 1.96.",
+                "En": "Multiply 1 by 1.96."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$E=1.96\\frac8{\\sqrt{64}}=1.96$",
+              "En": "$E=1.96\\frac8{\\sqrt{64}}=1.96$"
+            },
+            "Result": {
+              "Ar": "$1.96$",
+              "En": "$1.96$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2E=3.92$",
+              "En": "$2E=3.92$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+              "En": "Do not confuse the margin with the full width or half the margin."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف الهامش الصحيح.",
+                "En": "This is half the correct margin."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا الانحراف المعياري للمجتمع.",
+                "En": "This is the population standard deviation."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب القيمة الحرجة بالانحراف دون القسمة على جذر حجم العينة.",
+                "En": "This multiplies the critical value by the standard deviation without dividing by the square root of n."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "هامش الخطأ هو نصف عرض فترة الثقة الطبيعية.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$، والخطأ المعياري يساوي 1.\n\n2. نضرب 1 في 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nلا تخلط هامش الخطأ بعرض الفترة الكامل أو بنصف الهامش.",
+        "DetailedSolutionEn": "The margin of error is half the normal confidence-interval width.\n\n$E=z\\frac{\\sigma}{\\sqrt n}$\n\n1. $\\sqrt{64}=8$, so the standard error is 1.\n\n2. Multiply 1 by 1.96.\n\n$E=1.96\\frac8{\\sqrt{64}}=1.96$\n\n$1.96$\n\n$2E=3.92$\n\nDo not confuse the margin with the full width or half the margin.",
+        "TitleAr": "حساب هامش الخطأ لفترة الثقة",
+        "TitleEn": "Calculate a confidence interval's margin of error"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "b2a39f59bc74f1325be7ccdb858c75e1",
+        "diagnosticTitleMd5": "b2a39f59bc74f1325be7ccdb858c75e1",
+        "diagnosticSolutionMd5": "9cd2936860f440884926f9ce726c52bf",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1703,
+      "sourceGuard": "c18585de9c9063db095053ef5a138d04",
+      "solutionGuard": "431f80a9cdf495984c0812016cf9727b",
+      "titleGuard": "c18585de9c9063db095053ef5a138d04",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6801,
+          "order": 1,
+          "value": "(2,-4)"
+        },
+        {
+          "correct": false,
+          "id": 6802,
+          "order": 2,
+          "value": "(2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6803,
+          "order": 3,
+          "value": "(-2,4)"
+        },
+        {
+          "correct": false,
+          "id": 6804,
+          "order": 4,
+          "value": "(1,-2)"
+        }
+      ],
+      "correctOptionId": 6801,
+      "originalStems": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH09_20261130.json",
+          "blob": "14100f4f84327e2b2efb49f1e3a008ffd5fae2e7"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2y^2$، فما متجه التدرج $\\nabla f$ عند النقطة $(1,-1)$؟",
+        "QuestionTextEn": "If $f(x,y)=x^2+2y^2$, find $\\nabla f$ at $(1,-1)$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اشتق بالنسبة إلى x مع تثبيت y.",
+              "En": "Differentiate with respect to x holding y fixed."
+            },
+            {
+              "Ar": "اشتق بالنسبة إلى y ثم عوّض في المركبتين.",
+              "En": "Differentiate with respect to y and evaluate both components."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "التدرج متجه مركبتاه المشتقتان الجزئيتان.",
+              "En": "The gradient vector consists of the two partial derivatives."
+            },
+            "FormulaLatex": "\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)",
+            "Steps": [
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى x هي $2x$.",
+                "En": "The x-partial is $2x$."
+              },
+              {
+                "Ar": "المشتقة الجزئية بالنسبة إلى y هي $4y$.",
+                "En": "The y-partial is $4y$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$",
+              "En": "$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$"
+            },
+            "Result": {
+              "Ar": "$(2,-4)$",
+              "En": "$(2,-4)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$",
+              "En": "$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+              "En": "Do not omit the sign of y or the coefficient in the second partial."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أهمل الإشارة السالبة للإحداثي y.",
+                "En": "This omits the negative sign of y."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارتَي مركبتي التدرج.",
+                "En": "This reverses both gradient-component signs."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه نصف المركبتين الصحيحتين.",
+                "En": "These are half the correct components."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "التدرج متجه مركبتاه المشتقتان الجزئيتان.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. المشتقة الجزئية بالنسبة إلى x هي $2x$.\n\n2. المشتقة الجزئية بالنسبة إلى y هي $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nلا تهمل إشارة y أو عامل 2 في مشتقة الحد الثاني.",
+        "DetailedSolutionEn": "The gradient vector consists of the two partial derivatives.\n\n$\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)$\n\n1. The x-partial is $2x$.\n\n2. The y-partial is $4y$.\n\n$\\nabla f(1,-1)=(2\\cdot1,4\\cdot(-1))=(2,-4)$\n\n$(2,-4)$\n\n$\\frac{\\partial f}{\\partial x}(1,-1)=2,\\quad\\frac{\\partial f}{\\partial y}(1,-1)=-4$\n\nDo not omit the sign of y or the coefficient in the second partial.",
+        "TitleAr": "حساب متجه التدرج عند نقطة",
+        "TitleEn": "Evaluate the gradient at a point"
+      },
+      "mergeDecisions": [],
+      "checks": {
+        "sameOptions": true,
+        "sameGuard": true,
+        "correctKeyPreserved": true,
+        "distractorMappingPass": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_EDITORIAL_NOTATION_TITLE_SEVEN_20261130.json",
+        "blob": "8dcbf8316d0b6774989ece5e27ea5ebe7f8fbd02"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": true,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": true,
+        "diagnosticStemMd5": "c18585de9c9063db095053ef5a138d04",
+        "diagnosticTitleMd5": "c18585de9c9063db095053ef5a138d04",
+        "diagnosticSolutionMd5": "431f80a9cdf495984c0812016cf9727b",
+        "diagnosticEditorialMd5": null,
+        "editorialMissing": true,
+        "distractorOrderMapping": true,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 38,
+      "sourceGuard": "7cdb32cc063b4458d5865ae555a464d9",
+      "titleGuard": "86bcd7e79209437aa0c34331dd13431b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 141,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": true,
+          "id": 142,
+          "order": 2,
+          "value": "14"
+        },
+        {
+          "correct": false,
+          "id": 143,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 144,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "correctOptionId": 142,
+      "originalStems": {
+        "Ar": "إذا كان x + 9 = 23، فما قيمة x؟",
+        "En": "If x + 9 = 23, what is x?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كان x + 9 = 23، فما قيمة x؟",
+        "En": "If x + 9 = 23, what is x?"
+      },
+      "derivedAnswer": "14",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $x+9=23$، فما قيمة $x$؟",
+        "QuestionTextEn": "If $x+9=23$, what is $x$?",
+        "TitleAr": "حل معادلة جمع بسيطة",
+        "TitleEn": "Solve a simple addition equation"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "86bcd7e79209437aa0c34331dd13431b",
+        "diagnosticTitleMd5": "86bcd7e79209437aa0c34331dd13431b",
+        "diagnosticSolutionMd5": "b8e921b69d9c7cdea0f591e470b5c948",
+        "diagnosticEditorialMd5": "0e5787fe87f6e32bc4b670c423cc3ceb",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 58,
+      "sourceGuard": "07590937b8ae70bac3759b7f8d3a5759",
+      "titleGuard": "fcb36af61e5a0b01909d8ea66e26094b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 221,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 222,
+          "order": 2,
+          "value": "13"
+        },
+        {
+          "correct": true,
+          "id": 223,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 224,
+          "order": 4,
+          "value": "5"
+        }
+      ],
+      "correctOptionId": 223,
+      "originalStems": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "originalTitles": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "derivedAnswer": "6",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة $2x+7=19$.",
+        "QuestionTextEn": "Solve the equation $2x+7=19$.",
+        "TitleAr": "حل معادلة خطية من خطوتين",
+        "TitleEn": "Solve a two-step linear equation"
+      },
+      "dependencies": [
+        {
+          "path": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+          "blob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+          "sourceRowMd5": "8d35cd48087e10ef38454eff246afb69",
+          "officialSourceFingerprint": null,
+          "stemAgreement": true,
+          "optionsMatch": true
+        }
+      ],
+      "decisions": [
+        "Use V106-equivalent stem, descriptive title instead of repeating formula; preserve unchanged solution and options."
+      ],
+      "holds": [
+        "Refresh official V106 repair fingerprint before import."
+      ],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "fcb36af61e5a0b01909d8ea66e26094b",
+        "diagnosticTitleMd5": "fcb36af61e5a0b01909d8ea66e26094b",
+        "diagnosticSolutionMd5": "03301de42a10296634d5417c0a18f3a4",
+        "diagnosticEditorialMd5": "cf0a34c590bcc52cf1014299453437ae",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 67,
+      "sourceGuard": "17575c351a849168a640962f8817218e",
+      "titleGuard": "411173be8bb4e05e11d6eee069f10c05",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 257,
+          "order": 1,
+          "value": "y=e^{2x}"
+        },
+        {
+          "correct": false,
+          "id": 258,
+          "order": 2,
+          "value": "y=2x"
+        },
+        {
+          "correct": false,
+          "id": 259,
+          "order": 3,
+          "value": "y=2e^{-x}"
+        },
+        {
+          "correct": true,
+          "id": 260,
+          "order": 4,
+          "value": "y=2e^{x}"
+        }
+      ],
+      "correctOptionId": 260,
+      "originalStems": {
+        "Ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "En": "Solve the initial-value problem y' = y with y(0) = 2."
+      },
+      "originalTitles": {
+        "Ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "En": "Solve the initial-value problem y' = y with y(0) = 2."
+      },
+      "derivedAnswer": "y=2e^x",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "حل المعادلة التفاضلية $y'=y$ مع الشرط الابتدائي $y(0)=2$.",
+        "QuestionTextEn": "Solve the initial-value problem $y'=y$ with $y(0)=2$.",
+        "TitleAr": "حل معادلة تفاضلية بشرط ابتدائي",
+        "TitleEn": "Solve an initial-value differential equation"
+      },
+      "dependencies": [
+        {
+          "path": "docs/bank-drafts/SEMANTIC_DUPLICATE_REMEDIATION_20261130.json",
+          "blob": "c71cce54093d017d6402d2a7a6ab9c0181b6cc81",
+          "relatedProblemId": 83,
+          "sourceHash": "17575c351a849168a640962f8817218e"
+        }
+      ],
+      "decisions": [],
+      "holds": [
+        "Retain 67; do not apply replacement 83 automatically; recheck learner history and curriculum mapping."
+      ],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "411173be8bb4e05e11d6eee069f10c05",
+        "diagnosticTitleMd5": "411173be8bb4e05e11d6eee069f10c05",
+        "diagnosticSolutionMd5": "75b384166e3cc4952d20b93f51757085",
+        "diagnosticEditorialMd5": "6748a59f126363f3b7beccd5126cc51b",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 68,
+      "sourceGuard": "87a902fbbee092be446769eabfe5b46a",
+      "titleGuard": "4d2c66c04dcaa000e22f3629c4963f06",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 261,
+          "order": 1,
+          "value": "\\exists c\\in(0,1):f(c)=0"
+        },
+        {
+          "correct": false,
+          "id": 262,
+          "order": 2,
+          "value": "f(x)>0\\;\\forall x\\in(0,1)"
+        },
+        {
+          "correct": false,
+          "id": 263,
+          "order": 3,
+          "value": "f(0)=f(1)"
+        },
+        {
+          "correct": false,
+          "id": 264,
+          "order": 4,
+          "value": "f'(x)=0\\;\\forall x"
+        }
+      ],
+      "correctOptionId": 261,
+      "originalStems": {
+        "Ar": "إذا كانت f متصلة على [0,1] وتحقق f(0)=-2 وf(1)=1، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "En": "A continuous function f on [0,1] satisfies f(0)=-2 and f(1)=1. What does the intermediate value theorem guarantee?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كانت f متصلة على [0,1] وتحقق f(0)=-2 وf(1)=1، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "En": "A continuous function f on [0,1] satisfies f(0)=-2 and f(1)=1. What does the intermediate value theorem guarantee?"
+      },
+      "derivedAnswer": "exists c in (0,1)",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f$ متصلة على $[0,1]$ وتحقق $f(0)=-2$ و$f(1)=1$، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "QuestionTextEn": "A continuous function $f$ on $[0,1]$ satisfies $f(0)=-2$ and $f(1)=1$. What does the intermediate value theorem guarantee?",
+        "TitleAr": "تطبيق نظرية القيمة الوسيطة",
+        "TitleEn": "Apply the intermediate value theorem"
+      },
+      "dependencies": [],
+      "decisions": [
+        "Use neutral theorem title rather than indicating root existence."
+      ],
+      "holds": [
+        "Near-duplicate IVT cluster; curriculum review before retirement or replacement."
+      ],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "4d2c66c04dcaa000e22f3629c4963f06",
+        "diagnosticTitleMd5": "4d2c66c04dcaa000e22f3629c4963f06",
+        "diagnosticSolutionMd5": "075ad24dc9e756de19fff76e6aa338e9",
+        "diagnosticEditorialMd5": "b6c1c915cf94db86b93c9aae68beb697",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 144,
+      "sourceGuard": "adc026eab931ccebb8cc26a1e8715391",
+      "titleGuard": "c6ebde50a1ff1e648928a3f9c619e386",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 565,
+          "order": 1,
+          "value": "\\exists c\\in(0,2):f(c)=0"
+        },
+        {
+          "correct": false,
+          "id": 566,
+          "order": 2,
+          "value": "f(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 567,
+          "order": 3,
+          "value": "f'(1)=0"
+        },
+        {
+          "correct": false,
+          "id": 568,
+          "order": 4,
+          "value": "f(x)>0\\;\\forall x\\in(0,2)"
+        }
+      ],
+      "correctOptionId": 565,
+      "originalStems": {
+        "Ar": "الدالة f متصلة على [0,2] وتحقق f(0)=-3 وf(2)=2. ما النتيجة المضمونة؟",
+        "En": "f is continuous on [0,2], f(0)=-3 and f(2)=2. Which statement is guaranteed?"
+      },
+      "originalTitles": {
+        "Ar": "الدالة f متصلة على [0,2] وتحقق f(0)=-3 وf(2)=2. ما النتيجة المضمونة؟",
+        "En": "f is continuous on [0,2], f(0)=-3 and f(2)=2. Which statement is guaranteed?"
+      },
+      "derivedAnswer": "exists c in (0,2)",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "الدالة $f$ متصلة على $[0,2]$ وتحقق $f(0)=-3$ و$f(2)=2$. ما النتيجة المضمونة؟",
+        "QuestionTextEn": "The function $f$ is continuous on $[0,2]$, with $f(0)=-3$ and $f(2)=2$. Which statement is guaranteed?",
+        "TitleAr": "تطبيق نظرية القيمة الوسيطة",
+        "TitleEn": "Apply the intermediate value theorem"
+      },
+      "dependencies": [],
+      "decisions": [
+        "Use neutral theorem title rather than indicating root existence."
+      ],
+      "holds": [
+        "Near-duplicate IVT cluster; curriculum review before retirement or replacement."
+      ],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "c6ebde50a1ff1e648928a3f9c619e386",
+        "diagnosticTitleMd5": "c6ebde50a1ff1e648928a3f9c619e386",
+        "diagnosticSolutionMd5": "7f93f515dfc51cd1f5b628d9b4aa1edd",
+        "diagnosticEditorialMd5": "4e051f7b8fcd57cc24499e3b4ad2c703",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1571,
+      "sourceGuard": "51ac8e38c15ea49eb457534a1c3b884d",
+      "titleGuard": "b3c333845720e3cf387a95d44623a43c",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6273,
+          "order": 1,
+          "value": "300"
+        },
+        {
+          "correct": true,
+          "id": 6274,
+          "order": 2,
+          "value": "360"
+        },
+        {
+          "correct": false,
+          "id": 6275,
+          "order": 3,
+          "value": "390"
+        },
+        {
+          "correct": false,
+          "id": 6276,
+          "order": 4,
+          "value": "250"
+        }
+      ],
+      "correctOptionId": 6274,
+      "originalStems": {
+        "Ar": "يُعطى عدد أفراد مستعمرة بالدالة P(t)=250×(1.2)^t. ما P(2)؟",
+        "En": "A colony has P(t)=250×(1.2)^t. Find P(2)."
+      },
+      "originalTitles": {
+        "Ar": "يُعطى عدد أفراد مستعمرة بالدالة P(t)=250×(1.2)^t. ما P(2)؟",
+        "En": "A colony has P(t)=250×(1.2)^t. Find P(2)."
+      },
+      "derivedAnswer": "360",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "يُعطى عدد أفراد مستعمرة بالنموذج $P(t)=250(1.2)^t$. ما قيمة $P(2)$؟",
+        "QuestionTextEn": "A colony has population model $P(t)=250(1.2)^t$. Find $P(2)$.",
+        "TitleAr": "حساب عدد أفراد مستعمرة بنموذج أسّي",
+        "TitleEn": "Evaluate population in an exponential model"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "b3c333845720e3cf387a95d44623a43c",
+        "diagnosticTitleMd5": "b3c333845720e3cf387a95d44623a43c",
+        "diagnosticSolutionMd5": "df18346783047e733d9e325153772b73",
+        "diagnosticEditorialMd5": "9332b19de523b82d6bda0bb86712f6d7",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1585,
+      "sourceGuard": "38ad9b7289a8ef61fa744b33eb1d4708",
+      "titleGuard": "08bf4d5baaeeb53a02181005003f5680",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6329,
+          "order": 1,
+          "value": "p>\\alpha"
+        },
+        {
+          "correct": true,
+          "id": 6330,
+          "order": 2,
+          "value": "p<\\alpha"
+        },
+        {
+          "correct": false,
+          "id": 6331,
+          "order": 3,
+          "value": "p=\\alpha"
+        },
+        {
+          "correct": false,
+          "id": 6332,
+          "order": 4,
+          "value": "p=1"
+        }
+      ],
+      "correctOptionId": 6330,
+      "originalStems": {
+        "Ar": "عندما p=0.02 ومستوى الدلالة α=0.05، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "En": "When p=0.02 and significance level α=0.05, which inequality justifies rejecting the null hypothesis?"
+      },
+      "originalTitles": {
+        "Ar": "عندما p=0.02 ومستوى الدلالة α=0.05، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "En": "When p=0.02 and significance level α=0.05, which inequality justifies rejecting the null hypothesis?"
+      },
+      "derivedAnswer": "p<alpha",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "عندما تكون القيمة الاحتمالية $p=0.02$ ومستوى الدلالة $\\alpha=0.05$، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "QuestionTextEn": "When the p-value is $p=0.02$ and the significance level is $\\alpha=0.05$, which inequality justifies rejecting the null hypothesis?",
+        "TitleAr": "اتخاذ قرار اختبار الفرضية الصفرية",
+        "TitleEn": "Decide whether to reject a null hypothesis"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "08bf4d5baaeeb53a02181005003f5680",
+        "diagnosticTitleMd5": "08bf4d5baaeeb53a02181005003f5680",
+        "diagnosticSolutionMd5": "43f07939c7c085b470f7bf1fdcfe4714",
+        "diagnosticEditorialMd5": "6050eaa5c5dae9d078f606280a8d0454",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1663,
+      "sourceGuard": "4d5c45b0fe9aefbcaaeb0a288a4e2ec3",
+      "titleGuard": "3d961181aa4efcf74822a051ad142d88",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6641,
+          "order": 1,
+          "value": "(3,-6)"
+        },
+        {
+          "correct": false,
+          "id": 6642,
+          "order": 2,
+          "value": "(-3,4)"
+        },
+        {
+          "correct": true,
+          "id": 6643,
+          "order": 3,
+          "value": "(-3,6)"
+        },
+        {
+          "correct": false,
+          "id": 6644,
+          "order": 4,
+          "value": "(1,4)"
+        }
+      ],
+      "correctOptionId": 6643,
+      "originalStems": {
+        "Ar": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "En": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "originalTitles": {
+        "Ar": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "En": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "derivedAnswer": "(-3,6)",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "نقطة البداية $A(2,-1)$ ونقطة النهاية $B(-1,5)$. ما مركبتا متجه الإزاحة $\\overrightarrow{AB}$؟",
+        "QuestionTextEn": "Given $A(2,-1)$ and $B(-1,5)$, find the components of the displacement vector $\\overrightarrow{AB}$.",
+        "TitleAr": "حساب مركبتي متجه الإزاحة",
+        "TitleEn": "Find displacement vector components"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "3d961181aa4efcf74822a051ad142d88",
+        "diagnosticTitleMd5": "3d961181aa4efcf74822a051ad142d88",
+        "diagnosticSolutionMd5": "e953020b8977bcd809a34a73a2f2e1e6",
+        "diagnosticEditorialMd5": "3d08819d9bcab48920331d94438d8132",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1664,
+      "sourceGuard": "f0326eebe548b83dff3c6dd3fe3ee35a",
+      "titleGuard": "5ee300b819867d17dda3a04d0d5fae94",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6645,
+          "order": 1,
+          "value": "(-3,1)"
+        },
+        {
+          "correct": false,
+          "id": 6646,
+          "order": 2,
+          "value": "(7,-7)"
+        },
+        {
+          "correct": false,
+          "id": 6647,
+          "order": 3,
+          "value": "(-7,1)"
+        },
+        {
+          "correct": false,
+          "id": 6648,
+          "order": 4,
+          "value": "(3,-1)"
+        }
+      ],
+      "correctOptionId": 6645,
+      "originalStems": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "derivedAnswer": "(-3,1)",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(2,-3)$ و$\\mathbf{v}=(-5,4)$، فما المتجه $\\mathbf{u}+\\mathbf{v}$؟",
+        "QuestionTextEn": "If $\\mathbf{u}=(2,-3)$ and $\\mathbf{v}=(-5,4)$, find $\\mathbf{u}+\\mathbf{v}$.",
+        "TitleAr": "جمع متجهين بالمركبات",
+        "TitleEn": "Add two vectors by components"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "5ee300b819867d17dda3a04d0d5fae94",
+        "diagnosticTitleMd5": "5ee300b819867d17dda3a04d0d5fae94",
+        "diagnosticSolutionMd5": "aeb871b4999217b5c985fe2076072a7e",
+        "diagnosticEditorialMd5": "63afcda4bc86a2cd9085039ddd0a0aa5",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1669,
+      "sourceGuard": "315f82bb73e4a65bdec1cb260e5355f8",
+      "titleGuard": "438c4532efa5ecd6b0ae707b9252262f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6665,
+          "order": 1,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 6666,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 6667,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6668,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 6667,
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x-3)^2+2 على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لـf؟",
+        "En": "For f(x)=(x-3)^2+2 over all real x, what is its minimum value?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(x-3)^2+2 على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لـf؟",
+        "En": "For f(x)=(x-3)^2+2 over all real x, what is its minimum value?"
+      },
+      "derivedAnswer": "2",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(x-3)^2+2$ على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لها؟",
+        "QuestionTextEn": "For $f(x)=(x-3)^2+2$ over the real numbers, what is its minimum value?",
+        "TitleAr": "إيجاد القيمة الصغرى لدالة تربيعية",
+        "TitleEn": "Find a quadratic function's minimum value"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "438c4532efa5ecd6b0ae707b9252262f",
+        "diagnosticTitleMd5": "438c4532efa5ecd6b0ae707b9252262f",
+        "diagnosticSolutionMd5": "5fc4b9573bc2d214eff15d9c9aa33b3d",
+        "diagnosticEditorialMd5": "91fb53c1bb6b5693a8a0f6d65cc3102c",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1670,
+      "sourceGuard": "e93ae68e717a2942043262ea26f73618",
+      "titleGuard": "b0b8d80852269a6fd3c4b2b7547391a2",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6669,
+          "order": 1,
+          "value": "-3"
+        },
+        {
+          "correct": false,
+          "id": 6670,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6671,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6672,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6671,
+      "originalStems": {
+        "Ar": "أوجد قيمة x التي تحقق f'(x)=0 للدالة f(x)=x^2-6x+5.",
+        "En": "Find x where f'(x)=0 for f(x)=x^2-6x+5."
+      },
+      "originalTitles": {
+        "Ar": "أوجد قيمة x التي تحقق f'(x)=0 للدالة f(x)=x^2-6x+5.",
+        "En": "Find x where f'(x)=0 for f(x)=x^2-6x+5."
+      },
+      "derivedAnswer": "3",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "أوجد قيمة $x$ التي تحقق $f'(x)=0$ للدالة $f(x)=x^2-6x+5$.",
+        "QuestionTextEn": "Find $x$ such that $f'(x)=0$ for $f(x)=x^2-6x+5$.",
+        "TitleAr": "تحديد نقطة انعدام المشتقة",
+        "TitleEn": "Find where the derivative is zero"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "b0b8d80852269a6fd3c4b2b7547391a2",
+        "diagnosticTitleMd5": "b0b8d80852269a6fd3c4b2b7547391a2",
+        "diagnosticSolutionMd5": "d7d8ddf2b89836083b138eeca2e4d187",
+        "diagnosticEditorialMd5": "304a2c24c3ea8b4053ef070d0fbf7f32",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1672,
+      "sourceGuard": "630c7a40146d3e6f947e430870ef50fb",
+      "titleGuard": "39b4d88e9cbfa7898c9eb2c9cd7e20bd",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6677,
+          "order": 1,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 6678,
+          "order": 2,
+          "value": "24"
+        },
+        {
+          "correct": true,
+          "id": 6679,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 6680,
+          "order": 4,
+          "value": "50"
+        }
+      ],
+      "correctOptionId": 6679,
+      "originalStems": {
+        "Ar": "إذا كان x وy غير سالبين ومجموعهما 10، فما أكبر قيمة للجداء xy؟",
+        "En": "For nonnegative x and y with x+y=10, what is the greatest possible value of xy?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كان x وy غير سالبين ومجموعهما 10، فما أكبر قيمة للجداء xy؟",
+        "En": "For nonnegative x and y with x+y=10, what is the greatest possible value of xy?"
+      },
+      "derivedAnswer": "25",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $x,y$ عددين حقيقيين غير سالبين ويحققان $x+y=10$، فما أكبر قيمة للجداء $xy$؟",
+        "QuestionTextEn": "For nonnegative real numbers $x,y$ satisfying $x+y=10$, what is the greatest possible value of $xy$?",
+        "TitleAr": "تعظيم جداء عددين بمجموع ثابت",
+        "TitleEn": "Maximize a product with fixed sum"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "39b4d88e9cbfa7898c9eb2c9cd7e20bd",
+        "diagnosticTitleMd5": "39b4d88e9cbfa7898c9eb2c9cd7e20bd",
+        "diagnosticSolutionMd5": "6763eae661ce1c3e11e38d2d613b3374",
+        "diagnosticEditorialMd5": "a11cda2002de331fc527e2a6e7b1d978",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1691,
+      "sourceGuard": "885dae5b9b1edbe60caee2584ebbc4d6",
+      "titleGuard": "5307a915a3106021f2150ec397f3c8d2",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6753,
+          "order": 1,
+          "value": "(7,-1)"
+        },
+        {
+          "correct": true,
+          "id": 6754,
+          "order": 2,
+          "value": "(9,-7)"
+        },
+        {
+          "correct": false,
+          "id": 6755,
+          "order": 3,
+          "value": "(8,-6)"
+        },
+        {
+          "correct": false,
+          "id": 6756,
+          "order": 4,
+          "value": "(9,-1)"
+        }
+      ],
+      "correctOptionId": 6754,
+      "originalStems": {
+        "Ar": "إذا كان u=(4,-2) وv=(-1,3)، فما مركبتا المتجه 2u-v؟",
+        "En": "For u=(4,-2) and v=(-1,3), what are the components of 2u−v?"
+      },
+      "originalTitles": {
+        "Ar": "إذا كان u=(4,-2) وv=(-1,3)، فما مركبتا المتجه 2u-v؟",
+        "En": "For u=(4,-2) and v=(-1,3), what are the components of 2u−v?"
+      },
+      "derivedAnswer": "(9,-7)",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(4,-2)$ و$\\mathbf{v}=(-1,3)$، فما مركبتا المتجه $2\\mathbf{u}-\\mathbf{v}$؟",
+        "QuestionTextEn": "For $\\mathbf{u}=(4,-2)$ and $\\mathbf{v}=(-1,3)$, find the components of $2\\mathbf{u}-\\mathbf{v}$.",
+        "TitleAr": "حساب تركيب خطي لمتجهين",
+        "TitleEn": "Calculate a linear combination of two vectors"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "5307a915a3106021f2150ec397f3c8d2",
+        "diagnosticTitleMd5": "5307a915a3106021f2150ec397f3c8d2",
+        "diagnosticSolutionMd5": "f144798102650f7e64259a20791356c0",
+        "diagnosticEditorialMd5": "c6c81e142285f5ee1827db4afa822315",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1694,
+      "sourceGuard": "14e7c38302718c925ffc5a1ab3fb9bd9",
+      "titleGuard": "e3333659b544165c4c2f033a751fc049",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 6765,
+          "order": 1,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 6766,
+          "order": 2,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 6767,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 6768,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 6765,
+      "originalStems": {
+        "Ar": "للمتجهين a=(1,-2) وb=(-2,1)، ما قيمة ضربهما القياسي التي تدل على أن الزاوية بينهما منفرجة؟",
+        "En": "For a=(1,-2) and b=(-2,1), what is their dot product, indicating that the angle between them is obtuse?"
+      },
+      "originalTitles": {
+        "Ar": "للمتجهين a=(1,-2) وb=(-2,1)، ما قيمة ضربهما القياسي التي تدل على أن الزاوية بينهما منفرجة؟",
+        "En": "For a=(1,-2) and b=(-2,1), what is their dot product, indicating that the angle between them is obtu"
+      },
+      "derivedAnswer": "-4",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للمتجهين $\\mathbf{a}=(1,-2)$ و$\\mathbf{b}=(-2,1)$، ما قيمة الضرب القياسي $\\mathbf{a}\\cdot\\mathbf{b}$ التي تدل على أن الزاوية بينهما منفرجة؟",
+        "QuestionTextEn": "For $\\mathbf{a}=(1,-2)$ and $\\mathbf{b}=(-2,1)$, what is their dot product, indicating an obtuse angle between them?",
+        "TitleAr": "ربط الضرب القياسي بنوع الزاوية",
+        "TitleEn": "Relate the dot product to the angle type"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "55a76367379cbdd336f15ac39421efd0",
+        "diagnosticTitleMd5": "e3333659b544165c4c2f033a751fc049",
+        "diagnosticSolutionMd5": "9856bdc56acc167268b590c6fb714f7c",
+        "diagnosticEditorialMd5": "91d50ed55c9969e6fef6bcf2f2d3f2e1",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1699,
+      "sourceGuard": "4c3a40b994e23503ce27cb807665b1d2",
+      "titleGuard": "1664817f806f417590341a4ae889098f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6785,
+          "order": 1,
+          "value": "-4"
+        },
+        {
+          "correct": true,
+          "id": 6786,
+          "order": 2,
+          "value": "-3"
+        },
+        {
+          "correct": false,
+          "id": 6787,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 6788,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 6786,
+      "originalStems": {
+        "Ar": "ما القيمة الصغرى للدالة f(x)=x²−4x+1 على مجموعة الأعداد الحقيقية؟",
+        "En": "What is the global minimum value of f(x)=x²−4x+1 over the real numbers?"
+      },
+      "originalTitles": {
+        "Ar": "ما القيمة الصغرى للدالة f(x)=x²−4x+1 على مجموعة الأعداد الحقيقية؟",
+        "En": "What is the global minimum value of f(x)=x²−4x+1 over the real numbers?"
+      },
+      "derivedAnswer": "-3",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما القيمة الصغرى المطلقة للدالة $f(x)=x^2-4x+1$ على مجموعة الأعداد الحقيقية؟",
+        "QuestionTextEn": "What is the global minimum value of $f(x)=x^2-4x+1$ over the real numbers?",
+        "TitleAr": "القيمة الصغرى المطلقة لدالة تربيعية",
+        "TitleEn": "Find a quadratic's global minimum"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "1664817f806f417590341a4ae889098f",
+        "diagnosticTitleMd5": "1664817f806f417590341a4ae889098f",
+        "diagnosticSolutionMd5": "ccc4eb51294fa4ae8fe70d9f8d847e8c",
+        "diagnosticEditorialMd5": "032c3322a5c5e103f0be7d6d18f2497f",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1700,
+      "sourceGuard": "8030676a3cc5085a6743e8f95ea6161b",
+      "titleGuard": "7a6aa3c6b6193a36f95e24ffe9f388a3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6789,
+          "order": 1,
+          "value": "x<0"
+        },
+        {
+          "correct": false,
+          "id": 6790,
+          "order": 2,
+          "value": "x=0"
+        },
+        {
+          "correct": true,
+          "id": 6791,
+          "order": 3,
+          "value": "x>0"
+        },
+        {
+          "correct": false,
+          "id": 6792,
+          "order": 4,
+          "value": "x\\le0"
+        }
+      ],
+      "correctOptionId": 6791,
+      "originalStems": {
+        "Ar": "للدالة f(x)=x³ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "En": "For f(x)=x³ over real numbers, on which interval is its second derivative positive?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x)=x³ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "En": "For f(x)=x³ over real numbers, on which interval is its second derivative positive?"
+      },
+      "derivedAnswer": "x>0",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=x^3$ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "QuestionTextEn": "For $f(x)=x^3$ over the real numbers, on which interval is its second derivative positive?",
+        "TitleAr": "تحديد مجال إيجابية المشتقة الثانية",
+        "TitleEn": "Find where the second derivative is positive"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "7a6aa3c6b6193a36f95e24ffe9f388a3",
+        "diagnosticTitleMd5": "7a6aa3c6b6193a36f95e24ffe9f388a3",
+        "diagnosticSolutionMd5": "c4bab461f9dbec4f562fd3e4b90e14a1",
+        "diagnosticEditorialMd5": "d78b5f1c50fb9dcec5dbf60cf9098d40",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1701,
+      "sourceGuard": "6d11126240369b224a4749643c1c2c21",
+      "titleGuard": "f53506119f5e4b717b2f550148056d00",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6793,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6794,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 6795,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 6796,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "correctOptionId": 6795,
+      "originalStems": {
+        "Ar": "للدالة f(x)=−(x−1)²+9 على المجال المغلق [0,4]، ما أكبر قيمة لها؟",
+        "En": "For f(x)=−(x−1)²+9 on the closed interval [0,4], what is its maximum value?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x)=−(x−1)²+9 على المجال المغلق [0,4]، ما أكبر قيمة لها؟",
+        "En": "For f(x)=−(x−1)²+9 on the closed interval [0,4], what is its maximum value?"
+      },
+      "derivedAnswer": "9",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=-(x-1)^2+9$ على المجال المغلق $[0,4]$، ما أكبر قيمة لها؟",
+        "QuestionTextEn": "For $f(x)=-(x-1)^2+9$ on the closed interval $[0,4]$, what is its maximum value?",
+        "TitleAr": "إيجاد القيمة العظمى على مجال مغلق",
+        "TitleEn": "Find a maximum on a closed interval"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "f53506119f5e4b717b2f550148056d00",
+        "diagnosticTitleMd5": "f53506119f5e4b717b2f550148056d00",
+        "diagnosticSolutionMd5": "6dbac1e002001d7c152a1571aa8948d0",
+        "diagnosticEditorialMd5": "3372bc80058ebb0f7ba8607a79c06577",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1702,
+      "sourceGuard": "885c922c249e90a724377375e33b4607",
+      "titleGuard": "79aeb632a4057f5e7f5659825f7580aa",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6797,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": true,
+          "id": 6798,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 6799,
+          "order": 3,
+          "value": "\\sqrt{2}"
+        },
+        {
+          "correct": false,
+          "id": 6800,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 6798,
+      "originalStems": {
+        "Ar": "على الدائرة x²+y²=2، ما أكبر قيمة ممكنة للمجموع x+y حيث x وy حقيقيان؟",
+        "En": "Subject to x²+y²=2 for real x and y, what is the maximum possible value of x+y?"
+      },
+      "originalTitles": {
+        "Ar": "على الدائرة x²+y²=2، ما أكبر قيمة ممكنة للمجموع x+y حيث x وy حقيقيان؟",
+        "En": "Subject to x²+y²=2 for real x and y, what is the maximum possible value of x+y?"
+      },
+      "derivedAnswer": "2",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "على الدائرة $x^2+y^2=2$، ما أكبر قيمة ممكنة للمجموع $x+y$ حيث $x,y$ حقيقيان؟",
+        "QuestionTextEn": "Subject to $x^2+y^2=2$ for real $x,y$, what is the maximum possible value of $x+y$?",
+        "TitleAr": "تعظيم مجموع متغيرين على دائرة",
+        "TitleEn": "Maximize a sum subject to a circle constraint"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "79aeb632a4057f5e7f5659825f7580aa",
+        "diagnosticTitleMd5": "79aeb632a4057f5e7f5659825f7580aa",
+        "diagnosticSolutionMd5": "1fd7e44204b8858d03dda05afd551410",
+        "diagnosticEditorialMd5": "1790fbdb7cbffcf6d7459eb90eb23074",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1704,
+      "sourceGuard": "c9aa26b0600d995a6e315aa344df84ee",
+      "titleGuard": "3244912219ee87cd3afc7ce8c0c7c8db",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6805,
+          "order": 1,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 6806,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": true,
+          "id": 6807,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": false,
+          "id": 6808,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6807,
+      "originalStems": {
+        "Ar": "للدالة f(x,y)=2x²+xy+3y²، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "En": "For f(x,y)=2x²+xy+3y², what is the determinant of its constant Hessian matrix?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x,y)=2x²+xy+3y²، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "En": "For f(x,y)=2x²+xy+3y², what is the determinant of its constant Hessian matrix?"
+      },
+      "derivedAnswer": "23",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x,y)=2x^2+xy+3y^2$، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "QuestionTextEn": "For $f(x,y)=2x^2+xy+3y^2$, what is the determinant of its constant Hessian matrix?",
+        "TitleAr": "حساب محدد مصفوفة هسيان",
+        "TitleEn": "Calculate the determinant of a Hessian matrix"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "3244912219ee87cd3afc7ce8c0c7c8db",
+        "diagnosticTitleMd5": "3244912219ee87cd3afc7ce8c0c7c8db",
+        "diagnosticSolutionMd5": "1ae95cf32dd616a588c7b1db4996dacc",
+        "diagnosticEditorialMd5": "2d98397fe328ced3887e766674831223",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1705,
+      "sourceGuard": "090788c6d0308adff616f12b1f81c54d",
+      "titleGuard": "dbe152a3c2b77718806fd1ee9402fa5f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6809,
+          "order": 1,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 6810,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 6811,
+          "order": 3,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 6812,
+          "order": 4,
+          "value": "25"
+        }
+      ],
+      "correctOptionId": 6811,
+      "originalStems": {
+        "Ar": "نصغّر x²+y² بشرط 2x+y=10 حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "En": "Minimize x²+y² subject to 2x+y=10 for real x and y. What is the minimum objective value?"
+      },
+      "originalTitles": {
+        "Ar": "نصغّر x²+y² بشرط 2x+y=10 حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "En": "Minimize x²+y² subject to 2x+y=10 for real x and y. What is the minimum objective value?"
+      },
+      "derivedAnswer": "20",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "نصغّر $x^2+y^2$ بشرط $2x+y=10$ حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "QuestionTextEn": "Minimize $x^2+y^2$ subject to $2x+y=10$ for real $x,y$. What is the minimum objective value?",
+        "TitleAr": "تصغير مجموع مربعين بقيد خطي",
+        "TitleEn": "Minimize a sum of squares under a linear constraint"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "dbe152a3c2b77718806fd1ee9402fa5f",
+        "diagnosticTitleMd5": "dbe152a3c2b77718806fd1ee9402fa5f",
+        "diagnosticSolutionMd5": "5a753e2d5e8332cb3ec940cf66998184",
+        "diagnosticEditorialMd5": "caf7f78d3171c79734f125ae3761c807",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1706,
+      "sourceGuard": "573eb4c82adf58572c76e55289681c7e",
+      "titleGuard": "5be4182500fe85e0a6656dc29e8d9de3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6813,
+          "order": 1,
+          "value": "a>2"
+        },
+        {
+          "correct": false,
+          "id": 6814,
+          "order": 2,
+          "value": "a\\le1"
+        },
+        {
+          "correct": true,
+          "id": 6815,
+          "order": 3,
+          "value": "a\\ge1"
+        },
+        {
+          "correct": false,
+          "id": 6816,
+          "order": 4,
+          "value": "a<0"
+        }
+      ],
+      "correctOptionId": 6815,
+      "originalStems": {
+        "Ar": "للدالة f(x)=(a−1)x² حيث a ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على كامل خط الأعداد؟",
+        "En": "For f(x)=(a−1)x² with real parameter a, which necessary and sufficient condition makes f convex on the entire real line?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(a−1)x² حيث a ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على كامل خط الأعداد؟",
+        "En": "For f(x)=(a−1)x² with real parameter a, which necessary and sufficient condition makes f convex on t"
+      },
+      "derivedAnswer": "a>=1",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(a-1)x^2$ حيث $a$ ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة (ليس بالضرورة تحدباً صارماً) على مجموعة الأعداد الحقيقية؟",
+        "QuestionTextEn": "For $f(x)=(a-1)x^2$ with real parameter $a$, what necessary and sufficient condition makes $f$ convex (not necessarily strictly convex) on the entire real line?",
+        "TitleAr": "شرط تحدب دالة تربيعية",
+        "TitleEn": "Find the convexity condition for a quadratic"
+      },
+      "dependencies": [],
+      "decisions": [
+        "Explicitly distinguish convex from strictly convex; a=1 is constant."
+      ],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "da8506fe763a821561ea0de5cf2b6f08",
+        "diagnosticTitleMd5": "5be4182500fe85e0a6656dc29e8d9de3",
+        "diagnosticSolutionMd5": "83656335e2cb4e16253f37146275a883",
+        "diagnosticEditorialMd5": "4d84c6205f70cf50ae149a897713aa23",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1712,
+      "sourceGuard": "c72eb9b276ff3e6df8d3b214d529809f",
+      "titleGuard": "ef58ec4956a8939055e480e7cad339d0",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6837,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": false,
+          "id": 6838,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6839,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 6840,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6839,
+      "originalStems": {
+        "Ar": "إذا كان u=(1,2) وv=(3,0) وw=(−1,1)، فما قيمة u·(v+w)؟",
+        "En": "If u=(1,2), v=(3,0), and w=(−1,1), compute u·(v+w)."
+      },
+      "originalTitles": {
+        "Ar": "إذا كان u=(1,2) وv=(3,0) وw=(−1,1)، فما قيمة u·(v+w)؟",
+        "En": "If u=(1,2), v=(3,0), and w=(−1,1), compute u·(v+w)."
+      },
+      "derivedAnswer": "4",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كان $\\mathbf{u}=(1,2)$ و$\\mathbf{v}=(3,0)$ و$\\mathbf{w}=(-1,1)$، فما قيمة $\\mathbf{u}\\cdot(\\mathbf{v}+\\mathbf{w})$؟",
+        "QuestionTextEn": "If $\\mathbf{u}=(1,2)$, $\\mathbf{v}=(3,0)$, and $\\mathbf{w}=(-1,1)$, compute $\\mathbf{u}\\cdot(\\mathbf{v}+\\mathbf{w})$.",
+        "TitleAr": "الضرب القياسي لمتجه مع مجموع متجهين",
+        "TitleEn": "Compute a dot product with a vector sum"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "ef58ec4956a8939055e480e7cad339d0",
+        "diagnosticTitleMd5": "ef58ec4956a8939055e480e7cad339d0",
+        "diagnosticSolutionMd5": "80a3e05cb12403d2b15fd2fa28cd51a1",
+        "diagnosticEditorialMd5": "465b7d8288bccd4fdc85153f3cdb084f",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1713,
+      "sourceGuard": "43cdc022d88017c44f2ae2edaf56523a",
+      "titleGuard": "90d7ba1e9646166dbc6e47fd481f19bb",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6841,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6842,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 6843,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 6844,
+          "order": 4,
+          "value": "13"
+        }
+      ],
+      "correctOptionId": 6843,
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x+2)²+5 مع القيد x≥0، ما أصغر قيمة ممكنة؟",
+        "En": "For f(x)=(x+2)²+5 restricted to x≥0, what is the minimum value?"
+      },
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(x+2)²+5 مع القيد x≥0، ما أصغر قيمة ممكنة؟",
+        "En": "For f(x)=(x+2)²+5 restricted to x≥0, what is the minimum value?"
+      },
+      "derivedAnswer": "9",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "للدالة $f(x)=(x+2)^2+5$ مع القيد $x\\ge0$، ما أصغر قيمة ممكنة؟",
+        "QuestionTextEn": "For $f(x)=(x+2)^2+5$ restricted to $x\\ge0$, what is the minimum value?",
+        "TitleAr": "القيمة الصغرى لدالة تربيعية مقيدة",
+        "TitleEn": "Find a constrained quadratic minimum"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "90d7ba1e9646166dbc6e47fd481f19bb",
+        "diagnosticTitleMd5": "90d7ba1e9646166dbc6e47fd481f19bb",
+        "diagnosticSolutionMd5": "3252b24dd213e3f688ed8d47b58ab790",
+        "diagnosticEditorialMd5": "be4f8a2cdfe45cc2ff5c4314b8533ca3",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    },
+    {
+      "problemId": 1714,
+      "sourceGuard": "786ff634c7bd911f318e5adae408860d",
+      "titleGuard": "38248d145856cd915cb17a474ea20f9f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 6845,
+          "order": 1,
+          "value": "-8"
+        },
+        {
+          "correct": true,
+          "id": 6846,
+          "order": 2,
+          "value": "-6"
+        },
+        {
+          "correct": false,
+          "id": 6847,
+          "order": 3,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 6848,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6846,
+      "originalStems": {
+        "Ar": "إذا كان f(x,y)=x²+2xy+3y²−4x−8y، فما قيمتها الصغرى على المستوى الحقيقي؟",
+        "En": "For f(x,y)=x²+2xy+3y²−4x−8y, find its global minimum value over all real x and y."
+      },
+      "originalTitles": {
+        "Ar": "إذا كان f(x,y)=x²+2xy+3y²−4x−8y، فما قيمتها الصغرى على المستوى الحقيقي؟",
+        "En": "For f(x,y)=x²+2xy+3y²−4x−8y, find its global minimum value over all real x and y."
+      },
+      "derivedAnswer": "-6",
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH03_20261130.json",
+          "blob": "1a6d9fe38830efa45fdf71915f3867679dfd9750"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_TITLE_NOTATION_REMEDIATION_20261130.json",
+          "blob": "54356ce6f80af9b93613d40c518a667178979117"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "إذا كانت $f(x,y)=x^2+2xy+3y^2-4x-8y$، فما قيمتها الصغرى المطلقة على المستوى الحقيقي؟",
+        "QuestionTextEn": "For $f(x,y)=x^2+2xy+3y^2-4x-8y$, find its global minimum over all real $x,y$.",
+        "TitleAr": "القيمة الصغرى لدالة تربيعية بمتغيرين",
+        "TitleEn": "Find a bivariate quadratic's global minimum"
+      },
+      "dependencies": [],
+      "decisions": [],
+      "holds": [],
+      "checks": {
+        "sameGuard": true,
+        "keyPreserved": true,
+        "distinctOptions": true,
+        "balancedDelimiters": true,
+        "titleNoLatex": true
+      },
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET",
+      "consolidationSource": {
+        "path": "docs/bank-drafts/CONSOLIDATED_NOTATION_TITLE_TWENTYFOUR_20261130.json",
+        "blob": "c61dbcbdcbae4cc96371fc268d1c7349d4c5b574"
+      },
+      "liveValidation": {
+        "stemExactMatch": true,
+        "titleExactMatch": true,
+        "optionsExactMatch": true,
+        "oldStemGuardMatchesPipeMd5": false,
+        "oldTitleGuardMatchesPipeMd5": true,
+        "oldSolutionGuardMatchesPipeMd5": null,
+        "diagnosticStemMd5": "38248d145856cd915cb17a474ea20f9f",
+        "diagnosticTitleMd5": "38248d145856cd915cb17a474ea20f9f",
+        "diagnosticSolutionMd5": "28396dc0eb6784e5d7f1b59f8f247d34",
+        "diagnosticEditorialMd5": "c665f36e9c95e9a4886b8eb8906089da",
+        "editorialMissing": false,
+        "distractorOrderMapping": null,
+        "balancedDollarDelimiters": true
+      },
+      "additionalHolds": [
+        "Historical guard method not reconciled; exact bilingual source match verified, diagnostic MD5 is not official fingerprint.",
+        "Official importer fingerprint and actual rendering not verified."
+      ]
+    }
+  ],
+  "holds": [
+    "These 39 existing consolidated proposals have been revalidated, not newly corrected. No production writes.",
+    "24 historical source guards do not equal current stem pipe-MD5 despite exact bilingual text equality; preserve old guard and diagnostic hashes separately. Determine actual guard algorithm before import.",
+    "Original option IDs and values preserved. Retain per-row and source-document localization, visual and legacy dependency holds. Full repair union, importer and runtime rendering pending."
+  ]
+}

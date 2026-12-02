@@ -1,0 +1,1901 @@
+{
+  "status": "OFFLINE_CANDIDATE_NOT_AUTHORIZED",
+  "baselineHead": "d4f4381b6532dfb6189c90d5ee1914c3f4cb52c0",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P5_03_CHECKPOINT_20261202.json",
+    "blob": "86ea08a96810b9ec0414944099029ef43651cd50"
+  },
+  "batch": "P5-04",
+  "nextBatch": "P6-01",
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v125-grade-12-family-common-axis",
+        "PrimarySkillKey": "circles",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 328,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "محور وتر مشترك",
+            "En": "Line of a common chord"
+          },
+          "Question": {
+            "Ar": "لدائرتين المعادلتان $x^2+y^2=25$ و$x^2+y^2-4x-2y=5$. أي مستقيم يحوي نقطتي تقاطعهما؟",
+            "En": "Two circles satisfy $x^2+y^2=25$ and $x^2+y^2-4x-2y=5$. Which line contains their two intersection points?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2x-y=10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارة الحد الرأسي.",
+                "En": "Reverses the vertical term sign."
+              }
+            },
+            {
+              "LatexCode": "4x+2y=5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل فرق الثابتين.",
+                "En": "Omits the difference of the constants."
+              }
+            },
+            {
+              "LatexCode": "x+2y=10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتبادل معاملي الإحداثيين.",
+                "En": "Swaps coordinate coefficients."
+              }
+            },
+            {
+              "LatexCode": "2x+y=10",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اطرح المعادلتين لإلغاء الحدين التربيعيين.",
+              "En": "Subtract the equations to cancel the quadratic terms."
+            },
+            {
+              "Ar": "اختزل معاملات المعادلة الخطية الناتجة.",
+              "En": "Reduce the resulting linear equation."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اطرح المعادلتين لإلغاء الحدين التربيعيين.",
+              "En": "Subtract the equations to cancel the quadratic terms."
+            },
+            "FormulaLatex": "25-4x-2y=5",
+            "Steps": [
+              {
+                "Ar": "اختزل معاملات المعادلة الخطية الناتجة.",
+                "En": "Reduce the resulting linear equation."
+              },
+              {
+                "Ar": "$4x+2y=20\\Rightarrow 2x+y=10$",
+                "En": "$4x+2y=20\\Rightarrow 2x+y=10$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4x+2y=20\\Rightarrow 2x+y=10$",
+              "En": "$4x+2y=20\\Rightarrow 2x+y=10$"
+            },
+            "Result": {
+              "Ar": "$2x+y=10$",
+              "En": "$2x+y=10$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النقطتان $(3,4)$ و$(5,0)$ تحققان معادلة الدائرة الأولى $x^2+y^2=25$ والمستقيم $2x+y=10$، وبالتالي تحققان معادلة الدائرة الثانية أيضاً.",
+              "En": "Both $(3,4)$ and $(5,0)$ satisfy the first circle $x^2+y^2=25$ and the line $2x+y=10$, hence also the second circle."
+            },
+            "CommonError": {
+              "Ar": "يعكس إشارة الحد الرأسي.",
+              "En": "Reverses the vertical term sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-unit-parameter",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تمثيل نسبي لنقطة على الدائرة",
+            "En": "Rational unit-circle parametrisation"
+          },
+          "Question": {
+            "Ar": "يمر مستقيم بالنقطة $(-1,0)$ على دائرة الوحدة وميله $2$. ما الإحداثي الأفقي لنقطة التقاطع الأخرى؟",
+            "En": "A line of slope $2$ passes through $(-1,0)$ on the unit circle. What is the horizontal coordinate of its other intersection?"
+          },
+          "Options": [
+            {
+              "LatexCode": "-1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي نقطة التقاطع المعروفة.",
+                "En": "Returns the given intersection."
+              }
+            },
+            {
+              "LatexCode": "3/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارة الإحداثي.",
+                "En": "Reverses the coordinate sign."
+              }
+            },
+            {
+              "LatexCode": "-3/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "4/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الإحداثي الرأسي.",
+                "En": "Gives the vertical coordinate."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+              "En": "Use cosine and sine as the two coordinates."
+            },
+            {
+              "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+              "En": "Substitute in the Pythagorean identity and factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عبّر عن الإحداثيين بجيب التمام والجيب.",
+              "En": "Use cosine and sine as the two coordinates."
+            },
+            "FormulaLatex": "\\sin t=2(1+\\cos t)",
+            "Steps": [
+              {
+                "Ar": "عوّض في متطابقة فيثاغورس وحلّل المعادلة.",
+                "En": "Substitute in the Pythagorean identity and factor."
+              },
+              {
+                "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+                "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$",
+              "En": "$c^2+4(1+c)^2=1\\Rightarrow(c+1)(5c+3)=0$"
+            },
+            "Result": {
+              "Ar": "$-3/5$",
+              "En": "$-3/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(-3/5)^2+(4/5)^2=1$",
+              "En": "$(-3/5)^2+(4/5)^2=1$"
+            },
+            "CommonError": {
+              "Ar": "يعطي نقطة التقاطع المعروفة.",
+              "En": "Returns the given intersection."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-half-angle-sign",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إشارة نصف الزاوية",
+            "En": "Sign at a half-angle"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\pi<t<3\\pi/2$ و$\\cos t=-7/25$، فما $\\cos(t/2)$؟",
+            "En": "If $\\pi<t<3\\pi/2$ and $\\cos t=-7/25$, find $\\cos(t/2)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "3/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يغفل إشارة الربع الثاني.",
+                "En": "Ignores the quadrant II sign."
+              }
+            },
+            {
+              "LatexCode": "-4/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم صيغة مربع الجيب.",
+                "En": "Uses the sine-squared formula."
+              }
+            },
+            {
+              "LatexCode": "-3/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "9/25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المربع فقط.",
+                "En": "Gives the square only."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+              "En": "Locate the half-angle's quadrant before taking the root."
+            },
+            {
+              "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+              "En": "The half-angle is in quadrant II, so its cosine is negative."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عيّن ربع نصف الزاوية قبل استخراج الجذر.",
+              "En": "Locate the half-angle's quadrant before taking the root."
+            },
+            "FormulaLatex": "\\cos^2(t/2)=(1+\\cos t)/2",
+            "Steps": [
+              {
+                "Ar": "نصف الزاوية في الربع الثاني، فجيب تمامه سالب.",
+                "En": "The half-angle is in quadrant II, so its cosine is negative."
+              },
+              {
+                "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+                "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$",
+              "En": "$\\cos(t/2)=-\\sqrt{(1-7/25)/2}=-3/5$"
+            },
+            "Result": {
+              "Ar": "$-3/5$",
+              "En": "$-3/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2(-3/5)^2-1=-7/25$",
+              "En": "$2(-3/5)^2-1=-7/25$"
+            },
+            "CommonError": {
+              "Ar": "يغفل إشارة الربع الثاني.",
+              "En": "Ignores the quadrant II sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-mirror-law",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "متجه بعد انعكاس مرآوي",
+            "En": "Vector after a mirror reflection"
+          },
+          "Question": {
+            "Ar": "ينعكس متجه $v=(3,1)$ عن مستقيم متجهُه العمودي الوحدي $n=(1,1)/\\sqrt2$. تبقى المركبة الموازية للمستقيم كما هي وتنعكس المركبة العمودية. ما المتجه الناتج؟",
+            "En": "Reflect $v=(3,1)$ in a line with unit normal $n=(1,1)/\\sqrt2$. The parallel component stays fixed and the normal component reverses. Find the reflected vector."
+          },
+          "Options": [
+            {
+              "LatexCode": "(-1,-3)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(1,-1)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المركبة المماسية وحدها.",
+                "En": "Gives the tangential component only."
+              }
+            },
+            {
+              "LatexCode": "(-3,-1)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس المتجه بكامله.",
+                "En": "Negates the entire vector."
+              }
+            },
+            {
+              "LatexCode": "(2,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي المركبة العمودية وحدها.",
+                "En": "Gives the normal projection only."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+              "En": "Find the projection onto the normal."
+            },
+            {
+              "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+              "En": "Subtract the normal component twice to reverse its sign."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استخرج مركبة المتجه في اتجاه العمودي.",
+              "En": "Find the projection onto the normal."
+            },
+            "FormulaLatex": "v'=v-2(v\\cdot n)n",
+            "Steps": [
+              {
+                "Ar": "اطرح ضعف المركبة العمودية لعكس إشارتها.",
+                "En": "Subtract the normal component twice to reverse its sign."
+              },
+              {
+                "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+                "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$",
+              "En": "$(v\\cdot n)n=(2,2),\\quad v'=(3,1)-(4,4)=(-1,-3)$"
+            },
+            "Result": {
+              "Ar": "$(-1,-3)$",
+              "En": "$(-1,-3)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المركبة المماسية بقيت $(1,-1)$، والمركبة العمودية انعكست من $(2,2)$ إلى $(-2,-2)$؛ مجموعهما هو $(-1,-3)$.",
+              "En": "The tangential component remains $(1,-1)$ and the normal component changes from $(2,2)$ to $(-2,-2)$; their sum is $(-1,-3)$."
+            },
+            "CommonError": {
+              "Ar": "يعطي المركبة المماسية وحدها.",
+              "En": "Gives the tangential component only."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-symmetry-cross-terms",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جداء بعد انعكاس",
+            "En": "Dot product after reflection"
+          },
+          "Question": {
+            "Ar": "ينعكس المتجه $u=(a,b)$ في محور $x$ إلى $v$. إذا كان $\\lVert u\\rVert^2=25$ و$u\\cdot v=7$، فما $b^2$؟",
+            "En": "Reflect $u=(a,b)$ across the $x$-axis to get $v$. If $\\lVert u\\rVert^2=25$ and $u\\cdot v=7$, find $b^2$."
+          },
+          "Options": [
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع المركبة الأفقية.",
+                "En": "Gives the squared horizontal component."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل القسمة على اثنين.",
+                "En": "Omits division by two."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مقدار المركبة.",
+                "En": "Gives the component magnitude."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد أي مركبة تتغير إشارتها.",
+              "En": "Identify which component changes sign."
+            },
+            {
+              "Ar": "اطرح المعادلة الثانية من الأولى.",
+              "En": "Subtract the second equation from the first."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد أي مركبة تتغير إشارتها.",
+              "En": "Identify which component changes sign."
+            },
+            "FormulaLatex": "a^2+b^2=25,\\quad a^2-b^2=7",
+            "Steps": [
+              {
+                "Ar": "اطرح المعادلة الثانية من الأولى.",
+                "En": "Subtract the second equation from the first."
+              },
+              {
+                "Ar": "$2b^2=18\\Rightarrow b^2=9$",
+                "En": "$2b^2=18\\Rightarrow b^2=9$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2b^2=18\\Rightarrow b^2=9$",
+              "En": "$2b^2=18\\Rightarrow b^2=9$"
+            },
+            "Result": {
+              "Ar": "$9$",
+              "En": "$9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$16+9=25,\\quad16-9=7$",
+              "En": "$16+9=25,\\quad16-9=7$"
+            },
+            "CommonError": {
+              "Ar": "يعطي مربع المركبة الأفقية.",
+              "En": "Gives the squared horizontal component."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-origin-moment",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جداء وموقع نقطة منتصفة",
+            "En": "A dot product at a midpoint"
+          },
+          "Question": {
+            "Ar": "متجها موضع النقطتين $A,B$ هما $a,b$ على الترتيب، حيث $a\\cdot a=16$ و$a\\cdot b=-4$. إذا كان $M$ منتصف القطعة $AB$ ومتجه موضعه $m$، فما قيمة $a\\cdot m$؟",
+            "En": "Position vectors $a,b$ of $A,B$ satisfy $a\\cdot a=16$ and $a\\cdot b=-4$. If $m$ is the position vector of the midpoint of $AB$, find $a\\cdot m$."
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل عامل النصف.",
+                "En": "Drops the one-half factor."
+              }
+            },
+            {
+              "LatexCode": "10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم القيمة المطلقة للحد السالب.",
+                "En": "Uses the absolute value of the negative term."
+              }
+            },
+            {
+              "LatexCode": "-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصّف الجداء مع النقطة الثانية فقط.",
+                "En": "Halves only the dot product with the second endpoint."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب متجه موضع المنتصف.",
+              "En": "Express the midpoint's position vector."
+            },
+            {
+              "Ar": "استعمل خطية الجداء في المتجه الثاني.",
+              "En": "Use linearity in the second vector."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب متجه موضع المنتصف.",
+              "En": "Express the midpoint's position vector."
+            },
+            "FormulaLatex": "m=(a+b)/2",
+            "Steps": [
+              {
+                "Ar": "استعمل خطية الجداء في المتجه الثاني.",
+                "En": "Use linearity in the second vector."
+              },
+              {
+                "Ar": "$a\\cdot m=(16-4)/2=6$",
+                "En": "$a\\cdot m=(16-4)/2=6$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$a\\cdot m=(16-4)/2=6$",
+              "En": "$a\\cdot m=(16-4)/2=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2(a\\cdot m)=12$",
+              "En": "$2(a\\cdot m)=12$"
+            },
+            "CommonError": {
+              "Ar": "يهمل عامل النصف.",
+              "En": "Drops the one-half factor."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "questionFixtures": [
+    {
+      "draftKey": "growth-v125-grade-12-family-common-axis",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "circle-a",
+            "type": "circle",
+            "cx": 140,
+            "cy": 135,
+            "r": 90
+          },
+          {
+            "id": "circle-b",
+            "type": "circle",
+            "cx": 176,
+            "cy": 117,
+            "r": 56.92099788303083
+          }
+        ],
+        "altTextAr": "دائرتان متقاطعتان في نقطتين دون رسم المستقيم المطلوب.",
+        "altTextEn": "Two intersecting circles without the requested line."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-unit-parameter",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          },
+          {
+            "id": "anchor",
+            "type": "point",
+            "x": 90,
+            "y": 130,
+            "label": "(-1,0)"
+          }
+        ],
+        "altTextAr": "دائرة وحدة ومحوران والنقطة المعطاة على الطرف الأيسر.",
+        "altTextEn": "Unit circle, coordinate axes, and the supplied leftmost point."
+      }
+    },
+    {
+      "draftKey": "growth-v126-grade-12-half-angle-sign",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 180,
+            "cy": 130,
+            "r": 90
+          }
+        ],
+        "altTextAr": "محوران ودائرة وحدة لتحديد ربع نصف الزاوية.",
+        "altTextEn": "Axes and a unit circle for locating the half-angle quadrant."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-mirror-law",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 180,
+            "y1": 240,
+            "x2": 180,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "mirror",
+            "type": "segment",
+            "x1": 80,
+            "y1": 30,
+            "x2": 280,
+            "y2": 230
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 180,
+            "y1": 130,
+            "x2": 252,
+            "y2": 106,
+            "label": "v"
+          }
+        ],
+        "altTextAr": "محوران ومستقيم انعكاس ومتجه معطى، دون المتجه الناتج.",
+        "altTextEn": "Axes, the reflection line, and the given vector without the reflected vector."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-symmetry-cross-terms",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 20,
+            "y1": 130,
+            "x2": 340,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 140,
+            "y1": 240,
+            "x2": 140,
+            "y2": 20,
+            "label": "y"
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 80,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 140,
+            "y1": 130,
+            "x2": 210,
+            "y2": 180,
+            "label": "v"
+          }
+        ],
+        "altTextAr": "متجهان متناظران بالنسبة للمحور الأفقي دون إحداثيات عددية.",
+        "altTextEn": "Two vectors reflected across the horizontal axis, with no numerical coordinates."
+      }
+    },
+    {
+      "draftKey": "growth-v127-grade-12-origin-moment",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "O",
+            "type": "point",
+            "x": 100,
+            "y": 210,
+            "label": "O"
+          },
+          {
+            "id": "OA",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 100,
+            "y2": 70
+          },
+          {
+            "id": "OB",
+            "type": "vector",
+            "x1": 100,
+            "y1": 210,
+            "x2": 260,
+            "y2": 245
+          },
+          {
+            "id": "AB",
+            "type": "segment",
+            "x1": 100,
+            "y1": 70,
+            "x2": 260,
+            "y2": 245
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 100,
+            "y": 70,
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 260,
+            "y": 245,
+            "label": "B"
+          },
+          {
+            "id": "M",
+            "type": "point",
+            "x": 180,
+            "y": 157.5,
+            "label": "M"
+          }
+        ],
+        "altTextAr": "نقطتان A وB ومنتصف القطعة M مع الأصل O، دون قيم عددية.",
+        "altTextEn": "Points A and B, their midpoint M, and origin O without numerical values."
+      }
+    }
+  ],
+  "solutionOnlyHolds": [],
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v125-grade-12-family-common-axis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Equation of an abstract line."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-unit-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless unit-circle coordinate."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-half-angle-sign",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless cosine."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-mirror-law",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract vector components."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-symmetry-cross-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract squared component."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-origin-moment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract dot product."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v125-grade-12-family-common-axis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$2(3)+4=10,\\quad2(5)+0=10$",
+            "En": "$2(3)+4=10,\\quad2(5)+0=10$"
+          },
+          "after": {
+            "Ar": "النقطتان $(3,4)$ و$(5,0)$ تحققان معادلة الدائرة الأولى $x^2+y^2=25$ والمستقيم $2x+y=10$، وبالتالي تحققان معادلة الدائرة الثانية أيضاً.",
+            "En": "Both $(3,4)$ and $(5,0)$ satisfy the first circle $x^2+y^2=25$ and the line $2x+y=10$, hence also the second circle."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+          }
+        }
+      ]
+    },
+    {
+      "key": "growth-v127-grade-12-mirror-law",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$",
+            "En": "$\\lVert(-1,-3)\\rVert^2=10=\\lVert(3,1)\\rVert^2$"
+          },
+          "after": {
+            "Ar": "المركبة المماسية بقيت $(1,-1)$، والمركبة العمودية انعكست من $(2,2)$ إلى $(-2,-2)$؛ مجموعهما هو $(-1,-3)$.",
+            "En": "The tangential component remains $(1,-1)$ and the normal component changes from $(2,2)$ to $(-2,-2)$; their sum is $(-1,-3)$."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "key": "growth-v127-grade-12-origin-moment",
+      "target": "detached question fixture",
+      "reason": "With a vertical displacement of 140 pixels, B now has opposite vertical component of 35 pixels, giving a·b/(a·a)=-1/4; M is the midpoint."
+    }
+  ],
+  "results": [
+    {
+      "key": "growth-v125-grade-12-family-common-axis",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "2x+y=10",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Given geometry and bilingual description reviewed against the stem; no computed result labelled.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-unit-parameter",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "-3/5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Given geometry and bilingual description reviewed against the stem; no computed result labelled.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-half-angle-sign",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "-3/5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Given geometry and bilingual description reviewed against the stem; no computed result labelled.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-mirror-law",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "(-1,-3)",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Given geometry and bilingual description reviewed against the stem; no computed result labelled.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-symmetry-cross-terms",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "9",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Given geometry and bilingual description reviewed against the stem; no computed result labelled.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-origin-moment",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "expectedCorrectOption": "6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "staticGate": "questionSceneSemantics",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "With a vertical displacement of 140 pixels, B now has opposite vertical component of 35 pixels, giving a·b/(a·a)=-1/4; M is the midpoint.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P5-04",
+    "nextBatch": "P6-01",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment"
+    ],
+    "remainingUnvisitedBatches": 2,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment"
+    ],
+    "closedP5StaticQuestionDiagramKeys": [
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment"
+    ]
+  },
+  "productionFreeze": true,
+  "executionAllowed": false,
+  "summary": {
+    "processed": 235,
+    "remaining": 19,
+    "strictCandidates": 98,
+    "omissionCandidates": 137,
+    "newKeys": 6,
+    "actualNewCSharpRuns": 0,
+    "actualNewRendererRuns": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "imported": 0,
+    "published": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  }
+}

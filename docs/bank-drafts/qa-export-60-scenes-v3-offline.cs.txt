@@ -1,0 +1,122 @@
+// Isolated export generation smoke test. Never calls application entry point, API or DB.
+// Uses the actual main assembly and already prepared 254 local fixtures; only 60 question scenes.
+// Runs sequentially, no answer text in logs, no generated documents uploaded or published.
+using System.IO.Compression;
+using System.Text.Json;
+using System.Xml.Linq;
+using MathWorldAPI.Services;
+
+if (args.Length != 3) throw new Exception("fixture JSON, scene JSON, new output directory required");
+var data = JsonSerializer.Deserialize<Fixture[]>(File.ReadAllText(args[0])) ?? throw new Exception("fixture");
+using var geometry = JsonDocument.Parse(File.ReadAllText(args[1]));
+var root = geometry.RootElement;
+if (data.Length != 254 || root.GetProperty("approved").GetArrayLength()!=0 ||
+    root.GetProperty("solutionHolds").GetArrayLength()!=38) throw new Exception("fixture cardinality");
+var rows = root.GetProperty("questionFixtures").EnumerateArray().ToArray();
+if (rows.Length != 60) throw new Exception("scene cardinality");
+var byKey = data.ToDictionary(x=>x.Key,StringComparer.Ordinal);
+var held = root.GetProperty("solutionHolds").EnumerateArray().Select(x=>x.GetProperty("draftKey").GetString()).ToHashSet();
+if(Directory.Exists(args[2])) throw new Exception("new output required");
+Directory.CreateDirectory(args[2]);
+var results = new List<object>();
+int valid = 0, storedValid = 0, pdf = 0, word = 0, failed = 0, candidatePassed = 0;
+var diagnostics = new List<object>();
+const string candidateKey = "growth-v121-grade-11-bisector-projection";
+foreach(var row in rows)
+{
+    var key = row.GetProperty("draftKey").GetString()!;
+    if(held.Contains(key) || !row.GetProperty("fixtureOnly").GetBoolean() ||
+        row.GetProperty("executionAllowed").GetBoolean()) throw new Exception("unsafe fixture selection");
+    var scene = row.GetProperty("scene");
+    if(!GeometrySceneValidator.TryParse(scene.GetRawText(), out var parsed))
+        throw new Exception("Geometry authoring validation failed: "+key);
+    valid++;
+    var arAlt=scene.GetProperty("altTextAr").GetString()!;
+    var enAlt=scene.GetProperty("altTextEn").GetString()!;
+    var projection=JsonSerializer.Serialize(new{schemaVersion=1,viewport=scene.GetProperty("viewport"),objects=scene.GetProperty("objects")});
+    if(!GeometrySceneValidator.TryParseStored(projection,arAlt,enAlt,out var stored))
+        throw new Exception("Geometry stored validation failed: "+key);
+    storedValid++;
+    var p=byKey[key].Content;
+    var candidate = key == candidateKey;
+    if(candidate)
+    {
+        if(p.Solution?.FormulaLatex != @"u\cdot e=\lVert u\rVert\cos\phi" ||
+            p.Options!.Single(o=>o.IsCorrect).LatexCode!="6")
+            throw new Exception("Formula candidate source guard failed");
+        // Diagnose using the original exporter, not a surrogate math parser.
+        // No arbitrary exception messages or actual problem text in output.
+        var equation = typeof(ProblemDocumentExporter).GetMethod("Equation",
+            System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
+            ?? throw new Exception("Equation renderer missing");
+        foreach(var test in new[]{
+            (Name:"original-formula",Tex:p.Solution.FormulaLatex),
+            (Name:"norm-only",Tex:@"\lVert u\rVert"),
+            (Name:"candidate-formula",Tex:@"u\cdot e=|u|\cos\phi"),
+            (Name:"original-combined-step",Tex:@"\cos\phi=4/6,\quad9(4/6)=6"),
+            (Name:"split-step-cosine",Tex:@"\cos\phi=4/6"),
+            (Name:"split-step-multiplication",Tex:@"9(4/6)=6")})
+        {
+            try { equation.Invoke(null,new object[]{test.Tex}); diagnostics.Add(new{test.Name,ok=true}); }
+            catch(System.Reflection.TargetInvocationException ex)
+            { diagnostics.Add(new{test.Name,ok=false,errorType=ex.InnerException?.GetType().Name}); }
+        }
+        // Preserve the original vector norm formula. Split the failed combined
+        // equation into two independent, mathematically equivalent inline tokens.
+        const string oldToken = @"$\cos\phi=4/6,\quad9(4/6)=6$";
+        const string newToken = @"$\cos\phi=4/6$; $9(4/6)=6$";
+        var steps=p.Solution.Steps!.ToArray();
+        if(steps.Length!=2 || !steps[0].Ar.Contains(oldToken) || !steps[0].En.Contains(oldToken) ||
+            steps[0].Ar.Split(oldToken).Length!=2 || steps[0].En.Split(oldToken).Length!=2)
+            throw new Exception("Exact bilingual step source guard failed");
+        steps[0]=steps[0] with { Ar=steps[0].Ar.Replace(oldToken,newToken,StringComparison.Ordinal),
+            En=steps[0].En.Replace(oldToken,newToken,StringComparison.Ordinal) };
+        p=p with { Solution=p.Solution with { Steps=steps } };
+    }
+    foreach(var ar in new[]{true,false})
+    {
+        string L(BilingualText? t)=>ar?t?.Ar??"":t?.En??"";
+        var language=ar?"ar":"en";
+        var document=new ProblemDocument(L(p.Title),L(p.Question),WizardProblemContract.FlatSolution(p.Solution!,ar),
+            ar?"مرحلة اختبار":"Fixture stage",ar?"فئة اختبار":"Fixture category",p.Points,
+            p.Options!.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),stored,ar,ar?arAlt:enAlt);
+        foreach(var format in new[]{"pdf","docx"})
+        {
+            try
+            {
+                var bytes=ProblemDocumentExporter.Create(document,format,CancellationToken.None);
+                if(bytes.Length<1000)throw new InvalidDataException("Output too small");
+                if(format=="pdf")
+                {
+                    if(!bytes.AsSpan().StartsWith("%PDF-"u8))throw new InvalidDataException("Invalid PDF signature");
+                    pdf++;
+                }
+                else
+                {
+                    using var zip=new ZipArchive(new MemoryStream(bytes),ZipArchiveMode.Read);
+                    var entry=zip.GetEntry("word/document.xml")??throw new InvalidDataException("Missing Word document");
+                    using var stream=entry.Open();
+                    var xml=XDocument.Load(stream);
+                    XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+                    if(xml.Root?.Name!=w+"document"||!zip.Entries.Any(e=>e.FullName.StartsWith("word/media/")))
+                        throw new InvalidDataException("Missing document/image structure");
+                    word++;
+                }
+                File.WriteAllBytes(Path.Combine(args[2],key+"-"+language+"."+format),bytes);
+                if(candidate)candidatePassed++;
+                results.Add(new{key,language,format,ok=true,size=bytes.Length,candidate});
+            }
+            catch(Exception e)
+            {
+                failed++;
+                // Never log arbitrary exception text (may contain content).
+                results.Add(new{key,language,format,ok=false,errorType=e.GetType().Name});
+            }
+        }
+    }
+}
+Console.WriteLine("=== OFFLINE EXPORT GENERATION REPORT ===");
+Console.WriteLine(JsonSerializer.Serialize(new{scenes=rows.Length,valid,storedValid,pdf,word,failed,
+    expected=240,candidatePassed,diagnostics,visualInspectionCompleted=false,results},new JsonSerializerOptions{WriteIndented=true}));
+return valid==60&&storedValid==60&&pdf==120&&word==120&&failed==0&&candidatePassed==4?0:1;
+internal sealed record Fixture(string Key,WizardProblem Content,string[] ExpectedOmissions);

@@ -1,0 +1,1541 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 12,
+    "originalOptions": 48,
+    "correctKeysVerified": 12,
+    "structuredBilingualProposals": 12,
+    "mixedLanguageOptionHolds": 8,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "notes": [
+    "706–708 make fair independent six-sided dice explicit; independently enumerate all 36 outcomes. 782 and 783 use proper sum notation and explicit divergence/conditional-convergence proof; compare 782 with 512 as closely related skills, not automatic duplicates. 789 integer domain and 791 nonzero denominator and coprimality are explicit. 800 replaces logically insufficient nearby-derivative argument with direct difference-quotient proof. 851 clarifies whole-pencil maximal distribution. 768 preserves stem guard for existing diagram. Eight mixed-language sets remain on hold. Proposed difficulty values and schema require validation; no actual visual/import tests."
+  ],
+  "rows": [
+    {
+      "problemId": 706,
+      "sourceGuard": "19269cf198083219729d5848c5a725d5",
+      "solutionGuard": "af8fa9a1f8ccd687cd012cd8da61e2da",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2769,
+          "order": 1,
+          "value": "\\frac16"
+        },
+        {
+          "correct": true,
+          "id": 2770,
+          "order": 2,
+          "value": "\\frac14"
+        },
+        {
+          "correct": false,
+          "id": 2771,
+          "order": 3,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2772,
+          "order": 4,
+          "value": "\\frac34"
+        }
+      ],
+      "correctOptionId": 2770,
+      "originalStems": {
+        "Ar": "ما احتمال ظهور عدد زوجي على كل من نردين عادلين؟",
+        "En": "What is the probability that both of two fair dice show even numbers?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي حجري نرد عادلين سداسيي الأوجه بصورة مستقلة. ما احتمال ظهور عدد زوجي على كل منهما؟",
+        "QuestionTextEn": "Two fair six-sided dice are rolled independently. What is the probability that both show even numbers?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "عدّ الأوجه الزوجية في حجر واحد.",
+              "En": "Count even faces on one die."
+            },
+            {
+              "Ar": "اضرب الاحتمالين المستقلين.",
+              "En": "Multiply the independent probabilities."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الأوجه الزوجية هي 2 و4 و6، والرميتان مستقلتان.",
+              "En": "Even faces are 2, 4 and 6, and the rolls are independent."
+            },
+            "FormulaLatex": "P(A\\cap B)=P(A)P(B)",
+            "Steps": [
+              {
+                "Ar": "احتمال العدد الزوجي في حجر واحد هو $3/6$.",
+                "En": "The probability of even on one die is $3/6$."
+              },
+              {
+                "Ar": "نضرب احتمالَي ظهور الزوجي.",
+                "En": "Multiply the two even-face probabilities."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac36\\times\\frac36=\\frac14$",
+              "En": "$\\frac36\\times\\frac36=\\frac14$"
+            },
+            "Result": {
+              "Ar": "$\\frac14$",
+              "En": "$\\frac14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac9{36}=\\frac14$",
+              "En": "$\\frac9{36}=\\frac14$"
+            },
+            "CommonError": {
+              "Ar": "لا تستخدم احتمال حجر واحد لحدث يتطلب تحقق الشرط في الحجرين.",
+              "En": "Do not use a single-die probability for a condition on both dice."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يعادل ست نتائج من 36، بينما النتائج المطلوبة تسع.",
+                "En": "This represents six of 36 outcomes rather than nine."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال الزوجي في حجر واحد.",
+                "En": "This is the even-face probability for one die."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال وجود عدد زوجي واحد على الأقل، لا ظهور زوجيين.",
+                "En": "This is the probability of at least one even face, not both."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الأوجه الزوجية هي 2 و4 و6، والرميتان مستقلتان.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. احتمال العدد الزوجي في حجر واحد هو $3/6$.\n\n2. نضرب احتمالَي ظهور الزوجي.\n\n$\\frac36\\times\\frac36=\\frac14$\n\n$\\frac14$\n\n$\\frac9{36}=\\frac14$\n\nلا تستخدم احتمال حجر واحد لحدث يتطلب تحقق الشرط في الحجرين.",
+        "DetailedSolutionEn": "Even faces are 2, 4 and 6, and the rolls are independent.\n\n$P(A\\cap B)=P(A)P(B)$\n\n1. The probability of even on one die is $3/6$.\n\n2. Multiply the two even-face probabilities.\n\n$\\frac36\\times\\frac36=\\frac14$\n\n$\\frac14$\n\n$\\frac9{36}=\\frac14$\n\nDo not use a single-die probability for a condition on both dice."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 707,
+      "sourceGuard": "731345aecd33510449d6319d07d14b72",
+      "solutionGuard": "4ee2ef9a441f300daed871095b0d87aa",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2773,
+          "order": 1,
+          "value": "\\frac1{36}"
+        },
+        {
+          "correct": false,
+          "id": 2774,
+          "order": 2,
+          "value": "\\frac6{36}"
+        },
+        {
+          "correct": true,
+          "id": 2775,
+          "order": 3,
+          "value": "\\frac{11}{36}"
+        },
+        {
+          "correct": false,
+          "id": 2776,
+          "order": 4,
+          "value": "\\frac{12}{36}"
+        }
+      ],
+      "correctOptionId": 2775,
+      "originalStems": {
+        "Ar": "إذا رُمِي نردان عادلان، فما احتمال ظهور العدد 6 على أحدهما على الأقل؟",
+        "En": "When two fair dice are rolled, what is the probability of at least one six?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي حجري نرد عادلين سداسيي الأوجه بصورة مستقلة. ما احتمال ظهور العدد 6 على أحدهما على الأقل؟",
+        "QuestionTextEn": "Two fair six-sided dice are rolled independently. What is the probability of at least one six?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "فكّر في الحدث المتمم: عدم ظهور 6 على الحجرين.",
+              "En": "Consider the complement: no six on either die."
+            },
+            {
+              "Ar": "اطرح احتمال الحدث المتمم من 1.",
+              "En": "Subtract the complement probability from 1."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احتمال ظهور ستة واحدة على الأقل يساوي واحداً ناقص احتمال عدم ظهور أي ستة.",
+              "En": "At least one six is the complement of no sixes."
+            },
+            "FormulaLatex": "P(A)=1-P(A^c)",
+            "Steps": [
+              {
+                "Ar": "احتمال عدم ظهور 6 على حجر واحد هو $5/6$.",
+                "En": "The probability of no six on one die is $5/6$."
+              },
+              {
+                "Ar": "باستقلال الرميتين، احتمال عدم ظهور 6 على كليهما هو $25/36$.",
+                "En": "Independence gives probability $25/36$ of no six on either die."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1-\\left(\\frac56\\right)^2=\\frac{11}{36}$",
+              "En": "$1-\\left(\\frac56\\right)^2=\\frac{11}{36}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{11}{36}$",
+              "En": "$\\frac{11}{36}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$6+6-1=11$",
+              "En": "$6+6-1=11$"
+            },
+            "CommonError": {
+              "Ar": "لا تعدّ نتيجة (6،6) مرتين.",
+              "En": "Do not double-count the outcome (6,6)."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور ستة على كلا الحجرين فقط.",
+                "En": "This counts only two sixes."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور ستة على حجر محدد.",
+                "En": "This counts six on one specified die."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعد هذا نتيجة (6،6) مرتين.",
+                "En": "This double-counts (6,6)."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "احتمال ظهور ستة واحدة على الأقل يساوي واحداً ناقص احتمال عدم ظهور أي ستة.\n\n$P(A)=1-P(A^c)$\n\n1. احتمال عدم ظهور 6 على حجر واحد هو $5/6$.\n\n2. باستقلال الرميتين، احتمال عدم ظهور 6 على كليهما هو $25/36$.\n\n$1-\\left(\\frac56\\right)^2=\\frac{11}{36}$\n\n$\\frac{11}{36}$\n\n$6+6-1=11$\n\nلا تعدّ نتيجة (6،6) مرتين.",
+        "DetailedSolutionEn": "At least one six is the complement of no sixes.\n\n$P(A)=1-P(A^c)$\n\n1. The probability of no six on one die is $5/6$.\n\n2. Independence gives probability $25/36$ of no six on either die.\n\n$1-\\left(\\frac56\\right)^2=\\frac{11}{36}$\n\n$\\frac{11}{36}$\n\n$6+6-1=11$\n\nDo not double-count the outcome (6,6)."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 708,
+      "sourceGuard": "c26dd0baa9e2cb728cdf80e24d2e2758",
+      "solutionGuard": "e8d053b281c1b631a44e6ef242260ef5",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2777,
+          "order": 1,
+          "value": "\\frac14"
+        },
+        {
+          "correct": false,
+          "id": 2778,
+          "order": 2,
+          "value": "\\frac12"
+        },
+        {
+          "correct": false,
+          "id": 2779,
+          "order": 3,
+          "value": "\\frac23"
+        },
+        {
+          "correct": true,
+          "id": 2780,
+          "order": 4,
+          "value": "\\frac34"
+        }
+      ],
+      "correctOptionId": 2780,
+      "originalStems": {
+        "Ar": "عند رمي نردين عادلين، ما احتمال أن يكون حاصل ضرب العددين زوجياً؟",
+        "En": "When two fair dice are rolled, what is the probability the product of their numbers is even?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي حجري نرد عادلين سداسيي الأوجه بصورة مستقلة. ما احتمال أن يكون حاصل ضرب الرقمين زوجياً؟",
+        "QuestionTextEn": "Two fair six-sided dice are rolled independently. What is the probability that the product is even?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "متى يكون حاصل الضرب فردياً؟",
+              "En": "When is a product odd?"
+            },
+            {
+              "Ar": "استخدم احتمال الحالة المتممة.",
+              "En": "Use the probability of the complementary event."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حاصل الضرب فردي فقط عندما يكون العاملان فرديين.",
+              "En": "A product is odd exactly when both factors are odd."
+            },
+            "FormulaLatex": "P(\\text{even product})=1-P(\\text{both odd})",
+            "Steps": [
+              {
+                "Ar": "احتمال الفردي لكل حجر هو $3/6$.",
+                "En": "Each die has probability $3/6$ of an odd face."
+              },
+              {
+                "Ar": "احتمال فرديين هو $1/4$ باستقلال الرميتين.",
+                "En": "The probability of two odd faces is $1/4$ by independence."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1-\\left(\\frac12\\right)^2=\\frac34$",
+              "En": "$1-\\left(\\frac12\\right)^2=\\frac34$"
+            },
+            "Result": {
+              "Ar": "$\\frac34$",
+              "En": "$\\frac34$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{27}{36}=\\frac34$",
+              "En": "$\\frac{27}{36}=\\frac34$"
+            },
+            "CommonError": {
+              "Ar": "يكفي عامل زوجي واحد لجعل حاصل الضرب زوجياً.",
+              "En": "One even factor is sufficient for an even product."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال حاصل ضرب فردي، أو احتمال زوجيين.",
+                "En": "This is the odd-product probability, also the probability of two even faces."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال وجود عامل زوجي واحد بالضبط.",
+                "En": "This is the probability of exactly one even factor."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يعادل 24 نتيجة من 36 بدلاً من 27.",
+                "En": "This corresponds to 24 rather than 27 of 36 outcomes."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "حاصل الضرب فردي فقط عندما يكون العاملان فرديين.\n\n$P(\\text{even product})=1-P(\\text{both odd})$\n\n1. احتمال الفردي لكل حجر هو $3/6$.\n\n2. احتمال فرديين هو $1/4$ باستقلال الرميتين.\n\n$1-\\left(\\frac12\\right)^2=\\frac34$\n\n$\\frac34$\n\n$\\frac{27}{36}=\\frac34$\n\nيكفي عامل زوجي واحد لجعل حاصل الضرب زوجياً.",
+        "DetailedSolutionEn": "A product is odd exactly when both factors are odd.\n\n$P(\\text{even product})=1-P(\\text{both odd})$\n\n1. Each die has probability $3/6$ of an odd face.\n\n2. The probability of two odd faces is $1/4$ by independence.\n\n$1-\\left(\\frac12\\right)^2=\\frac34$\n\n$\\frac34$\n\n$\\frac{27}{36}=\\frac34$\n\nOne even factor is sufficient for an even product."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 768,
+      "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+      "solutionGuard": "7b44817e4b835ae8e775c83068925d6d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3061,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 3062,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 3063,
+          "order": 3,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 3064,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 3063,
+      "originalStems": {
+        "Ar": "صندوق مكعب طول حرفه 3 سم. ما حجمه بالسم³؟",
+        "En": "A cube-shaped box has an edge length of 3 cm. What is its volume in cm³?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "للمكعب ثلاثة أبعاد متساوية.",
+              "En": "A cube has three equal dimensions."
+            },
+            {
+              "Ar": "اضرب طول الحرف في نفسه ثلاث مرات.",
+              "En": "Multiply the edge length by itself three times."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.",
+              "En": "The volume is the product of its three equal dimensions."
+            },
+            "FormulaLatex": "V=a^3",
+            "Steps": [
+              {
+                "Ar": "طول كل حرف 3 سم.",
+                "En": "Each edge is 3 cm."
+              },
+              {
+                "Ar": "نضرب الأبعاد الثلاثة.",
+                "En": "Multiply the three dimensions."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3^3=3\\times3\\times3=27$",
+              "En": "$3^3=3\\times3\\times3=27$"
+            },
+            "Result": {
+              "Ar": "$27$ سم³.",
+              "En": "$27$ cm³."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$27\\div9=3$",
+              "En": "$27\\div9=3$"
+            },
+            "CommonError": {
+              "Ar": "الحجم يقاس بوحدات مكعبة، لا مربعة.",
+              "En": "Volume uses cubic, not square, units."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الحرف، أي مساحة وجه.",
+                "En": "This is the area of one face."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا لا يمثل حاصل ضرب الأبعاد الثلاثة.",
+                "En": "This is not the product of the three dimensions."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج رفع 3 للقوة الرابعة بدلاً من الثالثة.",
+                "En": "This raises 3 to the fourth instead of third power."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.\n\n$V=a^3$\n\n1. طول كل حرف 3 سم.\n\n2. نضرب الأبعاد الثلاثة.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ سم³.\n\n$27\\div9=3$\n\nالحجم يقاس بوحدات مكعبة، لا مربعة.",
+        "DetailedSolutionEn": "The volume is the product of its three equal dimensions.\n\n$V=a^3$\n\n1. Each edge is 3 cm.\n\n2. Multiply the three dimensions.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ cm³.\n\n$27\\div9=3$\n\nVolume uses cubic, not square, units."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_SCHEMA_AND_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 782,
+      "sourceGuard": "e576e2b26fae17a7343387be128a6b57",
+      "solutionGuard": "f983f83b1d2d8f1eb7ddd4549e061c7e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3117,
+          "order": 1,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3118,
+          "order": 2,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3119,
+          "order": 3,
+          "value": "\\text{تتقارب إلى 1 (Converges to 1)}"
+        },
+        {
+          "correct": false,
+          "id": 3120,
+          "order": 4,
+          "value": "\\text{تتقارب إلى 0 (Converges to 0)}"
+        }
+      ],
+      "correctOptionId": 3118,
+      "originalStems": {
+        "Ar": "ما مصير المتسلسلة ∑ من n=1 إلى ∞ لـ 1/n؟",
+        "En": "Does the series ∑ from n=1 to ∞ of 1/n converge or diverge?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "هل تتقارب المتسلسلة $\\sum_{n=1}^{\\infty}\\frac1n$ أم تتباعد؟",
+        "QuestionTextEn": "Does the series $\\sum_{n=1}^{\\infty}\\frac1n$ converge or diverge?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "جمّع الحدود في مجموعات أطوالها تتضاعف.",
+              "En": "Group terms in blocks of doubling length."
+            },
+            {
+              "Ar": "أوجد حداً سفلياً لمجموع كل مجموعة.",
+              "En": "Find a lower bound for each block sum."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.",
+              "En": "The harmonic series has unbounded partial sums."
+            },
+            "FormulaLatex": "\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)",
+            "Steps": [
+              {
+                "Ar": "كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.",
+                "En": "Each block contains $2^{j-1}$ terms, each at least $1/2^j$."
+              },
+              {
+                "Ar": "لذلك كل مجموعة تضيف نصفاً على الأقل.",
+                "En": "Thus each block adds at least one half."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2^m}\\ge1+\\frac m2$",
+              "En": "$S_{2^m}\\ge1+\\frac m2$"
+            },
+            "Result": {
+              "Ar": "تتباعد إلى ما لا نهاية.",
+              "En": "It diverges to positive infinity."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac13+\\frac14\\ge\\frac12$",
+              "En": "$\\frac13+\\frac14\\ge\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "اقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+              "En": "Terms tending to zero do not suffice for convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتسلسلة موجبة ومتباعدة، فلا تتقارب مطلقاً.",
+                "En": "The positive series diverges, so it cannot converge absolutely."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تتجاوز أي عدد ثابت.",
+                "En": "Partial sums exceed every fixed bound."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تبدأ من 1 وتزداد بلا حد.",
+                "En": "Partial sums start at 1 and grow without bound."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.\n\n2. لذلك كل مجموعة تضيف نصفاً على الأقل.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nتتباعد إلى ما لا نهاية.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nاقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+        "DetailedSolutionEn": "The harmonic series has unbounded partial sums.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. Each block contains $2^{j-1}$ terms, each at least $1/2^j$.\n\n2. Thus each block adds at least one half.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nIt diverges to positive infinity.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nTerms tending to zero do not suffice for convergence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 783,
+      "sourceGuard": "4eaaf7fa9097865d3dfa797a9b77612f",
+      "solutionGuard": "6f725fe6431567576a861653344f0b3d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3121,
+          "order": 1,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3122,
+          "order": 2,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3123,
+          "order": 3,
+          "value": "\\text{تتقارب شرطياً (Conditionally convergent)}"
+        },
+        {
+          "correct": false,
+          "id": 3124,
+          "order": 4,
+          "value": "\\text{حدودها منتهية (Finite terms)}"
+        }
+      ],
+      "correctOptionId": 3123,
+      "originalStems": {
+        "Ar": "ما تصنيف المتسلسلة ∑ من n=1 إلى ∞ لـ (−1)^(n+1)/n؟",
+        "En": "Classify the series ∑ from n=1 to ∞ of (−1)^(n+1)/n."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما تصنيف المتسلسلة $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$ من حيث التقارب؟",
+        "QuestionTextEn": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اختبر شروط التقارب للمتسلسلة المتناوبة.",
+              "En": "Check the alternating-series test."
+            },
+            {
+              "Ar": "افحص متسلسلة القيم المطلقة أيضاً.",
+              "En": "Also examine the series of absolute values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.",
+              "En": "The alternating-series test establishes convergence; absolute convergence requires a separate test."
+            },
+            "FormulaLatex": "b_n=\\frac1n\\searrow0",
+            "Steps": [
+              {
+                "Ar": "الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.",
+                "En": "The positive magnitudes decrease to zero, so the alternating series converges."
+              },
+              {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is the divergent harmonic series."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$",
+              "En": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$"
+            },
+            "Result": {
+              "Ar": "تقارب شرطي.",
+              "En": "Conditional convergence."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.",
+              "En": "Each dyadic harmonic block contributes at least one half, so absolute convergence fails."
+            },
+            "CommonError": {
+              "Ar": "التناوب لا يعني بالضرورة التقارب المطلق.",
+              "En": "Alternation does not imply absolute convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "شروط اختبار المتسلسلة المتناوبة متحققة.",
+                "En": "The alternating-series test applies."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is divergent harmonic."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "للمتسلسلة عدد لا نهائي من الحدود؛ كون كل حد منتهياً لا يصنف التقارب.",
+                "En": "There are infinitely many terms; finite individual terms do not classify convergence."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.\n\n$b_n=\\frac1n\\searrow0$\n\n1. الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.\n\n2. متسلسلة القيم المطلقة توافقية متباعدة.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nتقارب شرطي.\n\nمجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.\n\nالتناوب لا يعني بالضرورة التقارب المطلق.",
+        "DetailedSolutionEn": "The alternating-series test establishes convergence; absolute convergence requires a separate test.\n\n$b_n=\\frac1n\\searrow0$\n\n1. The positive magnitudes decrease to zero, so the alternating series converges.\n\n2. The absolute-value series is the divergent harmonic series.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nConditional convergence.\n\nEach dyadic harmonic block contributes at least one half, so absolute convergence fails.\n\nAlternation does not imply absolute convergence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 789,
+      "sourceGuard": "b34be4e7f30b0e76c5955b892cef61fd",
+      "solutionGuard": "ecffc3d081a6ba5890c66dbce809956c",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3145,
+          "order": 1,
+          "value": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3146,
+          "order": 2,
+          "value": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3147,
+          "order": 3,
+          "value": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}"
+        },
+        {
+          "correct": false,
+          "id": 3148,
+          "order": 4,
+          "value": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}"
+        }
+      ],
+      "correctOptionId": 3145,
+      "originalStems": {
+        "Ar": "لإثبات: إذا كان n² زوجياً فإن n زوجي، ما العبارة التي تكفي لإثباتها بالمقابل المنطقي؟",
+        "En": "To prove 'if n² is even, then n is even', which contrapositive statement can be proved instead?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+        "QuestionTextEn": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حدّد المقدمة والنتيجة.",
+              "En": "Identify the antecedent and consequent."
+            },
+            {
+              "Ar": "بدّل موضعيهما وانفِ كليهما.",
+              "En": "Reverse and negate both."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المقابل المنطقي مكافئ للاستلزام الأصلي.",
+              "En": "The contrapositive is logically equivalent to the original implication."
+            },
+            "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+            "Steps": [
+              {
+                "Ar": "نفي زوجية العدد الصحيح هو فرديته.",
+                "En": "An integer is not even exactly when it is odd."
+              },
+              {
+                "Ar": "نبدأ بفردية العدد ونثبت فردية مربعه.",
+                "En": "Start with oddness of the integer and prove oddness of its square."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$",
+              "En": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$"
+            },
+            "Result": {
+              "Ar": "إذا كان العدد فردياً فمربعه فردي.",
+              "En": "If the integer is odd, its square is odd."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$3^2=9$",
+              "En": "$3^2=9$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+              "En": "Do not confuse contraposition with the converse or negating only the antecedent."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي زوجي لا فردي.",
+                "En": "An even integer has an even square."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه العبارة تعكس نتيجة الاستلزام الأصلي دون نفي المقدمة.",
+                "En": "This reverses the original conclusion without negating the premise."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي لا يكون فردياً، وهذه ليست صيغة المقابل.",
+                "En": "An even integer cannot have an odd square, and this is not the contrapositive."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المقابل المنطقي مكافئ للاستلزام الأصلي.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. نفي زوجية العدد الصحيح هو فرديته.\n\n2. نبدأ بفردية العدد ونثبت فردية مربعه.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nإذا كان العدد فردياً فمربعه فردي.\n\n$3^2=9$\n\nلا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+        "DetailedSolutionEn": "The contrapositive is logically equivalent to the original implication.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. An integer is not even exactly when it is odd.\n\n2. Start with oddness of the integer and prove oddness of its square.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nIf the integer is odd, its square is odd.\n\n$3^2=9$\n\nDo not confuse contraposition with the converse or negating only the antecedent."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 791,
+      "sourceGuard": "51902a03ccbd47378ca2d0c3003ae28a",
+      "solutionGuard": "d0bd0ebcd8375fe37a2125990abae76f",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3153,
+          "order": 1,
+          "value": "\\text{a وb زوجيان (Both even)}"
+        },
+        {
+          "correct": false,
+          "id": 3154,
+          "order": 2,
+          "value": "\\text{a وb فرديان (Both odd)}"
+        },
+        {
+          "correct": false,
+          "id": 3155,
+          "order": 3,
+          "value": "\\text{a=0 وb=1}"
+        },
+        {
+          "correct": false,
+          "id": 3156,
+          "order": 4,
+          "value": "\\text{a وb متساويان (Equal)}"
+        }
+      ],
+      "correctOptionId": 3153,
+      "originalStems": {
+        "Ar": "في برهان أن √2 عدد غير نسبي نفترض √2=a/b حيث a وb عددان صحيحان متباينان أولياً. ما التناقض الذي يصل إليه البرهان؟",
+        "En": "In the proof that sqrt(2) is irrational, suppose sqrt(2)=a/b with a,b integers in lowest terms. What contradiction follows?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+        "QuestionTextEn": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "ربّع الطرفين ثم افحص زوجية البسط.",
+              "En": "Square both sides and examine the numerator's parity."
+            },
+            {
+              "Ar": "عوّض عن البسط بعد إثبات زوجيته.",
+              "En": "Substitute after proving the numerator is even."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "برهان بالتناقض باستعمال زوجية المربعات.",
+              "En": "Proof by contradiction using parity of squares."
+            },
+            "FormulaLatex": "a^2=2b^2",
+            "Steps": [
+              {
+                "Ar": "لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.",
+                "En": "The numerator's square is even, so $a=2k$."
+              },
+              {
+                "Ar": "بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.",
+                "En": "Substituting gives $b^2=2k^2$, hence the denominator is even too."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4k^2=2b^2\\Rightarrow b^2=2k^2$",
+              "En": "$4k^2=2b^2\\Rightarrow b^2=2k^2$"
+            },
+            "Result": {
+              "Ar": "كلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.",
+              "En": "Both are even, contradicting lowest terms."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$",
+              "En": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+              "En": "Do not omit the nonzero denominator or coprimality assumption."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المعادلة تفرض زوجية البسط، لا فرديته.",
+                "En": "The equation forces an even numerator, not an odd one."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه القيم لا تحقق المساواة مع جذر 2.",
+                "En": "These values do not equal the square root of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاستنتاج اللازم هو القاسم المشترك 2، لا تساوي البسط والمقام.",
+                "En": "The necessary contradiction is a common factor of 2, not equality."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "برهان بالتناقض باستعمال زوجية المربعات.\n\n$a^2=2b^2$\n\n1. لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.\n\n2. بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nكلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nلا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+        "DetailedSolutionEn": "Proof by contradiction using parity of squares.\n\n$a^2=2b^2$\n\n1. The numerator's square is even, so $a=2k$.\n\n2. Substituting gives $b^2=2k^2$, hence the denominator is even too.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nBoth are even, contradicting lowest terms.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nDo not omit the nonzero denominator or coprimality assumption."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 796,
+      "sourceGuard": "3cfce7e287ad8e75cdd240438298b9ba",
+      "solutionGuard": "c714d7eee8e42176343c2195976a4f11",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3173,
+          "order": 1,
+          "value": "\\text{علاقة تكافؤ (Equivalence)}"
+        },
+        {
+          "correct": false,
+          "id": 3174,
+          "order": 2,
+          "value": "\\text{ترتيب كلي (Total order)}"
+        },
+        {
+          "correct": true,
+          "id": 3175,
+          "order": 3,
+          "value": "\\text{ترتيب جزئي غير كلي (Partial, not total)}"
+        },
+        {
+          "correct": false,
+          "id": 3176,
+          "order": 4,
+          "value": "\\text{ليست ترتيباً جزئياً ولا تكافؤاً (Neither)}"
+        }
+      ],
+      "correctOptionId": 3175,
+      "originalStems": {
+        "Ar": "عرّف على الأعداد الصحيحة الموجبة aRb عندما يقسم a العدد b. ما تصنيف العلاقة؟",
+        "En": "On positive integers, define aRb iff a divides b. Which classification is correct?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "على مجموعة الأعداد الصحيحة الموجبة نعرّف العلاقة $aRb\\iff a\\mid b$. ما تصنيف العلاقة؟",
+        "QuestionTextEn": "On the positive integers define $aRb\\iff a\\mid b$. Which classification is correct?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "افحص الانعكاسية والتعدي ومضاد التماثل.",
+              "En": "Check reflexivity, transitivity and antisymmetry."
+            },
+            {
+              "Ar": "هل كل عددين قابلان للمقارنة بالقسمة؟",
+              "En": "Are every two numbers comparable by divisibility?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الترتيب الجزئي يحتاج الانعكاسية والتعدي ومضاد التماثل.",
+              "En": "A partial order is reflexive, transitive and antisymmetric."
+            },
+            "FormulaLatex": "a\\mid b,\\ b\\mid a\\Rightarrow a=b\\quad(a,b>0)",
+            "Steps": [
+              {
+                "Ar": "كل عدد موجب يقسم نفسه؛ والقسمة متعدية.",
+                "En": "Every positive integer divides itself; divisibility is transitive."
+              },
+              {
+                "Ar": "إذا قسم كل عدد الآخر، فإنهما متساويان لكونهما موجبين.",
+                "En": "Mutual divisibility of positive integers implies equality."
+              },
+              {
+                "Ar": "لكن 2 و3 غير قابلين للمقارنة بالقسمة.",
+                "En": "However, 2 and 3 are incomparable by divisibility."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2\\nmid3,\\quad3\\nmid2$",
+              "En": "$2\\nmid3,\\quad3\\nmid2$"
+            },
+            "Result": {
+              "Ar": "ترتيب جزئي غير كلي.",
+              "En": "Partial order, not total."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\mid4,\\quad4\\nmid2$",
+              "En": "$2\\mid4,\\quad4\\nmid2$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط مضاد التماثل بالتماثل.",
+              "En": "Do not confuse antisymmetry with symmetry."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العلاقة غير متماثلة كما يظهر من 2 و4.",
+                "En": "The relation is not symmetric, as 2 and 4 show."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العددان 2 و3 غير قابلين للمقارنة.",
+                "En": "2 and 3 are incomparable."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الشروط الثلاثة للترتيب الجزئي متحققة.",
+                "En": "All three partial-order properties hold."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "الترتيب الجزئي يحتاج الانعكاسية والتعدي ومضاد التماثل.\n\n$a\\mid b,\\ b\\mid a\\Rightarrow a=b\\quad(a,b>0)$\n\n1. كل عدد موجب يقسم نفسه؛ والقسمة متعدية.\n\n2. إذا قسم كل عدد الآخر، فإنهما متساويان لكونهما موجبين.\n\n3. لكن 2 و3 غير قابلين للمقارنة بالقسمة.\n\n$2\\nmid3,\\quad3\\nmid2$\n\nترتيب جزئي غير كلي.\n\n$2\\mid4,\\quad4\\nmid2$\n\nلا تخلط مضاد التماثل بالتماثل.",
+        "DetailedSolutionEn": "A partial order is reflexive, transitive and antisymmetric.\n\n$a\\mid b,\\ b\\mid a\\Rightarrow a=b\\quad(a,b>0)$\n\n1. Every positive integer divides itself; divisibility is transitive.\n\n2. Mutual divisibility of positive integers implies equality.\n\n3. However, 2 and 3 are incomparable by divisibility.\n\n$2\\nmid3,\\quad3\\nmid2$\n\nPartial order, not total.\n\n$2\\mid4,\\quad4\\nmid2$\n\nDo not confuse antisymmetry with symmetry."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 798,
+      "sourceGuard": "a28842a4b87d6faa404cdfe235dce1cf",
+      "solutionGuard": "1510e94794ff11532551ae106e5e1e4e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3181,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": true,
+          "id": 3182,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 3183,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 3184,
+          "order": 4,
+          "value": "\\text{غير موجودة (Does not exist)}"
+        }
+      ],
+      "correctOptionId": 3182,
+      "originalStems": {
+        "Ar": "ما قيمة مشتقة f(x)=x|x| عند x=0؟",
+        "En": "What is f'(0) when f(x)=x|x|?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+        "QuestionTextEn": "Find $f'(0)$ for $f(x)=x|x|$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "استخدم تعريف المشتقة عند الصفر.",
+              "En": "Use the derivative definition at zero."
+            },
+            {
+              "Ar": "اختصر العامل المشترك قبل أخذ النهاية.",
+              "En": "Cancel the common factor before taking the limit."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.",
+              "En": "Compute the difference quotient directly without assuming absolute value is differentiable."
+            },
+            "FormulaLatex": "f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h",
+            "Steps": [
+              {
+                "Ar": "قيمة الدالة عند الصفر تساوي صفراً.",
+                "En": "The function value at zero is zero."
+              },
+              {
+                "Ar": "عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.",
+                "En": "For $h\\ne0$, the difference quotient equals $|h|$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$",
+              "En": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.",
+              "En": "Both one-sided difference-quotient limits equal zero."
+            },
+            "CommonError": {
+              "Ar": "وجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+              "En": "An absolute-value symbol does not automatically prevent differentiability."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق غير سالب ويؤول إلى صفر.",
+                "En": "The quotient is nonnegative and tends to zero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق يساوي مقدار الخطوة، لا العدد 1.",
+                "En": "The quotient equals the step magnitude, not 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النهايتان الجانبيتان متساويتان ومنتهيتان.",
+                "En": "The one-sided limits agree and are finite."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. قيمة الدالة عند الصفر تساوي صفراً.\n\n2. عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nالنهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.\n\nوجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+        "DetailedSolutionEn": "Compute the difference quotient directly without assuming absolute value is differentiable.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. The function value at zero is zero.\n\n2. For $h\\ne0$, the difference quotient equals $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nBoth one-sided difference-quotient limits equal zero.\n\nAn absolute-value symbol does not automatically prevent differentiability."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 800,
+      "sourceGuard": "7bc79fab4ec98df220f5482c1a061141",
+      "solutionGuard": "5ea179bf33cfb29be4841cb6cdf6d7b2",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3189,
+          "order": 1,
+          "value": "\\text{متصلة وغير قابلة للاشتقاق (Continuous, not differentiable)}"
+        },
+        {
+          "correct": false,
+          "id": 3190,
+          "order": 2,
+          "value": "\\text{قابلة للاشتقاق وغير متصلة (Differentiable, discontinuous)}"
+        },
+        {
+          "correct": false,
+          "id": 3191,
+          "order": 3,
+          "value": "\\text{متصلة وقابلة للاشتقاق (Continuous and differentiable)}"
+        },
+        {
+          "correct": false,
+          "id": 3192,
+          "order": 4,
+          "value": "\\text{غير متصلة وغير قابلة للاشتقاق (Neither)}"
+        }
+      ],
+      "correctOptionId": 3189,
+      "originalStems": {
+        "Ar": "ما الوصف الصحيح للدالة $f(x)=x^{\\frac{2}{3}}$ عند $x=0$، حيث الجذر التكعيبي الحقيقي؟",
+        "En": "How is the real-valued function $f(x)=x^{\\frac{2}{3}}$ classified at $x=0$ (using real cube roots)?"
+      },
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اكتب الدالة على صورة مربع الجذر التكعيبي الحقيقي.",
+              "En": "Write the function as the square of the real cube root."
+            },
+            {
+              "Ar": "افحص خارج الفرق عند الصفر من الجهتين.",
+              "En": "Examine the difference quotient at zero from both sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نثبت الاتصال بالنهاية، ثم نختبر الاشتقاق من تعريفه مباشرةً.",
+              "En": "Prove continuity by the limit and test differentiability directly from its definition."
+            },
+            "FormulaLatex": "f(x)=|x|^{2/3},\\quad f(0)=0",
+            "Steps": [
+              {
+                "Ar": "نهاية الدالة عند الصفر تساوي صفرًا، فتكون متصلة.",
+                "En": "The function tends to zero at zero, so it is continuous."
+              },
+              {
+                "Ar": "خارج الفرق عند الصفر هو مقلوب الجذر التكعيبي الحقيقي للخطوة غير الصفرية.",
+                "En": "At zero the difference quotient is the reciprocal of the real cube root of the nonzero step."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{f(h)-f(0)}{h}=\\frac1{\\sqrt[3]{h}}\\quad(h\\ne0)$",
+              "En": "$\\frac{f(h)-f(0)}{h}=\\frac1{\\sqrt[3]{h}}\\quad(h\\ne0)$"
+            },
+            "Result": {
+              "Ar": "متصلة وغير قابلة للاشتقاق عند الصفر.",
+              "En": "Continuous but not differentiable at zero."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\lim_{h\\to0^+}\\frac1{\\sqrt[3]{h}}=+\\infty,\\quad\\lim_{h\\to0^-}\\frac1{\\sqrt[3]{h}}=-\\infty$",
+              "En": "$\\lim_{h\\to0^+}\\frac1{\\sqrt[3]{h}}=+\\infty,\\quad\\lim_{h\\to0^-}\\frac1{\\sqrt[3]{h}}=-\\infty$"
+            },
+            "CommonError": {
+              "Ar": "عدم محدودية المشتقة قرب النقطة وحده ليس برهاناً عاماً على عدم الاشتقاق فيها؛ افحص خارج الفرق نفسه.",
+              "En": "Unbounded nearby derivatives alone do not generally prove nondifferentiability at the point; test the difference quotient."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاشتقاق يستلزم الاتصال، ولا يوجد هنا اشتقاق منتهٍ.",
+                "En": "Differentiability implies continuity, and no finite derivative exists here."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق له نهايتان غير منتهيتين مختلفتان.",
+                "En": "The difference quotient has unequal infinite one-sided limits."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الدالة متصلة لأن نهايتها عند الصفر تساوي قيمتها.",
+                "En": "The function is continuous because its limit equals its value."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نثبت الاتصال بالنهاية، ثم نختبر الاشتقاق من تعريفه مباشرةً.\n\n$f(x)=|x|^{2/3},\\quad f(0)=0$\n\n1. نهاية الدالة عند الصفر تساوي صفرًا، فتكون متصلة.\n\n2. خارج الفرق عند الصفر هو مقلوب الجذر التكعيبي الحقيقي للخطوة غير الصفرية.\n\n$\\frac{f(h)-f(0)}{h}=\\frac1{\\sqrt[3]{h}}\\quad(h\\ne0)$\n\nمتصلة وغير قابلة للاشتقاق عند الصفر.\n\n$\\lim_{h\\to0^+}\\frac1{\\sqrt[3]{h}}=+\\infty,\\quad\\lim_{h\\to0^-}\\frac1{\\sqrt[3]{h}}=-\\infty$\n\nعدم محدودية المشتقة قرب النقطة وحده ليس برهاناً عاماً على عدم الاشتقاق فيها؛ افحص خارج الفرق نفسه.",
+        "DetailedSolutionEn": "Prove continuity by the limit and test differentiability directly from its definition.\n\n$f(x)=|x|^{2/3},\\quad f(0)=0$\n\n1. The function tends to zero at zero, so it is continuous.\n\n2. At zero the difference quotient is the reciprocal of the real cube root of the nonzero step.\n\n$\\frac{f(h)-f(0)}{h}=\\frac1{\\sqrt[3]{h}}\\quad(h\\ne0)$\n\nContinuous but not differentiable at zero.\n\n$\\lim_{h\\to0^+}\\frac1{\\sqrt[3]{h}}=+\\infty,\\quad\\lim_{h\\to0^-}\\frac1{\\sqrt[3]{h}}=-\\infty$\n\nUnbounded nearby derivatives alone do not generally prove nondifferentiability at the point; test the difference quotient."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    },
+    {
+      "problemId": 851,
+      "sourceGuard": "851bf291798db8be7a4b679c39375525",
+      "solutionGuard": "b978a77601203b7d6f63e4ac5fffd8d2",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3397,
+          "order": 1,
+          "value": "\\text{لكل طالب 12، والباقي 12 (12 each, 12 left)}"
+        },
+        {
+          "correct": true,
+          "id": 3398,
+          "order": 2,
+          "value": "\\text{لكل طالب 13، والباقي 5 (13 each, 5 left)}"
+        },
+        {
+          "correct": false,
+          "id": 3399,
+          "order": 3,
+          "value": "\\text{لكل طالب 14، والباقي 2 (14 each, 2 left)}"
+        },
+        {
+          "correct": false,
+          "id": 3400,
+          "order": 4,
+          "value": "\\text{لكل طالب 13، والباقي 4 (13 each, 4 left)}"
+        }
+      ],
+      "correctOptionId": 3398,
+      "originalStems": {
+        "Ar": "يريد معلّم توزيع 96 قلماً بالتساوي على 7 طلاب. كم قلماً يأخذ كل طالب وكم قلماً يبقى؟",
+        "En": "A teacher shares 96 pencils equally among 7 students. How many pencils does each student receive, and how many are left?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "يوزّع معلّم 96 قلماً كاملاً على 7 طلاب بالتساوي، بحيث يأخذ كل طالب أكبر عدد ممكن دون تجزئة الأقلام. كم قلماً يأخذ كل طالب وكم يبقى؟",
+        "QuestionTextEn": "A teacher distributes 96 whole pencils equally among 7 students, giving each the largest possible number without splitting pencils. How many does each receive and how many remain?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ابحث عن أكبر مضاعف للعدد 7 لا يتجاوز 96.",
+              "En": "Find the largest multiple of 7 not exceeding 96."
+            },
+            {
+              "Ar": "اطرح هذا المضاعف لإيجاد الباقي.",
+              "En": "Subtract that multiple to find the remainder."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "القسمة الإقليدية تعطي خارجاً صحيحاً وباقياً أصغر من المقسوم عليه.",
+              "En": "Euclidean division yields an integer quotient and a remainder smaller than the divisor."
+            },
+            "FormulaLatex": "N=dq+r,\\quad0\\le r<d",
+            "Steps": [
+              {
+                "Ar": "$7\\times13=91$ و$7\\times14=98$ يتجاوز العدد المتاح.",
+                "En": "$7\\times13=91$, while $7\\times14=98$ exceeds the available amount."
+              },
+              {
+                "Ar": "نطرح 91 من 96 فنحصل على 5.",
+                "En": "Subtract 91 from 96 to obtain 5."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$96=7\\times13+5$",
+              "En": "$96=7\\times13+5$"
+            },
+            "Result": {
+              "Ar": "13 قلماً لكل طالب، ويتبقى 5 أقلام.",
+              "En": "13 pencils each, with 5 remaining."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$0\\le5<7$",
+              "En": "$0\\le5<7$"
+            },
+            "CommonError": {
+              "Ar": "إذا بلغ الباقي عدد الطلاب أو تجاوزه، يمكن توزيع قلم إضافي لكل طالب.",
+              "En": "If the remainder is at least the number of students, each can receive another pencil."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الباقي 12 يسمح بتوزيع قلم آخر لكل طالب.",
+                "En": "A remainder of 12 allows another pencil per student."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "توزيع 14 قلماً لكل طالب يتطلب 98 قلماً، وهو أكثر من المتاح.",
+                "En": "Giving 14 each requires 98 pencils, exceeding the total."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجموع يصبح 95 لا 96.",
+                "En": "The total would be 95, not 96."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "القسمة الإقليدية تعطي خارجاً صحيحاً وباقياً أصغر من المقسوم عليه.\n\n$N=dq+r,\\quad0\\le r<d$\n\n1. $7\\times13=91$ و$7\\times14=98$ يتجاوز العدد المتاح.\n\n2. نطرح 91 من 96 فنحصل على 5.\n\n$96=7\\times13+5$\n\n13 قلماً لكل طالب، ويتبقى 5 أقلام.\n\n$0\\le5<7$\n\nإذا بلغ الباقي عدد الطلاب أو تجاوزه، يمكن توزيع قلم إضافي لكل طالب.",
+        "DetailedSolutionEn": "Euclidean division yields an integer quotient and a remainder smaller than the divisor.\n\n$N=dq+r,\\quad0\\le r<d$\n\n1. $7\\times13=91$, while $7\\times14=98$ exceeds the available amount.\n\n2. Subtract 91 from 96 to obtain 5.\n\n$96=7\\times13+5$\n\n13 pencils each, with 5 remaining.\n\n$0\\le5<7$\n\nIf the remainder is at least the number of students, each can receive another pencil."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_MIXED_LANGUAGE_OPTION_RENDER_HOLD"
+    }
+  ]
+}

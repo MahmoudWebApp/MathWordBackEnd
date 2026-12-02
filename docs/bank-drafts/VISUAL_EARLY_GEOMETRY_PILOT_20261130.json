@@ -1,0 +1,1116 @@
+{
+  "status": "OFFLINE_EARLY_GEOMETRY_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 5,
+    "colorSpecifications": 1,
+    "optionsRead": 24,
+    "uniqueCorrectOptionVerified": 6,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Cube hidden edges and all visual placements need actual rendering QA. 2175 directly models the counting skill. 2139 does not pre-display the number of long pieces. 2115 is a semantic specification only, not a supported scene."
+  ],
+  "rows": [
+    {
+      "problemId": 2099,
+      "sourceGuard": "56990b7a04edccffb8db8b74bc43c0c1",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8385,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 8386,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 8387,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 8388,
+          "order": 4,
+          "value": "8"
+        }
+      ],
+      "correctOptionId": 8387,
+      "correctValue": "4",
+      "originalStems": {
+        "Ar": "رسمت ليلى مربعاً على بطاقة، ثم أدارت البطاقة حتى صار أحد رؤوس المربع في الأعلى، دون قصها أو طيها. كم ضلعاً للمربع بعد الدوران؟",
+        "En": "Layla draws a square on a card and turns it until one corner of the square points upward, without cutting or folding it. How many sides does the square have after the turn?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 400,
+            "height": 240
+          },
+          "objects": [
+            {
+              "id": "original",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 38,
+                  "y": 65
+                },
+                {
+                  "x": 150,
+                  "y": 65
+                },
+                {
+                  "x": 150,
+                  "y": 177
+                },
+                {
+                  "x": 38,
+                  "y": 177
+                }
+              ]
+            },
+            {
+              "id": "turn",
+              "type": "vector",
+              "x1": 165,
+              "y1": 121,
+              "x2": 198,
+              "y2": 121
+            },
+            {
+              "id": "rotated",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 285,
+                  "y": 42
+                },
+                {
+                  "x": 364,
+                  "y": 121
+                },
+                {
+                  "x": 285,
+                  "y": 200
+                },
+                {
+                  "x": 206,
+                  "y": 121
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مربع قبل تدوير البطاقة ومربع مطابق له بعد التدوير بحيث يكون أحد رؤوسه في الأعلى.",
+          "altTextEn": "A square before the card is turned and the same square rotated so one vertex points upward."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2103,
+      "sourceGuard": "7ebb383e5b78752f11201f452f38c98f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8401,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": true,
+          "id": 8402,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 8403,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 8404,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8402,
+      "correctValue": "6",
+      "originalStems": {
+        "Ar": "لدى رنا مجسم مكعب. تريد وضع ملصق مربع يغطي كل وجه مسطح كاملاً، ملصق واحد لكل وجه دون تداخل. كم ملصقاً تحتاج؟",
+        "En": "Rana has a cube. She wants to cover each entire flat face with one square sticker, with no overlap. How many stickers does she need?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 220,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 220,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 90,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 90,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 270,
+              "y1": 40,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 140,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "hidden-0-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 140,
+              "y2": 53.43333333333334
+            },
+            {
+              "id": "hidden-0-1",
+              "type": "segment",
+              "x1": 140,
+              "y1": 61.666666666666664,
+              "x2": 140,
+              "y2": 75.1
+            },
+            {
+              "id": "hidden-0-2",
+              "type": "segment",
+              "x1": 140,
+              "y1": 83.33333333333333,
+              "x2": 140,
+              "y2": 96.76666666666668
+            },
+            {
+              "id": "hidden-0-3",
+              "type": "segment",
+              "x1": 140,
+              "y1": 105,
+              "x2": 140,
+              "y2": 118.43333333333334
+            },
+            {
+              "id": "hidden-0-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 126.66666666666666,
+              "x2": 140,
+              "y2": 140.10000000000002
+            },
+            {
+              "id": "hidden-0-5",
+              "type": "segment",
+              "x1": 140,
+              "y1": 148.33333333333334,
+              "x2": 140,
+              "y2": 161.76666666666665
+            },
+            {
+              "id": "hidden-1-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 170,
+              "x2": 153.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-1",
+              "type": "segment",
+              "x1": 161.66666666666666,
+              "y1": 170,
+              "x2": 175.1,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-2",
+              "type": "segment",
+              "x1": 183.33333333333331,
+              "y1": 170,
+              "x2": 196.76666666666668,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-3",
+              "type": "segment",
+              "x1": 205,
+              "y1": 170,
+              "x2": 218.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-4",
+              "type": "segment",
+              "x1": 226.66666666666666,
+              "y1": 170,
+              "x2": 240.10000000000002,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-5",
+              "type": "segment",
+              "x1": 248.33333333333334,
+              "y1": 170,
+              "x2": 261.76666666666665,
+              "y2": 170
+            },
+            {
+              "id": "hidden-2-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 95.16666666666667,
+              "y2": 210.35
+            },
+            {
+              "id": "hidden-2-1",
+              "type": "segment",
+              "x1": 98.33333333333333,
+              "y1": 207.5,
+              "x2": 103.5,
+              "y2": 202.85
+            },
+            {
+              "id": "hidden-2-2",
+              "type": "segment",
+              "x1": 106.66666666666666,
+              "y1": 200,
+              "x2": 111.83333333333334,
+              "y2": 195.35
+            },
+            {
+              "id": "hidden-2-3",
+              "type": "segment",
+              "x1": 115,
+              "y1": 192.5,
+              "x2": 120.16666666666667,
+              "y2": 187.85
+            },
+            {
+              "id": "hidden-2-4",
+              "type": "segment",
+              "x1": 123.33333333333333,
+              "y1": 185,
+              "x2": 128.5,
+              "y2": 180.35
+            },
+            {
+              "id": "hidden-2-5",
+              "type": "segment",
+              "x1": 131.66666666666669,
+              "y1": 177.5,
+              "x2": 136.83333333333334,
+              "y2": 172.85
+            }
+          ],
+          "altTextAr": "مجسم مكعب بمنظور، مع خطوط متقطعة للحواف المخفية؛ لا توجد ملصقات مرسومة.",
+          "altTextEn": "A cube in perspective with dashed hidden edges; no stickers shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2117,
+      "sourceGuard": "460980ac68cd9cef1b0dbe514f4ac80d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8457,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 8458,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 8459,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 8460,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 8459,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "قُسم مربع مرة بخط يصل منتصف ضلعه العلوي بمنتصف ضلعه السفلي، ومرة أخرى بقطر يصل رأسين متقابلين. أي عبارة صحيحة؟ A: الأول فقط يعطي نصفين متساويين. B: الثاني فقط. C: كلاهما يعطي نصفين متساويين. D: لا أحد منهما.",
+        "En": "A square is divided once by a line joining the midpoints of its top and bottom sides, and separately by a diagonal joining opposite vertices. Which statement is true? A: Only the first gives equal halves. B: Only the second. C: Both give equal halves. D: Neither."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 380,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 40,
+                  "y": 55
+                },
+                {
+                  "x": 160,
+                  "y": 55
+                },
+                {
+                  "x": 160,
+                  "y": 175
+                },
+                {
+                  "x": 40,
+                  "y": 175
+                }
+              ]
+            },
+            {
+              "id": "midpoints",
+              "type": "segment",
+              "x1": 100,
+              "y1": 55,
+              "x2": 100,
+              "y2": 175
+            },
+            {
+              "id": "second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 220,
+                  "y": 55
+                },
+                {
+                  "x": 340,
+                  "y": 55
+                },
+                {
+                  "x": 340,
+                  "y": 175
+                },
+                {
+                  "x": 220,
+                  "y": 175
+                }
+              ]
+            },
+            {
+              "id": "diagonal",
+              "type": "segment",
+              "x1": 220,
+              "y1": 55,
+              "x2": 340,
+              "y2": 175
+            },
+            {
+              "id": "one",
+              "type": "segment",
+              "x1": 91,
+              "y1": 201,
+              "x2": 91.25,
+              "y2": 201,
+              "label": "1"
+            },
+            {
+              "id": "two",
+              "type": "segment",
+              "x1": 271,
+              "y1": 201,
+              "x2": 271.25,
+              "y2": 201,
+              "label": "2"
+            }
+          ],
+          "altTextAr": "مربعان متطابقان؛ الأول مقسوم بخط بين منتصفي الضلعين العلوي والسفلي، والثاني بقطر.",
+          "altTextEn": "Two identical squares; the first divided by the line joining top and bottom midpoints, the second by a diagonal."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2139,
+      "sourceGuard": "f62e58c81b7e0a96da0e5bb411400461",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8545,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 8546,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 8547,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 8548,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8546,
+      "correctValue": "3",
+      "originalStems": {
+        "Ar": "طول شريط يساوي طول ست قطع قصيرة متطابقة. كل قطعة طويلة تساوي طول قطعتين قصيرتين. كم قطعة طويلة تغطي الشريط دون فراغات أو تداخل؟",
+        "En": "A strip is six identical short pieces long. Each long piece is twice as long as a short piece. How many long pieces cover the strip without gaps or overlaps?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 370,
+            "height": 205
+          },
+          "objects": [
+            {
+              "id": "whole",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 28
+                },
+                {
+                  "x": 335,
+                  "y": 28
+                },
+                {
+                  "x": 335,
+                  "y": 58
+                },
+                {
+                  "x": 35,
+                  "y": 58
+                }
+              ]
+            },
+            {
+              "id": "short-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 78
+                },
+                {
+                  "x": 85,
+                  "y": 78
+                },
+                {
+                  "x": 85,
+                  "y": 108
+                },
+                {
+                  "x": 35,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "short-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 85,
+                  "y": 78
+                },
+                {
+                  "x": 135,
+                  "y": 78
+                },
+                {
+                  "x": 135,
+                  "y": 108
+                },
+                {
+                  "x": 85,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "short-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 135,
+                  "y": 78
+                },
+                {
+                  "x": 185,
+                  "y": 78
+                },
+                {
+                  "x": 185,
+                  "y": 108
+                },
+                {
+                  "x": 135,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "short-3",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 185,
+                  "y": 78
+                },
+                {
+                  "x": 235,
+                  "y": 78
+                },
+                {
+                  "x": 235,
+                  "y": 108
+                },
+                {
+                  "x": 185,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "short-4",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 235,
+                  "y": 78
+                },
+                {
+                  "x": 285,
+                  "y": 78
+                },
+                {
+                  "x": 285,
+                  "y": 108
+                },
+                {
+                  "x": 235,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "short-5",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 285,
+                  "y": 78
+                },
+                {
+                  "x": 335,
+                  "y": 78
+                },
+                {
+                  "x": 335,
+                  "y": 108
+                },
+                {
+                  "x": 285,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "long-example",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 145
+                },
+                {
+                  "x": 135,
+                  "y": 145
+                },
+                {
+                  "x": 135,
+                  "y": 175
+                },
+                {
+                  "x": 35,
+                  "y": 175
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 170,
+              "y1": 172,
+              "x2": 170.25,
+              "y2": 172,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "شريط كامل، وتحته ست قطع قصيرة تغطي طوله، ثم قطعة طويلة واحدة تساوي قطعتين قصيرتين. لا تظهر بقية القطع الطويلة.",
+          "altTextEn": "A whole strip, six short pieces spanning its length, and one long sample equal to two short pieces. Remaining long pieces are not shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2175,
+      "sourceGuard": "d256a2e3ccc720d12183f83dbccf2696",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8689,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 8690,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 8691,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 8692,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8691,
+      "correctValue": "8",
+      "originalStems": {
+        "Ar": "للمكعب وجه علوي ووجه سفلي متقابلان. إذا وضعنا نقطة عند كل رأس من هذين الوجهين فقط، فكم نقطة مختلفة نضع؟",
+        "En": "A cube has opposite top and bottom faces. If a dot is placed at every vertex of those two faces only, how many distinct dots are placed?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 220,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 220,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 90,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 90,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 270,
+              "y1": 40,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 90,
+              "y1": 85,
+              "x2": 140,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 220,
+              "y1": 85,
+              "x2": 270,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 220,
+              "y1": 215,
+              "x2": 270,
+              "y2": 170
+            },
+            {
+              "id": "hidden-0-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 40,
+              "x2": 140,
+              "y2": 53.43333333333334
+            },
+            {
+              "id": "hidden-0-1",
+              "type": "segment",
+              "x1": 140,
+              "y1": 61.666666666666664,
+              "x2": 140,
+              "y2": 75.1
+            },
+            {
+              "id": "hidden-0-2",
+              "type": "segment",
+              "x1": 140,
+              "y1": 83.33333333333333,
+              "x2": 140,
+              "y2": 96.76666666666668
+            },
+            {
+              "id": "hidden-0-3",
+              "type": "segment",
+              "x1": 140,
+              "y1": 105,
+              "x2": 140,
+              "y2": 118.43333333333334
+            },
+            {
+              "id": "hidden-0-4",
+              "type": "segment",
+              "x1": 140,
+              "y1": 126.66666666666666,
+              "x2": 140,
+              "y2": 140.10000000000002
+            },
+            {
+              "id": "hidden-0-5",
+              "type": "segment",
+              "x1": 140,
+              "y1": 148.33333333333334,
+              "x2": 140,
+              "y2": 161.76666666666665
+            },
+            {
+              "id": "hidden-1-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 170,
+              "x2": 153.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-1",
+              "type": "segment",
+              "x1": 161.66666666666666,
+              "y1": 170,
+              "x2": 175.1,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-2",
+              "type": "segment",
+              "x1": 183.33333333333331,
+              "y1": 170,
+              "x2": 196.76666666666668,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-3",
+              "type": "segment",
+              "x1": 205,
+              "y1": 170,
+              "x2": 218.43333333333334,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-4",
+              "type": "segment",
+              "x1": 226.66666666666666,
+              "y1": 170,
+              "x2": 240.10000000000002,
+              "y2": 170
+            },
+            {
+              "id": "hidden-1-5",
+              "type": "segment",
+              "x1": 248.33333333333334,
+              "y1": 170,
+              "x2": 261.76666666666665,
+              "y2": 170
+            },
+            {
+              "id": "hidden-2-0",
+              "type": "segment",
+              "x1": 90,
+              "y1": 215,
+              "x2": 95.16666666666667,
+              "y2": 210.35
+            },
+            {
+              "id": "hidden-2-1",
+              "type": "segment",
+              "x1": 98.33333333333333,
+              "y1": 207.5,
+              "x2": 103.5,
+              "y2": 202.85
+            },
+            {
+              "id": "hidden-2-2",
+              "type": "segment",
+              "x1": 106.66666666666666,
+              "y1": 200,
+              "x2": 111.83333333333334,
+              "y2": 195.35
+            },
+            {
+              "id": "hidden-2-3",
+              "type": "segment",
+              "x1": 115,
+              "y1": 192.5,
+              "x2": 120.16666666666667,
+              "y2": 187.85
+            },
+            {
+              "id": "hidden-2-4",
+              "type": "segment",
+              "x1": 123.33333333333333,
+              "y1": 185,
+              "x2": 128.5,
+              "y2": 180.35
+            },
+            {
+              "id": "hidden-2-5",
+              "type": "segment",
+              "x1": 131.66666666666669,
+              "y1": 177.5,
+              "x2": 136.83333333333334,
+              "y2": 172.85
+            },
+            {
+              "id": "vertex-0",
+              "type": "point",
+              "x": 90,
+              "y": 85
+            },
+            {
+              "id": "vertex-1",
+              "type": "point",
+              "x": 220,
+              "y": 85
+            },
+            {
+              "id": "vertex-2",
+              "type": "point",
+              "x": 220,
+              "y": 215
+            },
+            {
+              "id": "vertex-3",
+              "type": "point",
+              "x": 90,
+              "y": 215
+            },
+            {
+              "id": "vertex-4",
+              "type": "point",
+              "x": 140,
+              "y": 40
+            },
+            {
+              "id": "vertex-5",
+              "type": "point",
+              "x": 270,
+              "y": 40
+            },
+            {
+              "id": "vertex-6",
+              "type": "point",
+              "x": 270,
+              "y": 170
+            },
+            {
+              "id": "vertex-7",
+              "type": "point",
+              "x": 140,
+              "y": 170
+            }
+          ],
+          "altTextAr": "مكعب بمنظور مع نقاط عند رؤوس الوجهين العلوي والسفلي، والخطوط المخفية متقطعة.",
+          "altTextEn": "A cube in perspective with dots at the vertices of the top and bottom faces, and dashed hidden edges."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ],
+  "blockedColorSpecifications": [
+    {
+      "problemId": 2115,
+      "sourceGuard": "26010c788ed27119a9e869c49218f341",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 8449,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 8450,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 8451,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 8452,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8449,
+      "correctValue": "2",
+      "originalStems": {
+        "Ar": "غطت خمسة مشابك ورقية متطابقة طول قلم أحمر، وغطت سبعة مشابك من النوع نفسه طول قلم أزرق، دون فراغات أو تداخل. كم مشبكاً يغطي الفرق بين الطولين؟",
+        "En": "Five identical paperclips cover a red pencil exactly, and seven of the same paperclips cover a blue pencil exactly, without gaps or overlap. How many paperclips cover the difference in lengths?"
+      },
+      "semanticModel": {
+        "kind": "paperclipMeasurement",
+        "sameScale": true,
+        "pencils": [
+          {
+            "color": "red",
+            "lengthInClips": 5
+          },
+          {
+            "color": "blue",
+            "lengthInClips": 7
+          }
+        ],
+        "showDifferenceLabel": false
+      },
+      "status": "BLOCKED_UNTIL_COLOR_RENDERER_CONTRACT_SUPPORTED"
+    }
+  ]
+}

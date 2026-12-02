@@ -1,0 +1,880 @@
+{
+  "status": "OFFLINE_EDUCATIONAL_DRAFTS_NO_IMPORT",
+  "sourceHead": "b2e014c17757cec602fc3ba4f92c99ee8426fe98",
+  "conceptSource": {
+    "path": "docs/bank-drafts/QA_TEMPLATE_DIVERSITY_GROUP61_68_20261130.json",
+    "blob": "2ca5efb647e72403a6862df8513c44fbc718c61e"
+  },
+  "summary": {
+    "completeEducationalDrafts": 5,
+    "bilingualHints": 10,
+    "distractorExplanations": 15,
+    "structuralChecksPassed": true,
+    "cumulativeComplete": 65,
+    "remainingConcepts": 0,
+    "visualRecommendations": 2
+  },
+  "checks": [
+    {
+      "group": 61,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 62,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 64,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 66,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    },
+    {
+      "group": 68,
+      "complete": true,
+      "options": true,
+      "delimiters": true
+    }
+  ],
+  "rows": [
+    {
+      "draftKey": "diversity-g61",
+      "groupIndex": 61,
+      "sourceProblemIds": [
+        219,
+        231,
+        243,
+        255,
+        267
+      ],
+      "sourceExample": {
+        "id": 219,
+        "stage": 2,
+        "category": 34
+      },
+      "classificationProposal": {
+        "skill": {
+          "Ar": "فيثاغورس: ضلع قائمة مجهول بجذر غير صحيح",
+          "En": "Pythagoras: missing leg with noninteger radical"
+        },
+        "difficulty": "medium",
+        "gradeProposal": "Grade 8 candidate; verify radicals prerequisite and actual category mapping",
+        "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
+      },
+      "title": {
+        "Ar": "استنتاج طول ضلع قائمة مجهول",
+        "En": "Finding a missing leg"
+      },
+      "question": {
+        "Ar": "مثلث قائم وتره 11 سم وطول أحد ضلعي قائمته 6 سم. ما الطول الدقيق لضلع القائمة الآخر بالسنتيمتر؟",
+        "En": "A right triangle has hypotenuse 11 cm and one leg 6 cm. Find the exact length of the other leg in centimeters."
+      },
+      "lawLatex": "a^2+b^2=c^2",
+      "idea": {
+        "Ar": "نستخدم فيثاغورس لربط الوتر بضلعي القائمة، ثم نعزل مربع الضلع المجهول ونأخذ الجذر الموجب.",
+        "En": "Use the Pythagorean theorem to relate the hypotenuse and legs, isolate the squared unknown leg, and take the positive root."
+      },
+      "hints": [
+        {
+          "Ar": "حدد الوتر والضلع القائم المعطى في علاقة فيثاغورس.",
+          "En": "Identify the hypotenuse and the given leg in Pythagoras' relation."
+        },
+        {
+          "Ar": "اطرح مربع الضلع المعلوم من مربع الوتر، ثم خذ الجذر الموجب.",
+          "En": "Subtract the known leg's square from the hypotenuse's square, then take the positive root."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$6^2+b^2=11^2$.",
+            "En": "$6^2+b^2=11^2$."
+          },
+          {
+            "Ar": "$b^2=121-36=85$.",
+            "En": "$b^2=121-36=85$."
+          },
+          {
+            "Ar": "$b=\\sqrt{85}$ سم؛ لأن الطول موجب.",
+            "En": "$b=\\sqrt{85}$ cm because length is positive."
+          }
+        ],
+        "result": {
+          "Ar": "\\sqrt{85}",
+          "En": "\\sqrt{85}"
+        },
+        "verification": {
+          "Ar": "بالتعويض نحصل على $(\\sqrt{85})^2+6^2=121=11^2$. كذلك $9^2<85<10^2$، فالضلع بين 9 و10 سم وأقصر من الوتر.",
+          "En": "Substitution gives $(\\sqrt{85})^2+6^2=121=11^2$. Also $9^2<85<10^2$, so the leg is between 9 and 10 cm and shorter than the hypotenuse."
+        },
+        "unit": {
+          "Ar": "سم",
+          "En": "cm"
+        },
+        "commonError": {
+          "Ar": "جمع مربعي الضلعين بدلاً من طرحهما.",
+          "En": "Adds the squares instead of subtracting."
+        }
+      },
+      "options": [
+        {
+          "value": "5",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$11-6=5$؛ طرح الطولين مباشرة.",
+            "En": "$11-6=5$: subtracts lengths directly."
+          }
+        },
+        {
+          "value": "\\sqrt{85}",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "\\sqrt{157}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$\\sqrt{121+36}=\\sqrt{157}$؛ جمع المربعين.",
+            "En": "$\\sqrt{121+36}=\\sqrt{157}$: adds the squares."
+          }
+        },
+        {
+          "value": "85",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$121-36=85$؛ توقف عند مربع الطول.",
+            "En": "$121-36=85$: stops at the squared length."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Clarified exact length in English; reordered options.",
+        "Strengthen verification using substitution and bounds; specify units and nonrevealing diagram."
+      ],
+      "sourceHolds": [],
+      "visualRecommendation": {
+        "Ar": "مثلث قائم تخطيطي بعلامة الزاوية القائمة، مع 11 سم على الوتر و6 سم على أحد ضلعي القائمة و b على الآخر. لا تعرض قيمة محسوبة أو تدريجاً يكشفها.",
+        "En": "Schematic right triangle with a right-angle marker, hypotenuse 11 cm, one leg 6 cm, other leg b. Omit any computed value or revealing scale."
+      },
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g62",
+      "groupIndex": 62,
+      "sourceProblemIds": [
+        151,
+        163,
+        175,
+        187
+      ],
+      "sourceExample": {
+        "id": 151,
+        "stage": 1,
+        "category": 33
+      },
+      "classificationProposal": {
+        "skill": {
+          "Ar": "مسائل ضرب متعددة الخطوات مع قيد على العدد والتكلفة",
+          "En": "Multistep multiplicative word problems with count and cost constraints"
+        },
+        "difficulty": "medium",
+        "gradeProposal": "Grade 4, skill 6; arithmetic baseline strategy, no formal algebra required.",
+        "status": "PROVISIONAL_SCOPE_MATCH_IMPORT_HOLD"
+      },
+      "title": {
+        "Ar": "توزيع المشتريات وفق مبلغ محدد",
+        "En": "Allocating purchases under an exact budget"
+      },
+      "question": {
+        "Ar": "اشترت ليلى 8 دفاتر من نوعين فقط. ثمن الدفتر العادي 4 وحدات نقدية، وثمن الدفتر المزخرف 7 وحدات نقدية. دفعت 41 وحدة نقدية بالضبط دون رسوم إضافية. كم دفتراً مزخرفاً اشترت؟",
+        "En": "Layla bought 8 notebooks of only two types. A plain notebook costs 4 currency units and a decorated notebook costs 7. She paid exactly 41 currency units with no additional fees. How many decorated notebooks did she buy?"
+      },
+      "lawLatex": "C=np+k(q-p),\\qquad k=\\frac{C-np}{q-p}",
+      "idea": {
+        "Ar": "نفترض أن جميع الدفاتر عادية، ثم نحسب الزيادة في الثمن لكل دفتر مزخرف.",
+        "En": "Start with all plain notebooks, then count the extra cost for each decorated notebook."
+      },
+      "hints": [
+        {
+          "Ar": "كم تدفع لو كانت الدفاتر الثمانية كلها عادية؟",
+          "En": "What would all eight notebooks cost if they were plain?"
+        },
+        {
+          "Ar": "كم تزيد تكلفة استبدال دفتر عادي بآخر مزخرف؟",
+          "En": "How much extra does replacing one plain notebook with a decorated one cost?"
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "لو كانت كلها عادية لدُفع $8\\times4=32$ وحدة نقدية.",
+            "En": "If all were plain, the cost would be $8\\times4=32$ currency units."
+          },
+          {
+            "Ar": "الزيادة الكلية $41-32=9$، والزيادة لكل دفتر مزخرف $7-4=3$.",
+            "En": "Total extra cost is $41-32=9$, and extra cost per decorated notebook is $7-4=3$."
+          },
+          {
+            "Ar": "عدد الدفاتر المزخرفة $9/3=3$.",
+            "En": "The number of decorated notebooks is $9/3=3$."
+          }
+        ],
+        "result": {
+          "Ar": "3",
+          "En": "3"
+        },
+        "verification": {
+          "Ar": "خمسة عادية وثلاثة مزخرفة: $5+3=8$ و$5\\times4+3\\times7=41$.",
+          "En": "Five plain and three decorated: $5+3=8$ and $5\\times4+3\\times7=41$."
+        },
+        "unit": {
+          "Ar": "دفاتر",
+          "En": "notebooks"
+        },
+        "commonError": {
+          "Ar": "اعتبار الزيادة الكلية عدداً للدفاتر بدلاً من قسمتها على الزيادة لكل دفتر.",
+          "En": "Treats the total extra cost as a notebook count instead of dividing by the per-item increment."
+        }
+      },
+      "options": [
+        {
+          "value": "5",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب عدد الدفاتر العادية، وهو 8 ناقص 3.",
+            "En": "Reports the plain notebook count, 8 minus 3."
+          }
+        },
+        {
+          "value": "9",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "حسب الزيادة النقدية 41 ناقص 32، ولم يقسمها على فرق السعر.",
+            "En": "Computes the extra cost 41 minus 32 without dividing by the price difference."
+          }
+        },
+        {
+          "value": "3",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "8",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "اعتبر جميع الدفاتر مزخرفة، وهذا يكلف 56 لا 41.",
+            "En": "Assumes all notebooks are decorated, which costs 56 rather than 41."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Changed Omar's unit price from 8 to 11; original total difference 2 also equaled the unit-price difference, allowing a wrong method to yield the correct answer. New total difference 14 differs from quantity gap 1 and unit-price gap 5; adjusted distractors and solution.",
+        "Make total-cost comparison explicit in Arabic; generalize formula and verify wrong shortcuts cannot equal the key.",
+        "SUPERSEDING PRACTICE REDESIGN: Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729."
+      ],
+      "sourceHolds": [
+        "Fresh global/internal/addition rescreen and grade 4 reserve allocation pending."
+      ],
+      "visualRecommendation": null,
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g64",
+      "groupIndex": 64,
+      "sourceProblemIds": [
+        21,
+        61
+      ],
+      "sourceExample": {
+        "id": 21,
+        "stage": 3,
+        "category": 9
+      },
+      "classificationProposal": {
+        "skill": {
+          "Ar": "حل معادلات لوغاريتمية بالعلاقة العكسية وقانون خارج القسمة",
+          "En": "Solving logarithmic equations using inverse forms and the quotient law"
+        },
+        "difficulty": "medium",
+        "gradeProposal": "Grade 12, category 86, skill 313; quotient law skill 315 supports prerequisite; offline proposal only.",
+        "status": "PROVISIONAL_SCOPE_MATCH_IMPORT_HOLD"
+      },
+      "title": {
+        "Ar": "معادلة لوغاريتمية بأساس كسري",
+        "En": "Logarithmic equation with a reciprocal base"
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\log_{\\frac12}(x+3)=1+\\log_{\\frac12}(3x-1)$ في مجموعة الأعداد الحقيقية.",
+        "En": "Solve $\\log_{\\frac12}(x+3)=1+\\log_{\\frac12}(3x-1)$ over the reals."
+      },
+      "lawLatex": "\\log_b u-\\log_b v=c\\iff \\frac{u}{v}=b^c\\quad(u,v>0,\\ b>0,\\ b\\ne1)",
+      "idea": {
+        "Ar": "نحدد المجال، ثم نحول فرق اللوغاريتمين إلى لوغاريتم خارج القسمة ونستعمل العلاقة العكسية بين اللوغاريتم والقوة.",
+        "En": "Determine the domain, combine the difference of logarithms using the quotient rule, then use the inverse exponential relationship."
+      },
+      "hints": [
+        {
+          "Ar": "يجب أن يكون مدخلا اللوغاريتمين موجبين معاً.",
+          "En": "Both logarithm arguments must be positive."
+        },
+        {
+          "Ar": "انقل اللوغاريتم الثاني إلى الطرف الأيسر، ثم استعمل قانون خارج القسمة.",
+          "En": "Move the second logarithm to the left and apply the quotient law."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "شرط المجال $x+3>0$ و$3x-1>0$، أي $x>\\frac13$.",
+            "En": "The domain requires $x+3>0$ and $3x-1>0$, hence $x>\\frac13$."
+          },
+          {
+            "Ar": "ننقل الحد اللوغاريتمي الثاني: $\\log_{\\frac12}\\left(\\frac{x+3}{3x-1}\\right)=1$.",
+            "En": "Move the second logarithm: $\\log_{\\frac12}\\left(\\frac{x+3}{3x-1}\\right)=1$."
+          },
+          {
+            "Ar": "إذن $\\frac{x+3}{3x-1}=\\frac12$، ومنه $2(x+3)=3x-1$.",
+            "En": "Thus $\\frac{x+3}{3x-1}=\\frac12$, giving $2(x+3)=3x-1$."
+          },
+          {
+            "Ar": "بالتبسيط $2x+6=3x-1$، ومنه $x=7$، وهو ضمن المجال.",
+            "En": "Simplifying gives $2x+6=3x-1$, so $x=7$, in the domain."
+          }
+        ],
+        "result": {
+          "Ar": "7",
+          "En": "7"
+        },
+        "verification": {
+          "Ar": "عند $x=7$، المدخلان 10 و20 موجبان، والنسبة $\\frac{10}{20}=\\frac12$؛ إذن فرق اللوغاريتمين يساوي 1. والتحويلات السابقة تكافؤية ضمن المجال.",
+          "En": "At $x=7$, both arguments 10 and 20 are positive, and $\\frac{10}{20}=\\frac12$, so the logarithm difference is 1. The preceding transformations are equivalent on the domain."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "قلب قيمة القوة عند تحويل المعادلة اللوغاريتمية إلى أسية.",
+          "En": "Inverting the exponential value when converting the logarithmic equation."
+        }
+      },
+      "options": [
+        {
+          "value": "1",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "استعمل النسبة 2 بدلاً من $\\frac12$، فحل $x+3=2(3x-1)$ وحصل على 1.",
+            "En": "Uses ratio 2 instead of $\\frac12$, solving $x+3=2(3x-1)$ to obtain 1."
+          }
+        },
+        {
+          "value": "7",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "2",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "أهمل الثابت 1 وساوى المدخلين: $x+3=3x-1$.",
+            "En": "Drops the constant 1 and equates the arguments: $x+3=3x-1$."
+          }
+        },
+        {
+          "value": "5",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "غيّر إشارة الثابت في الطرف الأيمن عند الضرب التبادلي، فكتب $2x+6=3x+1$.",
+            "En": "Changes the sign of the right-hand constant during cross multiplication, writing $2x+6=3x+1$."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Clarified -4 as reporting negative base magnitude; retained prerequisite hold.",
+        "Clarify first hint and derive the -4 misconception with a countercheck.",
+        "SUPERSEDING REDESIGN: reciprocal-power evaluation duplicated #637 in pedagogical structure; replace with reciprocal-base inequality requiring domain, monotonicity and boundary reasoning. Source IDs retained only for provenance.",
+        "SUPERSEDING CURRICULUM REDESIGN: Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments."
+      ],
+      "sourceHolds": [
+        "Fresh global and addition cross-screen required after second redesign; exact equation scope fits eligible skill 313, subject to verification and allocation."
+      ],
+      "visualRecommendation": null,
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g66",
+      "groupIndex": 66,
+      "sourceProblemIds": [
+        157,
+        169,
+        181,
+        193,
+        205
+      ],
+      "sourceExample": {
+        "id": 157,
+        "stage": 1,
+        "category": 3
+      },
+      "classificationProposal": {
+        "skill": {
+          "Ar": "تحويل الوحدات المركبة للأطوال",
+          "En": "Mixed-unit length conversion"
+        },
+        "difficulty": "medium",
+        "gradeProposal": "Grade 3 or 4 candidate; verify unit conversion curriculum",
+        "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
+      },
+      "title": {
+        "Ar": "تحويل طول بوحدتين إلى السنتيمتر",
+        "En": "Converting a mixed-unit length to centimeters"
+      },
+      "question": {
+        "Ar": "طول شريطٍ متران و35 سنتيمتراً. ما طوله بالسنتيمترات؟",
+        "En": "A ribbon is 2 meters and 35 centimeters long. What is its length in centimeters?"
+      },
+      "lawLatex": "1\\,\\mathrm{m}=100\\,\\mathrm{cm}",
+      "idea": {
+        "Ar": "نوحد الوحدات أولاً ثم نجمع الجزأين.",
+        "En": "Convert to a common unit before adding the parts."
+      },
+      "hints": [
+        {
+          "Ar": "كم سنتيمتراً في المتر الواحد؟",
+          "En": "How many centimeters are in one meter?"
+        },
+        {
+          "Ar": "حوّل المترين إلى سنتيمترات ثم أضف الجزء الآخر.",
+          "En": "Convert the two meters to centimeters, then add the remaining part."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "متران يساويان $2\\times100=200$ سم.",
+            "En": "Two meters equal $2\\times100=200$ cm."
+          },
+          {
+            "Ar": "الطول الكلي $200+35=235$ سم.",
+            "En": "The total length is $200+35=235$ cm."
+          }
+        ],
+        "result": {
+          "Ar": "235",
+          "En": "235"
+        },
+        "verification": {
+          "Ar": "بقسمة 235 على 100 نحصل على مترين كاملين وباقٍ قدره 35 سنتيمتراً، وهو الطول الأصلي.",
+          "En": "Dividing 235 by 100 gives two whole meters with a remainder of 35 centimeters, reproducing the original mixed length."
+        },
+        "unit": {
+          "Ar": "سم",
+          "En": "cm"
+        },
+        "commonError": {
+          "Ar": "جمع الأعداد قبل توحيد الوحدات.",
+          "En": "Adds numbers before converting units."
+        }
+      },
+      "options": [
+        {
+          "value": "37",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$2+35=37$؛ جمع دون تحويل المتر.",
+            "En": "$2+35=37$: adds without converting meters."
+          }
+        },
+        {
+          "value": "55",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$2\\times10+35=55$؛ استخدم 10 بدلاً من 100.",
+            "En": "$2\\times10+35=55$: uses 10 instead of 100."
+          }
+        },
+        {
+          "value": "235",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "200",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$2\\times100=200$؛ أهمل 35 سم.",
+            "En": "$2\\times100=200$: omits the 35 cm."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Replaced ambiguous 2035 concatenation with reproducible factor-of-ten error 55.",
+        "Use general unit conversion law, independent reverse verification and nonrevealing visual."
+      ],
+      "sourceHolds": [
+        "Arabic metre noun inflection: #157 dual, #169/#181 plural; use correct wording without changing quantities."
+      ],
+      "visualRecommendation": {
+        "Ar": "شريط تخطيطي مقسم إلى جزأين مع الوسمين 2 m و35 cm. لا تعرض تدريجاً أو العدد المحول أو الطول الكلي.",
+        "En": "Schematic segmented ribbon labeled 2 m and 35 cm. Omit scale ticks, converted length, and total."
+      },
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    },
+    {
+      "draftKey": "diversity-g68",
+      "groupIndex": 68,
+      "sourceProblemIds": [
+        472,
+        503
+      ],
+      "sourceExample": {
+        "id": 472,
+        "stage": 1,
+        "category": 21
+      },
+      "classificationProposal": {
+        "skill": {
+          "Ar": "مقارنة الكسور بمقامات مختلفة",
+          "En": "Unlike-denominator fraction comparison"
+        },
+        "difficulty": "medium",
+        "gradeProposal": "Grade 5 candidate; verify common-denominator prerequisite",
+        "status": "PROVISIONAL_GRADE_AND_CATEGORY_MAPPING_NOT_VERIFIED"
+      },
+      "title": {
+        "Ar": "مقارنة كسرين مختلفي المقام",
+        "En": "Comparing fractions with different denominators"
+      },
+      "question": {
+        "Ar": "أي الكسرين أكبر: $\\frac{5}{12}$ أم $\\frac{4}{9}$؟",
+        "En": "Which fraction is greater: $\\frac{5}{12}$ or $\\frac{4}{9}$?"
+      },
+      "lawLatex": "\\frac ab<\\frac cd\\iff ad<bc,\\quad b,d>0",
+      "idea": {
+        "Ar": "نقارن كسرين لهما مقام موجب باستعمال الضرب التبادلي أو توحيد المقامين.",
+        "En": "Compare fractions with positive denominators by cross multiplication or a common denominator."
+      },
+      "hints": [
+        {
+          "Ar": "لا يكفي النظر إلى البسطين لأن المقامين مختلفان.",
+          "En": "Looking only at the numerators is not enough because the denominators differ."
+        },
+        {
+          "Ar": "أوجد مقاماً مشتركاً للكسرين أو استعمل الضرب التبادلي ثم قارن.",
+          "En": "Find a common denominator or use cross multiplication, then compare."
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "Ar": "$\\frac5{12}=\\frac{15}{36}$ و$\\frac49=\\frac{16}{36}$.",
+            "En": "$\\frac5{12}=\\frac{15}{36}$ and $\\frac49=\\frac{16}{36}$."
+          },
+          {
+            "Ar": "بما أن $15<16$ فإن $\\frac5{12}<\\frac49$.",
+            "En": "Since $15<16$, $\\frac5{12}<\\frac49$."
+          }
+        ],
+        "result": {
+          "Ar": "\\frac{4}{9}",
+          "En": "\\frac{4}{9}"
+        },
+        "verification": {
+          "Ar": "$5\\times9=45$ و$4\\times12=48$؛ وبما أن $45<48$ فإن الكسر الثاني أكبر.",
+          "En": "$5\\times9=45$ and $4\\times12=48$; since $45<48$, the second fraction is larger."
+        },
+        "unit": {
+          "Ar": "بلا وحدة قياس",
+          "En": "Dimensionless"
+        },
+        "commonError": {
+          "Ar": "مقارنة البسطين فقط دون المقامين.",
+          "En": "Compares numerators without considering denominators."
+        }
+      },
+      "options": [
+        {
+          "value": "\\frac{5}{12}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "$5>4$؛ اختار الكسر الأول اعتماداً على البسط وحده.",
+            "En": "$5>4$: chooses the first fraction from numerators alone."
+          }
+        },
+        {
+          "value": "\\frac{4}{9}",
+          "isCorrect": true,
+          "distractorReason": null
+        },
+        {
+          "value": "\\text{متساويان (Equal)}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "قرّب $\\frac{5}{12}\\approx0.4167$ و$\\frac49\\approx0.4444$ إلى أقرب عُشر، فظهر كلاهما 0.4؛ لكن تساوي التقريب لا يعني تساوي القيمتين الدقيقتين.",
+            "En": "Rounds $\\frac{5}{12}\\approx0.4167$ and $\\frac49\\approx0.4444$ to the nearest tenth, obtaining 0.4 for both; equal rounded values do not imply exact equality."
+          }
+        },
+        {
+          "value": "\\text{لا يمكن المقارنة (Cannot compare)}",
+          "isCorrect": false,
+          "distractorReason": {
+            "Ar": "ظن أن اختلاف المقامين يمنع المقارنة دون محاولة توحيدهما.",
+            "En": "Assumes unequal denominators prevent comparison without attempting a common denominator."
+          }
+        }
+      ],
+      "candidateChanges": [
+        "Made equality distractor reproducible by rounding to one decimal place. Text choices require localization check.",
+        "Avoid giving common denominator in hint, canonicalize solution result to key notation, explicitly validate rounded-equality error; retain localized-option hold."
+      ],
+      "sourceHolds": [
+        "Check localized text-option representation and semantic overlap.",
+        "Two text alternatives remain bilingual combined strings; do not import without validating localized option schema and actual rendering."
+      ],
+      "visualRecommendation": null,
+      "status": "COMPLETE_EDUCATIONAL_DRAFT_IMPORT_HOLD"
+    }
+  ],
+  "holds": [
+    "No production writes or source replacements. Grade proposals are not verified against live taxonomy. Full independent 65-row QA, global semantic comparison, localized text options, rendering and import checks remain pending.",
+    "Groups 63 and 65 alias 66; group 67 aliases 48. No independent drafts for aliases."
+  ],
+  "independentContentQA": {
+    "status": "REVIEWED_CORRECTED_OFFLINE_IMPORT_HOLD",
+    "sourceHead": "cc2298a8fd6a8a9d31e0d12f9ec075b9479c6ddb",
+    "originalBlob": "aa82303bf2ddcfdd6307ac4dd0a57e392e7efb9a",
+    "summary": {
+      "rowsReviewed": 5,
+      "optionsReviewed": 20,
+      "wrongReasonsReviewedBilingually": 15,
+      "rowsCorrected": 5,
+      "answerKeysChanged": 2
+    },
+    "entries": [
+      {
+        "group": 61,
+        "draftKey": "diversity-g61",
+        "derivation": "11²-6²=85; positive square root",
+        "correctKey": "\\sqrt{85}",
+        "keyMatches": true,
+        "wrongOptionEvidence": [
+          {
+            "value": "5",
+            "derivation": "11-6=5",
+            "bilingual": true
+          },
+          {
+            "value": "\\sqrt{157}",
+            "derivation": "sqrt(121+36)=sqrt157",
+            "bilingual": true
+          },
+          {
+            "value": "85",
+            "derivation": "121-36 without root",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Strengthen verification using substitution and bounds; specify units and nonrevealing diagram."
+        ],
+        "sourceHolds": []
+      },
+      {
+        "group": 62,
+        "draftKey": "diversity-g62",
+        "derivation": "(41-8*4)/(7-4)=3; 5*4+3*7=41",
+        "correctKey": "3",
+        "keyMatches": true,
+        "wrongOptionEvidence": [
+          {
+            "value": "5",
+            "derivation": "plain count 8-3",
+            "bilingual": true
+          },
+          {
+            "value": "9",
+            "derivation": "41-32",
+            "bilingual": true
+          },
+          {
+            "value": "8",
+            "derivation": "all decorated costs 56",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Superseding practice redesign and independent option review: Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729."
+        ],
+        "sourceHolds": [
+          "Fresh global/internal/addition rescreen and grade 4 reserve allocation pending."
+        ]
+      },
+      {
+        "group": 64,
+        "draftKey": "diversity-g64",
+        "derivation": "x>1/3; log base 1/2 of (x+3)/(3x-1)=1; 2x+6=3x-1; x=7; both arguments positive; equivalence on domain.",
+        "correctKey": "7",
+        "keyMatches": true,
+        "wrongOptionEvidence": [
+          {
+            "value": "1",
+            "derivation": "(x+3)/(3x-1)=2 -> x=1",
+            "bilingual": true
+          },
+          {
+            "value": "2",
+            "derivation": "x+3=3x-1 -> x=2",
+            "bilingual": true
+          },
+          {
+            "value": "5",
+            "derivation": "2x+6=3x+1 -> x=5",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Superseding curriculum redesign and independent option review: Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments."
+        ],
+        "sourceHolds": [
+          "Fresh global and addition cross-screen required after second redesign; exact equation scope fits eligible skill 313, subject to verification and allocation."
+        ]
+      },
+      {
+        "group": 66,
+        "draftKey": "diversity-g66",
+        "derivation": "2*100+35=235; divmod(235,100)=(2,35)",
+        "correctKey": "235",
+        "keyMatches": true,
+        "wrongOptionEvidence": [
+          {
+            "value": "37",
+            "derivation": "2+35",
+            "bilingual": true
+          },
+          {
+            "value": "55",
+            "derivation": "2*10+35",
+            "bilingual": true
+          },
+          {
+            "value": "200",
+            "derivation": "2*100 only",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Use general unit conversion law, independent reverse verification and nonrevealing visual."
+        ],
+        "sourceHolds": [
+          "Arabic metre noun inflection: #157 dual, #169/#181 plural; use correct wording without changing quantities."
+        ]
+      },
+      {
+        "group": 68,
+        "draftKey": "diversity-g68",
+        "derivation": "5/12=15/36; 4/9=16/36; 45<48",
+        "correctKey": "\\frac{4}{9}",
+        "keyMatches": true,
+        "wrongOptionEvidence": [
+          {
+            "value": "\\frac{5}{12}",
+            "derivation": "numerators alone 5>4",
+            "bilingual": true
+          },
+          {
+            "value": "\\text{متساويان (Equal)}",
+            "derivation": "round both to tenths: 0.4",
+            "bilingual": true
+          },
+          {
+            "value": "\\text{لا يمكن المقارنة (Cannot compare)}",
+            "derivation": "incorrect assumption; common denominator36 gives valid comparison",
+            "bilingual": true
+          }
+        ],
+        "bilingualFieldsPresent": true,
+        "distinctOptionValues": true,
+        "oneCorrect": true,
+        "delimiterParity": true,
+        "manualSolutionLawHintReview": "PASS_CONTENT_ONLY",
+        "changes": [
+          "Avoid giving common denominator in hint, canonicalize solution result to key notation, explicitly validate rounded-equality error; retain localized-option hold."
+        ],
+        "sourceHolds": [
+          "Check localized text-option representation and semantic overlap.",
+          "Two text alternatives remain bilingual combined strings; do not import without validating localized option schema and actual rendering."
+        ]
+      }
+    ],
+    "holds": [
+      "No visual LaTeX or diagram rendering executed.",
+      "Grade proposals remain provisional; group68 localized option schema and rendering not verified.",
+      "Global semantic overlap and import contract remain unverified.",
+      "No production writes."
+    ],
+    "supersedingRedesign": {
+      "group": 64,
+      "priorBlob": "5587c0560f5393c995b0d69f349a7ed0ddcbdcc3",
+      "priorKey": "-2",
+      "newKey": "(2,11]",
+      "reason": "Insufficient educational diversity against live #637.",
+      "targetedScreen": {
+        "category9LogRows": 7,
+        "allBankKeywordMatches": 33,
+        "additionFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+        "additionBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+        "additionRowsReviewed": 9,
+        "finding": "No equivalent reciprocal-base logarithmic inequality in targeted keyword results or V118. #1723 evaluates reciprocal-base log; #1720/#2630 solve log equations."
+      },
+      "hold": "Refresh unified index and global comparison; taxonomy and rendering pending."
+    },
+    "curriculumRedesign": {
+      "group": 64,
+      "previousBlob": "816b8ff4b4739a93df8befd7b379d278bc70d857",
+      "priorKey": "(2,11]",
+      "newKey": "7",
+      "reason": "Replace inequality outside exact published skill scope with equation explicitly within skill 313; differs from #1720/#2630 product-log equations and V124 balanced-product equation through reciprocal base and ratio of two variable arguments.",
+      "screen": "35 live primary skill examples and V118/V124 log additions inspected; full rescreen pending."
+    },
+    "practiceRedesigns": [
+      {
+        "group": 62,
+        "previousBlob": "a38ab4c072e2d8deb7d53ace508cb3be18d498b4",
+        "priorKey": "14",
+        "newKey": "3",
+        "reason": "Fixed total item count and exact budget require baseline cost and per-item increment; not comparison of two independent products like #2729.",
+        "screen": "Existing mapped practice examples reviewed; fresh global screen pending."
+      }
+    ]
+  }
+}

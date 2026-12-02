@@ -1,0 +1,112 @@
+{
+  "status": "SOURCE_LOCKED_OFFLINE_CANDIDATE_NOT_COMPILED_NOT_APPLIED",
+  "date": "2026-12-02",
+  "referenceMainCommit": "c67272b6e52a673851c76efa6d47ce3b43df5129",
+  "bankHead": "82c05f46c9303ae885d350a0f72d11e7dd528fc7",
+  "decision": "Independent question and solution storage; no change to the existing question endpoint or HasDiagram flag. Require a correct solve in the current practice scope for all students, including premium. No preview entitlement extension. No migration or actual scene attachment in this candidate.",
+  "sources": [
+    {
+      "path": "Models/ProblemDiagram.cs",
+      "blob": "60ee84f8bbce86da540c8507b27d5beb2a61e89c"
+    },
+    {
+      "path": "Controllers/AdminProblemDiagramsController.cs",
+      "blob": "cd2b545d867167652fc15048fa27d4db92f3ca9c"
+    },
+    {
+      "path": "Data/AppDbContext.cs",
+      "blob": "d5daf687d4a586498beec42972dfd17076778439"
+    },
+    {
+      "path": "Controllers/EditorialProblemsController.HeldWording.cs",
+      "blob": "7d85312b72ab4071a91906e7e3fc379dfe89dcf1"
+    },
+    {
+      "path": "Controllers/ProblemDiagramsController.cs",
+      "blob": "f895cf6268be98638992a1d35c2afa9310a9fe5d"
+    },
+    {
+      "path": "Controllers/PremiumProblemExportController.cs",
+      "blob": "7964f7296bda7bcc510b835b3579fd5a786d0964"
+    },
+    {
+      "path": "Services/TrackPractice.cs",
+      "blob": "38ad94de1d4db25f39c604a8bbbd5250a6b9adf3"
+    },
+    {
+      "path": "Services/LearningTrackService.cs",
+      "blob": "8bb91328894063d6314903904fbeebdef8797cbf"
+    },
+    {
+      "path": "Services/GeometrySceneValidator.cs",
+      "blob": "1e507ca6df4fa46fb391454f62c49ccd5e13c734"
+    },
+    {
+      "path": "Controllers/ProblemsController.cs",
+      "blob": "de0778ef314978a7acf962c8656342c014c29681"
+    }
+  ],
+  "additions": [
+    {
+      "path": "Models/ProblemSolutionDiagram.cs",
+      "content": "using System.ComponentModel.DataAnnotations;\n\nnamespace MathWorldAPI.Models\n{\n    /// <summary>\n    /// Optional answer-bearing scene, stored separately from question givens.\n    /// Old problems have no row and remain unchanged.\n    /// </summary>\n    public sealed class ProblemSolutionDiagram\n    {\n        public int ProblemId { get; set; }\n        public MathProblem Problem { get; set; } = null!;\n        public int SchemaVersion { get; set; } = 1;\n        [Required, MaxLength(30000)]\n        public string DiagramJson { get; set; } = string.Empty;\n        [Required, MaxLength(500)]\n        public string AltTextAr { get; set; } = string.Empty;\n        [Required, MaxLength(500)]\n        public string AltTextEn { get; set; } = string.Empty;\n    }\n}\n"
+    },
+    {
+      "path": "Controllers/AdminProblemSolutionDiagramsController.cs",
+      "content": "using System.ComponentModel.DataAnnotations;\nusing System.Security.Claims;\nusing System.Text.Json;\nusing MathWorldAPI.Data;\nusing MathWorldAPI.Models;\nusing MathWorldAPI.Services;\nusing Microsoft.AspNetCore.Authorization;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.EntityFrameworkCore;\n\nnamespace MathWorldAPI.Controllers\n{\n    /// <summary>\n    /// Admin-only solution geometry authoring API. Does not alter the problem, its options,\n    /// solutions, existing student attempts or stage quotas.\n    /// </summary>\n    [ApiController]\n    [Route(\"api/admin/problems\")]\n    [Authorize(Roles = \"Admin\")]\n    public sealed class AdminProblemSolutionDiagramsController : ControllerBase\n    {\n        private readonly AppDbContext _db;\n        public AdminProblemSolutionDiagramsController(AppDbContext db) => _db = db;\n\n        public sealed class UpsertDiagramRequest\n        {\n            [Required] public JsonElement Scene { get; set; }\n        }\n\n        [HttpPut(\"{problemId:int}/solution-diagram\")]\n        public async Task<IActionResult> Upsert(int problemId,\n            [FromBody] UpsertDiagramRequest request,\n            CancellationToken cancellationToken)\n        {\n            if (!await ActiveAdmin(cancellationToken)) return Forbid();\n            if (problemId <= 0) return BadRequest(new { Message = \"InvalidProblemId\" });\n\n            if (request.Scene.ValueKind != JsonValueKind.Object ||\n                !GeometrySceneValidator.TryParse(request.Scene.GetRawText(), out var scene) ||\n                !scene.TryGetProperty(\"altTextAr\", out var ar) ||\n                !scene.TryGetProperty(\"altTextEn\", out var en) ||\n                ar.ValueKind != JsonValueKind.String ||\n                en.ValueKind != JsonValueKind.String ||\n                string.IsNullOrWhiteSpace(ar.GetString()) ||\n                string.IsNullOrWhiteSpace(en.GetString()) ||\n                ar.GetString()!.Length > 500 || en.GetString()!.Length > 500)\n                return BadRequest(new { Message = \"InvalidGeometryScene\" });\n\n            if (!await _db.Problems.AnyAsync(p => p.Id == problemId, cancellationToken))\n                return NotFound(new { Message = \"ProblemNotFound\" });\n\n            // Persist only the declarative primitives. Alt text is stored separately.\n            var payload = JsonSerializer.Serialize(new\n            {\n                schemaVersion = 1,\n                viewport = scene.GetProperty(\"viewport\"),\n                objects = scene.GetProperty(\"objects\")\n            });\n            var record = await _db.ProblemSolutionDiagrams\n                .SingleOrDefaultAsync(d => d.ProblemId == problemId, cancellationToken);\n            if (record == null)\n            {\n                record = new ProblemSolutionDiagram { ProblemId = problemId };\n                _db.ProblemSolutionDiagrams.Add(record);\n            }\n\n            record.SchemaVersion = 1;\n            record.DiagramJson = payload;\n            record.AltTextAr = ar.GetString()!;\n            record.AltTextEn = en.GetString()!;\n            await _db.SaveChangesAsync(cancellationToken);\n            return Ok(new { Message = \"SolutionDiagramSaved\", ProblemId = problemId });\n        }\n\n        [HttpDelete(\"{problemId:int}/solution-diagram\")]\n        public async Task<IActionResult> Delete(int problemId,\n            CancellationToken cancellationToken)\n        {\n            if (problemId <= 0 || !await ActiveAdmin(cancellationToken))\n                return Forbid();\n\n            var record = await _db.ProblemSolutionDiagrams\n                .SingleOrDefaultAsync(d => d.ProblemId == problemId, cancellationToken);\n            if (record == null) return NotFound(new { Message = \"DiagramNotFound\" });\n            _db.ProblemSolutionDiagrams.Remove(record);\n            await _db.SaveChangesAsync(cancellationToken);\n            return NoContent();\n        }\n\n        private async Task<bool> ActiveAdmin(CancellationToken cancellationToken)\n        {\n            var id = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),\n                out var parsed) ? parsed : 0;\n            return id > 0 && await _db.Users.AsNoTracking().AnyAsync(\n                u => u.Id == id && u.Role == \"Admin\" && u.IsActive, cancellationToken);\n        }\n    }\n}\n"
+    },
+    {
+      "path": "Controllers/ProblemSolutionDiagramsController.cs",
+      "content": "using System.Security.Claims;\nusing MathWorldAPI.Data;\nusing MathWorldAPI.Helpers;\nusing MathWorldAPI.Services;\nusing Microsoft.AspNetCore.Authorization;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.AspNetCore.RateLimiting;\nusing Microsoft.EntityFrameworkCore;\n\nnamespace MathWorldAPI.Controllers;\n\n[ApiController]\n[Route(\"api/problems\")]\n[Authorize(Roles = \"Student\")]\n[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]\npublic sealed class ProblemSolutionDiagramsController(\n    AppDbContext db, IConfiguration configuration,\n    ProblemCategoryAccessService access, LearningTrackService tracks) : ControllerBase\n{\n    [HttpGet(\"{problemId:int}/solution-diagram\")]\n    [EnableRateLimiting(\"solution-preview\")]\n    public async Task<IActionResult> Get(int problemId, CancellationToken ct)\n    {\n        if (problemId <= 0) return BadRequest(new { Message = \"InvalidProblemId\" });\n        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uid) || uid <= 0)\n            return Unauthorized();\n\n        var problem = await db.Problems.AsNoTracking().Where(p => p.Id == problemId)\n            .Select(p => new { p.StageId, p.CategoryId }).SingleOrDefaultAsync(ct);\n        if (problem is null) return NotFound(new { Message = \"ProblemNotFound\" });\n        if (!await access.CanReadProblemAsync(User, problem.StageId, problem.CategoryId, ct))\n            return StatusCode(403, new { Message = \"CategoryLocked\" });\n\n        var membership = await tracks.ResolvePracticeAccessAsync(User, problemId, ct);\n        if (!membership.Allowed || (TrackPractice.Enabled(configuration) && membership.TrackId is null))\n            return StatusCode(403, new { Message = \"CurrentTrackOnly\" });\n\n        var scope = TrackPractice.Scope(configuration, membership.TrackId);\n        var progress = TrackPractice.For(db, scope).AsNoTracking();\n\n        // Never load answer-bearing geometry or either localized alt text\n        // before the authenticated student's current-scope correct solve.\n        // Query the authorization and scene together, not via a client flag.\n        var record = await db.ProblemSolutionDiagrams.AsNoTracking()\n            .Where(d => d.ProblemId == problemId &&\n                d.Problem.StageId == problem.StageId &&\n                d.Problem.CategoryId == problem.CategoryId &&\n                db.Users.Any(u => u.Id == uid && u.IsActive && u.Role == \"Student\" &&\n                    (membership.TrackId == null || u.CurrentTrackId == membership.TrackId)) &&\n                progress.Any(x => x.UserId == uid && x.ProblemId == d.ProblemId &&\n                    x.IsSolved && x.IsCorrect && x.Attempts > 0))\n            .Select(d => new { d.SchemaVersion, d.DiagramJson, d.AltTextAr, d.AltTextEn })\n            .SingleOrDefaultAsync(ct);\n\n        // Identical response for absent scenes and unsuccessful attempts;\n        // never reveal the scene's existence to an unsolved learner.\n        if (record is null) return NotFound(new { Message = \"SolutionDiagramUnavailable\" });\n        if (record.SchemaVersion != 1 || record.DiagramJson.Length > 30000 ||\n            !GeometrySceneValidator.TryParseStored(record.DiagramJson, record.AltTextAr, record.AltTextEn, out var parsed))\n            return NotFound(new { Message = \"SolutionDiagramUnavailable\" });\n\n        return Ok(LanguageHelper.SuccessResponse(new\n        {\n            schemaVersion = 1,\n            viewport = parsed.GetProperty(\"viewport\"),\n            objects = parsed.GetProperty(\"objects\"),\n            altTextAr = record.AltTextAr,\n            altTextEn = record.AltTextEn\n        }, \"Success\", LanguageHelper.GetLanguageFromRequest(Request)));\n    }\n}\n"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "Data/AppDbContext.cs",
+      "sourceBlob": "d5daf687d4a586498beec42972dfd17076778439",
+      "replacements": [
+        {
+          "before": "        public DbSet<ProblemDiagram> ProblemDiagrams => Set<ProblemDiagram>();",
+          "after": "        public DbSet<ProblemDiagram> ProblemDiagrams => Set<ProblemDiagram>();\n        public DbSet<ProblemSolutionDiagram> ProblemSolutionDiagrams => Set<ProblemSolutionDiagram>();"
+        },
+        {
+          "before": "            modelBuilder.Entity<ProblemDiagram>()\n                .Property(diagram => diagram.AltTextEn)\n                .HasMaxLength(500).IsRequired();",
+          "after": "            modelBuilder.Entity<ProblemDiagram>()\n                .Property(diagram => diagram.AltTextEn)\n                .HasMaxLength(500).IsRequired();\n\n            modelBuilder.Entity<ProblemSolutionDiagram>()\n                .HasKey(diagram => diagram.ProblemId);\n            modelBuilder.Entity<ProblemSolutionDiagram>()\n                .HasOne(diagram => diagram.Problem)\n                .WithOne()\n                .HasForeignKey<ProblemSolutionDiagram>(diagram => diagram.ProblemId)\n                .OnDelete(DeleteBehavior.Cascade);\n            modelBuilder.Entity<ProblemSolutionDiagram>()\n                .Property(diagram => diagram.DiagramJson)\n                .HasMaxLength(30000).IsRequired();\n            modelBuilder.Entity<ProblemSolutionDiagram>()\n                .Property(diagram => diagram.AltTextAr)\n                .HasMaxLength(500).IsRequired();\n            modelBuilder.Entity<ProblemSolutionDiagram>()\n                .Property(diagram => diagram.AltTextEn)\n                .HasMaxLength(500).IsRequired();"
+        }
+      ]
+    },
+    {
+      "path": "Controllers/EditorialProblemsController.HeldWording.cs",
+      "sourceBlob": "7d85312b72ab4071a91906e7e3fc379dfe89dcf1",
+      "replacements": [
+        {
+          "before": "            await db.ProblemDiagrams.AnyAsync(x=>x.ProblemId==id,ct)||",
+          "after": "            await db.ProblemDiagrams.AnyAsync(x=>x.ProblemId==id,ct)||\n            await db.ProblemSolutionDiagrams.AnyAsync(x=>x.ProblemId==id,ct)||"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "sourceReplacementsUnique": 3,
+    "questionControllerChanged": false,
+    "solutionScenePayloadsIncluded": 0,
+    "realSceneAttachments": 0,
+    "compileExecuted": false,
+    "httpTestsExecuted": false,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "requiredTests": [
+    "Use a disposable DB and a synthetic solution scene only. Generate/review EF migration and snapshot in isolated workspace; verify old question rows unchanged.",
+    "Anonymous and nonstudent rejected; inactive student rejected; category locked and other track rejected; wrong attempt/zero attempts/another student/another scope/reset rejected; no selected track in isolation mode rejected.",
+    "Correct solve in current scope reveals scene and both alt texts. Absent and unsolved return identical 404. Verify no cache; question endpoint and HasDiagram never contain or infer solution-only data.",
+    "Admin upsert/delete only solution slot, reject nonadmin and invalid scene, check independent question/solution coexistence. Ensure history guards count both; verify cascade and duplicate constraint.",
+    "Web/Flutter fetch only after solve, clear state on reset/track/user change, handle 404. Export placement must be separately adapted to solution section, not question section; no change to existing export contract yet.",
+    "Review active student access and revocation semantics against current source; test race/revocation cases. No merge or migration until explicit authorization."
+  ],
+  "limitations": [
+    "This is source code stored in an offline JSON candidate, not executable repository code or an implemented migration.",
+    "No .NET compilation, migration or HTTP regression in this turn. No claim that 38 solution diagrams are released or accepted.",
+    "Keep all actual solution-only references detached. Any existing answer-bearing content must remain out of question slot; scope audit of other read paths required before release."
+  ]
+}

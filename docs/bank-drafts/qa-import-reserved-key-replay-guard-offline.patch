@@ -1,0 +1,111 @@
+diff --git a/Controllers/EditorialProblemsController.cs b/Controllers/EditorialProblemsController.cs
+--- a/Controllers/EditorialProblemsController.cs
++++ b/Controllers/EditorialProblemsController.cs
+@@ -408,1 +408,28 @@
+-    // Preview first, then confirm. Only Admin can import a prepared content batch;
++    // This guard applies only to the generic addition import route. Dedicated
++    // interactive and amendment routes retain their own server-generated keys.
++    private static bool IsReservedAdditionImportKey(string key)=>
++        key.StartsWith("wizard-",StringComparison.Ordinal)||
++        key.StartsWith("amend-",StringComparison.Ordinal)||
++        key.StartsWith("g1-amend-",StringComparison.Ordinal);
++
++    private static bool SameAdditionImport(CurriculumDraftItem existing,string skillKey,WizardProblem incoming)
++    {
++        if(existing.SourceProblemId.HasValue||existing.SourceFingerprint is not null||
++            existing.TopicProposalId.HasValue||string.IsNullOrWhiteSpace(existing.WizardJson)||
++            !string.Equals(existing.PrimarySkillKey,skillKey,StringComparison.Ordinal))return false;
++        try
++        {
++            var stored=WizardProblemContract.Read(existing.WizardJson);
++            if(stored is null||stored.TrackIds is null||incoming.TrackIds is null)return false;
++            // Taxonomy resolution may return the same track set in a different order.
++            // Do not normalize options, stems, solutions, hints, or any other content.
++            if(stored.TrackIds.Distinct().Count()!=stored.TrackIds.Length||
++                incoming.TrackIds.Distinct().Count()!=incoming.TrackIds.Length)return false;
++            var a=stored with{TrackIds=stored.TrackIds.Order().ToArray()};
++            var b=incoming with{TrackIds=incoming.TrackIds.Order().ToArray()};
++            return WizardProblemContract.Serialize(a)==WizardProblemContract.Serialize(b);
++        }
++        catch(JsonException){return false;}
++    }
++
++    // Preview first, then confirm. Only Admin can import a prepared content batch;
+@@ -417,2 +444,3 @@
+-                !System.Text.RegularExpressions.Regex.IsMatch(x.ContentKey,"^[a-z0-9][a-z0-9-]{0,99}$")||
+-                !WizardProblemContract.Text(x.PrimarySkillKey,160)||x.Content is null||x.ProposedTrackCodes is null||
++                !System.Text.RegularExpressions.Regex.IsMatch(x.ContentKey,"^[a-z0-9][a-z0-9-]{0,99}$")||
++                IsReservedAdditionImportKey(x.ContentKey)||
++                !WizardProblemContract.Text(x.PrimarySkillKey,160)||x.Content is null||x.ProposedTrackCodes is null||
+@@ -431,7 +459,3 @@
+-            if(existing is not null)
+-            {
+-                // Do not overwrite an existing draft, including published/withdrawn.
+-                results.Add(new{row.ContentKey,Status="AlreadyExists",DraftId=(long?)existing.Id,Errors=Array.Empty<string>()});
+-                continue;
+-            }
+-            var errors=new List<string>();
++            // Resolve the stable taxonomy before classifying a replay. A reused key
++            // is not evidence that the submitted content matches the persisted draft.
++            var errors=new List<string>();
+@@ -447,2 +471,14 @@
+-                p=p with{PrimarySkillId=skill.Id,TrackIds=ids};
+-                var draft=new CurriculumDraftItem{OwnerUserId=ActorId,ContentKey=row.ContentKey,PrimarySkillKey=row.PrimarySkillKey,EditorialStatus="Draft"};
++                p=p with{PrimarySkillId=skill.Id,TrackIds=ids};
++                if(existing is not null)
++                {
++                    if(errors.Count==0 && SameAdditionImport(existing,row.PrimarySkillKey,p))
++                    {
++                        results.Add(new{row.ContentKey,Status="AlreadyExists",DraftId=(long?)existing.Id,Errors=Array.Empty<string>()});
++                        continue;
++                    }
++                    errors.Add("EditorialImportKeyContentConflict");
++                    failed=true;
++                    results.Add(new{row.ContentKey,Status="Invalid",DraftId=(long?)null,Errors=errors.ToArray()});
++                    continue;
++                }
++                var draft=new CurriculumDraftItem{OwnerUserId=ActorId,ContentKey=row.ContentKey,PrimarySkillKey=row.PrimarySkillKey,EditorialStatus="Draft"};
+diff --git a/tests/integration_editorial_wizard.py b/tests/integration_editorial_wizard.py
+--- a/tests/integration_editorial_wizard.py
++++ b/tests/integration_editorial_wizard.py
+@@ -303,3 +303,37 @@
+-    assert expect("POST",root,200,{"Items":[row],"Confirm":True},admin)["Created"]==0
+-    did=saved["DraftIds"][0]
+-    d=expect("GET",f"/api/editorial/problems/{did}",200,token=admin)
++    replay=expect("POST",root,200,{"Items":[row],"Confirm":True},admin)
++    assert replay["Created"]==0 and replay["Items"][0]["Status"]=="AlreadyExists"
++    did=saved["DraftIds"][0]
++    # The test suite is disposable CI only; never invoke these cases on production.
++    original_json=sql(f'SELECT "WizardJson" FROM "CurriculumDraftItems" WHERE "Id"={did}')
++    draft_count=sql('SELECT COUNT(*) FROM "CurriculumDraftItems"')
++    for prefix in ("wizard-","amend-","g1-amend-"):
++        for confirm in (False,True):
++            bad=copy.deepcopy(row)
++            bad["ContentKey"]=prefix+"ci-import-reserved"
++            bad["Content"]["Solution"]["Unit"]={"Ar":"","En":""}
++            expect("POST",root,400,{"Items":[bad],"Confirm":confirm},admin)
++    for mutation in ("question","solution","options","skill","track"):
++        bad=copy.deepcopy(row)
++        if mutation=="question":
++            bad["Content"]["Question"]["En"]="Different content under the same key"
++        elif mutation=="solution":
++            bad["Content"]["Solution"]["Verification"]["En"]="Changed verification"
++        elif mutation=="options":
++            bad["Content"]["Options"].reverse()
++        elif mutation=="skill":
++            bad["PrimarySkillKey"]="ci-nonexistent-skill"
++        elif mutation=="track":
++            bad["ProposedTrackCodes"]=["ci-nonexistent-track"]
++        for confirm in (False,True):
++            expect("POST",root,400,{"Items":[bad],"Confirm":confirm},admin)
++    # A conflict in a mixed batch must not create even its otherwise valid new row.
++    changed=copy.deepcopy(row)
++    changed["Content"]["Solution"]["Verification"]["En"]="Conflicting content"
++    fresh=copy.deepcopy(row)
++    fresh["ContentKey"]="ci-import-atomic-fresh"
++    fresh["Content"]["Question"]={"Ar":"ما ناتج 15 + 7 في اختبار الدفعة الذرية؟","En":"What is 15 + 7 in the atomic import fixture?"}
++    expect("POST",root,400,{"Items":[fresh,changed],"Confirm":True},admin)
++    assert sql('SELECT COUNT(*) FROM "CurriculumDraftItems"')==draft_count
++    assert sql(f'SELECT "WizardJson" FROM "CurriculumDraftItems" WHERE "Id"={did}')==original_json
++    assert sql('SELECT COUNT(*) FROM "Problems"')==before
++    d=expect("GET",f"/api/editorial/problems/{did}",200,token=admin)

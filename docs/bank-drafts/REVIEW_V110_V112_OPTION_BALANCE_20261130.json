@@ -1,0 +1,2698 @@
+{
+  "status": "OFFLINE_REVIEW_PROPOSAL_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseCommit": "6e372d665a53f0b603117921e08e2ed2a5a1b907",
+  "previousReviewCommit": "62cede5ec4b502a55e7af1d189b1b08b404b8f10",
+  "scope": "V110–V112; 18 offline candidates only",
+  "checks": {
+    "uniqueKeys": 18,
+    "uniqueArabicStems": 18,
+    "uniqueEnglishStems": 18,
+    "fourDistinctOptionStringsAndOneKey": 18,
+    "scopeAndStructuredMetadataConsistency": 18,
+    "correctAnswerPreservedInProposedReordering": 18,
+    "independentlyRecomputedKeys": [
+      [
+        "4",
+        "6",
+        "25\\%",
+        "6"
+      ],
+      [
+        "24",
+        "0.30",
+        "5",
+        "8",
+        "19"
+      ],
+      [
+        "11.5\\le m<12.5",
+        "(-5,2]",
+        "6",
+        "3",
+        "10",
+        "7",
+        "17.6\\le L\\le18.4",
+        "\\ge",
+        "3"
+      ]
+    ],
+    "optionPositionCountsBefore": [
+      2,
+      6,
+      6,
+      4
+    ],
+    "optionPositionCountsAfter": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "cumulativeReviewBefore": [
+      12,
+      58,
+      74,
+      23
+    ],
+    "cumulativeReviewAfter": [
+      42,
+      41,
+      42,
+      42
+    ],
+    "byBatch": [
+      {
+        "batch": "V110",
+        "before": [
+          0,
+          2,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "batch": "V111",
+        "before": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "batch": "V112",
+        "before": [
+          1,
+          3,
+          3,
+          2
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "wordingChanges": 8,
+    "changes": 16
+  },
+  "reviewNotes": [
+    "All 18 keys independently recomputed from stems. Clarified stopping records, unordered bead pairs, digit positions, rounding, explicit number line allowing negative coordinates, absolute tolerance and listed comparison signs. Equality would also satisfy the two tested values if offered, so the stem explicitly limits candidates to listed signs.",
+    "Stored order only; runtime shuffling not verified.",
+    "No full semantic comparison against live bank or other branches.",
+    "No renderer or CI execution.",
+    "Patch proposal only; original files unchanged. Revalidate source blobs and full review before use. No production writes."
+  ],
+  "changes": [
+    {
+      "key": "growth-v110-grade-8-stopped-coin-records",
+      "sourceFile": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "before": {
+        "Question": {
+          "Ar": "نرمي قطعة نقد حتى يظهر الوجه الأول مرة واحدة أو نصل إلى ثلاث رميات، أيهما أسبق. كم سجلاً مختلفاً يمكن تدوينه إذا سجلنا الرميات بالترتيب؟",
+          "En": "Toss a coin until the first heads or the third toss, whichever comes first. How many different ordered records are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نرمي قطعة نقد حتى تظهر الصورة لأول مرة أو نُتم ثلاث رميات، أيهما يحدث أولاً. كم سجلاً مختلفاً للنتائج يمكن تدوينه عند التوقف، إذا سجلنا نتائج الرميات بالترتيب؟",
+          "En": "Toss a coin until the first heads or the third toss, whichever comes first. How many different ordered records of outcomes are possible when tossing stops?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يُسقط السجل الذي لم يظهر فيه الوجه الأول.",
+              "En": "Omits the record containing no heads."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض أن التجربة تستمر ثلاث رميات دائماً.",
+              "En": "Assumes all experiments last three tosses."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد جميع السلاسل حتى الطول الثالث بما فيها ما يخالف شرط التوقف.",
+              "En": "Counts all strings up to length three, including forbidden continuations."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "sourceFile": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "before": {
+        "Question": {
+          "Ar": "نضع خرزتين في كيس من مخزون يحوي خرزاً أحمر وأزرق وأخضر، مع خرزتين على الأقل من كل لون. نميّز الأكياس بحسب اللونين فقط، ويمكن تكرار اللون. كم نوعاً من الأكياس يمكن صنعه؟",
+          "En": "Place two beads in a bag from a supply with at least two each of red, blue and green. Bags are distinguished only by their pair of colours, and colours may repeat. How many bag types are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نضع خرزتين في كيس من مخزون فيه خرز أحمر وأزرق وأخضر، وفيه خرزتان على الأقل من كل لون. نميّز الأكياس بحسب لوني الخرزتين دون اعتبار لترتيبهما، ويجوز أن تكونا من اللون نفسه. كم نوعاً مختلفاً من الأكياس يمكن صنعه؟",
+          "En": "Place two beads in a bag from a supply with at least two each of red, blue and green. Bags are distinguished only by their pair of colours, and colours may repeat. How many bag types are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد ترتيبَي كل زوج مختلط مرتين.",
+              "En": "Counts both orders of each mixed pair."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد إحدى المجموعتين فقط.",
+              "En": "Counts just one class of pairs."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف الأزواج المتطابقة إلى التسعة المرتبة التي تشملها أصلاً.",
+              "En": "Adds matching pairs to the nine ordered pairs that already include them."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v110-grade-8-success-run-target-frequency",
+      "sourceFile": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "before": {
+        "Question": {
+          "Ar": "نجح حساس في $6$ اختبارات من أصل $10$. إذا نجح في كل اختبار تالٍ، فما أقل عدد من الاختبارات الإضافية اللازمة ليبلغ معدل النجاح $75\\%$ على الأقل؟",
+          "En": "A sensor passed $6$ of $10$ tests. If it passes every subsequent test, what is the fewest additional tests needed to reach a pass rate of at least $75\\%$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نجح حساس في $6$ اختبارات من أصل $10$. إذا نجح في كل اختبار تالٍ، فما أقل عدد من الاختبارات الإضافية اللازمة ليبلغ معدل النجاح $75\\%$ على الأقل؟",
+          "En": "A sensor passed $6$ of $10$ tests. If it passes every subsequent test, what is the fewest additional tests needed to reach a pass rate of at least $75\\%$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يثبت المقام عند عشرة أثناء إضافة النجاحات.",
+              "En": "Holds the denominator at ten while adding passes."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا عدد الإخفاقات الأصلية.",
+              "En": "This is the original number of failures."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "بعد خمسة اختبارات تكون النسبة أقل من الهدف.",
+              "En": "After five more tests the rate is below the target."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v111-grade-8-exact-rate-feasible-size",
+      "sourceFile": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "before": {
+        "Question": {
+          "Ar": "كانت نسبة النجاح في سجل تجارب $37.5\\%$ بالضبط. أي عدد من الخيارات يمكن أن يكون العدد الكلي للتجارب؟",
+          "En": "A test log reports an exact success rate of $37.5\\%$. Which option could be the total number of tests?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $6.75$ نجاحاً.",
+              "En": "This total would require $6.75$ successes."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $7.5$ نجاحاً.",
+              "En": "This total would require $7.5$ successes."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $11.25$ نجاحاً.",
+              "En": "This total would require $11.25$ successes."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $6.75$ نجاحاً.",
+              "En": "This total would require $6.75$ successes."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $7.5$ نجاحاً.",
+              "En": "This total would require $7.5$ successes."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $11.25$ نجاحاً.",
+              "En": "This total would require $11.25$ successes."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "كانت نسبة النجاح في سجل تجارب $37.5\\%$ بالضبط. أي عدد من الخيارات يمكن أن يكون العدد الكلي للتجارب؟",
+          "En": "A test log reports an exact success rate of $37.5\\%$. Which option could be the total number of tests?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $6.75$ نجاحاً.",
+              "En": "This total would require $6.75$ successes."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $7.5$ نجاحاً.",
+              "En": "This total would require $7.5$ successes."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $11.25$ نجاحاً.",
+              "En": "This total would require $11.25$ successes."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $6.75$ نجاحاً.",
+              "En": "This total would require $6.75$ successes."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $7.5$ نجاحاً.",
+              "En": "This total would require $7.5$ successes."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستلزم هذا العدد $11.25$ نجاحاً.",
+              "En": "This total would require $11.25$ successes."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v111-grade-8-digit-cards-leading-zero",
+      "sourceFile": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "before": {
+        "Question": {
+          "Ar": "تحمل أربع بطاقات الأرقام $0,2,5,7$. نسحب بطاقتين تباعاً دون إرجاع. كم عدداً من خانتين يقبل القسمة على $5$ يمكن تكوينه إذا كان الرقم الأول للعشرات؟",
+          "En": "Four cards show $0,2,5,7$. Draw two in order without replacement, using the first digit for tens. How many two-digit multiples of $5$ can be formed?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي النهايات بالصفر فقط.",
+              "En": "Counts only numbers ending in zero."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الترتيب $05$ وهو ليس عدداً من خانتين.",
+              "En": "Includes $05$, which is not a two-digit number."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد العدد $50$ رغم أن الصفر مسموح في الآحاد.",
+              "En": "Excludes $50$ although zero is allowed in the units place."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي النهايات بالصفر فقط.",
+              "En": "Counts only numbers ending in zero."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الترتيب $05$ وهو ليس عدداً من خانتين.",
+              "En": "Includes $05$, which is not a two-digit number."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد العدد $50$ رغم أن الصفر مسموح في الآحاد.",
+              "En": "Excludes $50$ although zero is allowed in the units place."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تحمل أربع بطاقات الأرقام $0,2,5,7$. نسحب بطاقتين تباعاً دون إرجاع، ونضع الرقم الأول في منزلة العشرات والثاني في منزلة الآحاد. كم عدداً من منزلتين يقبل القسمة على $5$ يمكن تكوينه؟",
+          "En": "Four cards show $0,2,5,7$. Draw two in order without replacement, using the first digit for tens. How many two-digit multiples of $5$ can be formed?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي النهايات بالصفر فقط.",
+              "En": "Counts only numbers ending in zero."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الترتيب $05$ وهو ليس عدداً من خانتين.",
+              "En": "Includes $05$, which is not a two-digit number."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد العدد $50$ رغم أن الصفر مسموح في الآحاد.",
+              "En": "Excludes $50$ although zero is allowed in the units place."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي النهايات بالصفر فقط.",
+              "En": "Counts only numbers ending in zero."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الترتيب $05$ وهو ليس عدداً من خانتين.",
+              "En": "Includes $05$, which is not a two-digit number."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد العدد $50$ رغم أن الصفر مسموح في الآحاد.",
+              "En": "Excludes $50$ although zero is allowed in the units place."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v111-grade-8-one-between-lineups",
+      "sourceFile": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "before": {
+        "Question": {
+          "Ar": "يصطف أربعة لاعبين مختلفين، منهم نور وآدم. كم ترتيباً يضع لاعباً واحداً بالضبط بين نور وآدم؟",
+          "En": "Four distinct players, including Noor and Adam, form a line. In how many lineups is there exactly one player between Noor and Adam?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل تبديل اللاعبين الآخرين.",
+              "En": "Omits the swaps of the other two players."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+              "En": "Counts lineups with Noor and Adam adjacent."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي جميع الترتيبات دون قيد.",
+              "En": "Counts all unrestricted lineups."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل تبديل اللاعبين الآخرين.",
+              "En": "Omits the swaps of the other two players."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+              "En": "Counts lineups with Noor and Adam adjacent."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي جميع الترتيبات دون قيد.",
+              "En": "Counts all unrestricted lineups."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يصطف أربعة لاعبين مختلفين، منهم نور وآدم. كم ترتيباً يضع لاعباً واحداً بالضبط بين نور وآدم؟",
+          "En": "Four distinct players, including Noor and Adam, form a line. In how many lineups is there exactly one player between Noor and Adam?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل تبديل اللاعبين الآخرين.",
+              "En": "Omits the swaps of the other two players."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+              "En": "Counts lineups with Noor and Adam adjacent."
+            }
+          },
+          {
+            "LatexCode": "24",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي جميع الترتيبات دون قيد.",
+              "En": "Counts all unrestricted lineups."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل تبديل اللاعبين الآخرين.",
+              "En": "Omits the swaps of the other two players."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الترتيبات التي يتجاور فيها نور وآدم.",
+              "En": "Counts lineups with Noor and Adam adjacent."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي جميع الترتيبات دون قيد.",
+              "En": "Counts all unrestricted lineups."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v111-grade-8-rounded-rate-compatible-count",
+      "sourceFile": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "before": {
+        "Question": {
+          "Ar": "في تجربة من $60$ محاولة، عُرضت نسبة الإصابات بعد تقريبها إلى أقرب عدد صحيح فظهرت $32\\%$. كم إصابة سُجّلت؟",
+          "En": "In $60$ attempts, the hit percentage rounded to the nearest whole percent was displayed as $32\\%$. How many hits were recorded?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $18$ إصابة نسبة $30\\%$.",
+              "En": "Eighteen hits give $30\\%$."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $20$ إصابة نسبة تقارب $33.33\\%$.",
+              "En": "Twenty hits give about $33.33\\%$."
+            }
+          },
+          {
+            "LatexCode": "19",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+              "En": "Confuses the percentage with the number of hits."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $18$ إصابة نسبة $30\\%$.",
+              "En": "Eighteen hits give $30\\%$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $20$ إصابة نسبة تقارب $33.33\\%$.",
+              "En": "Twenty hits give about $33.33\\%$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+              "En": "Confuses the percentage with the number of hits."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "في $60$ محاولة، ظهرت نسبة الإصابات $32\\%$ بعد تقريبها إلى أقرب نسبة مئوية صحيحة. كم إصابة سُجّلت؟",
+          "En": "In $60$ attempts, the hit percentage rounded to the nearest whole percent was displayed as $32\\%$. How many hits were recorded?"
+        },
+        "Options": [
+          {
+            "LatexCode": "18",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $18$ إصابة نسبة $30\\%$.",
+              "En": "Eighteen hits give $30\\%$."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $20$ إصابة نسبة تقارب $33.33\\%$.",
+              "En": "Twenty hits give about $33.33\\%$."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+              "En": "Confuses the percentage with the number of hits."
+            }
+          },
+          {
+            "LatexCode": "19",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $18$ إصابة نسبة $30\\%$.",
+              "En": "Eighteen hits give $30\\%$."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تمثل $20$ إصابة نسبة تقارب $33.33\\%$.",
+              "En": "Twenty hits give about $33.33\\%$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط بين النسبة المئوية وعدد الإصابات.",
+              "En": "Confuses the percentage with the number of hits."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-rounding-band",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "يعرض ميزان الكتلة لأقرب كيلوغرام، ويقرّب النصف إلى الأعلى. أي مجال للكتلة الحقيقية $m$ يعطي قراءة $12$ كغ؟",
+          "En": "A scale displays mass to the nearest kilogram, rounding halves up. Which interval of actual masses $m$ produces a reading of $12$ kg?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11.5<m<12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "LatexCode": "11.5\\le m<12.5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "11.5<m\\le12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "LatexCode": "12\\le m<13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يعرض ميزان الكتلة مقربةً إلى أقرب كيلوغرام، ويقرّب القيم الواقعة في المنتصف إلى العدد الصحيح الأكبر. أي مجال للكتلة الفعلية $m$ بالكيلوغرام يعطي قراءة $12$ كغ؟",
+          "En": "A scale displays mass to the nearest kilogram, rounding halves up. Which interval of actual masses $m$ in kilograms produces a reading of $12$ kg?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11.5<m<12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "LatexCode": "11.5<m\\le12.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "LatexCode": "11.5\\le m<12.5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12\\le m<13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد نقطة المنتصف الدنيا.",
+              "En": "Excludes the lower midpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إدراج نقطتي المنتصف.",
+              "En": "Reverses which midpoint is included."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الحذف إلى العدد الصحيح بدلاً من التقريب.",
+              "En": "Truncates instead of rounding."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-interval-reflection",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "يمتد مجال $x$ من $-2$ مشمولاً إلى $5$ غير مشمول. إذا كان $y=-x$، فما مجال $y$؟",
+          "En": "The interval for $x$ runs from $-2$ inclusive to $5$ exclusive. If $y=-x$, what is the interval for $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "[-5,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "LatexCode": "(-2,5]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "LatexCode": "(-5,2]",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "[-5,2]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يمتد مجال $x$ من $-2$ مشمولاً إلى $5$ غير مشمول. إذا كان $y=-x$، فما مجال $y$؟",
+          "En": "The interval for $x$ runs from $-2$ inclusive to $5$ exclusive. If $y=-x$, what is the interval for $y$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "[-5,2)",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "LatexCode": "(-5,2]",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "(-2,5]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "LatexCode": "[-5,2]",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+              "En": "Attaches inclusion to the wrong endpoint."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+              "En": "Keeps the original endpoint values."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-grid-half-steps",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "على مسطرة علامة عند كل مضاعف للعدد $0.5$. كم علامة يقع إحداثيها $x$ ضمن $-1.2<x\\le1.5$؟",
+          "En": "A ruler has a mark at every multiple of $0.5$. How many marks have coordinates $x$ satisfying $-1.2<x\\le1.5$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "على خط الأعداد علامة عند كل مضاعف للعدد $0.5$. كم علامة إحداثيها $x$ يحقق الشرط $-1.2<x\\le1.5$؟",
+          "En": "A number line has a mark at every multiple of $0.5$. How many marks have coordinates $x$ satisfying $-1.2<x\\le1.5$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي الفواصل بدلاً من العلامات.",
+              "En": "Counts gaps rather than marks."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحصي العلامات ذات الإحداثيات الصحيحة فقط.",
+              "En": "Counts only whole-unit marks."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف العلامة عند $-1.5$ وهي خارج المجال.",
+              "En": "Adds the mark at $-1.5$, outside the interval."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-uniform-cap-coefficient",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "يُضبط معامل غير سالب $a$ بحيث يبقى $ax\\le18$ لكل قيمة حقيقية $x$ تحقق $2\\le x\\le6$. ما أكبر قيمة ممكنة لـ $a$؟",
+          "En": "A nonnegative coefficient $a$ must satisfy $ax\\le18$ for every real $x$ with $2\\le x\\le6$. What is the greatest possible $a$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "LatexCode": "4.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يُضبط معامل غير سالب $a$ بحيث يبقى $ax\\le18$ لكل قيمة حقيقية $x$ تحقق $2\\le x\\le6$. ما أكبر قيمة ممكنة لـ $a$؟",
+          "En": "A nonnegative coefficient $a$ must satisfy $ax\\le18$ for every real $x$ with $2\\le x\\le6$. What is the greatest possible $a$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "LatexCode": "4.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص أصغر قيمة للمدخل فقط.",
+              "En": "Checks only the smallest input."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفحص منتصف المجال فقط.",
+              "En": "Checks only the interval midpoint."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "معامل صالح ولكنه أصغر من أكبر قيمة ممكنة.",
+              "En": "This coefficient works but is below the maximum."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-perimeter-strict-design",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "محيط إطار مستطيل أقل من $50$ سم. طوله يزيد على عرضه بمقدار $3$ سم، وعرضه عدد صحيح موجب من السنتيمترات. ما أكبر عرض ممكن؟",
+          "En": "A rectangular frame has perimeter below $50$ cm. Its length is $3$ cm more than its width, and its width is a positive whole number of centimetres. What is the greatest possible width?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "LatexCode": "23",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "محيط إطار مستطيل أقل من $50$ سم. طوله يزيد على عرضه بمقدار $3$ سم، وعرضه عدد صحيح موجب من السنتيمترات. ما أكبر عرض ممكن؟",
+          "En": "A rectangular frame has perimeter below $50$ cm. Its length is $3$ cm more than its width, and its width is a positive whole number of centimetres. What is the greatest possible width?"
+        },
+        "Options": [
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "23",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الحد الصارم شاملاً.",
+              "En": "Treats the strict bound as inclusive."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز المحيط المسموح.",
+              "En": "Exceeds the perimeter limit."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب طولاً وعرضاً مرة واحدة فقط.",
+              "En": "Counts length and width only once each."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-growth-drain-window",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "يحوي حوض $31$ لتراً. تدخل مضخة $6$ لترات في الدقيقة وتُخرج أخرى $2$ في الدقيقة في الوقت نفسه بمعدلين ثابتين. بعد كم دقيقة كاملة لأول مرة يصبح الحجم أكبر من $55$ لتراً؟",
+          "En": "A tank starts with $31$ litres. One pump adds $6$ litres per minute while another removes $2$ per minute, both at constant rates. At which whole minute does the volume first exceed $55$ litres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يحوي حوض $31$ لتراً. تدخل مضخة $6$ لترات في الدقيقة وتُخرج أخرى $2$ في الدقيقة في الوقت نفسه بمعدلين ثابتين. بعد كم دقيقة كاملة لأول مرة يصبح الحجم أكبر من $55$ لتراً؟",
+          "En": "A tank starts with $31$ litres. One pump adds $6$ litres per minute while another removes $2$ per minute, both at constant rates. At which whole minute does the volume first exceed $55$ litres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل التصريف ويقبل الوصول إلى الحد فقط.",
+              "En": "Ignores outflow and accepts merely reaching the threshold."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه لحظة المساواة.",
+              "En": "This is the time of equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول قراءة صالحة بدقيقة.",
+              "En": "Skips the first valid reading by one minute."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-distance-tolerance",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "الطول المطلوب لقطعة $18$ مم. تُقبل القطعة إذا كان الفرق بين طولها والطول المطلوب لا يتجاوز $0.4$ مم. أي متباينة تصف الأطوال المقبولة $L$؟",
+          "En": "A part has target length $18$ mm. It is accepted if its length differs from the target by at most $0.4$ mm. Which inequality describes the accepted lengths $L$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "17.6<L<18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "LatexCode": "18\\le L\\le18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "LatexCode": "17.8\\le L\\le18.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "LatexCode": "17.6\\le L\\le18.4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "الطول المطلوب لقطعة هو $18$ مم. تُقبل القطعة إذا كان مقدار الفرق بين طولها والطول المطلوب لا يتجاوز $0.4$ مم. أي متباينة تصف الأطوال المقبولة $L$ بالمليمتر؟",
+          "En": "A part has target length $18$ mm. It is accepted if its length differs from the target by at most $0.4$ mm. Which inequality describes the accepted lengths $L$ in millimetres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "17.6<L<18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "LatexCode": "18\\le L\\le18.4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "LatexCode": "17.8\\le L\\le18.2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "LatexCode": "17.6\\le L\\le18.4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد الفرق الأقصى المسموح.",
+              "En": "Excludes the maximum allowed difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط الأطوال الأقصر المقبولة.",
+              "En": "Drops acceptable shorter lengths."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم السماحية بين الطرفين رغم أنها مسموحة في كل اتجاه.",
+              "En": "Splits the tolerance between the two sides although it applies in either direction."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-recover-erased-symbol",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "مُحيت إشارة المقارنة بين $5-2x$ و$1$. عند $x=2$ تكون العبارة صحيحة، وعند $x=3$ تكون خاطئة. ما الإشارة التي كانت بين الطرفين؟",
+          "En": "The comparison sign between $5-2x$ and $1$ was erased. The statement is true at $x=2$ and false at $x=3$. Which sign was between the two sides?"
+        },
+        "Options": [
+          {
+            "LatexCode": "\\ge",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\le",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "LatexCode": ">",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "LatexCode": "<",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "مُحيت إشارة المقارنة بين $5-2x$ و$1$. عند $x=2$ تكون العبارة صحيحة، وعند $x=3$ تكون خاطئة. أي إشارة من الخيارات الآتية كانت بين الطرفين؟",
+          "En": "The comparison sign between $5-2x$ and $1$ was erased. The statement is true at $x=2$ and false at $x=3$. Which of the listed signs was between the two sides?"
+        },
+        "Options": [
+          {
+            "LatexCode": "\\ge",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\le",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "LatexCode": ">",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "LatexCode": "<",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "تكون العبارة صحيحة عند المدخل الثاني.",
+              "En": "Makes the second test true."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد مساواة الطرفين عند المدخل الأول.",
+              "En": "Excludes equality at the first input."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا يسمح بالمساواة ويقبل الحالة الثانية.",
+              "En": "Rejects equality and accepts the second case."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v112-grade-8-interval-overlap-length",
+      "sourceFile": "docs/bank-drafts/V112_grade8_inequalities_20261129.json",
+      "sourceBlob": "fe71719169a021aa1b788892144093b5f35b815e",
+      "before": {
+        "Question": {
+          "Ar": "على خط أعداد، يغطي شريط أول النقاط التي تحقق $-3\\le x<4$ ويغطي شريط ثانٍ النقاط التي تحقق $1<x\\le7$. ما طول الجزء الذي يغطيه الشريطان معاً بوحدات الخط؟",
+          "En": "On a number line one strip covers $-3\\le x<4$ and another covers $1<x\\le7$. What is the length, in number-line units, of the part covered by both?"
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "على خط أعداد، يغطي شريط أول النقاط التي تحقق $-3\\le x<4$ ويغطي شريط ثانٍ النقاط التي تحقق $1<x\\le7$. ما طول الجزء الذي يغطيه الشريطان معاً بوحدات الخط؟",
+          "En": "On a number line one strip covers $-3\\le x<4$ and another covers $1<x\\le7$. What is the length, in number-line units, of the part covered by both?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأعداد الصحيحة الداخلية بدلاً من قياس الطول.",
+              "En": "Counts interior integers instead of measuring length."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول الشريط الثاني كله.",
+              "En": "This is the full length of the second strip."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذا طول اتحاد الشريطين.",
+              "En": "This is the length of the union."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

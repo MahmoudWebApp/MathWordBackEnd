@@ -1,0 +1,632 @@
+{
+  "status": "LINKED_HISTORY_ADJUDICATED_LIVE_SCOPE_REFRESH_VISUAL_IMPORT_HOLD",
+  "sourceHead": "53a02b30393ac1989af93ab6496b69b04a7cc7cd",
+  "source": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_VS_LINKED_EDITORIAL_HISTORY_20261201.json",
+    "blob": "034136d30dfe41bbeb422c519f9f0adade4bb5c8"
+  },
+  "summary": {
+    "additions": 254,
+    "linkedHistoryRecords": 1508,
+    "nearPairsReviewed": 1,
+    "equivalentTasksFound": 0,
+    "contentKeyCollisions": 0,
+    "scopeTuplesExpected": 47,
+    "scopeTuplesReturned": 47,
+    "scopeTuplesPassed": 47,
+    "scopeTuplesWithoutSourceStableKey": 8,
+    "productionWrites": 0
+  },
+  "near": [
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "draftId": 269,
+      "publishedId": 42,
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "hits": [
+        {
+          "kind": "flat",
+          "scores": {
+            "Ar": 0.417,
+            "En": 0.667
+          },
+          "question": {
+            "Ar": "إذا كانت f(x) = x² - 3، فأوجد f(4).",
+            "En": "If f(x) = x² - 3, find f(4)."
+          }
+        },
+        {
+          "kind": "wizard",
+          "scores": {
+            "Ar": 0.417,
+            "En": 0.667
+          },
+          "question": {
+            "Ar": "إذا كانت f(x) = x² - 3، فأوجد f(4).",
+            "En": "If f(x) = x² - 3, find f(4)."
+          }
+        }
+      ],
+      "decision": "DISTINCT_MATHEMATICAL_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء دالة من مشتقتها وشرط ابتدائي: F(x)=x²+3x+C، ومن F(2)=14 يكون C=4. التاريخية تعوض x=4 في دالة تربيعية معلومة لتعطي 13، دون تكامل أو شرط ابتدائي.",
+        "En": "The addition reconstructs an antiderivative F(x)=x²+3x+C using F(2)=14 to obtain C=4. The historical task evaluates a given quadratic at x=4, yielding 13, without integration or an initial condition."
+      }
+    }
+  ],
+  "scope": [
+    {
+      "category": 82,
+      "code": "grade-1",
+      "revision": 92,
+      "scope_ok": true,
+      "skill": 321,
+      "skill_name": "Measuring length",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 1
+    },
+    {
+      "category": 82,
+      "code": "grade-1",
+      "revision": 92,
+      "scope_ok": true,
+      "skill": 324,
+      "skill_name": "Time measurement",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 1
+    },
+    {
+      "category": 33,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 4,
+      "skill_name": "Multiplication",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 33,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 6,
+      "skill_name": "Multiplicative word problems",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 81,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 303,
+      "skill_name": "Estimating results",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 82,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 320,
+      "skill_name": "Measuring capacity",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 82,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 321,
+      "skill_name": "Measuring length",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 82,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 322,
+      "skill_name": "Measuring mass",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 82,
+      "code": "grade-5",
+      "revision": 108,
+      "scope_ok": true,
+      "skill": 323,
+      "skill_name": "Metric unit conversion",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 5
+    },
+    {
+      "category": 2,
+      "code": "grade-6",
+      "revision": 70,
+      "scope_ok": true,
+      "skill": 10,
+      "skill_name": "Two-step linear equations",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 6
+    },
+    {
+      "category": 3,
+      "code": "grade-6",
+      "revision": 70,
+      "scope_ok": true,
+      "skill": 14,
+      "skill_name": "Area of triangles",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 6
+    },
+    {
+      "category": 4,
+      "code": "grade-6",
+      "revision": 70,
+      "scope_ok": true,
+      "skill": 18,
+      "skill_name": "Median",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 6
+    },
+    {
+      "category": 4,
+      "code": "grade-6",
+      "revision": 70,
+      "scope_ok": true,
+      "skill": 19,
+      "skill_name": "Arithmetic mean",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 6
+    },
+    {
+      "category": 81,
+      "code": "grade-6",
+      "revision": 70,
+      "scope_ok": true,
+      "skill": 345,
+      "skill_name": "Signed rational number sense",
+      "source_stable_key_present": false,
+      "stable_key_matches": true,
+      "stage": 1,
+      "track": 6
+    },
+    {
+      "category": 6,
+      "code": "grade-7",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 25,
+      "skill_name": "Linear equations",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 7
+    },
+    {
+      "category": 84,
+      "code": "grade-7",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 325,
+      "skill_name": "Inequality word problems",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 7
+    },
+    {
+      "category": 84,
+      "code": "grade-7",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 326,
+      "skill_name": "Inequality solution sets on a number line",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 7
+    },
+    {
+      "category": 84,
+      "code": "grade-7",
+      "revision": 143,
+      "scope_ok": true,
+      "skill": 327,
+      "skill_name": "Solving linear inequalities",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 7
+    },
+    {
+      "category": 84,
+      "code": "grade-8",
+      "revision": 136,
+      "scope_ok": true,
+      "skill": 325,
+      "skill_name": "Inequality word problems",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 8
+    },
+    {
+      "category": 84,
+      "code": "grade-8",
+      "revision": 136,
+      "scope_ok": true,
+      "skill": 326,
+      "skill_name": "Inequality solution sets on a number line",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 8
+    },
+    {
+      "category": 84,
+      "code": "grade-8",
+      "revision": 136,
+      "scope_ok": true,
+      "skill": 327,
+      "skill_name": "Solving linear inequalities",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 8
+    },
+    {
+      "category": 85,
+      "code": "grade-8",
+      "revision": 136,
+      "scope_ok": true,
+      "skill": 335,
+      "skill_name": "Experimental probability",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 8
+    },
+    {
+      "category": 85,
+      "code": "grade-8",
+      "revision": 136,
+      "scope_ok": true,
+      "skill": 336,
+      "skill_name": "Sample spaces",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 8
+    },
+    {
+      "category": 84,
+      "code": "grade-9",
+      "revision": 82,
+      "scope_ok": true,
+      "skill": 327,
+      "skill_name": "Solving linear inequalities",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 9
+    },
+    {
+      "category": 85,
+      "code": "grade-9",
+      "revision": 82,
+      "scope_ok": true,
+      "skill": 336,
+      "skill_name": "Sample spaces",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 9
+    },
+    {
+      "category": 85,
+      "code": "grade-9",
+      "revision": 82,
+      "scope_ok": true,
+      "skill": 337,
+      "skill_name": "Simple and compound events",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 2,
+      "track": 9
+    },
+    {
+      "category": 35,
+      "code": "grade-10",
+      "revision": 95,
+      "scope_ok": true,
+      "skill": 53,
+      "skill_name": "Arithmetic mean of data",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 10
+    },
+    {
+      "category": 88,
+      "code": "grade-10",
+      "revision": 95,
+      "scope_ok": true,
+      "skill": 329,
+      "skill_name": "Coordinate lines",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 10
+    },
+    {
+      "category": 87,
+      "code": "grade-10",
+      "revision": 95,
+      "scope_ok": true,
+      "skill": 339,
+      "skill_name": "Vector magnitude",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 10
+    },
+    {
+      "category": 87,
+      "code": "grade-10",
+      "revision": 95,
+      "scope_ok": true,
+      "skill": 340,
+      "skill_name": "Vector components",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 10
+    },
+    {
+      "category": 9,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 41,
+      "skill_name": "Roots of quadratic equations",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 9,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 42,
+      "skill_name": "Evaluating logarithms",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 10,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 47,
+      "skill_name": "Basic trigonometric identities",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 12,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 56,
+      "skill_name": "Combinations and selections",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 87,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 338,
+      "skill_name": "Dot product",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 87,
+      "code": "grade-11",
+      "revision": 142,
+      "scope_ok": true,
+      "skill": 339,
+      "skill_name": "Vector magnitude",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 11
+    },
+    {
+      "category": 10,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 47,
+      "skill_name": "Basic trigonometric identities",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 86,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 310,
+      "skill_name": "Decay and half-life",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 86,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 313,
+      "skill_name": "Inverse exponentials and logarithmic equations",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 86,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 314,
+      "skill_name": "Logarithmic models",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 86,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 315,
+      "skill_name": "Logarithm laws",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 88,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 328,
+      "skill_name": "Equations of circles",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 87,
+      "code": "grade-12",
+      "revision": 80,
+      "scope_ok": true,
+      "skill": 338,
+      "skill_name": "Dot product",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 3,
+      "track": 12
+    },
+    {
+      "category": 93,
+      "code": "university-level-1",
+      "revision": 79,
+      "scope_ok": true,
+      "skill": 348,
+      "skill_name": "Differentiation and rates of change",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 4,
+      "track": 20
+    },
+    {
+      "category": 93,
+      "code": "university-level-1",
+      "revision": 79,
+      "scope_ok": true,
+      "skill": 349,
+      "skill_name": "Integration and accumulation",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 4,
+      "track": 20
+    },
+    {
+      "category": 89,
+      "code": "university-level-2",
+      "revision": 78,
+      "scope_ok": true,
+      "skill": 318,
+      "skill_name": "Hypothesis testing",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 4,
+      "track": 21
+    },
+    {
+      "category": 89,
+      "code": "university-level-2",
+      "revision": 78,
+      "scope_ok": true,
+      "skill": 319,
+      "skill_name": "Sampling distributions",
+      "source_stable_key_present": true,
+      "stable_key_matches": true,
+      "stage": 4,
+      "track": 21
+    }
+  ],
+  "keyCollisions": [],
+  "holds": [
+    "Missing source stable key strings must be filled from verified live taxonomy for affected payloads; numeric scope is not a substitute for explicit key guard.",
+    "Previous stem screens are nontransactional and not exhaustive semantic proof; refresh necessary guards at import.",
+    "Runtime visual and importer tests and explicit owner approval still required. No production mutations."
+  ]
+}

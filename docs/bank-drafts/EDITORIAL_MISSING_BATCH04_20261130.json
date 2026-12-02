@@ -1,0 +1,1593 @@
+{
+  "status": "OFFLINE_STRUCTURED_EDITORIAL_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "questions": 12,
+    "originalOptions": 48,
+    "correctKeysVerified": 12,
+    "structuredBilingualProposals": 12,
+    "changedOptionIdsOrKeys": 0,
+    "productionWrites": false
+  },
+  "duplicateFinding": {
+    "problemIds": [
+      64,
+      291
+    ],
+    "finding": "Same category 12 and stage 3; both ask heads on all three fair-coin tosses and have identical original solution hash b7ea3096529ce5e39b8bdb8bb1dcb014. Hold 291 pending scope and learner-dependency review; no automatic deletion."
+  },
+  "notes": [
+    "All twelve are repeated task families, not automatically approved. Polygon items clarify simple polygon assumption and avoid unjustified fan triangulation for nonconvex shapes; three misconception-based alternative distractors per item are separate proposals only, not replacements in the primary patch. Coin tosses explicitly assume independence. Mean solutions verify by expanded list and midpoint. Difficulty 1 proposed, not authoritative. No official amendment fingerprint, schema/import or actual visual validation yet."
+  ],
+  "rows": [
+    {
+      "problemId": 254,
+      "sourceGuard": "2acbe52dcf1e2ce8a7ed45b707c3d608",
+      "solutionGuard": "2bf4372639a630a2c0afd5dbef514d4a",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1005,
+          "order": 1,
+          "value": "1080"
+        },
+        {
+          "correct": false,
+          "id": 1006,
+          "order": 2,
+          "value": "1081"
+        },
+        {
+          "correct": false,
+          "id": 1007,
+          "order": 3,
+          "value": "1083"
+        },
+        {
+          "correct": false,
+          "id": 1008,
+          "order": 4,
+          "value": "1078"
+        }
+      ],
+      "correctOptionId": 1005,
+      "originalStems": {
+        "Ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 8؟",
+        "En": "Find the sum of interior angles of a polygon with 8 sides."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما مجموع قياسات الزوايا الداخلية لمضلع بسيط عدد أضلاعه 8، بالدرجات؟",
+        "QuestionTextEn": "Find the sum of the interior angles, in degrees, of a simple 8-sided polygon.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "يمكن تقسيم المضلع البسيط إلى مثلثات دون تداخل.",
+              "En": "A simple polygon can be triangulated without overlap."
+            },
+            {
+              "Ar": "عدد المثلثات أقل من عدد الأضلاع باثنين.",
+              "En": "The triangle count is two fewer than the number of sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مجموع الزوايا الداخلية لمضلع بسيط يساوي مجموع زوايا المثلثات التي تقسّمه.",
+              "En": "The interior angle sum of a simple polygon equals the angle sums of its triangulation triangles."
+            },
+            "FormulaLatex": "S=(n-2)\\times180^\\circ",
+            "Steps": [
+              {
+                "Ar": "عدد المثلثات $8-2=6$.",
+                "En": "The triangle count is $8-2=6$."
+              },
+              {
+                "Ar": "نضرب العدد في 180 درجة.",
+                "En": "Multiply the count by 180 degrees."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(8-2)\\times180=1080$",
+              "En": "$(8-2)\\times180=1080$"
+            },
+            "Result": {
+              "Ar": "$1080^\\circ$",
+              "En": "$1080^\\circ$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1080\\div180=6$",
+              "En": "$1080\\div180=6$"
+            },
+            "CommonError": {
+              "Ar": "لا تضرب عدد الأضلاع مباشرة في 180.",
+              "En": "Do not multiply the number of sides directly by 180."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 6 مضروباً في 180.",
+                "En": "This is not 6 multiplied by 180."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 6 مضروباً في 180.",
+                "En": "This is not 6 multiplied by 180."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 6 مضروباً في 180.",
+                "En": "This is not 6 multiplied by 180."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مجموع الزوايا الداخلية لمضلع بسيط يساوي مجموع زوايا المثلثات التي تقسّمه.\n\n$S=(n-2)\\times180^\\circ$\n\n1. عدد المثلثات $8-2=6$.\n\n2. نضرب العدد في 180 درجة.\n\n$(8-2)\\times180=1080$\n\n$1080^\\circ$\n\n$1080\\div180=6$\n\nلا تضرب عدد الأضلاع مباشرة في 180.",
+        "DetailedSolutionEn": "The interior angle sum of a simple polygon equals the angle sums of its triangulation triangles.\n\n$S=(n-2)\\times180^\\circ$\n\n1. The triangle count is $8-2=6$.\n\n2. Multiply the count by 180 degrees.\n\n$(8-2)\\times180=1080$\n\n$1080^\\circ$\n\n$1080\\div180=6$\n\nDo not multiply the number of sides directly by 180."
+      },
+      "separateDistractorReviewProposal": [
+        {
+          "value": "1440",
+          "reason": {
+            "Ar": "استعمال عدد الأضلاع بدلاً من عدد المثلثات.",
+            "En": "Uses the side count instead of triangle count."
+          }
+        },
+        {
+          "value": "1260",
+          "reason": {
+            "Ar": "طرح واحد بدلاً من اثنين.",
+            "En": "Subtracts one instead of two."
+          }
+        },
+        {
+          "value": "360",
+          "reason": {
+            "Ar": "خلط مجموع الزوايا الداخلية بمجموع الزوايا الخارجية.",
+            "En": "Confuses interior and exterior angle sums."
+          }
+        }
+      ],
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 266,
+      "sourceGuard": "433ba41bf2603272a526720a15e375f7",
+      "solutionGuard": "fc44dbb3172f00e8ba6874cd6161ac98",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1053,
+          "order": 1,
+          "value": "1261"
+        },
+        {
+          "correct": false,
+          "id": 1054,
+          "order": 2,
+          "value": "1263"
+        },
+        {
+          "correct": false,
+          "id": 1055,
+          "order": 3,
+          "value": "1258"
+        },
+        {
+          "correct": true,
+          "id": 1056,
+          "order": 4,
+          "value": "1260"
+        }
+      ],
+      "correctOptionId": 1056,
+      "originalStems": {
+        "Ar": "ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه 9؟",
+        "En": "Find the sum of interior angles of a polygon with 9 sides."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "ما مجموع قياسات الزوايا الداخلية لمضلع بسيط عدد أضلاعه 9، بالدرجات؟",
+        "QuestionTextEn": "Find the sum of the interior angles, in degrees, of a simple 9-sided polygon.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "يمكن تقسيم المضلع البسيط إلى مثلثات دون تداخل.",
+              "En": "A simple polygon can be triangulated without overlap."
+            },
+            {
+              "Ar": "عدد المثلثات أقل من عدد الأضلاع باثنين.",
+              "En": "The triangle count is two fewer than the number of sides."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مجموع الزوايا الداخلية لمضلع بسيط يساوي مجموع زوايا المثلثات التي تقسّمه.",
+              "En": "The interior angle sum of a simple polygon equals the angle sums of its triangulation triangles."
+            },
+            "FormulaLatex": "S=(n-2)\\times180^\\circ",
+            "Steps": [
+              {
+                "Ar": "عدد المثلثات $9-2=7$.",
+                "En": "The triangle count is $9-2=7$."
+              },
+              {
+                "Ar": "نضرب العدد في 180 درجة.",
+                "En": "Multiply the count by 180 degrees."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(9-2)\\times180=1260$",
+              "En": "$(9-2)\\times180=1260$"
+            },
+            "Result": {
+              "Ar": "$1260^\\circ$",
+              "En": "$1260^\\circ$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1260\\div180=7$",
+              "En": "$1260\\div180=7$"
+            },
+            "CommonError": {
+              "Ar": "لا تضرب عدد الأضلاع مباشرة في 180.",
+              "En": "Do not multiply the number of sides directly by 180."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 7 مضروباً في 180.",
+                "En": "This is not 7 multiplied by 180."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 7 مضروباً في 180.",
+                "En": "This is not 7 multiplied by 180."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يساوي 7 مضروباً في 180.",
+                "En": "This is not 7 multiplied by 180."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مجموع الزوايا الداخلية لمضلع بسيط يساوي مجموع زوايا المثلثات التي تقسّمه.\n\n$S=(n-2)\\times180^\\circ$\n\n1. عدد المثلثات $9-2=7$.\n\n2. نضرب العدد في 180 درجة.\n\n$(9-2)\\times180=1260$\n\n$1260^\\circ$\n\n$1260\\div180=7$\n\nلا تضرب عدد الأضلاع مباشرة في 180.",
+        "DetailedSolutionEn": "The interior angle sum of a simple polygon equals the angle sums of its triangulation triangles.\n\n$S=(n-2)\\times180^\\circ$\n\n1. The triangle count is $9-2=7$.\n\n2. Multiply the count by 180 degrees.\n\n$(9-2)\\times180=1260$\n\n$1260^\\circ$\n\n$1260\\div180=7$\n\nDo not multiply the number of sides directly by 180."
+      },
+      "separateDistractorReviewProposal": [
+        {
+          "value": "1620",
+          "reason": {
+            "Ar": "استعمال عدد الأضلاع بدلاً من عدد المثلثات.",
+            "En": "Uses the side count instead of triangle count."
+          }
+        },
+        {
+          "value": "1440",
+          "reason": {
+            "Ar": "طرح واحد بدلاً من اثنين.",
+            "En": "Subtracts one instead of two."
+          }
+        },
+        {
+          "value": "360",
+          "reason": {
+            "Ar": "خلط مجموع الزوايا الداخلية بمجموع الزوايا الخارجية.",
+            "En": "Confuses interior and exterior angle sums."
+          }
+        }
+      ],
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 279,
+      "sourceGuard": "8708cf34114c744a3ca5147974a3e494",
+      "solutionGuard": "af2e74c8620f5fc2882fdff44f4eb000",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1105,
+          "order": 1,
+          "value": "\\frac{1}{5}"
+        },
+        {
+          "correct": false,
+          "id": 1106,
+          "order": 2,
+          "value": "\\frac{3}{4}"
+        },
+        {
+          "correct": true,
+          "id": 1107,
+          "order": 3,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 1108,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "correctOptionId": 1107,
+      "originalStems": {
+        "Ar": "نرمي قطعة نقد عادلة 2 مرات؛ ما احتمال الصورة في كل الرميات؟",
+        "En": "Toss a fair coin 2 times; probability of heads on all tosses?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعة نقد عادلة مرتين مستقلتين. ما احتمال ظهور وجه الصورة في كل رمية؟",
+        "QuestionTextEn": "A fair coin is tossed 2 independent times. What is the probability of heads on every toss?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ما احتمال الصورة في رمية واحدة؟",
+              "En": "What is the probability of heads in a single toss?"
+            },
+            {
+              "Ar": "اضرب احتمالات الرميات المستقلة.",
+              "En": "Multiply the probabilities of the independent tosses."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.",
+              "En": "Getting heads on every toss requires all independent events to occur."
+            },
+            "FormulaLatex": "P(\\text{all heads})=\\left(\\frac12\\right)^n",
+            "Steps": [
+              {
+                "Ar": "احتمال الصورة في كل رمية هو $1/2$.",
+                "En": "The probability of heads in each toss is $1/2$."
+              },
+              {
+                "Ar": "نضرب 2 عوامل متساوية، لأن الرميات مستقلة.",
+                "En": "Multiply 2 equal factors because the tosses are independent."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\left(\\frac12\\right)^{2}=\\frac{1}{4}$",
+              "En": "$\\left(\\frac12\\right)^{2}=\\frac{1}{4}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{4}$",
+              "En": "$\\frac{1}{4}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^{2}=4$",
+              "En": "$2^{2}=4$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+              "En": "Do not add probabilities for events that must all occur; multiply under independence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد السلاسل المتساوية الاحتمال هو 4، والناتج الملائم واحد فقط.",
+                "En": "There are 4 equally likely sequences and exactly one favorable sequence."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمثل 3 نواتج من أصل 4، بينما هناك ناتج ملائم واحد فقط.",
+                "En": "This represents 3 of 4 outcomes, but only one outcome is favorable."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور الصورة في عدد أقل من الرميات برمية واحدة.",
+                "En": "This is the probability of heads on one fewer toss."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. احتمال الصورة في كل رمية هو $1/2$.\n\n2. نضرب 2 عوامل متساوية، لأن الرميات مستقلة.\n\n$\\left(\\frac12\\right)^{2}=\\frac{1}{4}$\n\n$\\frac{1}{4}$\n\n$2^{2}=4$\n\nلا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+        "DetailedSolutionEn": "Getting heads on every toss requires all independent events to occur.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. The probability of heads in each toss is $1/2$.\n\n2. Multiply 2 equal factors because the tosses are independent.\n\n$\\left(\\frac12\\right)^{2}=\\frac{1}{4}$\n\n$\\frac{1}{4}$\n\n$2^{2}=4$\n\nDo not add probabilities for events that must all occur; multiply under independence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 280,
+      "sourceGuard": "610f17943d61f443c85ab82140bade9f",
+      "solutionGuard": "8adf50ff11025abaf9ee5717c3bd0a64",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1109,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 1110,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 1111,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 1112,
+          "order": 4,
+          "value": "8"
+        }
+      ],
+      "correctOptionId": 1110,
+      "originalStems": {
+        "Ar": "تكررت القيمة 2 عدد 3 مرات والقيمة 8 عدد 3 مرات، أوجد المتوسط.",
+        "En": "Value 2 appears 3 times and 8 appears 3 times. Find the mean."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في مجموعة بيانات، تكررت القيمة $2$ عدد $3$ من المرات، وتكررت القيمة $8$ العدد نفسه من المرات. أوجد المتوسط الحسابي.",
+        "QuestionTextEn": "In a data set, the value $2$ occurs $3$ times and the value $8$ occurs equally often. Find the arithmetic mean.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اضرب كل قيمة في تكرارها.",
+              "En": "Multiply each value by its frequency."
+            },
+            {
+              "Ar": "اقسم مجموع القيم الموزونة على مجموع التكرارات.",
+              "En": "Divide the weighted sum by the total frequency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.",
+              "En": "The arithmetic mean of repeated data uses each value's frequency."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}",
+            "Steps": [
+              {
+                "Ar": "مجموع القيم $2\\times3+8\\times3=30$.",
+                "En": "The sum of the values is $2\\times3+8\\times3=30$."
+              },
+              {
+                "Ar": "مجموع التكرارات $3+3=6$.",
+                "En": "The total frequency is $3+3=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{30}{6}=5$",
+              "En": "$\\frac{30}{6}=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{2+8}{2}=5$",
+              "En": "$\\frac{2+8}{2}=5$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+              "En": "Do not confuse the number of observations with their mean or use just one value."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تكرار إحدى القيم، وليس المتوسط الحسابي.",
+                "En": "This is the frequency of one value, not the mean."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بما أن التكرارين متساويان، يجب أن يكون المتوسط في منتصف 2 و8.",
+                "En": "With equal frequencies, the mean must be halfway between 2 and 8."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة في البيانات، وليست متوسطها.",
+                "En": "This is the maximum value, not the mean."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. مجموع القيم $2\\times3+8\\times3=30$.\n\n2. مجموع التكرارات $3+3=6$.\n\n$\\frac{30}{6}=5$\n\n$5$\n\n$\\frac{2+8}{2}=5$\n\nلا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+        "DetailedSolutionEn": "The arithmetic mean of repeated data uses each value's frequency.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. The sum of the values is $2\\times3+8\\times3=30$.\n\n2. The total frequency is $3+3=6$.\n\n$\\frac{30}{6}=5$\n\n$5$\n\n$\\frac{2+8}{2}=5$\n\nDo not confuse the number of observations with their mean or use just one value."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 291,
+      "sourceGuard": "5842477b096414c8b03c1359b399a9d6",
+      "solutionGuard": "b7ea3096529ce5e39b8bdb8bb1dcb014",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1153,
+          "order": 1,
+          "value": "\\frac{3}{8}"
+        },
+        {
+          "correct": true,
+          "id": 1154,
+          "order": 2,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 1155,
+          "order": 3,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 1156,
+          "order": 4,
+          "value": "\\frac{1}{9}"
+        }
+      ],
+      "correctOptionId": 1154,
+      "originalStems": {
+        "Ar": "نرمي قطعة نقد عادلة 3 مرات؛ ما احتمال الصورة في كل الرميات؟",
+        "En": "Toss a fair coin 3 times; probability of heads on all tosses?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعة نقد عادلة ثلاث مرات مستقلة. ما احتمال ظهور وجه الصورة في كل رمية؟",
+        "QuestionTextEn": "A fair coin is tossed 3 independent times. What is the probability of heads on every toss?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ما احتمال الصورة في رمية واحدة؟",
+              "En": "What is the probability of heads in a single toss?"
+            },
+            {
+              "Ar": "اضرب احتمالات الرميات المستقلة.",
+              "En": "Multiply the probabilities of the independent tosses."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.",
+              "En": "Getting heads on every toss requires all independent events to occur."
+            },
+            "FormulaLatex": "P(\\text{all heads})=\\left(\\frac12\\right)^n",
+            "Steps": [
+              {
+                "Ar": "احتمال الصورة في كل رمية هو $1/2$.",
+                "En": "The probability of heads in each toss is $1/2$."
+              },
+              {
+                "Ar": "نضرب 3 عوامل متساوية، لأن الرميات مستقلة.",
+                "En": "Multiply 3 equal factors because the tosses are independent."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\left(\\frac12\\right)^{3}=\\frac{1}{8}$",
+              "En": "$\\left(\\frac12\\right)^{3}=\\frac{1}{8}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{8}$",
+              "En": "$\\frac{1}{8}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^{3}=8$",
+              "En": "$2^{3}=8$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+              "En": "Do not add probabilities for events that must all occur; multiply under independence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمثل 3 نواتج من أصل 8، بينما هناك ناتج ملائم واحد فقط.",
+                "En": "This represents 3 of 8 outcomes, but only one outcome is favorable."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور الصورة في عدد أقل من الرميات برمية واحدة.",
+                "En": "This is the probability of heads on one fewer toss."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد السلاسل المتساوية الاحتمال هو 8، والناتج الملائم واحد فقط.",
+                "En": "There are 8 equally likely sequences and exactly one favorable sequence."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. احتمال الصورة في كل رمية هو $1/2$.\n\n2. نضرب 3 عوامل متساوية، لأن الرميات مستقلة.\n\n$\\left(\\frac12\\right)^{3}=\\frac{1}{8}$\n\n$\\frac{1}{8}$\n\n$2^{3}=8$\n\nلا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+        "DetailedSolutionEn": "Getting heads on every toss requires all independent events to occur.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. The probability of heads in each toss is $1/2$.\n\n2. Multiply 3 equal factors because the tosses are independent.\n\n$\\left(\\frac12\\right)^{3}=\\frac{1}{8}$\n\n$\\frac{1}{8}$\n\n$2^{3}=8$\n\nDo not add probabilities for events that must all occur; multiply under independence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_EXACT_TASK_DUPLICATE_HOLD"
+    },
+    {
+      "problemId": 292,
+      "sourceGuard": "0500f021914089bbae46ebdf72b6f84e",
+      "solutionGuard": "a9052ac585dcad40c5c730e06452b635",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1157,
+          "order": 1,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 1158,
+          "order": 2,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 1159,
+          "order": 3,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 1160,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 1157,
+      "originalStems": {
+        "Ar": "تكررت القيمة 3 عدد 4 مرات والقيمة 9 عدد 4 مرات، أوجد المتوسط.",
+        "En": "Value 3 appears 4 times and 9 appears 4 times. Find the mean."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في مجموعة بيانات، تكررت القيمة $3$ عدد $4$ من المرات، وتكررت القيمة $9$ العدد نفسه من المرات. أوجد المتوسط الحسابي.",
+        "QuestionTextEn": "In a data set, the value $3$ occurs $4$ times and the value $9$ occurs equally often. Find the arithmetic mean.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اضرب كل قيمة في تكرارها.",
+              "En": "Multiply each value by its frequency."
+            },
+            {
+              "Ar": "اقسم مجموع القيم الموزونة على مجموع التكرارات.",
+              "En": "Divide the weighted sum by the total frequency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.",
+              "En": "The arithmetic mean of repeated data uses each value's frequency."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}",
+            "Steps": [
+              {
+                "Ar": "مجموع القيم $3\\times4+9\\times4=48$.",
+                "En": "The sum of the values is $3\\times4+9\\times4=48$."
+              },
+              {
+                "Ar": "مجموع التكرارات $4+4=8$.",
+                "En": "The total frequency is $4+4=8$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{48}{8}=6$",
+              "En": "$\\frac{48}{8}=6$"
+            },
+            "Result": {
+              "Ar": "$6$",
+              "En": "$6$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{3+9}{2}=6$",
+              "En": "$\\frac{3+9}{2}=6$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+              "En": "Do not confuse the number of observations with their mean or use just one value."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بما أن التكرارين متساويان، يجب أن يكون المتوسط في منتصف 3 و9.",
+                "En": "With equal frequencies, the mean must be halfway between 3 and 9."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة في البيانات، وليست متوسطها.",
+                "En": "This is the maximum value, not the mean."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تكرار إحدى القيم، وليس المتوسط الحسابي.",
+                "En": "This is the frequency of one value, not the mean."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. مجموع القيم $3\\times4+9\\times4=48$.\n\n2. مجموع التكرارات $4+4=8$.\n\n$\\frac{48}{8}=6$\n\n$6$\n\n$\\frac{3+9}{2}=6$\n\nلا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+        "DetailedSolutionEn": "The arithmetic mean of repeated data uses each value's frequency.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. The sum of the values is $3\\times4+9\\times4=48$.\n\n2. The total frequency is $4+4=8$.\n\n$\\frac{48}{8}=6$\n\n$6$\n\n$\\frac{3+9}{2}=6$\n\nDo not confuse the number of observations with their mean or use just one value."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 303,
+      "sourceGuard": "e61453f53e8ce2781419de81ab355422",
+      "solutionGuard": "9886efa138bbac2e26237bd2bf2a1137",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 1201,
+          "order": 1,
+          "value": "\\frac{1}{16}"
+        },
+        {
+          "correct": false,
+          "id": 1202,
+          "order": 2,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 1203,
+          "order": 3,
+          "value": "\\frac{1}{17}"
+        },
+        {
+          "correct": false,
+          "id": 1204,
+          "order": 4,
+          "value": "\\frac{3}{16}"
+        }
+      ],
+      "correctOptionId": 1201,
+      "originalStems": {
+        "Ar": "نرمي قطعة نقد عادلة 4 مرات؛ ما احتمال الصورة في كل الرميات؟",
+        "En": "Toss a fair coin 4 times; probability of heads on all tosses?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعة نقد عادلة أربع مرات مستقلة. ما احتمال ظهور وجه الصورة في كل رمية؟",
+        "QuestionTextEn": "A fair coin is tossed 4 independent times. What is the probability of heads on every toss?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ما احتمال الصورة في رمية واحدة؟",
+              "En": "What is the probability of heads in a single toss?"
+            },
+            {
+              "Ar": "اضرب احتمالات الرميات المستقلة.",
+              "En": "Multiply the probabilities of the independent tosses."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.",
+              "En": "Getting heads on every toss requires all independent events to occur."
+            },
+            "FormulaLatex": "P(\\text{all heads})=\\left(\\frac12\\right)^n",
+            "Steps": [
+              {
+                "Ar": "احتمال الصورة في كل رمية هو $1/2$.",
+                "En": "The probability of heads in each toss is $1/2$."
+              },
+              {
+                "Ar": "نضرب 4 عوامل متساوية، لأن الرميات مستقلة.",
+                "En": "Multiply 4 equal factors because the tosses are independent."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\left(\\frac12\\right)^{4}=\\frac{1}{16}$",
+              "En": "$\\left(\\frac12\\right)^{4}=\\frac{1}{16}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{16}$",
+              "En": "$\\frac{1}{16}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^{4}=16$",
+              "En": "$2^{4}=16$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+              "En": "Do not add probabilities for events that must all occur; multiply under independence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور الصورة في عدد أقل من الرميات برمية واحدة.",
+                "En": "This is the probability of heads on one fewer toss."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد السلاسل المتساوية الاحتمال هو 16، والناتج الملائم واحد فقط.",
+                "En": "There are 16 equally likely sequences and exactly one favorable sequence."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمثل 3 نواتج من أصل 16، بينما هناك ناتج ملائم واحد فقط.",
+                "En": "This represents 3 of 16 outcomes, but only one outcome is favorable."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. احتمال الصورة في كل رمية هو $1/2$.\n\n2. نضرب 4 عوامل متساوية، لأن الرميات مستقلة.\n\n$\\left(\\frac12\\right)^{4}=\\frac{1}{16}$\n\n$\\frac{1}{16}$\n\n$2^{4}=16$\n\nلا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+        "DetailedSolutionEn": "Getting heads on every toss requires all independent events to occur.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. The probability of heads in each toss is $1/2$.\n\n2. Multiply 4 equal factors because the tosses are independent.\n\n$\\left(\\frac12\\right)^{4}=\\frac{1}{16}$\n\n$\\frac{1}{16}$\n\n$2^{4}=16$\n\nDo not add probabilities for events that must all occur; multiply under independence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 304,
+      "sourceGuard": "0d455eb1ed8870d3b29149bbb0c06fb6",
+      "solutionGuard": "d884550b8eb8a541b657003468774c4e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1205,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 1206,
+          "order": 2,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 1207,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 1208,
+          "order": 4,
+          "value": "7"
+        }
+      ],
+      "correctOptionId": 1208,
+      "originalStems": {
+        "Ar": "تكررت القيمة 4 عدد 5 مرات والقيمة 10 عدد 5 مرات، أوجد المتوسط.",
+        "En": "Value 4 appears 5 times and 10 appears 5 times. Find the mean."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في مجموعة بيانات، تكررت القيمة $4$ عدد $5$ من المرات، وتكررت القيمة $10$ العدد نفسه من المرات. أوجد المتوسط الحسابي.",
+        "QuestionTextEn": "In a data set, the value $4$ occurs $5$ times and the value $10$ occurs equally often. Find the arithmetic mean.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اضرب كل قيمة في تكرارها.",
+              "En": "Multiply each value by its frequency."
+            },
+            {
+              "Ar": "اقسم مجموع القيم الموزونة على مجموع التكرارات.",
+              "En": "Divide the weighted sum by the total frequency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.",
+              "En": "The arithmetic mean of repeated data uses each value's frequency."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}",
+            "Steps": [
+              {
+                "Ar": "مجموع القيم $4\\times5+10\\times5=70$.",
+                "En": "The sum of the values is $4\\times5+10\\times5=70$."
+              },
+              {
+                "Ar": "مجموع التكرارات $5+5=10$.",
+                "En": "The total frequency is $5+5=10$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{70}{10}=7$",
+              "En": "$\\frac{70}{10}=7$"
+            },
+            "Result": {
+              "Ar": "$7$",
+              "En": "$7$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{4+10}{2}=7$",
+              "En": "$\\frac{4+10}{2}=7$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+              "En": "Do not confuse the number of observations with their mean or use just one value."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بما أن التكرارين متساويان، يجب أن يكون المتوسط في منتصف 4 و10.",
+                "En": "With equal frequencies, the mean must be halfway between 4 and 10."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة في البيانات، وليست متوسطها.",
+                "En": "This is the maximum value, not the mean."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تكرار إحدى القيم، وليس المتوسط الحسابي.",
+                "En": "This is the frequency of one value, not the mean."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. مجموع القيم $4\\times5+10\\times5=70$.\n\n2. مجموع التكرارات $5+5=10$.\n\n$\\frac{70}{10}=7$\n\n$7$\n\n$\\frac{4+10}{2}=7$\n\nلا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+        "DetailedSolutionEn": "The arithmetic mean of repeated data uses each value's frequency.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. The sum of the values is $4\\times5+10\\times5=70$.\n\n2. The total frequency is $5+5=10$.\n\n$\\frac{70}{10}=7$\n\n$7$\n\n$\\frac{4+10}{2}=7$\n\nDo not confuse the number of observations with their mean or use just one value."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 315,
+      "sourceGuard": "14b255f0342eb584a20192cc8e9984b9",
+      "solutionGuard": "6d53a8273750367f5ddd8c1b7645334d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1249,
+          "order": 1,
+          "value": "\\frac{1}{16}"
+        },
+        {
+          "correct": false,
+          "id": 1250,
+          "order": 2,
+          "value": "\\frac{1}{33}"
+        },
+        {
+          "correct": false,
+          "id": 1251,
+          "order": 3,
+          "value": "\\frac{3}{32}"
+        },
+        {
+          "correct": true,
+          "id": 1252,
+          "order": 4,
+          "value": "\\frac{1}{32}"
+        }
+      ],
+      "correctOptionId": 1252,
+      "originalStems": {
+        "Ar": "نرمي قطعة نقد عادلة 5 مرات؛ ما احتمال الصورة في كل الرميات؟",
+        "En": "Toss a fair coin 5 times; probability of heads on all tosses?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعة نقد عادلة خمس مرات مستقلة. ما احتمال ظهور وجه الصورة في كل رمية؟",
+        "QuestionTextEn": "A fair coin is tossed 5 independent times. What is the probability of heads on every toss?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ما احتمال الصورة في رمية واحدة؟",
+              "En": "What is the probability of heads in a single toss?"
+            },
+            {
+              "Ar": "اضرب احتمالات الرميات المستقلة.",
+              "En": "Multiply the probabilities of the independent tosses."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.",
+              "En": "Getting heads on every toss requires all independent events to occur."
+            },
+            "FormulaLatex": "P(\\text{all heads})=\\left(\\frac12\\right)^n",
+            "Steps": [
+              {
+                "Ar": "احتمال الصورة في كل رمية هو $1/2$.",
+                "En": "The probability of heads in each toss is $1/2$."
+              },
+              {
+                "Ar": "نضرب 5 عوامل متساوية، لأن الرميات مستقلة.",
+                "En": "Multiply 5 equal factors because the tosses are independent."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$",
+              "En": "$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{32}$",
+              "En": "$\\frac{1}{32}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^{5}=32$",
+              "En": "$2^{5}=32$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+              "En": "Do not add probabilities for events that must all occur; multiply under independence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور الصورة في عدد أقل من الرميات برمية واحدة.",
+                "En": "This is the probability of heads on one fewer toss."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد السلاسل المتساوية الاحتمال هو 32، والناتج الملائم واحد فقط.",
+                "En": "There are 32 equally likely sequences and exactly one favorable sequence."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمثل 3 نواتج من أصل 32، بينما هناك ناتج ملائم واحد فقط.",
+                "En": "This represents 3 of 32 outcomes, but only one outcome is favorable."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. احتمال الصورة في كل رمية هو $1/2$.\n\n2. نضرب 5 عوامل متساوية، لأن الرميات مستقلة.\n\n$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$\n\n$\\frac{1}{32}$\n\n$2^{5}=32$\n\nلا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+        "DetailedSolutionEn": "Getting heads on every toss requires all independent events to occur.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. The probability of heads in each toss is $1/2$.\n\n2. Multiply 5 equal factors because the tosses are independent.\n\n$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$\n\n$\\frac{1}{32}$\n\n$2^{5}=32$\n\nDo not add probabilities for events that must all occur; multiply under independence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 316,
+      "sourceGuard": "990b8696cc65accf5a7075b11cc6c5cd",
+      "solutionGuard": "fafb27ebaa7f5bccbf84f627314ba6e0",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1253,
+          "order": 1,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 1254,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 1255,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 1256,
+          "order": 4,
+          "value": "9"
+        }
+      ],
+      "correctOptionId": 1255,
+      "originalStems": {
+        "Ar": "تكررت القيمة 5 عدد 6 مرات والقيمة 11 عدد 6 مرات، أوجد المتوسط.",
+        "En": "Value 5 appears 6 times and 11 appears 6 times. Find the mean."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في مجموعة بيانات، تكررت القيمة $5$ عدد $6$ من المرات، وتكررت القيمة $11$ العدد نفسه من المرات. أوجد المتوسط الحسابي.",
+        "QuestionTextEn": "In a data set, the value $5$ occurs $6$ times and the value $11$ occurs equally often. Find the arithmetic mean.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اضرب كل قيمة في تكرارها.",
+              "En": "Multiply each value by its frequency."
+            },
+            {
+              "Ar": "اقسم مجموع القيم الموزونة على مجموع التكرارات.",
+              "En": "Divide the weighted sum by the total frequency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.",
+              "En": "The arithmetic mean of repeated data uses each value's frequency."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}",
+            "Steps": [
+              {
+                "Ar": "مجموع القيم $5\\times6+11\\times6=96$.",
+                "En": "The sum of the values is $5\\times6+11\\times6=96$."
+              },
+              {
+                "Ar": "مجموع التكرارات $6+6=12$.",
+                "En": "The total frequency is $6+6=12$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{96}{12}=8$",
+              "En": "$\\frac{96}{12}=8$"
+            },
+            "Result": {
+              "Ar": "$8$",
+              "En": "$8$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{5+11}{2}=8$",
+              "En": "$\\frac{5+11}{2}=8$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+              "En": "Do not confuse the number of observations with their mean or use just one value."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة في البيانات، وليست متوسطها.",
+                "En": "This is the maximum value, not the mean."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تكرار إحدى القيم، وليس المتوسط الحسابي.",
+                "En": "This is the frequency of one value, not the mean."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بما أن التكرارين متساويان، يجب أن يكون المتوسط في منتصف 5 و11.",
+                "En": "With equal frequencies, the mean must be halfway between 5 and 11."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. مجموع القيم $5\\times6+11\\times6=96$.\n\n2. مجموع التكرارات $6+6=12$.\n\n$\\frac{96}{12}=8$\n\n$8$\n\n$\\frac{5+11}{2}=8$\n\nلا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+        "DetailedSolutionEn": "The arithmetic mean of repeated data uses each value's frequency.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. The sum of the values is $5\\times6+11\\times6=96$.\n\n2. The total frequency is $6+6=12$.\n\n$\\frac{96}{12}=8$\n\n$8$\n\n$\\frac{5+11}{2}=8$\n\nDo not confuse the number of observations with their mean or use just one value."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 327,
+      "sourceGuard": "23db4b1d227c9c2d94ef5bee98b405ec",
+      "solutionGuard": "2a9f8a33b0104baec84b6e61c521094b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1297,
+          "order": 1,
+          "value": "\\frac{1}{65}"
+        },
+        {
+          "correct": false,
+          "id": 1298,
+          "order": 2,
+          "value": "\\frac{3}{64}"
+        },
+        {
+          "correct": true,
+          "id": 1299,
+          "order": 3,
+          "value": "\\frac{1}{64}"
+        },
+        {
+          "correct": false,
+          "id": 1300,
+          "order": 4,
+          "value": "\\frac{1}{32}"
+        }
+      ],
+      "correctOptionId": 1299,
+      "originalStems": {
+        "Ar": "نرمي قطعة نقد عادلة 6 مرات؛ ما احتمال الصورة في كل الرميات؟",
+        "En": "Toss a fair coin 6 times; probability of heads on all tosses?"
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "نرمي قطعة نقد عادلة ست مرات مستقلة. ما احتمال ظهور وجه الصورة في كل رمية؟",
+        "QuestionTextEn": "A fair coin is tossed 6 independent times. What is the probability of heads on every toss?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "ما احتمال الصورة في رمية واحدة؟",
+              "En": "What is the probability of heads in a single toss?"
+            },
+            {
+              "Ar": "اضرب احتمالات الرميات المستقلة.",
+              "En": "Multiply the probabilities of the independent tosses."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.",
+              "En": "Getting heads on every toss requires all independent events to occur."
+            },
+            "FormulaLatex": "P(\\text{all heads})=\\left(\\frac12\\right)^n",
+            "Steps": [
+              {
+                "Ar": "احتمال الصورة في كل رمية هو $1/2$.",
+                "En": "The probability of heads in each toss is $1/2$."
+              },
+              {
+                "Ar": "نضرب 6 عوامل متساوية، لأن الرميات مستقلة.",
+                "En": "Multiply 6 equal factors because the tosses are independent."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\left(\\frac12\\right)^{6}=\\frac{1}{64}$",
+              "En": "$\\left(\\frac12\\right)^{6}=\\frac{1}{64}$"
+            },
+            "Result": {
+              "Ar": "$\\frac{1}{64}$",
+              "En": "$\\frac{1}{64}$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2^{6}=64$",
+              "En": "$2^{6}=64$"
+            },
+            "CommonError": {
+              "Ar": "لا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+              "En": "Do not add probabilities for events that must all occur; multiply under independence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدد السلاسل المتساوية الاحتمال هو 64، والناتج الملائم واحد فقط.",
+                "En": "There are 64 equally likely sequences and exactly one favorable sequence."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يمثل 3 نواتج من أصل 64، بينما هناك ناتج ملائم واحد فقط.",
+                "En": "This represents 3 of 64 outcomes, but only one outcome is favorable."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا احتمال ظهور الصورة في عدد أقل من الرميات برمية واحدة.",
+                "En": "This is the probability of heads on one fewer toss."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "ظهور الصورة في جميع الرميات يتطلب تحقق الأحداث المستقلة معاً.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. احتمال الصورة في كل رمية هو $1/2$.\n\n2. نضرب 6 عوامل متساوية، لأن الرميات مستقلة.\n\n$\\left(\\frac12\\right)^{6}=\\frac{1}{64}$\n\n$\\frac{1}{64}$\n\n$2^{6}=64$\n\nلا تجمع احتمالات الأحداث المطلوبة معاً؛ اضربها عند الاستقلال.",
+        "DetailedSolutionEn": "Getting heads on every toss requires all independent events to occur.\n\n$P(\\text{all heads})=\\left(\\frac12\\right)^n$\n\n1. The probability of heads in each toss is $1/2$.\n\n2. Multiply 6 equal factors because the tosses are independent.\n\n$\\left(\\frac12\\right)^{6}=\\frac{1}{64}$\n\n$\\frac{1}{64}$\n\n$2^{6}=64$\n\nDo not add probabilities for events that must all occur; multiply under independence."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 328,
+      "sourceGuard": "7648a33fe02c534bd2e1abbe25fff873",
+      "solutionGuard": "b640bc94a3863f2f427a6edfee42b7a6",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 1301,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 1302,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 1303,
+          "order": 3,
+          "value": "10"
+        },
+        {
+          "correct": false,
+          "id": 1304,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 1302,
+      "originalStems": {
+        "Ar": "تكررت القيمة 6 عدد 7 مرات والقيمة 12 عدد 7 مرات، أوجد المتوسط.",
+        "En": "Value 6 appears 7 times and 12 appears 7 times. Find the mean."
+      },
+      "proposedChanges": {
+        "QuestionTextAr": "في مجموعة بيانات، تكررت القيمة $6$ عدد $7$ من المرات، وتكررت القيمة $12$ العدد نفسه من المرات. أوجد المتوسط الحسابي.",
+        "QuestionTextEn": "In a data set, the value $6$ occurs $7$ times and the value $12$ occurs equally often. Find the arithmetic mean.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "اضرب كل قيمة في تكرارها.",
+              "En": "Multiply each value by its frequency."
+            },
+            {
+              "Ar": "اقسم مجموع القيم الموزونة على مجموع التكرارات.",
+              "En": "Divide the weighted sum by the total frequency."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.",
+              "En": "The arithmetic mean of repeated data uses each value's frequency."
+            },
+            "FormulaLatex": "\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}",
+            "Steps": [
+              {
+                "Ar": "مجموع القيم $6\\times7+12\\times7=126$.",
+                "En": "The sum of the values is $6\\times7+12\\times7=126$."
+              },
+              {
+                "Ar": "مجموع التكرارات $7+7=14$.",
+                "En": "The total frequency is $7+7=14$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{126}{14}=9$",
+              "En": "$\\frac{126}{14}=9$"
+            },
+            "Result": {
+              "Ar": "$9$",
+              "En": "$9$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac{6+12}{2}=9$",
+              "En": "$\\frac{6+12}{2}=9$"
+            },
+            "CommonError": {
+              "Ar": "لا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+              "En": "Do not confuse the number of observations with their mean or use just one value."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تكرار إحدى القيم، وليس المتوسط الحسابي.",
+                "En": "This is the frequency of one value, not the mean."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بما أن التكرارين متساويان، يجب أن يكون المتوسط في منتصف 6 و12.",
+                "En": "With equal frequencies, the mean must be halfway between 6 and 12."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه أكبر قيمة في البيانات، وليست متوسطها.",
+                "En": "This is the maximum value, not the mean."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتوسط الحسابي للبيانات المتكررة يحسب باستخدام تكرار كل قيمة.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. مجموع القيم $6\\times7+12\\times7=126$.\n\n2. مجموع التكرارات $7+7=14$.\n\n$\\frac{126}{14}=9$\n\n$9$\n\n$\\frac{6+12}{2}=9$\n\nلا تخلط عدد المشاهدات بالمتوسط، ولا تستخدم قيمة واحدة فقط.",
+        "DetailedSolutionEn": "The arithmetic mean of repeated data uses each value's frequency.\n\n$\\bar{x}=\\frac{\\sum_i f_i x_i}{\\sum_i f_i}$\n\n1. The sum of the values is $6\\times7+12\\times7=126$.\n\n2. The total frequency is $7+7=14$.\n\n$\\frac{126}{14}=9$\n\n$9$\n\n$\\frac{6+12}{2}=9$\n\nDo not confuse the number of observations with their mean or use just one value."
+      },
+      "reviewStatus": "MATHEMATICS_CHECKED_FAMILY_DIVERSITY_SCHEMA_RENDER_REVIEW_REQUIRED"
+    }
+  ]
+}

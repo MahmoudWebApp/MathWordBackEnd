@@ -1,0 +1,2121 @@
+{
+  "status": "READ_ONLY_SOURCE_QA_AND_OFFLINE_CONCEPTS",
+  "sourceHead": "b5cf9bbccb63df4a50ae2c327cc2ad69d6dfe430",
+  "templateSourceBlob": "b08e0f1840a63ce0d053196d9acb32b8ac5974da",
+  "summary": {
+    "groupsReviewed": 10,
+    "uniqueQuestionsReviewed": 50,
+    "keysVerified": 50,
+    "uniqueOptionsPassed": 50,
+    "highPriorityGroups": 6,
+    "conceptDrafts": 10,
+    "cumulativeGroups": 20,
+    "cumulativeUniqueQuestions": 100,
+    "remainingGroups": 48
+  },
+  "records": [
+    {
+      "groupIndex": 11,
+      "ids": [
+        154,
+        166,
+        178,
+        190,
+        202
+      ],
+      "skill": "Expression evaluation",
+      "finding": "All expressions have coefficient 2 and correlated positive inputs; no negative substitution or sign reasoning.",
+      "retainExampleId": 154,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 154,
+          "stage": 1,
+          "category": 2,
+          "stemGuard": "c37e8e6aadbe41b5e43531c6e5db16b1",
+          "options": [
+            {
+              "c": false,
+              "id": 605,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 606,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 607,
+              "v": "5"
+            },
+            {
+              "c": true,
+              "id": 608,
+              "v": "7"
+            }
+          ],
+          "derivedAnswer": "7",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 166,
+          "stage": 1,
+          "category": 2,
+          "stemGuard": "20b21ef37b8ed7bb7cdf1b3e427a0323",
+          "options": [
+            {
+              "c": false,
+              "id": 653,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 654,
+              "v": "6"
+            },
+            {
+              "c": true,
+              "id": 655,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 656,
+              "v": "9"
+            }
+          ],
+          "derivedAnswer": "8",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 178,
+          "stage": 1,
+          "category": 2,
+          "stemGuard": "d2908c6306bd943b4bf112c58c78a7df",
+          "options": [
+            {
+              "c": false,
+              "id": 701,
+              "v": "7"
+            },
+            {
+              "c": true,
+              "id": 702,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 703,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 704,
+              "v": "12"
+            }
+          ],
+          "derivedAnswer": "9",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 190,
+          "stage": 1,
+          "category": 2,
+          "stemGuard": "365d9ec0538584c7074216b3ed51e9e6",
+          "options": [
+            {
+              "c": true,
+              "id": 749,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 750,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 751,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 752,
+              "v": "8"
+            }
+          ],
+          "derivedAnswer": "10",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 202,
+          "stage": 1,
+          "category": 2,
+          "stemGuard": "7a188ac040311717f04d61b6a4d5341b",
+          "options": [
+            {
+              "c": false,
+              "id": 797,
+              "v": "12"
+            },
+            {
+              "c": false,
+              "id": 798,
+              "v": "14"
+            },
+            {
+              "c": false,
+              "id": 799,
+              "v": "9"
+            },
+            {
+              "c": true,
+              "id": 800,
+              "v": "11"
+            }
+          ],
+          "derivedAnswer": "11",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كان $x=-3$، فما قيمة $2x-4$؟",
+        "en": "If $x=-3$, evaluate $2x-4$.",
+        "options": [
+          {
+            "value": "-10",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "2",
+            "correct": false,
+            "reason": {
+              "ar": "تجاهل إشارة المتغير السالبة.",
+              "en": "Ignores the negative input."
+            }
+          },
+          {
+            "value": "-2",
+            "correct": false,
+            "reason": {
+              "ar": "جمع 4 بدلاً من طرحها.",
+              "en": "Adds 4 rather than subtracting it."
+            }
+          },
+          {
+            "value": "10",
+            "correct": false,
+            "reason": {
+              "ar": "أخذ القيمة المطلقة للناتج.",
+              "en": "Takes the absolute value of the result."
+            }
+          }
+        ],
+        "key": "-10",
+        "proof": "2(-3)-4=-10",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 12,
+      "ids": [
+        79,
+        94,
+        109,
+        124,
+        139
+      ],
+      "skill": "Derivative of quadratic plus linear term",
+      "finding": "Every coefficient and positive input increases together; wrong choices largely arithmetic offsets.",
+      "retainExampleId": 79,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 79,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "6311555c790f5eaa5ef9552d8c6dcc31",
+          "options": [
+            {
+              "c": false,
+              "id": 305,
+              "v": "5"
+            },
+            {
+              "c": true,
+              "id": 306,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 307,
+              "v": "8"
+            },
+            {
+              "c": false,
+              "id": 308,
+              "v": "10"
+            }
+          ],
+          "derivedAnswer": "7",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 94,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "3372b64c3a4f1ce817ebdab94f3ad664",
+          "options": [
+            {
+              "c": true,
+              "id": 365,
+              "v": "16"
+            },
+            {
+              "c": false,
+              "id": 366,
+              "v": "17"
+            },
+            {
+              "c": false,
+              "id": 367,
+              "v": "19"
+            },
+            {
+              "c": false,
+              "id": 368,
+              "v": "14"
+            }
+          ],
+          "derivedAnswer": "16",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 109,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "319a67c45006a1f515e94269886a9177",
+          "options": [
+            {
+              "c": false,
+              "id": 425,
+              "v": "30"
+            },
+            {
+              "c": false,
+              "id": 426,
+              "v": "32"
+            },
+            {
+              "c": false,
+              "id": 427,
+              "v": "27"
+            },
+            {
+              "c": true,
+              "id": 428,
+              "v": "29"
+            }
+          ],
+          "derivedAnswer": "29",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 124,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "9c63a81c1e78bb130ab7453f9ce02cbf",
+          "options": [
+            {
+              "c": false,
+              "id": 485,
+              "v": "49"
+            },
+            {
+              "c": false,
+              "id": 486,
+              "v": "44"
+            },
+            {
+              "c": true,
+              "id": 487,
+              "v": "46"
+            },
+            {
+              "c": false,
+              "id": 488,
+              "v": "47"
+            }
+          ],
+          "derivedAnswer": "46",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 139,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "2f7ed907ad06ff20d72498aa380a81bd",
+          "options": [
+            {
+              "c": false,
+              "id": 545,
+              "v": "65"
+            },
+            {
+              "c": true,
+              "id": 546,
+              "v": "67"
+            },
+            {
+              "c": false,
+              "id": 547,
+              "v": "68"
+            },
+            {
+              "c": false,
+              "id": 548,
+              "v": "70"
+            }
+          ],
+          "derivedAnswer": "67",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $f(x)=3x^2-4x+7$، فما قيمة $f'(0)$؟",
+        "en": "If $f(x)=3x^2-4x+7$, find $f'(0)$.",
+        "options": [
+          {
+            "value": "7",
+            "correct": false,
+            "reason": {
+              "ar": "حسب قيمة الدالة لا مشتقتها.",
+              "en": "Evaluates the function rather than its derivative."
+            }
+          },
+          {
+            "value": "-4",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "0",
+            "correct": false,
+            "reason": {
+              "ar": "أهمل مشتقة الحد الخطي.",
+              "en": "Omits the derivative of the linear term."
+            }
+          },
+          {
+            "value": "4",
+            "correct": false,
+            "reason": {
+              "ar": "فقد الإشارة السالبة.",
+              "en": "Loses the negative sign."
+            }
+          }
+        ],
+        "key": "-4",
+        "proof": "f'(x)=6x-4; f'(0)=-4",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 13,
+      "ids": [
+        74,
+        89,
+        104,
+        119,
+        134
+      ],
+      "skill": "Linear function evaluation",
+      "finding": "All inputs equal the positive slope; no zero or negative slope case.",
+      "retainExampleId": 74,
+      "priority": "MEDIUM",
+      "reviewedMembers": [
+        {
+          "id": 74,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "b98c2b0ce852405ad7c8f2da67c9b165",
+          "options": [
+            {
+              "c": false,
+              "id": 285,
+              "v": "10"
+            },
+            {
+              "c": false,
+              "id": 286,
+              "v": "5"
+            },
+            {
+              "c": true,
+              "id": 287,
+              "v": "7"
+            },
+            {
+              "c": false,
+              "id": 288,
+              "v": "8"
+            }
+          ],
+          "derivedAnswer": "7",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 89,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "29bdc03ef38c256843aa35b0321ca422",
+          "options": [
+            {
+              "c": false,
+              "id": 345,
+              "v": "11"
+            },
+            {
+              "c": true,
+              "id": 346,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 347,
+              "v": "14"
+            },
+            {
+              "c": false,
+              "id": 348,
+              "v": "16"
+            }
+          ],
+          "derivedAnswer": "13",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 104,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "7b2882d21e8167c136d40ee1e3b6619b",
+          "options": [
+            {
+              "c": true,
+              "id": 405,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 406,
+              "v": "22"
+            },
+            {
+              "c": false,
+              "id": 407,
+              "v": "24"
+            },
+            {
+              "c": false,
+              "id": 408,
+              "v": "19"
+            }
+          ],
+          "derivedAnswer": "21",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 119,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "8b610f87a343a7f868ca46501deb21b8",
+          "options": [
+            {
+              "c": false,
+              "id": 465,
+              "v": "32"
+            },
+            {
+              "c": false,
+              "id": 466,
+              "v": "34"
+            },
+            {
+              "c": false,
+              "id": 467,
+              "v": "29"
+            },
+            {
+              "c": true,
+              "id": 468,
+              "v": "31"
+            }
+          ],
+          "derivedAnswer": "31",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 134,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "cae36eb1d6ef0dffd346c405d1816c16",
+          "options": [
+            {
+              "c": false,
+              "id": 525,
+              "v": "46"
+            },
+            {
+              "c": false,
+              "id": 526,
+              "v": "41"
+            },
+            {
+              "c": true,
+              "id": 527,
+              "v": "43"
+            },
+            {
+              "c": false,
+              "id": 528,
+              "v": "44"
+            }
+          ],
+          "derivedAnswer": "43",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $f(x)=-2x+5$، فما قيمة $f(-3)$؟",
+        "en": "If $f(x)=-2x+5$, find $f(-3)$.",
+        "options": [
+          {
+            "value": "-1",
+            "correct": false,
+            "reason": {
+              "ar": "أخطأ في إشارة حاصل الضرب.",
+              "en": "Uses the wrong sign for the product."
+            }
+          },
+          {
+            "value": "11",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "6",
+            "correct": false,
+            "reason": {
+              "ar": "أهمل الحد الثابت.",
+              "en": "Omits the constant term."
+            }
+          },
+          {
+            "value": "-11",
+            "correct": false,
+            "reason": {
+              "ar": "عكس إشارة الناتج الصحيح.",
+              "en": "Reverses the sign of the correct result."
+            }
+          }
+        ],
+        "key": "11",
+        "proof": "(-2)(-3)+5=11",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 14,
+      "ids": [
+        81,
+        96,
+        111,
+        126,
+        141
+      ],
+      "skill": "Partial derivative with respect to x",
+      "finding": "Same polynomial structure; options do not diagnose holding the other variable constant.",
+      "retainExampleId": 81,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 81,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "b45e60e4ef228b091d80017767048a8e",
+          "options": [
+            {
+              "c": false,
+              "id": 313,
+              "v": "9"
+            },
+            {
+              "c": false,
+              "id": 314,
+              "v": "11"
+            },
+            {
+              "c": false,
+              "id": 315,
+              "v": "6"
+            },
+            {
+              "c": true,
+              "id": 316,
+              "v": "8"
+            }
+          ],
+          "derivedAnswer": "8",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 96,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "80132cfe2ece88f4953f8138a4e43fa2",
+          "options": [
+            {
+              "c": false,
+              "id": 373,
+              "v": "39"
+            },
+            {
+              "c": false,
+              "id": 374,
+              "v": "34"
+            },
+            {
+              "c": true,
+              "id": 375,
+              "v": "36"
+            },
+            {
+              "c": false,
+              "id": 376,
+              "v": "37"
+            }
+          ],
+          "derivedAnswer": "36",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 111,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "4e4a583dbfcead65040bcbd08722a6ef",
+          "options": [
+            {
+              "c": false,
+              "id": 433,
+              "v": "94"
+            },
+            {
+              "c": true,
+              "id": 434,
+              "v": "96"
+            },
+            {
+              "c": false,
+              "id": 435,
+              "v": "97"
+            },
+            {
+              "c": false,
+              "id": 436,
+              "v": "99"
+            }
+          ],
+          "derivedAnswer": "96",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 126,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "e857d355a42e908f2e4ec75d2b1b49fa",
+          "options": [
+            {
+              "c": true,
+              "id": 493,
+              "v": "200"
+            },
+            {
+              "c": false,
+              "id": 494,
+              "v": "201"
+            },
+            {
+              "c": false,
+              "id": 495,
+              "v": "203"
+            },
+            {
+              "c": false,
+              "id": 496,
+              "v": "198"
+            }
+          ],
+          "derivedAnswer": "200",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 141,
+          "stage": 4,
+          "category": 13,
+          "stemGuard": "162e3eafaf787bbc03bf8cf4a7d7f1c1",
+          "options": [
+            {
+              "c": false,
+              "id": 553,
+              "v": "361"
+            },
+            {
+              "c": false,
+              "id": 554,
+              "v": "363"
+            },
+            {
+              "c": false,
+              "id": 555,
+              "v": "358"
+            },
+            {
+              "c": true,
+              "id": 556,
+              "v": "360"
+            }
+          ],
+          "derivedAnswer": "360",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $f(x,y)=x^2y+4xy^2$، فما قيمة $\\frac{\\partial f}{\\partial x}$ عند $(1,2)$؟",
+        "en": "For $f(x,y)=x^2y+4xy^2$, find $\\frac{\\partial f}{\\partial x}$ at $(1,2)$.",
+        "options": [
+          {
+            "value": "20",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "17",
+            "correct": false,
+            "reason": {
+              "ar": "حسب المشتقة بالنسبة إلى y.",
+              "en": "Computes the y partial instead."
+            }
+          },
+          {
+            "value": "18",
+            "correct": false,
+            "reason": {
+              "ar": "حسب قيمة الدالة.",
+              "en": "Evaluates the original function."
+            }
+          },
+          {
+            "value": "4",
+            "correct": false,
+            "reason": {
+              "ar": "أهمل مشتقة الحد الثاني.",
+              "en": "Omits the derivative of the second term."
+            }
+          }
+        ],
+        "key": "20",
+        "proof": "f_x=2xy+4y^2; 4+16=20",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 15,
+      "ids": [
+        214,
+        226,
+        238,
+        250,
+        262
+      ],
+      "skill": "Quadratic function evaluation",
+      "finding": "All positive inputs equal coefficient; repeated arithmetic pattern.",
+      "retainExampleId": 214,
+      "priority": "MEDIUM",
+      "reviewedMembers": [
+        {
+          "id": 214,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "49f6c62a3ef8225019f7c80185e912b7",
+          "options": [
+            {
+              "c": false,
+              "id": 845,
+              "v": "12"
+            },
+            {
+              "c": false,
+              "id": 846,
+              "v": "14"
+            },
+            {
+              "c": false,
+              "id": 847,
+              "v": "9"
+            },
+            {
+              "c": true,
+              "id": 848,
+              "v": "11"
+            }
+          ],
+          "derivedAnswer": "11",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 226,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "6916bd32e99df06cdf8651cfc1be0e5e",
+          "options": [
+            {
+              "c": false,
+              "id": 893,
+              "v": "34"
+            },
+            {
+              "c": false,
+              "id": 894,
+              "v": "29"
+            },
+            {
+              "c": true,
+              "id": 895,
+              "v": "31"
+            },
+            {
+              "c": false,
+              "id": 896,
+              "v": "32"
+            }
+          ],
+          "derivedAnswer": "31",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 238,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "618e1ce2369e88f2829959ca758e17b6",
+          "options": [
+            {
+              "c": false,
+              "id": 941,
+              "v": "67"
+            },
+            {
+              "c": true,
+              "id": 942,
+              "v": "69"
+            },
+            {
+              "c": false,
+              "id": 943,
+              "v": "70"
+            },
+            {
+              "c": false,
+              "id": 944,
+              "v": "72"
+            }
+          ],
+          "derivedAnswer": "69",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 250,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "538708a34e6e592522e1fe1dfefcbeb2",
+          "options": [
+            {
+              "c": true,
+              "id": 989,
+              "v": "131"
+            },
+            {
+              "c": false,
+              "id": 990,
+              "v": "132"
+            },
+            {
+              "c": false,
+              "id": 991,
+              "v": "134"
+            },
+            {
+              "c": false,
+              "id": 992,
+              "v": "129"
+            }
+          ],
+          "derivedAnswer": "131",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 262,
+          "stage": 2,
+          "category": 6,
+          "stemGuard": "3cf5271dd375b25a5245d2bed4f593e5",
+          "options": [
+            {
+              "c": false,
+              "id": 1037,
+              "v": "224"
+            },
+            {
+              "c": false,
+              "id": 1038,
+              "v": "226"
+            },
+            {
+              "c": false,
+              "id": 1039,
+              "v": "221"
+            },
+            {
+              "c": true,
+              "id": 1040,
+              "v": "223"
+            }
+          ],
+          "derivedAnswer": "223",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "إذا كانت $g(x)=3x^2-2$، فما قيمة $g(-2)$؟",
+        "en": "If $g(x)=3x^2-2$, find $g(-2)$.",
+        "options": [
+          {
+            "value": "-14",
+            "correct": false,
+            "reason": {
+              "ar": "عامل مربع العدد السالب كعدد سالب.",
+              "en": "Treats a negative number's square as negative."
+            }
+          },
+          {
+            "value": "10",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "14",
+            "correct": false,
+            "reason": {
+              "ar": "جمع 2 بدلاً من طرحها.",
+              "en": "Adds 2 instead of subtracting it."
+            }
+          },
+          {
+            "value": "34",
+            "correct": false,
+            "reason": {
+              "ar": "ربّع حاصل ضرب 3 في العدد قبل طرح 2.",
+              "en": "Squares the product of 3 and the input before subtracting 2."
+            }
+          }
+        ],
+        "key": "10",
+        "proof": "3(-2)^2-2=10",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 16,
+      "ids": [
+        75,
+        90,
+        105,
+        120,
+        135
+      ],
+      "skill": "Unit rate and proportional cost",
+      "finding": "Every question asks cost of five notebooks given cost of three; no reverse task.",
+      "retainExampleId": 75,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 75,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "13c818a01dca1a5639fbab6fd5805ee0",
+          "options": [
+            {
+              "c": false,
+              "id": 289,
+              "v": "18"
+            },
+            {
+              "c": true,
+              "id": 290,
+              "v": "20"
+            },
+            {
+              "c": false,
+              "id": 291,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 292,
+              "v": "23"
+            }
+          ],
+          "derivedAnswer": "20",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 90,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "c3bfde815185bfd739dce1b09b5907f4",
+          "options": [
+            {
+              "c": true,
+              "id": 349,
+              "v": "25"
+            },
+            {
+              "c": false,
+              "id": 350,
+              "v": "26"
+            },
+            {
+              "c": false,
+              "id": 351,
+              "v": "28"
+            },
+            {
+              "c": false,
+              "id": 352,
+              "v": "23"
+            }
+          ],
+          "derivedAnswer": "25",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 105,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "e13b442db964c48a6cbd938de4933d58",
+          "options": [
+            {
+              "c": false,
+              "id": 409,
+              "v": "31"
+            },
+            {
+              "c": false,
+              "id": 410,
+              "v": "33"
+            },
+            {
+              "c": false,
+              "id": 411,
+              "v": "28"
+            },
+            {
+              "c": true,
+              "id": 412,
+              "v": "30"
+            }
+          ],
+          "derivedAnswer": "30",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 120,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "5cbd56df651dd08fc9eb29b2f542b11e",
+          "options": [
+            {
+              "c": false,
+              "id": 469,
+              "v": "38"
+            },
+            {
+              "c": false,
+              "id": 470,
+              "v": "33"
+            },
+            {
+              "c": true,
+              "id": 471,
+              "v": "35"
+            },
+            {
+              "c": false,
+              "id": 472,
+              "v": "36"
+            }
+          ],
+          "derivedAnswer": "35",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 135,
+          "stage": 2,
+          "category": 7,
+          "stemGuard": "13f7d842170988d57c86cf78827e6fb8",
+          "options": [
+            {
+              "c": false,
+              "id": 529,
+              "v": "38"
+            },
+            {
+              "c": true,
+              "id": 530,
+              "v": "40"
+            },
+            {
+              "c": false,
+              "id": 531,
+              "v": "41"
+            },
+            {
+              "c": false,
+              "id": 532,
+              "v": "43"
+            }
+          ],
+          "derivedAnswer": "40",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "ثمن أربعة دفاتر 18 وحدة نقدية. كم دفتراً يمكن شراؤه بمبلغ 27 وحدة بالسعر نفسه للدفتر؟",
+        "en": "Four notebooks cost 18 currency units. How many notebooks can be bought for 27 units at the same unit price?",
+        "options": [
+          {
+            "value": "4",
+            "correct": false,
+            "reason": {
+              "ar": "أعاد العدد الأصلي دون تعديل.",
+              "en": "Repeats the original count."
+            }
+          },
+          {
+            "value": "6",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "9",
+            "correct": false,
+            "reason": {
+              "ar": "اعتبر فرق الثمن عدداً من الدفاتر.",
+              "en": "Treats the price difference as a notebook count."
+            }
+          },
+          {
+            "value": "12",
+            "correct": false,
+            "reason": {
+              "ar": "ضاعف العدد الصحيح بلا مبرر.",
+              "en": "Doubles the correct count without justification."
+            }
+          }
+        ],
+        "key": "6",
+        "proof": "unit price=18/4=4.5; 27/4.5=6",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 17,
+      "ids": [
+        69,
+        84,
+        99,
+        114,
+        129
+      ],
+      "skill": "Addition and subtraction",
+      "finding": "All operands increase together in identical operation order.",
+      "retainExampleId": 69,
+      "priority": "MEDIUM",
+      "reviewedMembers": [
+        {
+          "id": 69,
+          "stage": 1,
+          "category": 1,
+          "stemGuard": "9b136dea0a4ae715474e945926f75b77",
+          "options": [
+            {
+              "c": false,
+              "id": 265,
+              "v": "23"
+            },
+            {
+              "c": false,
+              "id": 266,
+              "v": "25"
+            },
+            {
+              "c": false,
+              "id": 267,
+              "v": "20"
+            },
+            {
+              "c": true,
+              "id": 268,
+              "v": "22"
+            }
+          ],
+          "derivedAnswer": "22",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 84,
+          "stage": 1,
+          "category": 1,
+          "stemGuard": "68826c7c99fffca68719f380462cfeb8",
+          "options": [
+            {
+              "c": false,
+              "id": 325,
+              "v": "31"
+            },
+            {
+              "c": false,
+              "id": 326,
+              "v": "26"
+            },
+            {
+              "c": true,
+              "id": 327,
+              "v": "28"
+            },
+            {
+              "c": false,
+              "id": 328,
+              "v": "29"
+            }
+          ],
+          "derivedAnswer": "28",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 99,
+          "stage": 1,
+          "category": 1,
+          "stemGuard": "484acaa9cf8900382c1df4e18a1d38e0",
+          "options": [
+            {
+              "c": false,
+              "id": 385,
+              "v": "32"
+            },
+            {
+              "c": true,
+              "id": 386,
+              "v": "34"
+            },
+            {
+              "c": false,
+              "id": 387,
+              "v": "35"
+            },
+            {
+              "c": false,
+              "id": 388,
+              "v": "37"
+            }
+          ],
+          "derivedAnswer": "34",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 114,
+          "stage": 1,
+          "category": 1,
+          "stemGuard": "290b6b5bb1a05c9e022cdab246aa03b9",
+          "options": [
+            {
+              "c": true,
+              "id": 445,
+              "v": "40"
+            },
+            {
+              "c": false,
+              "id": 446,
+              "v": "41"
+            },
+            {
+              "c": false,
+              "id": 447,
+              "v": "43"
+            },
+            {
+              "c": false,
+              "id": 448,
+              "v": "38"
+            }
+          ],
+          "derivedAnswer": "40",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 129,
+          "stage": 1,
+          "category": 1,
+          "stemGuard": "b9c089bc2fa5e9319345102e1ec134c0",
+          "options": [
+            {
+              "c": false,
+              "id": 505,
+              "v": "47"
+            },
+            {
+              "c": false,
+              "id": 506,
+              "v": "49"
+            },
+            {
+              "c": false,
+              "id": 507,
+              "v": "44"
+            },
+            {
+              "c": true,
+              "id": 508,
+              "v": "46"
+            }
+          ],
+          "derivedAnswer": "46",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "أي تعبير له القيمة نفسها مثل $(28+16)-9$؟",
+        "en": "Which expression has the same value as $(28+16)-9$?",
+        "options": [
+          {
+            "value": "28+(16-9)",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "28-(16+9)",
+            "correct": false,
+            "reason": {
+              "ar": "طرح الحدين بدلاً من طرح 9 فقط.",
+              "en": "Subtracts both terms instead of only 9."
+            }
+          },
+          {
+            "value": "28+(16+9)",
+            "correct": false,
+            "reason": {
+              "ar": "حوّل الطرح إلى جمع.",
+              "en": "Changes subtraction into addition."
+            }
+          },
+          {
+            "value": "(28-16)+9",
+            "correct": false,
+            "reason": {
+              "ar": "طرح 16 وأضاف 9.",
+              "en": "Subtracts 16 and adds 9."
+            }
+          }
+        ],
+        "key": "28+(16-9)",
+        "proof": "44-9=35; 28+7=35; other values 3,53,21",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 18,
+      "ids": [
+        150,
+        162,
+        174,
+        186,
+        198
+      ],
+      "skill": "Exact division",
+      "finding": "All exact quotients rise by two; no inverse-operation reasoning.",
+      "retainExampleId": 150,
+      "priority": "MEDIUM",
+      "reviewedMembers": [
+        {
+          "id": 150,
+          "stage": 1,
+          "category": 33,
+          "stemGuard": "27524d9a22926980c3f94a9c4b188f2f",
+          "options": [
+            {
+              "c": false,
+              "id": 589,
+              "v": "10"
+            },
+            {
+              "c": true,
+              "id": 590,
+              "v": "12"
+            },
+            {
+              "c": false,
+              "id": 591,
+              "v": "13"
+            },
+            {
+              "c": false,
+              "id": 592,
+              "v": "15"
+            }
+          ],
+          "derivedAnswer": "12",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 162,
+          "stage": 1,
+          "category": 33,
+          "stemGuard": "611f53d4875402db45385a5af947c0f6",
+          "options": [
+            {
+              "c": true,
+              "id": 637,
+              "v": "14"
+            },
+            {
+              "c": false,
+              "id": 638,
+              "v": "15"
+            },
+            {
+              "c": false,
+              "id": 639,
+              "v": "17"
+            },
+            {
+              "c": false,
+              "id": 640,
+              "v": "12"
+            }
+          ],
+          "derivedAnswer": "14",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 174,
+          "stage": 1,
+          "category": 33,
+          "stemGuard": "e89843a24a3c7939bfbadb01198a9e68",
+          "options": [
+            {
+              "c": false,
+              "id": 685,
+              "v": "17"
+            },
+            {
+              "c": false,
+              "id": 686,
+              "v": "19"
+            },
+            {
+              "c": false,
+              "id": 687,
+              "v": "14"
+            },
+            {
+              "c": true,
+              "id": 688,
+              "v": "16"
+            }
+          ],
+          "derivedAnswer": "16",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 186,
+          "stage": 1,
+          "category": 33,
+          "stemGuard": "597f601b95078fc34e4b715c0906c795",
+          "options": [
+            {
+              "c": false,
+              "id": 733,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 734,
+              "v": "16"
+            },
+            {
+              "c": true,
+              "id": 735,
+              "v": "18"
+            },
+            {
+              "c": false,
+              "id": 736,
+              "v": "19"
+            }
+          ],
+          "derivedAnswer": "18",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 198,
+          "stage": 1,
+          "category": 33,
+          "stemGuard": "7e27bf44bc3e71ffd2cb9694edf27d97",
+          "options": [
+            {
+              "c": false,
+              "id": 781,
+              "v": "18"
+            },
+            {
+              "c": true,
+              "id": 782,
+              "v": "20"
+            },
+            {
+              "c": false,
+              "id": 783,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 784,
+              "v": "23"
+            }
+          ],
+          "derivedAnswer": "20",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "أي عدد إذا قُسم على 6 كان الناتج 13 دون باقٍ؟",
+        "en": "Which number divided by 6 gives 13 with no remainder?",
+        "options": [
+          {
+            "value": "19",
+            "correct": false,
+            "reason": {
+              "ar": "جمع 6 و13 بدلاً من ضربهما.",
+              "en": "Adds 6 and 13 instead of multiplying."
+            }
+          },
+          {
+            "value": "72",
+            "correct": false,
+            "reason": {
+              "ar": "استخدم خارج قسمة 12.",
+              "en": "Uses quotient 12."
+            }
+          },
+          {
+            "value": "78",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "84",
+            "correct": false,
+            "reason": {
+              "ar": "استخدم خارج قسمة 14.",
+              "en": "Uses quotient 14."
+            }
+          }
+        ],
+        "key": "78",
+        "proof": "6*13=78",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 19,
+      "ids": [
+        277,
+        289,
+        301,
+        313,
+        325
+      ],
+      "skill": "Definite integral of linear monomial",
+      "finding": "All lower limits zero; upper-bound evaluation alone succeeds.",
+      "retainExampleId": 277,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 277,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "1138ce2d0235350c5b473ea25283629d",
+          "options": [
+            {
+              "c": false,
+              "id": 1097,
+              "v": "21"
+            },
+            {
+              "c": false,
+              "id": 1098,
+              "v": "16"
+            },
+            {
+              "c": true,
+              "id": 1099,
+              "v": "18"
+            },
+            {
+              "c": false,
+              "id": 1100,
+              "v": "19"
+            }
+          ],
+          "derivedAnswer": "18",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 289,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "9a51e21c96e2bf903ed1873ad6e84a45",
+          "options": [
+            {
+              "c": false,
+              "id": 1145,
+              "v": "46"
+            },
+            {
+              "c": true,
+              "id": 1146,
+              "v": "48"
+            },
+            {
+              "c": false,
+              "id": 1147,
+              "v": "49"
+            },
+            {
+              "c": false,
+              "id": 1148,
+              "v": "51"
+            }
+          ],
+          "derivedAnswer": "48",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 301,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "82bb8feca430f90572b26ce597a4ecfb",
+          "options": [
+            {
+              "c": true,
+              "id": 1193,
+              "v": "100"
+            },
+            {
+              "c": false,
+              "id": 1194,
+              "v": "101"
+            },
+            {
+              "c": false,
+              "id": 1195,
+              "v": "103"
+            },
+            {
+              "c": false,
+              "id": 1196,
+              "v": "98"
+            }
+          ],
+          "derivedAnswer": "100",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 313,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "00784324287d437b0899152418aea7bf",
+          "options": [
+            {
+              "c": false,
+              "id": 1241,
+              "v": "181"
+            },
+            {
+              "c": false,
+              "id": 1242,
+              "v": "183"
+            },
+            {
+              "c": false,
+              "id": 1243,
+              "v": "178"
+            },
+            {
+              "c": true,
+              "id": 1244,
+              "v": "180"
+            }
+          ],
+          "derivedAnswer": "180",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 325,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "746e0d1c145871bd643c3fe10d4a0a28",
+          "options": [
+            {
+              "c": false,
+              "id": 1289,
+              "v": "297"
+            },
+            {
+              "c": false,
+              "id": 1290,
+              "v": "292"
+            },
+            {
+              "c": true,
+              "id": 1291,
+              "v": "294"
+            },
+            {
+              "c": false,
+              "id": 1292,
+              "v": "295"
+            }
+          ],
+          "derivedAnswer": "294",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "احسب $\\int_2^5 4t\\,dt$.",
+        "en": "Evaluate $\\int_2^5 4t\\,dt$.",
+        "options": [
+          {
+            "value": "18",
+            "correct": false,
+            "reason": {
+              "ar": "استخدم طول المجال بدلاً من طرح قيم الدالة الأصلية.",
+              "en": "Uses the interval length in place of evaluating both bounds."
+            }
+          },
+          {
+            "value": "42",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "50",
+            "correct": false,
+            "reason": {
+              "ar": "أهمل قيمة الدالة الأصلية عند الحد السفلي.",
+              "en": "Omits the lower-bound antiderivative value."
+            }
+          },
+          {
+            "value": "84",
+            "correct": false,
+            "reason": {
+              "ar": "نسي القسمة على 2 عند التكامل.",
+              "en": "Forgets to divide by 2 when integrating."
+            }
+          }
+        ],
+        "key": "42",
+        "proof": "[2t^2]_2^5=50-8=42",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    },
+    {
+      "groupIndex": 20,
+      "ids": [
+        276,
+        288,
+        300,
+        312,
+        324
+      ],
+      "skill": "Indefinite integral by power rule",
+      "finding": "Coefficient is square of incremented exponent, so output pattern is predictable.",
+      "retainExampleId": 276,
+      "priority": "HIGH",
+      "reviewedMembers": [
+        {
+          "id": 276,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "19df6fe04a39d7285c6881798b095e82",
+          "options": [
+            {
+              "c": false,
+              "id": 1093,
+              "v": "4x^{2}+C"
+            },
+            {
+              "c": false,
+              "id": 1094,
+              "v": "2x^{1}+C"
+            },
+            {
+              "c": false,
+              "id": 1095,
+              "v": "4x^{1}+C"
+            },
+            {
+              "c": true,
+              "id": 1096,
+              "v": "2x^{2}+C"
+            }
+          ],
+          "derivedAnswer": "2x^{2}+C",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 288,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "b0d7bf37f071f285cf52b705c35431c3",
+          "options": [
+            {
+              "c": false,
+              "id": 1141,
+              "v": "3x^{2}+C"
+            },
+            {
+              "c": false,
+              "id": 1142,
+              "v": "9x^{2}+C"
+            },
+            {
+              "c": true,
+              "id": 1143,
+              "v": "3x^{3}+C"
+            },
+            {
+              "c": false,
+              "id": 1144,
+              "v": "9x^{3}+C"
+            }
+          ],
+          "derivedAnswer": "3x^{3}+C",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 300,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "a8d8d90095aab515b9f914797703917a",
+          "options": [
+            {
+              "c": false,
+              "id": 1189,
+              "v": "16x^{3}+C"
+            },
+            {
+              "c": true,
+              "id": 1190,
+              "v": "4x^{4}+C"
+            },
+            {
+              "c": false,
+              "id": 1191,
+              "v": "16x^{4}+C"
+            },
+            {
+              "c": false,
+              "id": 1192,
+              "v": "4x^{3}+C"
+            }
+          ],
+          "derivedAnswer": "4x^{4}+C",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 312,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "0017cba903ea2e8a04604cab933c2b22",
+          "options": [
+            {
+              "c": true,
+              "id": 1237,
+              "v": "5x^{5}+C"
+            },
+            {
+              "c": false,
+              "id": 1238,
+              "v": "25x^{5}+C"
+            },
+            {
+              "c": false,
+              "id": 1239,
+              "v": "5x^{4}+C"
+            },
+            {
+              "c": false,
+              "id": 1240,
+              "v": "25x^{4}+C"
+            }
+          ],
+          "derivedAnswer": "5x^{5}+C",
+          "keyMatches": true,
+          "fourDistinct": true
+        },
+        {
+          "id": 324,
+          "stage": 3,
+          "category": 11,
+          "stemGuard": "58d1f9f1e8bccb09bcde06b8f98f5324",
+          "options": [
+            {
+              "c": false,
+              "id": 1285,
+              "v": "36x^{6}+C"
+            },
+            {
+              "c": false,
+              "id": 1286,
+              "v": "6x^{5}+C"
+            },
+            {
+              "c": false,
+              "id": 1287,
+              "v": "36x^{5}+C"
+            },
+            {
+              "c": true,
+              "id": 1288,
+              "v": "6x^{6}+C"
+            }
+          ],
+          "derivedAnswer": "6x^{6}+C",
+          "keyMatches": true,
+          "fourDistinct": true
+        }
+      ],
+      "diversificationCandidate": {
+        "ar": "أوجد $\\int(6x^2-4x+3)\\,dx$.",
+        "en": "Compute $\\int(6x^2-4x+3)\\,dx$.",
+        "options": [
+          {
+            "value": "2x^3-2x^2+3x+C",
+            "correct": true,
+            "reason": null
+          },
+          {
+            "value": "6x^3-4x^2+3x+C",
+            "correct": false,
+            "reason": {
+              "ar": "رفع الأس دون القسمة على الأس الجديد.",
+              "en": "Raises powers without dividing by the new powers."
+            }
+          },
+          {
+            "value": "12x-4+C",
+            "correct": false,
+            "reason": {
+              "ar": "اشتق بدلاً من التكامل.",
+              "en": "Differentiates instead of integrating."
+            }
+          },
+          {
+            "value": "2x^3-2x^2+3+C",
+            "correct": false,
+            "reason": {
+              "ar": "أبقى الحد الثابت دون تكامله.",
+              "en": "Leaves the constant term unintegrated."
+            }
+          }
+        ],
+        "key": "2x^3-2x^2+3x+C",
+        "proof": "Integrate termwise; differentiation returns 6x^2-4x+3.",
+        "status": "CONCEPT_DRAFT_ONLY"
+      }
+    }
+  ],
+  "priorDraftCorrection": {
+    "file": "QA_TEMPLATE_DIVERSITY_GROUP01_10_20261130.json",
+    "groupIndex": 6,
+    "field": "candidate.options[3] and reason",
+    "before": "20, substitutes y=2",
+    "after": "28, substitutes y=2 instead of y=1",
+    "proof": "4+6*2*2=28",
+    "status": "SUPERSEDING_NOTE_FOR_FUTURE_MERGE"
+  },
+  "holds": [
+    "Concepts require full bilingual solutions and hints, grade/skill mapping verification, cross-bank semantic screening and importer validation. Do not replace live questions or delete existing practice.",
+    "No production writes."
+  ]
+}

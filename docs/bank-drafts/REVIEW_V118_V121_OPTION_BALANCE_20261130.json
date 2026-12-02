@@ -1,0 +1,4620 @@
+{
+  "status": "OFFLINE_REVIEW_PROPOSAL_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseCommit": "6e372d665a53f0b603117921e08e2ed2a5a1b907",
+  "previousReviewCommit": "070025a829f91050ea1dd0407f838bbaee1a3d3d",
+  "scope": "V118–V121; 37 offline candidates only",
+  "checks": {
+    "uniqueKeys": 37,
+    "uniqueArabicStems": 37,
+    "uniqueEnglishStems": 37,
+    "fourDistinctOptionStringsAndOneKey": 37,
+    "scopeAndStructuredMetadataConsistency": 37,
+    "correctAnswerPreservedInProposedReordering": 37,
+    "optionPositionCountsBefore": [
+      3,
+      16,
+      13,
+      5
+    ],
+    "optionPositionCountsAfter": [
+      9,
+      9,
+      9,
+      10
+    ],
+    "combinedWithPreviousReviewBefore": [
+      5,
+      39,
+      49,
+      10
+    ],
+    "combinedWithPreviousReviewAfter": [
+      26,
+      25,
+      26,
+      26
+    ],
+    "byBatch": [
+      {
+        "batch": "V118",
+        "before": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "batch": "V119",
+        "before": [
+          0,
+          4,
+          4,
+          2
+        ],
+        "after": [
+          3,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "batch": "V120",
+        "before": [
+          1,
+          4,
+          3,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "batch": "V121",
+        "before": [
+          0,
+          6,
+          3,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
+    "wordingChanges": 7,
+    "changes": 28
+  },
+  "reviewNotes": [
+    "Independently recomputed the 37 keys from the English stems; all match. Clarified Arabic collinearity condition to exclude every triple outside the specified four-point set.",
+    "Potential family overlap to check later: V119 cos-square-from-tan vs V126 normalised-slope; different requested quantities, related identity.",
+    "Stored order only; runtime shuffling not verified.",
+    "No full semantic comparison against live bank or other branches.",
+    "No renderer or CI execution.",
+    "Patch proposal only; original files unchanged. Revalidate source blobs and full review before use. No production writes."
+  ],
+  "changes": [
+    {
+      "key": "growth-v118-grade-11-root-separation",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "جذرا $x^2-8x+c=0$ حقيقيان والمسافة بينهما $6$. ما $c$؟",
+          "En": "The real roots of $x^2-8x+c=0$ are six units apart. Find $c$."
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق.",
+              "En": "Gives the difference."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الجذر الأكبر.",
+              "En": "Doubles the larger root."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق.",
+              "En": "Gives the difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الجذر الأكبر.",
+              "En": "Doubles the larger root."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "جذرا $x^2-8x+c=0$ حقيقيان والمسافة بينهما $6$. ما $c$؟",
+          "En": "The real roots of $x^2-8x+c=0$ are six units apart. Find $c$."
+        },
+        "Options": [
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق.",
+              "En": "Gives the difference."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الجذر الأكبر.",
+              "En": "Doubles the larger root."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الفرق.",
+              "En": "Gives the difference."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المجموع.",
+              "En": "Gives the sum."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف الجذر الأكبر.",
+              "En": "Doubles the larger root."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-time-above-height",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "ارتفاع كرة بالمتر $h(t)=20t-5t^2$ أثناء طيرانها، والزمن بالثواني. كم ثانية يكون ارتفاعها أكبر من $15$ متراً؟",
+          "En": "A ball's height during flight is $h(t)=20t-5t^2$ metres at time $t$ seconds. For how many seconds is it above $15$ metres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه البداية.",
+              "En": "This is the start time."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه مدة الرحلة.",
+              "En": "This is the entire flight time."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه البداية.",
+              "En": "This is the start time."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه مدة الرحلة.",
+              "En": "This is the entire flight time."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يُعطى ارتفاع كرة أثناء طيرانها بالعلاقة $h(t)=20t-5t^2$ بالمتر، حيث $t$ هو الزمن بالثواني. كم ثانية يكون ارتفاعها أكبر من $15$ متراً؟",
+          "En": "A ball's height during flight is $h(t)=20t-5t^2$ metres at time $t$ seconds. For how many seconds is it above $15$ metres?"
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه البداية.",
+              "En": "This is the start time."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه مدة الرحلة.",
+              "En": "This is the entire flight time."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه البداية.",
+              "En": "This is the start time."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه النهاية.",
+              "En": "This is the end time."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "هذه مدة الرحلة.",
+              "En": "This is the entire flight time."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-single-intersection",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "لأي قيمة من $b$ يلتقي المستقيم $y=6x+b$ بالمنحنى $y=x^2$ في نقطة واحدة فقط؟",
+          "En": "For which $b$ does $y=6x+b$ meet $y=x^2$ at exactly one point?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "LatexCode": "-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب إحداثي التماس.",
+              "En": "Negates the contact coordinate."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي إحداثي التماس.",
+              "En": "Gives the contact coordinate."
+            }
+          },
+          {
+            "LatexCode": "-9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب إحداثي التماس.",
+              "En": "Negates the contact coordinate."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي إحداثي التماس.",
+              "En": "Gives the contact coordinate."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لأي قيمة من $b$ يلتقي المستقيم $y=6x+b$ بالمنحنى $y=x^2$ في نقطة واحدة فقط؟",
+          "En": "For which $b$ does $y=6x+b$ meet $y=x^2$ at exactly one point?"
+        },
+        "Options": [
+          {
+            "LatexCode": "-9",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "LatexCode": "-3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب إحداثي التماس.",
+              "En": "Negates the contact coordinate."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي إحداثي التماس.",
+              "En": "Gives the contact coordinate."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس الإشارة.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب إحداثي التماس.",
+              "En": "Negates the contact coordinate."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي إحداثي التماس.",
+              "En": "Gives the contact coordinate."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-base-recovery",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $b>1$ و$\\log_b64=3/2$، فما $b$؟",
+          "En": "If $b>1$ and $\\log_b64=3/2$, find $b$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف عند الجذر التكعيبي.",
+              "En": "Stops at the cube root."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بالجذر التربيعي.",
+              "En": "Uses only the square root."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف العدد.",
+              "En": "Halves the argument."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف عند الجذر التكعيبي.",
+              "En": "Stops at the cube root."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بالجذر التربيعي.",
+              "En": "Uses only the square root."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف العدد.",
+              "En": "Halves the argument."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $b>1$ و$\\log_b64=3/2$، فما $b$؟",
+          "En": "If $b>1$ and $\\log_b64=3/2$, find $b$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف عند الجذر التكعيبي.",
+              "En": "Stops at the cube root."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بالجذر التربيعي.",
+              "En": "Uses only the square root."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف العدد.",
+              "En": "Halves the argument."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتوقف عند الجذر التكعيبي.",
+              "En": "Stops at the cube root."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يكتفي بالجذر التربيعي.",
+              "En": "Uses only the square root."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف العدد.",
+              "En": "Halves the argument."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+          "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم العدد على الأساس.",
+              "En": "Divides the argument by the base."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد داخل اللوغاريتم.",
+              "En": "Gives the argument."
+            }
+          },
+          {
+            "LatexCode": "1/4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب نسبة تغيير الأساس.",
+              "En": "Inverts the change-of-base ratio."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم العدد على الأساس.",
+              "En": "Divides the argument by the base."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد داخل اللوغاريتم.",
+              "En": "Gives the argument."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب نسبة تغيير الأساس.",
+              "En": "Inverts the change-of-base ratio."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+          "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم العدد على الأساس.",
+              "En": "Divides the argument by the base."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد داخل اللوغاريتم.",
+              "En": "Gives the argument."
+            }
+          },
+          {
+            "LatexCode": "1/4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب نسبة تغيير الأساس.",
+              "En": "Inverts the change-of-base ratio."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم العدد على الأساس.",
+              "En": "Divides the argument by the base."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي العدد داخل اللوغاريتم.",
+              "En": "Gives the argument."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب نسبة تغيير الأساس.",
+              "En": "Inverts the change-of-base ratio."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-log-of-sum",
+      "sourceFile": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $\\log_3u=2$ و$\\log_3v=3$، فما قيمة $\\log_3(u+v)-\\log_3 4$؟",
+          "En": "If $\\log_3u=2$ and $\\log_3v=3$, find $\\log_3(u+v)-\\log_3 4$."
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع لوغاريتمي القيمتين.",
+              "En": "Adds the two logs."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي ناتج القسمة فقط.",
+              "En": "Gives the quotient only."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي لوغاريتم القيمة الأكبر.",
+              "En": "Uses the log of the larger value."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع لوغاريتمي القيمتين.",
+              "En": "Adds the two logs."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي ناتج القسمة فقط.",
+              "En": "Gives the quotient only."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي لوغاريتم القيمة الأكبر.",
+              "En": "Uses the log of the larger value."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $\\log_3u=2$ و$\\log_3v=3$، فما قيمة $\\log_3(u+v)-\\log_3 4$؟",
+          "En": "If $\\log_3u=2$ and $\\log_3v=3$, find $\\log_3(u+v)-\\log_3 4$."
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع لوغاريتمي القيمتين.",
+              "En": "Adds the two logs."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي ناتج القسمة فقط.",
+              "En": "Gives the quotient only."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي لوغاريتم القيمة الأكبر.",
+              "En": "Uses the log of the larger value."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع لوغاريتمي القيمتين.",
+              "En": "Adds the two logs."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي ناتج القسمة فقط.",
+              "En": "Gives the quotient only."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي لوغاريتم القيمة الأكبر.",
+              "En": "Uses the log of the larger value."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-quadrant-sign",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "زاوية في الربع الثاني جيبها $5/13$. ما ظلها؟",
+          "En": "An angle in quadrant II has sine $5/13$. Find its tangent."
+        },
+        "Options": [
+          {
+            "LatexCode": "5/12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الإشارة.",
+              "En": "Drops the sign."
+            }
+          },
+          {
+            "LatexCode": "-12/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "LatexCode": "-5/12",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-12/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الإشارة.",
+              "En": "Drops the sign."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "زاوية في الربع الثاني جيبها $5/13$. ما قيمة ظل هذه الزاوية؟",
+          "En": "An angle in quadrant II has sine $5/13$. Find its tangent."
+        },
+        "Options": [
+          {
+            "LatexCode": "5/12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الإشارة.",
+              "En": "Drops the sign."
+            }
+          },
+          {
+            "LatexCode": "-12/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "LatexCode": "-12/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "LatexCode": "-5/12",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الإشارة.",
+              "En": "Drops the sign."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-cos-square-from-tan",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $\\tan t=-3/2$، فما $\\cos^2t$؟",
+          "En": "If $\\tan t=-3/2$, find $\\cos^2t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "9/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "LatexCode": "-4/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المربع سالباً.",
+              "En": "Makes a square negative."
+            }
+          },
+          {
+            "LatexCode": "4/13",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4/9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب مربع الظل وحده.",
+              "En": "Inverts tangent squared alone."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المربع سالباً.",
+              "En": "Makes a square negative."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب مربع الظل وحده.",
+              "En": "Inverts tangent squared alone."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $\\tan t=-3/2$، فما $\\cos^2t$؟",
+          "En": "If $\\tan t=-3/2$, find $\\cos^2t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "9/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "LatexCode": "-4/13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المربع سالباً.",
+              "En": "Makes a square negative."
+            }
+          },
+          {
+            "LatexCode": "4/9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب مربع الظل وحده.",
+              "En": "Inverts tangent squared alone."
+            }
+          },
+          {
+            "LatexCode": "4/13",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل المربع سالباً.",
+              "En": "Makes a square negative."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقلب مربع الظل وحده.",
+              "En": "Inverts tangent squared alone."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-conjugates",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $\\cos t\\ne0$ فبسّط $1/(1-\\sin t)+1/(1+\\sin t)$.",
+          "En": "For $\\cos t\\ne0$, simplify $1/(1-\\sin t)+1/(1+\\sin t)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المقام.",
+              "En": "Drops the denominator."
+            }
+          },
+          {
+            "LatexCode": "1/\\cos^2t",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد عامل الاثنين.",
+              "En": "Loses the factor two."
+            }
+          },
+          {
+            "LatexCode": "2/\\cos^2t",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2\\cos^2t",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في المقام.",
+              "En": "Multiplies by the denominator."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المقام.",
+              "En": "Drops the denominator."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد عامل الاثنين.",
+              "En": "Loses the factor two."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في المقام.",
+              "En": "Multiplies by the denominator."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $\\cos t\\ne0$ فبسّط $1/(1-\\sin t)+1/(1+\\sin t)$.",
+          "En": "For $\\cos t\\ne0$, simplify $1/(1-\\sin t)+1/(1+\\sin t)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "2/\\cos^2t",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المقام.",
+              "En": "Drops the denominator."
+            }
+          },
+          {
+            "LatexCode": "1/\\cos^2t",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد عامل الاثنين.",
+              "En": "Loses the factor two."
+            }
+          },
+          {
+            "LatexCode": "2\\cos^2t",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في المقام.",
+              "En": "Multiplies by the denominator."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل المقام.",
+              "En": "Drops the denominator."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفقد عامل الاثنين.",
+              "En": "Loses the factor two."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضرب في المقام.",
+              "En": "Multiplies by the denominator."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-circle-radius",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $x=3+4\\cos t$ و$y=-2+4\\sin t$ فما المسافة الثابتة بين $(x,y)$ و$(3,-2)$؟",
+          "En": "Given $x=3+4\\cos t$ and $y=-2+4\\sin t$, find the constant distance from $(x,y)$ to $(3,-2)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المسافة.",
+              "En": "Gives squared distance."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ الجذر مرتين.",
+              "En": "Takes two square roots."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي القطر.",
+              "En": "Gives the diameter."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المسافة.",
+              "En": "Gives squared distance."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ الجذر مرتين.",
+              "En": "Takes two square roots."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي القطر.",
+              "En": "Gives the diameter."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $x=3+4\\cos t$ و$y=-2+4\\sin t$ فما المسافة الثابتة بين $(x,y)$ و$(3,-2)$؟",
+          "En": "Given $x=3+4\\cos t$ and $y=-2+4\\sin t$, find the constant distance from $(x,y)$ to $(3,-2)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "16",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المسافة.",
+              "En": "Gives squared distance."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ الجذر مرتين.",
+              "En": "Takes two square roots."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي القطر.",
+              "En": "Gives the diameter."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع المسافة.",
+              "En": "Gives squared distance."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ الجذر مرتين.",
+              "En": "Takes two square roots."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي القطر.",
+              "En": "Gives the diameter."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-principal-radical",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "إذا كانت $t$ في الربع الثالث و$\\sin t=-4/5$، فما قيمة $\\sqrt{1-\\sin^2t}+\\cos t$؟",
+          "En": "In quadrant III, $\\sin t=-4/5$. Evaluate $\\sqrt{1-\\sin^2t}+\\cos t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "-6/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الجذر سالباً.",
+              "En": "Takes a negative principal root."
+            }
+          },
+          {
+            "LatexCode": "6/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل جيب التمام موجباً.",
+              "En": "Takes cosine as positive."
+            }
+          },
+          {
+            "LatexCode": "3/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحد الثاني.",
+              "En": "Omits the second term."
+            }
+          },
+          {
+            "LatexCode": "0",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الجذر سالباً.",
+              "En": "Takes a negative principal root."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل جيب التمام موجباً.",
+              "En": "Takes cosine as positive."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحد الثاني.",
+              "En": "Omits the second term."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كانت الزاوية $t$ في الربع الثالث وكان $\\sin t=-4/5$، فما قيمة $\\sqrt{1-\\sin^2t}+\\cos t$؟",
+          "En": "In quadrant III, $\\sin t=-4/5$. Evaluate $\\sqrt{1-\\sin^2t}+\\cos t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "-6/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الجذر سالباً.",
+              "En": "Takes a negative principal root."
+            }
+          },
+          {
+            "LatexCode": "6/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل جيب التمام موجباً.",
+              "En": "Takes cosine as positive."
+            }
+          },
+          {
+            "LatexCode": "0",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحد الثاني.",
+              "En": "Omits the second term."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل الجذر سالباً.",
+              "En": "Takes a negative principal root."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجعل جيب التمام موجباً.",
+              "En": "Takes cosine as positive."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحد الثاني.",
+              "En": "Omits the second term."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-acute-square-equation",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "زاوية حادة تحقق $2\\sin^2t=\\cos^2t$. ما قيمة $\\sin t$؟",
+          "En": "An acute angle satisfies $2\\sin^2t=\\cos^2t$. Find $\\sin t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "LatexCode": "1/\\sqrt3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "\\sqrt{2/3}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "LatexCode": "-1/\\sqrt3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الزاوية الحادة.",
+              "En": "Ignores the acute-angle condition."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الزاوية الحادة.",
+              "En": "Ignores the acute-angle condition."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "زاوية حادة تحقق $2\\sin^2t=\\cos^2t$. ما قيمة $\\sin t$؟",
+          "En": "An acute angle satisfies $2\\sin^2t=\\cos^2t$. Find $\\sin t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "1/\\sqrt3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "LatexCode": "\\sqrt{2/3}",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "LatexCode": "-1/\\sqrt3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الزاوية الحادة.",
+              "En": "Ignores the acute-angle condition."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مربع الجيب.",
+              "En": "Gives sine squared."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام.",
+              "En": "Gives cosine."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاهل شرط الزاوية الحادة.",
+              "En": "Ignores the acute-angle condition."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-quartic-product",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+          "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "8/25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا ينصّف الحد المتقاطع.",
+              "En": "Does not halve the cross term."
+            }
+          },
+          {
+            "LatexCode": "4/25",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "17/50",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف المعطى دون طرحه.",
+              "En": "Halves the given sum directly."
+            }
+          },
+          {
+            "LatexCode": "2/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ جذر الناتج.",
+              "En": "Takes the square root."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا ينصّف الحد المتقاطع.",
+              "En": "Does not halve the cross term."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف المعطى دون طرحه.",
+              "En": "Halves the given sum directly."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ جذر الناتج.",
+              "En": "Takes the square root."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $\\sin^4t+\\cos^4t=17/25$ فما قيمة $\\sin^2t\\cos^2t$؟",
+          "En": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4/25",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8/25",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا ينصّف الحد المتقاطع.",
+              "En": "Does not halve the cross term."
+            }
+          },
+          {
+            "LatexCode": "17/50",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف المعطى دون طرحه.",
+              "En": "Halves the given sum directly."
+            }
+          },
+          {
+            "LatexCode": "2/5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ جذر الناتج.",
+              "En": "Takes the square root."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "لا ينصّف الحد المتقاطع.",
+              "En": "Does not halve the cross term."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف المعطى دون طرحه.",
+              "En": "Halves the given sum directly."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يأخذ جذر الناتج.",
+              "En": "Takes the square root."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v119-grade-11-constant-coefficient",
+      "sourceFile": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "before": {
+        "Question": {
+          "Ar": "لأي $k$ تتحقق $(k+1)\\sin^2t+4\\cos^2t=4$ لجميع الزوايا؟",
+          "En": "For which $k$ does $(k+1)\\sin^2t+4\\cos^2t=4$ hold for all angles?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الواحد المضاف.",
+              "En": "Ignores the added one."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط مع مجموع المربعين.",
+              "En": "Uses the sum of squares."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع بدلاً من الطرح.",
+              "En": "Adds instead of subtracting."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الواحد المضاف.",
+              "En": "Ignores the added one."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط مع مجموع المربعين.",
+              "En": "Uses the sum of squares."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع بدلاً من الطرح.",
+              "En": "Adds instead of subtracting."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لأي $k$ تتحقق $(k+1)\\sin^2t+4\\cos^2t=4$ لجميع الزوايا؟",
+          "En": "For which $k$ does $(k+1)\\sin^2t+4\\cos^2t=4$ hold for all angles?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الواحد المضاف.",
+              "En": "Ignores the added one."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط مع مجموع المربعين.",
+              "En": "Uses the sum of squares."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع بدلاً من الطرح.",
+              "En": "Adds instead of subtracting."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الواحد المضاف.",
+              "En": "Ignores the added one."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يخلط مع مجموع المربعين.",
+              "En": "Uses the sum of squares."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع بدلاً من الطرح.",
+              "En": "Adds instead of subtracting."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-reverse-handshakes",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "صافح كل مشارك كل مشارك آخر مرة واحدة، فبلغت المصافحات $45$. كم شخصاً حضر؟",
+          "En": "Every participant shook hands once with every other participant. There were $45$ handshakes. How many attended?"
+        },
+        "Options": [
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي شركاء الشخص الواحد.",
+              "En": "Counts one person's partners."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الأزواج.",
+              "En": "Gives the pair count."
+            }
+          },
+          {
+            "LatexCode": "90",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد طرفي كل مصافحة.",
+              "En": "Counts both ends of each handshake."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي شركاء الشخص الواحد.",
+              "En": "Counts one person's partners."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الأزواج.",
+              "En": "Gives the pair count."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد طرفي كل مصافحة.",
+              "En": "Counts both ends of each handshake."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "صافح كل مشارك كل مشارك آخر مرة واحدة، فبلغت المصافحات $45$. كم شخصاً حضر؟",
+          "En": "Every participant shook hands once with every other participant. There were $45$ handshakes. How many attended?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي شركاء الشخص الواحد.",
+              "En": "Counts one person's partners."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الأزواج.",
+              "En": "Gives the pair count."
+            }
+          },
+          {
+            "LatexCode": "90",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد طرفي كل مصافحة.",
+              "En": "Counts both ends of each handshake."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي شركاء الشخص الواحد.",
+              "En": "Counts one person's partners."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الأزواج.",
+              "En": "Gives the pair count."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد طرفي كل مصافحة.",
+              "En": "Counts both ends of each handshake."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-nested-selection",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "نختار ثلاث لوحات من خمس مختلفة للمعرض، ثم اثنتين من المعروضات لغلاف الدليل. نهمل الترتيب. كم نتيجة مختلفة للمعرض والغلاف معاً؟",
+          "En": "Choose three of five distinct paintings to exhibit, then two of the exhibits for a cover. Ignore order. How many exhibition-and-cover outcomes are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الغلاف.",
+              "En": "Omits the cover."
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع عددَي الاختيارين.",
+              "En": "Adds the counts."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "100",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+              "En": "Allows unexhibited paintings on the cover."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الغلاف.",
+              "En": "Omits the cover."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع عددَي الاختيارين.",
+              "En": "Adds the counts."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+              "En": "Allows unexhibited paintings on the cover."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نختار ثلاث لوحات من خمس مختلفة للمعرض، ثم اثنتين من المعروضات لغلاف الدليل. نهمل الترتيب. كم نتيجة مختلفة للمعرض والغلاف معاً؟",
+          "En": "Choose three of five distinct paintings to exhibit, then two of the exhibits for a cover. Ignore order. How many exhibition-and-cover outcomes are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الغلاف.",
+              "En": "Omits the cover."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "13",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع عددَي الاختيارين.",
+              "En": "Adds the counts."
+            }
+          },
+          {
+            "LatexCode": "100",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+              "En": "Allows unexhibited paintings on the cover."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الغلاف.",
+              "En": "Omits the cover."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع عددَي الاختيارين.",
+              "En": "Adds the counts."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمح بلوحة غير معروضة على الغلاف.",
+              "En": "Allows unexhibited paintings on the cover."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-unnamed-teams",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "بكم طريقة يُقسَّم ستة طلاب مختلفين إلى فريقين غير مسمّيين من ثلاثة؟",
+          "En": "How many ways can six distinct students be split into two unnamed teams of three?"
+        },
+        "Options": [
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمّي الفريقين.",
+              "En": "Labels the teams."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار زميلاً واحداً فقط.",
+              "En": "Chooses only one teammate."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "40",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف حتى عدد الفرق المسماة.",
+              "En": "Doubles even the labelled count."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمّي الفريقين.",
+              "En": "Labels the teams."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار زميلاً واحداً فقط.",
+              "En": "Chooses only one teammate."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف حتى عدد الفرق المسماة.",
+              "En": "Doubles even the labelled count."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "بكم طريقة يُقسَّم ستة طلاب مختلفين إلى فريقين غير مسمّيين من ثلاثة؟",
+          "En": "How many ways can six distinct students be split into two unnamed teams of three?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمّي الفريقين.",
+              "En": "Labels the teams."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار زميلاً واحداً فقط.",
+              "En": "Chooses only one teammate."
+            }
+          },
+          {
+            "LatexCode": "40",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف حتى عدد الفرق المسماة.",
+              "En": "Doubles even the labelled count."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسمّي الفريقين.",
+              "En": "Labels the teams."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار زميلاً واحداً فقط.",
+              "En": "Chooses only one teammate."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف حتى عدد الفرق المسماة.",
+              "En": "Doubles even the labelled count."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-both-or-neither",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "نختار أربعة من ثمانية طلاب. يجب أن يشارك توأمان محددان معاً أو يغيبا معاً. كم مجموعة ممكنة؟",
+          "En": "Choose four of eight students. A specified pair of twins must both be included or both excluded. How many groups qualify?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد حالة واحدة.",
+              "En": "Counts one case."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "40",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد وجود توأم واحد فقط.",
+              "En": "Counts exactly one twin."
+            }
+          },
+          {
+            "LatexCode": "70",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الشرط.",
+              "En": "Ignores the condition."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد حالة واحدة.",
+              "En": "Counts one case."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد وجود توأم واحد فقط.",
+              "En": "Counts exactly one twin."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الشرط.",
+              "En": "Ignores the condition."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "نختار أربعة من ثمانية طلاب. يجب أن يشارك توأمان محددان معاً أو يغيبا معاً. كم مجموعة ممكنة؟",
+          "En": "Choose four of eight students. A specified pair of twins must both be included or both excluded. How many groups qualify?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد حالة واحدة.",
+              "En": "Counts one case."
+            }
+          },
+          {
+            "LatexCode": "40",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد وجود توأم واحد فقط.",
+              "En": "Counts exactly one twin."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "70",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الشرط.",
+              "En": "Ignores the condition."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد حالة واحدة.",
+              "En": "Counts one case."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد وجود توأم واحد فقط.",
+              "En": "Counts exactly one twin."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الشرط.",
+              "En": "Ignores the condition."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-positive-even-subsets",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "من ستة كتب مختلفة نختار عدداً زوجياً موجباً منها دون ترتيب. كم مجموعة ممكنة؟",
+          "En": "From six different books choose a positive even number, ignoring order. How many sets are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المجموعة الفارغة.",
+              "En": "Includes the empty set."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط اختيار الكتب كلها.",
+              "En": "Excludes all six books together."
+            }
+          },
+          {
+            "LatexCode": "63",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الأحجام الفردية.",
+              "En": "Includes odd sizes."
+            }
+          },
+          {
+            "LatexCode": "31",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المجموعة الفارغة.",
+              "En": "Includes the empty set."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط اختيار الكتب كلها.",
+              "En": "Excludes all six books together."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الأحجام الفردية.",
+              "En": "Includes odd sizes."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "من ستة كتب مختلفة نختار عدداً زوجياً موجباً منها دون ترتيب. كم مجموعة ممكنة؟",
+          "En": "From six different books choose a positive even number, ignoring order. How many sets are possible?"
+        },
+        "Options": [
+          {
+            "LatexCode": "32",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المجموعة الفارغة.",
+              "En": "Includes the empty set."
+            }
+          },
+          {
+            "LatexCode": "31",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط اختيار الكتب كلها.",
+              "En": "Excludes all six books together."
+            }
+          },
+          {
+            "LatexCode": "63",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الأحجام الفردية.",
+              "En": "Includes odd sizes."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المجموعة الفارغة.",
+              "En": "Includes the empty set."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسقط اختيار الكتب كلها.",
+              "En": "Excludes all six books together."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل الأحجام الفردية.",
+              "En": "Includes odd sizes."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-collinear-triples",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "أربع من سبع نقاط مختلفة تقع على مستقيم واحد، ولا توجد ثلاث نقاط أخرى على استقامة واحدة. كم مثلثاً غير منعدم المساحة تحدده النقاط؟",
+          "En": "Four of seven distinct points lie on one line, with no other collinear triple. How many nondegenerate triangles do the points determine?"
+        },
+        "Options": [
+          {
+            "LatexCode": "34",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد ثلاثية واحدة فقط.",
+              "En": "Excludes just one triple."
+            }
+          },
+          {
+            "LatexCode": "31",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "35",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المثلثات المنعدمة.",
+              "En": "Includes degenerate triangles."
+            }
+          },
+          {
+            "LatexCode": "21",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج.",
+              "En": "Counts pairs."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد ثلاثية واحدة فقط.",
+              "En": "Excludes just one triple."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المثلثات المنعدمة.",
+              "En": "Includes degenerate triangles."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج.",
+              "En": "Counts pairs."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "تقع أربع من سبع نقاط مختلفة على مستقيم واحد، ولا توجد أي ثلاث نقاط على استقامة واحدة إلا إذا كانت من هذه النقاط الأربع. كم مثلثاً غير منعدم المساحة تحدده النقاط؟",
+          "En": "Four of seven distinct points lie on one line, with no other collinear triple. How many nondegenerate triangles do the points determine?"
+        },
+        "Options": [
+          {
+            "LatexCode": "34",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد ثلاثية واحدة فقط.",
+              "En": "Excludes just one triple."
+            }
+          },
+          {
+            "LatexCode": "35",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المثلثات المنعدمة.",
+              "En": "Includes degenerate triangles."
+            }
+          },
+          {
+            "LatexCode": "21",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج.",
+              "En": "Counts pairs."
+            }
+          },
+          {
+            "LatexCode": "31",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستبعد ثلاثية واحدة فقط.",
+              "En": "Excludes just one triple."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يشمل المثلثات المنعدمة.",
+              "En": "Includes degenerate triangles."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعد الأزواج.",
+              "En": "Counts pairs."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v120-grade-11-pair-partition",
+      "sourceFile": "docs/bank-drafts/V120_grade11_combinations_20261130.json",
+      "sourceBlob": "6c8b72f984b028402fb0d80ecb8b28e057761502",
+      "before": {
+        "Question": {
+          "Ar": "يُقسَّم ستة مشاركين مختلفين إلى ثلاثة أزواج غير مسمّاة. كم تقسيماً يوجد؟",
+          "En": "Six distinct participants are split into three unnamed pairs. How many pairings exist?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "90",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+              "En": "Orders the three pairs."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز اتجاه زوج واحد.",
+              "En": "Orders one pair unnecessarily."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتيح ثلاث إمكانات للزوج الأخير.",
+              "En": "Allows three possibilities for the forced last pair."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+              "En": "Orders the three pairs."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز اتجاه زوج واحد.",
+              "En": "Orders one pair unnecessarily."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتيح ثلاث إمكانات للزوج الأخير.",
+              "En": "Allows three possibilities for the forced last pair."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يُقسَّم ستة مشاركين مختلفين إلى ثلاثة أزواج غير مسمّاة. كم تقسيماً يوجد؟",
+          "En": "Six distinct participants are split into three unnamed pairs. How many pairings exist?"
+        },
+        "Options": [
+          {
+            "LatexCode": "90",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+              "En": "Orders the three pairs."
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز اتجاه زوج واحد.",
+              "En": "Orders one pair unnecessarily."
+            }
+          },
+          {
+            "LatexCode": "45",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتيح ثلاث إمكانات للزوج الأخير.",
+              "En": "Allows three possibilities for the forced last pair."
+            }
+          },
+          {
+            "LatexCode": "15",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز ترتيب الأزواج الثلاثة.",
+              "En": "Orders the three pairs."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يميّز اتجاه زوج واحد.",
+              "En": "Orders one pair unnecessarily."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتيح ثلاث إمكانات للزوج الأخير.",
+              "En": "Allows three possibilities for the forced last pair."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-diagonal-dot",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "إذا كان $\\lVert u+v\\rVert=9$ و$\\lVert u-v\\rVert=5$، فما $u\\cdot v$؟",
+          "En": "If $\\lVert u+v\\rVert=9$ and $\\lVert u-v\\rVert=5$, find $u\\cdot v$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الطولين.",
+              "En": "Subtracts lengths."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "28",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على اثنين.",
+              "En": "Divides by two."
+            }
+          },
+          {
+            "LatexCode": "56",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل القسمة على أربعة.",
+              "En": "Omits division by four."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الطولين.",
+              "En": "Subtracts lengths."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على اثنين.",
+              "En": "Divides by two."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل القسمة على أربعة.",
+              "En": "Omits division by four."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "إذا كان $\\lVert u+v\\rVert=9$ و$\\lVert u-v\\rVert=5$، فما $u\\cdot v$؟",
+          "En": "If $\\lVert u+v\\rVert=9$ and $\\lVert u-v\\rVert=5$, find $u\\cdot v$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الطولين.",
+              "En": "Subtracts lengths."
+            }
+          },
+          {
+            "LatexCode": "28",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على اثنين.",
+              "En": "Divides by two."
+            }
+          },
+          {
+            "LatexCode": "56",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل القسمة على أربعة.",
+              "En": "Omits division by four."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يطرح الطولين.",
+              "En": "Subtracts lengths."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم على اثنين.",
+              "En": "Divides by two."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل القسمة على أربعة.",
+              "En": "Omits division by four."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-directional-readings",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "للمتجه $v=(x,y)$ قراءتان $v\\cdot(2,1)=11$ و$v\\cdot(1,-1)=1$. ما $y$؟",
+          "En": "Vector $v=(x,y)$ satisfies $v\\cdot(2,1)=11$ and $v\\cdot(1,-1)=1$. Find $y$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المركبة الأفقية.",
+              "En": "Gives the horizontal component."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف فرق القراءتين فقط.",
+              "En": "Halves the difference between readings."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل المركبة الأفقية.",
+              "En": "Gives the horizontal coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المركبة الأفقية.",
+              "En": "Gives the horizontal component."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف فرق القراءتين فقط.",
+              "En": "Halves the difference between readings."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل المركبة الأفقية.",
+              "En": "Gives the horizontal coefficient."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يحقق المتجه $v=(x,y)$ العلاقتين $v\\cdot(2,1)=11$ و$v\\cdot(1,-1)=1$. ما قيمة $y$؟",
+          "En": "Vector $v=(x,y)$ satisfies $v\\cdot(2,1)=11$ and $v\\cdot(1,-1)=1$. Find $y$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المركبة الأفقية.",
+              "En": "Gives the horizontal component."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف فرق القراءتين فقط.",
+              "En": "Halves the difference between readings."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل المركبة الأفقية.",
+              "En": "Gives the horizontal coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي المركبة الأفقية.",
+              "En": "Gives the horizontal component."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف فرق القراءتين فقط.",
+              "En": "Halves the difference between readings."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي معامل المركبة الأفقية.",
+              "En": "Gives the horizontal coefficient."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-nearest-point",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "لموضع متحرك $P=(t,2t)$ ونقطة ثابتة $A=(5,0)$، عند أي $t$ تكون المسافة بينهما أصغر ما يمكن؟",
+          "En": "For a moving point $P=(t,2t)$ and fixed $A=(5,0)$, which $t$ minimises their distance?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار أصل المسار.",
+              "En": "Chooses the path origin."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الإحداثيين الأفقيين فقط.",
+              "En": "Matches horizontal coordinates only."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "2.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف إحداثي النقطة الثابتة.",
+              "En": "Halves the fixed point's coordinate."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار أصل المسار.",
+              "En": "Chooses the path origin."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الإحداثيين الأفقيين فقط.",
+              "En": "Matches horizontal coordinates only."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف إحداثي النقطة الثابتة.",
+              "En": "Halves the fixed point's coordinate."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لدينا نقطة متحركة $P=(t,2t)$ ونقطة ثابتة $A=(5,0)$. عند أي قيمة لـ $t$ تكون المسافة بينهما أصغر ما يمكن؟",
+          "En": "For a moving point $P=(t,2t)$ and fixed $A=(5,0)$, which $t$ minimises their distance?"
+        },
+        "Options": [
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار أصل المسار.",
+              "En": "Chooses the path origin."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الإحداثيين الأفقيين فقط.",
+              "En": "Matches horizontal coordinates only."
+            }
+          },
+          {
+            "LatexCode": "2.5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف إحداثي النقطة الثابتة.",
+              "En": "Halves the fixed point's coordinate."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يختار أصل المسار.",
+              "En": "Chooses the path origin."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي الإحداثيين الأفقيين فقط.",
+              "En": "Matches horizontal coordinates only."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف إحداثي النقطة الثابتة.",
+              "En": "Halves the fixed point's coordinate."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-largest-resultant",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "مقدارا المتجهين $u,v$ هما $7$ و$4$ على الترتيب. إذا أمكن تغيير اتجاهيهما، فما أكبر مقدار ممكن للمتجه $2u-v$؟",
+          "En": "Vectors $u,v$ have lengths $7$ and $4$, respectively, with freely variable directions. What is the largest possible magnitude of $2u-v$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أصغر محصلة.",
+              "En": "Gives the smallest resultant."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل مضاعفة الأول.",
+              "En": "Omits doubling the first."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "22",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتجهين.",
+              "En": "Doubles both vectors."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أصغر محصلة.",
+              "En": "Gives the smallest resultant."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل مضاعفة الأول.",
+              "En": "Omits doubling the first."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتجهين.",
+              "En": "Doubles both vectors."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "مقدارا المتجهين $u,v$ هما $7$ و$4$ على الترتيب. إذا أمكن تغيير اتجاهيهما، فما أكبر مقدار ممكن للمتجه $2u-v$؟",
+          "En": "Vectors $u,v$ have lengths $7$ and $4$, respectively, with freely variable directions. What is the largest possible magnitude of $2u-v$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أصغر محصلة.",
+              "En": "Gives the smallest resultant."
+            }
+          },
+          {
+            "LatexCode": "11",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل مضاعفة الأول.",
+              "En": "Omits doubling the first."
+            }
+          },
+          {
+            "LatexCode": "22",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتجهين.",
+              "En": "Doubles both vectors."
+            }
+          },
+          {
+            "LatexCode": "18",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أصغر محصلة.",
+              "En": "Gives the smallest resultant."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل مضاعفة الأول.",
+              "En": "Omits doubling the first."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتجهين.",
+              "En": "Doubles both vectors."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-bisector-projection",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "متجه الوحدة $e$ يتجه على المنصف الداخلي للزاوية بين $u$ و$v$ ومقداراهما $6$ و$9$ بالترتيب. إذا كان $u\\cdot e=4$، فما $v\\cdot e$؟",
+          "En": "Unit vector $e$ points along the internal angle bisector of $u,v$, whose lengths are $6,9$ respectively. If $u\\cdot e=4$, find $v\\cdot e$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض تساوي الطولين.",
+              "En": "Assumes equal lengths."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل جيب التمام.",
+              "En": "Omits cosine."
+            }
+          },
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام فقط.",
+              "En": "Gives only cosine."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض تساوي الطولين.",
+              "En": "Assumes equal lengths."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل جيب التمام.",
+              "En": "Omits cosine."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام فقط.",
+              "En": "Gives only cosine."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "متجه الوحدة $e$ يتجه على المنصف الداخلي للزاوية بين $u$ و$v$ ومقداراهما $6$ و$9$ بالترتيب. إذا كان $u\\cdot e=4$، فما $v\\cdot e$؟",
+          "En": "Unit vector $e$ points along the internal angle bisector of $u,v$, whose lengths are $6,9$ respectively. If $u\\cdot e=4$, find $v\\cdot e$."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض تساوي الطولين.",
+              "En": "Assumes equal lengths."
+            }
+          },
+          {
+            "LatexCode": "9",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل جيب التمام.",
+              "En": "Omits cosine."
+            }
+          },
+          {
+            "LatexCode": "2/3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام فقط.",
+              "En": "Gives only cosine."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يفترض تساوي الطولين.",
+              "En": "Assumes equal lengths."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل جيب التمام.",
+              "En": "Omits cosine."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي جيب التمام فقط.",
+              "En": "Gives only cosine."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-sensor-offset",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "يعرض حساس القراءة $S(v)=a\\cdot v+b$ لمتجه ثابت $a$ وانحياز ثابت $b$. أعطى $11$ للحركة $v$ و$3$ للحركة $-v$. ما الانحياز؟",
+          "En": "A sensor reads $S(v)=a\\cdot v+b$ for fixed vector $a$ and offset $b$. It reads $11$ for $v$ and $3$ for $-v$. Find the offset."
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الجداء الأول.",
+              "En": "Gives the first dot product."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق القراءتين.",
+              "En": "Gives the difference in readings."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموعهما.",
+              "En": "Gives their sum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الجداء الأول.",
+              "En": "Gives the first dot product."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق القراءتين.",
+              "En": "Gives the difference in readings."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموعهما.",
+              "En": "Gives their sum."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "يعطي حساس القراءة $S(v)=a\\cdot v+b$، حيث $a$ متجه ثابت و$b$ إزاحة ثابتة للقراءة. إذا كانت قراءته $11$ للمتجه $v$ و$3$ للمتجه $-v$، فما قيمة $b$؟",
+          "En": "A sensor reads $S(v)=a\\cdot v+b$ for fixed vector $a$ and offset $b$. It reads $11$ for $v$ and $3$ for $-v$. Find the offset."
+        },
+        "Options": [
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الجداء الأول.",
+              "En": "Gives the first dot product."
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق القراءتين.",
+              "En": "Gives the difference in readings."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموعهما.",
+              "En": "Gives their sum."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الجداء الأول.",
+              "En": "Gives the first dot product."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق القراءتين.",
+              "En": "Gives the difference in readings."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي مجموعهما.",
+              "En": "Gives their sum."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v121-grade-11-equal-norm-parameter",
+      "sourceFile": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "before": {
+        "Question": {
+          "Ar": "لأي $t$ حقيقي يتساوى مقدارا $(t,3)$ و$(t-2,5)$؟",
+          "En": "For which real $t$ do $(t,3)$ and $(t-2,5)$ have equal lengths?"
+        },
+        "Options": [
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل ثابت مربع الفرق.",
+              "En": "Drops the square's constant term."
+            }
+          },
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحد الخطي.",
+              "En": "Reverses the linear sign."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف معامل الحد الخطي.",
+              "En": "Halves the linear coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل ثابت مربع الفرق.",
+              "En": "Drops the square's constant term."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحد الخطي.",
+              "En": "Reverses the linear sign."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف معامل الحد الخطي.",
+              "En": "Halves the linear coefficient."
+            }
+          }
+        ]
+      },
+      "after": {
+        "Question": {
+          "Ar": "لأي $t$ حقيقي يتساوى مقدارا $(t,3)$ و$(t-2,5)$؟",
+          "En": "For which real $t$ do $(t,3)$ and $(t-2,5)$ have equal lengths?"
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل ثابت مربع الفرق.",
+              "En": "Drops the square's constant term."
+            }
+          },
+          {
+            "LatexCode": "-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحد الخطي.",
+              "En": "Reverses the linear sign."
+            }
+          },
+          {
+            "LatexCode": "10",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف معامل الحد الخطي.",
+              "En": "Halves the linear coefficient."
+            }
+          }
+        ],
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يغفل ثابت مربع الفرق.",
+              "En": "Drops the square's constant term."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحد الخطي.",
+              "En": "Reverses the linear sign."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف معامل الحد الخطي.",
+              "En": "Halves the linear coefficient."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

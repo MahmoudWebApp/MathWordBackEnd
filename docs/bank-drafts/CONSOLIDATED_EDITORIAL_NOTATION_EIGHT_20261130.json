@@ -1,0 +1,1400 @@
+{
+  "status": "OFFLINE_FIELD_CONSOLIDATION_NO_IMPORT",
+  "sourceHead": "8782c7da3844d5d074f426ec994e1d6e3c59f78f",
+  "summary": {
+    "consolidated": 8,
+    "stemFieldDifferences": 7,
+    "proofFieldsPatched": 4,
+    "checksPassed": 8,
+    "visualDependencyMatched": 1,
+    "localizedOptionHolds": 5,
+    "remainingOverlapIds": 24
+  },
+  "rows": [
+    {
+      "problemId": 614,
+      "sourceGuard": "fc14fa740eb3c13743364ced539bdd1b",
+      "solutionGuard": "3c97f12a8fc1bbed97ef7dd50351f77e",
+      "originalStems": {
+        "Ar": "مثلث قائم طولا ضلعيه المتعامدين 9 سم و8 سم. كم مساحته بالسم²؟",
+        "En": "A right triangle has perpendicular sides of lengths 9 cm and 8 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH06_20261130.json",
+          "blob": "75a9ba4537980bac845520f4e9ea8cb756b4dc54"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 9 سم والارتفاع العمودي 8 سم.",
+                "En": "The base is 9 cm and perpendicular height is 8 cm."
+              },
+              {
+                "Ar": "الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.",
+                "En": "The two perpendicular sides serve as base and height."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{9\\times8}2=36$",
+              "En": "$\\frac{9\\times8}2=36$"
+            },
+            "Result": {
+              "Ar": "$36$ سم².",
+              "En": "$36$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times36=9\\times8$",
+              "En": "$2\\times36=9\\times8$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مجموع الضلعين، وليس مساحة.",
+                "En": "This adds the sides instead of finding area."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل الضرب قبل القسمة على اثنين.",
+                "En": "This is the product before halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الضلع 9.",
+                "En": "This squares the 9 cm side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 9 سم والارتفاع العمودي 8 سم.\n\n2. الضلعان القائمان متعامدان، لذا يمثلان القاعدة والارتفاع.\n\n$\\frac{9\\times8}2=36$\n\n$36$ سم².\n\n$2\\times36=9\\times8$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 9 cm and perpendicular height is 8 cm.\n\n2. The two perpendicular sides serve as base and height.\n\n$\\frac{9\\times8}2=36$\n\n$36$ cm².\n\n$2\\times36=9\\times8$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 615,
+      "sourceGuard": "3ea870479f2d15cbfaacffa7faac8d20",
+      "solutionGuard": "e9464e59e44b01cffcfbbc1665890c0a",
+      "originalStems": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH06_20261130.json",
+          "blob": "75a9ba4537980bac845520f4e9ea8cb756b4dc54"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "حدّد القاعدة والارتفاع العمودي عليها.",
+              "En": "Identify the base and perpendicular height."
+            },
+            {
+              "Ar": "احسب نصف حاصل ضربهما.",
+              "En": "Calculate half their product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.",
+              "En": "A triangle has half the area of a parallelogram with the same base and height."
+            },
+            "FormulaLatex": "A=\\frac12bh",
+            "Steps": [
+              {
+                "Ar": "القاعدة 14 سم والارتفاع العمودي 5 سم.",
+                "En": "The base is 14 cm and perpendicular height is 5 cm."
+              },
+              {
+                "Ar": "طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.",
+                "En": "The 12 cm side is not the given perpendicular height and is not used."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\frac{14\\times5}2=35$",
+              "En": "$\\frac{14\\times5}2=35$"
+            },
+            "Result": {
+              "Ar": "$35$ سم².",
+              "En": "$35$ cm²."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\times35=14\\times5$",
+              "En": "$2\\times35=14\\times5$"
+            },
+            "CommonError": {
+              "Ar": "لا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+              "En": "Do not omit division by two or substitute an oblique side for the height."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب 12 في 5، وليس القاعدة المعطاة في الارتفاع.",
+                "En": "This halves 12 times 5 instead of the given base times height."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا حاصل ضرب 12 في 5 دون القسمة على اثنين.",
+                "En": "This multiplies 12 by 5 without halving."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا نصف حاصل ضرب القاعدة في الضلع المائل.",
+                "En": "This halves the product of the base and oblique side."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "مساحة المثلث نصف مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما.\n\n$A=\\frac12bh$\n\n1. القاعدة 14 سم والارتفاع العمودي 5 سم.\n\n2. طول الضلع 12 سم ليس الارتفاع المعطى فلا يدخل في الحساب.\n\n$\\frac{14\\times5}2=35$\n\n$35$ سم².\n\n$2\\times35=14\\times5$\n\nلا تنس القسمة على اثنين أو تستبدل الارتفاع بضلع مائل.",
+        "DetailedSolutionEn": "A triangle has half the area of a parallelogram with the same base and height.\n\n$A=\\frac12bh$\n\n1. The base is 14 cm and perpendicular height is 5 cm.\n\n2. The 12 cm side is not the given perpendicular height and is not used.\n\n$\\frac{14\\times5}2=35$\n\n$35$ cm².\n\n$2\\times35=14\\times5$\n\nDo not omit division by two or substitute an oblique side for the height."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 768,
+      "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+      "solutionGuard": "7b44817e4b835ae8e775c83068925d6d",
+      "originalStems": {
+        "Ar": "صندوق مكعب طول حرفه 3 سم. ما حجمه بالسم³؟",
+        "En": "A cube-shaped box has an edge length of 3 cm. What is its volume in cm³?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3061,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 3062,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 3063,
+          "order": 3,
+          "value": "27"
+        },
+        {
+          "correct": false,
+          "id": 3064,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 3063,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH01_20261130.json",
+          "blob": "72b3a4c5313c1ec3f44b1d817034ae244b8066f5"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Hints": [
+            {
+              "Ar": "للمكعب ثلاثة أبعاد متساوية.",
+              "En": "A cube has three equal dimensions."
+            },
+            {
+              "Ar": "اضرب طول الحرف في نفسه ثلاث مرات.",
+              "En": "Multiply the edge length by itself three times."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.",
+              "En": "The volume is the product of its three equal dimensions."
+            },
+            "FormulaLatex": "V=a^3",
+            "Steps": [
+              {
+                "Ar": "طول كل حرف 3 سم.",
+                "En": "Each edge is 3 cm."
+              },
+              {
+                "Ar": "نضرب الأبعاد الثلاثة.",
+                "En": "Multiply the three dimensions."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3^3=3\\times3\\times3=27$",
+              "En": "$3^3=3\\times3\\times3=27$"
+            },
+            "Result": {
+              "Ar": "$27$ سم³.",
+              "En": "$27$ cm³."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$27\\div9=3$",
+              "En": "$27\\div9=3$"
+            },
+            "CommonError": {
+              "Ar": "الحجم يقاس بوحدات مكعبة، لا مربعة.",
+              "En": "Volume uses cubic, not square, units."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مربع طول الحرف، أي مساحة وجه.",
+                "En": "This is the area of one face."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا لا يمثل حاصل ضرب الأبعاد الثلاثة.",
+                "En": "This is not the product of the three dimensions."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا ناتج رفع 3 للقوة الرابعة بدلاً من الثالثة.",
+                "En": "This raises 3 to the fourth instead of third power."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "حجم المكعب حاصل ضرب الطول والعرض والارتفاع المتساوية.\n\n$V=a^3$\n\n1. طول كل حرف 3 سم.\n\n2. نضرب الأبعاد الثلاثة.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ سم³.\n\n$27\\div9=3$\n\nالحجم يقاس بوحدات مكعبة، لا مربعة.",
+        "DetailedSolutionEn": "The volume is the product of its three equal dimensions.\n\n$V=a^3$\n\n1. Each edge is 3 cm.\n\n2. Multiply the three dimensions.\n\n$3^3=3\\times3\\times3=27$\n\n$27$ cm³.\n\n$27\\div9=3$\n\nVolume uses cubic, not square, units."
+      },
+      "mergeDecisions": [],
+      "visualDependency": {
+        "path": "docs/bank-drafts/VISUAL_ANGLE_CUBE_PILOT_20261130.json",
+        "blob": "73acc558b00ce555dd1dde08a8b61765a5745e7e",
+        "sourceGuard": "69cfb72c28484ce473e01ed93b78f9ea",
+        "guardMatches": true,
+        "optionsMatch": true,
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "edge-0",
+              "type": "segment",
+              "x1": 75,
+              "y1": 85,
+              "x2": 205,
+              "y2": 85
+            },
+            {
+              "id": "edge-1",
+              "type": "segment",
+              "x1": 205,
+              "y1": 85,
+              "x2": 205,
+              "y2": 215
+            },
+            {
+              "id": "edge-2",
+              "type": "segment",
+              "x1": 205,
+              "y1": 215,
+              "x2": 75,
+              "y2": 215
+            },
+            {
+              "id": "edge-3",
+              "type": "segment",
+              "x1": 75,
+              "y1": 215,
+              "x2": 75,
+              "y2": 85
+            },
+            {
+              "id": "edge-4",
+              "type": "segment",
+              "x1": 125,
+              "y1": 40,
+              "x2": 255,
+              "y2": 40
+            },
+            {
+              "id": "edge-5",
+              "type": "segment",
+              "x1": 255,
+              "y1": 40,
+              "x2": 255,
+              "y2": 170
+            },
+            {
+              "id": "edge-6",
+              "type": "segment",
+              "x1": 75,
+              "y1": 85,
+              "x2": 125,
+              "y2": 40
+            },
+            {
+              "id": "edge-7",
+              "type": "segment",
+              "x1": 205,
+              "y1": 85,
+              "x2": 255,
+              "y2": 40
+            },
+            {
+              "id": "edge-8",
+              "type": "segment",
+              "x1": 205,
+              "y1": 215,
+              "x2": 255,
+              "y2": 170
+            },
+            {
+              "id": "length",
+              "type": "segment",
+              "x1": 111,
+              "y1": 237,
+              "x2": 111.25,
+              "y2": 237,
+              "label": "3 cm"
+            }
+          ],
+          "altTextAr": "مكعب مرسوم بمنظور، طول حرفه الأمامي السفلي 3 سم.",
+          "altTextEn": "Cube in perspective; the front lower edge is labeled 3 cm."
+        }
+      },
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Cube visual must depict given edge length, not computed volume; actual rendering pending."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 782,
+      "sourceGuard": "e576e2b26fae17a7343387be128a6b57",
+      "solutionGuard": "f983f83b1d2d8f1eb7ddd4549e061c7e",
+      "originalStems": {
+        "Ar": "ما مصير المتسلسلة ∑ من n=1 إلى ∞ لـ 1/n؟",
+        "En": "Does the series ∑ from n=1 to ∞ of 1/n converge or diverge?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3117,
+          "order": 1,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3118,
+          "order": 2,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3119,
+          "order": 3,
+          "value": "\\text{تتقارب إلى 1 (Converges to 1)}"
+        },
+        {
+          "correct": false,
+          "id": 3120,
+          "order": 4,
+          "value": "\\text{تتقارب إلى 0 (Converges to 0)}"
+        }
+      ],
+      "correctOptionId": 3118,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "هل تتقارب المتسلسلة $\\sum_{n=1}^{\\infty}\\frac1n$ أم تتباعد؟",
+        "QuestionTextEn": "Does the series $\\sum_{n=1}^{\\infty}\\frac1n$ converge or diverge?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "جمّع الحدود في مجموعات أطوالها تتضاعف.",
+              "En": "Group terms in blocks of doubling length."
+            },
+            {
+              "Ar": "أوجد حداً سفلياً لمجموع كل مجموعة.",
+              "En": "Find a lower bound for each block sum."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.",
+              "En": "The harmonic series has unbounded partial sums."
+            },
+            "FormulaLatex": "\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)",
+            "Steps": [
+              {
+                "Ar": "كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.",
+                "En": "Each block contains $2^{j-1}$ terms, each at least $1/2^j$."
+              },
+              {
+                "Ar": "لذلك كل مجموعة تضيف نصفاً على الأقل.",
+                "En": "Thus each block adds at least one half."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$S_{2^m}\\ge1+\\frac m2$",
+              "En": "$S_{2^m}\\ge1+\\frac m2$"
+            },
+            "Result": {
+              "Ar": "تتباعد إلى ما لا نهاية.",
+              "En": "It diverges to positive infinity."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\frac13+\\frac14\\ge\\frac12$",
+              "En": "$\\frac13+\\frac14\\ge\\frac12$"
+            },
+            "CommonError": {
+              "Ar": "اقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+              "En": "Terms tending to zero do not suffice for convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المتسلسلة موجبة ومتباعدة، فلا تتقارب مطلقاً.",
+                "En": "The positive series diverges, so it cannot converge absolutely."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تتجاوز أي عدد ثابت.",
+                "En": "Partial sums exceed every fixed bound."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجاميع الجزئية تبدأ من 1 وتزداد بلا حد.",
+                "En": "Partial sums start at 1 and grow without bound."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المتسلسلة التوافقية لها مجاميع جزئية غير محدودة.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. كل مجموعة فيها $2^{j-1}$ حد، وكل حد لا يقل عن $1/2^j$.\n\n2. لذلك كل مجموعة تضيف نصفاً على الأقل.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nتتباعد إلى ما لا نهاية.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nاقتراب الحدود إلى الصفر لا يكفي لتقارب المتسلسلة.",
+        "DetailedSolutionEn": "The harmonic series has unbounded partial sums.\n\n$\\sum_{k=2^{j-1}+1}^{2^j}\\frac1k\\ge\\frac12\\quad(j\\ge1)$\n\n1. Each block contains $2^{j-1}$ terms, each at least $1/2^j$.\n\n2. Thus each block adds at least one half.\n\n$S_{2^m}\\ge1+\\frac m2$\n\nIt diverges to positive infinity.\n\n$\\frac13+\\frac14\\ge\\frac12$\n\nTerms tending to zero do not suffice for convergence."
+      },
+      "mergeDecisions": [],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 783,
+      "sourceGuard": "4eaaf7fa9097865d3dfa797a9b77612f",
+      "solutionGuard": "6f725fe6431567576a861653344f0b3d",
+      "originalStems": {
+        "Ar": "ما تصنيف المتسلسلة ∑ من n=1 إلى ∞ لـ (−1)^(n+1)/n؟",
+        "En": "Classify the series ∑ from n=1 to ∞ of (−1)^(n+1)/n."
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3121,
+          "order": 1,
+          "value": "\\text{تتباعد (Diverges)}"
+        },
+        {
+          "correct": false,
+          "id": 3122,
+          "order": 2,
+          "value": "\\text{تتقارب مطلقاً (Absolutely convergent)}"
+        },
+        {
+          "correct": true,
+          "id": 3123,
+          "order": 3,
+          "value": "\\text{تتقارب شرطياً (Conditionally convergent)}"
+        },
+        {
+          "correct": false,
+          "id": 3124,
+          "order": 4,
+          "value": "\\text{حدودها منتهية (Finite terms)}"
+        }
+      ],
+      "correctOptionId": 3123,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما تصنيف المتسلسلة $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$ من حيث التقارب؟",
+        "QuestionTextEn": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "اختبر شروط التقارب للمتسلسلة المتناوبة.",
+              "En": "Check the alternating-series test."
+            },
+            {
+              "Ar": "افحص متسلسلة القيم المطلقة أيضاً.",
+              "En": "Also examine the series of absolute values."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.",
+              "En": "The alternating-series test establishes convergence; absolute convergence requires a separate test."
+            },
+            "FormulaLatex": "b_n=\\frac1n\\searrow0",
+            "Steps": [
+              {
+                "Ar": "الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.",
+                "En": "The positive magnitudes decrease to zero, so the alternating series converges."
+              },
+              {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is the divergent harmonic series."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$",
+              "En": "$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$"
+            },
+            "Result": {
+              "Ar": "تقارب شرطي.",
+              "En": "Conditional convergence."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.",
+              "En": "Each dyadic harmonic block contributes at least one half, so absolute convergence fails."
+            },
+            "CommonError": {
+              "Ar": "التناوب لا يعني بالضرورة التقارب المطلق.",
+              "En": "Alternation does not imply absolute convergence."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "شروط اختبار المتسلسلة المتناوبة متحققة.",
+                "En": "The alternating-series test applies."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "متسلسلة القيم المطلقة توافقية متباعدة.",
+                "En": "The absolute-value series is divergent harmonic."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "للمتسلسلة عدد لا نهائي من الحدود؛ كون كل حد منتهياً لا يصنف التقارب.",
+                "En": "There are infinitely many terms; finite individual terms do not classify convergence."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "اختبار لايبنتز يثبت التقارب، لكن التقارب المطلق يتطلب اختبار القيم المطلقة.\n\n$b_n=\\frac1n\\searrow0$\n\n1. الحدود المطلقة موجبة متناقصة وتؤول إلى الصفر؛ إذن المتسلسلة المتناوبة تتقارب.\n\n2. متسلسلة القيم المطلقة توافقية متباعدة.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nتقارب شرطي.\n\nمجموع كل مجموعة توافقية مضاعفة لا يقل عن النصف، فلا يوجد تقارب مطلق.\n\nالتناوب لا يعني بالضرورة التقارب المطلق.",
+        "DetailedSolutionEn": "The alternating-series test establishes convergence; absolute convergence requires a separate test.\n\n$b_n=\\frac1n\\searrow0$\n\n1. The positive magnitudes decrease to zero, so the alternating series converges.\n\n2. The absolute-value series is the divergent harmonic series.\n\n$\\sum_{n=1}^{\\infty}|a_n|=\\sum_{n=1}^{\\infty}\\frac1n$\n\nConditional convergence.\n\nEach dyadic harmonic block contributes at least one half, so absolute convergence fails.\n\nAlternation does not imply absolute convergence."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "notationValue": "Classify the convergence of the series $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "selected": "Classify the convergence of $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}$.",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed.",
+        "Ambiguous distractor option 3124; review replacement wording and matching reason before import."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 789,
+      "sourceGuard": "b34be4e7f30b0e76c5955b892cef61fd",
+      "solutionGuard": "ecffc3d081a6ba5890c66dbce809956c",
+      "originalStems": {
+        "Ar": "لإثبات: إذا كان n² زوجياً فإن n زوجي، ما العبارة التي تكفي لإثباتها بالمقابل المنطقي؟",
+        "En": "To prove 'if n² is even, then n is even', which contrapositive statement can be proved instead?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3145,
+          "order": 1,
+          "value": "\\text{إذا كان n فردياً فمربعه فردي (Odd n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3146,
+          "order": 2,
+          "value": "\\text{إذا كان n زوجياً فمربعه فردي (Even n, odd square)}"
+        },
+        {
+          "correct": false,
+          "id": 3147,
+          "order": 3,
+          "value": "\\text{إذا كان مربع n زوجياً فـn فردي (Even square, odd n)}"
+        },
+        {
+          "correct": false,
+          "id": 3148,
+          "order": 4,
+          "value": "\\text{إذا كان مربع n فردياً فـn زوجي (Odd square, even n)}"
+        }
+      ],
+      "correctOptionId": 3145,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+        "QuestionTextEn": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "حدّد المقدمة والنتيجة.",
+              "En": "Identify the antecedent and consequent."
+            },
+            {
+              "Ar": "بدّل موضعيهما وانفِ كليهما.",
+              "En": "Reverse and negate both."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المقابل المنطقي مكافئ للاستلزام الأصلي.",
+              "En": "The contrapositive is logically equivalent to the original implication."
+            },
+            "FormulaLatex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)",
+            "Steps": [
+              {
+                "Ar": "نفي زوجية العدد الصحيح هو فرديته.",
+                "En": "An integer is not even exactly when it is odd."
+              },
+              {
+                "Ar": "نبدأ بفردية العدد ونثبت فردية مربعه.",
+                "En": "Start with oddness of the integer and prove oddness of its square."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$",
+              "En": "$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$"
+            },
+            "Result": {
+              "Ar": "إذا كان العدد فردياً فمربعه فردي.",
+              "En": "If the integer is odd, its square is odd."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "إذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.",
+              "En": "If $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd."
+            },
+            "CommonError": {
+              "Ar": "لا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+              "En": "Do not confuse contraposition with the converse or negating only the antecedent."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي زوجي لا فردي.",
+                "En": "An even integer has an even square."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه العبارة تعكس نتيجة الاستلزام الأصلي دون نفي المقدمة.",
+                "En": "This reverses the original conclusion without negating the premise."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "مربع العدد الزوجي لا يكون فردياً، وهذه ليست صيغة المقابل.",
+                "En": "An even integer cannot have an odd square, and this is not the contrapositive."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "المقابل المنطقي مكافئ للاستلزام الأصلي.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. نفي زوجية العدد الصحيح هو فرديته.\n\n2. نبدأ بفردية العدد ونثبت فردية مربعه.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nإذا كان العدد فردياً فمربعه فردي.\n\nإذا كان $n=2k+1$ حيث $k\\in\\mathbb{Z}$، فإن $n^2=2(2k^2+2k)+1$، وهو فردي.\n\nلا تخلط المقابل المنطقي بالعكس أو بنفي المقدمة وحدها.",
+        "DetailedSolutionEn": "The contrapositive is logically equivalent to the original implication.\n\n$(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)$\n\n1. An integer is not even exactly when it is odd.\n\n2. Start with oddness of the integer and prove oddness of its square.\n\n$n=2k+1\\Rightarrow n^2=2(2k^2+2k)+1$\n\nIf the integer is odd, its square is odd.\n\nIf $n=2k+1$ with $k\\in\\mathbb{Z}$, then $n^2=2(2k^2+2k)+1$, which is odd.\n\nDo not confuse contraposition with the converse or negating only the antecedent."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+          "notationValue": "لعدد صحيح $n$، نريد إثبات العبارة: إذا كان $n^2$ زوجياً فإن $n$ زوجي. ما العبارة التي يكفي إثباتها بعكس النقيض؟",
+          "selected": "ليكن $n$ عدداً صحيحاً. لإثبات أن زوجية $n^2$ تستلزم زوجية $n$، ما العبارة المكافئة بالمقابل المنطقي؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+          "notationValue": "For an integer $n$, to prove that if $n^2$ is even then $n$ is even, which contrapositive statement suffices?",
+          "selected": "Let $n$ be an integer. Which contrapositive is equivalent to: if $n^2$ is even, then $n$ is even?",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.Ar",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionAr",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.EditorialDetailsJson.Solution.Verification.En",
+          "reason": "Apply independently reviewed general proof correction."
+        },
+        {
+          "field": "proposedChanges.DetailedSolutionEn",
+          "reason": "Apply independently reviewed general proof correction."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 791,
+      "sourceGuard": "51902a03ccbd47378ca2d0c3003ae28a",
+      "solutionGuard": "d0bd0ebcd8375fe37a2125990abae76f",
+      "originalStems": {
+        "Ar": "في برهان أن √2 عدد غير نسبي نفترض √2=a/b حيث a وb عددان صحيحان متباينان أولياً. ما التناقض الذي يصل إليه البرهان؟",
+        "En": "In the proof that sqrt(2) is irrational, suppose sqrt(2)=a/b with a,b integers in lowest terms. What contradiction follows?"
+      },
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 3153,
+          "order": 1,
+          "value": "\\text{a وb زوجيان (Both even)}"
+        },
+        {
+          "correct": false,
+          "id": 3154,
+          "order": 2,
+          "value": "\\text{a وb فرديان (Both odd)}"
+        },
+        {
+          "correct": false,
+          "id": 3155,
+          "order": 3,
+          "value": "\\text{a=0 وb=1}"
+        },
+        {
+          "correct": false,
+          "id": 3156,
+          "order": 4,
+          "value": "\\text{a وb متساويان (Equal)}"
+        }
+      ],
+      "correctOptionId": 3153,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+        "QuestionTextEn": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "ربّع الطرفين ثم افحص زوجية البسط.",
+              "En": "Square both sides and examine the numerator's parity."
+            },
+            {
+              "Ar": "عوّض عن البسط بعد إثبات زوجيته.",
+              "En": "Substitute after proving the numerator is even."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "برهان بالتناقض باستعمال زوجية المربعات.",
+              "En": "Proof by contradiction using parity of squares."
+            },
+            "FormulaLatex": "a^2=2b^2",
+            "Steps": [
+              {
+                "Ar": "لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.",
+                "En": "The numerator's square is even, so $a=2k$."
+              },
+              {
+                "Ar": "بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.",
+                "En": "Substituting gives $b^2=2k^2$, hence the denominator is even too."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$4k^2=2b^2\\Rightarrow b^2=2k^2$",
+              "En": "$4k^2=2b^2\\Rightarrow b^2=2k^2$"
+            },
+            "Result": {
+              "Ar": "كلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.",
+              "En": "Both are even, contradicting lowest terms."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$",
+              "En": "$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$"
+            },
+            "CommonError": {
+              "Ar": "لا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+              "En": "Do not omit the nonzero denominator or coprimality assumption."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المعادلة تفرض زوجية البسط، لا فرديته.",
+                "En": "The equation forces an even numerator, not an odd one."
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه القيم لا تحقق المساواة مع جذر 2.",
+                "En": "These values do not equal the square root of 2."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الاستنتاج اللازم هو القاسم المشترك 2، لا تساوي البسط والمقام.",
+                "En": "The necessary contradiction is a common factor of 2, not equality."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "برهان بالتناقض باستعمال زوجية المربعات.\n\n$a^2=2b^2$\n\n1. لأن مربع البسط زوجي، يكون البسط زوجياً، فنكتب $a=2k$.\n\n2. بالتعويض نحصل على $b^2=2k^2$، فيكون المقام زوجياً أيضاً.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nكلاهما زوجي، وهذا يناقض كون الكسر في أبسط صورة.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nلا تهمل شرط المقام غير الصفري أو شرط القاسم المشترك الأكبر.",
+        "DetailedSolutionEn": "Proof by contradiction using parity of squares.\n\n$a^2=2b^2$\n\n1. The numerator's square is even, so $a=2k$.\n\n2. Substituting gives $b^2=2k^2$, hence the denominator is even too.\n\n$4k^2=2b^2\\Rightarrow b^2=2k^2$\n\nBoth are even, contradicting lowest terms.\n\n$2\\mid a,\\quad2\\mid b\\Rightarrow\\gcd(|a|,|b|)\\ge2$\n\nDo not omit the nonzero denominator or coprimality assumption."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+          "notationValue": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$ حيث $a,b$ عددان صحيحان أوليان فيما بينهما و$b\\ne0$. ما التناقض الذي يصل إليه البرهان؟",
+          "selected": "في برهان أن $\\sqrt2$ عدد غير نسبي، نفترض $\\sqrt2=\\frac ab$، حيث $a,b\\in\\mathbb Z$ و$b\\ne0$ و$\\gcd(|a|,|b|)=1$. ما التناقض الذي ينتج؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+          "notationValue": "In the proof that $\\sqrt2$ is irrational, suppose $\\sqrt2=\\frac ab$, where $a,b$ are coprime integers and $b\\ne0$. What contradiction follows?",
+          "selected": "To prove that $\\sqrt2$ is irrational, assume $\\sqrt2=\\frac ab$, where $a,b\\in\\mathbb Z$, $b\\ne0$ and $\\gcd(|a|,|b|)=1$. What contradiction follows?",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    },
+    {
+      "problemId": 798,
+      "sourceGuard": "a28842a4b87d6faa404cdfe235dce1cf",
+      "solutionGuard": "1510e94794ff11532551ae106e5e1e4e",
+      "originalStems": {
+        "Ar": "ما قيمة مشتقة f(x)=x|x| عند x=0؟",
+        "En": "What is f'(0) when f(x)=x|x|?"
+      },
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 3181,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": true,
+          "id": 3182,
+          "order": 2,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 3183,
+          "order": 3,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 3184,
+          "order": 4,
+          "value": "\\text{غير موجودة (Does not exist)}"
+        }
+      ],
+      "correctOptionId": 3182,
+      "sourceRefs": [
+        {
+          "path": "docs/bank-drafts/EDITORIAL_MISSING_BATCH07_20261130.json",
+          "blob": "eef31b0a5dfed47cb1c2fa65fdb6f962d5863a88"
+        },
+        {
+          "path": "docs/bank-drafts/MATH_STEM_NOTATION_BATCH02_20261130.json",
+          "blob": "dffc136a260abe3896f3c05d0f295805da1d3578"
+        },
+        {
+          "path": "docs/bank-drafts/QA_EDITORIAL_MISSING_BATCH07_09_20261130.json",
+          "blob": "47261c75ef278ec593b8f8a1db426840e30f5515"
+        }
+      ],
+      "proposedChanges": {
+        "QuestionTextAr": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+        "QuestionTextEn": "Find $f'(0)$ for $f(x)=x|x|$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Hints": [
+            {
+              "Ar": "استخدم تعريف المشتقة عند الصفر.",
+              "En": "Use the derivative definition at zero."
+            },
+            {
+              "Ar": "اختصر العامل المشترك قبل أخذ النهاية.",
+              "En": "Cancel the common factor before taking the limit."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.",
+              "En": "Compute the difference quotient directly without assuming absolute value is differentiable."
+            },
+            "FormulaLatex": "f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h",
+            "Steps": [
+              {
+                "Ar": "قيمة الدالة عند الصفر تساوي صفراً.",
+                "En": "The function value at zero is zero."
+              },
+              {
+                "Ar": "عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.",
+                "En": "For $h\\ne0$, the difference quotient equals $|h|$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$",
+              "En": "$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$"
+            },
+            "Result": {
+              "Ar": "$0$",
+              "En": "$0$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.",
+              "En": "Both one-sided difference-quotient limits equal zero."
+            },
+            "CommonError": {
+              "Ar": "وجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+              "En": "An absolute-value symbol does not automatically prevent differentiability."
+            }
+          },
+          "Distractors": [
+            {
+              "Order": 1,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق غير سالب ويؤول إلى صفر.",
+                "En": "The quotient is nonnegative and tends to zero."
+              }
+            },
+            {
+              "Order": 2,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "Order": 3,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خارج الفرق يساوي مقدار الخطوة، لا العدد 1.",
+                "En": "The quotient equals the step magnitude, not 1."
+              }
+            },
+            {
+              "Order": 4,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "النهايتان الجانبيتان متساويتان ومنتهيتان.",
+                "En": "The one-sided limits agree and are finite."
+              }
+            }
+          ]
+        },
+        "DetailedSolutionAr": "نحسب النهاية مباشرةً دون افتراض قابلية اشتقاق القيمة المطلقة.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. قيمة الدالة عند الصفر تساوي صفراً.\n\n2. عندما يكون $h\\ne0$ يساوي خارج الفرق $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nالنهايتان اليمنى واليسرى لخارج الفرق تساويان الصفر.\n\nوجود رمز القيمة المطلقة لا يمنع الاشتقاق تلقائياً.",
+        "DetailedSolutionEn": "Compute the difference quotient directly without assuming absolute value is differentiable.\n\n$f'(0)=\\lim_{h\\to0}\\frac{f(h)-f(0)}h$\n\n1. The function value at zero is zero.\n\n2. For $h\\ne0$, the difference quotient equals $|h|$.\n\n$\\lim_{h\\to0}\\frac{h|h|}{h}=\\lim_{h\\to0}|h|=0$\n\n$0$\n\nBoth one-sided difference-quotient limits equal zero.\n\nAn absolute-value symbol does not automatically prevent differentiability."
+      },
+      "mergeDecisions": [
+        {
+          "field": "QuestionTextAr",
+          "editorialValue": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+          "notationValue": "ما قيمة $f'(0)$ إذا كانت $f(x)=x|x|$؟",
+          "selected": "ما قيمة $f'(0)$ للدالة $f(x)=x|x|$؟",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        },
+        {
+          "field": "QuestionTextEn",
+          "editorialValue": "Find $f'(0)$ for $f(x)=x|x|$.",
+          "notationValue": "What is $f'(0)$ when $f(x)=x|x|$?",
+          "selected": "Find $f'(0)$ for $f(x)=x|x|$.",
+          "reason": "Keep reviewed editorial wording; mathematical equivalence retained. For 791 explicit gcd and integer domain; for 789 align proof terminology."
+        }
+      ],
+      "visualDependency": null,
+      "checks": {
+        "sameGuard": true,
+        "sameOptions": true,
+        "keyPreserved": true,
+        "distractorMapping": true,
+        "visualGuard": true
+      },
+      "holds": [
+        "Mixed-language option rendering/locale contract; preserve current options until reviewed."
+      ],
+      "status": "CONSOLIDATED_DRAFT_NOT_IMPORTABLE_YET"
+    }
+  ],
+  "holds": [
+    "No runtime render, live guard refresh, production writes or import approval."
+  ]
+}

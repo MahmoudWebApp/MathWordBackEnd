@@ -1,0 +1,2877 @@
+{
+  "status": "OFFLINE_SEMANTIC_SCREEN_AND_UNIT_PATCH_PROPOSALS_NOT_APPLIED",
+  "sourceHead": "b0af08df84ca4110575b65744ae468057ec3738f",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "blob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "count": 45
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "blob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "count": 45
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "blob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "count": 45
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "blob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "count": 45
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "blob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "count": 45
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "blob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "count": 29
+    }
+  ],
+  "summary": {
+    "screened": 162,
+    "unitPatchProposals": 6,
+    "unitOmissionCandidates": 156,
+    "formulaOmissionCandidates": 6,
+    "substitutionOmissionCandidates": 3,
+    "actualCSharpRuns": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "scope": "Screened English question and result for every omission; inspected full bilingual question, solution steps and verification for six proposed units and six formula omissions (three also lack substitution). This is not a new complete independent mathematics audit, human approval or runtime validation. Six unit changes are source-locked overlay proposals; original rehearsal unchanged. Review result rendering of interval units, count sets, currency estimate expressions and radians before adoption.",
+  "controllerNotes": [
+    "Main contract blob 0e1ea6af5d47523ad95256a51d324cf1c7dc291a differs from audit branch's older validator. Main controller blob 8f208e3b7a1e062f8b3910f17d8038172f0fc257 uses shared Validate for import, submission, review and publication; do not fix import alone.",
+    "Existing interactive prefix logic uses wizard-/amend- and import accepts arbitrary lowercase content keys. Do not rely on prefix or client flag for new exceptions; check reserved prefixes and source-locked trusted provenance. Preserve strict verification and common error for reviewed bank path."
+  ],
+  "checks": [
+    "Read six immutable batches; assert 162 unique affected entries, six formula omissions, three substitution omissions, six unit proposals.",
+    "No source payload mutation, no C# execution, no API or database access."
+  ],
+  "rows": [
+    {
+      "key": "v94-table-rule",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A number machine maps input $2$ to $11$ and input $4$ to $17$ using the rule $3x+5$. Which input produces output $32$?",
+      "resultEn": "$9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v95-corrected-mean",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Six readings have a mean of $8$. One reading was recorded as $13$ instead of $7$. What is the corrected mean?",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v95-remove-reading",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Five readings have a mean of $12$. A reading of $20$ is removed. What is the mean of the remaining four?",
+      "resultEn": "$10$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v95-median-outlier",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?",
+      "resultEn": "$11$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v95-median-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The first data set is $2,6,10,18$ and the second is $3,7,9,11,20$. By how much does the second median exceed the first?",
+      "resultEn": "$1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v96-mean-shift",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Seven readings have mean $9$. Each reading increases by $3$. What is the new mean?",
+      "resultEn": "$12$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v96-median-scale",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The ordered values are $2,5,8,10,13,16$. Each value is multiplied by $2$. What is the new median?",
+      "resultEn": "$18$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v96-median-repeated",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The ordered values are $1,4,4,4,9,12$. Which statement about the median is correct?",
+      "resultEn": "$m=4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v96-mean-possible-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The three values $4,8,12$ have mean $8$. Which pair can be added so the mean remains $8$?",
+      "resultEn": "$(6,10)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v98-area-fraction",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Inside a rectangle of length $12\\,\\mathrm{cm}$ and width $8\\,\\mathrm{cm}$ is a triangle whose base is half the rectangle length and whose perpendicular height equals its width. What fraction of the rectangle area is the triangle area?",
+      "resultEn": "$\\frac14$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Ratio of areas is dimensionless.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v99-hinged-rods",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Rods of lengths $6$ cm and $8$ cm meet at a hinge that can open to different angles. A taut thread joins their free ends to form a triangle. Using the longer rod as the base, which extra measurement is sufficient to find the area?\nA: Perpendicular distance from the shorter rod’s free end to the base line; B: Sum of the rod lengths; C: Difference between the rod lengths; D: Half the longer rod’s length",
+      "resultEn": "$A$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Selection of sufficient geometric information, not a numerical area.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v100-transfer-width",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "questionEn": "Reem cuts a string as long as a box is wide. She lays it straight across an empty shelf from its left edge, without stretching it. The string ends before the right edge. How does the box’s width compare with the shelf’s width?\nA: Wider than the shelf; B: As wide as the shelf; C: Narrower than the shelf; D: The widths can only be compared by measuring in centimetres",
+      "resultEn": "$C$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Qualitative comparison by transferred length; no numerical measurement or formula is needed.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v100-unlike-units",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "questionEn": "Noor measures a book with six equal small blocks. Ali measures a notebook with four equal large blocks. Each row fits the object’s length exactly, with the blocks touching. What do we know about the two lengths?\nA: The book must be longer; B: The notebook must be longer; C: The lengths must be equal; D: We need to compare using the same unit or know how long both units are",
+      "resultEn": "$D$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Qualitative insufficiency of unlike measurement units; numeric substitution would invent unknown lengths.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v101-hour-chime",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "questionEn": "A wall clock chimes only on the hour, every hour. At which of these times does it chime?",
+      "resultEn": "$10{:}00$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Clock timestamp, not elapsed time; minute digits 00 suffice, no formula.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v101-hidden-minute",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A piece of paper hides the minute hand of a correctly working clock. The hour hand is exactly halfway between seven and eight. Which number does the hidden minute hand point to?",
+      "resultEn": "$6$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Clock-face number is a label, not a duration.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v101-timetable",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "questionEn": "A puppet show starts twice today, at ten in the morning and at half past ten in the morning. Layla arrives at ten with a ticket for the second show. What time is printed on her ticket?",
+      "resultEn": "$10{:}30$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Clock timestamp, not elapsed time; hour and minute reading suffice, no formula.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v101-shifted-strips",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A red strip covers all of tiles one, two and three in a row. A blue strip covers all of tiles three, four and five in an identical row. The tiles have equal widths. Which statement is true?\nA: Blue is two tiles longer; B: Red is two tiles longer; C: They have the same length; D: Blue is one tile longer",
+      "resultEn": "$C$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Qualitative comparison of equal-width tile spans.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v101-repeat-one-block",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "questionEn": "Samer has just one block. He places it at the end of a strip and marks where the block ends. Where should he put the start of the block to measure the next part?\nA: At the start of the strip again; B: A small gap past the mark; C: A little before the mark; D: Exactly at the mark",
+      "resultEn": "$D$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Procedural endpoint alignment, not a calculation; no formula or substitution.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "Substitution",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v102-benchmark",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "To estimate $\\frac{5}{12}+\\frac{7}{15}$, replace each fraction by its nearest benchmark among $0$, $\\frac{1}{2}$ and $1$. What is the estimated sum?",
+      "resultEn": "$1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless fraction estimate.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v102-compatible-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A pupil estimates the price of 24 notebooks at 19 riyals each. Which of the four suggested mental estimates is closest to the actual cost?",
+      "resultEn": "$30\\times15$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The selected product estimates a monetary cost, not a dimensionless product; actual cost 456, estimate 450.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "ريال",
+          "En": "riyals"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v102-rounded-comparison",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "questionEn": "Two teams round their walking distances to the nearest kilometre. Both report 6 km. Which conclusion is certain from those reports?\nA: The exact distances are equal؛ B: The first team walked farther؛ C: We cannot tell which walked farther or whether they tied؛ D: The distances differ by at least a full kilometre",
+      "resultEn": "$C$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Qualitative inference from rounded reports; counterexamples already provided, no mandatory formula.",
+      "remainingOmissionCandidates": [
+        "Unit",
+        "FormulaLatex"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v103-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "To calculate $46\\times23$, Iyad adds $138+92$. The first number is correct. What should replace 92?",
+      "resultEn": "$920$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v103-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A pupil writes $3\\square\\times6=222$. The square is the ones digit of a two-digit number. Which digit is missing?",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-1",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In a building, the ground floor was labelled zero, and floor labels increase by one per floor upward. The floor formerly labelled $3$ becomes the new zero, with the same direction and increment of numbering. What is the new label of the floor formerly labelled $1$?",
+      "resultEn": "$-2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Floor label rather than a measured height.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Points $A$, $B$ and $C$ on a number line have coordinates $a<b<c$. All three points are reflected across zero. Which order of their reflected coordinates, from least to greatest, is correct?",
+      "resultEn": "$-c<-b<-a$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A point on a number line is more than two units from zero but no more than three units from it. Which listed coordinate satisfies both conditions?",
+      "resultEn": "$-3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-4",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Four consecutive equally spaced marks on a number line are labelled, from left to right, $-1.5,-0.5,0.5,2$. If the first three labels are correct, what should the fourth label be?",
+      "resultEn": "$1.5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A student writes $-0$ and claims it lies to the left of zero. Which statement corrects the claim?\nA: $-0$ lies to the right of zero؛ B: $-0$ is a negative number different from zero؛ C: $-0=0$ and both have the same position؛ D: The position of $-0$ cannot be determined",
+      "resultEn": "$C$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-6",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "We want to insert two numbers $p$ and $q$ so that $-\\frac12<p<q<-\\frac14$. Which ordered pair $(p,q)$ satisfies all the inequalities?",
+      "resultEn": "$(-0.4,-0.3)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "v105-7",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Numbers $u$ and $v$ are negative, and $w$ is positive. We know that $|u|<|v|$. Which is their correct order from least to greatest?",
+      "resultEn": "$v<u<w$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$.",
+      "resultEn": "$18$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v106-grade-7-decimal-equation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In the equation $1.5x+0.5=8$, what is $x$?",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $x=-3$ is a solution of $ax+5=17$, what is the coefficient $a$?",
+      "resultEn": "$-4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v107-grade-7-identity-constant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What value of $k$ makes $3(x+2)=3x+k$ true for every real number $x$?",
+      "resultEn": "$k=6$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Both sides of a linear equation were multiplied by $-2$, producing $-6x+10=-14$. Which option gives the exact original expressions on both sides, before multiplication and without any additional scaling?",
+      "resultEn": "$3x-5=7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v108-grade-7-nested-ray-membership",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\ge2$. Which number belongs to $B$ but not to $A$?",
+      "resultEn": "$2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?",
+      "resultEn": "$y<3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-decimal-clear-scale",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Solve $0.4x-0.7\\ge1.3$ over the real numbers.",
+      "resultEn": "$x\\ge5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What is the real solution set of $2(x-3)\\le2x-5$?",
+      "resultEn": "$\\mathbb{R}$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A club has $24$ cards and gives two to each team. At least $7$ teams must participate and at least $6$ cards must remain. Which set gives all possible team counts?",
+      "resultEn": "$\\{7,8,9\\}$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The set contains counts of teams; 7, 8, 9 leave 10, 8, 6 cards.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "فرق",
+          "En": "teams"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-disjoint-rays-union",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A real number $x$ is accepted if it satisfies at least one of $x<-2$ or $x\\ge3$. Which listed number is accepted?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-empty-overlap",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A real number must satisfy both $x\\ge5$ and $x<5$. What is the solution set?",
+      "resultEn": "$\\varnothing$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v109-grade-7-deduction-order-of-expressions",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $a<b$, which inequality is always true for any real values of the two numbers?",
+      "resultEn": "$7-a>7-b$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v110-grade-8-misclassified-trials",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A log shows $12$ hits in $40$ throws. Video shows that two throws counted as hits were misses. What is the corrected hit percentage?",
+      "resultEn": "$25\\%$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v111-grade-8-paired-readings-disagreement",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Two sensors each classified the same $40$ parts as good or faulty. Both marked $21$ parts good and both marked $7$ faulty. What was the relative frequency of disagreement?",
+      "resultEn": "$0.30$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v112-grade-8-rounding-band",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A scale displays mass to the nearest kilogram, rounding halves up. Which interval of actual masses $m$ in kilograms produces a reading of $12$ kg?",
+      "resultEn": "$11.5\\le m<12.5$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The variable denotes mass in kg; lower endpoint included, upper excluded.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "كغ",
+          "En": "kg"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v112-grade-8-interval-reflection",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The interval for $x$ runs from $-2$ inclusive to $5$ exclusive. If $y=-x$, what is the interval for $y$?",
+      "resultEn": "$(-5,2]$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v112-grade-8-uniform-cap-coefficient",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A nonnegative coefficient $a$ must satisfy $ax\\le18$ for every real $x$ with $2\\le x\\le6$. What is the greatest possible $a$?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v112-grade-8-distance-tolerance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A part has target length $18$ mm. It is accepted if its length differs from the target by at most $0.4$ mm. Which inequality describes the accepted lengths $L$ in millimetres?",
+      "resultEn": "$17.6\\le L\\le18.4$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The variable denotes length in mm; 18 ± 0.4.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "مم",
+          "En": "mm"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v112-grade-8-recover-erased-symbol",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The comparison sign between $5-2x$ and $1$ was erased. The statement is true at $x=2$ and false at $x=3$. Which of the listed signs was between the two sides?",
+      "resultEn": "$\\ge$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v113-grade-9-unequal-bag-paths",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A fair coin selects one of two bags. A ball is then drawn uniformly from that bag. The first contains one red and three blue balls, the second two red and one blue. What is the probability of red?",
+      "resultEn": "$11/24$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v113-grade-9-first-repeat-third",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Spin a fair three-colour spinner independently three times. What is the probability that the first repeat occurs on spin three?",
+      "resultEn": "$4/9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v113-grade-9-threshold-redraw",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Roll a fair die. If it shows $1$ or $2$, reroll independently once and keep the second result. Otherwise keep the first. What is the probability that the kept result is $6$?",
+      "resultEn": "$2/9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v113-grade-9-unique-middle-draw",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Uniformly shuffle cards numbered $1$ through $5$ and reveal the first three in order. What is the probability that the second value lies between the first and third?",
+      "resultEn": "$1/3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v113-grade-9-nested-event-bounds",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "On a randomly selected day, the art team practises with probability $0.7$ and the music team with probability $0.6$. What is the smallest possible probability that at least one practises?",
+      "resultEn": "$0.7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v114-grade-9-affine-inversion",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A gauge displays $r=14-0.8x$. Which interval of real inputs $x$ produces a reading satisfying $2<r\\le6$?",
+      "resultEn": "$[10,15)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v114-grade-9-odd-threshold-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Three consecutive positive odd integers have sum less than $100$. What is the greatest possible middle integer?",
+      "resultEn": "$33$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v114-grade-9-bounded-price-after-rebate",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An item's price rose from $80$ to $100$ riyals. What is the smallest whole-number percentage discount on the new price that makes the final price strictly lower than the original?",
+      "resultEn": "$21\\%$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v114-grade-9-fractional-clear-both-sides",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Solve $\\frac{2x+1}{3}<\\frac{x+5}{2}$ over the real numbers.",
+      "resultEn": "$x<13$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The first six readings average $11$ and the last five average $14$. They share just one reading, valued at $16$, and together cover the list. What is the overall mean?",
+      "resultEn": "$12$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Five consecutive daily readings average $18$. Moving the five-day window forward one day removes $14$ and adds a new reading, raising the mean to $19.2$. What reading entered?",
+      "resultEn": "$20$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-repeated-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Eight observations have mean $15$. One is copied once more, making the mean of the nine values $16$. Which value was copied?",
+      "resultEn": "$24$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-means-of-pairs",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Three values satisfy $(a+b)/2=8$, $(b+c)/2=11$, and $(a+c)/2=14$. What is the mean of the three values?",
+      "resultEn": "$11$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-interval-data-minimum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A record contains four integers from $10$ through $14$ and two from $20$ through $24$. What is the smallest possible mean of the six values?",
+      "resultEn": "$40/3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v115-grade-10-row-column-means",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A three-row, two-column table has row means $8,12,16$, each taken over both cells in its row. The first column averages $9$. What is the second column mean?",
+      "resultEn": "$15$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A displacement has east and north components $(4,-3)$. New positive axes point north first and west second. What are the displacement components in the new order?",
+      "resultEn": "$(-3,-4)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?",
+      "resultEn": "$2/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates.",
+      "resultEn": "$(7,7)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v116-grade-10-axis-nearest-vector",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A displacement has the form $(t-4,7)$ for a real $t$. What is its smallest possible magnitude?",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-axis-reflected-line",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The line $y=2x-5$ is reflected across the $y$-axis. What is the equation of its image?",
+      "resultEn": "$y=-2x-5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-translated-standard-form",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Every point on $3x-2y=6$ moves two units right and one unit down. What equation describes the resulting line?",
+      "resultEn": "$3x-2y=14$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-parametric-line-member",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A straight path is given by $x=1+3t$ and $y=4-2t$ for real $t$. Which point lies on it?",
+      "resultEn": "$(7,0)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-intercept-ratio",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A line meets the positive axes at $(a,0)$ and $(0,2a)$ and passes through $(3,4)$. Find $a$.",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-fixed-pencil-point",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In $y=m(x-3)+2$, the parameter $m$ varies. Which point lies on the line for every real $m$?",
+      "resultEn": "$(3,2)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-affine-linear-map",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Translate all points of $y=-2x+4$ by $(3,k)$. For what value of $k$ does the translated line coincide with the original line?",
+      "resultEn": "$-6$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v117-grade-10-reciprocal-axis-scales",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "On a line plot, each horizontal centimetre represents two $x$ units and each vertical centimetre five $y$ units. The plotted line rises $3$ cm over a $4$ cm run. What is its slope in $y$ units per $x$ unit?",
+      "resultEn": "$15/8$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The question explicitly asks for axis-unit slope, 15/8, not the physical paper slope.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "وحدة من y لكل وحدة من x",
+          "En": "y units per x unit"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-root-separation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The real roots of $x^2-8x+c=0$ are six units apart. Find $c$.",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-common-root",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The equations $x^2-5x+6=0$ and $x^2-kx+10=0$ share a root, and $k$ is an integer. Find $k$.",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-single-intersection",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For which $b$ does $y=6x+b$ meet $y=x^2$ at exactly one point?",
+      "resultEn": "$-9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-shift-product",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $r,s$ are the roots of $x^2-5x+1=0$, find $(r+2)(s+2)$.",
+      "resultEn": "$15$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-base-recovery",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $b>1$ and $\\log_b64=3/2$, find $b$.",
+      "resultEn": "$16$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-scale-ratio",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An intensity index is $L=10\\log_{10}(I/I_0)$ with fixed positive reference. If it rises from $30$ to $50$, what is the final-to-initial intensity ratio?",
+      "resultEn": "$100$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$.",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v118-grade-11-log-of-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\log_3u=2$ and $\\log_3v=3$, find $\\log_3(u+v)-\\log_3 4$.",
+      "resultEn": "$2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-quadrant-sign",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An angle in quadrant II has sine $5/13$. Find its tangent.",
+      "resultEn": "$-5/12$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-product-from-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\sin t+\\cos t=6/5$, find $\\sin t\\cos t$.",
+      "resultEn": "$11/50$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-cos-square-from-tan",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\tan t=-3/2$, find $\\cos^2t$.",
+      "resultEn": "$4/13$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-conjugates",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $\\cos t\\ne0$, simplify $1/(1-\\sin t)+1/(1+\\sin t)$.",
+      "resultEn": "$2/\\cos^2t$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-paired-readings",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A device displays $8\\cos^2t$. Read it at $t$ and $t+90^\\circ$. What is their mean for any angle?",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-circle-radius",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Given $x=3+4\\cos t$ and $y=-2+4\\sin t$, find the constant distance from $(x,y)$ to $(3,-2)$.",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-principal-radical",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In quadrant III, $\\sin t=-4/5$. Evaluate $\\sqrt{1-\\sin^2t}+\\cos t$.",
+      "resultEn": "$0$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-acute-square-equation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An acute angle satisfies $2\\sin^2t=\\cos^2t$. Find $\\sin t$.",
+      "resultEn": "$1/\\sqrt3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-quartic-product",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\sin^4t+\\cos^4t=17/25$, find $\\sin^2t\\cos^2t$.",
+      "resultEn": "$4/25$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v119-grade-11-constant-coefficient",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For which $k$ does $(k+1)\\sin^2t+4\\cos^2t=4$ hold for all angles?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-diagonal-dot",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\lVert u+v\\rVert=9$ and $\\lVert u-v\\rVert=5$, find $u\\cdot v$.",
+      "resultEn": "$14$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-directional-readings",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Vector $v=(x,y)$ satisfies $v\\cdot(2,1)=11$ and $v\\cdot(1,-1)=1$. Find $y$.",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-nearest-point",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For a moving point $P=(t,2t)$ and fixed $A=(5,0)$, which $t$ minimises their distance?",
+      "resultEn": "$1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-largest-resultant",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Vectors $u,v$ have lengths $7$ and $4$, respectively, with freely variable directions. What is the largest possible magnitude of $2u-v$?",
+      "resultEn": "$18$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-bisector-projection",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Unit vector $e$ points along the internal angle bisector of $u,v$, whose lengths are $6,9$ respectively. If $u\\cdot e=4$, find $v\\cdot e$.",
+      "resultEn": "$6$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-sensor-offset",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A sensor reads $S(v)=a\\cdot v+b$ for fixed vector $a$ and offset $b$. It reads $11$ for $v$ and $3$ for $-v$. Find the offset.",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-alignment-scores",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Movement $d$ earns $d\\cdot(2,-1)$ points. Which listed displacement earns the highest score?",
+      "resultEn": "$(1,-3)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v121-grade-11-equal-norm-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For which real $t$ do $(t,3)$ and $(t-2,5)$ have equal lengths?",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-seam",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A function equals $x^2$ for $x\\le2$ and $ax+b$ otherwise. If differentiable at $2$, find $b$.",
+      "resultEn": "$-4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-inverse-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An invertible function has continuous derivative near $2$, with $f(2)=7$ and $f'(2)=-4$. Find $(f^{-1})'(7)$.",
+      "resultEn": "$-1/4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-elasticity",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $Q(t)=3t^2+12$, find the instantaneous relative rate $Q'(t)/Q(t)$ at $t=2$.",
+      "resultEn": "$1/2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-implicit",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Find the tangent slope to $x^2+xy+y^2=7$ at $(1,2)$.",
+      "resultEn": "$-4/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-box-max",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Cut squares of side $x$ from the corners of a square sheet of side $12$ and fold up the sides. Which $x$ maximises volume for $0<x<6$?",
+      "resultEn": "$2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-mvt",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $f(x)=x^3$ on $[1,3]$, which interior $c$ satisfies the mean value theorem?",
+      "resultEn": "$\\sqrt{13/3}$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-quotient-stationary",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "At what $x>0$ is $g(x)=x/(x^2+9)$ stationary?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-local-order",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Near $x=1$, let $f(x)=5-(x-1)^4$. What is the order of the first nonzero derivative at $1$?",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-average-integral",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What is the average value of $f(x)=3x^2+1$ on $[0,3]$?",
+      "resultEn": "$10$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+      "resultEn": "$16$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$.",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v122-university-level-1-density-normalisation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A probability density equals $k(1+x)$ on $[0,1]$ and zero elsewhere. Find $k$.",
+      "resultEn": "$2/3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-power",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "At a specified alternative the probability of failing to reject the null is $0.18$. What is the power at that alternative?",
+      "resultEn": "$0.82$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-family-error",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Three tests are independent, all nulls are true, and each has false rejection probability $0.1$. What is the probability of at least one false rejection?",
+      "resultEn": "$0.271$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-exact-binomial",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Seven heads occur in eight independent tosses. Under a fair-coin null, what is the one-sided p-value for increased probability of heads?",
+      "resultEn": "$9/256$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-pooled-null",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In a test of equal proportions, two independent samples give $12$ successes in $30$ and $18$ in $70$. Find the pooled null estimate.",
+      "resultEn": "$0.3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-chi-cell",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In a Pearson independence test a row total is $40$, a column total $30$, and the grand total $100$. With observed cell count $18$, what is this cell's chi-square contribution?",
+      "resultEn": "$3$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-welch-se",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Independent samples of sizes $16,25$ have sample variances $36,100$, respectively. What estimated standard error of the mean difference is used in Welch's test?",
+      "resultEn": "$2.5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-finite-population",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A population of $100$ values has variance $25$ computed with denominator $N-1$. A simple random sample of $20$ is drawn without replacement. Find the variance of its mean.",
+      "resultEn": "$1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-iid-sum",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Independent variables $X,Y$ have variances $4,9$. What is the variance of $3X-2Y$?",
+      "resultEn": "$72$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-max-uniform",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Draw three independent observations uniformly on $[0,1]$. What is the probability their maximum is below $0.8$?",
+      "resultEn": "$0.512$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-median",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In three independent observations from a continuous distribution, each observation has probability $0.3$ of falling below $a$. What is the probability the sample median is below $a$?",
+      "resultEn": "$0.216$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-proportion",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $50$ independent Bernoulli trials with success probability $0.2$, what is the variance of the sample success proportion?",
+      "resultEn": "$0.0032$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-difference-expectation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An i.i.d. sample has population mean $\\mu=10$. For $T=0.9\\bar X+2$, find its bias $E[T]-\\mu$ as an estimator of $\\mu$.",
+      "resultEn": "$1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-critical-mean",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A right-tailed test rejects when $Z>1.645$. The null mean is $40$, known standard deviation $8$, and sample size $64$. Which threshold must the sample mean exceed?",
+      "resultEn": "$41.645$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-mean-correlation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Two measurements $X,Y$ have variance $16$ each and correlation $0.5$. Find the variance of $(X+Y)/2$.",
+      "resultEn": "$12$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Statistical result on readings/values with no measurement unit specified; do not fabricate one.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-background",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A detector reads a signal that halves every two hours plus a constant background of $12$. Initially it reads $92$. What is the reading four hours later?",
+      "resultEn": "$32$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-quadratic-in-power",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Find the sum of the real solutions of $4^x-5\\cdot2^x+4=0$.",
+      "resultEn": "$2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Dimensionless probability, proportion or percentage; no separate physical unit.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-different-bases",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Solve $8^{x-1}=4^{x+2}$ over the reals.",
+      "resultEn": "$7$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-log-balanced-product",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $x>0$, $(\\log_2 x+\\log_2 18)/2=\\log_2 6$. Find $x$.",
+      "resultEn": "$2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-fit-log-growth",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "An index $S=a+b\\log_2 n$ satisfies $S(2)=7$ and $S(8)=13$. Find $S(16)$.",
+      "resultEn": "$16$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Evaluate $\\log_{1/3} 27+\\log_3 9$.",
+      "resultEn": "$-1$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v124-grade-12-semilog-time",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A plot of $\\ln N$ against $t$ is a line through $(2,3)$ and $(6,5)$. Find $N(8)/N(6)$ if the line continues.",
+      "resultEn": "$e$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-three-points",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A circle passes through $(0,0),(6,0),(0,8)$. What is its radius?",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-tangent-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $x^2+y^2=20$, which positive $c$ makes $y=2x+c$ tangent?",
+      "resultEn": "$10$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What is the smallest integer $k$ for which $x^2+y^2-4x+6y+k=0$ has no real point?",
+      "resultEn": "$14$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-circle-intercepts",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "The circle $(x-4)^2+(y+1)^2=25$ cuts the $y$-axis twice. Find the midpoint of the chord on that axis.",
+      "resultEn": "$(0,-1)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-diameter-opposite",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Point $A=(1,5)$ lies on $(x-4)^2+(y-1)^2=25$. Find its diametrically opposite point.",
+      "resultEn": "$(7,-3)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-homothety",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Both coordinates of each point on $(x+2)^2+(y-1)^2=9$ are multiplied by $2$. Find the squared radius of the image.",
+      "resultEn": "$36$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-tangent-axis-centre",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A radius-$4$ circle with centre in quadrant II is tangent to both axes. What is its equation?",
+      "resultEn": "$(x+4)^2+(y-4)^2=16$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-outer-distance",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What is the greatest distance from $P=(8,2)$ to a point on $(x-2)^2+(y-2)^2=9$?",
+      "resultEn": "$9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v125-grade-12-family-common-axis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Two circles satisfy $x^2+y^2=25$ and $x^2+y^2-4x-2y=5$. Which line contains their two intersection points?",
+      "resultEn": "$2x+y=10$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-unit-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A line of slope $2$ passes through $(-1,0)$ on the unit circle. What is the horizontal coordinate of its other intersection?",
+      "resultEn": "$-3/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "What is the maximum of $3\\cos t+4\\sin t$ over real $t$?",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-csc-minus-cot",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\csc t-\\cot t=1/4$, find $\\csc t+\\cot t$.",
+      "resultEn": "$4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-symmetric-phases",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\sin t=3/5$, find $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$.",
+      "resultEn": "$3/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-forbidden-cancellation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "In simplifying $\\sin^2t/(1-\\cos t)=1+\\cos t$, which listed angle must be excluded from the original domain?",
+      "resultEn": "$2\\pi$",
+      "disposition": "UNIT_PATCH_PROPOSED",
+      "reason": "The answer is an angle in radian notation; cos(2π)=1. Preserve the existing option and result.",
+      "remainingOmissionCandidates": [],
+      "patch": {
+        "field": "Content.Solution.Unit",
+        "expected": {
+          "Ar": "",
+          "En": ""
+        },
+        "replacement": {
+          "Ar": "راديان",
+          "En": "radians"
+        }
+      },
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-double-angle-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Given $\\cos t=4/5$ and $\\sin t=-3/5$, find $(\\cos 2t,\\sin 2t)$.",
+      "resultEn": "$(7/25,-24/25)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-half-angle-sign",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\pi<t<3\\pi/2$ and $\\cos t=-7/25$, find $\\cos(t/2)$.",
+      "resultEn": "$-3/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v126-grade-12-normalised-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "If $\\tan t=2$, find $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$.",
+      "resultEn": "$-3/5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-orthogonal-sums",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Orthogonal vectors $u,v$ have lengths $3,2$ respectively. Which $k$ makes $u+v$ perpendicular to $u-kv$?",
+      "resultEn": "$9/4$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-balanced-unit-vectors",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Three unit vectors $u,v,w$ satisfy $u+v+w=0$. Find $u\\cdot v$.",
+      "resultEn": "$-1/2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-mirror-law",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Reflect $v=(3,1)$ in a line with unit normal $n=(1,1)/\\sqrt2$. The parallel component stays fixed and the normal component reverses. Find the reflected vector.",
+      "resultEn": "$(-1,-3)$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-discrete-angle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "For $A=(2,1)$, $B=(3,3)$ and $C=(5,2)$, find the cosine of angle $ABC$.",
+      "resultEn": "$0$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-symmetry-cross-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Reflect $u=(a,b)$ across the $x$-axis to get $v$. If $\\lVert u\\rVert^2=25$ and $u\\cdot v=7$, find $b^2$.",
+      "resultEn": "$9$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-dot-gram",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Given $u\\cdot u=5$, $v\\cdot v=10$ and $u\\cdot v=2$, find $(u+2v)\\cdot(3u-v)$.",
+      "resultEn": "$5$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-perp-plane",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "A spatial vector $n=(a,b,1)$ is perpendicular to $(1,1,0)$ and $(0,2,1)$. Find $a$.",
+      "resultEn": "$1/2$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    },
+    {
+      "key": "growth-v127-grade-12-origin-moment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "missingFields": [
+        "Unit"
+      ],
+      "questionEn": "Position vectors $a,b$ of $A,B$ satisfy $a\\cdot a=16$ and $a\\cdot b=-4$. If $m$ is the position vector of the midpoint of $AB$, find $a\\cdot m$.",
+      "resultEn": "$6$",
+      "disposition": "OMISSION_CANDIDATE_CONFIRMED_BY_EDITORIAL_SCREEN",
+      "reason": "Abstract numeric, symbolic, coordinate, set, ratio or geometric result with no named physical unit in the question.",
+      "remainingOmissionCandidates": [
+        "Unit"
+      ],
+      "patch": null,
+      "approval": "HUMAN_MATH_REVIEW_PENDING"
+    }
+  ]
+}

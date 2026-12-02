@@ -1,0 +1,2341 @@
+{
+  "status": "OFFLINE_CANDIDATE_NOT_AUTHORIZED",
+  "baselineHead": "dd84802cb8bc7e22b762dfb803a7618556acc5da",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P5_04_CHECKPOINT_20261202.json",
+    "blob": "abde38e73192ebded532c1daa5e5b7f16671b149"
+  },
+  "batch": "P6-01",
+  "nextBatch": "P6-02",
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v99-hinged-rods",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "هل يكفي طول ضلعين؟",
+            "En": "Do two side lengths determine area?"
+          },
+          "Question": {
+            "Ar": "يتصل قضيبان طولهما $6$ سم و$8$ سم بمفصل يمكن فتحه بزوايا مختلفة. يصل خيط مستقيم بين طرفيهما الحرّين ليكمل مثلثًا. أي معلومة إضافية تكفي لحساب المساحة إذا اتخذنا القضيب الأطول قاعدة؟\nA: المسافة العمودية من الطرف الحر للقضيب الأقصر إلى خط القاعدة؛ B: مجموع طولي القضيبين؛ C: الفرق بين طولي القضيبين؛ D: نصف طول القضيب الأطول",
+            "En": "Rods of lengths $6$ cm and $8$ cm meet at a hinge that can open to different angles. A taut thread joins their free ends to form a triangle. Using the longer rod as the base, which extra measurement is sufficient to find the area?\nA: Perpendicular distance from the shorter rod’s free end to the base line; B: Sum of the rod lengths; C: Difference between the rod lengths; D: Half the longer rod’s length"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المجموع 14 سم ثابت عند تغيير الزاوية، فلا يحدد الارتفاع.",
+                "En": "The sum of 14 cm is fixed as the angle changes, so it does not determine height."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الفرق 2 سم ثابت ولا يحدد ارتفاع الرأس.",
+                "En": "The difference of 2 cm is fixed and does not determine the height."
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "نصف القاعدة 4 سم لا يساوي بالضرورة ارتفاع المثلث.",
+                "En": "Half the base, 4 cm, is not necessarily the altitude."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "تخيّل فتح المفصل مع ثبات طولي القضيبين. أي قياس يتغيّر؟",
+              "En": "Imagine opening the hinge while the rod lengths stay fixed. Which measurement changes?"
+            },
+            {
+              "Ar": "عيّن الرأس المقابل للقاعدة ثم ابحث عن ارتفاعه عنها.",
+              "En": "Locate the vertex opposite the base and identify its height above the base line."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "الارتفاع عمودي على خط القاعدة",
+              "En": "Height is perpendicular to the base line"
+            },
+            "FormulaLatex": "A=\\frac{bh}{2}",
+            "Steps": [
+              {
+                "Ar": "عند تغيير الزاوية يبقى طول القاعدة $8$ سم ويتغيّر الارتفاع. إذا كان البعد العمودي $h$ بالسنتيمتر، فالمساحة $\\frac{8h}{2}=4h$ بالسنتيمتر المربع. أما المجموع والفرق ونصف طول القاعدة فتبقى قيمها ثابتة عند فتح المفصل، فلا تحدد وضع المثلث.",
+                "En": "Opening the hinge preserves the 8 cm base and changes the height. If the perpendicular distance is $h$ centimetres, the area equals $\\frac{8h}{2}=4h$ square centimetres. The sum, difference and half-base stay fixed as the hinge moves, so none determines the triangle’s position."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$A=\\frac{8h}{2}=4h$",
+              "En": "$A=\\frac{8h}{2}=4h$"
+            },
+            "Result": {
+              "Ar": "$A$",
+              "En": "$A$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند معرفة الارتفاع العمودي $h$ بالسنتيمتر، تصبح المساحة $4h$ بالسنتيمتر المربع محددة.",
+              "En": "Knowing the perpendicular height $h$ in centimetres determines the area $4h$ in square centimetres."
+            },
+            "CommonError": {
+              "Ar": "المجموع 14 سم ثابت عند تغيير الزاوية، فلا يحدد الارتفاع.",
+              "En": "The sum of 14 cm is fixed as the angle changes, so it does not determine height."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v105-4",
+        "PrimarySkillKey": "primary-signed-rational-number-sense",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 81,
+          "PrimarySkillId": 345,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اكتشاف خطأ في تدريج",
+            "En": "Detecting a scale error"
+          },
+          "Question": {
+            "Ar": "على مستقيم أعداد أربع علامات متتالية متساوية المسافات، كُتب تحتها من اليسار إلى اليمين $-1.5,-0.5,0.5,2$. إذا كانت التسميات الثلاث الأولى صحيحة، فما الإحداثي الصحيح للعلامة الرابعة؟",
+            "En": "Four consecutive equally spaced marks on a number line are labelled, from left to right, $-1.5,-0.5,0.5,2$. If the first three labels are correct, what should the fourth label be?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا مقدار الفاصل، لا إحداثي العلامة الرابعة.",
+                "En": "This is the interval size, not the fourth coordinate."
+              }
+            },
+            {
+              "LatexCode": "1.5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقبل التسمية الخاطئة التي تجعل الفاصل الأخير 1.5.",
+                "En": "Accepts the incorrect label, making the last gap 1.5."
+              }
+            },
+            {
+              "LatexCode": "2.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف فاصلين بدلاً من فاصل واحد.",
+                "En": "Adds two intervals rather than one."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ما مقدار الزيادة بين أول علامتين؟",
+              "En": "Find the increase between the first two marks."
+            },
+            {
+              "Ar": "أضف المقدار نفسه إلى التسمية الثالثة.",
+              "En": "Apply the same increase to the third label."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ثبات قيمة الفاصل في مستقيم الأعداد",
+              "En": "Constant spacing on a number line."
+            },
+            "FormulaLatex": "d=-0.5-(-1.5)=1",
+            "Steps": [
+              {
+                "Ar": "مقدار الفاصل $-0.5-(-1.5)=1$، وهو نفسه بين العلامتين الثانية والثالثة. إذن التسمية الرابعة $0.5+1=1.5$.",
+                "En": "The interval is $-0.5-(-1.5)=1$, also the interval from the second mark to the third. Thus the fourth label is $0.5+1=1.5$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$0.5+(-0.5-(-1.5))=1.5$",
+              "En": "$0.5+(-0.5-(-1.5))=1.5$"
+            },
+            "Result": {
+              "Ar": "$1.5$",
+              "En": "$1.5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المسافات بين الإحداثيات -1.5 و-0.5 و0.5 و1.5 كلها تساوي واحداً.",
+              "En": "Consecutive gaps in -1.5, -0.5, 0.5, 1.5 are all one."
+            },
+            "CommonError": {
+              "Ar": "هذا مقدار الفاصل، لا إحداثي العلامة الرابعة.",
+              "En": "This is the interval size, not the fourth coordinate."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v108-grade-7-distribution-error-two-terms",
+        "PrimarySkillKey": "middle-linear-equations",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 6,
+          "PrimarySkillId": 25,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تشخيص خطأ في فك القوس",
+            "En": "Diagnosing a distribution error"
+          },
+          "Question": {
+            "Ar": "بدأ طالب بالمعادلة $2(x+5)=18$، ثم كتب خطأً $2x+5=18$. ما قيمة $x$ التي تحقق المعادلة الأصلية؟",
+            "En": "A student starts with $2(x+5)=18$ and incorrectly writes $2x+5=18$. What value of $x$ satisfies the original equation?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه نتيجة فك القوس الخاطئ.",
+                "En": "This is the result of incorrect distribution."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذه قيمة التعبير داخل القوس.",
+                "En": "This is the value of the expression inside parentheses."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا يطرح خمسة من الطرف الأيمن دون قسمة.",
+                "En": "This subtracts five from the right side without dividing."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+              "En": "The outside factor multiplies every term inside."
+            },
+            {
+              "Ar": "يمكنك أيضاً قسمة الطرفين على اثنين أولاً.",
+              "En": "You can also divide both sides by two first."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "العامل خارج القوس يضرب كل حد داخله.",
+              "En": "The outside factor multiplies every term inside."
+            },
+            "FormulaLatex": "2(x+5)=2x+10",
+            "Steps": [
+              {
+                "Ar": "نصحح فك القوس إلى $2x+10=18$.",
+                "En": "Correct distribution gives $2x+10=18$."
+              },
+              {
+                "Ar": "نطرح $10$ ثم نقسم على $2$.",
+                "En": "Subtract $10$, then divide by $2$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=\\frac{18-10}{2}=4$",
+              "En": "$x=\\frac{18-10}{2}=4$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2(4+5)=18$، أما $2(6.5+5)=23$.",
+              "En": "$2(4+5)=18$, whereas $2(6.5+5)=23$."
+            },
+            "CommonError": {
+              "Ar": "توزيع العامل على المتغير دون الحد الثابت.",
+              "En": "Distributing the factor to the variable but not the constant."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v108-grade-7-nested-ray-membership",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "احتواء مجموعتي حل",
+            "En": "Containment of two solution sets"
+          },
+          "Question": {
+            "Ar": "المجموعة $A$ تضم كل الأعداد التي تحقق $x>2$، والمجموعة $B$ تضم كل الأعداد التي تحقق $x\\ge2$. ما العدد الذي ينتمي إلى $B$ ولا ينتمي إلى $A$؟",
+            "En": "Set $A$ contains all numbers satisfying $x>2$, and set $B$ contains all numbers satisfying $x\\ge2$. Which number belongs to $B$ but not to $A$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يحقق أي شرط.",
+                "En": "Satisfies neither condition."
+              }
+            },
+            {
+              "LatexCode": "2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "2.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحقق الشرطين معاً.",
+                "En": "Satisfies both conditions."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحقق الشرطين معاً.",
+                "En": "Satisfies both conditions."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+              "En": "Compare how the two conditions include the endpoint."
+            },
+            {
+              "Ar": "اختبر الحد نفسه.",
+              "En": "Test the boundary itself."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "قارن طريقة شمول الطرف في الشرطين.",
+              "En": "Compare how the two conditions include the endpoint."
+            },
+            "FormulaLatex": "x\\ge2\\quad\\text{and}\\quad x\\le2",
+            "Steps": [
+              {
+                "Ar": "كل عدد أكبر من $2$ يقع في المجموعتين.",
+                "En": "Every number greater than $2$ belongs to both sets."
+              },
+              {
+                "Ar": "الحد $2$ مشمول في $B$ فقط.",
+                "En": "The endpoint $2$ is included only in $B$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=2$",
+              "En": "$x=2$"
+            },
+            "Result": {
+              "Ar": "$2$",
+              "En": "$2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\ge2$ صحيحة، و$2>2$ غير صحيحة.",
+              "En": "$2\\ge2$ is true and $2>2$ is false."
+            },
+            "CommonError": {
+              "Ar": "الخلط بين الطرف المفتوح والمغلق.",
+              "En": "Confusing open and closed endpoints."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v108-grade-7-translate-solution-set",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إزاحة مجموعة حل",
+            "En": "Translating a solution set"
+          },
+          "Question": {
+            "Ar": "ليكن $x$ أي عدد حقيقي يحقق الشرط $x<-1$، ولتكن $y=x+4$. أي شرط يصف جميع قيم $y$ الممكنة بالضبط؟",
+            "En": "Let $x$ range over all real numbers satisfying $x<-1$. Define $y=x+4$. Which condition describes exactly all possible values of $y$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "y<3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "y<-5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يطرح الإزاحة بدلاً من إضافتها.",
+                "En": "Subtracts the translation instead of adding it."
+              }
+            },
+            {
+              "LatexCode": "y>3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الإشارة عند الجمع دون مبرر.",
+                "En": "Incorrectly reverses the inequality when adding."
+              }
+            },
+            {
+              "LatexCode": "y\\le3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضم الطرف المستبعد.",
+                "En": "Includes the excluded endpoint."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أضف $4$ إلى طرفي المتباينة.",
+              "En": "Add $4$ to both sides of the inequality."
+            },
+            {
+              "Ar": "هل الجمع يغير اتجاه الإشارة أو شمول الطرف؟",
+              "En": "Does addition change the inequality direction or endpoint inclusion?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أضف $4$ إلى طرفي المتباينة.",
+              "En": "Add $4$ to both sides of the inequality."
+            },
+            "FormulaLatex": "x<-1\\Rightarrow x+4<3",
+            "Steps": [
+              {
+                "Ar": "بإضافة $4$ نحصل على $x+4<3$.",
+                "En": "Adding $4$ gives $x+4<3$."
+              },
+              {
+                "Ar": "وبما أن $y=x+4$ فإن $y<3$. وكل قيمة أصغر من $3$ تعطي $x=y-4<-1$.",
+                "En": "Since $y=x+4$, we have $y<3$. Every value below $3$ gives $x=y-4<-1$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$y=x+4<3$",
+              "En": "$y=x+4<3$"
+            },
+            "Result": {
+              "Ar": "$y<3$",
+              "En": "$y<3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "مثلاً $x=-2$ يعطي $y=2$، أما $y=3$ فيعطي $x=-1$ المستبعد.",
+              "En": "For example, $x=-2$ gives $y=2$, while $y=3$ gives the excluded $x=-1$."
+            },
+            "CommonError": {
+              "Ar": "عكس اتجاه المتباينة عند جمع عدد ثابت.",
+              "En": "Reversing the inequality when adding a constant."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-decimal-clear-scale",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "إزالة الفواصل العشرية",
+            "En": "Clearing decimal coefficients"
+          },
+          "Question": {
+            "Ar": "حل المتباينة $0.4x-0.7\\ge1.3$ في الأعداد الحقيقية.",
+            "En": "Solve $0.4x-0.7\\ge1.3$ over the real numbers."
+          },
+          "Options": [
+            {
+              "LatexCode": "x\\le5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عُكس الاتجاه عند القسمة على عدد موجب.",
+                "En": "Reverses the direction when dividing by a positive number."
+              }
+            },
+            {
+              "LatexCode": "x\\ge5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "x\\ge1.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "طُرح الحد الثابت بدلاً من إضافته.",
+                "En": "Subtracts the constant instead of adding it."
+              }
+            },
+            {
+              "LatexCode": "x\\ge0.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "خطأ في التعامل مع الفاصلة العشرية.",
+                "En": "Misplaces the decimal point."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اضرب جميع الحدود في $10$.",
+              "En": "Multiply every term by $10$."
+            },
+            {
+              "Ar": "اعزل الحد المتغير ثم اقسم على معامله الموجب.",
+              "En": "Isolate the variable term, then divide by its positive coefficient."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اضرب جميع الحدود في $10$.",
+              "En": "Multiply every term by $10$."
+            },
+            "FormulaLatex": "4x-7\\ge13",
+            "Steps": [
+              {
+                "Ar": "الضرب في $10$ يعطي $4x-7\\ge13$ دون تغيير الاتجاه.",
+                "En": "Multiplication by $10$ gives $4x-7\\ge13$ without reversing the direction."
+              },
+              {
+                "Ar": "بإضافة $7$ نحصل على $4x\\ge20$. ثم نقسم على $4$.",
+                "En": "Adding $7$ gives $4x\\ge20$. Divide by $4$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x\\ge\\frac{20}{4}$",
+              "En": "$x\\ge\\frac{20}{4}$"
+            },
+            "Result": {
+              "Ar": "$x\\ge5$",
+              "En": "$x\\ge5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند $x=5$ يكون الطرف الأيسر $1.3$؛ وعند $x=4$ يكون $0.9$ وهو غير كافٍ.",
+              "En": "At $x=5$, the left side equals $1.3$; at $x=4$, it is $0.9$, which is insufficient."
+            },
+            "CommonError": {
+              "Ar": "عكس الإشارة عند الضرب أو القسمة على عدد موجب.",
+              "En": "Reversing the sign when multiplying or dividing by a positive number."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-disjoint-rays-union",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "اختيار أحد نطاقين",
+            "En": "Choosing either of two ranges"
+          },
+          "Question": {
+            "Ar": "يُقبل العدد الحقيقي $x$ إذا حقق واحداً على الأقل من الشرطين $x<-2$ أو $x\\ge3$. أي عدد من الخيارات مقبول؟",
+            "En": "A real number $x$ is accepted if it satisfies at least one of $x<-2$ or $x\\ge3$. Which listed number is accepted?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الحد الأيسر مستبعد لأن الشرط صارم.",
+                "En": "The left boundary is excluded because the inequality is strict."
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقع بين النطاقين ولا يحقق أياً من الشرطين.",
+                "En": "Lies between the ranges and satisfies neither condition."
+              }
+            },
+            {
+              "LatexCode": "2.9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "أصغر من الحد الأيمن وأكبر من الحد الأيسر.",
+                "En": "Below the right boundary and above the left boundary."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "يكفي تحقق أحد الشرطين.",
+              "En": "Only one condition needs to hold."
+            },
+            {
+              "Ar": "اختبر كل خيار عند الحدين، وانتبه للفرق بين المتباينة الصارمة والمتباينة التي تشمل المساواة.",
+              "En": "Test each option against the boundaries, paying attention to strict inequalities and those that include equality."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "يكفي تحقق أحد الشرطين.",
+              "En": "Only one condition needs to hold."
+            },
+            "FormulaLatex": "x<-2\\quad\\text{or}\\quad x\\ge3",
+            "Steps": [
+              {
+                "Ar": "نختبر كل خيار في الشرطين.",
+                "En": "Test each option against both conditions."
+              },
+              {
+                "Ar": "الأعداد $-2,0,2.9$ لا تحقق أياً منهما، أما $3$ فيحقق الشرط الثاني.",
+                "En": "Values $-2,0,2.9$ satisfy neither, whereas $3$ satisfies the second."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3\\ge3$",
+              "En": "$3\\ge3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المساواة عند $3$ مسموحة؛ المساواة عند $-2$ غير مسموحة.",
+              "En": "Equality at $3$ is allowed; equality at $-2$ is not."
+            },
+            "CommonError": {
+              "Ar": "اشتراط تحقق الشرطين معاً بدلاً من أحدهما على الأقل.",
+              "En": "Requiring both conditions rather than at least one."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-empty-overlap",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تعارض شرطين",
+            "En": "Incompatible constraints"
+          },
+          "Question": {
+            "Ar": "نريد عدداً حقيقياً يحقق الشرطين $x\\ge5$ و$x<5$ معاً. ما مجموعة الحل؟",
+            "En": "A real number must satisfy both $x\\ge5$ and $x<5$. What is the solution set?"
+          },
+          "Options": [
+            {
+              "LatexCode": "\\{5\\}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "العدد خمسة لا يحقق الشرط الثاني.",
+                "En": "Five does not satisfy the second condition."
+              }
+            },
+            {
+              "LatexCode": "\\mathbb{R}",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يمكن لأي عدد تحقيق الشرطين.",
+                "En": "No number can satisfy both conditions."
+              }
+            },
+            {
+              "LatexCode": "\\varnothing",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "x>5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الأعداد الأكبر من خمسة تخالف الشرط الثاني.",
+                "En": "Numbers greater than five violate the second condition."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "تخيل النطاقين على مستقيم الأعداد.",
+              "En": "Imagine the two ranges on a number line."
+            },
+            {
+              "Ar": "هل توجد نقطة مشتركة، بما فيها الحد نفسه؟",
+              "En": "Is there any shared point, including the boundary?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "تخيل النطاقين على مستقيم الأعداد.",
+              "En": "Imagine the two ranges on a number line."
+            },
+            "FormulaLatex": "[5,\\infty)\\cap(-\\infty,5)=\\varnothing",
+            "Steps": [
+              {
+                "Ar": "الشرط الأول يشمل خمسة وكل ما هو أكبر منها.",
+                "En": "The first condition includes five and everything above it."
+              },
+              {
+                "Ar": "الشرط الثاني لا يشمل خمسة ولا أي عدد أكبر منها. لذلك لا يوجد تقاطع.",
+                "En": "The second excludes five and all greater numbers. Thus there is no overlap."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$\\varnothing$",
+              "En": "$\\varnothing$"
+            },
+            "Result": {
+              "Ar": "$\\varnothing$",
+              "En": "$\\varnothing$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند الحد $5$ يتحقق الشرط الأول فقط، وعلى أي جانب منه يفشل أحد الشرطين.",
+              "En": "At $5$, only the first condition holds; on either side, one condition fails."
+            },
+            "CommonError": {
+              "Ar": "إدراج نقطة الحد رغم استبعادها من أحد الشرطين.",
+              "En": "Including the boundary despite its exclusion from one condition."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v109-grade-7-deduction-order-of-expressions",
+        "PrimarySkillKey": "solve-linear-inequalities",
+        "ProposedTrackCodes": [
+          "grade-7"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 327,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            7
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "استنتاج ترتيب تعبيرين",
+            "En": "Deducing the order of two expressions"
+          },
+          "Question": {
+            "Ar": "إذا كان $a<b$، فأي متباينة صحيحة دائماً مهما كانت القيمتان الحقيقيتان؟",
+            "En": "If $a<b$, which inequality is always true for any real values of the two numbers?"
+          },
+          "Options": [
+            {
+              "LatexCode": "2a+1>2b+1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الضرب في موجب والجمع يحفظان الاتجاه.",
+                "En": "Positive multiplication and addition preserve the direction."
+              }
+            },
+            {
+              "LatexCode": "a-3>b-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "طرح عدد ثابت من الطرفين يحفظ الاتجاه.",
+                "En": "Subtracting a constant from both sides preserves the direction."
+              }
+            },
+            {
+              "LatexCode": "-a<-b",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "الضرب في سالب يعكس الاتجاه.",
+                "En": "Multiplication by a negative number reverses the direction."
+              }
+            },
+            {
+              "LatexCode": "7-a>7-b",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدد العمليات التي تحفظ اتجاه المتباينة والتي تعكسه.",
+              "En": "Identify which operations preserve or reverse the inequality direction."
+            },
+            {
+              "Ar": "اضرب الشرط الأصلي في $-1$ ثم أضف $7$.",
+              "En": "Multiply the original condition by $-1$, then add $7$."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدد العمليات التي تحفظ اتجاه المتباينة والتي تعكسه.",
+              "En": "Identify which operations preserve or reverse the inequality direction."
+            },
+            "FormulaLatex": "a<b\\Rightarrow-a>-b",
+            "Steps": [
+              {
+                "Ar": "الضرب في $-1$ يعطي $-a>-b$.",
+                "En": "Multiplying by $-1$ gives $-a>-b$."
+              },
+              {
+                "Ar": "إضافة $7$ للطرفين تحفظ الاتجاه، فنحصل على $7-a>7-b$.",
+                "En": "Adding $7$ to both sides preserves the direction, giving $7-a>7-b$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$7-a>7-b$",
+              "En": "$7-a>7-b$"
+            },
+            "Result": {
+              "Ar": "$7-a>7-b$",
+              "En": "$7-a>7-b$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الفرق $(7-a)-(7-b)=b-a>0$ لأن $a<b$.",
+              "En": "The difference $(7-a)-(7-b)=b-a>0$ since $a<b$."
+            },
+            "CommonError": {
+              "Ar": "نسيان عكس اتجاه المتباينة عند الضرب في عدد سالب.",
+              "En": "Forgetting to reverse the inequality when multiplying by a negative number."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v112-grade-8-interval-reflection",
+        "PrimarySkillKey": "number-line-solutions",
+        "ProposedTrackCodes": [
+          "grade-8"
+        ],
+        "Content": {
+          "StageId": 2,
+          "CategoryId": 84,
+          "PrimarySkillId": 326,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            8
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "انعكاس مجال على خط الأعداد",
+            "En": "Reflecting an interval"
+          },
+          "Question": {
+            "Ar": "يمتد مجال $x$ من $-2$ مشمولاً إلى $5$ غير مشمول. إذا كان $y=-x$، فما مجال $y$؟",
+            "En": "The interval for $x$ runs from $-2$ inclusive to $5$ exclusive. If $y=-x$, what is the interval for $y$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "[-5,2)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينقل حالة الإدراج إلى الطرف الخطأ.",
+                "En": "Attaches inclusion to the wrong endpoint."
+              }
+            },
+            {
+              "LatexCode": "(-5,2]",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(-2,5]",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحتفظ بقيمتي الحدين قبل الانعكاس.",
+                "En": "Keeps the original endpoint values."
+              }
+            },
+            {
+              "LatexCode": "[-5,2]",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يشمل صورة الحد المستبعد.",
+                "En": "Includes the image of the excluded endpoint."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعكس كل حد حول الصفر.",
+              "En": "Reflect each endpoint across zero."
+            },
+            {
+              "Ar": "احتفظ بحالة كل حد عند صورته.",
+              "En": "Keep inclusion attached to the reflected endpoint."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعكس كل حد حول الصفر.",
+              "En": "Reflect each endpoint across zero."
+            },
+            "FormulaLatex": "-2\\le x<5",
+            "Steps": [
+              {
+                "Ar": "صورة $-2$ هي $2$ وهي مشمولة.",
+                "En": "The image of $-2$ is $2$, which is included."
+              },
+              {
+                "Ar": "صورة $5$ هي $-5$ وهي مستبعدة، وترتيب الحدين ينعكس.",
+                "En": "The image of $5$ is $-5$, which is excluded, and the endpoint order reverses."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$-5< -x\\le2$",
+              "En": "$-5< -x\\le2$"
+            },
+            "Result": {
+              "Ar": "$(-5,2]$",
+              "En": "$(-5,2]$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "القيمة $y=2$ تقابل $x=-2$ المسموح بها، أما $y=-5$ فتقابل $x=5$ المستبعدة.",
+              "En": "The value $y=2$ corresponds to allowed $x=-2$, while $y=-5$ corresponds to excluded $x=5$."
+            },
+            "CommonError": {
+              "Ar": "يشمل صورة الحد المستبعد.",
+              "En": "Includes the image of the excluded endpoint."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "questionFixtures": [
+    {
+      "draftKey": "v105-4",
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 160
+        },
+        "objects": [
+          {
+            "id": "axis",
+            "type": "vector",
+            "x1": 25,
+            "y1": 80,
+            "x2": 335,
+            "y2": 80
+          },
+          {
+            "id": "mark0",
+            "type": "point",
+            "x": 60,
+            "y": 80,
+            "label": "−1.5"
+          },
+          {
+            "id": "mark1",
+            "type": "point",
+            "x": 140,
+            "y": 80,
+            "label": "−0.5"
+          },
+          {
+            "id": "mark2",
+            "type": "point",
+            "x": 220,
+            "y": 80,
+            "label": "0.5"
+          },
+          {
+            "id": "mark3",
+            "type": "point",
+            "x": 300,
+            "y": 80,
+            "label": "2"
+          }
+        ],
+        "altTextAr": "أربع علامات متساوية التباعد، عناوينها من اليسار إلى اليمين سالب ١٫٥، سالب ٠٫٥، ٠٫٥، ٢.",
+        "altTextEn": "Four equally spaced marks labelled from left to right −1.5, −0.5, 0.5, 2."
+      }
+    }
+  ],
+  "solutionOnlyHolds": [
+    {
+      "draftKey": "v99-hinged-rods",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "v105-4",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-distribution-error-two-terms",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-nested-ray-membership",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v108-grade-7-translate-solution-set",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-decimal-clear-scale",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-disjoint-rays-union",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-empty-overlap",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v109-grade-7-deduction-order-of-expressions",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V107_V111_BATCH04_OFFLINE_20261201.json",
+        "blob": "40eeea2e770221fe232eb599fc15ed630357ec6e"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    },
+    {
+      "draftKey": "growth-v112-grade-8-interval-reflection",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V108_V112_BATCH02_OFFLINE_20261201.json",
+        "blob": "8cbe1fe659dedd2c6d5e8de754a2cfcc268f81e9"
+      },
+      "visibility": "SOLUTION_ONLY_HOLD",
+      "reason": "Current question diagram API has no solved/solution-visibility check. Detached; no scene or answer copied here."
+    }
+  ],
+  "proposedOmissionReviews": [
+    {
+      "key": "v99-hinged-rods",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Answer selects a sufficient measurement, not a numerical length or area."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-4",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Coordinate on abstract number line."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract variable."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-nested-ray-membership",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Real number, no physical dimension."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract set of real values."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-decimal-clear-scale",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract inequality."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-disjoint-rays-union",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract real number."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-empty-overlap",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Empty set has no unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-deduction-order-of-expressions",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Relation between abstract expressions."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-interval-reflection",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Interval of abstract coordinates."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "existingOverlayMaterialization": [
+    {
+      "key": "v99-hinged-rods",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "عند معرفة الارتفاع العمودي h تصبح المساحة 4h محددة.",
+            "En": "Knowing the perpendicular height h determines the area 4h."
+          },
+          "after": {
+            "Ar": "عند معرفة الارتفاع العمودي $h$ بالسنتيمتر، تصبح المساحة $4h$ بالسنتيمتر المربع محددة.",
+            "En": "Knowing the perpendicular height $h$ in centimetres determines the area $4h$ in square centimetres."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "growth-v109-grade-7-disjoint-rays-union",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Hints",
+            1
+          ],
+          "before": {
+            "Ar": "انتبه إلى شمول الحد $3$ واستبعاد الحد $-2$.",
+            "En": "Notice that $3$ is included and $-2$ is excluded."
+          },
+          "after": {
+            "Ar": "اختبر كل خيار عند الحدين، وانتبه للفرق بين المتباينة الصارمة والمتباينة التي تشمل المساواة.",
+            "En": "Test each option against the boundaries, paying attention to strict inequalities and those that include equality."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+            "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "key": "v105-4",
+      "target": "detached question fixture",
+      "reason": "Provides the four original, equally spaced labels including the intentionally incorrect last label; no correction is shown."
+    }
+  ],
+  "results": [
+    {
+      "key": "v99-hinged-rods",
+      "review": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "expectedCorrectOption": "A",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v105-4",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "expectedCorrectOption": "1.5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-distribution-error-two-terms",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "4",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-nested-ray-membership",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "2",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v108-grade-7-translate-solution-set",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "y<3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-decimal-clear-scale",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "x\\ge5",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-disjoint-rays-union",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "3",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-empty-overlap",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "\\varnothing",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v109-grade-7-deduction-order-of-expressions",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "7-a>7-b",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_02_20261201.json",
+      "sourceBlob": "ba999264b453cf4642eaec6518e16cd84d38f66d",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v112-grade-8-interval-reflection",
+      "review": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+        "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+      },
+      "expectedCorrectOption": "(-5,2]",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "staticGate": "solutionSceneDetachment",
+      "staticStatus": "OFFLINE_CLOSED",
+      "evidence": "Only the immutable source pointer is retained. The candidate request contains no scene.",
+      "contentApproval": "PENDING",
+      "channelAcceptance": "OPEN",
+      "strictContract": "BLOCKED_OMISSIONS",
+      "solutionAccessRuntime": "UNVERIFIED",
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P6-01",
+    "nextBatch": "P6-02",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection"
+    ],
+    "remainingUnvisitedBatches": 1,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment",
+      "v99-hinged-rods",
+      "v105-4",
+      "growth-v108-grade-7-distribution-error-two-terms",
+      "growth-v108-grade-7-nested-ray-membership",
+      "growth-v108-grade-7-translate-solution-set",
+      "growth-v109-grade-7-decimal-clear-scale",
+      "growth-v109-grade-7-disjoint-rays-union",
+      "growth-v109-grade-7-empty-overlap",
+      "growth-v109-grade-7-deduction-order-of-expressions",
+      "growth-v112-grade-8-interval-reflection"
+    ],
+    "closedP5StaticQuestionDiagramKeys": [
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line",
+      "growth-v117-grade-10-translated-standard-form",
+      "growth-v117-grade-10-intercept-ratio",
+      "growth-v118-grade-11-single-intersection",
+      "growth-v119-grade-11-quadrant-sign",
+      "growth-v119-grade-11-circle-radius",
+      "growth-v119-grade-11-principal-radical",
+      "growth-v121-grade-11-diagonal-dot",
+      "growth-v121-grade-11-bisector-projection",
+      "growth-v121-grade-11-alignment-scores",
+      "growth-v122-university-level-1-box-max",
+      "growth-v122-university-level-1-mvt",
+      "growth-v122-university-level-1-average-integral",
+      "growth-v122-university-level-1-density-normalisation",
+      "growth-v123-university-level-2-max-uniform",
+      "growth-v124-grade-12-semilog-time",
+      "growth-v125-grade-12-three-points",
+      "growth-v125-grade-12-tangent-parameter",
+      "growth-v125-grade-12-circle-intercepts",
+      "growth-v125-grade-12-diameter-opposite",
+      "growth-v125-grade-12-outer-distance",
+      "growth-v125-grade-12-family-common-axis",
+      "growth-v126-grade-12-unit-parameter",
+      "growth-v126-grade-12-half-angle-sign",
+      "growth-v127-grade-12-mirror-law",
+      "growth-v127-grade-12-symmetry-cross-terms",
+      "growth-v127-grade-12-origin-moment"
+    ]
+  },
+  "productionFreeze": true,
+  "executionAllowed": false,
+  "summary": {
+    "processed": 245,
+    "remaining": 9,
+    "strictCandidates": 98,
+    "omissionCandidates": 147,
+    "newKeys": 10,
+    "actualNewCSharpRuns": 0,
+    "actualNewRendererRuns": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "imported": 0,
+    "published": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  }
+}

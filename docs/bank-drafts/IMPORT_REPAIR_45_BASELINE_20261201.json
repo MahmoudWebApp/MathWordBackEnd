@@ -1,0 +1,2213 @@
+{
+  "status": "CONSOLIDATED_45_REPAIR_BASELINE_OFFLINE_HOLD",
+  "date": "2026-12-01",
+  "sourceHead": "95b21d5d984e53a7030447053ebc1473df321733",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "blob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "count": 19
+    },
+    {
+      "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "blob": "268ff159450e436bee45163679605148079781a9",
+      "count": 17
+    },
+    {
+      "path": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "blob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "count": 9
+    }
+  ],
+  "summary": {
+    "distinctRepairs": 45,
+    "liveRows": 45,
+    "optionRows": 180,
+    "optionIntegrityPassed": 45,
+    "historicalFullOptionSetsCompared": 26,
+    "historicalFullOptionSetsMatch": 26,
+    "answerReferenceMatches": 45,
+    "optionIdOnly": 1,
+    "officialFingerprintsVerified": 0,
+    "patchesApplied": 0,
+    "productionWrites": 0
+  },
+  "contentDigestDefinition": "PostgreSQL md5(jsonb_build_array(TitleAr,TitleEn,QuestionTextAr,QuestionTextEn,DetailedSolutionAr,DetailedSolutionEn,EditorialDetailsJson)::text); local guard only, NOT official SourceFingerprint",
+  "rows": [
+    {
+      "problemId": 2328,
+      "sourcePath": "docs/BANK_V94_DRAFT_20261129.md",
+      "sourceBlob": "48e9e0fdfbc066ea37011c05878a463f6f35fc46",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "35",
+      "derivation": "35/5-3=4",
+      "sourceRepairText": "2328: expected fingerprint 5a9db23bf272c8de7302f920e1f030ae. Replace x/5 with \\frac{x}{5} and 35/5 with \\frac{35}{5} inside existing math delimiters in both question and detailed solution, structured Steps and Verification. Wrap bare 4−3 in $4-3$ in CommonError and matching distractor reason and flat solutions. Keep titles, formula, hints, option IDs 9301–9304 and values 5,20,23,35 (correct) unchanged. Verify 35/5-3=4.",
+      "coordinationNotes": [],
+      "liveContentDigest": "13daa26a59263af342e0e186ebc1eedf",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9301,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 9302,
+          "order": 2,
+          "value": "20"
+        },
+        {
+          "correct": false,
+          "id": 9303,
+          "order": 3,
+          "value": "23"
+        },
+        {
+          "correct": true,
+          "id": 9304,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "correctOptionId": 9304,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2498,
+      "sourcePath": "docs/BANK_V94_DRAFT_20261129.md",
+      "sourceBlob": "48e9e0fdfbc066ea37011c05878a463f6f35fc46",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "11",
+      "derivation": "39-4*7=11",
+      "sourceRepairText": "2498: expected fingerprint ab61e2f38e823a90ff822ac2ea9262cc. Questions: AR إذا كان $x=7$ حلاً للمعادلة $4x+b=39$، فما قيمة $b$؟ EN If $x=7$ solves the equation $4x+b=39$, what is $b$? Wrap x in first hint and x,b,4x in corresponding distractor reasons. In structured Steps and Verification normalize doubled backslash before cdot to a single literal backslash if confirmed after JSON parsing; do not change matrix row breaks or unrelated escapes. Keep titles, flat solution and options 9981–9984 (7,11 correct,28,35). Verify 39-4*7=11. All proposed math delimiters balanced by inspection. Before approval, reread fingerprints and option snapshots, validate serialized JSON and actual renderer. No changes applied.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "7b68ad483a73c0afed545dfe4a795947",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9981,
+          "order": 1,
+          "value": "7"
+        },
+        {
+          "correct": true,
+          "id": 9982,
+          "order": 2,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 9983,
+          "order": 3,
+          "value": "28"
+        },
+        {
+          "correct": false,
+          "id": 9984,
+          "order": 4,
+          "value": "35"
+        }
+      ],
+      "correctOptionId": 9982,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2178,
+      "sourcePath": "docs/BANK_V95_DRAFT_20261129.md",
+      "sourceBlob": "0a53c6b2feb7e2d6fa5d7bd7414c04f3f1a1f565",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "4x+9=41",
+      "derivation": "x=8 satisfies equation",
+      "sourceRepairText": "2178 fingerprint aaa8ba0b2db590fdc877d22200ba6ffc. Wrap variable x in question and hint 2 in both languages; wrap 4x in flat solution and structured step 1. Normalize two literal backslashes before cdot in flat solutions and structured Verification to one after JSON parsing. Keep title, formula, options 8701–8704 and correct 8703 (4x+9=41). Check 4*8+9=41.",
+      "coordinationNotes": [],
+      "liveContentDigest": "95ad39b38f961d17b92e884b495453d3",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 8701,
+          "order": 1,
+          "value": "4(x+9)=41"
+        },
+        {
+          "correct": false,
+          "id": 8702,
+          "order": 2,
+          "value": "9x+4=41"
+        },
+        {
+          "correct": true,
+          "id": 8703,
+          "order": 3,
+          "value": "4x+9=41"
+        },
+        {
+          "correct": false,
+          "id": 8704,
+          "order": 4,
+          "value": "4x-9=41"
+        }
+      ],
+      "correctOptionId": 8703,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2273,
+      "sourcePath": "docs/BANK_V95_DRAFT_20261129.md",
+      "sourceBlob": "0a53c6b2feb7e2d6fa5d7bd7414c04f3f1a1f565",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "(47-5)/6",
+      "derivation": "42/6=7; 26/3,17/6,7,41/5 distinct",
+      "sourceRepairText": "2273 fingerprint a14a38c20b4b9b5a40787e896faac0aa. Wrap 6x+5=47 and x in both questions. In flat solutions and structured FormulaLatex, Steps, Substitution and Result replace (47-5)/6 with \\frac{47-5}{6} and 42/6 with \\frac{42}{6}; preserve existing delimiters and raw formula contract. Normalize doubled literal backslash before cdot in Verification only and matching flat text. Proposed option formatting only, preserve IDs and flags: 9081 \\frac{47+5}{6}; 9082 \\frac{47}{6}-5; 9083 \\frac{47-5}{6} (correct); 9084 \\frac{47-6}{5}. Option old values must match exact snapshot before any authorized update. Numeric values 26/3,17/6,7,41/5 distinct. Check 6*7+5=47. No semantic or student data changes. Validate serialized JSON, delimiters and actual renderer before publication. No execution authorized.",
+      "coordinationNotes": [
+        "Option presentation changes preserve numeric value, IDs and correct flags; verify exact original code and client renderer.",
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "3a7aca5870e0b52572e551da03fe8920",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9081,
+          "order": 1,
+          "value": "(47+5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9082,
+          "order": 2,
+          "value": "47/6-5"
+        },
+        {
+          "correct": true,
+          "id": 9083,
+          "order": 3,
+          "value": "(47-5)/6"
+        },
+        {
+          "correct": false,
+          "id": 9084,
+          "order": 4,
+          "value": "(47-6)/5"
+        }
+      ],
+      "correctOptionId": 9083,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2384,
+      "sourcePath": "docs/BANK_V96_DRAFT_20261129.md",
+      "sourceBlob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "36",
+      "derivation": "(x+8)/4=11 gives x=36",
+      "sourceRepairText": "2384 fingerprint fb20e74c98fa34076814b62901459d4e. Wrap both standalone x occurrences in both question languages with $x$. Replace exact (x+8)/4=11 with \\frac{x+8}{4}=11 in flat solutions and parsed Solution.FormulaLatex; replace (36+8)/4=11 with \\frac{36+8}{4}=11 in flat solutions and parsed Verification.Ar/En. Preserve existing delimiters, hints, titles and all options 9525–9528 (3,19,36*,52). Check (36+8)/4=11.",
+      "coordinationNotes": [],
+      "liveContentDigest": "24199f1c82719a0fea5207ac8ac7afdd",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9525,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9526,
+          "order": 2,
+          "value": "19"
+        },
+        {
+          "correct": true,
+          "id": 9527,
+          "order": 3,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 9528,
+          "order": 4,
+          "value": "52"
+        }
+      ],
+      "correctOptionId": 9527,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2600,
+      "sourcePath": "docs/BANK_V96_DRAFT_20261129.md",
+      "sourceBlob": "55dc6051705608a5dcfa43d3d59bf1c386b2cc2b",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "8",
+      "derivation": "4x-5=27 gives x=8",
+      "sourceRepairText": "2600 fingerprint 63fa9d96c73a3235eb52731fec1bf640. Wrap standalone x in both questions; replace exact x=(27+5)/4 with x=\\frac{27+5}{4} in flat solutions and parsed Substitution.Ar/En. Normalize two literal backslashes before cdot to one in flat solutions and parsed Verification.Ar/En. Preserve formula, titles, hints, options 10389–10392 (8*,5,7,32). Check 4*8-5=27.",
+      "coordinationNotes": [],
+      "liveContentDigest": "7e9b31d9629dc8bd90da2c4e0cbdc1e7",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 10389,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10390,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 10391,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 10392,
+          "order": 4,
+          "value": "32"
+        }
+      ],
+      "correctOptionId": 10389,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 613,
+      "sourcePath": "docs/BANK_V97_DRAFT_20261129.md",
+      "sourceBlob": "5ea1b9d2648fa19bc18a52441677c3eb509c72d5",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "7",
+      "derivation": "2*42/12=7",
+      "sourceRepairText": "613 fingerprint 4d48a556ac6e43ab2fa45dfe37a8303a. Question AR: مساحة مثلث $42\\,\\mathrm{cm}^2$ وقاعدته $12\\,\\mathrm{cm}$. ما ارتفاعه بالسنتيمتر؟ EN: A triangle has area $42\\,\\mathrm{cm}^2$ and base $12\\,\\mathrm{cm}$. What is its height in centimeters? In both flat solutions and parsed Solution.Steps[2], replace h=84/12=7 with h=\\frac{84}{12}=7 within existing delimiters. In flat and parsed verification brace denominator 2. In parsed structured fields normalize doubled literal backslashes before frac, times, Rightarrow only; do not alter JSON escapes directly. Options snapshot 2441=3.5 false,2442=6 false,2443=7 true,2444=14 false. Check 12*7/2=42.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "b86398321ffb9a1ff869b87d849402ed",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 2441,
+          "order": 1,
+          "value": "3.5"
+        },
+        {
+          "correct": false,
+          "id": 2442,
+          "order": 2,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 2443,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 2444,
+          "order": 4,
+          "value": "14"
+        }
+      ],
+      "correctOptionId": 2443,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 614,
+      "sourcePath": "docs/BANK_V97_DRAFT_20261129.md",
+      "sourceBlob": "5ea1b9d2648fa19bc18a52441677c3eb509c72d5",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "36",
+      "derivation": "9*8/2=36",
+      "sourceRepairText": "614 fingerprint 3f6ee19511a8d5677987336c63246783. Question AR: مثلث قائم طولا ضلعيه المتعامدين $9\\,\\mathrm{cm}$ و$8\\,\\mathrm{cm}$. كم مساحته بالسنتيمتر المربع؟ EN: A right triangle has perpendicular sides of lengths $9\\,\\mathrm{cm}$ and $8\\,\\mathrm{cm}$. What is its area in square centimeters? Flat AR: القانون المستخدم: مساحة المثلث القائم تساوي نصف حاصل ضرب طولي الضلعين المتعامدين. لأن الضلعين متعامدان، يمثّلان القاعدة والارتفاع: $A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$. EN: Rule used: right-triangle area is half the product of the perpendicular side lengths. The perpendicular sides serve as base and height: $A=\\frac{9\\times8}{2}=36\\,\\mathrm{cm}^2$. Options snapshot 2445=17 false,2446=36 true,2447=72 false,2448=81 false. Structured content absent; existing amendment g1-amend-614 must be reconciled before approval. No structure fabricated here.",
+      "coordinationNotes": [
+        "Preserve structured editorial content from consolidated eight; do not overwrite it with flat legacy-only solution. Merge bilingual measurement notation and reconcile g1-amend dependency."
+      ],
+      "liveContentDigest": "e0d429399d3f5cd7f21ec0c4077adf02",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 2445,
+          "order": 1,
+          "value": "17"
+        },
+        {
+          "correct": true,
+          "id": 2446,
+          "order": 2,
+          "value": "36"
+        },
+        {
+          "correct": false,
+          "id": 2447,
+          "order": 3,
+          "value": "72"
+        },
+        {
+          "correct": false,
+          "id": 2448,
+          "order": 4,
+          "value": "81"
+        }
+      ],
+      "correctOptionId": 2446,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 615,
+      "sourcePath": "docs/BANK_V98_DRAFT_20261129.md",
+      "sourceBlob": "6496984135e70e5d8016e32ec4573b86cecccb87",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "35",
+      "derivation": "14*5/2=35",
+      "sourceRepairText": "615 fingerprint 9e29752d337a7fb7c59e586a306011ad. AR question: مثلث قاعدته $14\\,\\mathrm{cm}$ وارتفاعه العمودي $5\\,\\mathrm{cm}$ وطول أحد أضلاعه الأخرى $12\\,\\mathrm{cm}$. ما مساحته بالسنتيمتر المربع؟ EN: A triangle has a base of $14\\,\\mathrm{cm}$, a perpendicular height of $5\\,\\mathrm{cm}$, and another side of $12\\,\\mathrm{cm}$. What is its area in square centimeters? In flat solutions retain verbal rule and explanation; replace calculation with $A=\\frac{14\\times5}{2}=35\\,\\mathrm{cm}^2$ and wrap the given lengths with LaTeX. No structured content present; reconcile g1-amend-615 before approval. Options unchanged: 2449=30 false,2450=35 true,2451=60 false,2452=84 false. Check 14*5/2=35.",
+      "coordinationNotes": [
+        "Preserve structured editorial content from consolidated eight; do not overwrite it with flat legacy-only solution. Merge bilingual measurement notation and reconcile g1-amend dependency."
+      ],
+      "liveContentDigest": "d7b71958937ac387ea6c6552a6d5ca6f",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 2449,
+          "order": 1,
+          "value": "30"
+        },
+        {
+          "correct": true,
+          "id": 2450,
+          "order": 2,
+          "value": "35"
+        },
+        {
+          "correct": false,
+          "id": 2451,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 2452,
+          "order": 4,
+          "value": "84"
+        }
+      ],
+      "correctOptionId": 2450,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 616,
+      "sourcePath": "docs/BANK_V98_DRAFT_20261129.md",
+      "sourceBlob": "6496984135e70e5d8016e32ec4573b86cecccb87",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "30",
+      "derivation": "10*6/2=30",
+      "sourceRepairText": "616 fingerprint 6ed9e50d0286e68a47ebf9ccb290f1b0. AR question: مستطيل أبعاده $10\\,\\mathrm{cm}$ و$6\\,\\mathrm{cm}$، قُسم بقطر إلى مثلثين. ما مساحة أحد المثلثين بالسنتيمتر المربع؟ EN: A rectangle measuring $10\\,\\mathrm{cm}$ by $6\\,\\mathrm{cm}$ is split into two triangles by a diagonal. What is the area of either triangle in square centimeters? Flat and parsed Steps[0]: replace 10×6=60 with $10\\times6=60$ and unit with $\\mathrm{cm}^2$; Steps[2] wrap 60 and 30 with units as appropriate. Flat and parsed Substitution: $A=\\frac{10\\times6}{2}=30$. Parsed FormulaLatex and Verification: normalize doubled literal backslashes before frac and times only, preserving JSON escaping. Unit field requires renderer contract check before changing; leave it unchanged now. Options unchanged 2453=16 false,2454=30 true,2455=32 false,2456=60 false. Check 2*30=60.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "7cf7b1f7eeac36ea63cbffd5f6322628",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 2453,
+          "order": 1,
+          "value": "16"
+        },
+        {
+          "correct": true,
+          "id": 2454,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 2455,
+          "order": 3,
+          "value": "32"
+        },
+        {
+          "correct": false,
+          "id": 2456,
+          "order": 4,
+          "value": "60"
+        }
+      ],
+      "correctOptionId": 2454,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2058,
+      "sourcePath": "docs/BANK_V101_DRAFT_20261129.md",
+      "sourceBlob": "bba89ae2c6170308debb837e492f687be5a6b554",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "2:30",
+      "derivation": "30 minutes is half of 60; recorded key half past two",
+      "sourceRepairText": "* 2058, fraction notation: both flat solutions and parsed Solution.FormulaLatex use 30=60/2. Replace that exact expression with 30=\\frac{60}{2}, preserving the existing delimiters for the flat solutions and the raw formula in structured data. Also revise the flat answer lines “$2{:}30$ وقت” and “$2{:}30$ Time” to “الوقت هو $2{:}30$.” and “The time is $2{:}30$.” Check the structured result and export composition before adoption. Correct option 8222 remains unchanged.",
+      "coordinationNotes": [
+        "Coordinate clock scene and locale-specific time formatting."
+      ],
+      "liveContentDigest": "fe260e115c6c8d2c5aeee2d92ecfece4",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 8221,
+          "order": 1,
+          "value": "2{:}00"
+        },
+        {
+          "correct": true,
+          "id": 8222,
+          "order": 2,
+          "value": "2{:}30"
+        },
+        {
+          "correct": false,
+          "id": 8223,
+          "order": 3,
+          "value": "3{:}00"
+        },
+        {
+          "correct": false,
+          "id": 8224,
+          "order": 4,
+          "value": "6{:}02"
+        }
+      ],
+      "correctOptionId": 8222,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "CLOCK_NOTATION_EQUIVALENCE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2263,
+      "sourcePath": "docs/BANK_V101_DRAFT_20261129.md",
+      "sourceBlob": "bba89ae2c6170308debb837e492f687be5a6b554",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "C",
+      "derivation": "A>B>C implies C shortest",
+      "sourceRepairText": "* 2263, Arabic wording and math direction: replace “الشريط A أطول من B، والشريط B أطول من C. أي شريط هو الأقصر؟ الخيارات D تعني أنها متساوية.” with “الشريط $A$ أطول من الشريط $B$، والشريط $B$ أطول من الشريط $C$. أيّ الأشرطة هو الأقصر؟ اختر $D$ إذا كانت أطوال الأشرطة الثلاثة متساوية.” In English use “Strip $A$ is longer than strip $B$, and strip $B$ is longer than strip $C$. Which strip is shortest? Choose $D$ if all three strips have the same length.” Correct option 9043 remains unchanged.",
+      "coordinationNotes": [
+        "Merge with later Arabic grammar repair; keep explicit all three lengths equal for option D."
+      ],
+      "liveContentDigest": "66a37bf5be3cd83d6971e3035b737c2c",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9041,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 9042,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 9043,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 9044,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 9043,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1750,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "210",
+      "derivation": "round upward 42,66,83 to 50,70,90; total 210; excess 19",
+      "sourceRepairText": "* **1750, explanation and prerequisite knowledge.** The flat AR solution ends with the imperative “قرّب كل سعر إلى أقرب عشرة بدلاً من رفعه دائماً.” The structured source correctly places it in CommonError, but the flat sequence lacks a label, turning the mistake into apparent advice. Replace the Arabic CommonError and corresponding flat sentence with “من الأخطاء الشائعة اختيار أقرب عشرة؛ هنا نحتاج إلى أول مضاعف للعشرة لا يقلّ عن السعر حتى يغطي التقدير ثمن كل سلعة.” English: “A common mistake is to use the nearest ten. Here, each replacement must be at least the price so that the estimate covers every item.” In both worked solutions and the structured formula replace the ceiling/summation expression with $50+70+90=210$, retaining raw math in the formula field. Explain $42\\to50$, $66\\to70$, $83\\to90$ in the steps. Check: $42+66+83=191$, and $210-191=8+4+7=19$. Preserves existing correct option 6991 and its value 210.",
+      "coordinationNotes": [
+        "CommonError must be clearly marked as a mistake, not presented as instructional advice."
+      ],
+      "liveContentDigest": "23f617bf4d899f9393ecf6c50eaa4314",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6989,
+          "order": 1,
+          "value": "190"
+        },
+        {
+          "correct": false,
+          "id": 6990,
+          "order": 2,
+          "value": "200"
+        },
+        {
+          "correct": true,
+          "id": 6991,
+          "order": 3,
+          "value": "210"
+        },
+        {
+          "correct": false,
+          "id": 6992,
+          "order": 4,
+          "value": "180"
+        }
+      ],
+      "correctOptionId": 6991,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2294,
+      "sourcePath": "docs/BANK_V102_DRAFT_20261129.md",
+      "sourceBlob": "792ed30a502b85c331c433611d6ac0417c55ae43",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "600/30",
+      "derivation": "612 nearest hundred 600,29 nearest ten 30; 600/30=20",
+      "sourceRepairText": "* **2294, inline division and choice presentation.** In the bilingual question replace bare 612÷29 with $612\\div29$. In the two flat solutions and corresponding parsed structured formula, substitution and steps wherever the division occurs, render $600\\div30$ and $600\\div30=20$. Proposed raw option values by existing ID: 9165 → 600\\div20, 9166 → 600\\div30, 9167 → 700\\div30, 9168 → 610\\div30. Verify option renderer on both clients first. Each expression is identical in value to its source, and 9166 keeps the sole true flag.",
+      "coordinationNotes": [
+        "Option presentation changes preserve numeric value, IDs and correct flags; verify exact original code and client renderer.",
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "db1e89c177cce93f8b9b4630c64f4f5b",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9165,
+          "order": 1,
+          "value": "600/20"
+        },
+        {
+          "correct": true,
+          "id": 9166,
+          "order": 2,
+          "value": "600/30"
+        },
+        {
+          "correct": false,
+          "id": 9167,
+          "order": 3,
+          "value": "700/30"
+        },
+        {
+          "correct": false,
+          "id": 9168,
+          "order": 4,
+          "value": "610/30"
+        }
+      ],
+      "correctOptionId": 9166,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 852,
+      "sourcePath": "docs/BANK_V103_DRAFT_20261129.md",
+      "sourceBlob": "aae198511d631ccd54f4ca3de1c3cd6d89cd5984",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "4",
+      "derivation": "3*38=114<145<=152=4*38",
+      "sourceRepairText": "852: Both flat solutions and parsed Solution.FormulaLatex use N=\\left\\lceil\\frac{145}{38}\\right\\rceil. Replace the ceiling notation with the grade-appropriate comparison $3\\times38=114<145\\leq152=4\\times38$. In the two worked solutions enclose the current bare calculations in math delimiters: $3\\times38=114$ and $145-114=31$. AR explanation: ثلاث حافلات لا تكفي، إذ يبقى 31 طالبًا. أربع حافلات تتسع للجميع وتبقى سبعة مقاعد فارغة. EN: Three buses leave 31 pupils without a seat. Four buses carry everyone with seven seats to spare. Preserve option IDs 3401–3404 and the sole true option 3402. Source fingerprint 56d890fa1280380cafbaddea6fb1cfe6 (same content fingerprint expression as V102); no active linked amendment in this read.",
+      "coordinationNotes": [
+        "Grade-appropriate comparison; raw FormulaLatex must not contain inline dollar delimiters."
+      ],
+      "liveContentDigest": "d802c1eb83f2fcdded3ff0e42662aa7c",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 3401,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 3402,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 3403,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 3404,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 3402,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1589,
+      "sourcePath": "docs/BANK_V104_DRAFT_20261129.md",
+      "sourceBlob": "522071d47979500230dfc39f53281f73ab4fcd3d",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "16",
+      "derivation": "1200/75=16",
+      "sourceRepairText": "1589: The general formula N=L/l uses visually similar upper/lower case letters. Replace it in the bilingual flat solutions and parsed Solution.FormulaLatex with \\frac{1200}{75}=16. Explain the operation in the step before substitution: عدد القطع يساوي طول الحبل بالسنتيمتر مقسومًا على طول القطعة بالسنتيمتر. / Divide the rope length in centimetres by the piece length in centimetres. Replace 1200/75=16 with \\frac{1200}{75}=16 in flat and structured substitution wherever present, retaining field-specific delimiters. Keep the independent check $16\\times75=1200$. Option 6347 stays correct and options 6345–6348 retain their IDs and values. Source fingerprint 6cdf5f73a5161150c346c643c17c39f0; no active linked amendment in this read.",
+      "coordinationNotes": [
+        "Prefer meaningful variable names or arithmetic rather than visually similar l/L; retain units and independent check."
+      ],
+      "liveContentDigest": "98adba4874a487db460704135735df25",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6345,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 6346,
+          "order": 2,
+          "value": "18"
+        },
+        {
+          "correct": true,
+          "id": 6347,
+          "order": 3,
+          "value": "16"
+        },
+        {
+          "correct": false,
+          "id": 6348,
+          "order": 4,
+          "value": "24"
+        }
+      ],
+      "correctOptionId": 6347,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2295,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "-3/4",
+      "derivation": "-0.75<-0.6<-0.5<-0.25",
+      "sourceRepairText": "2295: Old bilingual question contains bare Unicode minus and slash fractions; replace AR with \"أي عدد هو الأصغر: $-0.6$، $-\\frac{3}{4}$، $-0.5$، $-\\frac{1}{4}$؟\" and EN with \"Which number is smallest: $-0.6$, $-\\frac{3}{4}$, $-0.5$, $-\\frac{1}{4}$?\" Replace $-3/4=-0.75$ and $-1/4=-0.25$ with properly braced fractions in bilingual flat solutions and parsed structured Steps/Substitution. Preserve all options 9169–9172 and key 9170. Exact old question AR md5 3a51699f1f20bd3d6e055ee43cbace52; flat solution AR md5 87125b8d6d0b4a0157f0a0dc97cf5026; EN b90553cd707277682fd99a81523996a7.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change."
+      ],
+      "liveContentDigest": "840321818ee9dc38334214ecd93c94d7",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9169,
+          "order": 1,
+          "value": "-0.6"
+        },
+        {
+          "correct": true,
+          "id": 9170,
+          "order": 2,
+          "value": "-\\frac34"
+        },
+        {
+          "correct": false,
+          "id": 9171,
+          "order": 3,
+          "value": "-0.5"
+        },
+        {
+          "correct": false,
+          "id": 9172,
+          "order": 4,
+          "value": "-\\frac14"
+        }
+      ],
+      "correctOptionId": 9170,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "FRACTION_NOTATION_EQUIVALENCE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2555,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "key id 10210",
+      "derivation": "-6/8=-3/4=-0.75; 3/4=0.75",
+      "sourceRepairText": "2555: Replace FormulaLatex \"-6/8=-3/4\" with \"-\\frac{6}{8}=-\\frac{3}{4}\", and replace $3/4=0.75$ and $-6/8=-0.75$ in bilingual flat/structured Steps/Substitution with $\\frac{3}{4}=0.75$ and $-\\frac{6}{8}=-0.75$. Preserve all option IDs and key 10210. Exact old flat solution AR md5 a489c2972f5cedc6b299f3f3a2f46456; EN 53244f5a78268f1482dfbeb4fbc5d1da.",
+      "coordinationNotes": [],
+      "liveContentDigest": "8f5e8775a054c5e8bd73fcf02a0fac73",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 10209,
+          "order": 1,
+          "value": "-1.25"
+        },
+        {
+          "correct": true,
+          "id": 10210,
+          "order": 2,
+          "value": "-0.75"
+        },
+        {
+          "correct": false,
+          "id": 10211,
+          "order": 3,
+          "value": "0.75"
+        },
+        {
+          "correct": false,
+          "id": 10212,
+          "order": 4,
+          "value": "-0.6"
+        }
+      ],
+      "correctOptionId": 10210,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "OPTION_ID_ONLY_NOT_INDEPENDENT_ANSWER",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2599,
+      "sourcePath": "docs/BANK_V105_DRAFT_20261129.md",
+      "sourceBlob": "61a12a3102b8f83d65ff0285d6ace12c0dc258bf",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V94_V105_20261130.json",
+      "reviewBlob": "3db21e591f25c99babc6f86aab64c25c29600a05",
+      "derivedAnswer": "3",
+      "derivation": "integers strictly between -2 and 2 are -1,0,1",
+      "sourceRepairText": "2599: The flat solution ends with \"أهمل الصفر.\" / \"Omits zero.\" without a label; this reads like an instruction contradicting the correct enumeration. Replace this final sentence and parsed Solution.CommonError (not the answer) with \"خطأ شائع: نسيان الصفر عند عدّ الأعداد الصحيحة بين الحدّين. الصفر عدد صحيح ويقع بينهما.\" / \"Common mistake: forgetting zero when counting the integers between the endpoints. Zero is an integer and lies between them.\" The distractor explanation for option 10385 can retain its diagnostic meaning. Preserve options 10385–10388 and key 10388. Exact old flat solution AR md5 f82cfa16f8ad3ee8e242a68de39d61b0; EN 835fb59ecbe156c28ddd332fae7bf1ff.",
+      "coordinationNotes": [
+        "Reconcile reviewed notation source before applying any field change.",
+        "CommonError must be clearly marked as a mistake, not presented as instructional advice."
+      ],
+      "liveContentDigest": "a35fdaa976929743b79f0bd305ae753a",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 10385,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 10386,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 10387,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 10388,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 10388,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": null,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 58,
+      "sourcePath": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "6",
+      "derivation": "(19-7)/2=6",
+      "changedFields": [
+        "TitleAr",
+        "TitleEn",
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Use consolidated title/notation record; original repair title superseded by descriptive title."
+      ],
+      "liveContentDigest": "4615e6b2d005a0a9a56bc3b0b6593e8f",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 221,
+          "order": 1,
+          "value": "12"
+        },
+        {
+          "correct": false,
+          "id": 222,
+          "order": 2,
+          "value": "13"
+        },
+        {
+          "correct": true,
+          "id": 223,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 224,
+          "order": 4,
+          "value": "5"
+        }
+      ],
+      "correctOptionId": 223,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2209,
+      "sourcePath": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "x-2=7",
+      "derivation": "divide by 5 only",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [
+        "Reconcile separate notation proposal; keep corrected solution if present."
+      ],
+      "liveContentDigest": "cc91fa1071e32e3f6793a7c8689c70c8",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 8825,
+          "order": 1,
+          "value": "x-2=7"
+        },
+        {
+          "correct": false,
+          "id": 8826,
+          "order": 2,
+          "value": "x-2=35"
+        },
+        {
+          "correct": false,
+          "id": 8827,
+          "order": 3,
+          "value": "x=7"
+        },
+        {
+          "correct": false,
+          "id": 8828,
+          "order": 4,
+          "value": "x-10=7"
+        }
+      ],
+      "correctOptionId": 8825,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2329,
+      "sourcePath": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "-2",
+      "derivation": "x-4=-6",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [],
+      "liveContentDigest": "91b3636e3af9610f2225baf81deb812d",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9305,
+          "order": 1,
+          "value": "-10"
+        },
+        {
+          "correct": true,
+          "id": 9306,
+          "order": 2,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 9307,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9308,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "correctOptionId": 9306,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2654,
+      "sourcePath": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "2(x+3)=2x+5",
+      "derivation": "reduces to 6=5; other equations have solutions",
+      "changedFields": [
+        "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+        "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En"
+      ],
+      "coordinationNotes": [
+        "Composite field paths require exact precondition checks in both detailed and structured solution; 2654 full stem not present in this repair record."
+      ],
+      "liveContentDigest": "8b6bf409668f1dc0cff7c2138bcfeb1b",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 10605,
+          "order": 1,
+          "value": "3x=0"
+        },
+        {
+          "correct": true,
+          "id": 10606,
+          "order": 2,
+          "value": "2(x+3)=2x+5"
+        },
+        {
+          "correct": false,
+          "id": 10607,
+          "order": 3,
+          "value": "2x+6=10"
+        },
+        {
+          "correct": false,
+          "id": 10608,
+          "order": 4,
+          "value": "2(x+3)=2x+6"
+        }
+      ],
+      "correctOptionId": 10606,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2571,
+      "sourcePath": "docs/bank-drafts/V107_grade7_equations_20261129.json",
+      "sourceBlob": "8583dbdbc5454ebe00aef3f0aad86755667daa7a",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "9",
+      "derivation": "17-x=8",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr final line and EditorialDetailsJson.Solution.CommonError.Ar",
+        "DetailedSolutionEn final line and EditorialDetailsJson.Solution.CommonError.En"
+      ],
+      "coordinationNotes": [
+        "Composite field paths require exact precondition checks in both detailed and structured solution; 2654 full stem not present in this repair record."
+      ],
+      "liveContentDigest": "8704b0e490252aed6343330cf325f84c",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 10273,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 10274,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 10275,
+          "order": 3,
+          "value": "25"
+        },
+        {
+          "correct": false,
+          "id": 10276,
+          "order": 4,
+          "value": "-9"
+        }
+      ],
+      "correctOptionId": 10273,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1954,
+      "sourcePath": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "3",
+      "derivation": "23-2n>15 iff n<4; n positive integer",
+      "changedFields": [
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [
+        "Keep physical object wording aligned: Arabic صندوق vs English container; consider وعاء only if original context permits."
+      ],
+      "liveContentDigest": "3a058e6b4cdcf0d2df8db1a9ecdf482a",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 7805,
+          "order": 1,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7806,
+          "order": 2,
+          "value": "5"
+        },
+        {
+          "correct": true,
+          "id": 7807,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7808,
+          "order": 4,
+          "value": "8"
+        }
+      ],
+      "correctOptionId": 7807,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2236,
+      "sourcePath": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "-2",
+      "derivation": "open left endpoint of x>-2",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [
+        "Match number-line draft to open endpoint; keep existing direction and source guards.",
+        "Reconcile separate notation proposal; keep corrected solution if present."
+      ],
+      "liveContentDigest": "f97aeb66e3afe8b81d5248aed72b5127",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 8933,
+          "order": 1,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 8934,
+          "order": 2,
+          "value": "-1.9"
+        },
+        {
+          "correct": false,
+          "id": 8935,
+          "order": 3,
+          "value": "0"
+        },
+        {
+          "correct": false,
+          "id": 8936,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 8933,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2297,
+      "sourcePath": "docs/bank-drafts/V108_grade7_equations_inequalities_20261129.json",
+      "sourceBlob": "49c16d8e88a4d790d604253a30e2b3402405e0ee",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "-4",
+      "derivation": "x<-16/5",
+      "changedFields": [
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [
+        "Arabic wording should explicitly say أكبر عدد صحيح يحقق المتباينة, not أكبر حل صحيح (could mean correct solution). Propose separate bilingual-safe wording before import."
+      ],
+      "liveContentDigest": "88f046de691a210e7faf84969009a208",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9177,
+          "order": 1,
+          "value": "-3"
+        },
+        {
+          "correct": true,
+          "id": 9178,
+          "order": 2,
+          "value": "-4"
+        },
+        {
+          "correct": false,
+          "id": 9179,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9180,
+          "order": 4,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 9178,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1603,
+      "sourcePath": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "x>-3",
+      "derivation": "open endpoint and rightward ray",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [
+        "Match number-line draft to open endpoint; keep existing direction and source guards."
+      ],
+      "liveContentDigest": "27ff45a15568cac742c9c5558ea2801e",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 6401,
+          "order": 1,
+          "value": "x>-3"
+        },
+        {
+          "correct": false,
+          "id": 6402,
+          "order": 2,
+          "value": "x\\ge-3"
+        },
+        {
+          "correct": false,
+          "id": 6403,
+          "order": 3,
+          "value": "x<-3"
+        },
+        {
+          "correct": false,
+          "id": 6404,
+          "order": 4,
+          "value": "x\\le-3"
+        }
+      ],
+      "correctOptionId": 6401,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1610,
+      "sourcePath": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "T\\le-5",
+      "derivation": "at most includes equality",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn",
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [],
+      "liveContentDigest": "03550a7c45bdc93cb931d4d2a740ed09",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6429,
+          "order": 1,
+          "value": "T\\ge-5"
+        },
+        {
+          "correct": false,
+          "id": 6430,
+          "order": 2,
+          "value": "T>-5"
+        },
+        {
+          "correct": false,
+          "id": 6431,
+          "order": 3,
+          "value": "T<-5"
+        },
+        {
+          "correct": true,
+          "id": 6432,
+          "order": 4,
+          "value": "T\\le-5"
+        }
+      ],
+      "correctOptionId": 6432,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2439,
+      "sourcePath": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "x\\ge4",
+      "derivation": "contains 4 but not 3",
+      "changedFields": [
+        "DetailedSolutionAr",
+        "DetailedSolutionEn",
+        "EditorialDetailsJson"
+      ],
+      "coordinationNotes": [],
+      "liveContentDigest": "12f9096272a06b0ff12a855eed3b1ed0",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9745,
+          "order": 1,
+          "value": "x>4"
+        },
+        {
+          "correct": false,
+          "id": 9746,
+          "order": 2,
+          "value": "x<4"
+        },
+        {
+          "correct": true,
+          "id": 9747,
+          "order": 3,
+          "value": "x\\ge4"
+        },
+        {
+          "correct": false,
+          "id": 9748,
+          "order": 4,
+          "value": "x\\ge3"
+        }
+      ],
+      "correctOptionId": 9747,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2301,
+      "sourcePath": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "0.3",
+      "derivation": "0.6+0.5-0.8",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Reconcile separate notation proposal; keep corrected solution if present."
+      ],
+      "liveContentDigest": "ca9732d07e9de5ce848a38b932b6e374",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9193,
+          "order": 1,
+          "value": "0.1"
+        },
+        {
+          "correct": false,
+          "id": 9194,
+          "order": 2,
+          "value": "0.2"
+        },
+        {
+          "correct": true,
+          "id": 9195,
+          "order": 3,
+          "value": "0.3"
+        },
+        {
+          "correct": false,
+          "id": 9196,
+          "order": 4,
+          "value": "0.5"
+        }
+      ],
+      "correctOptionId": 9195,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2520,
+      "sourcePath": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "5",
+      "derivation": "distinct products 2,4,6,8,12",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [],
+      "liveContentDigest": "a91f7eda57e39582d6ef7388312801f4",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 10069,
+          "order": 1,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 10070,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 10071,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 10072,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "correctOptionId": 10071,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1764,
+      "sourcePath": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "3",
+      "derivation": "3<x<=6; integers 4,5,6",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Reconcile separate notation proposal; keep corrected solution if present."
+      ],
+      "liveContentDigest": "d213dcca798e140b3234f6fe6d51da6d",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 7045,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7046,
+          "order": 2,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7047,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 7048,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 7045,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2299,
+      "sourcePath": "docs/bank-drafts/V111_grade8_probability_20261129.json",
+      "sourceBlob": "c1d07b93937d66267826bda14bb8f4dace271264",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "-1\\le x<4",
+      "derivation": "intersection of two half-lines",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Reconcile separate notation proposal; keep corrected solution if present."
+      ],
+      "liveContentDigest": "2417657a490d66c0bc7e59dc6b9be254",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9185,
+          "order": 1,
+          "value": "-1<x<4"
+        },
+        {
+          "correct": true,
+          "id": 9186,
+          "order": 2,
+          "value": "-1\\le x<4"
+        },
+        {
+          "correct": false,
+          "id": 9187,
+          "order": 3,
+          "value": "-1\\le x\\le4"
+        },
+        {
+          "correct": false,
+          "id": 9188,
+          "order": 4,
+          "value": "x\\ge4"
+        }
+      ],
+      "correctOptionId": 9186,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1659,
+      "sourcePath": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "\\frac{1}{8}",
+      "derivation": "1/4 times 1/2 under independent uniform trials",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Preserve independence assumption when combining missing-editorial proposal.",
+        "Explicit uniform spinner stopping direction; colored scene remains renderer hold."
+      ],
+      "liveContentDigest": "6301ba8c939cc75a5835c57f41029549",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 6625,
+          "order": 1,
+          "value": "\\frac{1}{8}"
+        },
+        {
+          "correct": false,
+          "id": 6626,
+          "order": 2,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6627,
+          "order": 3,
+          "value": "\\frac{1}{6}"
+        },
+        {
+          "correct": false,
+          "id": 6628,
+          "order": 4,
+          "value": "\\frac{1}{2}"
+        }
+      ],
+      "correctOptionId": 6625,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1688,
+      "sourcePath": "docs/bank-drafts/V113_grade9_probability_20261129.json",
+      "sourceBlob": "d96aa382144c84160ff5b27586a5d520ea0776e0",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V106_V113_20261130.json",
+      "reviewBlob": "268ff159450e436bee45163679605148079781a9",
+      "derivedAnswer": "\\frac{1}{2}",
+      "derivation": "HT and TH out of four equally likely outcomes",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Preserve independence assumption when combining missing-editorial proposal."
+      ],
+      "liveContentDigest": "630e42529ab979458099ae2e48cdaf4f",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6741,
+          "order": 1,
+          "value": "\\frac{1}{4}"
+        },
+        {
+          "correct": false,
+          "id": 6742,
+          "order": 2,
+          "value": "\\frac{1}{3}"
+        },
+        {
+          "correct": true,
+          "id": 6743,
+          "order": 3,
+          "value": "\\frac{1}{2}"
+        },
+        {
+          "correct": false,
+          "id": 6744,
+          "order": 4,
+          "value": "\\frac{3}{4}"
+        }
+      ],
+      "correctOptionId": 6743,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2444,
+      "sourcePath": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "6",
+      "derivation": "(12+10n)/(3+n)=8 implies 2n=12",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Retain explicit only two distinct values; n is a nonnegative integer count and resulting n=6 is feasible."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "3425ea6305601de01a798f5ed9187be1",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 9765,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9766,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 9767,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 9768,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 9767,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1663,
+      "sourcePath": "docs/bank-drafts/V116_grade10_vectors_20261129.json",
+      "sourceBlob": "b02fce4627cf83693c4fe3eeb1fa301e944a8d5f",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "(-3,6)",
+      "derivation": "(-1-2,5-(-1))",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Prefer consistent vector formatting in consolidated draft; equivalent coordinates and dot product."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "4595482146f8661b0d2289d13cdfba96",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6641,
+          "order": 1,
+          "value": "(3,-6)"
+        },
+        {
+          "correct": false,
+          "id": 6642,
+          "order": 2,
+          "value": "(-3,4)"
+        },
+        {
+          "correct": true,
+          "id": 6643,
+          "order": 3,
+          "value": "(-3,6)"
+        },
+        {
+          "correct": false,
+          "id": 6644,
+          "order": 4,
+          "value": "(1,4)"
+        }
+      ],
+      "correctOptionId": 6643,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1614,
+      "sourcePath": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "y=-2x+3",
+      "derivation": "slope -2 and y intercept 3",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "eadfd764fe7b5da52b13c941ad1a6e22",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6445,
+          "order": 1,
+          "value": "y=2x+3"
+        },
+        {
+          "correct": true,
+          "id": 6446,
+          "order": 2,
+          "value": "y=-2x+3"
+        },
+        {
+          "correct": false,
+          "id": 6447,
+          "order": 3,
+          "value": "y=-2x-3"
+        },
+        {
+          "correct": false,
+          "id": 6448,
+          "order": 4,
+          "value": "y=3x-2"
+        }
+      ],
+      "correctOptionId": 6446,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2355,
+      "sourcePath": "docs/bank-drafts/V118_grade11_quadratics_logarithms_20261130.json",
+      "sourceBlob": "e0bc8f4398718b53c53891c12fedf7c8c092e29b",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "x^2-3x-10=0",
+      "derivation": "(x+2)(x-5)=x^2-3x-10",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Reconcile expanded notation; retain explicit monic coefficient."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "e2ec324286b5dc915fa1282bc2f5294c",
+      "liveOptions": [
+        {
+          "correct": true,
+          "id": 9409,
+          "order": 1,
+          "value": "x^2-3x-10=0"
+        },
+        {
+          "correct": false,
+          "id": 9410,
+          "order": 2,
+          "value": "x^2+3x-10=0"
+        },
+        {
+          "correct": false,
+          "id": 9411,
+          "order": 3,
+          "value": "x^2-7x+10=0"
+        },
+        {
+          "correct": false,
+          "id": 9412,
+          "order": 4,
+          "value": "x^2+3x+10=0"
+        }
+      ],
+      "correctOptionId": 9409,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 2210,
+      "sourcePath": "docs/bank-drafts/V119_grade11_trig_identities_20261130.json",
+      "sourceBlob": "cbb5f32eeb4928e7af6c42d804893f46d1230389",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "\\frac85",
+      "derivation": "2/5+2(1-2/5)=8/5",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Retain real-angle domain and exact trigonometric identity."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "661bd82399ba6621e89b78009c85ed05",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 8829,
+          "order": 1,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 8830,
+          "order": 2,
+          "value": "\\frac65"
+        },
+        {
+          "correct": true,
+          "id": 8831,
+          "order": 3,
+          "value": "\\frac85"
+        },
+        {
+          "correct": false,
+          "id": 8832,
+          "order": 4,
+          "value": "2"
+        }
+      ],
+      "correctOptionId": 8831,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1712,
+      "sourcePath": "docs/bank-drafts/V121_grade11_vectors_20261130.json",
+      "sourceBlob": "700b70e2921536c4141a5508b8ba557bd22238e1",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "4",
+      "derivation": "(1,2) dot (2,1)=4",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Prefer consistent vector formatting in consolidated draft; equivalent coordinates and dot product."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "f1818046dbbdf8dcbd13d90a0599fe19",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6837,
+          "order": 1,
+          "value": "-1"
+        },
+        {
+          "correct": false,
+          "id": 6838,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": true,
+          "id": 6839,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 6840,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 6839,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1580,
+      "sourcePath": "docs/bank-drafts/V123_university_statistics_20261130.json",
+      "sourceBlob": "08c16d35f971033caad1105cdf6ee11e00290fcb",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "3",
+      "derivation": "15/sqrt(25)=3",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Prefer consolidated IID assumption. V123 specifies independence but not identical distribution; do not weaken assumption."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "f7f653588feb2ec10ac77dbbacc7f0ad",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6309,
+          "order": 1,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 6310,
+          "order": 2,
+          "value": "0.6"
+        },
+        {
+          "correct": true,
+          "id": 6311,
+          "order": 3,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 6312,
+          "order": 4,
+          "value": "15"
+        }
+      ],
+      "correctOptionId": 6311,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1582,
+      "sourcePath": "docs/bank-drafts/V123_university_statistics_20261130.json",
+      "sourceBlob": "08c16d35f971033caad1105cdf6ee11e00290fcb",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "[98.04,101.96]",
+      "derivation": "100 plus/minus 1.96*10/sqrt(100)",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Prefer consolidated IID assumption. V123 specifies independence but not identical distribution; do not weaken assumption.",
+        "Combine explicit two-sided interval and escaped percentage from V123 with IID and normal approximation validity from consolidated draft. Keep stronger midpoint and half-width verification."
+      ],
+      "proposedCombinedStem": {
+        "QuestionTextAr": "لعينة من $n=100$ مشاهدة مستقلة ومتطابقة التوزيع، متوسطها $\\bar{x}=100$ والانحراف المعياري المعلوم للمجتمع $\\sigma=10$. بافتراض صلاحية التقريب الطبيعي لتوزيع متوسط العينة، ما فترة الثقة الثنائية الطرف $95\\%$ لمتوسط المجتمع باستخدام $z=1.96$؟",
+        "QuestionTextEn": "An independent identically distributed sample of $n=100$ observations has mean $\\bar{x}=100$ and known population standard deviation $\\sigma=10$. Assuming the normal approximation to the sampling distribution is valid, find the two-sided $95\\%$ confidence interval for the population mean using $z=1.96$."
+      },
+      "liveContentDigest": "07a840fde448c6af59192821f2072c20",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6317,
+          "order": 1,
+          "value": "[90,110]"
+        },
+        {
+          "correct": true,
+          "id": 6318,
+          "order": 2,
+          "value": "[98.04,101.96]"
+        },
+        {
+          "correct": false,
+          "id": 6319,
+          "order": 3,
+          "value": "[99.04,100.96]"
+        },
+        {
+          "correct": false,
+          "id": 6320,
+          "order": 4,
+          "value": "[96,104]"
+        }
+      ],
+      "correctOptionId": 6318,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    },
+    {
+      "problemId": 1583,
+      "sourcePath": "docs/bank-drafts/V123_university_statistics_20261130.json",
+      "sourceBlob": "08c16d35f971033caad1105cdf6ee11e00290fcb",
+      "reviewSource": "docs/bank-drafts/QA_LEGACY_REPAIRS_V114_V127_20261130.json",
+      "reviewBlob": "a3cfdc6266d780b078e729e85c0f42b3cfc46508",
+      "derivedAnswer": "1.96",
+      "derivation": "1.96*8/sqrt(64)=1.96",
+      "changedFields": [
+        "QuestionTextAr",
+        "QuestionTextEn"
+      ],
+      "coordinationNotes": [
+        "Prefer consolidated IID assumption. V123 specifies independence but not identical distribution; do not weaken assumption.",
+        "In final stem merge retain known population standard deviation and two-sided normal interval explicitly."
+      ],
+      "proposedCombinedStem": null,
+      "liveContentDigest": "4c561643f0659890be06f77633d2dc5b",
+      "liveOptions": [
+        {
+          "correct": false,
+          "id": 6321,
+          "order": 1,
+          "value": "0.98"
+        },
+        {
+          "correct": true,
+          "id": 6322,
+          "order": 2,
+          "value": "1.96"
+        },
+        {
+          "correct": false,
+          "id": 6323,
+          "order": 3,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 6324,
+          "order": 4,
+          "value": "15.68"
+        }
+      ],
+      "correctOptionId": 6322,
+      "optionIntegrity": true,
+      "historicalFullOptionsMatch": true,
+      "answerReferenceMatches": true,
+      "comparison": "EXACT_VALUE",
+      "status": "HOLD_UNTIL_EXACT_FIELD_PATCH_AND_OFFICIAL_FINGERPRINT_VERIFIED"
+    }
+  ],
+  "holds": [
+    "Historical full option equality only for 26 records; other 19 are baseline capture and answer reference comparison, not full historical option equality.",
+    "One answer reference is option ID only; do not claim independently recomputed math from it.",
+    "Exact before/after fields and overlapping changes must be reconciled, including flat and structured solution parity.",
+    "Official importer fingerprint, runtime visual checks, isolated rehearsal and owner authorization are required before execution. No production writes."
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "status": "INDEPENDENT_MODEL_MATH_REVIEW_BATCH08_NOT_AUTHORIZED",
+  "sourceHead": "7f5685dd2cb3e6d0c98c52c8bfa007af49e0247b",
+  "v4": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V4_OFFLINE_20261201.json",
+    "blob": "72d4ff78e3948e841dabcdb04056dfe2912ab683"
+  },
+  "previous": [
+    {
+      "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+      "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH03_18_20261201.json",
+      "blob": "277b21ad8830be393feb3e99f5d76b4cbf41a5a4"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+      "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+      "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH06_18_20261201.json",
+      "blob": "c6ac39be71d6461c1d89032a23131da2a0ccc66c"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH07_18_20261201.json",
+      "blob": "eb96fe8d4a46963e410af23702cd78db14845ad5"
+    }
+  ],
+  "summary": {
+    "reviewed": 18,
+    "correctKeysVerified": 18,
+    "unitOmissionsJustified": 18,
+    "cumulativeUniqueReviewed": 138,
+    "remaining": 18,
+    "pedagogyProposals": 1,
+    "realApprovedRows": 0,
+    "productionReads": 0,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "key": "growth-v123-university-level-2-sample-median",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "0.216",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "At least two successes: 3(0.3)^2(0.7)+(0.3)^3=0.189+0.027=0.216.",
+      "unitOmissionReason": "Dimensionless probability.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-proportion",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "0.0032",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Var of Bernoulli sum is 50×0.2×0.8=8; dividing by 50² gives 0.0032.",
+      "unitOmissionReason": "Dimensionless proportion variance.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-difference-expectation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "1",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Linearity gives E[T]=0.9×10+2=11; subtract 10 gives 1.",
+      "unitOmissionReason": "Bias inherits underlying unit, none specified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-critical-mean",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "41.645",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Standard error 8/√64=1; inequality (mean−40)/1>1.645 gives threshold 41.645.",
+      "unitOmissionReason": "Mean measurement unit unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v123-university-level-2-sample-mean-correlation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "12",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Covariance=0.5×4×4=8; variance of half sum=(16+16+16)/4=12.",
+      "unitOmissionReason": "Squared measurement unit unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-background",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "32",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Initial signal 92−12=80; two half-lives leave 20; add background 12.",
+      "unitOmissionReason": "Detector reading unit unspecified; hours apply to input, not answer.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-quadratic-in-power",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "2",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "u=2^x>0; u²−5u+4=(u−1)(u−4); x=0,2; sum 2.",
+      "unitOmissionReason": "Abstract exponent.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-different-bases",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "7",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Equal powers of 2 imply 3(x−1)=2(x+2); x=7.",
+      "unitOmissionReason": "Abstract exponent.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-log-balanced-product",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "2",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Multiply by 2: log₂(18x)=log₂36; injectivity gives 18x=36; x=2>0.",
+      "unitOmissionReason": "Abstract logarithm argument.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-fit-log-growth",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+      "sourceBlob": "548d6434e196a829e6593ef815df05e3791371fc",
+      "expectedCorrectOption": "16",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "a+b=7, a+3b=13; b=3,a=4; a+4b=16.",
+      "unitOmissionReason": "Index scale unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "-1",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "(1/3)^−3=27 and 3²=9; sum −3+2=−1.",
+      "unitOmissionReason": "Dimensionless logarithms.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v124-grade-12-semilog-time",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "e",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Slope (5−3)/(6−2)=1/2; log ratio over two time units=1; ratio e.",
+      "unitOmissionReason": "Dimensionless ratio regardless of time units.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-three-points",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "5",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Right triangle at origin; hypotenuse √(6²+8²)=10 is diameter; radius 5.",
+      "unitOmissionReason": "Abstract coordinate length.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-tangent-parameter",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "10",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Origin-to-line distance |c|/√5 equals radius √20; positive c=10.",
+      "unitOmissionReason": "Coordinate intercept, physical unit unspecified.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "14",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Completing squares gives (x−2)²+(y+3)²=13−k; no real solution iff k>13; smallest integer 14.",
+      "unitOmissionReason": "Abstract coefficient.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-circle-intercepts",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "(0,-1)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "At x=0, (y+1)²=9; y=2,−4; midpoint (0,−1).",
+      "unitOmissionReason": "Abstract coordinate pair.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-diameter-opposite",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "(7,-3)",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Reflect A about center (4,1): B=(8−1,2−5)=(7,−3).",
+      "unitOmissionReason": "Abstract coordinate pair.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-homothety",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "expectedCorrectOption": "36",
+      "omittedFields": [
+        "Unit"
+      ],
+      "independentDerivation": "Original radius √9=3; uniform scale 2 gives radius 6, squared radius 36.",
+      "unitOmissionReason": "Abstract squared coordinate length.",
+      "reviewStatus": "MODEL_MATH_REVIEW_ONLY_HUMAN_APPROVAL_PENDING",
+      "executionAllowed": false
+    }
+  ],
+  "proposedEdits": [
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "path": [
+        "Content",
+        "Solution",
+        "Verification"
+      ],
+      "before": {
+        "Ar": "$13-14=-1$",
+        "En": "$13-14=-1$"
+      },
+      "after": {
+        "Ar": "عند $k=13$ توجد النقطة الوحيدة $(2,-3)$، أما عند $k=14$ فيكون الطرف الأيمن $-1$، وهو مستحيل لمجموع مربعين.",
+        "En": "At $k=13$ the single point $(2,-3)$ exists; at $k=14$ the right-hand side is $-1$, impossible for a sum of squares."
+      },
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "executionAllowed": false
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+name: Bank offline visual rehearsal
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  isolated-react-browser:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit sources only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - name: Checkout web renderer source only
+        uses: actions/checkout@v4
+        with:
+          repository: MahmoudWebApp/MathWorldFrontend
+          ref: main
+          path: web-source
+          persist-credentials: false
+          sparse-checkout: src/components/math/GeometryDiagram.tsx
+          sparse-checkout-cone-mode: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble minimal local renderer with pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          isolated="$RUNNER_TEMP/mathsuper-web-component"
+          mkdir -p "$isolated/src/components/math"
+          cp web-source/src/components/math/GeometryDiagram.tsx "$isolated/src/components/math/GeometryDiagram.tsx"
+          test "$(git hash-object "$isolated/src/components/math/GeometryDiagram.tsx")" = 73a576ceea8343436a178260e0395ca387287111
+          printf '%s\n' '{"name":"mathsuper-offline-renderer","version":"1.0.0","private":true}' > "$isolated/package.json"
+          npm install --prefix "$isolated" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact react@19.0.0 react-dom@19.0.0 typescript@5.9.3 playwright-core@1.51.1
+          candidate="audit/docs/bank-drafts/GeometryDiagram.label-placement-v2-candidate.tsx.txt"
+          test "$(git hash-object "$candidate")" = d890d17cdc6a9559fa81174535c05027a34ae620
+          cp "$candidate" "$isolated/src/components/math/GeometryDiagram.tsx"
+          sed "s/73a576ceea8343436a178260e0395ca387287111/d890d17cdc6a9559fa81174535c05027a34ae620/g" audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs > "$RUNNER_TEMP/mathsuper-candidate-harness.cjs"
+          python3 audit/docs/bank-drafts/qa-assemble-goal1-closeout.py audit "$RUNNER_TEMP/closeout"
+          test "$(git hash-object "$RUNNER_TEMP/closeout/visuals.json")" = da7adb03afed63786099f272a1e67dc454ac1cb4
+          sed -e 's/050c6714e4cf54824f2f288a24aa9e5146539930/da7adb03afed63786099f272a1e67dc454ac1cb4/' \
+            -e 's/assert.equal(data.status,"OFFLINE_CONSOLIDATED_QUESTION_FIXTURES_V2_NOT_RELEASE_AUTHORIZED");/assert(data.solutionHolds.every(h=>!("scene" in h)));/' \
+            -e 's/data.questionFixtures.length,60/data.questionFixtures.length,61/' \
+            -e 's/!held.has(row.draftKey)/(!held.has(row.draftKey)||row.draftKey==="v105-4")/' \
+            -e 's/actualComponentValidationPassed:60/actualComponentValidationPassed:61/' \
+            -e 's/actualComponentSSRPassed:120/actualComponentSSRPassed:122/' \
+            "$RUNNER_TEMP/mathsuper-candidate-harness.cjs" > "$RUNNER_TEMP/mathsuper-closeout-harness.cjs"
+          node "$RUNNER_TEMP/mathsuper-closeout-harness.cjs" "$isolated" "$RUNNER_TEMP/closeout/visuals.json" "$RUNNER_TEMP/mathsuper-rendered"
+          test "$(git hash-object audit/docs/bank-drafts/qa-render-question-fixtures-react19-offline.cjs)" = 50588b24832844fbf8ad84ce52a2882ed0d823d1
+          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs)" = 6959ea5b06886f1ee82c90c821a606936b7d9ce3
+          node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs audit "$RUNNER_TEMP/mathsuper-existing-fixtures.json"
+          existing_blob="$(git hash-object "$RUNNER_TEMP/mathsuper-existing-fixtures.json")"
+          sed -e "s/050c6714e4cf54824f2f288a24aa9e5146539930/$existing_blob/g" \
+            -e 's/OFFLINE_CONSOLIDATED_QUESTION_FIXTURES_V2_NOT_RELEASE_AUTHORIZED/OFFLINE_EXISTING_132_SCENES_NOT_RELEASE_AUTHORIZED/g' \
+            -e 's/data.questionFixtures.length,60/data.questionFixtures.length,132/g' \
+            -e 's/data.solutionHolds.length,38/data.solutionHolds.length,1/g' \
+            -e 's/actualComponentValidationPassed:60/actualComponentValidationPassed:132/g' \
+            -e 's/actualComponentSSRPassed:120/actualComponentSSRPassed:264/g' \
+            "$RUNNER_TEMP/mathsuper-candidate-harness.cjs" > "$RUNNER_TEMP/mathsuper-existing-harness.cjs"
+          node "$RUNNER_TEMP/mathsuper-existing-harness.cjs" "$isolated" "$RUNNER_TEMP/mathsuper-existing-fixtures.json" "$RUNNER_TEMP/mathsuper-existing-rendered"
+      - name: Inspect actual component SVG output in headless browser (no external requests)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -x "$CHROME_BIN"
+          for scope in additions existing; do
+          if [ "$scope" = additions ]; then rendered="$RUNNER_TEMP/mathsuper-rendered"; expected=61; else rendered="$RUNNER_TEMP/mathsuper-existing-rendered"; expected=132; fi
+          node - "$RUNNER_TEMP/mathsuper-web-component" "$rendered" "$expected" "$scope" <<'NODE'
+          const assert = require('node:assert/strict');
+          const path = require('node:path');
+          const { pathToFileURL } = require('node:url');
+          const { chromium } = require(path.join(process.argv[2], 'node_modules/playwright-core'));
+          (async () => {
+            const browser = await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--disable-background-networking','--disable-sync','--no-first-run']});
+            const reports = [];
+            try {
+              for (const locale of ['ar','en']) for (const width of [360,1024]) {
+                const context = await browser.newContext({viewport:{width,height:800},serviceWorkers:'block'});
+                await context.route(/^https?:/i, r => r.abort());
+                const page = await context.newPage();
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                await page.goto(pathToFileURL(path.join(process.argv[3], locale+'.html')).href);
+                const result = await page.evaluate(() => window.runSceneChecks());
+                assert.equal(result.count,Number(process.argv[4])); assert.equal(result.locale,locale); assert.equal(result.width,width);
+                assert.equal(result.direction,locale==='ar'?'rtl':'ltr');
+                const issues = result.records.filter(r => r.missingSvg || !r.captionMatches || r.outside.length || r.collisions.length);
+                reports.push({locale,width,count:result.count,issues,duplicateMarkerIds:result.duplicateMarkerIds,pageErrors:errors});
+                await context.close();
+              }
+            } finally { await browser.close(); }
+            const summary = {cases:reports.reduce((n,r)=>n+r.count,0),casesWithIssues:reports.reduce((n,r)=>n+r.issues.length,0),uniqueSceneKeysWithIssues:[...new Set(reports.flatMap(r=>r.issues.map(x=>x.key)))],duplicateMarkerIds:reports.flatMap(r=>r.duplicateMarkerIds),pageErrors:reports.flatMap(r=>r.pageErrors)};
+            console.log('=== OFFLINE BROWSER REPORT ==='); console.log(JSON.stringify({scope:process.argv[5],summary,reports},null,2));
+            assert.equal(summary.duplicateMarkerIds.length,0); assert.equal(summary.pageErrors.length,0);
+            assert.equal(summary.casesWithIssues,0,'Visual findings require review; not a release approval');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+          done
+        # No app startup, secrets, database, production endpoint, deployment, or release approval.

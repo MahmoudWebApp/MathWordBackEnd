@@ -1,0 +1,114 @@
+name: Bank offline Flutter rehearsal
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  isolated-flutter:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout audit sources only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - name: Checkout pinned mobile widget source
+        uses: actions/checkout@v4
+        with:
+          repository: MahmoudWebApp/mathworld-mobile
+          ref: main
+          path: mobile-source
+          persist-credentials: false
+          sparse-checkout: lib/widgets/geometry_diagram.dart
+          sparse-checkout-cone-mode: false
+      - name: Set up Node for local fixture assembly
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Prepare standalone instrumented candidate and fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object mobile-source/lib/widgets/geometry_diagram.dart)" = ea12482e3b96834b0ee55a9e75317eb06a69ac3f
+          candidate=audit/docs/bank-drafts/GeometryDiagram.flutter-label-placement-candidate.dart.txt
+          fixture=audit/docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json
+          testfile=audit/docs/bank-drafts/qa-flutter-60-scenes-offline-test-v2.dart.txt
+          test "$(git hash-object "$candidate")" = 90106d4e59467c90dc4b61aa083c80d191e38060
+          test "$(git hash-object "$fixture")" = 050c6714e4cf54824f2f288a24aa9e5146539930
+          test "$(git hash-object "$testfile")" = 581991c8781d91bbebc97ac1e18412b2d7b75ed1
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          qa="$RUNNER_TEMP/mathsuper-bank-flutter"
+          mkdir -p "$qa/lib" "$qa/test"
+          python3 audit/docs/bank-drafts/qa-assemble-goal1-closeout.py audit "$RUNNER_TEMP/closeout"
+          test "$(git hash-object "$RUNNER_TEMP/closeout/visuals.json")" = da7adb03afed63786099f272a1e67dc454ac1cb4
+          cp "$RUNNER_TEMP/closeout/visuals.json" "$qa/fixtures.json"
+          test "$(git hash-object audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs)" = 6959ea5b06886f1ee82c90c821a606936b7d9ce3
+          node audit/docs/bank-drafts/qa-build-existing-132-render-fixtures-v2-offline.cjs audit "$qa/existing-fixtures.json"
+          python3 - "$candidate" "$testfile" "$qa" <<'PY'
+          from pathlib import Path
+          import sys
+          candidate, test, root = map(Path, sys.argv[1:])
+          widget = candidate.read_text(encoding='utf-8')
+          def once(text, old, new):
+              assert text.count(old) == 1, 'instrumentation source mismatch'
+              return text.replace(old, new)
+          widget = once(widget, "import 'package:flutter/material.dart';", "import 'package:flutter/material.dart';\nfinal bankQaLabels = <MapEntry<String, Rect>>[];")
+          widget = once(widget, 'TextStyle(color: color, fontSize: 14)', "TextStyle(color: color, fontSize: 14, fontFamily: 'BankQaFont')")
+          widget = once(widget, 'tp.paint(canvas, Offset(left,top));', "bankQaLabels.add(MapEntry(o['id'] as String, Rect.fromLTWH(left,top,tp.width,tp.height)));\n        tp.paint(canvas, Offset(left,top));")
+          (root/'lib/geometry_diagram.dart').write_text(widget,encoding='utf-8')
+          tests = once(test.read_text(encoding='utf-8'), 'await loader.load();', 'await tester.runAsync(() => loader.load());')
+          closeout = tests
+          for old, new in [
+              ('all 60 question diagrams', 'all 61 closeout question diagrams'),
+              ('expect(rows.length,60);', 'expect(rows.length,61);'),
+              ('expect(held.contains(key),isFalse);', "expect(held.contains(key),key=='v105-4');"),
+              ('expect(count,240);', 'expect(count,244);'),
+              ('expect(captures,120);', 'expect(captures,122);'),
+          ]:
+              closeout = once(closeout, old, new)
+          (root/'test/geometry_test.dart').write_text(closeout,encoding='utf-8')
+          existing = tests
+          for old,new in [
+              ('all 60 question diagrams', 'all 132 existing question diagrams'),
+              ("File('fixtures.json')", "File('existing-fixtures.json')"),
+              ('expect(rows.length,60);', 'expect(rows.length,132);'),
+              ('expect(held.length,38);', 'expect(held.length,1);'),
+              ('expect(count,240);', 'expect(count,528);'),
+              ('expect(captures,120);', 'expect(captures,264);'),
+              ("'=== FLUTTER OFFLINE REPORT ==='", "'=== FLUTTER EXISTING OFFLINE REPORT ==='"),
+          ]:
+              existing = once(existing,old,new)
+          (root/'test/existing_geometry_test.dart').write_text(existing,encoding='utf-8')
+          PY
+          cat > "$qa/pubspec.yaml" <<'PUBSPEC'
+          name: bank_geometry_qa
+          publish_to: none
+          environment:
+            sdk: '>=3.0.0 <4.0.0'
+          dependencies:
+            flutter:
+              sdk: flutter
+          dev_dependencies:
+            flutter_test:
+              sdk: flutter
+          PUBSPEC
+          cd "$qa"
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Run actual Flutter widget and raster test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mathsuper-bank-flutter"
+          flutter test --no-pub --reporter expanded test/geometry_test.dart
+          flutter test --no-pub --reporter expanded test/existing_geometry_test.dart
+        # No app bootstrap, API, secrets, database, APK builds, deployment or release.

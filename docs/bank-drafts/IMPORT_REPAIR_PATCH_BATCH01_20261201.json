@@ -1,0 +1,798 @@
+{
+  "status": "OFFLINE_EXACT_FIELD_PATCHES_NOT_AUTHORIZED_FOR_EXECUTION",
+  "date": "2026-12-01",
+  "sourceHead": "4390d552e2b0afb65da000b91213d6e07c1d8926",
+  "baseline": {
+    "path": "docs/bank-drafts/IMPORT_REPAIR_45_BASELINE_20261201.json",
+    "blob": "0b8a20e2712e9784a20b3b606ae9e8d49163a439"
+  },
+  "summary": {
+    "attempted": 6,
+    "staged": 6,
+    "held": 0,
+    "changedFields": 19,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "problemId": 2329,
+      "sourcePath": "docs/bank-drafts/V106_grade7_equations_20261129.json",
+      "sourceBlob": "40e3046c4eeb93a6677876ef385310271e9f3a0a",
+      "expectedContentDigest": "91b3636e3af9610f2225baf81deb812d",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9305,
+          "order": 1,
+          "value": "-10"
+        },
+        {
+          "correct": true,
+          "id": 9306,
+          "order": 2,
+          "value": "-2"
+        },
+        {
+          "correct": false,
+          "id": 9307,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9308,
+          "order": 4,
+          "value": "10"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "ما قيمة x التي تحقق $-3(x-4)=18$؟",
+        "QuestionTextEn": "What value of x satisfies $-3(x-4)=18$?",
+        "DetailedSolutionAr": "نقسم أولاً على المعامل السالب ثم نعزل المتغير.\n\n$x-4=18/(-3)$\n\n1. $x-4=-6$\n\n2. $x=-2$\n\n$x=-2$\n\n$-2$\n\n$-3(-2-4)=18$\n\n−10 ينتج من طرح 4 بدلاً من جمعها.",
+        "DetailedSolutionEn": "Divide by the negative factor, then isolate the variable.\n\n$x-4=18/(-3)$\n\n1. $x-4=-6$\n\n2. $x=-2$\n\n$x=-2$\n\n$-2$\n\n$-3(-2-4)=18$\n\n−10 subtracts four instead of adding it.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "−10 ينتج من طرح 4 بدلاً من جمعها.",
+                "En": "−10 subtracts four instead of adding it."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 2,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "2 يعكس إشارة الحل.",
+                "En": "2 reverses the sign of the solution."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "10 يهمل إشارة المعامل السالب.",
+                "En": "10 ignores the negative factor."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اقسم الطرفين على −3.",
+              "En": "Divide both sides by −3."
+            },
+            {
+              "Ar": "أضف 4 إلى الطرفين.",
+              "En": "Add four to both sides."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "−10 ينتج من طرح 4 بدلاً من جمعها.",
+              "En": "−10 subtracts four instead of adding it."
+            },
+            "FormulaLatex": "x-4=18/(-3)",
+            "Idea": {
+              "Ar": "نقسم أولاً على المعامل السالب ثم نعزل المتغير.",
+              "En": "Divide by the negative factor, then isolate the variable."
+            },
+            "Result": {
+              "Ar": "$-2$",
+              "En": "$-2$"
+            },
+            "Steps": [
+              {
+                "Ar": "$x-4=-6$",
+                "En": "$x-4=-6$"
+              },
+              {
+                "Ar": "$x=-2$",
+                "En": "$x=-2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=-2$",
+              "En": "$x=-2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-3(-2-4)=18$",
+              "En": "$-3(-2-4)=18$"
+            }
+          }
+        }
+      },
+      "after": {
+        "QuestionTextAr": "ما قيمة $x$ التي تحقق $-3(x-4)=18$؟",
+        "QuestionTextEn": "What value of $x$ satisfies $-3(x-4)=18$?",
+        "DetailedSolutionAr": "نقسم أولاً على المعامل السالب ثم نعزل المتغير.\n\n$x-4=\\frac{18}{-3}$\n\n1. $x-4=-6$\n\n2. $x=-2$\n\n$x=-2$\n\n$-2$\n\n$-3(-2-4)=18$\n\n$-10$ ينتج من طرح 4 بدلاً من جمعها.",
+        "DetailedSolutionEn": "Divide by the negative factor, then isolate the variable.\n\n$x-4=\\frac{18}{-3}$\n\n1. $x-4=-6$\n\n2. $x=-2$\n\n$x=-2$\n\n$-2$\n\n$-3(-2-4)=18$\n\n$-10$ subtracts four instead of adding it.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "$-10$ ينتج من طرح 4 بدلاً من جمعها.",
+                "En": "$-10$ subtracts four instead of adding it."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 2,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 3,
+              "Reason": {
+                "Ar": "2 يعكس إشارة الحل.",
+                "En": "2 reverses the sign of the solution."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "10 يهمل إشارة المعامل السالب.",
+                "En": "10 ignores the negative factor."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اقسم الطرفين على $-3$.",
+              "En": "Divide both sides by $-3$."
+            },
+            {
+              "Ar": "أضف 4 إلى الطرفين.",
+              "En": "Add four to both sides."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "$-10$ ينتج من طرح 4 بدلاً من جمعها.",
+              "En": "$-10$ subtracts four instead of adding it."
+            },
+            "FormulaLatex": "x-4=\\frac{18}{-3}",
+            "Idea": {
+              "Ar": "نقسم أولاً على المعامل السالب ثم نعزل المتغير.",
+              "En": "Divide by the negative factor, then isolate the variable."
+            },
+            "Result": {
+              "Ar": "$-2$",
+              "En": "$-2$"
+            },
+            "Steps": [
+              {
+                "Ar": "$x-4=-6$",
+                "En": "$x-4=-6$"
+              },
+              {
+                "Ar": "$x=-2$",
+                "En": "$x=-2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$x=-2$",
+              "En": "$x=-2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$-3(-2-4)=18$",
+              "En": "$-3(-2-4)=18$"
+            }
+          }
+        }
+      },
+      "officialSourceFingerprint": null,
+      "review": "notation-only; preserve all options and correct key; re-read source and official fingerprint before authorized amendment",
+      "coordinationNotes": []
+    },
+    {
+      "problemId": 1610,
+      "sourcePath": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "expectedContentDigest": "03550a7c45bdc93cb931d4d2a740ed09",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 6429,
+          "order": 1,
+          "value": "T\\ge-5"
+        },
+        {
+          "correct": false,
+          "id": 6430,
+          "order": 2,
+          "value": "T>-5"
+        },
+        {
+          "correct": false,
+          "id": 6431,
+          "order": 3,
+          "value": "T<-5"
+        },
+        {
+          "correct": true,
+          "id": 6432,
+          "order": 4,
+          "value": "T\\le-5"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "تعني عبارة «درجة الحرارة على الأكثر -5» أي متباينة إذا رمزنا للحرارة بـ $T$؟",
+        "QuestionTextEn": "Which inequality expresses 'the temperature is at most -5' using $T$?",
+        "DetailedSolutionAr": "عبارة على الأكثر تعني أن القيمة لا تتجاوز الحد وتشمله.\n\n$T\\le-5$\n\n1. عبارة على الأكثر تضع حداً أعلى ولا تشترط أن تكون القيمة أقل منه قطعاً.\n\n2. $-6<-5,\\quad-5=-5$\n\n3. تشمل الحرارة −5 وجميع القيم الأصغر منها.\n\n$T\\le-5$\n\n$T\\le-5$ بلا وحدة قياس\n\n$T=-4\\Rightarrow -4>-5$\n\nلا تعكس المقارنة لمجرد أن الحد سالب.",
+        "DetailedSolutionEn": "At most means the value cannot exceed the bound and may equal it.\n\n$T\\le-5$\n\n1. At most sets an upper bound without requiring strict inequality.\n\n2. $-6<-5,\\quad-5=-5$\n\n3. Include temperature −5 and every value below it.\n\n$T\\le-5$\n\n$T\\le-5$ Dimensionless\n\n$T=-4\\Rightarrow -4>-5$\n\nDo not reverse the comparison merely because the bound is negative.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Distractors": [
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 1,
+              "Reason": {
+                "Ar": "T≥−5 يضع حداً أدنى لا أعلى.",
+                "En": "T≥−5 sets a lower bound, not an upper bound."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 2,
+              "Reason": {
+                "Ar": "T>−5 يستبعد جميع القيم الأصغر.",
+                "En": "T>−5 excludes all smaller values."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 3,
+              "Reason": {
+                "Ar": "T<−5 يستبعد المساواة المسموحة.",
+                "En": "T<−5 excludes permitted equality."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 4,
+              "Reason": null
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ميّز الحد الأعلى عن الحد الأدنى.",
+              "En": "Distinguish an upper bound from a lower bound."
+            },
+            {
+              "Ar": "اختر إشارة تسمح بالحد وكل قيمة أصغر منه.",
+              "En": "Choose the comparison allowing the bound and every smaller value."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "لا تعكس المقارنة لمجرد أن الحد سالب.",
+              "En": "Do not reverse the comparison merely because the bound is negative."
+            },
+            "FormulaLatex": "T\\le-5",
+            "Idea": {
+              "Ar": "عبارة على الأكثر تعني أن القيمة لا تتجاوز الحد وتشمله.",
+              "En": "At most means the value cannot exceed the bound and may equal it."
+            },
+            "Result": {
+              "Ar": "$T\\le-5$",
+              "En": "$T\\le-5$"
+            },
+            "Steps": [
+              {
+                "Ar": "عبارة على الأكثر تضع حداً أعلى ولا تشترط أن تكون القيمة أقل منه قطعاً.",
+                "En": "At most sets an upper bound without requiring strict inequality."
+              },
+              {
+                "Ar": "$-6<-5,\\quad-5=-5$",
+                "En": "$-6<-5,\\quad-5=-5$"
+              },
+              {
+                "Ar": "تشمل الحرارة −5 وجميع القيم الأصغر منها.",
+                "En": "Include temperature −5 and every value below it."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$T\\le-5$",
+              "En": "$T\\le-5$"
+            },
+            "Unit": {
+              "Ar": "بلا وحدة قياس",
+              "En": "Dimensionless"
+            },
+            "Verification": {
+              "Ar": "$T=-4\\Rightarrow -4>-5$",
+              "En": "$T=-4\\Rightarrow -4>-5$"
+            }
+          }
+        }
+      },
+      "after": {
+        "QuestionTextAr": "تعني عبارة «درجة الحرارة على الأكثر $-5$» أي متباينة إذا رمزنا للحرارة بـ $T$؟",
+        "QuestionTextEn": "Which inequality expresses 'the temperature is at most $-5$' using $T$?",
+        "DetailedSolutionAr": "عبارة على الأكثر تعني أن القيمة لا تتجاوز الحد وتشمله.\n\n$T\\le-5$\n\n1. عبارة على الأكثر تضع حداً أعلى ولا تشترط أن تكون القيمة أقل منه قطعاً.\n\n2. $-6<-5,\\quad-5=-5$\n\n3. تشمل الحرارة $-5$ وجميع القيم الأصغر منها.\n\n$T\\le-5$\n\n$T\\le-5$\n\n$T=-4\\Rightarrow -4>-5$\n\nلا تعكس المقارنة لمجرد أن الحد سالب.",
+        "DetailedSolutionEn": "At most means the value cannot exceed the bound and may equal it.\n\n$T\\le-5$\n\n1. At most sets an upper bound without requiring strict inequality.\n\n2. $-6<-5,\\quad-5=-5$\n\n3. Include temperature $-5$ and every value below it.\n\n$T\\le-5$\n\n$T\\le-5$\n\n$T=-4\\Rightarrow -4>-5$\n\nDo not reverse the comparison merely because the bound is negative.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 1,
+          "Distractors": [
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 1,
+              "Reason": {
+                "Ar": "$T\\ge-5$ يضع حداً أدنى لا أعلى.",
+                "En": "$T\\ge-5$ sets a lower bound, not an upper bound."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 2,
+              "Reason": {
+                "Ar": "$T>-5$ يستبعد جميع القيم الأصغر.",
+                "En": "$T>-5$ excludes all smaller values."
+              }
+            },
+            {
+              "ErrorType": "incorrect-option",
+              "Order": 3,
+              "Reason": {
+                "Ar": "$T<-5$ يستبعد المساواة المسموحة.",
+                "En": "$T<-5$ excludes permitted equality."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 4,
+              "Reason": null
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ميّز الحد الأعلى عن الحد الأدنى.",
+              "En": "Distinguish an upper bound from a lower bound."
+            },
+            {
+              "Ar": "اختر إشارة تسمح بالحد وكل قيمة أصغر منه.",
+              "En": "Choose the comparison allowing the bound and every smaller value."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "لا تعكس المقارنة لمجرد أن الحد سالب.",
+              "En": "Do not reverse the comparison merely because the bound is negative."
+            },
+            "FormulaLatex": "T\\le-5",
+            "Idea": {
+              "Ar": "عبارة على الأكثر تعني أن القيمة لا تتجاوز الحد وتشمله.",
+              "En": "At most means the value cannot exceed the bound and may equal it."
+            },
+            "Result": {
+              "Ar": "$T\\le-5$",
+              "En": "$T\\le-5$"
+            },
+            "Steps": [
+              {
+                "Ar": "عبارة على الأكثر تضع حداً أعلى ولا تشترط أن تكون القيمة أقل منه قطعاً.",
+                "En": "At most sets an upper bound without requiring strict inequality."
+              },
+              {
+                "Ar": "$-6<-5,\\quad-5=-5$",
+                "En": "$-6<-5,\\quad-5=-5$"
+              },
+              {
+                "Ar": "تشمل الحرارة $-5$ وجميع القيم الأصغر منها.",
+                "En": "Include temperature $-5$ and every value below it."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$T\\le-5$",
+              "En": "$T\\le-5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$T=-4\\Rightarrow -4>-5$",
+              "En": "$T=-4\\Rightarrow -4>-5$"
+            }
+          }
+        }
+      },
+      "officialSourceFingerprint": null,
+      "review": "Preserve all option IDs and correct key; no live amendment.",
+      "coordinationNotes": []
+    },
+    {
+      "problemId": 2439,
+      "sourcePath": "docs/bank-drafts/V109_grade7_inequalities_20261129.json",
+      "sourceBlob": "04bf96b2329f9820bd3e52b456e97d75ff9b75ef",
+      "expectedContentDigest": "12f9096272a06b0ff12a855eed3b1ed0",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9745,
+          "order": 1,
+          "value": "x>4"
+        },
+        {
+          "correct": false,
+          "id": 9746,
+          "order": 2,
+          "value": "x<4"
+        },
+        {
+          "correct": true,
+          "id": 9747,
+          "order": 3,
+          "value": "x\\ge4"
+        },
+        {
+          "correct": false,
+          "id": 9748,
+          "order": 4,
+          "value": "x\\ge3"
+        }
+      ],
+      "before": {
+        "DetailedSolutionAr": "نختبر العددين في كل شرط، فنبحث عن شرط يشمل 4 ويستبعد 3.\n\n$4\\ge4,\\quad3<4$\n\n1. تتضمن المتراجحة x≥4 الحد 4.\n\n2. العدد 3 أصغر من الحد فلا ينتمي للحلول.\n\nالعدد 3 أصغر من الحد فلا ينتمي للحلول.\n\n$x\\ge4$\n\n$4\\ge4,\\quad3\\not\\ge4$\n\nيستبعد 4.",
+        "DetailedSolutionEn": "Test both values in each condition to find one including 4 and excluding 3.\n\n$4\\ge4,\\quad3<4$\n\n1. The inequality x≥4 includes its endpoint.\n\n2. Three is below the bound and is excluded.\n\nThree is below the bound and is excluded.\n\n$x\\ge4$\n\n$4\\ge4,\\quad3\\not\\ge4$\n\nExcludes four.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "يستبعد 4.",
+                "En": "Excludes four."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "يستبعد 4 ويقبل 3.",
+                "En": "Excludes four and admits three."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 3,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "يقبل العددين.",
+                "En": "Admits both values."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل الحد 4 مشمول أم مستبعد؟",
+              "En": "Is the endpoint four included or excluded?"
+            },
+            {
+              "Ar": "اختبر 3 أيضاً.",
+              "En": "Test three as well."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "يستبعد 4.",
+              "En": "Excludes four."
+            },
+            "FormulaLatex": "4\\ge4,\\quad3<4",
+            "Idea": {
+              "Ar": "نختبر العددين في كل شرط، فنبحث عن شرط يشمل 4 ويستبعد 3.",
+              "En": "Test both values in each condition to find one including 4 and excluding 3."
+            },
+            "Result": {
+              "Ar": "$x\\ge4$",
+              "En": "$x\\ge4$"
+            },
+            "Steps": [
+              {
+                "Ar": "تتضمن المتراجحة x≥4 الحد 4.",
+                "En": "The inequality x≥4 includes its endpoint."
+              },
+              {
+                "Ar": "العدد 3 أصغر من الحد فلا ينتمي للحلول.",
+                "En": "Three is below the bound and is excluded."
+              }
+            ],
+            "Substitution": {
+              "Ar": "العدد 3 أصغر من الحد فلا ينتمي للحلول.",
+              "En": "Three is below the bound and is excluded."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\ge4,\\quad3\\not\\ge4$",
+              "En": "$4\\ge4,\\quad3\\not\\ge4$"
+            }
+          }
+        }
+      },
+      "after": {
+        "DetailedSolutionAr": "نختبر العددين في كل شرط، فنبحث عن شرط يشمل 4 ويستبعد 3.\n\n$4\\ge4,\\quad3<4$\n\n1. تتضمن المتراجحة $x\\ge4$ الحد 4.\n\n2. العدد $3$ أصغر من الحد فلا ينتمي إلى مجموعة الحل.\n\nعند التعويض بالعدد $4$ تتحقق المتباينة، وعند التعويض بالعدد $3$ لا تتحقق.\n\n$x\\ge4$\n\n$4\\ge4,\\quad3<4$\n\nخطأ شائع: اختيار شرط صارم مثل $x>4$، فيستبعد العدد المطلوب $4$.",
+        "DetailedSolutionEn": "Test both values in each condition to find one including 4 and excluding 3.\n\n$4\\ge4,\\quad3<4$\n\n1. The inequality $x\\ge4$ includes its endpoint.\n\n2. The number $3$ is below the bound and is excluded.\n\nSubstituting $4$ satisfies the inequality; substituting $3$ does not.\n\n$x\\ge4$\n\n$4\\ge4,\\quad3<4$\n\nCommon mistake: choosing a strict condition such as $x>4$, which excludes the required value $4$.",
+        "EditorialDetailsJson": {
+          "DifficultyLevel": 2,
+          "Distractors": [
+            {
+              "ErrorType": "misconception",
+              "Order": 1,
+              "Reason": {
+                "Ar": "يستبعد 4.",
+                "En": "Excludes four."
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 2,
+              "Reason": {
+                "Ar": "يستبعد 4 ويقبل 3.",
+                "En": "Excludes four and admits three."
+              }
+            },
+            {
+              "ErrorType": "",
+              "Order": 3,
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "ErrorType": "misconception",
+              "Order": 4,
+              "Reason": {
+                "Ar": "يقبل العددين.",
+                "En": "Admits both values."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "هل الحد 4 مشمول أم مستبعد؟",
+              "En": "Is the endpoint four included or excluded?"
+            },
+            {
+              "Ar": "اختبر 3 أيضاً.",
+              "En": "Test three as well."
+            }
+          ],
+          "Solution": {
+            "CommonError": {
+              "Ar": "خطأ شائع: اختيار شرط صارم مثل $x>4$، فيستبعد العدد المطلوب $4$.",
+              "En": "Common mistake: choosing a strict condition such as $x>4$, which excludes the required value $4$."
+            },
+            "FormulaLatex": "4\\ge4,\\quad3<4",
+            "Idea": {
+              "Ar": "نختبر العددين في كل شرط، فنبحث عن شرط يشمل 4 ويستبعد 3.",
+              "En": "Test both values in each condition to find one including 4 and excluding 3."
+            },
+            "Result": {
+              "Ar": "$x\\ge4$",
+              "En": "$x\\ge4$"
+            },
+            "Steps": [
+              {
+                "Ar": "تتضمن المتراجحة $x\\ge4$ الحد 4.",
+                "En": "The inequality $x\\ge4$ includes its endpoint."
+              },
+              {
+                "Ar": "العدد $3$ أصغر من الحد فلا ينتمي إلى مجموعة الحل.",
+                "En": "The number $3$ is below the bound and is excluded."
+              }
+            ],
+            "Substitution": {
+              "Ar": "عند التعويض بالعدد $4$ تتحقق المتباينة، وعند التعويض بالعدد $3$ لا تتحقق.",
+              "En": "Substituting $4$ satisfies the inequality; substituting $3$ does not."
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\ge4,\\quad3<4$",
+              "En": "$4\\ge4,\\quad3<4$"
+            }
+          }
+        }
+      },
+      "officialSourceFingerprint": null,
+      "review": "Preserve all option IDs and correct key; no live amendment.",
+      "coordinationNotes": []
+    },
+    {
+      "problemId": 2520,
+      "sourcePath": "docs/bank-drafts/V110_grade8_probability_20261129.json",
+      "sourceBlob": "2d1782774a812335d5e1295286121f985d24f0e2",
+      "expectedContentDigest": "a91f7eda57e39582d6ef7388312801f4",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 10069,
+          "order": 1,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 10070,
+          "order": 2,
+          "value": "8"
+        },
+        {
+          "correct": true,
+          "id": 10071,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 10072,
+          "order": 4,
+          "value": "3"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "تُختار قيمة من {1,2,3} وقيمة من {2,4}، ثم تضرب القيمتان. كم حاصل ضرب مختلفاً يمكن الحصول عليه؟",
+        "QuestionTextEn": "Choose one value from {1,2,3} and one from {2,4}, then multiply. How many distinct products are possible?"
+      },
+      "after": {
+        "QuestionTextAr": "اختر عدداً من المجموعة $\\{1,2,3\\}$ وآخر من المجموعة $\\{2,4\\}$، ثم اضربهما. كم قيمة مختلفة يمكن أن يأخذها حاصل الضرب؟",
+        "QuestionTextEn": "Choose one number from $\\{1,2,3\\}$ and one from $\\{2,4\\}$, then multiply them. How many distinct product values are possible?"
+      },
+      "officialSourceFingerprint": null,
+      "review": "Stem-only notation proposal. Preserve all other fields and options.",
+      "coordinationNotes": []
+    },
+    {
+      "problemId": 2444,
+      "sourcePath": "docs/bank-drafts/V115_grade10_means_20261129.json",
+      "sourceBlob": "78b06729c0b59ced38a6f3f0872299df49c564c0",
+      "expectedContentDigest": "3425ea6305601de01a798f5ed9187be1",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 9765,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9766,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 9767,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 9768,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "تظهر القيمة 4 ثلاث مرات، وتظهر القيمة 10 عدداً مجهولاً n من المرات. إذا كان المتوسط الحسابي 8، فما n؟",
+        "QuestionTextEn": "The value 4 occurs three times and the value 10 occurs an unknown number n of times. If the arithmetic mean is 8, find n."
+      },
+      "after": {
+        "QuestionTextAr": "في مجموعة بيانات تتكرر القيمة $4$ ثلاث مرات وتتكرر القيمة $10$ عدد $n$ من المرات، وهما القيمتان الوحيدتان. إذا كان المتوسط الحسابي $8$، فما قيمة $n$؟",
+        "QuestionTextEn": "A data set contains only the values $4$ and $10$. The value $4$ occurs three times and $10$ occurs $n$ times. If the mean is $8$, find $n$."
+      },
+      "officialSourceFingerprint": null,
+      "review": "Stem-only proposal. Preserve all original options, IDs and keys.",
+      "coordinationNotes": [
+        "Retain explicit only two distinct values; n is a nonnegative integer count and resulting n=6 is feasible."
+      ]
+    },
+    {
+      "problemId": 1614,
+      "sourcePath": "docs/bank-drafts/V117_grade10_coordinate_lines_20261129.json",
+      "sourceBlob": "feaf6c6a2f01640e78c582ee8cc2a8dd7e875fc0",
+      "expectedContentDigest": "eadfd764fe7b5da52b13c941ad1a6e22",
+      "expectedOptions": [
+        {
+          "correct": false,
+          "id": 6445,
+          "order": 1,
+          "value": "y=2x+3"
+        },
+        {
+          "correct": true,
+          "id": 6446,
+          "order": 2,
+          "value": "y=-2x+3"
+        },
+        {
+          "correct": false,
+          "id": 6447,
+          "order": 3,
+          "value": "y=-2x-3"
+        },
+        {
+          "correct": false,
+          "id": 6448,
+          "order": 4,
+          "value": "y=3x-2"
+        }
+      ],
+      "before": {
+        "QuestionTextAr": "مستقيم ميله -2 ويقطع محور y عند 3. ما معادلته؟",
+        "QuestionTextEn": "A line has slope -2 and y-intercept 3. Which equation represents it?"
+      },
+      "after": {
+        "QuestionTextAr": "ميل مستقيم يساوي $-2$، ويقطع محور $y$ عند النقطة $(0,3)$. أي معادلة تمثّل هذا المستقيم؟",
+        "QuestionTextEn": "A line has slope $-2$ and crosses the $y$-axis at $(0,3)$. Which equation represents the line?"
+      },
+      "officialSourceFingerprint": null,
+      "review": "Stem-only proposal. Preserve all original options, IDs and keys.",
+      "coordinationNotes": []
+    }
+  ],
+  "held": [],
+  "holds": [
+    "No production changes. This is a staged field-level patch artifact, not an importer execution.",
+    "Official SourceFingerprint, overlapping editorial/visual patch reconciliation, renderer and isolated runtime rehearsal remain required.",
+    "Require unchanged content digest and exact ordered options in transaction before any future owner-authorized execution."
+  ]
+}

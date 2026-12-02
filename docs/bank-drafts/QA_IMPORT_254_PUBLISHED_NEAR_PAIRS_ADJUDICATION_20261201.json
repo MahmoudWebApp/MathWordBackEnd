@@ -1,0 +1,661 @@
+{
+  "status": "PUBLISHED_NEAR_PAIRS_ADJUDICATED_EDITORIAL_SCREEN_HOLD",
+  "sourceHead": "e0335909a6f45e8fc8e4cc678a60c69d1b030d27",
+  "source": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_VS_LIVE_PUBLISHED_STEMS_20261201.json",
+    "blob": "4041db21fdf58d8bdd2d405bd1d4c19fb603490c"
+  },
+  "summary": {
+    "pairsReviewed": 29,
+    "additionKeys": 11,
+    "equivalentTasksFound": 0,
+    "retainedContrastPairs": 1,
+    "relatedPracticePairs": 1,
+    "productionWrites": 0
+  },
+  "rows": [
+    {
+      "key": "v95-median-outlier",
+      "liveId": 2120,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.727,
+        "En": 0.643
+      },
+      "question": {
+        "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+        "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+      },
+      "liveQuestion": {
+        "Ar": "البيانات المرتبة هي 2، 5، 7، 9، 12. أضيفت القيمة 20. ما الوسيط الجديد؟",
+        "En": "The sorted data are 2,5,7,9,12. The value 20 is added. What is the new median?"
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "استبدال قيمة طرفية لا يغير العدد الفردي للعناصر ولا الوسيط 11؛ إضافة قيمة ترفع عدد العناصر إلى ستة ويصبح الوسيط 8.",
+        "En": "Replacing the maximum preserves the odd sample size and median 11; adding a value creates six observations with median 8."
+      }
+    },
+    {
+      "key": "v95-median-outlier",
+      "liveId": 2327,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.357,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "البيانات المرتبة هي $3,5,8,11,14,17,20$. استُبدلت القيمة $20$ بالقيمة $100$. ما الوسيط الجديد؟",
+        "En": "The ordered data are $3,5,8,11,14,17,20$. The value $20$ is replaced by $100$. What is the new median?"
+      },
+      "liveQuestion": {
+        "Ar": "القيم 2،4،7،9،13. استُبدلت 4 بالقيمة 11. ما الوسيط بعد إعادة الترتيب؟",
+        "En": "The values are 2,4,7,9,13. The value 4 is replaced by 11. What is the median after reordering?"
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "المسألة الجديدة تعزل ثبات الوسيط أمام القيمة المتطرفة؛ القديمة تستبدل قيمة داخلية ثم تعيد الترتيب، ووسيطها 9.",
+        "En": "The new task isolates outlier invariance; the live task replaces an interior value and reorders, giving median 9."
+      }
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 613,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.25,
+        "En": 0.609
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مساحة مثلث 42 سم² وقاعدته 12 سم. ما ارتفاعه بالسنتيمتر؟",
+        "En": "A triangle has area 42 cm² and base 12 cm. What is its height in centimeters?"
+      },
+      "decision": "DISTINCT_MULTISTEP",
+      "rationale": {
+        "Ar": "تستخرج الجديدة مساحة المستطيل 36 ثم ارتفاع المثلث 6؛ القديمة تعطي المساحة مباشرة ويكون الارتفاع 7.",
+        "En": "New task derives area 36 from a rectangle before recovering height 6; live task supplies area directly, yielding 7."
+      }
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 615,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.154,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مثلث قاعدته 14 سم وارتفاعه العمودي 5 سم وطول أحد أضلاعه الأخرى 12 سم. ما مساحته بالسم²؟",
+        "En": "A triangle has a base of 14 cm, a perpendicular height of 5 cm, and another side of 12 cm. What is its area in cm²?"
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تطلب ارتفاعاً مجهولاً من تساوي المساحتين؛ القديمة تطلب مساحة مثلث معلوم الارتفاع وتختبر تجاهل الضلع الزائد.",
+        "En": "New task finds unknown height from equal areas; live task finds area from known altitude and ignores the extra side."
+      }
+    },
+    {
+      "key": "v98-equal-area-rectangle",
+      "liveId": 3313,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.318,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "مستطيل طوله $9\\,\\mathrm{cm}$ وعرضه $4\\,\\mathrm{cm}$. مثلث له المساحة نفسها وقاعدة طولها $12\\,\\mathrm{cm}$. ما ارتفاعه العمودي بالسنتيمتر؟",
+        "En": "A rectangle is $9\\,\\mathrm{cm}$ long and $4\\,\\mathrm{cm}$ wide. A triangle has the same area and a base of $12\\,\\mathrm{cm}$. What is its perpendicular height in centimeters?"
+      },
+      "liveQuestion": {
+        "Ar": "مساحة مثلث $45\\,\\mathrm{cm}^2$ وارتفاعه العمودي $9\\,\\mathrm{cm}$. ما طول قاعدته بوحدة $\\mathrm{cm}$؟",
+        "En": "A triangle has area $45\\,\\mathrm{cm}^2$ and perpendicular height $9\\,\\mathrm{cm}$. What is its base length in $\\mathrm{cm}$?"
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تستنتج المساحة أولاً ثم الارتفاع؛ القديمة تستخرج القاعدة 10 من مساحة وارتفاع معطيين.",
+        "En": "New task first derives area then altitude; live task recovers base 10 from supplied area and height."
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 14,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة: $3x - 5 = 16$",
+        "En": "Solve the equation: $3x - 5 = 16$"
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "جمع حدين كسريين بمعاملين مختلفين وإزالة المقامات يعطي x=18؛ القديمة معادلة خطية بمعامل صحيح وحد ثابت، x=7.",
+        "En": "New task combines unlike fractional coefficients to obtain x=18; live task has integer coefficient and constant, x=7."
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 58,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تتطلب توحيد المقامين وجمع معاملي المتغير؛ القديمة تعزل المتغير بعد طرح 7 وتعطي x=6.",
+        "En": "New task requires a common denominator and combining coefficients; live task isolates x after subtracting 7, yielding 6."
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 621,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.714,
+        "En": 0.5
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة: 4(x − 3) = 28.",
+        "En": "Solve 4(x − 3) = 28."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تجمع كسرين متغيرين؛ القديمة تفك قوساً أو تقسم على 4 ثم تضيف 3، وتعطي x=10.",
+        "En": "New task combines two fractional terms; live task handles a bracket or divides by four then adds three, giving x=10."
+      }
+    },
+    {
+      "key": "growth-v106-grade-7-sum-fraction-terms",
+      "liveId": 2164,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.625,
+        "En": 0.444
+      },
+      "question": {
+        "Ar": "حل المعادلة $\\frac{x}{2}+\\frac{x}{3}=15$.",
+        "En": "Solve the equation $\\frac{x}{2}+\\frac{x}{3}=15$."
+      },
+      "liveQuestion": {
+        "Ar": "حل المعادلة $\\frac34x-2=7$.",
+        "En": "Solve $\\frac34x-2=7$."
+      },
+      "decision": "DISTINCT_RELATED_PRACTICE",
+      "rationale": {
+        "Ar": "الجديدة تجمع معاملين كسريين مستقلين لتكوين 5/6؛ القديمة تعزل حداً كسرياً واحداً بعد إضافة 2. المهارة مشتركة لكن العملية الإضافية مختلفة.",
+        "En": "New task combines two independent fractional coefficients into 5/6; live task isolates one fractional term after adding 2. Related but distinct practice."
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "liveId": 1994,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.667,
+        "En": 0.818
+      },
+      "question": {
+        "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما مجموعة حلول المتباينة $4x+5\\le2x+13$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $4x+5\\le2x+13$?"
+      },
+      "decision": "DISTINCT_SOLUTION_SET",
+      "rationale": {
+        "Ar": "الجديدة تلغي المتغير وتنتج قضية صحيحة لجميع الأعداد الحقيقية؛ القديمة تحتفظ بمعامل متغير وتعطي x≤4.",
+        "En": "New task cancels the variable and is true for all reals; live task retains a nonzero coefficient and yields x≤4."
+      }
+    },
+    {
+      "key": "growth-v109-grade-7-cancellation-always-true",
+      "liveId": 2049,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.538,
+        "En": 0.667
+      },
+      "question": {
+        "Ar": "ما مجموعة حل المتباينة $2(x-3)\\le2x-5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $2(x-3)\\le2x-5$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما مجموعة حلول المتباينة $3(x+2)<3x+5$ في الأعداد الحقيقية؟",
+        "En": "What is the real solution set of $3(x+2)<3x+5$?"
+      },
+      "decision": "DISTINCT_CONTRAST_PAIR",
+      "rationale": {
+        "Ar": "الجديدة تعطي قضية صحيحة -6≤-5، والقديمة قضية مستحيلة 6<5. زوج تبايني مفيد لمجموعتي الحل الكلية والخالية.",
+        "En": "New task yields true statement -6≤-5; live task yields impossible 6<5. Useful contrast between all-real and empty solution sets."
+      }
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "liveId": 1664,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.429,
+        "En": 0.727
+      },
+      "question": {
+        "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+        "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+      },
+      "liveQuestion": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تفكك متجهاً إلى تركيب خطي وتعطي b=3؛ القديمة تجمع متجهين مركبة بمركبة فحسب.",
+        "En": "New task decomposes a vector into a linear combination, b=3; live task merely adds two vectors componentwise."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 21,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.6,
+        "En": 0.286
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_2 32$.",
+        "En": "Find the value of $\\log_2 32$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تستعمل سلسلة تغيير الأساس وتختزل إلى log₂16=4؛ القديمة تحسب لوغاريتماً منفرداً لقوة معروفة.",
+        "En": "New task uses a telescoping change-of-base product; live task evaluates one logarithm of a known power."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 41,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.75,
+        "En": 0.2
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $2^5$؟",
+        "En": "What is $2^5$?"
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تتطلب قوانين اللوغاريتمات وتغيير الأساس؛ القديمة تحسب قوة صحيحة مباشرة.",
+        "En": "New task requires logarithmic change of base; live task directly evaluates an integer power."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 61,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.6,
+        "En": 1
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_3 81$.",
+        "En": "Evaluate $\\log_3 81$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تختزل سلسلة ثلاثة عوامل بتغيير الأساس؛ القديمة تحسب لوغاريتماً منفرداً.",
+        "En": "New task telescopes a three-factor change-of-base chain; live task evaluates a single logarithm."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 637,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.75
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_5(\\frac{1}{125})$.",
+        "En": "Evaluate $\\log_5(\\frac{1}{125})$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تختزل ثلاثة عوامل لوغاريتمية؛ القديمة تستخرج الأس السالب -3 من 1/125.",
+        "En": "New task telescopes three logarithmic factors; live task recovers exponent -3 from 1/125."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 638,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 1,
+        "En": 0.4
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $\\log_4(2)$؟",
+        "En": "What is $\\log_4(2)$?"
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تختزل سلسلة ثلاثة عوامل بتغيير الأساس؛ القديمة تحسب لوغاريتماً منفرداً.",
+        "En": "New task telescopes a three-factor change-of-base chain; live task evaluates a single logarithm."
+      }
+    },
+    {
+      "key": "growth-v118-grade-11-change-base-chain",
+      "liveId": 765,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.75,
+        "En": 0.125
+      },
+      "question": {
+        "Ar": "ما قيمة $(\\log_2 3)(\\log_3 5)(\\log_5 16)$؟",
+        "En": "Evaluate $(\\log_2 3)(\\log_3 5)(\\log_5 16)$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة (−4)³؟",
+        "En": "What is the value of (−4)³?"
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة سلسلة لوغاريتمية؛ القديمة حساب قوة تكعيبية سالبة.",
+        "En": "New task is a logarithm chain; live task evaluates a negative cube."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "liveId": 25,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.778,
+        "En": 0.545
+      },
+      "question": {
+        "Ar": "أوجد $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+        "En": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد التكامل $\\int (2x + 3) \\, dx$.",
+        "En": "Find the integral $\\int (2x + 3) \\, dx$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تكامل محدد على مجال متناظر، يلغى فيه الحد الفردي ويعطي 16؛ القديمة تكامل غير محدد لدالة خطية.",
+        "En": "New task is a definite integral on a symmetric interval using odd-term cancellation, yielding 16; live task is indefinite integration of a linear function."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-odd-integral",
+      "liveId": 2082,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.455,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "أوجد $\\int_{-2}^{2}(x^5+3x^2)\\,dx$.",
+        "En": "Evaluate $\\int_{-2}^{2}(x^5+3x^2)\\,dx$."
+      },
+      "liveQuestion": {
+        "Ar": "احسب $\\int_0^1\\frac{2x}{(1+x^2)^2}\\,dx$.",
+        "En": "Evaluate $\\int_0^1\\frac{2x}{(1+x^2)^2}\\,dx$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تختبر التناظر والتكامل كثير الحدود؛ القديمة تعويض u=1+x² لتكامل نسبي على [0,1].",
+        "En": "New task tests symmetry and polynomial integration; live task uses substitution u=1+x² for a rational integrand on [0,1]."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 74,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=2x+3\\)، أوجد \\(f(2)\\).",
+        "En": "If \\(f(x)=2x+3\\), find \\(f(2)\\)."
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء الدالة من مشتقتها وشرط ابتدائي للحصول على F(0)=4؛ القديمة تعوض قيمة في دالة خطية معلومة دون تكامل.",
+        "En": "New task reconstructs an antiderivative using an initial condition to obtain F(0)=4; live task only evaluates a given linear function."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 89,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=3x+4\\)، أوجد \\(f(3)\\).",
+        "En": "If \\(f(x)=3x+4\\), find \\(f(3)\\)."
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء الدالة من مشتقتها وشرط ابتدائي للحصول على F(0)=4؛ القديمة تعوض قيمة في دالة خطية معلومة دون تكامل.",
+        "En": "New task reconstructs an antiderivative using an initial condition to obtain F(0)=4; live task only evaluates a given linear function."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 104,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=4x+5\\)، أوجد \\(f(4)\\).",
+        "En": "If \\(f(x)=4x+5\\), find \\(f(4)\\)."
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء الدالة من مشتقتها وشرط ابتدائي للحصول على F(0)=4؛ القديمة تعوض قيمة في دالة خطية معلومة دون تكامل.",
+        "En": "New task reconstructs an antiderivative using an initial condition to obtain F(0)=4; live task only evaluates a given linear function."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 119,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=5x+6\\)، أوجد \\(f(5)\\).",
+        "En": "If \\(f(x)=5x+6\\), find \\(f(5)\\)."
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء الدالة من مشتقتها وشرط ابتدائي للحصول على F(0)=4؛ القديمة تعوض قيمة في دالة خطية معلومة دون تكامل.",
+        "En": "New task reconstructs an antiderivative using an initial condition to obtain F(0)=4; live task only evaluates a given linear function."
+      }
+    },
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "liveId": 134,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.778
+      },
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "liveQuestion": {
+        "Ar": "إذا كانت \\(f(x)=6x+7\\)، أوجد \\(f(6)\\).",
+        "En": "If \\(f(x)=6x+7\\), find \\(f(6)\\)."
+      },
+      "decision": "DISTINCT_TARGET",
+      "rationale": {
+        "Ar": "الجديدة تعيد بناء الدالة من مشتقتها وشرط ابتدائي للحصول على F(0)=4؛ القديمة تعوض قيمة في دالة خطية معلومة دون تكامل.",
+        "En": "New task reconstructs an antiderivative using an initial condition to obtain F(0)=4; live task only evaluates a given linear function."
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-different-bases",
+      "liveId": 2630,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.636,
+        "En": 0.636
+      },
+      "question": {
+        "Ar": "حل $8^{x-1}=4^{x+2}$ في الأعداد الحقيقية.",
+        "En": "Solve $8^{x-1}=4^{x+2}$ over the reals."
+      },
+      "liveQuestion": {
+        "Ar": "حل $\\log_2(x)+\\log_2(x-2)=3$ في الأعداد الحقيقية.",
+        "En": "Solve $\\log_2(x)+\\log_2(x-2)=3$ over the reals."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة توحد أساسين أسيين إلى 2 وتحل x=7؛ القديمة تجمع لوغاريتمين وتفرض مجال x>2 قبل حل معادلة تربيعية.",
+        "En": "New task rewrites exponential bases as powers of 2, giving x=7; live task combines logarithms, enforces x>2 and solves a quadratic."
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "liveId": 61,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.5,
+        "En": 0.75
+      },
+      "question": {
+        "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+        "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+      },
+      "liveQuestion": {
+        "Ar": "أوجد قيمة $\\log_3 81$.",
+        "En": "Evaluate $\\log_3 81$."
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تجمع لوغاريتمين وتستخدم الأساس المقلوب، فالناتج -1؛ القديمة تحسب لوغاريتماً واحداً فقط.",
+        "En": "New task combines two logarithms with reciprocal base, yielding -1; live task evaluates one logarithm."
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "liveId": 638,
+      "sameCategory": false,
+      "scores": {
+        "Ar": 0.8,
+        "En": 0.333
+      },
+      "question": {
+        "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+        "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+      },
+      "liveQuestion": {
+        "Ar": "ما قيمة $\\log_4(2)$؟",
+        "En": "What is $\\log_4(2)$?"
+      },
+      "decision": "DISTINCT_OPERATION",
+      "rationale": {
+        "Ar": "الجديدة تجمع لوغاريتمين وتستخدم الأساس المقلوب، فالناتج -1؛ القديمة تحسب لوغاريتماً واحداً فقط.",
+        "En": "New task combines two logarithms with reciprocal base, yielding -1; live task evaluates one logarithm."
+      }
+    },
+    {
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "liveId": 2503,
+      "sameCategory": true,
+      "scores": {
+        "Ar": 0.2,
+        "En": 0.6
+      },
+      "question": {
+        "Ar": "ما القيمة العظمى لـ $3\\cos t+4\\sin t$ لجميع قيم $t$؟",
+        "En": "What is the maximum of $3\\cos t+4\\sin t$ over real $t$?"
+      },
+      "liveQuestion": {
+        "Ar": "ما أكبر قيمة لـ $\\sin^2\\theta\\cos^2\\theta$ عندما تكون θ زاوية حقيقية؟",
+        "En": "What is the maximum of $\\sin^2\\theta\\cos^2\\theta$ over real θ?"
+      },
+      "decision": "DISTINCT_IDENTITY",
+      "rationale": {
+        "Ar": "الجديدة تعظم تركيباً خطياً من الجيب وجيب التمام بسعة 5؛ القديمة تعظم حاصل ضرب مربعين باستعمال متطابقة ضعف الزاوية وتعطي 1/4.",
+        "En": "New task maximizes a linear sine-cosine combination with amplitude 5; live task maximizes a squared product via double-angle identity, yielding 1/4."
+      }
+    }
+  ],
+  "holds": [
+    "Adjudication applies only to the 29 flagged pairs and does not prove global semantic uniqueness.",
+    "Editorial draft and Wizard stems still require read-only screening.",
+    "No runtime renderer or importer test; no approval to publish."
+  ]
+}

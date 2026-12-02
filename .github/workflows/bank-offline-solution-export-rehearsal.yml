@@ -1,0 +1,315 @@
+name: Bank solution diagram export regression
+
+on:
+  pull_request:
+    branches: [audit/legacy-math-content-20261126]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/bank-offline-solution-export-rehearsal.yml'
+      - 'docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_EXPORT_CANDIDATE_20261202.json'
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-solution-export:
+    if: github.event.pull_request.number == 193 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/bank-live-reconciliation-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: base
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: mathworld_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mathworld_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://127.0.0.1:5052
+      MATHWORLD_TEST_BASE_URL: http://127.0.0.1:5052
+      ConnectionStrings__DefaultConnection: Host=127.0.0.1;Port=5432;Database=mathworld_ci;Username=postgres;Password=ci_only_password
+      Jwt__Key: ci_only_test_signing_key_never_use_in_production_0123456789
+      Jwt__Issuer: MathWorld-CI
+      Jwt__Audience: MathWorld-CI
+      Meilisearch__Enabled: 'false'
+      BootstrapAdmin__Enabled: 'true'
+      BootstrapAdmin__Email: ci-admin@mathworld.test
+      BootstrapAdmin__Password: CI_TEST_ADMIN_PASSWORD_12345
+      BootstrapAdmin__FullName: CI Administrator
+      Database__ApplyMigrationsOnStartup: 'true'
+      StudentOnboarding__RequireVerifiedEmail: 'true'
+      StudentOnboarding__RequireStage: 'true'
+      StudentOnboarding__RequireTrack: 'true'
+      LearningTracks__Enabled: 'true'
+      LearningSessions__Enabled: 'true'
+      PracticeCycles__TrackIsolationEnabled: 'true'
+      MathWorldEmail__OutboxEnabled: 'false'
+      MathWorldEmail__Brevo__Enabled: 'false'
+      MathWorldEmail__Gmail__Enabled: 'false'
+      MathWorldEmail__VerificationEnabled: 'false'
+      MathWorldEmail__WelcomeOnRegistrationEnabled: 'false'
+      RateLimits__AnswerTokensPerMinute: '60'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c67272b6e52a673851c76efa6d47ce3b43df5129
+          path: base
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Materialize exact isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$ConnectionStrings__DefaultConnection" = 'Host=127.0.0.1;Port=5432;Database=mathworld_ci;Username=postgres;Password=ci_only_password'
+          test "$ASPNETCORE_URLS" = http://127.0.0.1:5052
+          python3 - <<'PY'
+          import json, pathlib, subprocess, os
+          base = pathlib.Path.cwd()
+          audit = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "audit"
+          p = audit / "docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_ACCESS_CANDIDATE_20261202.json"
+          def blob(p):
+              return subprocess.check_output(["git","hash-object",str(p)], text=True).strip()
+          assert blob(p) == "3a5bac147a8eb502cfe74d8ad773930889e942ca"
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() == data["referenceMainCommit"]
+          assert data["checks"]["realSceneAttachments"] == 0
+          for s in data["sources"]:
+              assert blob(base / s["path"]) == s["blob"], s["path"]
+          assert {x["path"] for x in data["additions"]} == {
+              "Models/ProblemSolutionDiagram.cs",
+              "Controllers/AdminProblemSolutionDiagramsController.cs",
+              "Controllers/ProblemSolutionDiagramsController.cs"}
+          assert {x["path"] for x in data["replacements"]} == {
+              "Data/AppDbContext.cs","Controllers/EditorialProblemsController.HeldWording.cs"}
+          for f in data["additions"]:
+              dest = base / f["path"]
+              assert not dest.exists()
+              dest.write_bytes(f["content"].encode("utf-8"))
+          for f in data["replacements"]:
+              dest = base / f["path"]
+              assert blob(dest) == f["sourceBlob"]
+              s = dest.read_bytes().decode("utf-8")
+              for r in f["replacements"]:
+                  assert s.count(r["before"]) == 1
+                  s = s.replace(r["before"],r["after"],1)
+              dest.write_bytes(s.encode("utf-8"))
+          export_path=audit/"docs/bank-drafts/BANK_GOAL1_SOLUTION_DIAGRAM_EXPORT_CANDIDATE_20261202.json"
+          assert blob(export_path)=="a4add912503a0d7ccb3073d80b87526a7eee5912"
+          export=json.loads(export_path.read_text(encoding="utf-8"))
+          assert export["referenceMainCommit"]==data["referenceMainCommit"]
+          assert export["checks"]["realSceneAttachments"]==0
+          for prior in export["requiredPriorCandidates"]:
+              assert blob(audit/prior["path"])==prior["blob"]
+          dest=base/"Services/ProblemDocumentExporter.cs"
+          assert blob(dest)=="5aa87ae51e739bc27d424f34156dd9d1dfc9f42b"
+          dest.write_bytes((audit/"docs/bank-drafts/p1-01-ProblemDocumentExporter.candidate.cs.txt").read_bytes())
+          assert {f["path"] for f in export["replacements"]}=={"Services/ProblemDocumentExporter.cs","Controllers/PremiumProblemExportController.cs"}
+          for f in export["replacements"]:
+              dest=base/f["path"]
+              assert blob(dest)==f["sourceBlob"]
+              src=dest.read_bytes().decode("utf-8")
+              for r in f["replacements"]:
+                  assert src.count(r["before"])==1
+                  src=src.replace(r["before"],r["after"],1)
+              dest.write_bytes(src.encode("utf-8"))
+          harness=pathlib.Path(os.environ["RUNNER_TEMP"])/"solution-export-harness"
+          harness.mkdir()
+          (harness/"Program.cs").write_text(export["syntheticHarness"]["content"],encoding="utf-8")
+          (harness/"global.json").write_text('{"sdk":{"version":"10.0.404","rollForward":"disable"}}')
+          (harness/"ExportHarness.csproj").write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="'+str(base/"MathWorldAPI.csproj")+'"/></ItemGroup></Project>')
+          print("PASS: exact composed exporter and synthetic harness materialized")
+          PY
+          git diff --check
+      - name: Generate temporary migration and compile candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Use the installed .NET 10 SDK instead of the runner default .NET 11.
+          printf '%s\n' '{"sdk":{"version":"10.0.404","rollForward":"disable"}}' > global.json
+          test "$(dotnet --version)" = 10.0.404
+          dotnet restore MathWorldAPI.csproj
+          dotnet tool install --tool-path "$RUNNER_TEMP/ef" dotnet-ef --version 10.0.15
+          "$RUNNER_TEMP/ef/dotnet-ef" migrations add CiOnlySolutionDiagram --project MathWorldAPI.csproj --startup-project MathWorldAPI.csproj --output-dir Migrations
+          python3 - <<'PY'
+          from pathlib import Path
+          files=list(Path("Migrations").glob("*_CiOnlySolutionDiagram.cs"))
+          assert len(files)==1
+          src=files[0].read_text()
+          up=src.split("protected override void Up",1)[1].split("protected override void Down",1)[0]
+          assert up.count("migrationBuilder.CreateTable(")==1
+          assert 'name: "ProblemSolutionDiagrams"' in up
+          assert up.count("migrationBuilder.")==1
+          assert 'ReferentialAction.Cascade' in up
+          print("PASS: ephemeral migration creates only separate solution table")
+          PY
+          dotnet build MathWorldAPI.csproj -c Release
+      - name: Generate 16 synthetic documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/solution-export-harness"
+          dotnet build ExportHarness.csproj -c Release
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" DOTNET_ROOT="$DOTNET_ROOT" dotnet bin/Release/net10.0/ExportHarness.dll "$RUNNER_TEMP/synthetic-solution-docs"
+          test "$(find "$RUNNER_TEMP/synthetic-solution-docs" -name '*.pdf' | wc -l)" -eq 8
+          test "$(find "$RUNNER_TEMP/synthetic-solution-docs" -name '*.docx' | wc -l)" -eq 8
+      - name: Run isolated API export authorization test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$MathWorldEmail__OutboxEnabled" = false
+          PGPASSWORD=ci_only_password psql -X -h 127.0.0.1 -U postgres -d mathworld_ci -Atc 'SELECT current_database()' | grep -Fx mathworld_ci
+          dotnet run --no-build --no-launch-profile -c Release --project MathWorldAPI.csproj > "$RUNNER_TEMP/solution-diagram-api.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/solution-diagram-api.pid"
+          cat > tests/qa-solution-export-offline.py <<'PY'
+          """Synthetic fixtures only. Refuses remote endpoints and non-CI databases."""
+          import json, os, time, urllib.request
+          from integration_learning_journey import BASE, call, expect
+          from integration_learning_tracks import sql
+          assert BASE == os.environ.get("MATHWORLD_TEST_BASE_URL") == "http://127.0.0.1:5052"
+          assert sql("SELECT current_database()") == "mathworld_ci"
+          for _ in range(90):
+              try:
+                  if call("GET","/health/ready")[0] == 200:
+                      break
+              except (OSError,ValueError):
+                  pass
+              time.sleep(1)
+          else:
+              raise AssertionError("isolated API never became ready")
+          
+          admin = expect("POST","/api/auth/login",200,{"Email":"ci-admin@mathworld.test","Password":"CI_TEST_ADMIN_PASSWORD_12345"})["Token"]
+          stage = expect("GET","/api/stages",200)[0]["Id"]
+          category = int(sql(f'SELECT "Id" FROM "Categories" WHERE "StageId"={stage} ORDER BY "Order","Id" LIMIT 1'))
+          domain = int(sql("""INSERT INTO "CurriculumDomains" ("StableKey","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished") VALUES ('ci-solution-diagram-domain','اختبار','Test','','',0,true) RETURNING "Id" """).splitlines()[0])
+          skill = int(sql(f"""INSERT INTO "CurriculumSkills" ("StableKey","DomainId","StageId","CategoryId","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished") VALUES ('ci-solution-diagram-skill',{domain},{stage},{category},'اختبار','Test','','',0,true) RETURNING "Id" """).splitlines()[0])
+          def make_problem(n):
+              p = expect("POST","/api/admin/problems",201,{"StageId":stage,"CategoryId":category,"Points":5,
+                  "QuestionTextAr":f"اختبار الرسم {n}: ما ناتج 91 + 2؟",
+                  "QuestionTextEn":f"Diagram fixture {n}: what is 91 + 2?",
+                  "DetailedSolutionAr":"نجمع 91 و2 فنحصل على 93.","DetailedSolutionEn":"Add 91 and 2 to obtain 93.",
+                  "Options":[{"LatexCode":str(v),"IsCorrect":v==93,"Order":i+1} for i,v in enumerate(range(91,95))]},admin)
+              pid=p["Id"]
+              sql(f'INSERT INTO "CurriculumProblemSkills" ("ProblemId","SkillId","IsPrimary") VALUES ({pid},{skill},true)')
+              return pid
+          pid, absent, outside = [make_problem(n) for n in (1,2,3)]
+          items=expect("GET","/api/admin/learning-tracks",200,token=admin)["Items"]
+          tracks=[x["Track"] for x in items if x["Track"]["StageId"]==stage and not x["Track"]["IsPublished"]]
+          assert len(tracks)>=2
+          tid,oid=tracks[0]["Id"],tracks[1]["Id"]
+          for t, problems in zip(tracks[:2],([pid,absent],[pid,absent,outside])):
+              root=f'/api/admin/learning-tracks/{t["Id"]}'
+              mapped=expect("PUT",root+"/mapping",200,{"Revision":t["Revision"],"CategoryIds":[category],"SkillIds":[skill],"ProblemIds":problems},admin)
+              expect("PUT",root+"/publication",200,{"Revision":mapped["Revision"],"Publish":True},admin)
+          def learner(n):
+              a=expect("POST","/api/auth/register",201,{"FullName":f"Diagram Fixture {n}","Email":f"ci-solution-diagram-{n}@mathworld.test","Password":"CI_TEST_PASSWORD_2026"})
+              uid,token=a["Id"],a["Token"]
+              sql(f'UPDATE "Users" SET "VerifiedNotificationEmail"="Email" WHERE "Id"={uid}')
+              expect("PUT","/api/users/learning-stage",200,{"StageId":stage},token)
+              expect("PUT","/api/users/learning-track",200,{"TrackId":tid},token)
+              return uid,token
+          uid,student=learner(1)
+          uid2,other=learner(2)
+          q=f"/api/problems/{pid}/diagram"
+          s=f"/api/problems/{pid}/solution-diagram"
+          a=f"/api/admin/problems/{pid}/solution-diagram"
+          aq=f"/api/admin/problems/{pid}/diagram"
+          marker="SYNTHETIC_ANSWER_93"
+          def scene(label,ar,en):
+              return {"schemaVersion":1,"viewport":{"width":240,"height":120},
+                  "objects":[{"id":"P","type":"point","x":40,"y":50,"label":label}],
+                  "altTextAr":ar,"altTextEn":en}
+          question=scene("GIVEN","رسم اختبار السؤال","Synthetic question diagram")
+          solution=scene(marker,"اختبار حل 93",marker)
+          expect("PUT",a,200,{"Scene":solution},admin)
+          expect("PUT",aq,200,{"Scene":question},admin)
+          export=f"/api/problems/{pid}/export-content?language=en"
+          binary=f"/api/problems/{pid}/export?language=en&format="
+          def denied(token,route=export,status=403):
+              code,body=call("GET",route,token=token)
+              assert code==status,(code,body)
+              assert marker not in json.dumps(body)
+          denied(None,status=401)
+          denied(student)
+          for id in (uid,uid2):
+              expect("PUT",f"/api/admin/learners/{id}/subscription",200,{"SubscriptionType":"Premium","Reason":"CI synthetic export authorization"},admin)
+          denied(student)
+          denied(student,binary+"pdf")
+          admin_detail=expect("GET",f"/api/problems/{pid}",200,token=admin)
+          right=next(x["Id"] for x in admin_detail["Options"] if x["IsCorrect"])
+          wrong=next(x["Id"] for x in admin_detail["Options"] if not x["IsCorrect"])
+          def submit(option,token=student,scope=tid):
+              detail=expect("GET",f"/api/problems/{pid}",200,token=token)
+              return expect("POST","/api/problems/submit",200,{"ProblemId":pid,"SelectedOptionId":option,"TimeSpentSeconds":4,
+                  "PracticeScopeId":scope,"PracticeCycleVersion":detail["PracticeCycleVersion"]},token)
+          assert not submit(wrong)["IsCorrect"]
+          denied(student)
+          assert submit(right)["IsCorrect"]
+          data=expect("GET",export,200,token=student)
+          assert marker not in json.dumps(data["Diagram"])
+          assert marker in json.dumps(data["SolutionDiagram"])
+          assert data["SolutionDiagram"]["altTextAr"]==solution["altTextAr"]
+          denied(other)
+          import io,zipfile,xml.etree.ElementTree as ET
+          for language in ("ar","en"):
+              for fmt in ("pdf","docx"):
+                  route=f"/api/problems/{pid}/export?language={language}&format={fmt}"
+                  with urllib.request.urlopen(urllib.request.Request(BASE+route,headers={"Authorization":"Bearer "+student}),timeout=60) as response:
+                      raw=response.read()
+                      assert "no-store" in response.headers.get("Cache-Control","").lower()
+                  assert len(raw)>1000
+                  if fmt=="pdf":
+                      assert raw.startswith(b"%PDF-")
+                  else:
+                      with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                          xml=ET.fromstring(z.read("word/document.xml"))
+                          ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+                          text=["".join(t.text or "" for t in p.findall(".//w:t",ns)) for p in xml.findall(".//w:p",ns)]
+                          qcap=question["altTextAr" if language=="ar" else "altTextEn"]
+                          scap=solution["altTextAr" if language=="ar" else "altTextEn"]
+                          assert text.index(qcap)<text.index("الخيارات" if language=="ar" else "Options")<text.index("طريقة الحل" if language=="ar" else "Solution")<text.index(scap)
+          expect("PUT","/api/users/learning-track",200,{"TrackId":oid},student)
+          denied(student)
+          expect("PUT","/api/users/learning-track",200,{"TrackId":tid},student)
+          expect("GET",export,200,token=student)
+          reset=expect("POST","/api/users/practice/reset-solved",200,{"StageId":stage,"TrackId":tid,"ProblemId":pid},student)
+          assert reset["ResetSolved"]==1
+          denied(student)
+          assert submit(right)["IsCorrect"]
+          expect("DELETE",a,204,token=admin)
+          without=expect("GET",export,200,token=student)
+          assert without.get("SolutionDiagram") is None and without["Diagram"] is not None
+          print("PASS: premium and scoped correct-solve export guards; independent scenes; 4 binary HTTP exports; reset and absent solution scene")
+          PY
+          python3 -m py_compile tests/qa-solution-export-offline.py
+          python3 tests/qa-solution-export-offline.py
+      - name: Show limited errors
+        if: failure()
+        run: |
+          if test -f "$RUNNER_TEMP/solution-diagram-api.log"; then
+            grep -E 'Unhandled exception|fail:|error:|Database migration' "$RUNNER_TEMP/solution-diagram-api.log" | tail -n 40 || true
+          fi
+      - name: Stop temporary API
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/solution-diagram-api.pid"; then
+            kill "$(cat "$RUNNER_TEMP/solution-diagram-api.pid")" 2>/dev/null || true
+          fi
+
+# No real bank fixtures, remote database, artifacts, deployment, or persistent migration.

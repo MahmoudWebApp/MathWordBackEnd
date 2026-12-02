@@ -1,0 +1,336 @@
+{
+  "status": "OFFLINE_GEOMETRY_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "sourceAuditCommit": "b6c2aacfc4a008849326dab4d262d5ffb70bd64c",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 4,
+    "optionsRead": 16,
+    "uniqueCorrectOptionVerified": 4,
+    "geometryMathVerified": 4,
+    "viewportBoundsStaticCheck": 4,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Uses only segment/polygon v1 primitives; original questions and options unchanged. 3155 inline A–D choices are necessary because stored options are letters only. No raw SVG. Recheck source guard and actual rendering before approval; current CI on PR 249 is not a visual test of these payloads."
+  ],
+  "rows": [
+    {
+      "problemId": 2140,
+      "sourceGuard": "b4721b662d21e9e02fb47d314e6d68e4",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8549,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 8550,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 8551,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 8552,
+          "value": "7"
+        }
+      ],
+      "correctOptionId": 8552,
+      "correctValue": "7",
+      "originalStems": {
+        "Ar": "على طاولة مثلث ومربع منفصلان لا يتلامسان. كم زاوية للشكلين معاً؟",
+        "En": "A triangle and a square are on a table without touching. How many corners do the two shapes have altogether?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 84,
+                  "y": 35
+                },
+                {
+                  "x": 35,
+                  "y": 126
+                },
+                {
+                  "x": 133,
+                  "y": 126
+                }
+              ]
+            },
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 208,
+                  "y": 38
+                },
+                {
+                  "x": 296,
+                  "y": 38
+                },
+                {
+                  "x": 296,
+                  "y": 126
+                },
+                {
+                  "x": 208,
+                  "y": 126
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مثلث ومربع منفصلان، لا يتلامسان.",
+          "altTextEn": "A separate triangle and square, not touching."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2264,
+      "sourceGuard": "bb6d9d0d93a69749d251c933510bd4d9",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9045,
+          "value": "0"
+        },
+        {
+          "correct": true,
+          "id": 9046,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 9047,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9048,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 9046,
+      "correctValue": "1",
+      "originalStems": {
+        "Ar": "الشكل A له أربعة أضلاع مستقيمة متساوية وأربع زوايا قائمة. الشكل B مستطيل له ضلعان طويلان وضلعان قصيران. كم شكلاً من الشكلين مربع؟",
+        "En": "Shape A has four equal straight sides and four right angles. Shape B is a rectangle with two long and two short sides. How many of these shapes are squares?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "shape-A",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 42,
+                  "y": 54
+                },
+                {
+                  "x": 114,
+                  "y": 54
+                },
+                {
+                  "x": 114,
+                  "y": 126
+                },
+                {
+                  "x": 42,
+                  "y": 126
+                }
+              ],
+              "label": "A"
+            },
+            {
+              "id": "shape-B",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 188,
+                  "y": 54
+                },
+                {
+                  "x": 314,
+                  "y": 54
+                },
+                {
+                  "x": 314,
+                  "y": 126
+                },
+                {
+                  "x": 188,
+                  "y": 126
+                }
+              ],
+              "label": "B"
+            }
+          ],
+          "altTextAr": "الشكل A له أربعة أضلاع متساوية وأربع زوايا قائمة، والشكل B مستطيل أطول أفقياً من ارتفاعه.",
+          "altTextEn": "Shape A has four equal sides and four right angles; shape B is a rectangle wider than it is tall."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2373,
+      "sourceGuard": "0bcbca20f4dd0edc2baee433203845e9",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 9481,
+          "value": "1"
+        },
+        {
+          "correct": false,
+          "id": 9482,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 9483,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 9484,
+          "value": "4"
+        }
+      ],
+      "correctOptionId": 9481,
+      "correctValue": "1",
+      "originalStems": {
+        "Ar": "رتب طفل ثلاثة عيدان متساوية على ثلاثة أضلاع من مربع، دون أن يغلق الشكل. كم عوداً آخر من النوع نفسه يحتاج لإكمال المربع؟",
+        "En": "A child arranges three equal sticks along three sides of a square, leaving the shape open. How many more identical sticks complete the square?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "left",
+              "type": "segment",
+              "x1": 120,
+              "y1": 45,
+              "x2": 120,
+              "y2": 125
+            },
+            {
+              "id": "bottom",
+              "type": "segment",
+              "x1": 120,
+              "y1": 125,
+              "x2": 200,
+              "y2": 125
+            },
+            {
+              "id": "right",
+              "type": "segment",
+              "x1": 200,
+              "y1": 125,
+              "x2": 200,
+              "y2": 45
+            }
+          ],
+          "altTextAr": "ثلاث قطع مستقيمة متساوية الطول تشكل الجانبين والأسفل من مربع مفتوح من الأعلى.",
+          "altTextEn": "Three equal straight sticks form the left, bottom and right sides of a square open at the top."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3155,
+      "sourceGuard": "19bba3c324ff91dfb519a7df6716ea5e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12609,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 12610,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 12611,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12612,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12611,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "رتّب طفل أربعة عيدان متساوية الطول في شكل مغلق، لكن إحدى الزوايا ليست كزاوية ورقة مستطيلة. ماذا يحتاج ليصبح الشكل مربعاً؟ A: تغيير طول عود؛ B: فتح الشكل؛ C: ضبط الزوايا الأربع لتكون كزوايا الورقة؛ D: إضافة عود خامس.",
+        "En": "A child joins four equal-length sticks into a closed shape, but one corner does not match a corner of a rectangular sheet of paper. What must change to make a square? A: change a stick length; B: open the shape; C: make all four corners match the paper's corners; D: add a fifth stick."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "equal-sticks",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 116,
+                  "y": 45
+                },
+                {
+                  "x": 216,
+                  "y": 45
+                },
+                {
+                  "x": 276,
+                  "y": 125
+                },
+                {
+                  "x": 176,
+                  "y": 125
+                }
+              ]
+            }
+          ],
+          "altTextAr": "شكل رباعي مغلق بأربعة أضلاع متساوية، مائل بحيث زواياه غير قائمة.",
+          "altTextEn": "A closed quadrilateral with four equal sides, slanted so its corners are not right angles."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}

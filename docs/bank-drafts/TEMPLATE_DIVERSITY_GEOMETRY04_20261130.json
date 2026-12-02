@@ -1,0 +1,135 @@
+{
+  "status": "OFFLINE_GEOMETRY_DIVERSITY_REVISION_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "revisedCandidates": 1,
+    "allFourOriginalAndTransformedTrianglesValid": true,
+    "uniqueCorrectAnswer": true,
+    "liveKeywordMatches": 4,
+    "learnerRecords": 0,
+    "productionWrites": false
+  },
+  "rows": [
+    {
+      "problemId": 244,
+      "source": {
+        "CategoryId": 34,
+        "Id": 244,
+        "StageId": 2,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 965,
+            "order": 1,
+            "value": "21"
+          },
+          {
+            "correct": false,
+            "id": 966,
+            "order": 2,
+            "value": "23"
+          },
+          {
+            "correct": false,
+            "id": 967,
+            "order": 3,
+            "value": "18"
+          },
+          {
+            "correct": true,
+            "id": 968,
+            "order": 4,
+            "value": "20"
+          }
+        ],
+        "skills": [
+          {
+            "id": 40,
+            "primary": true
+          }
+        ],
+        "solution_hash": "a8e4ce6c0aefe9b8a12be25b09aae454",
+        "source_hash": "678a4e1ab00f07fc4ad25a16c65176c0",
+        "title_hash": "1fc9b39930ed600001e71473ab1c0a14",
+        "tracks": [
+          8
+        ]
+      },
+      "supersedes": {
+        "Ar": "في مثلثين متشابهين، يقابل ضلع طوله 6 سم ضلعاً طوله 9 سم، ويقابل ضلع آخر طوله 10 سم ضلعاً طوله $x$ في المثلث الثاني. أي قيمة لـ $x$ تجعل نسبة الضلع الثاني إلى نظيره مساوية لنسبة الضلع الأول إلى نظيره؟",
+        "En": "In two similar triangles, a 6 cm side corresponds to a 9 cm side, and a 10 cm side corresponds to a side of length $x$ in the second triangle. Which value of $x$ makes the second-to-first length ratios agree?"
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "تمييز التكبير النسبي من الزيادة الثابتة",
+          "En": "Distinguish scaling from additive enlargement"
+        },
+        "question": {
+          "Ar": "نزيد طول كل ضلع من أضلاع مثلث بمقدار 2 سم. أي مجموعة من أطوال الأضلاع الأصلية تجعل المثلث الناتج مشابهاً للمثلث الأصلي؟",
+          "En": "Each side length of a triangle is increased by 2 cm. Which set of original side lengths makes the resulting triangle similar to the original?"
+        },
+        "options": [
+          "(3,4,5)",
+          "(4,4,6)",
+          "(5,5,5)",
+          "(5,6,7)"
+        ],
+        "key": "(5,5,5)",
+        "hints": [
+          {
+            "Ar": "التشابه يتطلب تساوي نسب الأطوال المتناظرة، لا تساوي الزيادة.",
+            "En": "Similarity requires equal corresponding length ratios, not equal additive changes."
+          },
+          {
+            "Ar": "قارن النسب بين الأطوال الجديدة والقديمة لكل مجموعة.",
+            "En": "Compare new-to-old side ratios for each set."
+          }
+        ],
+        "idea": {
+          "Ar": "إضافة مقدار ثابت موجب إلى كل ضلع تحفظ التشابه فقط عندما تكون الأضلاع الأصلية متساوية.",
+          "En": "Adding the same positive amount to every side preserves similarity only when the original sides are equal."
+        },
+        "formula": "\\frac{a+2}{a}=1+\\frac2a",
+        "steps": [
+          {
+            "Ar": "لكي يبقى المثلث مشابهاً يجب أن يتساوى معامل التكبير لكل ضلع.",
+            "En": "For similarity, all sides must have the same scale factor."
+          },
+          {
+            "Ar": "إذا اختلف طول ضلعين اختلفت قيمتا $1+2/a$ لهما. أما إذا تساوت الأضلاع الثلاثة فتتساوى النسب.",
+            "En": "Different side lengths give different values of $1+2/a$. Equal side lengths give equal ratios."
+          },
+          {
+            "Ar": "المجموعة الوحيدة ذات الأضلاع الثلاثة المتساوية هي $(5,5,5)$.",
+            "En": "The only set with three equal sides is $(5,5,5)$."
+          }
+        ],
+        "sub": "\\frac75=\\frac75=\\frac75",
+        "verification": "\\frac53\\ne\\frac64,\\quad\\frac64\\ne\\frac86,\\quad\\frac75\\ne\\frac86",
+        "common": {
+          "Ar": "لا تخلط الزيادة الثابتة بالضرب بمعامل تشابه ثابت.",
+          "En": "Do not confuse a constant additive increase with multiplication by a common scale factor."
+        },
+        "reasons": [
+          {
+            "Ar": "النسب $5/3$ و$6/4$ و$7/5$ غير متساوية.",
+            "En": "The ratios $5/3$, $6/4$, and $7/5$ differ."
+          },
+          {
+            "Ar": "النسب $6/4$ و$8/6$ غير متساوية.",
+            "En": "The ratios $6/4$ and $8/6$ differ."
+          },
+          null,
+          {
+            "Ar": "النسب $7/5$ و$8/6$ و$9/7$ غير متساوية.",
+            "En": "The ratios $7/5$, $8/6$, and $9/7$ differ."
+          }
+        ]
+      },
+      "reviewStatus": "MATH_CHECKED_KEYWORD_MATCH_AND_GRADE_REVIEW_REQUIRED"
+    }
+  ],
+  "notes": [
+    "Original source guard unchanged. The proposed question tests additive versus multiplicative reasoning rather than direct scaling. Adding the same positive constant preserves side ordering, so corresponding sorted side ratios provide a valid similarity check even without explicit vertex labels. Keyword match screening is not proof of absence of semantic duplicates. Grade-eight suitability and actual schema/render checks pending. Prior proposals for 244 superseded in draft only."
+  ]
+}

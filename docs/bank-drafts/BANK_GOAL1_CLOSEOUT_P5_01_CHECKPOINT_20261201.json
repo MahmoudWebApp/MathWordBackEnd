@@ -1,0 +1,3951 @@
+{
+  "status": "P5_01_OMISSION_CANDIDATES_AND_STATIC_QUESTION_SCENES_MATERIALIZED_NOT_AUTHORIZED",
+  "baselineHead": "f71f929d66531376ba52412370d6b7cd34e27f70",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_11_CHECKPOINT_20261201.json",
+    "blob": "f51ca3b0c9d0f896fa24c8ce3b61e0ccf9ca6baa"
+  },
+  "batch": "P5-01",
+  "nextBatch": "P5-02",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+      "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+      "blob": "65a988df236a28d043088bfe13b55ff398713329"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+      "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+      "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 111,
+    "unitOnly": 9,
+    "threeFieldOmissions": 1,
+    "existingOverlayItemsMaterialized": 2,
+    "newContentEdits": 0,
+    "staticQuestionDiagramGatesClosed": 10,
+    "cumulativeP5StaticQuestionDiagramGatesClosed": 10,
+    "sceneAltTextItemsChanged": 2,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "v98-area-fraction",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+            "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5",
+            "expectedCorrectOption": "\\frac14",
+            "independentDerivation": "Triangle base 6 cm, area 24 cm²; rectangle 96 cm²; ratio 24/96=1/4. Distractors 1/8,1/2,3/4 are distinct.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Area ratio is dimensionless even though both areas have units."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "22 px/cm in both directions; half-base and full perpendicular height correct. No area or area ratio displayed.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-transfer-width",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "C",
+            "independentDerivation": "String length equals box width; same left origin and string endpoint before right edge imply box width < shelf width. Equality would reach edge, greater width would pass it; centimetres unnecessary.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "FormulaLatex",
+              "Substitution",
+              "Unit"
+            ],
+            "proposedOmissionMask": 7,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Result is a comparison choice, not a measured length.",
+              "FormulaLatex": "Grade 1 comparison by direct transfer; no numeric values or symbolic formula required.",
+              "Substitution": "Grade 1 comparison by direct transfer; no numeric values or symbolic formula required."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "String starts at left shelf edge, terminates inside; drawn box width equals string width. No numerical width or answer letter shown.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-shifted-strips",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+            "blob": "65a988df236a28d043088bfe13b55ff398713329",
+            "expectedCorrectOption": "C",
+            "independentDerivation": "Red covers tiles 1 through 3 = 3; blue 3 through 5 = 3. Both lengths equal 3w. Position does not affect length.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Answer is equality statement C, no numerical unit needed."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Both rows use five equal 56px tiles; R spans 1–3, B spans 3–5; non-colour labels. No explicit equality statement shown.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e",
+            "expectedCorrectOption": "12",
+            "independentDerivation": "Six and five readings overlap in one position: total 66+70−16=120, count 10, mean 12. 12.5 unweighted average; 13.6 double counts; 120/11≈10.9 wrong count.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Reading units unspecified; no fabricated unit."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "First six and last five span exactly one shared 30px cell labeled 16; total visible cell count is equivalent to given set structure. No mean shown.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e",
+            "expectedCorrectOption": "20",
+            "independentDerivation": "Old total 90, new 96; entering value=96−90+14=20. 6 total change, 15.2 adds mean change only, 8 reverses change.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Reading units unspecified."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Two five-day windows shifted by one cell; leaving 14 and entering unknown explicitly distinguished; no entering result.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e",
+            "expectedCorrectOption": "(-3,-4)",
+            "independentDerivation": "North unchanged −3; west component is opposite east, −4. Other choices fail sign/order transformation.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Vector components given without specified physical unit; do not infer metres."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Given vector is 25 px per component; compass arrows represent directions, not magnitudes. Improved alt states original givens and new axis order, not transformed components.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e",
+            "expectedCorrectOption": "2/5",
+            "independentDerivation": "Net displacement (0,8), length 8 m; total path 20 m; ratio 8/20=2/5. 5/2 reciprocal; 1 equates path and displacement; 1/2 uses first two legs magnitude 10 over 20.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Ratio of lengths is dimensionless."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Three connected legs at 20 px/m. Only given 6,8,6 labels; no resultant or ratio drawn.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e",
+            "expectedCorrectOption": "(7,7)",
+            "independentDerivation": "B−A=(12,8), P=A+3/4(B−A)=(7,7). AP=(9,6), PB=(3,2), ratio 3:1. Other choices displacement alone, quarter, midpoint.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Coordinate pair, no stated physical unit."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "20 px per coordinate unit, P lies exactly 3/4 of AB; no coordinate grid or P coordinate label.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+            "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74",
+            "expectedCorrectOption": "3",
+            "independentDerivation": "Component equations a+b=8 and a−b=2 give a=5,b=3. Check (5,5)+(3,−3)=(8,2). Other choices give a, 2b or wrong sign.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract basis coefficient."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "All vectors share origin and 28 px/unit. Only given vectors shown; no coefficient labels or decomposition arrows.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v117-grade-10-axis-reflected-line",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "sceneSource": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "sceneFixtureBlob": "050c6714e4cf54824f2f288a24aa9e5146539930",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+            "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74",
+            "expectedCorrectOption": "y=-2x-5",
+            "independentDerivation": "Reflection across y-axis maps (X,Y) to (−X,Y). Substitute X=−x: y=−2x−5. Other choices reflect horizontal axis, both coordinates, or neither.",
+            "scope": "reuse existing source-locked review"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Equation of a line in abstract coordinates."
+            }
+          }
+        },
+        "staticQuestionDiagramSemantics": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": "Original line endpoints satisfy y=2x−5 at 20 px/unit; reflected image not drawn or labeled.",
+          "scope": "source geometry, labels and alt text only; not rendered pixels"
+        },
+        "questionDiagramAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual multilingual visual and accessible acceptance not established"
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Policy and server-resolved digest not approved."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "Actual Web/Flutter/PDF/Word renderer tests not run."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "target": "questionFixture.scene",
+      "field": "altTextAr",
+      "before": "اتجاهات الشمال والجنوب والشرق والغرب ومتجه الإزاحة المعطى.",
+      "after": "اتجاهات البوصلة: الشرق يميناً والشمال أعلى، ومتجه الإزاحة المعطى مركبتاه شرقاً وشمالاً (4، −3). المحور الأول الجديد موجب شمالاً والثاني موجب غرباً.",
+      "reason": "Make given vector directions or components accessible in both languages without calculated result."
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "target": "questionFixture.scene",
+      "field": "altTextEn",
+      "before": "Compass directions and the supplied displacement vector.",
+      "after": "Compass directions: east right and north up. The given displacement has east and north components (4, −3). The new first positive axis points north and the second west.",
+      "reason": "Make given vector directions or components accessible in both languages without calculated result."
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "target": "questionFixture.scene",
+      "field": "altTextAr",
+      "before": "متجها الأساس u وv والمتجه المطلوب تمثيله، دون رسم معاملات التحليل.",
+      "after": "متجها الأساس u=(1، 1) وv=(1، −1)، والمتجه المعطى w=(8، 2) من أصل واحد، دون رسم معاملات التحليل.",
+      "reason": "Make given vector directions or components accessible in both languages without calculated result."
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "target": "questionFixture.scene",
+      "field": "altTextEn",
+      "before": "Basis vectors u and v and the target vector, without the decomposition coefficients.",
+      "after": "Basis vectors u=(1, 1) and v=(1, −1), and given vector w=(8, 2), with a shared origin; decomposition coefficients are not drawn.",
+      "reason": "Make given vector directions or components accessible in both languages without calculated result."
+    }
+  ],
+  "existingOverlayMaterialization": [
+    {
+      "key": "v100-transfer-width",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "انتهاء الخيط قبل الحافة الأخرى يثبت أن عرض الصندوق أصغر.",
+            "En": "The string ending before the opposite edge establishes that the box is narrower."
+          },
+          "after": {
+            "Ar": "إذا وصل الخيط إلى الحافة اليمنى لتساوى العرضان، وإذا تجاوزها لكان الصندوق أعرض. لكنه انتهى قبلها؛ لذا الصندوق أضيق.",
+            "En": "If the string reached the right edge, the widths would be equal. If it passed the edge, the box would be wider. It stops before the edge, so the box is narrower."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        },
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "CommonError"
+          ],
+          "before": {
+            "Ar": "لو كان الصندوق أعرض لتجاوز الخيط حافة الرف.",
+            "En": "A wider box would make the string extend beyond the shelf."
+          },
+          "after": {
+            "Ar": "من الأخطاء الشائعة الاعتقاد بأن المقارنة لا تجوز دون قياس بالسنتيمتر؛ يكفي نقل العرض نفسه والمقارنة من نقطة بداية مشتركة.",
+            "En": "A common mistake is to think centimetre measurements are required. Transfer the same width and compare from a shared starting edge."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_IMPORT_254_SIX_REASONING_PROBLEMS_PEDAGOGY_OVERLAY_20261201.json",
+            "blob": "96b6eee1f630ab824eac3dfb65bb0a7c69e745d0"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Steps",
+            1
+          ],
+          "before": {
+            "Ar": "مجموع القراءات العشر المختلفة $66+70-16=120$.",
+            "En": "The ten distinct readings total $66+70-16=120$."
+          },
+          "after": {
+            "Ar": "عدد مواضع القراءات في القائمة $6+5-1=10$؛ ومجموعها $66+70-16=120$ بعد عد القراءة المشتركة مرة واحدة.",
+            "En": "There are $6+5-1=10$ reading positions in the list. Their total is $66+70-16=120$ after counting the shared reading once."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+            "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "v98-area-fraction",
+        "PrimarySkillKey": "primary-triangle-area",
+        "ProposedTrackCodes": [
+          "grade-6"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 3,
+          "PrimarySkillId": 14,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            6
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نسبة مساحة مثلث إلى مستطيل",
+            "En": "Fraction of rectangle occupied by a triangle"
+          },
+          "Question": {
+            "Ar": "داخل مستطيل طوله $12\\,\\mathrm{cm}$ وعرضه $8\\,\\mathrm{cm}$ مثلث قاعدته نصف طول المستطيل وارتفاعه العمودي يساوي عرضه. أي كسر يمثل مساحة المثلث من مساحة المستطيل؟",
+            "En": "Inside a rectangle of length $12\\,\\mathrm{cm}$ and width $8\\,\\mathrm{cm}$ is a triangle whose base is half the rectangle length and whose perpendicular height equals its width. What fraction of the rectangle area is the triangle area?"
+          },
+          "Options": [
+            {
+              "LatexCode": "\\frac18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينصف مرة إضافية.",
+                "En": "halves again."
+              }
+            },
+            {
+              "LatexCode": "\\frac14",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "\\frac12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل عامل النصف.",
+                "En": "omits triangle half."
+              }
+            },
+            {
+              "LatexCode": "\\frac34",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "المساحة المتبقية.",
+                "En": "remaining area."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب قاعدة المثلث أولاً.",
+              "En": "Find the triangle base first."
+            },
+            {
+              "Ar": "اقسم مساحة المثلث على مساحة المستطيل.",
+              "En": "Divide triangle area by rectangle area."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "نستخدم مساحة المثلث، أي نصف حاصل ضرب القاعدة في الارتفاع العمودي.",
+              "En": "Use triangle area, half the product of base and perpendicular height."
+            },
+            "FormulaLatex": "r=\\frac{bh}{2lw}",
+            "Steps": [
+              {
+                "Ar": "القاعدة $6$، ومساحة المثلث $24$، ومساحة المستطيل $96$. النسبة $\\frac{24}{96}=\\frac14$.",
+                "En": "Base $6$, triangle area $24$, rectangle area $96$. Fraction $\\frac{24}{96}=\\frac14$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r=\\frac{6\\times8}{2\\times12\\times8}=\\frac{1}{4}$",
+              "En": "$r=\\frac{6\\times8}{2\\times12\\times8}=\\frac{1}{4}$"
+            },
+            "Result": {
+              "Ar": "$\\frac14$",
+              "En": "$\\frac14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$4\\times24=96$.",
+              "En": "$4\\times24=96$."
+            },
+            "CommonError": {
+              "Ar": "ينصف مرة إضافية.",
+              "En": "halves again."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v100-transfer-width",
+        "PrimarySkillKey": "length",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 321,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "هل يتّسع الرف للصندوق؟",
+            "En": "Will the box fit on the shelf?"
+          },
+          "Question": {
+            "Ar": "قصّت ريم خيطًا بطول عرض صندوق. مدّت الخيط مستقيمًا دون شدّه من الحافة اليسرى لرفّ فارغ. انتهى الخيط قبل الحافة اليمنى. أي عبارة تصف عرض الصندوق؟\nA: أكبر من عرض الرف؛ B: يساوي عرض الرف؛ C: أصغر من عرض الرف؛ D: لا يمكن المقارنة دون معرفة العرض بالسنتيمتر",
+            "En": "Reem cuts a string as long as a box is wide. She lays it straight across an empty shelf from its left edge, without stretching it. The string ends before the right edge. How does the box’s width compare with the shelf’s width?\nA: Wider than the shelf; B: As wide as the shelf; C: Narrower than the shelf; D: The widths can only be compared by measuring in centimetres"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لو كان الصندوق أعرض لتجاوز الخيط حافة الرف.",
+                "En": "A wider box would make the string extend beyond the shelf."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لو تساويا لوصل الخيط إلى الحافة الأخرى.",
+                "En": "Equal widths would make the string reach the opposite edge."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "تكفي مقارنة النهايتين دون معرفة العدد بالسنتيمتر.",
+                "En": "Comparing endpoints is sufficient without a numerical measurement."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ماذا يمثّل طول الخيط؟",
+              "En": "What does the string’s length stand for?"
+            },
+            {
+              "Ar": "ابدأ من الحافة نفسها وتخيّل أيّ الطولين ينتهي أولًا.",
+              "En": "Start at the same edge and picture which length ends first."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "المقارنة غير المباشرة بنقل طول ثابت",
+              "En": "Indirect comparison by transferring a fixed length"
+            },
+            "FormulaLatex": "",
+            "Steps": [
+              {
+                "Ar": "طول الخيط يساوي عرض الصندوق. عندما بدأ الخيط عند حافة الرف انتهى قبل الحافة الأخرى، فبقي جزء من عرض الرف. إذن عرض الصندوق أصغر. نستطيع ترتيب الطولين حتى إن لم نعرف عدد السنتيمترات.",
+                "En": "The string represents the full width of the box. Starting at the shelf’s edge, the string leaves some width uncovered. The box is therefore narrower. Comparing the endpoints tells us the order even without a measurement in centimetres."
+              }
+            ],
+            "Substitution": {
+              "Ar": "",
+              "En": ""
+            },
+            "Result": {
+              "Ar": "$C$",
+              "En": "$C$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "إذا وصل الخيط إلى الحافة اليمنى لتساوى العرضان، وإذا تجاوزها لكان الصندوق أعرض. لكنه انتهى قبلها؛ لذا الصندوق أضيق.",
+              "En": "If the string reached the right edge, the widths would be equal. If it passed the edge, the box would be wider. It stops before the edge, so the box is narrower."
+            },
+            "CommonError": {
+              "Ar": "من الأخطاء الشائعة الاعتقاد بأن المقارنة لا تجوز دون قياس بالسنتيمتر؛ يكفي نقل العرض نفسه والمقارنة من نقطة بداية مشتركة.",
+              "En": "A common mistake is to think centimetre measurements are required. Transfer the same width and compare from a shared starting edge."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "v101-shifted-strips",
+        "PrimarySkillKey": "length",
+        "ProposedTrackCodes": [
+          "grade-1"
+        ],
+        "Content": {
+          "StageId": 1,
+          "CategoryId": 82,
+          "PrimarySkillId": 321,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            1
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "شريطان على صفّ من البلاطات",
+            "En": "Strips on a row of tiles"
+          },
+          "Question": {
+            "Ar": "يغطي شريط أحمر البلاطات الأولى والثانية والثالثة كاملة. ويغطي شريط أزرق البلاطات الثالثة والرابعة والخامسة كاملة في صفّ آخر مماثل. البلاطات متساوية العرض. أي عبارة صحيحة؟\nA: الأزرق أطول ببلاطتين؛ B: الأحمر أطول ببلاطتين؛ C: لهما الطول نفسه؛ D: الأزرق أطول ببلاطة واحدة",
+            "En": "A red strip covers all of tiles one, two and three in a row. A blue strip covers all of tiles three, four and five in an identical row. The tiles have equal widths. Which statement is true?\nA: Blue is two tiles longer; B: Red is two tiles longer; C: They have the same length; D: Blue is one tile longer"
+          },
+          "Options": [
+            {
+              "LatexCode": "A",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "عدّ رقم البلاطة الأخيرة بدلاً من عدد البلاطات المغطاة.",
+                "En": "Uses the final tile number rather than the number covered."
+              }
+            },
+            {
+              "LatexCode": "B",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "كلاهما يغطي ثلاث بلاطات لا خمساً مقابل ثلاث.",
+                "En": "Both cover three tiles, not five versus three."
+              }
+            },
+            {
+              "LatexCode": "C",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "D",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "بداية الشريط في موضع مختلف لا تزيد طوله.",
+                "En": "Starting at a different position does not increase length."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عُدّ البلاطات التي يغطيها كل شريط.",
+              "En": "Count the tiles covered by each strip."
+            },
+            {
+              "Ar": "هل يتغير طول الشريط عندما ننقله إلى مكان آخر؟",
+              "En": "Does sliding a strip along a row change its length?"
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "مقارنة الأطوال بعدد الوحدات التي تغطيها",
+              "En": "Comparing the number of equal units spanned"
+            },
+            "FormulaLatex": "L_R=L_B=3w",
+            "Steps": [
+              {
+                "Ar": "يغطي كل شريط ثلاث بلاطات كاملة. عرض البلاطة هو نفسه في الصفّين، إذن الطولان متساويان. ينتهي الأزرق عند بلاطة رقمها أكبر لأنه بدأ من مكان مختلف.",
+                "En": "Each strip spans three whole tiles of the same width. Their lengths are equal. Blue ends at a higher-numbered tile because it starts farther along its row."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3=3$",
+              "En": "$3=3$"
+            },
+            "Result": {
+              "Ar": "$C$",
+              "En": "$C$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "كل شريط يغطي ثلاث بلاطات متساوية.",
+              "En": "Each strip covers three equal tiles."
+            },
+            "CommonError": {
+              "Ar": "عدّ رقم البلاطة الأخيرة بدلاً من عدد البلاطات المغطاة.",
+              "En": "Uses the final tile number rather than the number covered."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v115-grade-10-overlap-shared-observation",
+        "PrimarySkillKey": "secondary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 35,
+          "PrimarySkillId": 53,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "قراءة تظهر في مجموعتين",
+            "En": "One reading in both groups"
+          },
+          "Question": {
+            "Ar": "متوسط القراءات الست الأولى من قائمة هو $11$، ومتوسط القراءات الخمس الأخيرة $14$. تشترك المجموعتان في قراءة واحدة قيمتها $16$ وتغطيان القائمة كلها. ما متوسط القائمة؟",
+            "En": "The first six readings average $11$ and the last five average $14$. They share just one reading, valued at $16$, and together cover the list. What is the overall mean?"
+          },
+          "Options": [
+            {
+              "LatexCode": "12.5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+                "En": "Averages the group means directly."
+              }
+            },
+            {
+              "LatexCode": "13.6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يصحّح العدد ويترك القراءة مكررة في المجموع.",
+                "En": "Corrects the count but double-counts the shared reading."
+              }
+            },
+            {
+              "LatexCode": "12",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "10.9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقسم المجموع المصحح على أحد عشر ويقرّب.",
+                "En": "Divides the corrected total by eleven and rounds."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حوّل كل متوسط إلى مجموع.",
+              "En": "Recover each subtotal."
+            },
+            {
+              "Ar": "صحّح عدد القراءات ومجموعها عند دمج القائمتين.",
+              "En": "Correct both count and total for the overlap."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حوّل كل متوسط إلى مجموع.",
+              "En": "Recover each subtotal."
+            },
+            "FormulaLatex": "\\bar x=(6a+5b-c)/(6+5-1)",
+            "Steps": [
+              {
+                "Ar": "المجموعان $66$ و$70$ يشملان القراءة $16$ مرتين.",
+                "En": "Both subtotals, $66$ and $70$, include the shared $16$."
+              },
+              {
+                "Ar": "عدد مواضع القراءات في القائمة $6+5-1=10$؛ ومجموعها $66+70-16=120$ بعد عد القراءة المشتركة مرة واحدة.",
+                "En": "There are $6+5-1=10$ reading positions in the list. Their total is $66+70-16=120$ after counting the shared reading once."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$120/10=12$",
+              "En": "$120/10=12$"
+            },
+            "Result": {
+              "Ar": "$12$",
+              "En": "$12$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المجموع الفريد مع نسخة إضافية من القراءة المشتركة يساوي $120+16=136$، وهو مجموع المجموعين.",
+              "En": "Adding one extra copy to the unique total gives $120+16=136$, the sum of both subtotals."
+            },
+            "CommonError": {
+              "Ar": "يأخذ متوسط المتوسطين مباشرة.",
+              "En": "Averages the group means directly."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v115-grade-10-rolling-window",
+        "PrimarySkillKey": "secondary-arithmetic-mean",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 35,
+          "PrimarySkillId": 53,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نافذة قياس متحركة",
+            "En": "A moving measurement window"
+          },
+          "Question": {
+            "Ar": "متوسط قياسات خمسة أيام متتالية هو $18$. عند حساب متوسط الأيام الخمسة ابتداءً من اليوم التالي، حُذف القياس $14$ وأضيف قياس جديد، فارتفع المتوسط إلى $19.2$. ما قيمة القياس الجديد؟",
+            "En": "Five consecutive daily readings average $18$. Moving the five-day window forward one day removes $14$ and adds a new reading, raising the mean to $19.2$. What reading entered?"
+          },
+          "Options": [
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "هذا تغير المجموع فقط.",
+                "En": "This is just the change in total."
+              }
+            },
+            {
+              "LatexCode": "15.2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضيف تغير المتوسط إلى القراءة الخارجة.",
+                "En": "Adds the mean change to the leaving reading."
+              }
+            },
+            {
+              "LatexCode": "20",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "8",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس اتجاه تغير المجموع.",
+                "En": "Reverses the direction of the change."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "عدد القيم في النافذة ثابت.",
+              "En": "The window size stays fixed."
+            },
+            {
+              "Ar": "حوّل تغير المتوسط إلى تغير المجموع.",
+              "En": "Convert the change in mean into a change in total."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "عدد القيم في النافذة ثابت.",
+              "En": "The window size stays fixed."
+            },
+            "FormulaLatex": "x-14=5(19.2-18)",
+            "Steps": [
+              {
+                "Ar": "ارتفع المجموع بمقدار $5\\times1.2=6$.",
+                "En": "The sum increased by $5\\times1.2=6$."
+              },
+              {
+                "Ar": "القراءة الداخلة أكبر من الخارجة بست وحدات.",
+                "En": "The entering reading exceeds the leaving one by six units."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$14+6=20$",
+              "En": "$14+6=20$"
+            },
+            "Result": {
+              "Ar": "$20$",
+              "En": "$20$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المجموع الجديد $90-14+20=96$ ومتوسطه $19.2$.",
+              "En": "The new total is $90-14+20=96$, giving mean $19.2$."
+            },
+            "CommonError": {
+              "Ar": "يعكس اتجاه تغير المجموع.",
+              "En": "Reverses the direction of the change."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-rotated-basis",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مركبتان بعد تدوير المحورين",
+            "En": "Components after rotating axes"
+          },
+          "Question": {
+            "Ar": "إزاحة مركبتاها شرقاً وشمالاً $(4,-3)$. اختير محور أول موجب نحو الشمال ومحور ثانٍ موجب نحو الغرب. ما مركبتا الإزاحة وفق الترتيب الجديد؟",
+            "En": "A displacement has east and north components $(4,-3)$. New positive axes point north first and west second. What are the displacement components in the new order?"
+          },
+          "Options": [
+            {
+              "LatexCode": "(-3,4)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبدّل الترتيب ويهمل عكس الشرق.",
+                "En": "Swaps order without reversing east."
+              }
+            },
+            {
+              "LatexCode": "(3,-4)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الشمال أيضاً.",
+                "En": "Reverses north as well."
+              }
+            },
+            {
+              "LatexCode": "(4,-3)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي المحورين الأصليين.",
+                "En": "Keeps the original axes."
+              }
+            },
+            {
+              "LatexCode": "(-3,-4)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+              "En": "Write down the positive direction of each new axis."
+            },
+            {
+              "Ar": "الغرب عكس الشرق.",
+              "En": "West is the opposite of east."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب الاتجاه الموجب لكل محور جديد.",
+              "En": "Write down the positive direction of each new axis."
+            },
+            "FormulaLatex": "(u_N,u_W)=(u_N,-u_E)",
+            "Steps": [
+              {
+                "Ar": "المركبة على محور الشمال تبقى $-3$ وتصبح الأولى.",
+                "En": "The north component remains $-3$ and comes first."
+              },
+              {
+                "Ar": "أربع وحدات شرقاً تعني $-4$ على محور الغرب.",
+                "En": "Four units east means $-4$ along the west axis."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(u_N,u_W)=(-3,-4)$",
+              "En": "$(u_N,u_W)=(-3,-4)$"
+            },
+            "Result": {
+              "Ar": "$(-3,-4)$",
+              "En": "$(-3,-4)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "المركبتان الجديدتان تصفان ثلاث وحدات جنوباً وأربعاً شرقاً كما في الوصف الأصلي.",
+              "En": "The new components still describe three units south and four east."
+            },
+            "CommonError": {
+              "Ar": "يبقي المحورين الأصليين.",
+              "En": "Keeps the original axes."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-return-path-efficiency",
+        "PrimarySkillKey": "magnitude",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 339,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "المسافة والإزاحة",
+            "En": "Distance and displacement"
+          },
+          "Question": {
+            "Ar": "يسير روبوت $6$ م شرقاً ثم $8$ م شمالاً ثم $6$ م غرباً. ما نسبة مقدار الإزاحة النهائية إلى طول المسار المقطوع؟",
+            "En": "A robot travels $6$ m east, $8$ m north, and $6$ m west. What is the ratio of final displacement magnitude to distance travelled?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب النسبة.",
+                "En": "Inverts the ratio."
+              }
+            },
+            {
+              "LatexCode": "2/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي بين الإزاحة وطول المسار.",
+                "En": "Equates displacement and path length."
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم مقدار الإزاحة بعد مرحلتين فقط.",
+                "En": "Uses the displacement magnitude after only two legs."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+              "En": "Find path length by adding the leg lengths."
+            },
+            {
+              "Ar": "اجمع الإزاحات مع مراعاة الاتجاه قبل حساب مقدارها.",
+              "En": "Add directed displacements before finding the magnitude."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "احسب طول المسار بجمع أطوال مراحله.",
+              "En": "Find path length by adding the leg lengths."
+            },
+            "FormulaLatex": "r=\\|d\\|/L",
+            "Steps": [
+              {
+                "Ar": "تلغي الحركتان الأفقيتان إحداهما الأخرى فتبقى إزاحة مقدارها $8$ م.",
+                "En": "The horizontal movements cancel, leaving a displacement of magnitude $8$ m."
+              },
+              {
+                "Ar": "طول المسار $6+8+6=20$ م.",
+                "En": "The path length is $6+8+6=20$ m."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$8/20=2/5$",
+              "En": "$8/20=2/5$"
+            },
+            "Result": {
+              "Ar": "$2/5$",
+              "En": "$2/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "تقع نقطة النهاية على بعد ثمانية أمتار شمال البداية، رغم قطع عشرين متراً.",
+              "En": "The endpoint is eight metres north of the start despite twenty metres of travel."
+            },
+            "CommonError": {
+              "Ar": "يقلب النسبة.",
+              "En": "Inverts the ratio."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-fractional-segment",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نقطة تقسم قطعة بنسبة",
+            "En": "Internal division of a segment"
+          },
+          "Question": {
+            "Ar": "تقع $P$ على القطعة من $A=(-2,1)$ إلى $B=(10,9)$ بحيث $AP:PB=3:1$. ما إحداثيا $P$؟",
+            "En": "Point $P$ lies on the segment from $A=(-2,1)$ to $B=(10,9)$ with $AP:PB=3:1$. Find its coordinates."
+          },
+          "Options": [
+            {
+              "LatexCode": "(7,7)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(9,6)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي الإزاحة بدلاً من إحداثيي النقطة.",
+                "En": "Gives the displacement instead of the point."
+              }
+            },
+            {
+              "LatexCode": "(1,3)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يأخذ ربع القطعة من البداية.",
+                "En": "Takes one quarter from the start."
+              }
+            },
+            {
+              "LatexCode": "(4,5)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحسب المنتصف.",
+                "En": "Finds the midpoint."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+              "En": "Determine the fraction of the entire segment represented by $AP$."
+            },
+            {
+              "Ar": "أضف جزء الإزاحة المناسب إلى نقطة البداية.",
+              "En": "Add that fraction of the displacement to the starting point."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الكسر الذي يشكّله $AP$ من القطعة الكاملة.",
+              "En": "Determine the fraction of the entire segment represented by $AP$."
+            },
+            "FormulaLatex": "P=A+\\frac34(B-A)",
+            "Steps": [
+              {
+                "Ar": "الإزاحة من $A$ إلى $B$ هي $(12,8)$.",
+                "En": "The displacement from $A$ to $B$ is $(12,8)$."
+              },
+              {
+                "Ar": "ثلاثة أرباعها $(9,6)$، نضيفها إلى $A$.",
+                "En": "Three quarters of it is $(9,6)$, which is added to $A$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(-2,1)+(9,6)=(7,7)$",
+              "En": "$(-2,1)+(9,6)=(7,7)$"
+            },
+            "Result": {
+              "Ar": "$(7,7)$",
+              "En": "$(7,7)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "الإزاحتان $(9,6)$ و$(3,2)$ لهما الاتجاه نفسه ونسبتهما ثلاثة إلى واحد.",
+              "En": "The displacements $(9,6)$ and $(3,2)$ point the same way and have ratio three to one."
+            },
+            "CommonError": {
+              "Ar": "يحسب المنتصف.",
+              "En": "Finds the midpoint."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v116-grade-10-basis-decomposition",
+        "PrimarySkillKey": "vector-components",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 340,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تفكيك متجه على اتجاهين",
+            "En": "Resolving along two directions"
+          },
+          "Question": {
+            "Ar": "إذا كان $u=(1,1)$ و$v=(1,-1)$ و$(8,2)=au+bv$، فما قيمة $b$؟",
+            "En": "If $u=(1,1)$, $v=(1,-1)$ and $(8,2)=au+bv$, what is $b$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي معامل الاتجاه الأول.",
+                "En": "Gives the first direction's coefficient."
+              }
+            },
+            {
+              "LatexCode": "3",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتوقف قبل القسمة على اثنين.",
+                "En": "Stops before dividing by two."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+                "En": "Reverses one side of the subtraction only."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اكتب معادلة لكل مركبة.",
+              "En": "Write one equation per component."
+            },
+            {
+              "Ar": "اطرح معادلة المركبة الرأسية من معادلة الأفقية.",
+              "En": "Subtract the vertical-component equation from the horizontal one."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اكتب معادلة لكل مركبة.",
+              "En": "Write one equation per component."
+            },
+            "FormulaLatex": "(a+b,a-b)=(8,2)",
+            "Steps": [
+              {
+                "Ar": "المعادلتان هما $a+b=8$ و$a-b=2$.",
+                "En": "The equations are $a+b=8$ and $a-b=2$."
+              },
+              {
+                "Ar": "بطرح الثانية من الأولى نحصل على $2b=6$.",
+                "En": "Subtracting the second from the first gives $2b=6$."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$b=6/2=3$",
+              "En": "$b=6/2=3$"
+            },
+            "Result": {
+              "Ar": "$3$",
+              "En": "$3$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "نعوّض $5u+3v=(5,5)+(3,-3)=(8,2)$.",
+              "En": "Substitute $5u+3v=(5,5)+(3,-3)=(8,2)$."
+            },
+            "CommonError": {
+              "Ar": "يعكس ترتيب الطرح دون عكس الطرف الآخر.",
+              "En": "Reverses one side of the subtraction only."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v117-grade-10-axis-reflected-line",
+        "PrimarySkillKey": "coordinate-lines",
+        "ProposedTrackCodes": [
+          "grade-10"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 329,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            10
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "صورة مستقيم في محور رأسي",
+            "En": "Reflecting a line in the vertical axis"
+          },
+          "Question": {
+            "Ar": "ينعكس المستقيم $y=2x-5$ في محور $y$. ما معادلة صورته؟",
+            "En": "The line $y=2x-5$ is reflected across the $y$-axis. What is the equation of its image?"
+          },
+          "Options": [
+            {
+              "LatexCode": "y=-2x-5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "y=-2x+5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "ينفذ انعكاساً في المحور الأفقي.",
+                "En": "Reflects across the horizontal axis."
+              }
+            },
+            {
+              "LatexCode": "y=2x+5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس إشارتي الإحداثيين.",
+                "En": "Reverses both coordinates."
+              }
+            },
+            {
+              "LatexCode": "y=2x-5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يبقي المستقيم كما هو.",
+                "En": "Leaves the line unchanged."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "حدّد الإحداثي الذي تتغير إشارته.",
+              "En": "Identify which coordinate changes sign."
+            },
+            {
+              "Ar": "نقطة الصورة $(x,y)$ تقابل الأصل $(-x,y)$.",
+              "En": "An image point $(x,y)$ comes from $(-x,y)$."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "حدّد الإحداثي الذي تتغير إشارته.",
+              "En": "Identify which coordinate changes sign."
+            },
+            "FormulaLatex": "y=2(-x)-5",
+            "Steps": [
+              {
+                "Ar": "نعوّض $-x$ عن الإحداثي الأفقي في معادلة الأصل.",
+                "En": "Replace the original horizontal coordinate by $-x$."
+              },
+              {
+                "Ar": "يتغير الميل من $2$ إلى $-2$ ويبقى المقطع الرأسي ثابتاً.",
+                "En": "The slope changes from $2$ to $-2$ and the vertical intercept stays fixed."
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2(-x)-5=-2x-5$",
+              "En": "$2(-x)-5=-2x-5$"
+            },
+            "Result": {
+              "Ar": "$y=-2x-5$",
+              "En": "$y=-2x-5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "النقطة $(1,-3)$ تنعكس إلى $(-1,-3)$ التي تحقق معادلة الصورة.",
+              "En": "Point $(1,-3)$ maps to $(-1,-3)$, which satisfies the image equation."
+            },
+            "CommonError": {
+              "Ar": "يبقي المستقيم كما هو.",
+              "En": "Leaves the line unchanged."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "v98-area-fraction",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Area ratio is dimensionless even though both areas have units."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_UNIT_OMISSION_INDEPENDENT_REVIEW_BATCH01_12_20261201.json",
+        "blob": "b418d8b312c17e27544429c1cd2db4566f176ca5"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v100-transfer-width",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "FormulaLatex",
+        "Substitution",
+        "Unit"
+      ],
+      "proposedOmissionMask": 7,
+      "rationale": {
+        "Unit": "Result is a comparison choice, not a measured length.",
+        "FormulaLatex": "Grade 1 comparison by direct transfer; no numeric values or symbolic formula required.",
+        "Substitution": "Grade 1 comparison by direct transfer; no numeric values or symbolic formula required."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "v101-shifted-strips",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_01_20261201.json",
+      "sourceBlob": "0d2a9eac8eb6ce91a6ebc1c36ea2dcab9ce6dbde",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Answer is equality statement C, no numerical unit needed."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH02_18_20261201.json",
+        "blob": "65a988df236a28d043088bfe13b55ff398713329"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-overlap-shared-observation",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Reading units unspecified; no fabricated unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v115-grade-10-rolling-window",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Reading units unspecified."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-rotated-basis",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_03_20261201.json",
+      "sourceBlob": "3f96075d8620daf1373b2beb0c541ec91c745d9c",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Vector components given without specified physical unit; do not infer metres."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-return-path-efficiency",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Ratio of lengths is dimensionless."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-fractional-segment",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Coordinate pair, no stated physical unit."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH04_18_20261201.json",
+        "blob": "39957d70c74c0f23a310f65db43faf73d7032f6e"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v116-grade-10-basis-decomposition",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract basis coefficient."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+        "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v117-grade-10-axis-reflected-line",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_04_20261201.json",
+      "sourceBlob": "5ca6ce1e7e7aec30c12c8f1fc1de47ae5f42a944",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Equation of a line in abstract coordinates."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH05_18_20261201.json",
+        "blob": "2dc64c383f734b31115858192d0f8fd3cf630d74"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "questionFixtures": [
+    {
+      "draftKey": "v98-area-fraction",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_CHROMIUM_BOUNDS_PATCHES_20261201.json",
+        "blob": "5a35352e4152cb34c6571c5a49a61d35955a3875"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 390,
+          "height": 280
+        },
+        "objects": [
+          {
+            "id": "rect",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 47
+              },
+              {
+                "x": 312,
+                "y": 47
+              },
+              {
+                "x": 312,
+                "y": 223
+              },
+              {
+                "x": 48,
+                "y": 223
+              }
+            ]
+          },
+          {
+            "id": "tri",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 48,
+                "y": 223
+              },
+              {
+                "x": 180,
+                "y": 223
+              },
+              {
+                "x": 110,
+                "y": 47
+              }
+            ]
+          },
+          {
+            "id": "baseHalf",
+            "type": "segment",
+            "x1": 48,
+            "y1": 246,
+            "x2": 180,
+            "y2": 246,
+            "label": "6 cm"
+          },
+          {
+            "id": "full",
+            "type": "segment",
+            "x1": 48,
+            "y1": 29,
+            "x2": 312,
+            "y2": 29,
+            "label": "12 cm"
+          },
+          {
+            "id": "height",
+            "type": "segment",
+            "x1": 330,
+            "y1": 47,
+            "x2": 330,
+            "y2": 223,
+            "label": "8 cm"
+          }
+        ],
+        "altTextAr": "مستطيل 12 في 8 سم، بداخله مثلث قاعدته نصف طول المستطيل وارتفاعه يساوي عرضه.",
+        "altTextEn": "A 12 by 8 cm rectangle containing a triangle whose base is half the rectangle length and altitude equals its width."
+      }
+    },
+    {
+      "draftKey": "v100-transfer-width",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "shelf",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 65
+              },
+              {
+                "x": 330,
+                "y": 65
+              },
+              {
+                "x": 330,
+                "y": 110
+              },
+              {
+                "x": 30,
+                "y": 110
+              }
+            ]
+          },
+          {
+            "id": "string",
+            "type": "segment",
+            "x1": 30,
+            "y1": 88,
+            "x2": 232,
+            "y2": 88
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 30,
+            "y": 88
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 232,
+            "y": 88
+          },
+          {
+            "id": "box",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 150
+              },
+              {
+                "x": 232,
+                "y": 150
+              },
+              {
+                "x": 232,
+                "y": 215
+              },
+              {
+                "x": 30,
+                "y": 215
+              }
+            ]
+          },
+          {
+            "id": "width",
+            "type": "segment",
+            "x1": 30,
+            "y1": 236,
+            "x2": 232,
+            "y2": 236
+          }
+        ],
+        "altTextAr": "خيط بطول عرض الصندوق، موضوع من حافة الرف اليسرى، وينتهي قبل الحافة اليمنى. عرض الصندوق ممثل أسفل الرف.",
+        "altTextEn": "String equal to the box width starts at the left shelf edge and ends before its right edge. Box width shown below."
+      }
+    },
+    {
+      "draftKey": "v101-shifted-strips",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_V94_V106_BATCH05_OFFLINE_20261201.json",
+        "blob": "804061e37db4051255747e69e139cb7499ad2bbd"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "a0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 40,
+                "y": 48
+              },
+              {
+                "x": 96,
+                "y": 48
+              },
+              {
+                "x": 96,
+                "y": 96
+              },
+              {
+                "x": 40,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 40,
+                "y": 148
+              },
+              {
+                "x": 96,
+                "y": 148
+              },
+              {
+                "x": 96,
+                "y": 196
+              },
+              {
+                "x": 40,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an0",
+            "type": "point",
+            "x": 61,
+            "y": 74,
+            "label": "1"
+          },
+          {
+            "id": "bn0",
+            "type": "point",
+            "x": 61,
+            "y": 174,
+            "label": "1"
+          },
+          {
+            "id": "a1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 96,
+                "y": 48
+              },
+              {
+                "x": 152,
+                "y": 48
+              },
+              {
+                "x": 152,
+                "y": 96
+              },
+              {
+                "x": 96,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 96,
+                "y": 148
+              },
+              {
+                "x": 152,
+                "y": 148
+              },
+              {
+                "x": 152,
+                "y": 196
+              },
+              {
+                "x": 96,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an1",
+            "type": "point",
+            "x": 117,
+            "y": 74,
+            "label": "2"
+          },
+          {
+            "id": "bn1",
+            "type": "point",
+            "x": 117,
+            "y": 174,
+            "label": "2"
+          },
+          {
+            "id": "a2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 152,
+                "y": 48
+              },
+              {
+                "x": 208,
+                "y": 48
+              },
+              {
+                "x": 208,
+                "y": 96
+              },
+              {
+                "x": 152,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 152,
+                "y": 148
+              },
+              {
+                "x": 208,
+                "y": 148
+              },
+              {
+                "x": 208,
+                "y": 196
+              },
+              {
+                "x": 152,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an2",
+            "type": "point",
+            "x": 173,
+            "y": 74,
+            "label": "3"
+          },
+          {
+            "id": "bn2",
+            "type": "point",
+            "x": 173,
+            "y": 174,
+            "label": "3"
+          },
+          {
+            "id": "a3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 208,
+                "y": 48
+              },
+              {
+                "x": 264,
+                "y": 48
+              },
+              {
+                "x": 264,
+                "y": 96
+              },
+              {
+                "x": 208,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 208,
+                "y": 148
+              },
+              {
+                "x": 264,
+                "y": 148
+              },
+              {
+                "x": 264,
+                "y": 196
+              },
+              {
+                "x": 208,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an3",
+            "type": "point",
+            "x": 229,
+            "y": 74,
+            "label": "4"
+          },
+          {
+            "id": "bn3",
+            "type": "point",
+            "x": 229,
+            "y": 174,
+            "label": "4"
+          },
+          {
+            "id": "a4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 264,
+                "y": 48
+              },
+              {
+                "x": 320,
+                "y": 48
+              },
+              {
+                "x": 320,
+                "y": 96
+              },
+              {
+                "x": 264,
+                "y": 96
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 264,
+                "y": 148
+              },
+              {
+                "x": 320,
+                "y": 148
+              },
+              {
+                "x": 320,
+                "y": 196
+              },
+              {
+                "x": 264,
+                "y": 196
+              }
+            ]
+          },
+          {
+            "id": "an4",
+            "type": "point",
+            "x": 285,
+            "y": 74,
+            "label": "5"
+          },
+          {
+            "id": "bn4",
+            "type": "point",
+            "x": 285,
+            "y": 174,
+            "label": "5"
+          },
+          {
+            "id": "red",
+            "type": "segment",
+            "x1": 40,
+            "y1": 32,
+            "x2": 208,
+            "y2": 32,
+            "label": "R"
+          },
+          {
+            "id": "blue",
+            "type": "segment",
+            "x1": 152,
+            "y1": 132,
+            "x2": 320,
+            "y2": 132,
+            "label": "B"
+          }
+        ],
+        "altTextAr": "صفان من خمس بلاطات متساوية، الشريط R يغطي 1 إلى 3 والشريط B يغطي 3 إلى 5. R أحمر وB أزرق، ولا يعتمد التمييز على اللون.",
+        "altTextEn": "Two rows of five equal tiles. Strip R covers 1–3, strip B covers 3–5. R means red and B blue; distinction does not depend on colour."
+      }
+    },
+    {
+      "draftKey": "growth-v115-grade-10-overlap-shared-observation",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "cell0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 30,
+                "y": 110
+              },
+              {
+                "x": 60,
+                "y": 110
+              },
+              {
+                "x": 60,
+                "y": 145
+              },
+              {
+                "x": 30,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 60,
+                "y": 110
+              },
+              {
+                "x": 90,
+                "y": 110
+              },
+              {
+                "x": 90,
+                "y": 145
+              },
+              {
+                "x": 60,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 90,
+                "y": 110
+              },
+              {
+                "x": 120,
+                "y": 110
+              },
+              {
+                "x": 120,
+                "y": 145
+              },
+              {
+                "x": 90,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 120,
+                "y": 110
+              },
+              {
+                "x": 150,
+                "y": 110
+              },
+              {
+                "x": 150,
+                "y": 145
+              },
+              {
+                "x": 120,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 150,
+                "y": 110
+              },
+              {
+                "x": 180,
+                "y": 110
+              },
+              {
+                "x": 180,
+                "y": 145
+              },
+              {
+                "x": 150,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell5",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 110
+              },
+              {
+                "x": 210,
+                "y": 110
+              },
+              {
+                "x": 210,
+                "y": 145
+              },
+              {
+                "x": 180,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell6",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 210,
+                "y": 110
+              },
+              {
+                "x": 240,
+                "y": 110
+              },
+              {
+                "x": 240,
+                "y": 145
+              },
+              {
+                "x": 210,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell7",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 240,
+                "y": 110
+              },
+              {
+                "x": 270,
+                "y": 110
+              },
+              {
+                "x": 270,
+                "y": 145
+              },
+              {
+                "x": 240,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell8",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 270,
+                "y": 110
+              },
+              {
+                "x": 300,
+                "y": 110
+              },
+              {
+                "x": 300,
+                "y": 145
+              },
+              {
+                "x": 270,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "cell9",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 300,
+                "y": 110
+              },
+              {
+                "x": 330,
+                "y": 110
+              },
+              {
+                "x": 330,
+                "y": 145
+              },
+              {
+                "x": 300,
+                "y": 145
+              }
+            ]
+          },
+          {
+            "id": "shared",
+            "type": "point",
+            "x": 195,
+            "y": 127,
+            "label": "16"
+          },
+          {
+            "id": "first",
+            "type": "segment",
+            "x1": 30,
+            "y1": 85,
+            "x2": 210,
+            "y2": 85,
+            "label": "6"
+          },
+          {
+            "id": "last",
+            "type": "segment",
+            "x1": 180,
+            "y1": 170,
+            "x2": 330,
+            "y2": 170,
+            "label": "5"
+          }
+        ],
+        "altTextAr": "عشر قراءات مرتبة؛ المجموعة الأولى تضم أول ست خلايا والثانية آخر خمس خلايا، والخلية المشتركة تحمل 16.",
+        "altTextEn": "Ten ordered readings; the first six and last five overlap at a single cell marked 16."
+      }
+    },
+    {
+      "draftKey": "growth-v115-grade-10-rolling-window",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "day0",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 45,
+                "y": 105
+              },
+              {
+                "x": 90,
+                "y": 105
+              },
+              {
+                "x": 90,
+                "y": 150
+              },
+              {
+                "x": 45,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day1",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 90,
+                "y": 105
+              },
+              {
+                "x": 135,
+                "y": 105
+              },
+              {
+                "x": 135,
+                "y": 150
+              },
+              {
+                "x": 90,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day2",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 135,
+                "y": 105
+              },
+              {
+                "x": 180,
+                "y": 105
+              },
+              {
+                "x": 180,
+                "y": 150
+              },
+              {
+                "x": 135,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day3",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 180,
+                "y": 105
+              },
+              {
+                "x": 225,
+                "y": 105
+              },
+              {
+                "x": 225,
+                "y": 150
+              },
+              {
+                "x": 180,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day4",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 225,
+                "y": 105
+              },
+              {
+                "x": 270,
+                "y": 105
+              },
+              {
+                "x": 270,
+                "y": 150
+              },
+              {
+                "x": 225,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "day5",
+            "type": "polygon",
+            "points": [
+              {
+                "x": 270,
+                "y": 105
+              },
+              {
+                "x": 315,
+                "y": 105
+              },
+              {
+                "x": 315,
+                "y": 150
+              },
+              {
+                "x": 270,
+                "y": 150
+              }
+            ]
+          },
+          {
+            "id": "leaving",
+            "type": "point",
+            "x": 67,
+            "y": 126,
+            "label": "14"
+          },
+          {
+            "id": "entering",
+            "type": "point",
+            "x": 292,
+            "y": 126,
+            "label": "?"
+          },
+          {
+            "id": "old",
+            "type": "segment",
+            "x1": 45,
+            "y1": 80,
+            "x2": 270,
+            "y2": 80,
+            "label": "5"
+          },
+          {
+            "id": "new",
+            "type": "segment",
+            "x1": 90,
+            "y1": 175,
+            "x2": 315,
+            "y2": 175,
+            "label": "5"
+          }
+        ],
+        "altTextAr": "ستة أيام مرتبة؛ نافذتان متداخلتان من خمسة أيام، مع خروج القراءة 14 ودخول قراءة مجهولة.",
+        "altTextEn": "Six consecutive days; overlapping five-day windows, with 14 leaving and an unknown entering."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-rotated-basis",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "E",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 320,
+            "y2": 110,
+            "label": "E"
+          },
+          {
+            "id": "W",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 35,
+            "y2": 110,
+            "label": "W"
+          },
+          {
+            "id": "N",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 170,
+            "y2": 20,
+            "label": "N"
+          },
+          {
+            "id": "S",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 170,
+            "y2": 235,
+            "label": "S"
+          },
+          {
+            "id": "d",
+            "type": "vector",
+            "x1": 170,
+            "y1": 110,
+            "x2": 270,
+            "y2": 185,
+            "label": "d"
+          }
+        ],
+        "altTextAr": "اتجاهات البوصلة: الشرق يميناً والشمال أعلى، ومتجه الإزاحة المعطى مركبتاه شرقاً وشمالاً (4، −3). المحور الأول الجديد موجب شمالاً والثاني موجب غرباً.",
+        "altTextEn": "Compass directions: east right and north up. The given displacement has east and north components (4, −3). The new first positive axis points north and the second west."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-return-path-efficiency",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "east",
+            "type": "vector",
+            "x1": 80,
+            "y1": 210,
+            "x2": 200,
+            "y2": 210,
+            "label": "6 m"
+          },
+          {
+            "id": "north",
+            "type": "vector",
+            "x1": 200,
+            "y1": 210,
+            "x2": 200,
+            "y2": 50,
+            "label": "8 m"
+          },
+          {
+            "id": "west",
+            "type": "vector",
+            "x1": 200,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50,
+            "label": "6 m"
+          },
+          {
+            "id": "start",
+            "type": "point",
+            "x": 80,
+            "y": 210,
+            "label": "A"
+          },
+          {
+            "id": "end",
+            "type": "point",
+            "x": 80,
+            "y": 50,
+            "label": "B"
+          }
+        ],
+        "altTextAr": "مسار الروبوت من نقطة البداية: 6 أمتار شرقاً، ثم 8 شمالاً، ثم 6 غرباً.",
+        "altTextEn": "Robot path from start: 6 m east, 8 m north, then 6 m west."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-fractional-segment",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": {
+        "path": "docs/bank-drafts/QA_ADDITION_SCENES_TARGETED_SCALE_LABEL_PATCHES_20261201.json",
+        "blob": "bffc9d51337d3d04cef7b2023a2ce45733f26c51"
+      },
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "AB",
+            "type": "segment",
+            "x1": 50,
+            "y1": 210,
+            "x2": 290,
+            "y2": 50
+          },
+          {
+            "id": "A",
+            "type": "point",
+            "x": 50,
+            "y": 210,
+            "label": "A(-2,1)"
+          },
+          {
+            "id": "P",
+            "type": "point",
+            "x": 230,
+            "y": 90,
+            "label": "P"
+          },
+          {
+            "id": "B",
+            "type": "point",
+            "x": 290,
+            "y": 50,
+            "label": "B(10,9)"
+          }
+        ],
+        "altTextAr": "قطعة من A(-2,1) إلى B(10,9) بمقياس متساوٍ في الاتجاهين. تقسمها P بنسبة AP إلى PB تساوي 3 إلى 1، دون كتابة إحداثيي P.",
+        "altTextEn": "Segment from A(-2,1) to B(10,9) at equal horizontal and vertical scale. P divides it in the ratio AP:PB=3:1; P coordinates are not labelled."
+      }
+    },
+    {
+      "draftKey": "growth-v116-grade-10-basis-decomposition",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 130,
+            "x2": 335,
+            "y2": 130,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 70,
+            "y1": 235,
+            "x2": 70,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "u",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 98,
+            "y2": 102,
+            "label": "u"
+          },
+          {
+            "id": "v",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 98,
+            "y2": 158,
+            "label": "v"
+          },
+          {
+            "id": "target",
+            "type": "vector",
+            "x1": 70,
+            "y1": 130,
+            "x2": 294,
+            "y2": 74,
+            "label": "w"
+          }
+        ],
+        "altTextAr": "متجها الأساس u=(1، 1) وv=(1، −1)، والمتجه المعطى w=(8، 2) من أصل واحد، دون رسم معاملات التحليل.",
+        "altTextEn": "Basis vectors u=(1, 1) and v=(1, −1), and given vector w=(8, 2), with a shared origin; decomposition coefficients are not drawn."
+      }
+    },
+    {
+      "draftKey": "growth-v117-grade-10-axis-reflected-line",
+      "sourceScene": {
+        "path": "docs/bank-drafts/IMPORT_ADDITION_SCENES_50_OFFLINE_20261201.json",
+        "blob": "e3204aa5416dffb9a02a782616a614432e6ab3f4"
+      },
+      "overlay": null,
+      "visibility": "QUESTION_GIVENS_CANDIDATE",
+      "fixtureOnly": true,
+      "executionAllowed": false,
+      "scene": {
+        "schemaVersion": 1,
+        "viewport": {
+          "width": 360,
+          "height": 260
+        },
+        "objects": [
+          {
+            "id": "axis-x",
+            "type": "vector",
+            "x1": 25,
+            "y1": 110,
+            "x2": 335,
+            "y2": 110,
+            "label": "x"
+          },
+          {
+            "id": "axis-y",
+            "type": "vector",
+            "x1": 150,
+            "y1": 235,
+            "x2": 150,
+            "y2": 25,
+            "label": "y"
+          },
+          {
+            "id": "original",
+            "type": "segment",
+            "x1": 140,
+            "y1": 230,
+            "x2": 240,
+            "y2": 30,
+            "label": "y=2x-5"
+          }
+        ],
+        "altTextAr": "المستقيم الأصلي على محورين، دون رسم صورته بعد الانعكاس.",
+        "altTextEn": "Original line on coordinate axes, with its reflected image omitted."
+      }
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P5-01",
+    "nextBatch": "P5-02",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line"
+    ],
+    "remainingUnvisitedBatches": 5,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram",
+      "growth-v127-grade-12-perp-plane",
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line"
+    ],
+    "closedP5StaticQuestionDiagramKeys": [
+      "v98-area-fraction",
+      "v100-transfer-width",
+      "v101-shifted-strips",
+      "growth-v115-grade-10-overlap-shared-observation",
+      "growth-v115-grade-10-rolling-window",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-return-path-efficiency",
+      "growth-v116-grade-10-fractional-segment",
+      "growth-v116-grade-10-basis-decomposition",
+      "growth-v117-grade-10-axis-reflected-line"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "sceneCoordinateBounds": 10,
+    "questionOnlySceneFixtures": 10,
+    "solutionScenesAttached": 0,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v116-grade-10-rotated-basis",
+      "growth-v116-grade-10-basis-decomposition"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

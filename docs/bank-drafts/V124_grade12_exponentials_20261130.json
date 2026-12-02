@@ -1,0 +1,1826 @@
+{
+  "batch": "V124",
+  "sourceHead": "f07c5a799ff244d0c3578716df3f53aac106ecbe",
+  "status": "OFFLINE_DRAFT_NOT_AUTHORIZED_FOR_IMPORT_OR_PUBLICATION",
+  "holds": [
+    "Owner freeze",
+    "Cross-branch semantic and curriculum reviews, renderer and CI pending"
+  ],
+  "rows": [
+    {
+      "key": "growth-v124-grade-12-background",
+      "family": "background",
+      "skill_key": "decay-half-life",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 310,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 310,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "قراءة خلفية ثابتة",
+          "En": "Constant background reading"
+        },
+        "Question": {
+          "Ar": "قراءة جهاز تساوي إشارة تتناصف كل ساعتين مضافاً إليها خلفية ثابتة قدرها $12$. إذا كانت القراءة الأولية $92$ فما القراءة بعد أربع ساعات؟",
+          "En": "A detector reads a signal that halves every two hours plus a constant background of $12$. Initially it reads $92$. What is the reading four hours later?"
+        },
+        "Options": [
+          {
+            "LatexCode": "23",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف الخلفية أيضاً.",
+              "En": "Decays the background too."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إعادة الخلفية.",
+              "En": "Fails to restore the background."
+            }
+          },
+          {
+            "LatexCode": "32",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "52",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فترة نصفية واحدة.",
+              "En": "Uses one half-life."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "افصل الخلفية عن الإشارة.",
+            "En": "Separate background from signal."
+          },
+          {
+            "Ar": "طبّق التناصف على الإشارة وحدها وأعد الخلفية.",
+            "En": "Halve the signal alone and restore the background."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افصل الخلفية عن الإشارة.",
+            "En": "Separate background from signal."
+          },
+          "FormulaLatex": "R(t)=B+(R_0-B)2^{-t/h}",
+          "Steps": [
+            {
+              "Ar": "طبّق التناصف على الإشارة وحدها وأعد الخلفية.",
+              "En": "Halve the signal alone and restore the background."
+            },
+            {
+              "Ar": "$12+(92-12)/4=32$",
+              "En": "$12+(92-12)/4=32$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$12+(92-12)/4=32$",
+            "En": "$12+(92-12)/4=32$"
+          },
+          "Result": {
+            "Ar": "$32$",
+            "En": "$32$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$(32-12)/(92-12)=1/4$",
+            "En": "$(32-12)/(92-12)=1/4$"
+          },
+          "CommonError": {
+            "Ar": "ينصّف الخلفية أيضاً.",
+            "En": "Decays the background too."
+          }
+        }
+      },
+      "flat_ar": "افصل الخلفية عن الإشارة.\n\n$R(t)=B+(R_0-B)2^{-t/h}$\n\nطبّق التناصف على الإشارة وحدها وأعد الخلفية.\n\n$12+(92-12)/4=32$\n\n$32$\n\n$(32-12)/(92-12)=1/4$\n\nينصّف الخلفية أيضاً.",
+      "flat_en": "Separate background from signal.\n\n$R(t)=B+(R_0-B)2^{-t/h}$\n\nHalve the signal alone and restore the background.\n\n$12+(92-12)/4=32$\n\n$32$\n\n$(32-12)/(92-12)=1/4$\n\nDecays the background too.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "افصل الخلفية عن الإشارة.",
+            "En": "Separate background from signal."
+          },
+          {
+            "Ar": "طبّق التناصف على الإشارة وحدها وأعد الخلفية.",
+            "En": "Halve the signal alone and restore the background."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "افصل الخلفية عن الإشارة.",
+            "En": "Separate background from signal."
+          },
+          "FormulaLatex": "R(t)=B+(R_0-B)2^{-t/h}",
+          "Steps": [
+            {
+              "Ar": "طبّق التناصف على الإشارة وحدها وأعد الخلفية.",
+              "En": "Halve the signal alone and restore the background."
+            },
+            {
+              "Ar": "$12+(92-12)/4=32$",
+              "En": "$12+(92-12)/4=32$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$12+(92-12)/4=32$",
+            "En": "$12+(92-12)/4=32$"
+          },
+          "Result": {
+            "Ar": "$32$",
+            "En": "$32$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$(32-12)/(92-12)=1/4$",
+            "En": "$(32-12)/(92-12)=1/4$"
+          },
+          "CommonError": {
+            "Ar": "ينصّف الخلفية أيضاً.",
+            "En": "Decays the background too."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "ينصّف الخلفية أيضاً.",
+              "En": "Decays the background too."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إعادة الخلفية.",
+              "En": "Fails to restore the background."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يحسب فترة نصفية واحدة.",
+              "En": "Uses one half-life."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-two-deposits",
+      "family": "two-deposits",
+      "skill_key": "decay-half-life",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 310,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 310,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "دفعتان بزمنين مختلفين",
+          "En": "Two deposits at different times"
+        },
+        "Question": {
+          "Ar": "يتناصف مقدار مادة كل ثلاث ساعات. وُضع $80$ غراماً عند الساعة صفر ثم أضيف $40$ غراماً عند الساعة الثالثة. كم يبقى عند الساعة التاسعة؟",
+          "En": "An amount halves every three hours. Add $80$ g at hour zero and another $40$ g at hour three. How many grams remain at hour nine?"
+        },
+        "Options": [
+          {
+            "LatexCode": "15",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الدفعتين العمر الأطول.",
+              "En": "Applies the longer age to both."
+            }
+          },
+          {
+            "LatexCode": "20",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "30",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الدفعتين العمر الأقصر.",
+              "En": "Applies the shorter age to both."
+            }
+          },
+          {
+            "LatexCode": "50",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل تناقص الدفعة الثانية.",
+              "En": "Leaves the second deposit undecayed."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب عمر كل دفعة عند القياس.",
+            "En": "Find each deposit's age when measured."
+          },
+          {
+            "Ar": "اجمع ما تبقى من الدفعتين.",
+            "En": "Add the two surviving amounts."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب عمر كل دفعة عند القياس.",
+            "En": "Find each deposit's age when measured."
+          },
+          "FormulaLatex": "M=80(1/2)^{9/3}+40(1/2)^{6/3}",
+          "Steps": [
+            {
+              "Ar": "اجمع ما تبقى من الدفعتين.",
+              "En": "Add the two surviving amounts."
+            },
+            {
+              "Ar": "$80/8+40/4=20$",
+              "En": "$80/8+40/4=20$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$80/8+40/4=20$",
+            "En": "$80/8+40/4=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$M(3)=80,\\quad M(9)=80/4$",
+            "En": "$M(3)=80,\\quad M(9)=80/4$"
+          },
+          "CommonError": {
+            "Ar": "يعطي الدفعتين العمر الأطول.",
+            "En": "Applies the longer age to both."
+          }
+        }
+      },
+      "flat_ar": "احسب عمر كل دفعة عند القياس.\n\n$M=80(1/2)^{9/3}+40(1/2)^{6/3}$\n\nاجمع ما تبقى من الدفعتين.\n\n$80/8+40/4=20$\n\n$20$\n\n$M(3)=80,\\quad M(9)=80/4$\n\nيعطي الدفعتين العمر الأطول.",
+      "flat_en": "Find each deposit's age when measured.\n\n$M=80(1/2)^{9/3}+40(1/2)^{6/3}$\n\nAdd the two surviving amounts.\n\n$80/8+40/4=20$\n\n$20$\n\n$M(3)=80,\\quad M(9)=80/4$\n\nApplies the longer age to both.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب عمر كل دفعة عند القياس.",
+            "En": "Find each deposit's age when measured."
+          },
+          {
+            "Ar": "اجمع ما تبقى من الدفعتين.",
+            "En": "Add the two surviving amounts."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب عمر كل دفعة عند القياس.",
+            "En": "Find each deposit's age when measured."
+          },
+          "FormulaLatex": "M=80(1/2)^{9/3}+40(1/2)^{6/3}",
+          "Steps": [
+            {
+              "Ar": "اجمع ما تبقى من الدفعتين.",
+              "En": "Add the two surviving amounts."
+            },
+            {
+              "Ar": "$80/8+40/4=20$",
+              "En": "$80/8+40/4=20$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$80/8+40/4=20$",
+            "En": "$80/8+40/4=20$"
+          },
+          "Result": {
+            "Ar": "$20$",
+            "En": "$20$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$M(3)=80,\\quad M(9)=80/4$",
+            "En": "$M(3)=80,\\quad M(9)=80/4$"
+          },
+          "CommonError": {
+            "Ar": "يعطي الدفعتين العمر الأطول.",
+            "En": "Applies the longer age to both."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الدفعتين العمر الأطول.",
+              "En": "Applies the longer age to both."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الدفعتين العمر الأقصر.",
+              "En": "Applies the shorter age to both."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل تناقص الدفعة الثانية.",
+              "En": "Leaves the second deposit undecayed."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-crossing",
+      "family": "crossing",
+      "skill_key": "decay-half-life",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 310,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 310,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أول قراءة تحت العتبة",
+          "En": "First reading below threshold"
+        },
+        "Question": {
+          "Ar": "يسجل عدّاد القيمة $96\\cdot2^{-t/2}$ عند نهاية كل ساعة صحيحة. ما أول ساعة تكون فيها القراءة أقل من $12$ تماماً؟",
+          "En": "A counter records $96\\cdot2^{-t/2}$ at each whole hour. What is the first whole hour with a reading strictly below $12$?"
+        },
+        "Options": [
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الفترات النصفية.",
+              "En": "Gives the number of half-lives."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة.",
+              "En": "Includes equality."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "8",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول ساعة صالحة.",
+              "En": "Skips the first valid hour."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "حدّد زمن المساواة أولاً.",
+            "En": "Find the equality time first."
+          },
+          {
+            "Ar": "عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.",
+            "En": "Equality occurs at six hours; the function decreases and the threshold is strict."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد زمن المساواة أولاً.",
+            "En": "Find the equality time first."
+          },
+          "FormulaLatex": "96\\cdot2^{-t/2}=12",
+          "Steps": [
+            {
+              "Ar": "عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.",
+              "En": "Equality occurs at six hours; the function decreases and the threshold is strict."
+            },
+            {
+              "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+              "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+            "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$96\\cdot2^{-7/2}<12$",
+            "En": "$96\\cdot2^{-7/2}<12$"
+          },
+          "CommonError": {
+            "Ar": "يعطي عدد الفترات النصفية.",
+            "En": "Gives the number of half-lives."
+          }
+        }
+      },
+      "flat_ar": "حدّد زمن المساواة أولاً.\n\n$96\\cdot2^{-t/2}=12$\n\nعند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.\n\n$2^{-t/2}<1/8\\Rightarrow t>6$\n\n$7$\n\n$96\\cdot2^{-7/2}<12$\n\nيعطي عدد الفترات النصفية.",
+      "flat_en": "Find the equality time first.\n\n$96\\cdot2^{-t/2}=12$\n\nEquality occurs at six hours; the function decreases and the threshold is strict.\n\n$2^{-t/2}<1/8\\Rightarrow t>6$\n\n$7$\n\n$96\\cdot2^{-7/2}<12$\n\nGives the number of half-lives.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "حدّد زمن المساواة أولاً.",
+            "En": "Find the equality time first."
+          },
+          {
+            "Ar": "عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.",
+            "En": "Equality occurs at six hours; the function decreases and the threshold is strict."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "حدّد زمن المساواة أولاً.",
+            "En": "Find the equality time first."
+          },
+          "FormulaLatex": "96\\cdot2^{-t/2}=12",
+          "Steps": [
+            {
+              "Ar": "عند ست ساعات يتحقق الحد؛ الدالة متناقصة والشرط صارم.",
+              "En": "Equality occurs at six hours; the function decreases and the threshold is strict."
+            },
+            {
+              "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+              "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$2^{-t/2}<1/8\\Rightarrow t>6$",
+            "En": "$2^{-t/2}<1/8\\Rightarrow t>6$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$96\\cdot2^{-7/2}<12$",
+            "En": "$96\\cdot2^{-7/2}<12$"
+          },
+          "CommonError": {
+            "Ar": "يعطي عدد الفترات النصفية.",
+            "En": "Gives the number of half-lives."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي عدد الفترات النصفية.",
+              "En": "Gives the number of half-lives."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقبل المساواة.",
+              "En": "Includes equality."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يتجاوز أول ساعة صالحة.",
+              "En": "Skips the first valid hour."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-quadratic-in-power",
+      "family": "quadratic-in-power",
+      "skill_key": "logarithm-inverse-and-equations",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 313,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 313,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "معادلة تربيعية في قوة",
+          "En": "Quadratic in a power"
+        },
+        "Question": {
+          "Ar": "ما مجموع الحلول الحقيقية للمعادلة $4^x-5\\cdot2^x+4=0$؟",
+          "En": "Find the sum of the real solutions of $4^x-5\\cdot2^x+4=0$."
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع قيم المتغير البديل.",
+              "En": "Adds the substituted variable's values."
+            }
+          },
+          {
+            "LatexCode": "4",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أكبر قيمة للقوة.",
+              "En": "Gives the larger power value."
+            }
+          },
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "0",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حاصل ضرب الحلين.",
+              "En": "Multiplies the solutions."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "استبدل القوة بمتغير موجب.",
+            "En": "Substitute a positive variable for the power."
+          },
+          {
+            "Ar": "ارجع من قيم القوة إلى الأسس قبل جمعها.",
+            "En": "Convert the power values back to exponents before adding."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "استبدل القوة بمتغير موجب.",
+            "En": "Substitute a positive variable for the power."
+          },
+          "FormulaLatex": "u=2^x,\\quad (u-1)(u-4)=0",
+          "Steps": [
+            {
+              "Ar": "ارجع من قيم القوة إلى الأسس قبل جمعها.",
+              "En": "Convert the power values back to exponents before adding."
+            },
+            {
+              "Ar": "$x=0,2\\Rightarrow 0+2=2$",
+              "En": "$x=0,2\\Rightarrow 0+2=2$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=0,2\\Rightarrow 0+2=2$",
+            "En": "$x=0,2\\Rightarrow 0+2=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2^0=1,\\quad2^2=4$",
+            "En": "$2^0=1,\\quad2^2=4$"
+          },
+          "CommonError": {
+            "Ar": "يجمع قيم المتغير البديل.",
+            "En": "Adds the substituted variable's values."
+          }
+        }
+      },
+      "flat_ar": "استبدل القوة بمتغير موجب.\n\n$u=2^x,\\quad (u-1)(u-4)=0$\n\nارجع من قيم القوة إلى الأسس قبل جمعها.\n\n$x=0,2\\Rightarrow 0+2=2$\n\n$2$\n\n$2^0=1,\\quad2^2=4$\n\nيجمع قيم المتغير البديل.",
+      "flat_en": "Substitute a positive variable for the power.\n\n$u=2^x,\\quad (u-1)(u-4)=0$\n\nConvert the power values back to exponents before adding.\n\n$x=0,2\\Rightarrow 0+2=2$\n\n$2$\n\n$2^0=1,\\quad2^2=4$\n\nAdds the substituted variable's values.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "استبدل القوة بمتغير موجب.",
+            "En": "Substitute a positive variable for the power."
+          },
+          {
+            "Ar": "ارجع من قيم القوة إلى الأسس قبل جمعها.",
+            "En": "Convert the power values back to exponents before adding."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "استبدل القوة بمتغير موجب.",
+            "En": "Substitute a positive variable for the power."
+          },
+          "FormulaLatex": "u=2^x,\\quad (u-1)(u-4)=0",
+          "Steps": [
+            {
+              "Ar": "ارجع من قيم القوة إلى الأسس قبل جمعها.",
+              "En": "Convert the power values back to exponents before adding."
+            },
+            {
+              "Ar": "$x=0,2\\Rightarrow 0+2=2$",
+              "En": "$x=0,2\\Rightarrow 0+2=2$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$x=0,2\\Rightarrow 0+2=2$",
+            "En": "$x=0,2\\Rightarrow 0+2=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$2^0=1,\\quad2^2=4$",
+            "En": "$2^0=1,\\quad2^2=4$"
+          },
+          "CommonError": {
+            "Ar": "يجمع قيم المتغير البديل.",
+            "En": "Adds the substituted variable's values."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يجمع قيم المتغير البديل.",
+              "En": "Adds the substituted variable's values."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي أكبر قيمة للقوة.",
+              "En": "Gives the larger power value."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي حاصل ضرب الحلين.",
+              "En": "Multiplies the solutions."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-different-bases",
+      "family": "different-bases",
+      "skill_key": "logarithm-inverse-and-equations",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 313,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 313,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أساسان لقوة مشتركة",
+          "En": "Bases sharing a power"
+        },
+        "Question": {
+          "Ar": "حل $8^{x-1}=4^{x+2}$ في الأعداد الحقيقية.",
+          "En": "Solve $8^{x-1}=4^{x+2}$ over the reals."
+        },
+        "Options": [
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحدود الثابتة بعد التوزيع.",
+              "En": "Mishandles constants after expansion."
+            }
+          },
+          {
+            "LatexCode": "7",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "-7",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحل.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم فرق الإزاحتين فقط.",
+              "En": "Uses just the difference of shifts."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب الأساسين قوتين للعدد اثنين.",
+            "En": "Express both bases as powers of two."
+          },
+          {
+            "Ar": "ساوِ الأسين بعد توزيع المعاملات.",
+            "En": "Equate the expanded exponents."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الأساسين قوتين للعدد اثنين.",
+            "En": "Express both bases as powers of two."
+          },
+          "FormulaLatex": "2^{3x-3}=2^{2x+4}",
+          "Steps": [
+            {
+              "Ar": "ساوِ الأسين بعد توزيع المعاملات.",
+              "En": "Equate the expanded exponents."
+            },
+            {
+              "Ar": "$3x-3=2x+4\\Rightarrow x=7$",
+              "En": "$3x-3=2x+4\\Rightarrow x=7$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$3x-3=2x+4\\Rightarrow x=7$",
+            "En": "$3x-3=2x+4\\Rightarrow x=7$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$8^6=2^{18}=4^9$",
+            "En": "$8^6=2^{18}=4^9$"
+          },
+          "CommonError": {
+            "Ar": "يهمل الحدود الثابتة بعد التوزيع.",
+            "En": "Mishandles constants after expansion."
+          }
+        }
+      },
+      "flat_ar": "اكتب الأساسين قوتين للعدد اثنين.\n\n$2^{3x-3}=2^{2x+4}$\n\nساوِ الأسين بعد توزيع المعاملات.\n\n$3x-3=2x+4\\Rightarrow x=7$\n\n$7$\n\n$8^6=2^{18}=4^9$\n\nيهمل الحدود الثابتة بعد التوزيع.",
+      "flat_en": "Express both bases as powers of two.\n\n$2^{3x-3}=2^{2x+4}$\n\nEquate the expanded exponents.\n\n$3x-3=2x+4\\Rightarrow x=7$\n\n$7$\n\n$8^6=2^{18}=4^9$\n\nMishandles constants after expansion.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب الأساسين قوتين للعدد اثنين.",
+            "En": "Express both bases as powers of two."
+          },
+          {
+            "Ar": "ساوِ الأسين بعد توزيع المعاملات.",
+            "En": "Equate the expanded exponents."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الأساسين قوتين للعدد اثنين.",
+            "En": "Express both bases as powers of two."
+          },
+          "FormulaLatex": "2^{3x-3}=2^{2x+4}",
+          "Steps": [
+            {
+              "Ar": "ساوِ الأسين بعد توزيع المعاملات.",
+              "En": "Equate the expanded exponents."
+            },
+            {
+              "Ar": "$3x-3=2x+4\\Rightarrow x=7$",
+              "En": "$3x-3=2x+4\\Rightarrow x=7$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$3x-3=2x+4\\Rightarrow x=7$",
+            "En": "$3x-3=2x+4\\Rightarrow x=7$"
+          },
+          "Result": {
+            "Ar": "$7$",
+            "En": "$7$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$8^6=2^{18}=4^9$",
+            "En": "$8^6=2^{18}=4^9$"
+          },
+          "CommonError": {
+            "Ar": "يهمل الحدود الثابتة بعد التوزيع.",
+            "En": "Mishandles constants after expansion."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل الحدود الثابتة بعد التوزيع.",
+              "En": "Mishandles constants after expansion."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس إشارة الحل.",
+              "En": "Reverses the sign."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم فرق الإزاحتين فقط.",
+              "En": "Uses just the difference of shifts."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-log-balanced-product",
+      "family": "log-balanced-product",
+      "skill_key": "logarithm-properties",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 315,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 315,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "متوسط لوغاريتمين",
+          "En": "Mean of two logarithms"
+        },
+        "Question": {
+          "Ar": "إذا كان $x>0$ و$(\\log_2 x+\\log_2 18)/2=\\log_2 6$، فما $x$؟",
+          "En": "For $x>0$, $(\\log_2 x+\\log_2 18)/2=\\log_2 6$. Find $x$."
+        },
+        "Options": [
+          {
+            "LatexCode": "2",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "3",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم $18$ على $6$.",
+              "En": "Divides $18$ by $6$."
+            }
+          },
+          {
+            "LatexCode": "6",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي المتغير بالمتوسط الهندسي.",
+              "En": "Uses the geometric mean itself."
+            }
+          },
+          {
+            "LatexCode": "12",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتوسط فقط.",
+              "En": "Only doubles the mean."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "أزل المقام قبل دمج اللوغاريتمات.",
+            "En": "Clear the denominator before combining logs."
+          },
+          {
+            "Ar": "تساوي اللوغاريتمين يفرض تساوي الحجتين.",
+            "En": "Equal logs have equal arguments."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "أزل المقام قبل دمج اللوغاريتمات.",
+            "En": "Clear the denominator before combining logs."
+          },
+          "FormulaLatex": "\\log_2(18x)=\\log_2(6^2)",
+          "Steps": [
+            {
+              "Ar": "تساوي اللوغاريتمين يفرض تساوي الحجتين.",
+              "En": "Equal logs have equal arguments."
+            },
+            {
+              "Ar": "$18x=36\\Rightarrow x=2$",
+              "En": "$18x=36\\Rightarrow x=2$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$18x=36\\Rightarrow x=2$",
+            "En": "$18x=36\\Rightarrow x=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$\\sqrt{2\\times18}=6$",
+            "En": "$\\sqrt{2\\times18}=6$"
+          },
+          "CommonError": {
+            "Ar": "يقسم $18$ على $6$.",
+            "En": "Divides $18$ by $6$."
+          }
+        }
+      },
+      "flat_ar": "أزل المقام قبل دمج اللوغاريتمات.\n\n$\\log_2(18x)=\\log_2(6^2)$\n\nتساوي اللوغاريتمين يفرض تساوي الحجتين.\n\n$18x=36\\Rightarrow x=2$\n\n$2$\n\n$\\sqrt{2\\times18}=6$\n\nيقسم $18$ على $6$.",
+      "flat_en": "Clear the denominator before combining logs.\n\n$\\log_2(18x)=\\log_2(6^2)$\n\nEqual logs have equal arguments.\n\n$18x=36\\Rightarrow x=2$\n\n$2$\n\n$\\sqrt{2\\times18}=6$\n\nDivides $18$ by $6$.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "أزل المقام قبل دمج اللوغاريتمات.",
+            "En": "Clear the denominator before combining logs."
+          },
+          {
+            "Ar": "تساوي اللوغاريتمين يفرض تساوي الحجتين.",
+            "En": "Equal logs have equal arguments."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "أزل المقام قبل دمج اللوغاريتمات.",
+            "En": "Clear the denominator before combining logs."
+          },
+          "FormulaLatex": "\\log_2(18x)=\\log_2(6^2)",
+          "Steps": [
+            {
+              "Ar": "تساوي اللوغاريتمين يفرض تساوي الحجتين.",
+              "En": "Equal logs have equal arguments."
+            },
+            {
+              "Ar": "$18x=36\\Rightarrow x=2$",
+              "En": "$18x=36\\Rightarrow x=2$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$18x=36\\Rightarrow x=2$",
+            "En": "$18x=36\\Rightarrow x=2$"
+          },
+          "Result": {
+            "Ar": "$2$",
+            "En": "$2$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$\\sqrt{2\\times18}=6$",
+            "En": "$\\sqrt{2\\times18}=6$"
+          },
+          "CommonError": {
+            "Ar": "يقسم $18$ على $6$.",
+            "En": "Divides $18$ by $6$."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يقسم $18$ على $6$.",
+              "En": "Divides $18$ by $6$."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يساوي المتغير بالمتوسط الهندسي.",
+              "En": "Uses the geometric mean itself."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المتوسط فقط.",
+              "En": "Only doubles the mean."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-fit-log-growth",
+      "family": "fit-log-growth",
+      "skill_key": "logarithm-modeling",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 314,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 314,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "معايرة نموذج لوغاريتمي",
+          "En": "Calibrating a logarithmic model"
+        },
+        "Question": {
+          "Ar": "يحقق مؤشر $S=a+b\\log_2 n$ القيمتين $S(2)=7$ و$S(8)=13$. ما $S(16)$؟",
+          "En": "An index $S=a+b\\log_2 n$ satisfies $S(2)=7$ and $S(8)=13$. Find $S(16)$."
+        },
+        "Options": [
+          {
+            "LatexCode": "19",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الزيادة الكاملة لتضاعف واحد.",
+              "En": "Uses the two-doubling increment for one doubling."
+            }
+          },
+          {
+            "LatexCode": "16",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "26",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المؤشر نفسه.",
+              "En": "Doubles the index itself."
+            }
+          },
+          {
+            "LatexCode": "14",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف واحداً فقط.",
+              "En": "Adds only one."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "قارن عدد مرات التضاعف.",
+            "En": "Count doublings between observations."
+          },
+          {
+            "Ar": "كل تضاعف يضيف المقدار نفسه إلى المؤشر.",
+            "En": "Each doubling adds the same increment."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن عدد مرات التضاعف.",
+            "En": "Count doublings between observations."
+          },
+          "FormulaLatex": "b=(13-7)/(\\log_2 8-\\log_2 2)",
+          "Steps": [
+            {
+              "Ar": "كل تضاعف يضيف المقدار نفسه إلى المؤشر.",
+              "En": "Each doubling adds the same increment."
+            },
+            {
+              "Ar": "$b=3,\\quad S(16)=13+3=16$",
+              "En": "$b=3,\\quad S(16)=13+3=16$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$b=3,\\quad S(16)=13+3=16$",
+            "En": "$b=3,\\quad S(16)=13+3=16$"
+          },
+          "Result": {
+            "Ar": "$16$",
+            "En": "$16$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$a=4,\\quad4+3\\log_2 16=16$",
+            "En": "$a=4,\\quad4+3\\log_2 16=16$"
+          },
+          "CommonError": {
+            "Ar": "يستخدم الزيادة الكاملة لتضاعف واحد.",
+            "En": "Uses the two-doubling increment for one doubling."
+          }
+        }
+      },
+      "flat_ar": "قارن عدد مرات التضاعف.\n\n$b=(13-7)/(\\log_2 8-\\log_2 2)$\n\nكل تضاعف يضيف المقدار نفسه إلى المؤشر.\n\n$b=3,\\quad S(16)=13+3=16$\n\n$16$\n\n$a=4,\\quad4+3\\log_2 16=16$\n\nيستخدم الزيادة الكاملة لتضاعف واحد.",
+      "flat_en": "Count doublings between observations.\n\n$b=(13-7)/(\\log_2 8-\\log_2 2)$\n\nEach doubling adds the same increment.\n\n$b=3,\\quad S(16)=13+3=16$\n\n$16$\n\n$a=4,\\quad4+3\\log_2 16=16$\n\nUses the two-doubling increment for one doubling.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "قارن عدد مرات التضاعف.",
+            "En": "Count doublings between observations."
+          },
+          {
+            "Ar": "كل تضاعف يضيف المقدار نفسه إلى المؤشر.",
+            "En": "Each doubling adds the same increment."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "قارن عدد مرات التضاعف.",
+            "En": "Count doublings between observations."
+          },
+          "FormulaLatex": "b=(13-7)/(\\log_2 8-\\log_2 2)",
+          "Steps": [
+            {
+              "Ar": "كل تضاعف يضيف المقدار نفسه إلى المؤشر.",
+              "En": "Each doubling adds the same increment."
+            },
+            {
+              "Ar": "$b=3,\\quad S(16)=13+3=16$",
+              "En": "$b=3,\\quad S(16)=13+3=16$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$b=3,\\quad S(16)=13+3=16$",
+            "En": "$b=3,\\quad S(16)=13+3=16$"
+          },
+          "Result": {
+            "Ar": "$16$",
+            "En": "$16$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$a=4,\\quad4+3\\log_2 16=16$",
+            "En": "$a=4,\\quad4+3\\log_2 16=16$"
+          },
+          "CommonError": {
+            "Ar": "يستخدم الزيادة الكاملة لتضاعف واحد.",
+            "En": "Uses the two-doubling increment for one doubling."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يستخدم الزيادة الكاملة لتضاعف واحد.",
+              "En": "Uses the two-doubling increment for one doubling."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضاعف المؤشر نفسه.",
+              "En": "Doubles the index itself."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يضيف واحداً فقط.",
+              "En": "Adds only one."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-log-base-reciprocal",
+      "family": "log-base-reciprocal",
+      "skill_key": "logarithm-properties",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 315,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 315,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "أساسان متبادلان",
+          "En": "Reciprocal bases"
+        },
+        "Question": {
+          "Ar": "ما قيمة $\\log_{1/3} 27+\\log_3 9$؟",
+          "En": "Evaluate $\\log_{1/3} 27+\\log_3 9$."
+        },
+        "Options": [
+          {
+            "LatexCode": "5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة الأساس المقلوب.",
+              "En": "Ignores the reciprocal-base sign."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح.",
+              "En": "Reverses the subtraction."
+            }
+          },
+          {
+            "LatexCode": "-5",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب الحدين.",
+              "En": "Negates both terms."
+            }
+          },
+          {
+            "LatexCode": "-1",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "اكتب الثلث قوة سالبة للثلاثة.",
+            "En": "Write one third as a negative power of three."
+          },
+          {
+            "Ar": "اجمع الأسين بإشارتيهما.",
+            "En": "Add the signed exponents."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الثلث قوة سالبة للثلاثة.",
+            "En": "Write one third as a negative power of three."
+          },
+          "FormulaLatex": "(1/3)^{-3}=27,\\quad 3^2=9",
+          "Steps": [
+            {
+              "Ar": "اجمع الأسين بإشارتيهما.",
+              "En": "Add the signed exponents."
+            },
+            {
+              "Ar": "$-3+2=-1$",
+              "En": "$-3+2=-1$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-3+2=-1$",
+            "En": "$-3+2=-1$"
+          },
+          "Result": {
+            "Ar": "$-1$",
+            "En": "$-1$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$3^{-1}=9/27$",
+            "En": "$3^{-1}=9/27$"
+          },
+          "CommonError": {
+            "Ar": "يهمل إشارة الأساس المقلوب.",
+            "En": "Ignores the reciprocal-base sign."
+          }
+        }
+      },
+      "flat_ar": "اكتب الثلث قوة سالبة للثلاثة.\n\n$(1/3)^{-3}=27,\\quad 3^2=9$\n\nاجمع الأسين بإشارتيهما.\n\n$-3+2=-1$\n\n$-1$\n\n$3^{-1}=9/27$\n\nيهمل إشارة الأساس المقلوب.",
+      "flat_en": "Write one third as a negative power of three.\n\n$(1/3)^{-3}=27,\\quad 3^2=9$\n\nAdd the signed exponents.\n\n$-3+2=-1$\n\n$-1$\n\n$3^{-1}=9/27$\n\nIgnores the reciprocal-base sign.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "اكتب الثلث قوة سالبة للثلاثة.",
+            "En": "Write one third as a negative power of three."
+          },
+          {
+            "Ar": "اجمع الأسين بإشارتيهما.",
+            "En": "Add the signed exponents."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "اكتب الثلث قوة سالبة للثلاثة.",
+            "En": "Write one third as a negative power of three."
+          },
+          "FormulaLatex": "(1/3)^{-3}=27,\\quad 3^2=9",
+          "Steps": [
+            {
+              "Ar": "اجمع الأسين بإشارتيهما.",
+              "En": "Add the signed exponents."
+            },
+            {
+              "Ar": "$-3+2=-1$",
+              "En": "$-3+2=-1$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$-3+2=-1$",
+            "En": "$-3+2=-1$"
+          },
+          "Result": {
+            "Ar": "$-1$",
+            "En": "$-1$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$3^{-1}=9/27$",
+            "En": "$3^{-1}=9/27$"
+          },
+          "CommonError": {
+            "Ar": "يهمل إشارة الأساس المقلوب.",
+            "En": "Ignores the reciprocal-base sign."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل إشارة الأساس المقلوب.",
+              "En": "Ignores the reciprocal-base sign."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعكس ترتيب الطرح.",
+              "En": "Reverses the subtraction."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يسالب الحدين.",
+              "En": "Negates both terms."
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "growth-v124-grade-12-semilog-time",
+      "family": "semilog-time",
+      "skill_key": "logarithm-modeling",
+      "track_code": "grade-12",
+      "track": 12,
+      "stage": 3,
+      "category": 86,
+      "skill": 314,
+      "wizard": {
+        "StageId": 3,
+        "CategoryId": 86,
+        "PrimarySkillId": 314,
+        "SecondarySkillIds": [],
+        "TrackIds": [
+          12
+        ],
+        "DifficultyLevel": 2,
+        "Points": 10,
+        "Title": {
+          "Ar": "ميل رسم شبه لوغاريتمي",
+          "En": "Slope on a semilog plot"
+        },
+        "Question": {
+          "Ar": "الخط الممثل لـ $\\ln N$ مقابل الزمن $t$ يمر بـ $(2,3)$ و$(6,5)$. ما مقدار $N(8)/N(6)$ إذا استمر الخط نفسه؟",
+          "En": "A plot of $\\ln N$ against $t$ is a line through $(2,3)$ and $(6,5)$. Find $N(8)/N(6)$ if the line continues."
+        },
+        "Options": [
+          {
+            "LatexCode": "1/2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الميل.",
+              "En": "Gives the slope."
+            }
+          },
+          {
+            "LatexCode": "1",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق اللوغاريتمين.",
+              "En": "Gives the log difference."
+            }
+          },
+          {
+            "LatexCode": "e",
+            "IsCorrect": true,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "LatexCode": "e^2",
+            "IsCorrect": false,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل ضرب الميل في فرق الزمن الصحيح.",
+              "En": "Uses an incorrect log change."
+            }
+          }
+        ],
+        "Hints": [
+          {
+            "Ar": "احسب الميل في مقياس اللوغاريتم.",
+            "En": "Find the slope in log units."
+          },
+          {
+            "Ar": "حوّل فرق اللوغاريتم إلى عامل ضرب.",
+            "En": "Exponentiate the log difference to get the factor."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب الميل في مقياس اللوغاريتم.",
+            "En": "Find the slope in log units."
+          },
+          "FormulaLatex": "\\ln(N(8)/N(6))=m(8-6)",
+          "Steps": [
+            {
+              "Ar": "حوّل فرق اللوغاريتم إلى عامل ضرب.",
+              "En": "Exponentiate the log difference to get the factor."
+            },
+            {
+              "Ar": "$m=1/2,\\quad N(8)/N(6)=e^1$",
+              "En": "$m=1/2,\\quad N(8)/N(6)=e^1$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$m=1/2,\\quad N(8)/N(6)=e^1$",
+            "En": "$m=1/2,\\quad N(8)/N(6)=e^1$"
+          },
+          "Result": {
+            "Ar": "$e$",
+            "En": "$e$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$\\ln e=1$",
+            "En": "$\\ln e=1$"
+          },
+          "CommonError": {
+            "Ar": "يعطي الميل.",
+            "En": "Gives the slope."
+          }
+        }
+      },
+      "flat_ar": "احسب الميل في مقياس اللوغاريتم.\n\n$\\ln(N(8)/N(6))=m(8-6)$\n\nحوّل فرق اللوغاريتم إلى عامل ضرب.\n\n$m=1/2,\\quad N(8)/N(6)=e^1$\n\n$e$\n\n$\\ln e=1$\n\nيعطي الميل.",
+      "flat_en": "Find the slope in log units.\n\n$\\ln(N(8)/N(6))=m(8-6)$\n\nExponentiate the log difference to get the factor.\n\n$m=1/2,\\quad N(8)/N(6)=e^1$\n\n$e$\n\n$\\ln e=1$\n\nGives the slope.",
+      "metadata": {
+        "DifficultyLevel": 2,
+        "Hints": [
+          {
+            "Ar": "احسب الميل في مقياس اللوغاريتم.",
+            "En": "Find the slope in log units."
+          },
+          {
+            "Ar": "حوّل فرق اللوغاريتم إلى عامل ضرب.",
+            "En": "Exponentiate the log difference to get the factor."
+          }
+        ],
+        "Solution": {
+          "Idea": {
+            "Ar": "احسب الميل في مقياس اللوغاريتم.",
+            "En": "Find the slope in log units."
+          },
+          "FormulaLatex": "\\ln(N(8)/N(6))=m(8-6)",
+          "Steps": [
+            {
+              "Ar": "حوّل فرق اللوغاريتم إلى عامل ضرب.",
+              "En": "Exponentiate the log difference to get the factor."
+            },
+            {
+              "Ar": "$m=1/2,\\quad N(8)/N(6)=e^1$",
+              "En": "$m=1/2,\\quad N(8)/N(6)=e^1$"
+            }
+          ],
+          "Substitution": {
+            "Ar": "$m=1/2,\\quad N(8)/N(6)=e^1$",
+            "En": "$m=1/2,\\quad N(8)/N(6)=e^1$"
+          },
+          "Result": {
+            "Ar": "$e$",
+            "En": "$e$"
+          },
+          "Unit": {
+            "Ar": "",
+            "En": ""
+          },
+          "Verification": {
+            "Ar": "$\\ln e=1$",
+            "En": "$\\ln e=1$"
+          },
+          "CommonError": {
+            "Ar": "يعطي الميل.",
+            "En": "Gives the slope."
+          }
+        },
+        "Distractors": [
+          {
+            "Order": 1,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي الميل.",
+              "En": "Gives the slope."
+            }
+          },
+          {
+            "Order": 2,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يعطي فرق اللوغاريتمين.",
+              "En": "Gives the log difference."
+            }
+          },
+          {
+            "Order": 3,
+            "ErrorType": "",
+            "Reason": {
+              "Ar": "",
+              "En": ""
+            }
+          },
+          {
+            "Order": 4,
+            "ErrorType": "misconception",
+            "Reason": {
+              "Ar": "يهمل ضرب الميل في فرق الزمن الصحيح.",
+              "En": "Uses an incorrect log change."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [],
+  "review": {
+    "testedKeys": [
+      "32",
+      "20",
+      "7",
+      "2",
+      "7",
+      "2",
+      "16",
+      "-1",
+      "e"
+    ],
+    "screenedDatabaseStems": 206
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "status": "OFFLINE_DIVERSITY_REVISIONS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "priorCandidatesCompared": 15,
+    "priorNearestMatchesInspected": 45,
+    "revisedCandidates": 4,
+    "revisedNearestMatches": 16,
+    "productionWrites": false
+  },
+  "notes": [
+    "204 previous replacement repeats live 2866 exactly by mathematical task; 304 previous repeats weighted mean template 435. 202 prior near comparison 3303; 206 prior artificial mode-frequency equality. Revised drafts supersede only these four proposals, not source records. Nearest matches are heuristic English token Jaccard; tokens of length 1 are omitted, so formulas and paraphrases may evade matching. No full semantic proof, grade suitability, schema/import or visual validation. Review new nearest matches before approval."
+  ],
+  "rows": [
+    {
+      "problemId": 202,
+      "source": {
+        "CategoryId": 2,
+        "Id": 202,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 797,
+            "order": 1,
+            "value": "12"
+          },
+          {
+            "correct": false,
+            "id": 798,
+            "order": 2,
+            "value": "14"
+          },
+          {
+            "correct": false,
+            "id": 799,
+            "order": 3,
+            "value": "9"
+          },
+          {
+            "correct": true,
+            "id": 800,
+            "order": 4,
+            "value": "11"
+          }
+        ],
+        "skills": [
+          {
+            "id": 11,
+            "primary": true
+          }
+        ],
+        "solution_hash": "b4c55d7d99bda71d92c8daec8d4114c8",
+        "source_hash": "7a188ac040311717f04d61b6a4d5341b",
+        "title_hash": "164f23e6afb8de9fa21bb9f955509513",
+        "tracks": [
+          5
+        ]
+      },
+      "supersedes": {
+        "Ar": "في التعبير $30-4x$، إذا تغيرت قيمة $x$ من 3 إلى 5، فما مقدار انخفاض قيمة التعبير؟",
+        "En": "For the expression $30-4x$, if $x$ changes from 3 to 5, by how much does the expression decrease?"
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "مقارنة قاعدتين بالتعويض",
+          "En": "Compare two rules by substitution"
+        },
+        "question": {
+          "Ar": "تستخدم آلة العدد القاعدة $2n+7$ وتستخدم آلة أخرى القاعدة $4n-1$. لأي قيمة من القيم الآتية يكون ناتج الآلتين متساوياً؟",
+          "En": "One number machine uses the rule $2n+7$ and another uses $4n-1$. For which listed input do both machines give the same output?"
+        },
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "key": "4",
+        "hints": [
+          {
+            "Ar": "عوّض بكل قيمة مقترحة في القاعدتين.",
+            "En": "Substitute each listed input into both rules."
+          },
+          {
+            "Ar": "ابحث عن القيمة التي تجعل الناتجين متساويين.",
+            "En": "Look for the input that gives equal outputs."
+          }
+        ],
+        "idea": {
+          "Ar": "نقارن ناتجي القاعدتين باستخدام المدخل نفسه.",
+          "En": "Compare the two rule outputs for the same input."
+        },
+        "formula": "A(n)=2n+7,\\quad B(n)=4n-1",
+        "steps": [
+          {
+            "Ar": "عند 2 و3 يكون الناتجان مختلفين: 11 و7، ثم 13 و11.",
+            "En": "At 2 and 3, outputs differ: 11 and 7, then 13 and 11."
+          },
+          {
+            "Ar": "عند 4 يكون الناتجان 15، وعند 5 يكونان 17 و19.",
+            "En": "At 4 both outputs are 15; at 5 they are 17 and 19."
+          }
+        ],
+        "sub": "2(4)+7=4(4)-1=15",
+        "verification": "2n+7=4n-1\\Rightarrow n=4",
+        "common": {
+          "Ar": "لا تقارن ناتج قاعدة عند مدخل مختلف عن مدخل القاعدة الأخرى.",
+          "En": "Do not compare outputs using different inputs."
+        },
+        "reasons": [
+          {
+            "Ar": "الناتجان 11 و7.",
+            "En": "The outputs are 11 and 7."
+          },
+          {
+            "Ar": "الناتجان 13 و11.",
+            "En": "The outputs are 13 and 11."
+          },
+          null,
+          {
+            "Ar": "الناتجان 17 و19.",
+            "En": "The outputs are 17 and 19."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 202,
+          "existing": 3285,
+          "similarity": "0.273",
+          "stem": "A number machine uses the rule $3n+2$. Which ordered pair follows the rule, with input first and output second?"
+        },
+        {
+          "candidate": 202,
+          "existing": 2761,
+          "similarity": "0.167",
+          "stem": "For $f(x)=7-x^2$, which listed input gives the greatest output?"
+        },
+        {
+          "candidate": 202,
+          "existing": 2783,
+          "similarity": "0.150",
+          "stem": "For $f(x)=x^2+4$, which listed value cannot be an output for any real input?"
+        },
+        {
+          "candidate": 202,
+          "existing": 3303,
+          "similarity": "0.150",
+          "stem": "The expression $4n+7$ has one value at $n=3$ and another at $n=4$. By how much does its value increase?"
+        }
+      ],
+      "reviewStatus": "REVISED_DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 204,
+      "source": {
+        "CategoryId": 3,
+        "Id": 204,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 805,
+            "order": 1,
+            "value": "31"
+          },
+          {
+            "correct": false,
+            "id": 806,
+            "order": 2,
+            "value": "33"
+          },
+          {
+            "correct": false,
+            "id": 807,
+            "order": 3,
+            "value": "28"
+          },
+          {
+            "correct": true,
+            "id": 808,
+            "order": 4,
+            "value": "30"
+          }
+        ],
+        "skills": [
+          {
+            "id": 15,
+            "primary": true
+          }
+        ],
+        "solution_hash": "bdf1ff01d4e3deec892d4bc245a1906d",
+        "source_hash": "a01220c9d69423bce12c5b46b6634503",
+        "title_hash": "a01220c9d69423bce12c5b46b6634503",
+        "tracks": [
+          5
+        ]
+      },
+      "supersedes": {
+        "Ar": "في مثلث، قياس إحدى الزوايا الداخلية يساوي مجموع قياسي الزاويتين الأخريين. ما قياس هذه الزاوية بالدرجات؟",
+        "En": "One interior angle of a triangle equals the sum of its other two interior angles. Find the measure of that angle in degrees."
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "زوايا مثلث بنسبة معلومة",
+          "En": "Triangle angles in a given ratio"
+        },
+        "question": {
+          "Ar": "زوايا مثلث تتناسب مع الأعداد $2:3:4$. ما قياس الزاوية الكبرى بالدرجات؟",
+          "En": "The angles of a triangle are in the ratio $2:3:4$. What is the largest angle in degrees?"
+        },
+        "options": [
+          "40",
+          "60",
+          "80",
+          "90"
+        ],
+        "key": "80",
+        "hints": [
+          {
+            "Ar": "اجمع أجزاء النسبة الثلاثة.",
+            "En": "Add the three ratio parts."
+          },
+          {
+            "Ar": "اقسم مجموع زوايا المثلث على عدد الأجزاء ثم احسب أربعة أجزاء.",
+            "En": "Divide the triangle angle sum by the total parts, then find four parts."
+          }
+        ],
+        "idea": {
+          "Ar": "كل جزء من النسبة يمثل مقداراً ثابتاً من الدرجات.",
+          "En": "Each ratio part represents the same number of degrees."
+        },
+        "formula": "(2+3+4)k=180^\\circ",
+        "steps": [
+          {
+            "Ar": "عدد الأجزاء 9، وقيمة الجزء 20 درجة.",
+            "En": "There are nine parts, each worth 20 degrees."
+          },
+          {
+            "Ar": "الزاوية الكبرى تمثل أربعة أجزاء.",
+            "En": "The largest angle represents four parts."
+          }
+        ],
+        "sub": "4\\times20^\\circ=80^\\circ",
+        "verification": "40^\\circ+60^\\circ+80^\\circ=180^\\circ",
+        "common": {
+          "Ar": "لا تقسم مجموع الزوايا على أكبر جزء وحده.",
+          "En": "Do not divide the total by only the largest ratio term."
+        },
+        "reasons": [
+          {
+            "Ar": "هذه الزاوية الصغرى.",
+            "En": "This is the smallest angle."
+          },
+          {
+            "Ar": "هذه الزاوية الوسطى.",
+            "En": "This is the middle angle."
+          },
+          null,
+          {
+            "Ar": "لا توجد زاوية قائمة؛ أربعة أجزاء من تسعة تساوي 80 درجة.",
+            "En": "There is no right angle; four of nine parts equal 80 degrees."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 204,
+          "existing": 700,
+          "similarity": "0.857",
+          "stem": "A triangle's angles are in the ratio 1 : 2 : 3. How many degrees is its largest angle?"
+        },
+        {
+          "candidate": 204,
+          "existing": 2866,
+          "similarity": "0.500",
+          "stem": "In a triangle, angle A equals the sum of angles B and C. Find angle A in degrees."
+        },
+        {
+          "candidate": 204,
+          "existing": 3292,
+          "similarity": "0.364",
+          "stem": "A triangle has two equal angles and a third angle of 40 degrees. What is the measure of each equal angle in degrees?"
+        },
+        {
+          "candidate": 204,
+          "existing": 2877,
+          "similarity": "0.333",
+          "stem": "In a triangle, angle A is 40° and angle B exceeds C by 20°. Find B in degrees."
+        }
+      ],
+      "reviewStatus": "REVISED_DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 206,
+      "source": {
+        "CategoryId": 4,
+        "Id": 206,
+        "StageId": 1,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 813,
+            "order": 1,
+            "value": "17"
+          },
+          {
+            "correct": false,
+            "id": 814,
+            "order": 2,
+            "value": "8"
+          },
+          {
+            "correct": false,
+            "id": 815,
+            "order": 3,
+            "value": "9"
+          },
+          {
+            "correct": true,
+            "id": 816,
+            "order": 4,
+            "value": "7"
+          }
+        ],
+        "skills": [
+          {
+            "id": 20,
+            "primary": true
+          }
+        ],
+        "solution_hash": "c7a0ccf08041c4ac7df92a602ee0ac64",
+        "source_hash": "c08c7db7fc1032f898e94df3a01c9499",
+        "title_hash": "c08c7db7fc1032f898e94df3a01c9499",
+        "tracks": [
+          4
+        ]
+      },
+      "supersedes": {
+        "Ar": "في البيانات $4,4,4,4,7,7,9$، ما الفرق بين المنوال وعدد مرات ظهوره؟",
+        "En": "For the data $4,4,4,4,7,7,9$, what is the difference between the mode and its frequency?"
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "المنوال وعدد مرات ظهوره",
+          "En": "Mode and its occurrence count"
+        },
+        "question": {
+          "Ar": "سجلت مجموعة القيم $2,2,5,5,5,8,9$. اختر الزوج المرتب الذي يمثل (المنوال، تكرار المنوال) بهذا الترتيب.",
+          "En": "A data set is $2,2,5,5,5,8,9$. Choose the ordered pair (mode, frequency of the mode), in that order."
+        },
+        "options": [
+          "(3,5)",
+          "(5,3)",
+          "(2,2)",
+          "(9,1)"
+        ],
+        "key": "(5,3)",
+        "hints": [
+          {
+            "Ar": "احسب تكرار كل قيمة.",
+            "En": "Count each value's frequency."
+          },
+          {
+            "Ar": "ضع القيمة الأكثر تكراراً أولاً وعدد مرات ظهورها ثانياً.",
+            "En": "Put the most frequent value first, its count second."
+          }
+        ],
+        "idea": {
+          "Ar": "المنوال هو القيمة الأكثر تكراراً، أما تكراره فهو عدد مرات ظهورها.",
+          "En": "The mode is the most frequent value; its frequency counts its occurrences."
+        },
+        "formula": "f(2)=2,\\quad f(5)=3,\\quad f(8)=f(9)=1",
+        "steps": [
+          {
+            "Ar": "تظهر 5 ثلاث مرات، وهو أكبر تكرار.",
+            "En": "5 occurs three times, the greatest frequency."
+          },
+          {
+            "Ar": "الزوج المطلوب يضع القيمة أولاً والتكرار ثانياً.",
+            "En": "The required pair puts the value first and frequency second."
+          }
+        ],
+        "sub": "(m,f(m))=(5,3)",
+        "verification": "2+3+1+1=7",
+        "common": {
+          "Ar": "لا تعكس ترتيب القيمة والتكرار.",
+          "En": "Do not reverse the value and frequency."
+        },
+        "reasons": [
+          {
+            "Ar": "هذا يعكس ترتيب الزوج الصحيح.",
+            "En": "This reverses the correct pair."
+          },
+          null,
+          {
+            "Ar": "القيمة 2 ليست الأكثر تكراراً.",
+            "En": "2 is not the most frequent value."
+          },
+          {
+            "Ar": "القيمة 9 تظهر مرة واحدة فقط.",
+            "En": "9 occurs only once."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 206,
+          "existing": 2815,
+          "similarity": "0.250",
+          "stem": "Which listed data set has equal mean, median and mode?"
+        },
+        {
+          "candidate": 206,
+          "existing": 3183,
+          "similarity": "0.200",
+          "stem": "In the data 6, 2, 9, 6, 2, 8, 6, 2, what are all the modes? Choose the pair containing exactly the two modal values."
+        },
+        {
+          "candidate": 206,
+          "existing": 2113,
+          "similarity": "0.188",
+          "stem": "Nada observes birds in order: sparrow, pigeon, sparrow, sparrow, pigeon. Which ordered pair gives the sparrow count followed by the pigeon count?"
+        },
+        {
+          "candidate": 206,
+          "existing": 2021,
+          "similarity": "0.167",
+          "stem": "The data set is $(5-a,5,5,5+a)$ with $a\\ge0$. If its mean absolute deviation from the mean is 3, what is $a$?"
+        }
+      ],
+      "reviewStatus": "REVISED_DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    },
+    {
+      "problemId": 304,
+      "source": {
+        "CategoryId": 35,
+        "Id": 304,
+        "StageId": 3,
+        "learner_records": 0,
+        "options": [
+          {
+            "correct": false,
+            "id": 1205,
+            "order": 1,
+            "value": "8"
+          },
+          {
+            "correct": false,
+            "id": 1206,
+            "order": 2,
+            "value": "10"
+          },
+          {
+            "correct": false,
+            "id": 1207,
+            "order": 3,
+            "value": "5"
+          },
+          {
+            "correct": true,
+            "id": 1208,
+            "order": 4,
+            "value": "7"
+          }
+        ],
+        "skills": [
+          {
+            "id": 53,
+            "primary": true
+          }
+        ],
+        "solution_hash": "d884550b8eb8a541b657003468774c4e",
+        "source_hash": "0d455eb1ed8870d3b29149bbb0c06fb6",
+        "title_hash": "0d455eb1ed8870d3b29149bbb0c06fb6",
+        "tracks": [
+          10
+        ]
+      },
+      "supersedes": {
+        "Ar": "في مجموعة بيانات، تكررت القيمة 4 ثلاث مرات والقيمة 10 مرتين. ما المتوسط الحسابي؟",
+        "En": "In a data set, 4 occurs three times and 10 occurs twice. Find the arithmetic mean."
+      },
+      "proposedTask": {
+        "title": {
+          "Ar": "تغير المتوسط عند تحويل البيانات",
+          "En": "Mean after transforming data"
+        },
+        "question": {
+          "Ar": "متوسط خمس قيم يساوي 12. نضاعف كل قيمة ثم نطرح 3 من كل نتيجة. ما المتوسط الحسابي للقيم الجديدة؟",
+          "En": "Five values have mean 12. Each value is doubled, then 3 is subtracted from each result. What is the new arithmetic mean?"
+        },
+        "options": [
+          "9",
+          "18",
+          "21",
+          "24"
+        ],
+        "key": "21",
+        "hints": [
+          {
+            "Ar": "احسب مجموع القيم الأصلية من المتوسط وعددها.",
+            "En": "Find the original total using the mean and count."
+          },
+          {
+            "Ar": "ضاعف المجموع ثم اطرح 3 خمس مرات.",
+            "En": "Double the total, then subtract 3 five times."
+          }
+        ],
+        "idea": {
+          "Ar": "إذا طبقنا التحويل الخطي نفسه على كل قيمة فإن المتوسط يتحول بالطريقة نفسها.",
+          "En": "Applying the same affine transformation to every observation transforms the mean in the same way."
+        },
+        "formula": "\\overline{ax+b}=a\\bar{x}+b",
+        "steps": [
+          {
+            "Ar": "المجموع الأصلي $5\\times12=60$.",
+            "En": "The original total is $5\\times12=60$."
+          },
+          {
+            "Ar": "المجموع الجديد $2\\times60-3\\times5=105$.",
+            "En": "The new total is $2\\times60-3\\times5=105$."
+          }
+        ],
+        "sub": "105\\div5=21",
+        "verification": "2\\times12-3=21",
+        "common": {
+          "Ar": "اطرح 3 بعد المضاعفة، لا قبلها.",
+          "En": "Subtract 3 after doubling, not before."
+        },
+        "reasons": [
+          {
+            "Ar": "هذا يطرح 3 دون مضاعفة.",
+            "En": "This subtracts 3 without doubling."
+          },
+          {
+            "Ar": "هذا يضاعف بعد الطرح، فيعكس ترتيب التحويل.",
+            "En": "This doubles after subtracting, reversing the transformation."
+          },
+          null,
+          {
+            "Ar": "هذا يضاعف دون الطرح.",
+            "En": "This doubles without subtracting."
+          }
+        ]
+      },
+      "nearestLiveMatches": [
+        {
+          "candidate": 304,
+          "existing": 102,
+          "similarity": "0.250",
+          "stem": "Find the arithmetic mean of 9, 12, and 15."
+        },
+        {
+          "candidate": 304,
+          "existing": 328,
+          "similarity": "0.231",
+          "stem": "Value 6 appears 7 times and 12 appears 7 times. Find the mean."
+        },
+        {
+          "candidate": 304,
+          "existing": 1642,
+          "similarity": "0.231",
+          "stem": "Values 4, 5, 6, 7, 8 have mean 6. If 8 is replaced by 28, find the new mean."
+        },
+        {
+          "candidate": 304,
+          "existing": 2199,
+          "similarity": "0.222",
+          "stem": "The ordered values are 4, 6, 9, 12, 15. The value 1 is added at the beginning and 20 at the end. What is the new median?"
+        }
+      ],
+      "reviewStatus": "REVISED_DRAFT_NEAREST_MATCH_REVIEW_REQUIRED"
+    }
+  ]
+}

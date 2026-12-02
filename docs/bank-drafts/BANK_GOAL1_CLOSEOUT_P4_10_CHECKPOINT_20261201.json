@@ -1,0 +1,2426 @@
+{
+  "status": "P4_10_OMISSION_CANDIDATES_MATERIALIZED_OFFLINE_NOT_AUTHORIZED",
+  "baselineHead": "212a893e08c72c51d0eb87a58b07122db05ed30d",
+  "sourceQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+  "sourceMatrixBlob": "722379fbc3a7abc3d1d3da9828f54c797d93c26c",
+  "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+  "sourceSceneFixture": {
+    "path": "docs/bank-drafts/QA_ADDITION_SCENE_QUESTION_FIXTURES_60_CONSOLIDATED_V2_20261201.json",
+    "blob": "050c6714e4cf54824f2f288a24aa9e5146539930"
+  },
+  "previousCheckpoint": {
+    "path": "docs/bank-drafts/BANK_GOAL1_CLOSEOUT_P4_09_CHECKPOINT_20261201.json",
+    "blob": "13204545256030de65b1613e54840d7a062b671c"
+  },
+  "batch": "P4-10",
+  "nextBatch": "P4-11",
+  "sourceReviews": [
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+      "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+    },
+    {
+      "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+      "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+    }
+  ],
+  "semanticSource": {
+    "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+    "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+  },
+  "policyCandidate": {
+    "path": "docs/bank-drafts/REVIEWED_BANK_OMISSION_POLICY_CANDIDATE_20261201.cs.txt",
+    "blob": "b9978d33f8cdb152abf3f6d7cfd9bc9fd71f0f81"
+  },
+  "httpIntegrationCandidate": {
+    "path": "docs/bank-drafts/QA_REVIEWED_BANK_HTTP_INTEGRATION_CANDIDATE_20261201.json",
+    "blob": "a089af999784ae761949ab48c70742794ae3ef41"
+  },
+  "summary": {
+    "cumulativeStrictCandidatePayloadItems": 98,
+    "omissionCandidatesMaterialized": 10,
+    "cumulativeOmissionCandidatesMaterialized": 100,
+    "unitOnly": 10,
+    "twoFieldOmissions": 0,
+    "threeFieldOmissions": 0,
+    "totalOmittedFields": 10,
+    "existingOverlayItemsMaterialized": 1,
+    "newContentEdits": 0,
+    "fullyOfflineClosed": 0,
+    "realRegistryEntries": 0,
+    "readyForAuthorizedPreflight": 0,
+    "published": 0
+  },
+  "results": [
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+            "blob": "33a7a17067742b19f329bf573b611a715bb3a594",
+            "expectedCorrectOption": "14",
+            "independentDerivation": "Completing squares gives (x−2)²+(y+3)²=13−k; no real solution iff k>13; smallest integer 14.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract coefficient."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-homothety",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+            "blob": "33a7a17067742b19f329bf573b611a715bb3a594",
+            "expectedCorrectOption": "36",
+            "independentDerivation": "Original radius √9=3; uniform scale 2 gives radius 6, squared radius 36.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract squared coordinate length."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "5",
+            "independentDerivation": "Cauchy–Schwarz bounds 3cos t+4sin t by √25=5; equality at (cos t,sin t)=(3/5,4/5).",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless trigonometric expression."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-csc-minus-cot",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "4",
+            "independentDerivation": "csc²t−cot²t=1 on the domain sin t≠0; reciprocal of 1/4 is 4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless trigonometric expression."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-symmetric-phases",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "3/5",
+            "independentDerivation": "Sum of sines=2sin t cos(π/3)=2×3/5×1/2=3/5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless trigonometric expression."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-double-angle-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "(7/25,-24/25)",
+            "independentDerivation": "cos 2t=16/25−9/25=7/25; sin 2t=2×4/5×(−3/5)=−24/25.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Pair of dimensionless ratios."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-normalised-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "-3/5",
+            "independentDerivation": "Divide numerator and denominator by nonzero cos²t: (1−tan²t)/(1+tan²t)=(1−4)/(1+4)=−3/5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless ratio."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-orthogonal-sums",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "9/4",
+            "independentDerivation": "Expand (u+v)·(u−kv)=9−4k since cross terms vanish; k=9/4.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dimensionless scaling parameter."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-balanced-unit-vectors",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "-1/2",
+            "independentDerivation": "u+v=−w; squared lengths give 2+2u·v=1; u·v=−1/2.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Dot product of abstract unit vectors."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-dot-gram",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "gates": {
+        "priorMathematicalReview": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+            "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593",
+            "expectedCorrectOption": "5",
+            "independentDerivation": "Expand to 3u·u+5u·v−2v·v=15+10−20=5.",
+            "scope": "reuse existing source-locked review; no repeated math audit"
+          }
+        },
+        "omissionCandidateMaterialization": {
+          "status": "OFFLINE_CLOSED",
+          "evidence": {
+            "missingFields": [
+              "Unit"
+            ],
+            "proposedOmissionMask": 4,
+            "semanticSource": {
+              "path": "docs/bank-drafts/QA_IMPORT_254_SEMANTIC_OMISSION_SCREEN_20261201.json",
+              "blob": "1b57e5ea626b1aebb23168bc55be8516fd1b649e"
+            },
+            "rationale": {
+              "Unit": "Abstract dot product."
+            },
+            "scope": "exact effective V5 content; no invented fields, no authorization"
+          }
+        },
+        "strictContract": {
+          "status": "BLOCKED",
+          "reason": "Intentional omissions fail strict validator; no approved exception."
+        },
+        "omissionPolicyApproval": {
+          "status": "BLOCKED",
+          "reason": "Reviewed policy candidate not deployed or approved; server-resolved taxonomy digest and human approval missing."
+        },
+        "humanContentApproval": {
+          "status": "BLOCKED",
+          "reason": "Real reviewer approval not recorded."
+        },
+        "channelAcceptance": {
+          "status": "OPEN",
+          "reason": "No new actual renderer or HTTP integration run in this batch."
+        }
+      },
+      "status": "BLOCKED",
+      "executionAllowed": false
+    }
+  ],
+  "changes": [],
+  "existingOverlayMaterialization": [
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "fields": [
+        {
+          "path": [
+            "Content",
+            "Solution",
+            "Verification"
+          ],
+          "before": {
+            "Ar": "$13-14=-1$",
+            "En": "$13-14=-1$"
+          },
+          "after": {
+            "Ar": "عند $k=13$ توجد النقطة الوحيدة $(2,-3)$، أما عند $k=14$ فيكون الطرف الأيمن $-1$، وهو مستحيل لمجموع مربعين.",
+            "En": "At $k=13$ the single point $(2,-3)$ exists; at $k=14$ the right-hand side is $-1$, impossible for a sum of squares."
+          },
+          "source": {
+            "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+            "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+          }
+        }
+      ],
+      "scope": "existing V5 overlay materialized, not a new edit"
+    }
+  ],
+  "offlineReviewPayload": {
+    "Confirm": false,
+    "Items": [
+      {
+        "ContentKey": "growth-v125-grade-12-no-real-circle",
+        "PrimarySkillKey": "circles",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 328,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مجال الثابت",
+            "En": "Admissible circle parameter"
+          },
+          "Question": {
+            "Ar": "ما أصغر عدد صحيح $k$ يجعل $x^2+y^2-4x+6y+k=0$ بلا نقاط حقيقية؟",
+            "En": "What is the smallest integer $k$ for which $x^2+y^2-4x+6y+k=0$ has no real point?"
+          },
+          "Options": [
+            {
+              "LatexCode": "12",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي دائرة نصف قطرها واحد.",
+                "En": "Gives a unit circle."
+              }
+            },
+            {
+              "LatexCode": "13",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي نقطة حقيقية واحدة.",
+                "En": "Gives one real point."
+              }
+            },
+            {
+              "LatexCode": "14",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "15",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحقق الشرط دون أن يكون الأصغر.",
+                "En": "Qualifies but is not the smallest."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "أكمل المربع في المتغيرين.",
+              "En": "Complete both squares."
+            },
+            {
+              "Ar": "يلزم أن يكون الطرف الأيمن سالباً تماماً.",
+              "En": "The right-hand side must be strictly negative."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "أكمل المربع في المتغيرين.",
+              "En": "Complete both squares."
+            },
+            "FormulaLatex": "(x-2)^2+(y+3)^2=13-k",
+            "Steps": [
+              {
+                "Ar": "يلزم أن يكون الطرف الأيمن سالباً تماماً.",
+                "En": "The right-hand side must be strictly negative."
+              },
+              {
+                "Ar": "$13-k<0\\Rightarrow k_{min}=14$",
+                "En": "$13-k<0\\Rightarrow k_{min}=14$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$13-k<0\\Rightarrow k_{min}=14$",
+              "En": "$13-k<0\\Rightarrow k_{min}=14$"
+            },
+            "Result": {
+              "Ar": "$14$",
+              "En": "$14$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "عند $k=13$ توجد النقطة الوحيدة $(2,-3)$، أما عند $k=14$ فيكون الطرف الأيمن $-1$، وهو مستحيل لمجموع مربعين.",
+              "En": "At $k=13$ the single point $(2,-3)$ exists; at $k=14$ the right-hand side is $-1$, impossible for a sum of squares."
+            },
+            "CommonError": {
+              "Ar": "يعطي دائرة نصف قطرها واحد.",
+              "En": "Gives a unit circle."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v125-grade-12-homothety",
+        "PrimarySkillKey": "circles",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 88,
+          "PrimarySkillId": 328,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تكبير دائرة حول الأصل",
+            "En": "Dilating a circle about the origin"
+          },
+          "Question": {
+            "Ar": "تُضرب إحداثيات كل نقطة على $(x+2)^2+(y-1)^2=9$ في العدد $2$. ما مربع نصف قطر الصورة؟",
+            "En": "Both coordinates of each point on $(x+2)^2+(y-1)^2=9$ are multiplied by $2$. Find the squared radius of the image."
+          },
+          "Options": [
+            {
+              "LatexCode": "36",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "18",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يضاعف مربع نصف القطر مرة واحدة.",
+                "En": "Doubles the squared radius only once."
+              }
+            },
+            {
+              "LatexCode": "6",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي طول نصف القطر الجديد.",
+                "En": "Gives the new radius."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل التكبير.",
+                "En": "Ignores the scaling."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "التحويل يضاعف كل طول.",
+              "En": "The transformation doubles every length."
+            },
+            {
+              "Ar": "ربّع معامل التكبير عند تحويل مربع نصف القطر.",
+              "En": "Square the scale factor for the squared radius."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "التحويل يضاعف كل طول.",
+              "En": "The transformation doubles every length."
+            },
+            "FormulaLatex": "r'^2=k^2r^2",
+            "Steps": [
+              {
+                "Ar": "ربّع معامل التكبير عند تحويل مربع نصف القطر.",
+                "En": "Square the scale factor for the squared radius."
+              },
+              {
+                "Ar": "$r'^2=4(9)=36$",
+                "En": "$r'^2=4(9)=36$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$r'^2=4(9)=36$",
+              "En": "$r'^2=4(9)=36$"
+            },
+            "Result": {
+              "Ar": "$36$",
+              "En": "$36$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(2\\times3)^2=36$",
+              "En": "$(2\\times3)^2=36$"
+            },
+            "CommonError": {
+              "Ar": "يضاعف مربع نصف القطر مرة واحدة.",
+              "En": "Doubles the squared radius only once."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-orthogonal-mix",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "أكبر قراءة لإشارتين",
+            "En": "Largest combined signal"
+          },
+          "Question": {
+            "Ar": "ما القيمة العظمى لـ $3\\cos t+4\\sin t$ لجميع قيم $t$؟",
+            "En": "What is the maximum of $3\\cos t+4\\sin t$ over real $t$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "7",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+                "En": "Sets sine and cosine to one simultaneously."
+              }
+            },
+            {
+              "LatexCode": "25",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعطي مربع القيمة العظمى.",
+                "En": "Gives the squared maximum."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يتجاهل إسهام جيب التمام.",
+                "En": "Omits the cosine contribution."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+              "En": "Treat cosine and sine as unit-vector components."
+            },
+            {
+              "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+              "En": "The second square is nonnegative and can vanish while the first term has positive sign."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعتبر الجيب وجيب التمام مركبتي متجه وحدة.",
+              "En": "Treat cosine and sine as unit-vector components."
+            },
+            "FormulaLatex": "(3c+4s)^2+(4c-3s)^2=25(c^2+s^2)",
+            "Steps": [
+              {
+                "Ar": "المربع الثاني غير سالب ويمكن جعله صفراً مع كون الأول موجب الجذر.",
+                "En": "The second square is nonnegative and can vanish while the first term has positive sign."
+              },
+              {
+                "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+                "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$",
+              "En": "$c=3/5,\\ s=4/5\\Rightarrow 3c+4s=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(3/5)^2+(4/5)^2=1$",
+              "En": "$(3/5)^2+(4/5)^2=1$"
+            },
+            "CommonError": {
+              "Ar": "يجعل الجيب وجيب التمام يساويان واحداً معاً.",
+              "En": "Sets sine and cosine to one simultaneously."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-csc-minus-cot",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "عاملان مترافقان",
+            "En": "A reciprocal from conjugate factors"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\csc t-\\cot t=1/4$، فما $\\csc t+\\cot t$؟",
+            "En": "If $\\csc t-\\cot t=1/4$, find $\\csc t+\\cot t$."
+          },
+          "Options": [
+            {
+              "LatexCode": "-4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يدخل إشارة سالبة.",
+                "En": "Introduces a negative sign."
+              }
+            },
+            {
+              "LatexCode": "1/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يساوي بين العاملين.",
+                "En": "Equates the factors."
+              }
+            },
+            {
+              "LatexCode": "16",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يربّع المقلوب.",
+                "En": "Squares the reciprocal."
+              }
+            },
+            {
+              "LatexCode": "4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اضرب التعبيرين كفرق مربعين.",
+              "En": "Multiply the expressions as conjugates."
+            },
+            {
+              "Ar": "العامل المطلوب هو مقلوب العامل المعطى.",
+              "En": "The missing factor is the reciprocal of the given factor."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اضرب التعبيرين كفرق مربعين.",
+              "En": "Multiply the expressions as conjugates."
+            },
+            "FormulaLatex": "\\csc^2t-\\cot^2t=1",
+            "Steps": [
+              {
+                "Ar": "العامل المطلوب هو مقلوب العامل المعطى.",
+                "En": "The missing factor is the reciprocal of the given factor."
+              },
+              {
+                "Ar": "$(1/4)(\\csc t+\\cot t)=1$",
+                "En": "$(1/4)(\\csc t+\\cot t)=1$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$(1/4)(\\csc t+\\cot t)=1$",
+              "En": "$(1/4)(\\csc t+\\cot t)=1$"
+            },
+            "Result": {
+              "Ar": "$4$",
+              "En": "$4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(1/4)(4)=1$",
+              "En": "$(1/4)(4)=1$"
+            },
+            "CommonError": {
+              "Ar": "يدخل إشارة سالبة.",
+              "En": "Introduces a negative sign."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-symmetric-phases",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جمع إشارتين متناظرتين",
+            "En": "Adding symmetrically shifted signals"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\sin t=3/5$ فما قيمة $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$؟",
+            "En": "If $\\sin t=3/5$, find $\\sin(t+\\pi/3)+\\sin(t-\\pi/3)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "6/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل جيب تمام الإزاحة.",
+                "En": "Drops the phase cosine."
+              }
+            },
+            {
+              "LatexCode": "3/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "3/10",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يحتفظ بحد واحد فقط.",
+                "En": "Keeps only one surviving term."
+              }
+            },
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يلغي الحدود كلها.",
+                "En": "Cancels every term."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+              "En": "Expand both sines before adding."
+            },
+            {
+              "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+              "En": "The terms containing cosine of the original angle cancel."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "وسّع عبارتي الجيب قبل الجمع.",
+              "En": "Expand both sines before adding."
+            },
+            "FormulaLatex": "\\sin(t+h)+\\sin(t-h)=2\\sin t\\cos h",
+            "Steps": [
+              {
+                "Ar": "تتلاشى الحدود التي تحتوي على جيب تمام الزاوية الأصلية.",
+                "En": "The terms containing cosine of the original angle cancel."
+              },
+              {
+                "Ar": "$2(3/5)(1/2)=3/5$",
+                "En": "$2(3/5)(1/2)=3/5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$2(3/5)(1/2)=3/5$",
+              "En": "$2(3/5)(1/2)=3/5$"
+            },
+            "Result": {
+              "Ar": "$3/5$",
+              "En": "$3/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$2\\cos(\\pi/3)=1$",
+              "En": "$2\\cos(\\pi/3)=1$"
+            },
+            "CommonError": {
+              "Ar": "يهمل جيب تمام الإزاحة.",
+              "En": "Drops the phase cosine."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-double-angle-pair",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "مركبتان لزاوية مضاعفة",
+            "En": "Double-angle coordinates"
+          },
+          "Question": {
+            "Ar": "لدينا $\\cos t=4/5$ و$\\sin t=-3/5$. ما الزوج $(\\cos 2t,\\sin 2t)$؟",
+            "En": "Given $\\cos t=4/5$ and $\\sin t=-3/5$, find $(\\cos 2t,\\sin 2t)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "(7/25,-24/25)",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "(7/25,24/25)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل سالب الجيب.",
+                "En": "Drops the negative sine."
+              }
+            },
+            {
+              "LatexCode": "(-7/25,-24/25)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب طرح المربعين.",
+                "En": "Reverses the square difference."
+              }
+            },
+            {
+              "LatexCode": "(7/25,-12/25)",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يسقط عامل الاثنين.",
+                "En": "Drops the factor of two."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "استعمل صيغتي الزاوية المضاعفة.",
+              "En": "Use both double-angle formulas."
+            },
+            {
+              "Ar": "احفظ إشارة حاصل ضرب الجيب وجيب التمام.",
+              "En": "Keep the sign of the sine-cosine product."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "استعمل صيغتي الزاوية المضاعفة.",
+              "En": "Use both double-angle formulas."
+            },
+            "FormulaLatex": "\\cos2t=c^2-s^2,\\quad\\sin2t=2sc",
+            "Steps": [
+              {
+                "Ar": "احفظ إشارة حاصل ضرب الجيب وجيب التمام.",
+                "En": "Keep the sign of the sine-cosine product."
+              },
+              {
+                "Ar": "$((16-9)/25,2(-3)(4)/25)=(7/25,-24/25)$",
+                "En": "$((16-9)/25,2(-3)(4)/25)=(7/25,-24/25)$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$((16-9)/25,2(-3)(4)/25)=(7/25,-24/25)$",
+              "En": "$((16-9)/25,2(-3)(4)/25)=(7/25,-24/25)$"
+            },
+            "Result": {
+              "Ar": "$(7/25,-24/25)$",
+              "En": "$(7/25,-24/25)$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$7^2+24^2=25^2$",
+              "En": "$7^2+24^2=25^2$"
+            },
+            "CommonError": {
+              "Ar": "يهمل سالب الجيب.",
+              "En": "Drops the negative sine."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v126-grade-12-normalised-slope",
+        "PrimarySkillKey": "secondary-pythagorean-trig-identity",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 10,
+          "PrimarySkillId": 47,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "نسبة من متطابقة",
+            "En": "A ratio from an identity"
+          },
+          "Question": {
+            "Ar": "إذا كان $\\tan t=2$، فما قيمة $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$؟",
+            "En": "If $\\tan t=2$, find $(\\cos^2t-\\sin^2t)/(\\cos^2t+\\sin^2t)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "3/5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس ترتيب الطرح.",
+                "En": "Reverses the numerator subtraction."
+              }
+            },
+            {
+              "LatexCode": "-1/3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يستخدم الظل بلا تربيع.",
+                "En": "Uses tangent without squaring."
+              }
+            },
+            {
+              "LatexCode": "-3",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل المقام الجديد.",
+                "En": "Omits the new denominator."
+              }
+            },
+            {
+              "LatexCode": "-3/5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اقسم البسط والمقام على مربع جيب التمام.",
+              "En": "Divide numerator and denominator by cosine squared."
+            },
+            {
+              "Ar": "عوّض بمربع الظل في الموضعين.",
+              "En": "Substitute tangent squared in both places."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اقسم البسط والمقام على مربع جيب التمام.",
+              "En": "Divide numerator and denominator by cosine squared."
+            },
+            "FormulaLatex": "R=(1-\\tan^2t)/(1+\\tan^2t)",
+            "Steps": [
+              {
+                "Ar": "عوّض بمربع الظل في الموضعين.",
+                "En": "Substitute tangent squared in both places."
+              },
+              {
+                "Ar": "$R=(1-4)/(1+4)=-3/5$",
+                "En": "$R=(1-4)/(1+4)=-3/5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$R=(1-4)/(1+4)=-3/5$",
+              "En": "$R=(1-4)/(1+4)=-3/5$"
+            },
+            "Result": {
+              "Ar": "$-3/5$",
+              "En": "$-3/5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$\\cos^2t=1/5,\\quad\\sin^2t=4/5$",
+              "En": "$\\cos^2t=1/5,\\quad\\sin^2t=4/5$"
+            },
+            "CommonError": {
+              "Ar": "يعكس ترتيب الطرح.",
+              "En": "Reverses the numerator subtraction."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-orthogonal-sums",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "تعامد مجموعين",
+            "En": "Orthogonality of two sums"
+          },
+          "Question": {
+            "Ar": "إذا كان $u,v$ متعامدين ومقداراهما $3,2$ على الترتيب، فأي قيمة لـ $k$ تجعل $u+v$ عمودياً على $u-kv$؟",
+            "En": "Orthogonal vectors $u,v$ have lengths $3,2$ respectively. Which $k$ makes $u+v$ perpendicular to $u-kv$?"
+          },
+          "Options": [
+            {
+              "LatexCode": "3/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "لا يربّع الطولين.",
+                "En": "Uses lengths without squaring."
+              }
+            },
+            {
+              "LatexCode": "4/9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب النسبة.",
+                "En": "Inverts the ratio."
+              }
+            },
+            {
+              "LatexCode": "9/4",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "-9/4",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يعكس الإشارة.",
+                "En": "Reverses the sign."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "ساوِ الجداء السلمي بالصفر.",
+              "En": "Set the dot product equal to zero."
+            },
+            {
+              "Ar": "احذف الحدود المتقاطعة بسبب التعامد.",
+              "En": "Drop the mixed terms by orthogonality."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "ساوِ الجداء السلمي بالصفر.",
+              "En": "Set the dot product equal to zero."
+            },
+            "FormulaLatex": "(u+v)\\cdot(u-kv)=\\lVert u\\rVert^2-k\\lVert v\\rVert^2",
+            "Steps": [
+              {
+                "Ar": "احذف الحدود المتقاطعة بسبب التعامد.",
+                "En": "Drop the mixed terms by orthogonality."
+              },
+              {
+                "Ar": "$9-4k=0\\Rightarrow k=9/4$",
+                "En": "$9-4k=0\\Rightarrow k=9/4$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$9-4k=0\\Rightarrow k=9/4$",
+              "En": "$9-4k=0\\Rightarrow k=9/4$"
+            },
+            "Result": {
+              "Ar": "$9/4$",
+              "En": "$9/4$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$(3,2)\\cdot(3,-9/2)=0$",
+              "En": "$(3,2)\\cdot(3,-9/2)=0$"
+            },
+            "CommonError": {
+              "Ar": "لا يربّع الطولين.",
+              "En": "Uses lengths without squaring."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-balanced-unit-vectors",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "ثلاثة متجهات وحدة متوازنة",
+            "En": "Three balanced unit vectors"
+          },
+          "Question": {
+            "Ar": "ثلاثة متجهات وحدة $u,v,w$ تحقق $u+v+w=0$. ما قيمة $u\\cdot v$؟",
+            "En": "Three unit vectors $u,v,w$ satisfy $u+v+w=0$. Find $u\\cdot v$."
+          },
+          "Options": [
+            {
+              "LatexCode": "0",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض التعامد دون دليل.",
+                "En": "Assumes perpendicularity."
+              }
+            },
+            {
+              "LatexCode": "-1/2",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            },
+            {
+              "LatexCode": "1/2",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يقلب إشارة الحد المتقاطع.",
+                "En": "Reverses the cross-term sign."
+              }
+            },
+            {
+              "LatexCode": "-1",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يفترض تعاكس المتجهين تماماً.",
+                "En": "Assumes opposite directions."
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "اعزل مجموع المتجهين الأولين.",
+              "En": "Isolate the sum of the first two vectors."
+            },
+            {
+              "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+              "En": "Expand the squared sum and use the three unit lengths."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "اعزل مجموع المتجهين الأولين.",
+              "En": "Isolate the sum of the first two vectors."
+            },
+            "FormulaLatex": "\\lVert u+v\\rVert^2=\\lVert-w\\rVert^2",
+            "Steps": [
+              {
+                "Ar": "وسّع مربع المجموع واستعمل أن كل مقدار يساوي واحداً.",
+                "En": "Expand the squared sum and use the three unit lengths."
+              },
+              {
+                "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+                "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$",
+              "En": "$1+1+2u\\cdot v=1\\Rightarrow u\\cdot v=-1/2$"
+            },
+            "Result": {
+              "Ar": "$-1/2$",
+              "En": "$-1/2$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$1+1+2(-1/2)=1$",
+              "En": "$1+1+2(-1/2)=1$"
+            },
+            "CommonError": {
+              "Ar": "يفترض التعامد دون دليل.",
+              "En": "Assumes perpendicularity."
+            }
+          }
+        }
+      },
+      {
+        "ContentKey": "growth-v127-grade-12-dot-gram",
+        "PrimarySkillKey": "dot-product",
+        "ProposedTrackCodes": [
+          "grade-12"
+        ],
+        "Content": {
+          "StageId": 3,
+          "CategoryId": 87,
+          "PrimarySkillId": 338,
+          "SecondarySkillIds": [],
+          "TrackIds": [
+            12
+          ],
+          "DifficultyLevel": 2,
+          "Points": 10,
+          "Title": {
+            "Ar": "جداء تركيبين خطيين",
+            "En": "Dotting two linear combinations"
+          },
+          "Question": {
+            "Ar": "إذا كان $u\\cdot u=5$ و$v\\cdot v=10$ و$u\\cdot v=2$، فما $(u+2v)\\cdot(3u-v)$؟",
+            "En": "Given $u\\cdot u=5$, $v\\cdot v=10$ and $u\\cdot v=2$, find $(u+2v)\\cdot(3u-v)$."
+          },
+          "Options": [
+            {
+              "LatexCode": "-5",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يهمل الحدين المتقاطعين.",
+                "En": "Drops both cross terms."
+              }
+            },
+            {
+              "LatexCode": "9",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل الحد المتقاطع السالب موجباً.",
+                "En": "Changes the negative cross term to positive."
+              }
+            },
+            {
+              "LatexCode": "45",
+              "IsCorrect": false,
+              "ErrorType": "misconception",
+              "Reason": {
+                "Ar": "يجعل حد مربع المتجه الثاني موجباً.",
+                "En": "Makes the second squared-norm term positive."
+              }
+            },
+            {
+              "LatexCode": "5",
+              "IsCorrect": true,
+              "ErrorType": "",
+              "Reason": {
+                "Ar": "",
+                "En": ""
+              }
+            }
+          ],
+          "Hints": [
+            {
+              "Ar": "وزّع الجداء ثم اجمع الحدين المتقاطعين.",
+              "En": "Distribute and combine cross terms."
+            },
+            {
+              "Ar": "انتبه إلى إشارة الحد الناتج من المتجه الثاني في كلا العاملين.",
+              "En": "Keep the sign of the term using the second vector in both factors."
+            }
+          ],
+          "Solution": {
+            "Idea": {
+              "Ar": "وزّع الجداء ثم اجمع الحدين المتقاطعين.",
+              "En": "Distribute and combine cross terms."
+            },
+            "FormulaLatex": "3u\\cdot u+5u\\cdot v-2v\\cdot v",
+            "Steps": [
+              {
+                "Ar": "انتبه إلى إشارة الحد الناتج من المتجه الثاني في كلا العاملين.",
+                "En": "Keep the sign of the term using the second vector in both factors."
+              },
+              {
+                "Ar": "$3(5)+5(2)-2(10)=5$",
+                "En": "$3(5)+5(2)-2(10)=5$"
+              }
+            ],
+            "Substitution": {
+              "Ar": "$3(5)+5(2)-2(10)=5$",
+              "En": "$3(5)+5(2)-2(10)=5$"
+            },
+            "Result": {
+              "Ar": "$5$",
+              "En": "$5$"
+            },
+            "Unit": {
+              "Ar": "",
+              "En": ""
+            },
+            "Verification": {
+              "Ar": "$15-2+12-20=5$",
+              "En": "$15-2+12-20=5$"
+            },
+            "CommonError": {
+              "Ar": "يهمل الحدين المتقاطعين.",
+              "En": "Drops both cross terms."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "proposedOmissionReviews": [
+    {
+      "key": "growth-v125-grade-12-no-real-circle",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract coefficient."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+        "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v125-grade-12-homothety",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract squared coordinate length."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH08_18_20261201.json",
+        "blob": "33a7a17067742b19f329bf573b611a715bb3a594"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-orthogonal-mix",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless trigonometric expression."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-csc-minus-cot",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless trigonometric expression."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-symmetric-phases",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless trigonometric expression."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-double-angle-pair",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Pair of dimensionless ratios."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v126-grade-12-normalised-slope",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless ratio."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-orthogonal-sums",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dimensionless scaling parameter."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-balanced-unit-vectors",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Dot product of abstract unit vectors."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    },
+    {
+      "key": "growth-v127-grade-12-dot-gram",
+      "sourcePath": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_06_20261201.json",
+      "sourceBlob": "1cc4e29f21fce1785deca3e0b952af8c8c0d75a9",
+      "sourceOverlayBlob": "1afa0beacdd47dcb36f33fdacf681ec6c154429d",
+      "omittedFields": [
+        "Unit"
+      ],
+      "proposedOmissionMask": 4,
+      "rationale": {
+        "Unit": "Abstract dot product."
+      },
+      "reviewEvidence": {
+        "path": "docs/bank-drafts/QA_OMISSION_INDEPENDENT_REVIEW_BATCH09_18_20261201.json",
+        "blob": "9fb7603784ee9ba753623e8f0f36e24260ad5593"
+      },
+      "approval": "PENDING_HUMAN_REVIEW",
+      "registryEligible": false,
+      "resolvedContentSha256": null,
+      "executionAllowed": false
+    }
+  ],
+  "queueSuccessor": {
+    "baseQueueBlob": "d35545654ab97959b37b30ab9934110847d3e5e2",
+    "completedGateBatch": "P4-10",
+    "nextBatch": "P4-11",
+    "closedTextSufficiencyKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold"
+    ],
+    "fullyClosedKeys": [],
+    "blockedKeys": [
+      "v94-perimeter-square",
+      "v94-score-reconstruction",
+      "v96-mean-transfer",
+      "v99-paired-altitudes",
+      "v101-noon-turn",
+      "v101-bent-cord",
+      "v101-bookends",
+      "v102-decimal-slip",
+      "v102-count-by-mass",
+      "v102-capacity-bound",
+      "v102-round-last",
+      "v102-compatible-pair",
+      "v102-weight-tolerance",
+      "v102-batch-bias",
+      "v103-1",
+      "v103-3",
+      "v103-4",
+      "v103-5",
+      "v103-7",
+      "v103-8",
+      "v103-9",
+      "v104-2",
+      "v104-3",
+      "v104-4",
+      "v104-5",
+      "v104-6",
+      "v104-7",
+      "v104-8",
+      "v104-9",
+      "v105-9",
+      "growth-v106-grade-7-transfer-balance",
+      "growth-v108-grade-7-minimum-average-integer",
+      "growth-v110-grade-8-success-run-target-frequency",
+      "growth-v111-grade-8-exact-rate-feasible-size",
+      "growth-v112-grade-8-growth-drain-window",
+      "growth-v113-grade-9-locked-pair-keyring",
+      "growth-v114-grade-9-missing-average-score",
+      "growth-v114-grade-9-integer-budget-two-groups",
+      "growth-v114-grade-9-breakage-guarantee",
+      "growth-v115-grade-10-baseline-index",
+      "growth-v115-grade-10-mean-change-infer-count",
+      "growth-v115-grade-10-rounding-feasible-total",
+      "growth-v117-grade-10-grid-integer-points",
+      "growth-v120-grade-11-reverse-handshakes",
+      "growth-v120-grade-11-nested-selection",
+      "growth-v120-grade-11-unnamed-teams",
+      "growth-v120-grade-11-both-or-neither",
+      "growth-v120-grade-11-two-flavours",
+      "growth-v120-grade-11-positive-even-subsets",
+      "growth-v120-grade-11-pair-partition",
+      "growth-v121-grade-11-integer-circle",
+      "growth-v123-university-level-2-paired-df",
+      "growth-v124-grade-12-crossing",
+      "growth-v126-grade-12-forbidden-cancellation",
+      "growth-v127-grade-12-angle-threshold",
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count",
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height",
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram"
+    ],
+    "remainingUnvisitedBatches": 7,
+    "globalHolds": [
+      {
+        "id": "G1",
+        "reason": "production freeze; owner explicitly lifts and authorizes import after stability check"
+      },
+      {
+        "id": "G2",
+        "reason": "current official fingerprints, taxonomy and active draft duplicate check (120 payloads unavailable); no inferred release clearance"
+      },
+      {
+        "id": "G3",
+        "reason": "Exact two tested notation replacements materialized in this checkpoint; targeted final fixture renderer retest remains OPEN."
+      },
+      {
+        "id": "G4",
+        "reason": "human mathematical/pedagogical approval and required channel acceptance per row; no blanket approval"
+      },
+      {
+        "id": "G5",
+        "reason": "156 omission policy holds must be resolved legitimately or excluded from first release; no fake values"
+      }
+    ],
+    "closedStaticQuestionDiagramKeys": [
+      "v94-balance-weights",
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "v98-area-bound",
+      "v99-grid-spacing",
+      "v104-1",
+      "growth-v106-grade-7-split-three",
+      "growth-v108-grade-7-strict-space-capacity",
+      "growth-v112-grade-8-perimeter-strict-design",
+      "growth-v113-grade-9-rectangular-lattice-path",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-grid-calibration",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v117-grade-10-clip-line-square",
+      "growth-v117-grade-10-reciprocal-axis-scales",
+      "growth-v120-grade-11-crossing-diagonals",
+      "growth-v120-grade-11-collinear-triples",
+      "growth-v122-university-level-1-signed-accumulation",
+      "growth-v122-university-level-1-area-between",
+      "growth-v122-university-level-1-piecewise-rate",
+      "growth-v124-grade-12-two-deposits",
+      "growth-v126-grade-12-solution-count"
+    ],
+    "closedP3TextSufficiencyKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOfflineSolutionSceneDetachmentKeys": [
+      "v98-equal-area-rectangle",
+      "v105-8",
+      "growth-v107-grade-7-equal-service-cost",
+      "growth-v109-grade-7-simultaneous-minimum-reserve",
+      "growth-v110-grade-8-stopped-coin-records",
+      "growth-v110-grade-8-unlabelled-pair-with-repeats",
+      "growth-v111-grade-8-digit-cards-leading-zero",
+      "growth-v111-grade-8-one-between-lineups",
+      "growth-v111-grade-8-rounded-rate-compatible-count",
+      "growth-v112-grade-8-rounding-band",
+      "growth-v112-grade-8-grid-half-steps",
+      "growth-v112-grade-8-distance-tolerance",
+      "growth-v112-grade-8-interval-overlap-length",
+      "growth-v113-grade-9-cropped-dice-diagonal",
+      "growth-v113-grade-9-identical-tokens-bins",
+      "growth-v114-grade-9-two-models-interpolation",
+      "growth-v114-grade-9-percent-mixture",
+      "growth-v114-grade-9-changing-length-overlap",
+      "growth-v118-grade-11-time-above-height"
+    ],
+    "closedOmissionCandidateMaterializationKeys": [
+      "v94-table-rule",
+      "v95-corrected-mean",
+      "v95-remove-reading",
+      "v95-median-outlier",
+      "v95-median-comparison",
+      "v96-mean-shift",
+      "v96-median-scale",
+      "v96-median-repeated",
+      "v96-mean-possible-pair",
+      "v100-unlike-units",
+      "v101-hour-chime",
+      "v101-hidden-minute",
+      "v101-timetable",
+      "v101-repeat-one-block",
+      "v102-benchmark",
+      "v102-rounded-comparison",
+      "v103-2",
+      "v103-6",
+      "v105-1",
+      "v105-2",
+      "v105-3",
+      "v105-5",
+      "v105-6",
+      "v105-7",
+      "growth-v106-grade-7-sum-fraction-terms",
+      "growth-v106-grade-7-decimal-equation",
+      "growth-v106-grade-7-unknown-coefficient-negative-root",
+      "growth-v107-grade-7-identity-constant",
+      "growth-v107-grade-7-recover-equation-from-scaled-balance",
+      "growth-v109-grade-7-cancellation-always-true",
+      "growth-v110-grade-8-misclassified-trials",
+      "growth-v111-grade-8-paired-readings-disagreement",
+      "growth-v112-grade-8-uniform-cap-coefficient",
+      "growth-v112-grade-8-recover-erased-symbol",
+      "growth-v113-grade-9-unique-middle-draw",
+      "growth-v114-grade-9-odd-threshold-sum",
+      "growth-v114-grade-9-bounded-price-after-rebate",
+      "growth-v115-grade-10-repeated-observation",
+      "growth-v115-grade-10-means-of-pairs",
+      "growth-v115-grade-10-interval-data-minimum",
+      "growth-v115-grade-10-row-column-means",
+      "growth-v116-grade-10-axis-nearest-vector",
+      "growth-v117-grade-10-parametric-line-member",
+      "growth-v117-grade-10-fixed-pencil-point",
+      "growth-v117-grade-10-affine-linear-map",
+      "growth-v118-grade-11-root-separation",
+      "growth-v118-grade-11-common-root",
+      "growth-v118-grade-11-shift-product",
+      "growth-v118-grade-11-base-recovery",
+      "growth-v118-grade-11-scale-ratio",
+      "growth-v118-grade-11-change-base-chain",
+      "growth-v118-grade-11-log-of-sum",
+      "growth-v119-grade-11-product-from-sum",
+      "growth-v119-grade-11-cos-square-from-tan",
+      "growth-v119-grade-11-conjugates",
+      "growth-v119-grade-11-paired-readings",
+      "growth-v119-grade-11-acute-square-equation",
+      "growth-v119-grade-11-quartic-product",
+      "growth-v119-grade-11-constant-coefficient",
+      "growth-v121-grade-11-directional-readings",
+      "growth-v121-grade-11-largest-resultant",
+      "growth-v121-grade-11-sensor-offset",
+      "growth-v121-grade-11-equal-norm-parameter",
+      "growth-v122-university-level-1-seam",
+      "growth-v122-university-level-1-inverse-slope",
+      "growth-v122-university-level-1-elasticity",
+      "growth-v122-university-level-1-implicit",
+      "growth-v122-university-level-1-quotient-stationary",
+      "growth-v122-university-level-1-local-order",
+      "growth-v122-university-level-1-odd-integral",
+      "growth-v122-university-level-1-recover-initial",
+      "growth-v123-university-level-2-power",
+      "growth-v123-university-level-2-family-error",
+      "growth-v123-university-level-2-exact-binomial",
+      "growth-v123-university-level-2-pooled-null",
+      "growth-v123-university-level-2-chi-cell",
+      "growth-v123-university-level-2-welch-se",
+      "growth-v123-university-level-2-finite-population",
+      "growth-v123-university-level-2-iid-sum",
+      "growth-v123-university-level-2-sample-median",
+      "growth-v123-university-level-2-sample-proportion",
+      "growth-v123-university-level-2-difference-expectation",
+      "growth-v123-university-level-2-critical-mean",
+      "growth-v123-university-level-2-sample-mean-correlation",
+      "growth-v124-grade-12-background",
+      "growth-v124-grade-12-quadratic-in-power",
+      "growth-v124-grade-12-different-bases",
+      "growth-v124-grade-12-log-balanced-product",
+      "growth-v124-grade-12-fit-log-growth",
+      "growth-v124-grade-12-log-base-reciprocal",
+      "growth-v125-grade-12-no-real-circle",
+      "growth-v125-grade-12-homothety",
+      "growth-v126-grade-12-orthogonal-mix",
+      "growth-v126-grade-12-csc-minus-cot",
+      "growth-v126-grade-12-symmetric-phases",
+      "growth-v126-grade-12-double-angle-pair",
+      "growth-v126-grade-12-normalised-slope",
+      "growth-v127-grade-12-orthogonal-sums",
+      "growth-v127-grade-12-balanced-unit-vectors",
+      "growth-v127-grade-12-dot-gram"
+    ]
+  },
+  "checks": {
+    "sourceBlobMatches": true,
+    "uniqueKeys": true,
+    "priorMathematicalReviewEvidenceMatched": 10,
+    "exactOmissionMaskMatched": 10,
+    "mandatoryBilingualFieldsPresent": 10,
+    "distinctOptionStrings": 40,
+    "actualNewCSharpRuns": 0,
+    "actualNewHttpIntegrationRuns": 0,
+    "actualNewRendererRuns": 0,
+    "registryEntriesCreated": 0,
+    "targetedSceneRetestsRequired": [
+      "v97-triangle-error",
+      "v97-triangle-cost",
+      "v97-triangle-tiles",
+      "growth-v116-grade-10-moving-origin",
+      "growth-v116-grade-10-scale-time-speed",
+      "growth-v116-grade-10-magnitude-two-reflections",
+      "growth-v122-university-level-1-area-between",
+      "growth-v124-grade-12-two-deposits"
+    ],
+    "productionReads": 0,
+    "productionWrites": 0,
+    "previousTargetedRetestsStillOpen": true
+  },
+  "executionAllowed": false,
+  "productionFreeze": true
+}

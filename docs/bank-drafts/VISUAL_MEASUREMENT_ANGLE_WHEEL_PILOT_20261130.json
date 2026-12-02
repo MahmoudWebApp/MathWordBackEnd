@@ -1,0 +1,1459 @@
+{
+  "status": "OFFLINE_MEASUREMENT_ANGLE_WHEEL_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 7,
+    "colorSpecifications": 1,
+    "optionsRead": 32,
+    "uniqueCorrectOptionVerified": 8,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "1829 drawing uses exact angular proportions but no unknown numeric label. 1830 and 1843 geometry and all labels require rendered visual review. 1879 folded view only. 1897 first two vessel states only, blocks illustrative not volume-scaled. 1903 pointer shows only initial state. 1917 counting model intentionally allows direct counting as the early-grade skill. 1884 is a semantic specification only, not a supported API scene."
+  ],
+  "rows": [
+    {
+      "problemId": 1829,
+      "sourceGuard": "e63dda51ceea376bc3e7f82383a4d05f",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7305,
+          "order": 1,
+          "value": "45"
+        },
+        {
+          "correct": true,
+          "id": 7306,
+          "order": 2,
+          "value": "90"
+        },
+        {
+          "correct": false,
+          "id": 7307,
+          "order": 3,
+          "value": "135"
+        },
+        {
+          "correct": false,
+          "id": 7308,
+          "order": 4,
+          "value": "180"
+        }
+      ],
+      "correctOptionId": 7306,
+      "correctValue": "90",
+      "originalStems": {
+        "Ar": "تتقاطع ثلاثة مستقيمات مختلفة في نقطة. قياسات ثلاث زوايا متتالية بين أنصاف المستقيمات في نصف دورة هي $x^\\circ$ و$2x^\\circ$ و$45^\\circ$. ما قياس الزاوية المقابلة بالرأس للزاوية التي قياسها $2x^\\circ$؟",
+        "En": "Three distinct lines cross at one point. The consecutive angles in one half turn measure $x^\\circ$, $2x^\\circ$ and $45^\\circ$. What is the measure of the angle vertically opposite the $2x^\\circ$ angle?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 240
+          },
+          "objects": [
+            {
+              "id": "line-0",
+              "type": "segment",
+              "x1": 284,
+              "y1": 120,
+              "x2": 76,
+              "y2": 119.99999999999999
+            },
+            {
+              "id": "line-1",
+              "type": "segment",
+              "x1": 253.53910524340097,
+              "y1": 46.46089475659906,
+              "x2": 106.46089475659905,
+              "y2": 193.53910524340094
+            },
+            {
+              "id": "line-2",
+              "type": "segment",
+              "x1": 106.46089475659906,
+              "y1": 46.460894756599046,
+              "x2": 253.5391052434009,
+              "y2": 193.53910524340097
+            },
+            {
+              "id": "a",
+              "type": "segment",
+              "x1": 223,
+              "y1": 107,
+              "x2": 223.25,
+              "y2": 107,
+              "label": "x°"
+            },
+            {
+              "id": "b",
+              "type": "segment",
+              "x1": 169,
+              "y1": 65,
+              "x2": 169.25,
+              "y2": 65,
+              "label": "2x°"
+            },
+            {
+              "id": "c",
+              "type": "segment",
+              "x1": 85,
+              "y1": 101,
+              "x2": 85.25,
+              "y2": 101,
+              "label": "45°"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 169,
+              "y1": 188,
+              "x2": 169.25,
+              "y2": 188,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "ثلاثة مستقيمات تتقاطع في نقطة؛ ثلاث زوايا متتالية في نصف دورة معلّمة بـ x و2x و45 درجة، والزاوية المقابلة لـ2x مجهولة.",
+          "altTextEn": "Three lines intersect at one point; consecutive angles in a half-turn labeled x, 2x and 45 degrees; opposite angle to 2x is unknown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1830,
+      "sourceGuard": "4b6a6fb91c90ca002e8b5a03688eb65a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7309,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 7310,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 7311,
+          "order": 3,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 7312,
+          "order": 4,
+          "value": "16"
+        }
+      ],
+      "correctOptionId": 7311,
+      "correctValue": "2",
+      "originalStems": {
+        "Ar": "في وقت واحد وعلى أرض أفقية، يلقي عمود رأسي ارتفاعه 2 م ظلاً طوله 3 م. في اتجاه الظل نفسه تبدأ حافة منطقة مبلطة على بعد 7 م من قاعدة شجرة رأسية ارتفاعها 6 م. كم متراً يمتد ظل الشجرة بعد تلك الحافة؟",
+        "En": "At the same time on level ground, a 2 m vertical post casts a 3 m shadow. In the shadow direction, the edge of a paved area begins 7 m from the base of a 6 m vertical tree. How far does the tree’s shadow extend past that edge?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 290
+          },
+          "objects": [
+            {
+              "id": "post",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 32,
+                  "y": 90
+                },
+                {
+                  "x": 32,
+                  "y": 50
+                },
+                {
+                  "x": 92,
+                  "y": 90
+                }
+              ]
+            },
+            {
+              "id": "post-height",
+              "type": "segment",
+              "x1": 5,
+              "y1": 71,
+              "x2": 5.25,
+              "y2": 71,
+              "label": "2 m"
+            },
+            {
+              "id": "post-shadow",
+              "type": "segment",
+              "x1": 47,
+              "y1": 110,
+              "x2": 47.25,
+              "y2": 110,
+              "label": "3 m"
+            },
+            {
+              "id": "tree",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 140,
+                  "y": 220
+                },
+                {
+                  "x": 140,
+                  "y": 100
+                },
+                {
+                  "x": 320,
+                  "y": 220
+                }
+              ]
+            },
+            {
+              "id": "edge",
+              "type": "segment",
+              "x1": 280,
+              "y1": 220,
+              "x2": 280,
+              "y2": 185
+            },
+            {
+              "id": "tree-height",
+              "type": "segment",
+              "x1": 100,
+              "y1": 157,
+              "x2": 100.25,
+              "y2": 157,
+              "label": "6 m"
+            },
+            {
+              "id": "known-dimension",
+              "type": "segment",
+              "x1": 140,
+              "y1": 244,
+              "x2": 280,
+              "y2": 244
+            },
+            {
+              "id": "unknown-dimension",
+              "type": "segment",
+              "x1": 280,
+              "y1": 244,
+              "x2": 320,
+              "y2": 244
+            },
+            {
+              "id": "guide-0",
+              "type": "segment",
+              "x1": 140,
+              "y1": 220,
+              "x2": 140,
+              "y2": 250
+            },
+            {
+              "id": "guide-1",
+              "type": "segment",
+              "x1": 280,
+              "y1": 220,
+              "x2": 280,
+              "y2": 250
+            },
+            {
+              "id": "guide-2",
+              "type": "segment",
+              "x1": 320,
+              "y1": 220,
+              "x2": 320,
+              "y2": 250
+            },
+            {
+              "id": "known",
+              "type": "segment",
+              "x1": 192,
+              "y1": 267,
+              "x2": 192.25,
+              "y2": 267,
+              "label": "7 m"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 293,
+              "y1": 267,
+              "x2": 293.25,
+              "y2": 267,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "رسمان لعمود ارتفاعه 2 م وظله 3 م، وشجرة ارتفاعها 6 م؛ حافة المنطقة المبلطة تبعد 7 م عن قاعدة الشجرة، والامتداد بعدها مجهول.",
+          "altTextEn": "A 2 m post and its 3 m shadow; a 6 m tree with the paved edge 7 m from its base and unknown shadow extension beyond the edge."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1843,
+      "sourceGuard": "c120c0cf54431483d269a73c78d954fa",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7361,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 7362,
+          "order": 2,
+          "value": "16"
+        },
+        {
+          "correct": true,
+          "id": 7363,
+          "order": 3,
+          "value": "15"
+        },
+        {
+          "correct": false,
+          "id": 7364,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 7363,
+      "correctValue": "15",
+      "originalStems": {
+        "Ar": "على أرض أفقية، كانت زاوية ارتفاع قمّة برج أول من نقطة تبعد 12 متراً عن قاعدته مساوية لزاوية ارتفاع قمة برج ثانٍ من نقطة تبعد 20 متراً عن قاعدته. قِيسَت الزاويتان من مستوى الأرض. إذا كان انخفاض ارتفاع البرج الأول عن الثاني 6 أمتار، فما ارتفاع البرج الثاني؟",
+        "En": "On level ground, the angle of elevation to the first tower from 12 metres away equals that to the second tower from 20 metres away. Both angles are measured from ground level. If the second tower is 6 metres taller, how tall is it?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 430,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 35,
+                  "y": 220
+                },
+                {
+                  "x": 35,
+                  "y": 130
+                },
+                {
+                  "x": 155,
+                  "y": 220
+                }
+              ]
+            },
+            {
+              "id": "second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 190,
+                  "y": 220
+                },
+                {
+                  "x": 190,
+                  "y": 70
+                },
+                {
+                  "x": 390,
+                  "y": 220
+                }
+              ]
+            },
+            {
+              "id": "first-distance",
+              "type": "segment",
+              "x1": 72,
+              "y1": 241,
+              "x2": 72.25,
+              "y2": 241,
+              "label": "12 m"
+            },
+            {
+              "id": "second-distance",
+              "type": "segment",
+              "x1": 270,
+              "y1": 241,
+              "x2": 270.25,
+              "y2": 241,
+              "label": "20 m"
+            },
+            {
+              "id": "first-height",
+              "type": "segment",
+              "x1": 7,
+              "y1": 177,
+              "x2": 7.25,
+              "y2": 177,
+              "label": "h"
+            },
+            {
+              "id": "second-height",
+              "type": "segment",
+              "x1": 155,
+              "y1": 151,
+              "x2": 155.25,
+              "y2": 151,
+              "label": "h+6"
+            },
+            {
+              "id": "angle-one",
+              "type": "angle",
+              "cx": 155,
+              "cy": 220,
+              "radius": 28,
+              "startDegrees": 143.13,
+              "endDegrees": 180
+            },
+            {
+              "id": "angle-two",
+              "type": "angle",
+              "cx": 390,
+              "cy": 220,
+              "radius": 28,
+              "startDegrees": 143.13,
+              "endDegrees": 180
+            }
+          ],
+          "altTextAr": "مثلثان قائمان بزاويتي ارتفاع متساويتين، قاعدتاهما 12 و20 م وارتفاعاهما h وh+6 م.",
+          "altTextEn": "Two right triangles with equal elevation angles, bases 12 and 20 m and heights h and h+6 m."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1879,
+      "sourceGuard": "f76be33cb51f93b9a192dac8e88818c4",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7505,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7506,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 7507,
+          "order": 3,
+          "value": "12"
+        },
+        {
+          "correct": true,
+          "id": 7508,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 7508,
+      "correctValue": "6",
+      "originalStems": {
+        "Ar": "طُوي شريط ورقي طوله 18 سم نصفين حتى تطابق طرفاه. ثُقبت الطبقتان معاً عند نقطة تبعد 3 سم عن الثنية على طول الشريط. ما المسافة بين الثقبين بعد فتح الشريط وفرده؟",
+        "En": "An 18 cm paper strip is folded in half so its ends meet. A hole is punched through both layers 3 cm from the crease along the strip. How far apart are the two holes after the strip is unfolded and laid flat?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 390,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "original",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 36
+                },
+                {
+                  "x": 354,
+                  "y": 36
+                },
+                {
+                  "x": 354,
+                  "y": 74
+                },
+                {
+                  "x": 30,
+                  "y": 74
+                }
+              ]
+            },
+            {
+              "id": "full",
+              "type": "segment",
+              "x1": 165,
+              "y1": 28,
+              "x2": 165.25,
+              "y2": 28,
+              "label": "18 cm"
+            },
+            {
+              "id": "crease",
+              "type": "segment",
+              "x1": 192,
+              "y1": 36,
+              "x2": 192,
+              "y2": 74
+            },
+            {
+              "id": "layer1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 122
+                },
+                {
+                  "x": 192,
+                  "y": 122
+                },
+                {
+                  "x": 192,
+                  "y": 158
+                },
+                {
+                  "x": 30,
+                  "y": 158
+                }
+              ]
+            },
+            {
+              "id": "layer2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 128
+                },
+                {
+                  "x": 192,
+                  "y": 128
+                },
+                {
+                  "x": 192,
+                  "y": 164
+                },
+                {
+                  "x": 30,
+                  "y": 164
+                }
+              ]
+            },
+            {
+              "id": "hole",
+              "type": "point",
+              "x": 138,
+              "y": 144
+            },
+            {
+              "id": "distance",
+              "type": "segment",
+              "x1": 138,
+              "y1": 185,
+              "x2": 192,
+              "y2": 185
+            },
+            {
+              "id": "guide-hole",
+              "type": "segment",
+              "x1": 138,
+              "y1": 164,
+              "x2": 138,
+              "y2": 191
+            },
+            {
+              "id": "guide-fold",
+              "type": "segment",
+              "x1": 192,
+              "y1": 164,
+              "x2": 192,
+              "y2": 191
+            },
+            {
+              "id": "distance-label",
+              "type": "segment",
+              "x1": 142,
+              "y1": 207,
+              "x2": 142.25,
+              "y2": 207,
+              "label": "3 cm"
+            }
+          ],
+          "altTextAr": "الشريط قبل الطي طوله 18 سم وثنيته في المنتصف. بعد الطي تظهر طبقتان وثقب واحد يبعد 3 سم عن الثنية؛ لا يظهر الشريط بعد فتحه.",
+          "altTextEn": "An 18 cm strip with center crease; folded view shows two layers and one punched hole 3 cm from the crease. Unfolded holes are not shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1897,
+      "sourceGuard": "cd0c5a1377d5c53ee2443b5837947785",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7577,
+          "order": 1,
+          "value": "530"
+        },
+        {
+          "correct": true,
+          "id": 7578,
+          "order": 2,
+          "value": "450"
+        },
+        {
+          "correct": false,
+          "id": 7579,
+          "order": 3,
+          "value": "550"
+        },
+        {
+          "correct": false,
+          "id": 7580,
+          "order": 4,
+          "value": "650"
+        }
+      ],
+      "correctOptionId": 7578,
+      "correctValue": "450",
+      "originalStems": {
+        "Ar": "يتسع إناء مدرّج لـ1000 مل. كان مستوى الماء عند علامة 350 مل، ثم غُمِرت فيه كليّاً ثلاثة مكعبات متطابقة لا تمتص الماء فبلغ المستوى علامة 470 مل. أُضيف مكعبان مماثلان وغُمِرا كليّاً. كم مل من الماء يمكن إضافته الآن حتى يمتلئ الإناء؟",
+        "En": "A graduated vessel holds 1000 mL. The water level reads 350 mL. After three identical blocks that absorb no water are fully submerged, the level reads 470 mL. Two more identical blocks are then fully submerged. How many mL of water can now be added to fill the vessel?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 450,
+            "height": 270
+          },
+          "objects": [
+            {
+              "id": "initial-left",
+              "type": "segment",
+              "x1": 25,
+              "y1": 45,
+              "x2": 25,
+              "y2": 245
+            },
+            {
+              "id": "initial-bottom",
+              "type": "segment",
+              "x1": 25,
+              "y1": 245,
+              "x2": 130,
+              "y2": 245
+            },
+            {
+              "id": "initial-right",
+              "type": "segment",
+              "x1": 130,
+              "y1": 245,
+              "x2": 130,
+              "y2": 45
+            },
+            {
+              "id": "initial-water",
+              "type": "segment",
+              "x1": 25,
+              "y1": 175,
+              "x2": 130,
+              "y2": 175
+            },
+            {
+              "id": "initial-water-label",
+              "type": "segment",
+              "x1": 134,
+              "y1": 180,
+              "x2": 134.25,
+              "y2": 180,
+              "label": "350"
+            },
+            {
+              "id": "initial-capacity",
+              "type": "segment",
+              "x1": 134,
+              "y1": 51,
+              "x2": 134.25,
+              "y2": 51,
+              "label": "1000"
+            },
+            {
+              "id": "three-left",
+              "type": "segment",
+              "x1": 225,
+              "y1": 45,
+              "x2": 225,
+              "y2": 245
+            },
+            {
+              "id": "three-bottom",
+              "type": "segment",
+              "x1": 225,
+              "y1": 245,
+              "x2": 330,
+              "y2": 245
+            },
+            {
+              "id": "three-right",
+              "type": "segment",
+              "x1": 330,
+              "y1": 245,
+              "x2": 330,
+              "y2": 45
+            },
+            {
+              "id": "three-water",
+              "type": "segment",
+              "x1": 225,
+              "y1": 151,
+              "x2": 330,
+              "y2": 151
+            },
+            {
+              "id": "three-water-label",
+              "type": "segment",
+              "x1": 334,
+              "y1": 156,
+              "x2": 334.25,
+              "y2": 156,
+              "label": "470"
+            },
+            {
+              "id": "three-capacity",
+              "type": "segment",
+              "x1": 334,
+              "y1": 51,
+              "x2": 334.25,
+              "y2": 51,
+              "label": "1000"
+            },
+            {
+              "id": "three-block-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 234,
+                  "y": 218
+                },
+                {
+                  "x": 258,
+                  "y": 218
+                },
+                {
+                  "x": 258,
+                  "y": 242
+                },
+                {
+                  "x": 234,
+                  "y": 242
+                }
+              ]
+            },
+            {
+              "id": "three-block-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 265,
+                  "y": 218
+                },
+                {
+                  "x": 289,
+                  "y": 218
+                },
+                {
+                  "x": 289,
+                  "y": 242
+                },
+                {
+                  "x": 265,
+                  "y": 242
+                }
+              ]
+            },
+            {
+              "id": "three-block-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 296,
+                  "y": 218
+                },
+                {
+                  "x": 320,
+                  "y": 218
+                },
+                {
+                  "x": 320,
+                  "y": 242
+                },
+                {
+                  "x": 296,
+                  "y": 242
+                }
+              ]
+            },
+            {
+              "id": "units",
+              "type": "segment",
+              "x1": 390,
+              "y1": 30,
+              "x2": 390.25,
+              "y2": 30,
+              "label": "mL"
+            }
+          ],
+          "altTextAr": "إناءان توضيحيان بسعة 1000 مل؛ الأول عند 350 مل دون مكعبات والثاني عند 470 مل مع ثلاثة مكعبات مغمورة. الحالة النهائية بعد إضافة مكعبين غير مرسومة.",
+          "altTextEn": "Two illustrative 1000 mL vessels: initial 350 mL without blocks and 470 mL with three submerged blocks. Final state after two additional blocks is not shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1903,
+      "sourceGuard": "f1d50a766b83af003399deabc097b106",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 7601,
+          "order": 1,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7602,
+          "order": 2,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 7603,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 7604,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 7601,
+      "correctValue": "3",
+      "originalStems": {
+        "Ar": "لعجلة 18 موضعاً مرقّماً من 0 إلى 17. يبدأ المؤشّر عند 0، وفي كل نقلة يتقدّم ستة مواضع في الاتجاه نفسه. كم موضعاً مختلفاً يزوره، بما في ذلك البداية، قبل أن يعيد زيارة موضع سبق أن زاره؟",
+        "En": "A wheel has 18 positions numbered 0 through 17. A pointer starts at 0 and advances six positions in the same direction each turn. How many distinct positions, including the start, does it visit before its first repeat?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 300
+          },
+          "objects": [
+            {
+              "id": "rim",
+              "type": "circle",
+              "cx": 180,
+              "cy": 150,
+              "r": 108
+            },
+            {
+              "id": "tick-0",
+              "type": "segment",
+              "x1": 180,
+              "y1": 52,
+              "x2": 180,
+              "y2": 42
+            },
+            {
+              "id": "number-0",
+              "type": "segment",
+              "x1": 180,
+              "y1": 28,
+              "x2": 180.25,
+              "y2": 28,
+              "label": "0"
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 213.51797404591554,
+              "y1": 57.91012316298098,
+              "x2": 216.93817547917223,
+              "y2": 48.5131969551219
+            },
+            {
+              "id": "number-1",
+              "type": "segment",
+              "x1": 221.7264574857316,
+              "y1": 35.35750026411918,
+              "x2": 221.9764574857316,
+              "y2": 35.35750026411918,
+              "label": "1"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 242.99318574928085,
+              "y1": 74.92764457434015,
+              "x2": 249.42106184614624,
+              "y2": 67.26720014315038
+            },
+            {
+              "id": "number-2",
+              "type": "segment",
+              "x1": 258.4200883817578,
+              "y1": 56.54257793948469,
+              "x2": 258.6700883817578,
+              "y2": 56.54257793948469,
+              "label": "2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 264.870489570875,
+              "y1": 101,
+              "x2": 273.5307436087194,
+              "y2": 96
+            },
+            {
+              "id": "number-3",
+              "type": "segment",
+              "x1": 285.65509926170154,
+              "y1": 89,
+              "x2": 285.90509926170154,
+              "y2": 89,
+              "label": "3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 276.51115979519636,
+              "y1": 132.98247858864082,
+              "x2": 286.3592373253185,
+              "y2": 131.2459968119715
+            },
+            {
+              "id": "number-4",
+              "type": "segment",
+              "x1": 300.1465458674894,
+              "y1": 128.8149223246345,
+              "x2": 300.3965458674894,
+              "y2": 128.8149223246345,
+              "label": "4"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 276.51115979519636,
+              "y1": 167.01752141135918,
+              "x2": 286.3592373253185,
+              "y2": 168.7540031880285
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 300.1465458674894,
+              "y1": 171.1850776753655,
+              "x2": 300.3965458674894,
+              "y2": 171.1850776753655,
+              "label": "5"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 264.870489570875,
+              "y1": 199,
+              "x2": 273.5307436087194,
+              "y2": 204
+            },
+            {
+              "id": "number-6",
+              "type": "segment",
+              "x1": 285.65509926170154,
+              "y1": 211,
+              "x2": 285.90509926170154,
+              "y2": 211,
+              "label": "6"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 242.99318574928085,
+              "y1": 225.07235542565985,
+              "x2": 249.42106184614624,
+              "y2": 232.73279985684962
+            },
+            {
+              "id": "number-7",
+              "type": "segment",
+              "x1": 258.4200883817578,
+              "y1": 243.4574220605153,
+              "x2": 258.6700883817578,
+              "y2": 243.4574220605153,
+              "label": "7"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 213.51797404591554,
+              "y1": 242.089876837019,
+              "x2": 216.93817547917223,
+              "y2": 251.48680304487812
+            },
+            {
+              "id": "number-8",
+              "type": "segment",
+              "x1": 221.7264574857316,
+              "y1": 264.64249973588085,
+              "x2": 221.9764574857316,
+              "y2": 264.64249973588085,
+              "label": "8"
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 180,
+              "y1": 248,
+              "x2": 180,
+              "y2": 258
+            },
+            {
+              "id": "number-9",
+              "type": "segment",
+              "x1": 180,
+              "y1": 272,
+              "x2": 180.25,
+              "y2": 272,
+              "label": "9"
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 146.48202595408446,
+              "y1": 242.089876837019,
+              "x2": 143.06182452082777,
+              "y2": 251.48680304487812
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 138.2735425142684,
+              "y1": 264.64249973588085,
+              "x2": 138.5235425142684,
+              "y2": 264.64249973588085,
+              "label": "10"
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 117.00681425071915,
+              "y1": 225.07235542565985,
+              "x2": 110.57893815385376,
+              "y2": 232.73279985684962
+            },
+            {
+              "id": "number-11",
+              "type": "segment",
+              "x1": 101.57991161824219,
+              "y1": 243.4574220605153,
+              "x2": 101.82991161824219,
+              "y2": 243.4574220605153,
+              "label": "11"
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 95.129510429125,
+              "y1": 199,
+              "x2": 86.46925639128062,
+              "y2": 204
+            },
+            {
+              "id": "number-12",
+              "type": "segment",
+              "x1": 74.34490073829848,
+              "y1": 211,
+              "x2": 74.59490073829848,
+              "y2": 211,
+              "label": "12"
+            },
+            {
+              "id": "tick-13",
+              "type": "segment",
+              "x1": 83.48884020480361,
+              "y1": 167.01752141135916,
+              "x2": 73.64076267468154,
+              "y2": 168.75400318802846
+            },
+            {
+              "id": "number-13",
+              "type": "segment",
+              "x1": 59.85345413251062,
+              "y1": 171.1850776753655,
+              "x2": 60.10345413251062,
+              "y2": 171.1850776753655,
+              "label": "13"
+            },
+            {
+              "id": "tick-14",
+              "type": "segment",
+              "x1": 83.48884020480361,
+              "y1": 132.98247858864082,
+              "x2": 73.64076267468154,
+              "y2": 131.2459968119715
+            },
+            {
+              "id": "number-14",
+              "type": "segment",
+              "x1": 59.85345413251062,
+              "y1": 128.8149223246345,
+              "x2": 60.10345413251062,
+              "y2": 128.8149223246345,
+              "label": "14"
+            },
+            {
+              "id": "tick-15",
+              "type": "segment",
+              "x1": 95.12951042912502,
+              "y1": 100.99999999999999,
+              "x2": 86.46925639128064,
+              "y2": 95.99999999999999
+            },
+            {
+              "id": "number-15",
+              "type": "segment",
+              "x1": 74.34490073829849,
+              "y1": 88.99999999999999,
+              "x2": 74.59490073829849,
+              "y2": 88.99999999999999,
+              "label": "15"
+            },
+            {
+              "id": "tick-16",
+              "type": "segment",
+              "x1": 117.00681425071913,
+              "y1": 74.92764457434016,
+              "x2": 110.57893815385374,
+              "y2": 67.26720014315039
+            },
+            {
+              "id": "number-16",
+              "type": "segment",
+              "x1": 101.57991161824218,
+              "y1": 56.5425779394847,
+              "x2": 101.82991161824218,
+              "y2": 56.5425779394847,
+              "label": "16"
+            },
+            {
+              "id": "tick-17",
+              "type": "segment",
+              "x1": 146.4820259540844,
+              "y1": 57.910123162980994,
+              "x2": 143.0618245208277,
+              "y2": 48.51319695512191
+            },
+            {
+              "id": "number-17",
+              "type": "segment",
+              "x1": 138.27354251426834,
+              "y1": 35.357500264119196,
+              "x2": 138.52354251426834,
+              "y2": 35.357500264119196,
+              "label": "17"
+            },
+            {
+              "id": "pointer",
+              "type": "vector",
+              "x1": 180,
+              "y1": 150,
+              "x2": 180,
+              "y2": 58
+            },
+            {
+              "id": "pivot",
+              "type": "point",
+              "x": 180,
+              "y": 150
+            }
+          ],
+          "altTextAr": "عجلة بها 18 موضعاً مرقماً من 0 إلى17، والمؤشر عند 0 فقط.",
+          "altTextEn": "Wheel with 18 positions numbered 0 through 17 and a pointer only at zero."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 1917,
+      "sourceGuard": "85d74249058278e07e6108215ea0ec4a",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 7657,
+          "order": 1,
+          "value": "6"
+        },
+        {
+          "correct": false,
+          "id": 7658,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 7659,
+          "order": 3,
+          "value": "5"
+        },
+        {
+          "correct": false,
+          "id": 7660,
+          "order": 4,
+          "value": "9"
+        }
+      ],
+      "correctOptionId": 7657,
+      "correctValue": "6",
+      "originalStems": {
+        "Ar": "رسمت هدى ثلاثة صفوف من مربعات متساوية. في الصف العلوي مربع واحد، وكل صف تحته يحوي مربعاً أكثر من الصف الذي فوقه. كم مربعاً رسمت؟",
+        "En": "Huda draws three rows of equal squares. The top row has one square, and each row below it has one more square than the row above it. How many squares does she draw?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 340,
+            "height": 190
+          },
+          "objects": [
+            {
+              "id": "square-0-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 100,
+                  "y": 25
+                },
+                {
+                  "x": 145,
+                  "y": 25
+                },
+                {
+                  "x": 145,
+                  "y": 70
+                },
+                {
+                  "x": 100,
+                  "y": 70
+                }
+              ]
+            },
+            {
+              "id": "square-1-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 100,
+                  "y": 70
+                },
+                {
+                  "x": 145,
+                  "y": 70
+                },
+                {
+                  "x": 145,
+                  "y": 115
+                },
+                {
+                  "x": 100,
+                  "y": 115
+                }
+              ]
+            },
+            {
+              "id": "square-1-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 145,
+                  "y": 70
+                },
+                {
+                  "x": 190,
+                  "y": 70
+                },
+                {
+                  "x": 190,
+                  "y": 115
+                },
+                {
+                  "x": 145,
+                  "y": 115
+                }
+              ]
+            },
+            {
+              "id": "square-2-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 100,
+                  "y": 115
+                },
+                {
+                  "x": 145,
+                  "y": 115
+                },
+                {
+                  "x": 145,
+                  "y": 160
+                },
+                {
+                  "x": 100,
+                  "y": 160
+                }
+              ]
+            },
+            {
+              "id": "square-2-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 145,
+                  "y": 115
+                },
+                {
+                  "x": 190,
+                  "y": 115
+                },
+                {
+                  "x": 190,
+                  "y": 160
+                },
+                {
+                  "x": 145,
+                  "y": 160
+                }
+              ]
+            },
+            {
+              "id": "square-2-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 190,
+                  "y": 115
+                },
+                {
+                  "x": 235,
+                  "y": 115
+                },
+                {
+                  "x": 235,
+                  "y": 160
+                },
+                {
+                  "x": 190,
+                  "y": 160
+                }
+              ]
+            }
+          ],
+          "altTextAr": "ثلاثة صفوف من مربعات متساوية؛ الصف العلوي مربع واحد ويزيد العدد بمربع في كل صف تالٍ.",
+          "altTextEn": "Three rows of equal squares, starting with one in the top row and increasing by one each row."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ],
+  "blockedColorSpecifications": [
+    {
+      "problemId": 1884,
+      "sourceGuard": "e797948afc05e4f5a51f60f52d64182b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 7525,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 7526,
+          "order": 2,
+          "value": "9"
+        },
+        {
+          "correct": true,
+          "id": 7527,
+          "order": 3,
+          "value": "7"
+        },
+        {
+          "correct": false,
+          "id": 7528,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 7527,
+      "correctValue": "7",
+      "originalStems": {
+        "Ar": "على شريط واحد عُلّمت حدود أرباعه بالأزرق وحدود أسداسه بالأحمر. استُبعد طرفا الشريط من العدّ. كم موضعاً داخلياً يحمل علامة حمراء أو زرقاء أو كلتيهما؟",
+        "En": "On one strip the quarter divisions are marked blue and the sixth divisions red. The two endpoints are excluded. How many distinct interior positions carry a red mark, a blue mark, or both?"
+      },
+      "semanticModel": {
+        "kind": "stripDivisionMarks",
+        "commonDenominator": 12,
+        "blue": [
+          3,
+          6,
+          9
+        ],
+        "red": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "showBothAtCoincidence": true,
+        "excludeEndpoints": true
+      },
+      "status": "BLOCKED_UNTIL_COLOR_RENDERER_CONTRACT_SUPPORTED"
+    }
+  ]
+}

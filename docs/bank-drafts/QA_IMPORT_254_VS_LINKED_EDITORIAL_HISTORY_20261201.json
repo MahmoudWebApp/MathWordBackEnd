@@ -1,0 +1,116 @@
+{
+  "status": "LINKED_EDITORIAL_HISTORY_DELTA_SCREEN_COMPLETE",
+  "sourceHead": "927a4c386994b448ef2306ca1e42467be1566fd2",
+  "sources": [
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V94_V98_PREFLIGHT_20261201.json",
+      "blob": "0b075445740a3b54192542fd44b7774754bbff57"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V99_V101_PREFLIGHT_20261201.json",
+      "blob": "bda9a74efd5fc3ee8f798e7489bb157f8c888829"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V102_V105_OFFLINE_20261201.json",
+      "blob": "16b348b177b2b73f7f921ece6b121eb594b842d9"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V106_V112_PREFLIGHT_20261201.json",
+      "blob": "5eca385c8f877e370e2e3164690012daa7623803"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V113_V117_PREFLIGHT_20261201.json",
+      "blob": "cd63e69b8eacb54a90e078a630240c97ac53aa22"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V118_V121_PREFLIGHT_20261201.json",
+      "blob": "d15edce4a15fc1db9e032928d8431aa37bd61906"
+    },
+    {
+      "path": "docs/bank-drafts/IMPORT_PAYLOAD_V122_V127_PREFLIGHT_20261201.json",
+      "blob": "aff063aac3f419e075dd98d881d94595960a5048"
+    }
+  ],
+  "summary": {
+    "additions": 254,
+    "linkedEditorialRecords": 1508,
+    "rawUnchangedRecords": 1436,
+    "changedRecords": 72,
+    "uniqueDraftIds": 72,
+    "recordsWithNormalizedChanges": 72,
+    "changedVariants": 129,
+    "redactedRows": 0,
+    "pairsCompared": 18288,
+    "variantComparisons": 32766,
+    "exactMatches": 0,
+    "nearCandidates": 1,
+    "countsAndBoundsStable": true,
+    "productionWrites": 0
+  },
+  "pages": [
+    {
+      "first": 268,
+      "last": 431,
+      "count": 30,
+      "truncated": false
+    },
+    {
+      "first": 443,
+      "last": 785,
+      "count": 30,
+      "truncated": false
+    },
+    {
+      "first": 830,
+      "last": 2528,
+      "count": 12,
+      "truncated": false
+    }
+  ],
+  "method": {
+    "priorCoverage": "1436 raw identical linked records inherit the published-stem screening; 72 raw different records examined separately.",
+    "exact": "Normalized current, base, available source stems against changed flat/Wizard variants",
+    "near": "Number-masked bilingual Jaccard max >=0.65 for changed variants",
+    "limitation": "Not transactional; counts do not prove absence of concurrent row edits; unchanged versions inherit previous screening thresholds, not a new exhaustive semantic review."
+  },
+  "exact": [],
+  "near": [
+    {
+      "key": "growth-v122-university-level-1-recover-initial",
+      "draftId": 269,
+      "publishedId": 42,
+      "question": {
+        "Ar": "إذا كان $F'(x)=2x+3$ و$F(2)=14$، فما $F(0)$؟",
+        "En": "If $F'(x)=2x+3$ and $F(2)=14$, find $F(0)$."
+      },
+      "hits": [
+        {
+          "kind": "flat",
+          "scores": {
+            "Ar": 0.417,
+            "En": 0.667
+          },
+          "question": {
+            "Ar": "إذا كانت f(x) = x² - 3، فأوجد f(4).",
+            "En": "If f(x) = x² - 3, find f(4)."
+          }
+        },
+        {
+          "kind": "wizard",
+          "scores": {
+            "Ar": 0.417,
+            "En": 0.667
+          },
+          "question": {
+            "Ar": "إذا كانت f(x) = x² - 3، فأوجد f(4).",
+            "En": "If f(x) = x² - 3, find f(4)."
+          }
+        }
+      ],
+      "decision": "REVIEW_REQUIRED"
+    }
+  ],
+  "holds": [
+    "Adjudicate any flagged pairs; visual and import validation remain pending; production writes prohibited."
+  ]
+}

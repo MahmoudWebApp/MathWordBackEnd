@@ -1,0 +1,611 @@
+{
+  "status": "OFFLINE_TITLE_REMEDIATION_PROPOSALS_NOT_AUTHORIZED_FOR_IMPORT",
+  "checks": {
+    "bankSize": 1617,
+    "rawNotationTitleCandidates": 31,
+    "bilingualTitleProposals": 31,
+    "confirmedTruncatedTitleIds": [
+      1582,
+      1694,
+      1706
+    ],
+    "changedQuestionStems": 0,
+    "changedOptions": 0,
+    "productionWrites": false
+  },
+  "selection": "Either title contains one of = ^ √ ∑ ∫ but no dollar or LaTeX inline-open delimiter; this is a narrow heuristic, not exhaustive notation QA.",
+  "notes": [
+    "Use concise descriptive bilingual titles instead of copying entire mathematical statements into titles. No assumption of LaTeX support in card titles: frontend searches for problem.title and titleAr returned no indexed results, so actual renderer was not verified. Preserve full problem stem unchanged in this patch; existing stem notation still requires separate review. Proposed titles avoid answer disclosure. Merge with existing drafts (particularly 58 and missing editorial IDs) before any approved import; refresh title and source guards and reconcile diagrams where needed. Actual UI and export rendering, schema validation and user approval still required. No production changes."
+  ],
+  "rows": [
+    {
+      "problemId": 38,
+      "titleGuard": "86bcd7e79209437aa0c34331dd13431b",
+      "sourceGuard": "7cdb32cc063b4458d5865ae555a464d9",
+      "originalTitles": {
+        "Ar": "إذا كان x + 9 = 23، فما قيمة x؟",
+        "En": "If x + 9 = 23, what is x?"
+      },
+      "originalStems": {
+        "Ar": "إذا كان x + 9 = 23، فما قيمة x؟",
+        "En": "If x + 9 = 23, what is x?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حل معادلة جمع بسيطة",
+        "TitleEn": "Solve a simple addition equation"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 58,
+      "titleGuard": "fcb36af61e5a0b01909d8ea66e26094b",
+      "sourceGuard": "07590937b8ae70bac3759b7f8d3a5759",
+      "originalTitles": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "originalStems": {
+        "Ar": "حل المعادلة 2x + 7 = 19.",
+        "En": "Solve the equation 2x + 7 = 19."
+      },
+      "proposedChanges": {
+        "TitleAr": "حل معادلة خطية من خطوتين",
+        "TitleEn": "Solve a two-step linear equation"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 67,
+      "titleGuard": "411173be8bb4e05e11d6eee069f10c05",
+      "sourceGuard": "17575c351a849168a640962f8817218e",
+      "originalTitles": {
+        "Ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "En": "Solve the initial-value problem y' = y with y(0) = 2."
+      },
+      "originalStems": {
+        "Ar": "حل المسألة الابتدائية y' = y مع y(0) = 2.",
+        "En": "Solve the initial-value problem y' = y with y(0) = 2."
+      },
+      "proposedChanges": {
+        "TitleAr": "حل معادلة تفاضلية بشرط ابتدائي",
+        "TitleEn": "Solve an initial-value differential equation"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 68,
+      "titleGuard": "4d2c66c04dcaa000e22f3629c4963f06",
+      "sourceGuard": "87a902fbbee092be446769eabfe5b46a",
+      "originalTitles": {
+        "Ar": "إذا كانت f متصلة على [0,1] وتحقق f(0)=-2 وf(1)=1، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "En": "A continuous function f on [0,1] satisfies f(0)=-2 and f(1)=1. What does the intermediate value theorem guarantee?"
+      },
+      "originalStems": {
+        "Ar": "إذا كانت f متصلة على [0,1] وتحقق f(0)=-2 وf(1)=1، فما الذي تضمنه نظرية القيمة الوسيطة؟",
+        "En": "A continuous function f on [0,1] satisfies f(0)=-2 and f(1)=1. What does the intermediate value theorem guarantee?"
+      },
+      "proposedChanges": {
+        "TitleAr": "استنتاج وجود جذر بالاتصال",
+        "TitleEn": "Infer root existence using continuity"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 144,
+      "titleGuard": "c6ebde50a1ff1e648928a3f9c619e386",
+      "sourceGuard": "adc026eab931ccebb8cc26a1e8715391",
+      "originalTitles": {
+        "Ar": "الدالة f متصلة على [0,2] وتحقق f(0)=-3 وf(2)=2. ما النتيجة المضمونة؟",
+        "En": "f is continuous on [0,2], f(0)=-3 and f(2)=2. Which statement is guaranteed?"
+      },
+      "originalStems": {
+        "Ar": "الدالة f متصلة على [0,2] وتحقق f(0)=-3 وf(2)=2. ما النتيجة المضمونة؟",
+        "En": "f is continuous on [0,2], f(0)=-3 and f(2)=2. Which statement is guaranteed?"
+      },
+      "proposedChanges": {
+        "TitleAr": "تطبيق نظرية القيمة الوسيطة",
+        "TitleEn": "Apply the intermediate value theorem"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1571,
+      "titleGuard": "b3c333845720e3cf387a95d44623a43c",
+      "sourceGuard": "51ac8e38c15ea49eb457534a1c3b884d",
+      "originalTitles": {
+        "Ar": "يُعطى عدد أفراد مستعمرة بالدالة P(t)=250×(1.2)^t. ما P(2)؟",
+        "En": "A colony has P(t)=250×(1.2)^t. Find P(2)."
+      },
+      "originalStems": {
+        "Ar": "يُعطى عدد أفراد مستعمرة بالدالة P(t)=250×(1.2)^t. ما P(2)؟",
+        "En": "A colony has P(t)=250×(1.2)^t. Find P(2)."
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب عدد أفراد مستعمرة بنموذج أسّي",
+        "TitleEn": "Evaluate population in an exponential model"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1576,
+      "titleGuard": "b20fa7865b9599a9af24083a07712d59",
+      "sourceGuard": "b20fa7865b9599a9af24083a07712d59",
+      "originalTitles": {
+        "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+      },
+      "originalStems": {
+        "Ar": "إذا كانت Q(t)=200×(0.7)^t، فما نسبة النقص في كل فترة؟",
+        "En": "For Q(t)=200×(0.7)^t, what percent is lost each period?"
+      },
+      "proposedChanges": {
+        "TitleAr": "استنتاج معدل التناقص الأسّي",
+        "TitleEn": "Infer the exponential decay rate"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1577,
+      "titleGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "sourceGuard": "20226ee1d3b837642b994d6ad860dce6",
+      "originalTitles": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "originalStems": {
+        "Ar": "ما نسبة النمو لكل فترة في N(t)=450×(1.03)^t؟",
+        "En": "What is the growth rate per period for N(t)=450×(1.03)^t?"
+      },
+      "proposedChanges": {
+        "TitleAr": "استنتاج معدل النمو الأسّي",
+        "TitleEn": "Infer the exponential growth rate"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1578,
+      "titleGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "sourceGuard": "2e3eae8b38eea38dc90015545b6733d7",
+      "originalTitles": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "originalStems": {
+        "Ar": "ما صيغة الحد العام للمتتالية 2، 6، 18، 54، مع بدء الترقيم من n=1؟",
+        "En": "Which formula gives the sequence 2, 6, 18, 54 starting at n=1?"
+      },
+      "proposedChanges": {
+        "TitleAr": "الحد العام لمتتالية هندسية",
+        "TitleEn": "Find the nth term of a geometric sequence"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1580,
+      "titleGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "sourceGuard": "2bb782d8d7ee7bbf606b70292754123d",
+      "originalTitles": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "originalStems": {
+        "Ar": "إذا كان σ=15 وحجم العينة n=25، فما الخطأ المعياري للمتوسط؟",
+        "En": "If population σ=15 and sample size n=25, what is the standard error of the sample mean?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب الخطأ المعياري لمتوسط العينة",
+        "TitleEn": "Calculate the standard error of a sample mean"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1582,
+      "titleGuard": "91764dad5ff0332b41c210c6ebb0885e",
+      "sourceGuard": "81ff52f117121594af9a103e493e5108",
+      "originalTitles": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الث",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the "
+      },
+      "originalStems": {
+        "Ar": "متوسط عينة 100، والانحراف المعياري للمجتمع 10، وحجم العينة 100. بافتراض النموذج الطبيعي، ما فترة الثقة 95% باستخدام z=1.96؟",
+        "En": "The sample mean is 100, population σ=10, n=100. Using the normal approximation and z=1.96, find the 95% confidence interval."
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب فترة ثقة لمتوسط المجتمع",
+        "TitleEn": "Calculate a confidence interval for a population mean"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1583,
+      "titleGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "sourceGuard": "b2a39f59bc74f1325be7ccdb858c75e1",
+      "originalTitles": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "originalStems": {
+        "Ar": "عند σ=8 وn=64 وz=1.96، ما هامش الخطأ لفترة ثقة طبيعية؟",
+        "En": "For σ=8, n=64, and z=1.96, what is the normal confidence-interval margin of error?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب هامش الخطأ لفترة الثقة",
+        "TitleEn": "Calculate a confidence interval's margin of error"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1585,
+      "titleGuard": "08bf4d5baaeeb53a02181005003f5680",
+      "sourceGuard": "38ad9b7289a8ef61fa744b33eb1d4708",
+      "originalTitles": {
+        "Ar": "عندما p=0.02 ومستوى الدلالة α=0.05، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "En": "When p=0.02 and significance level α=0.05, which inequality justifies rejecting the null hypothesis?"
+      },
+      "originalStems": {
+        "Ar": "عندما p=0.02 ومستوى الدلالة α=0.05، أي مقارنة تبرر رفض الفرضية الصفرية؟",
+        "En": "When p=0.02 and significance level α=0.05, which inequality justifies rejecting the null hypothesis?"
+      },
+      "proposedChanges": {
+        "TitleAr": "اتخاذ قرار اختبار الفرضية الصفرية",
+        "TitleEn": "Decide whether to reject a null hypothesis"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1663,
+      "titleGuard": "3d961181aa4efcf74822a051ad142d88",
+      "sourceGuard": "4d5c45b0fe9aefbcaaeb0a288a4e2ec3",
+      "originalTitles": {
+        "Ar": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "En": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "originalStems": {
+        "Ar": "نقطة البداية A(2,-1) ونقطة النهاية B(-1,5). ما مركبتا المتجه AB؟",
+        "En": "A=(2,-1) and B=(-1,5). What are the components of displacement vector AB?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب مركبتي متجه الإزاحة",
+        "TitleEn": "Find displacement vector components"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1664,
+      "titleGuard": "5ee300b819867d17dda3a04d0d5fae94",
+      "sourceGuard": "f0326eebe548b83dff3c6dd3fe3ee35a",
+      "originalTitles": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "originalStems": {
+        "Ar": "إذا كان u=(2,-3) وv=(-5,4)، فما المتجه u+v؟",
+        "En": "If u=(2,-3) and v=(-5,4), what is u+v?"
+      },
+      "proposedChanges": {
+        "TitleAr": "جمع متجهين بالمركبات",
+        "TitleEn": "Add two vectors by components"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1669,
+      "titleGuard": "438c4532efa5ecd6b0ae707b9252262f",
+      "sourceGuard": "315f82bb73e4a65bdec1cb260e5355f8",
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(x-3)^2+2 على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لـf؟",
+        "En": "For f(x)=(x-3)^2+2 over all real x, what is its minimum value?"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x-3)^2+2 على مجموعة الأعداد الحقيقية، ما أصغر قيمة ممكنة لـf؟",
+        "En": "For f(x)=(x-3)^2+2 over all real x, what is its minimum value?"
+      },
+      "proposedChanges": {
+        "TitleAr": "إيجاد القيمة الصغرى لدالة تربيعية",
+        "TitleEn": "Find a quadratic function's minimum value"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1670,
+      "titleGuard": "b0b8d80852269a6fd3c4b2b7547391a2",
+      "sourceGuard": "e93ae68e717a2942043262ea26f73618",
+      "originalTitles": {
+        "Ar": "أوجد قيمة x التي تحقق f'(x)=0 للدالة f(x)=x^2-6x+5.",
+        "En": "Find x where f'(x)=0 for f(x)=x^2-6x+5."
+      },
+      "originalStems": {
+        "Ar": "أوجد قيمة x التي تحقق f'(x)=0 للدالة f(x)=x^2-6x+5.",
+        "En": "Find x where f'(x)=0 for f(x)=x^2-6x+5."
+      },
+      "proposedChanges": {
+        "TitleAr": "تحديد نقطة انعدام المشتقة",
+        "TitleEn": "Find where the derivative is zero"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1672,
+      "titleGuard": "39b4d88e9cbfa7898c9eb2c9cd7e20bd",
+      "sourceGuard": "630c7a40146d3e6f947e430870ef50fb",
+      "originalTitles": {
+        "Ar": "إذا كان x وy غير سالبين ومجموعهما 10، فما أكبر قيمة للجداء xy؟",
+        "En": "For nonnegative x and y with x+y=10, what is the greatest possible value of xy?"
+      },
+      "originalStems": {
+        "Ar": "إذا كان x وy غير سالبين ومجموعهما 10، فما أكبر قيمة للجداء xy؟",
+        "En": "For nonnegative x and y with x+y=10, what is the greatest possible value of xy?"
+      },
+      "proposedChanges": {
+        "TitleAr": "تعظيم جداء عددين بمجموع ثابت",
+        "TitleEn": "Maximize a product with fixed sum"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1691,
+      "titleGuard": "5307a915a3106021f2150ec397f3c8d2",
+      "sourceGuard": "885dae5b9b1edbe60caee2584ebbc4d6",
+      "originalTitles": {
+        "Ar": "إذا كان u=(4,-2) وv=(-1,3)، فما مركبتا المتجه 2u-v؟",
+        "En": "For u=(4,-2) and v=(-1,3), what are the components of 2u−v?"
+      },
+      "originalStems": {
+        "Ar": "إذا كان u=(4,-2) وv=(-1,3)، فما مركبتا المتجه 2u-v؟",
+        "En": "For u=(4,-2) and v=(-1,3), what are the components of 2u−v?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب تركيب خطي لمتجهين",
+        "TitleEn": "Calculate a linear combination of two vectors"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1694,
+      "titleGuard": "e3333659b544165c4c2f033a751fc049",
+      "sourceGuard": "14e7c38302718c925ffc5a1ab3fb9bd9",
+      "originalTitles": {
+        "Ar": "للمتجهين a=(1,-2) وb=(-2,1)، ما قيمة ضربهما القياسي التي تدل على أن الزاوية بينهما منفرجة؟",
+        "En": "For a=(1,-2) and b=(-2,1), what is their dot product, indicating that the angle between them is obtu"
+      },
+      "originalStems": {
+        "Ar": "للمتجهين a=(1,-2) وb=(-2,1)، ما قيمة ضربهما القياسي التي تدل على أن الزاوية بينهما منفرجة؟",
+        "En": "For a=(1,-2) and b=(-2,1), what is their dot product, indicating that the angle between them is obtuse?"
+      },
+      "proposedChanges": {
+        "TitleAr": "ربط الضرب القياسي بنوع الزاوية",
+        "TitleEn": "Relate the dot product to the angle type"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1699,
+      "titleGuard": "1664817f806f417590341a4ae889098f",
+      "sourceGuard": "4c3a40b994e23503ce27cb807665b1d2",
+      "originalTitles": {
+        "Ar": "ما القيمة الصغرى للدالة f(x)=x²−4x+1 على مجموعة الأعداد الحقيقية؟",
+        "En": "What is the global minimum value of f(x)=x²−4x+1 over the real numbers?"
+      },
+      "originalStems": {
+        "Ar": "ما القيمة الصغرى للدالة f(x)=x²−4x+1 على مجموعة الأعداد الحقيقية؟",
+        "En": "What is the global minimum value of f(x)=x²−4x+1 over the real numbers?"
+      },
+      "proposedChanges": {
+        "TitleAr": "القيمة الصغرى المطلقة لدالة تربيعية",
+        "TitleEn": "Find a quadratic's global minimum"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1700,
+      "titleGuard": "7a6aa3c6b6193a36f95e24ffe9f388a3",
+      "sourceGuard": "8030676a3cc5085a6743e8f95ea6161b",
+      "originalTitles": {
+        "Ar": "للدالة f(x)=x³ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "En": "For f(x)=x³ over real numbers, on which interval is its second derivative positive?"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x)=x³ على الأعداد الحقيقية، في أي مجال تكون مشتقتها الثانية موجبة؟",
+        "En": "For f(x)=x³ over real numbers, on which interval is its second derivative positive?"
+      },
+      "proposedChanges": {
+        "TitleAr": "تحديد مجال إيجابية المشتقة الثانية",
+        "TitleEn": "Find where the second derivative is positive"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1701,
+      "titleGuard": "f53506119f5e4b717b2f550148056d00",
+      "sourceGuard": "6d11126240369b224a4749643c1c2c21",
+      "originalTitles": {
+        "Ar": "للدالة f(x)=−(x−1)²+9 على المجال المغلق [0,4]، ما أكبر قيمة لها؟",
+        "En": "For f(x)=−(x−1)²+9 on the closed interval [0,4], what is its maximum value?"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x)=−(x−1)²+9 على المجال المغلق [0,4]، ما أكبر قيمة لها؟",
+        "En": "For f(x)=−(x−1)²+9 on the closed interval [0,4], what is its maximum value?"
+      },
+      "proposedChanges": {
+        "TitleAr": "إيجاد القيمة العظمى على مجال مغلق",
+        "TitleEn": "Find a maximum on a closed interval"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1702,
+      "titleGuard": "79aeb632a4057f5e7f5659825f7580aa",
+      "sourceGuard": "885c922c249e90a724377375e33b4607",
+      "originalTitles": {
+        "Ar": "على الدائرة x²+y²=2، ما أكبر قيمة ممكنة للمجموع x+y حيث x وy حقيقيان؟",
+        "En": "Subject to x²+y²=2 for real x and y, what is the maximum possible value of x+y?"
+      },
+      "originalStems": {
+        "Ar": "على الدائرة x²+y²=2، ما أكبر قيمة ممكنة للمجموع x+y حيث x وy حقيقيان؟",
+        "En": "Subject to x²+y²=2 for real x and y, what is the maximum possible value of x+y?"
+      },
+      "proposedChanges": {
+        "TitleAr": "تعظيم مجموع متغيرين على دائرة",
+        "TitleEn": "Maximize a sum subject to a circle constraint"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1703,
+      "titleGuard": "c18585de9c9063db095053ef5a138d04",
+      "sourceGuard": "c18585de9c9063db095053ef5a138d04",
+      "originalTitles": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "originalStems": {
+        "Ar": "إذا كانت f(x,y)=x²+2y²، فما قيمة متجه التدرج ∇f عند النقطة (1,-1)؟",
+        "En": "If f(x,y)=x²+2y², what is the gradient vector ∇f at (1,-1)?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب متجه التدرج عند نقطة",
+        "TitleEn": "Evaluate the gradient at a point"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "RECONCILE_WITH_EXISTING_EDITORIAL_OR_STEM_DRAFT_BEFORE_IMPORT"
+    },
+    {
+      "problemId": 1704,
+      "titleGuard": "3244912219ee87cd3afc7ce8c0c7c8db",
+      "sourceGuard": "c9aa26b0600d995a6e315aa344df84ee",
+      "originalTitles": {
+        "Ar": "للدالة f(x,y)=2x²+xy+3y²، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "En": "For f(x,y)=2x²+xy+3y², what is the determinant of its constant Hessian matrix?"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x,y)=2x²+xy+3y²، ما قيمة محدد مصفوفة هسيان الثابتة؟",
+        "En": "For f(x,y)=2x²+xy+3y², what is the determinant of its constant Hessian matrix?"
+      },
+      "proposedChanges": {
+        "TitleAr": "حساب محدد مصفوفة هسيان",
+        "TitleEn": "Calculate the determinant of a Hessian matrix"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1705,
+      "titleGuard": "dbe152a3c2b77718806fd1ee9402fa5f",
+      "sourceGuard": "090788c6d0308adff616f12b1f81c54d",
+      "originalTitles": {
+        "Ar": "نصغّر x²+y² بشرط 2x+y=10 حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "En": "Minimize x²+y² subject to 2x+y=10 for real x and y. What is the minimum objective value?"
+      },
+      "originalStems": {
+        "Ar": "نصغّر x²+y² بشرط 2x+y=10 حيث المتغيران حقيقيان. ما أصغر قيمة ممكنة؟",
+        "En": "Minimize x²+y² subject to 2x+y=10 for real x and y. What is the minimum objective value?"
+      },
+      "proposedChanges": {
+        "TitleAr": "تصغير مجموع مربعين بقيد خطي",
+        "TitleEn": "Minimize a sum of squares under a linear constraint"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1706,
+      "titleGuard": "5be4182500fe85e0a6656dc29e8d9de3",
+      "sourceGuard": "573eb4c82adf58572c76e55289681c7e",
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(a−1)x² حيث a ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على كامل خط الأعداد؟",
+        "En": "For f(x)=(a−1)x² with real parameter a, which necessary and sufficient condition makes f convex on t"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x)=(a−1)x² حيث a ثابت حقيقي، ما الشرط اللازم والكافي لتحدب الدالة على كامل خط الأعداد؟",
+        "En": "For f(x)=(a−1)x² with real parameter a, which necessary and sufficient condition makes f convex on the entire real line?"
+      },
+      "proposedChanges": {
+        "TitleAr": "شرط تحدب دالة تربيعية",
+        "TitleEn": "Find the convexity condition for a quadratic"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1712,
+      "titleGuard": "ef58ec4956a8939055e480e7cad339d0",
+      "sourceGuard": "c72eb9b276ff3e6df8d3b214d529809f",
+      "originalTitles": {
+        "Ar": "إذا كان u=(1,2) وv=(3,0) وw=(−1,1)، فما قيمة u·(v+w)؟",
+        "En": "If u=(1,2), v=(3,0), and w=(−1,1), compute u·(v+w)."
+      },
+      "originalStems": {
+        "Ar": "إذا كان u=(1,2) وv=(3,0) وw=(−1,1)، فما قيمة u·(v+w)؟",
+        "En": "If u=(1,2), v=(3,0), and w=(−1,1), compute u·(v+w)."
+      },
+      "proposedChanges": {
+        "TitleAr": "الضرب القياسي لمتجه مع مجموع متجهين",
+        "TitleEn": "Compute a dot product with a vector sum"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1713,
+      "titleGuard": "90d7ba1e9646166dbc6e47fd481f19bb",
+      "sourceGuard": "43cdc022d88017c44f2ae2edaf56523a",
+      "originalTitles": {
+        "Ar": "للدالة f(x)=(x+2)²+5 مع القيد x≥0، ما أصغر قيمة ممكنة؟",
+        "En": "For f(x)=(x+2)²+5 restricted to x≥0, what is the minimum value?"
+      },
+      "originalStems": {
+        "Ar": "للدالة f(x)=(x+2)²+5 مع القيد x≥0، ما أصغر قيمة ممكنة؟",
+        "En": "For f(x)=(x+2)²+5 restricted to x≥0, what is the minimum value?"
+      },
+      "proposedChanges": {
+        "TitleAr": "القيمة الصغرى لدالة تربيعية مقيدة",
+        "TitleEn": "Find a constrained quadratic minimum"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    },
+    {
+      "problemId": 1714,
+      "titleGuard": "38248d145856cd915cb17a474ea20f9f",
+      "sourceGuard": "786ff634c7bd911f318e5adae408860d",
+      "originalTitles": {
+        "Ar": "إذا كان f(x,y)=x²+2xy+3y²−4x−8y، فما قيمتها الصغرى على المستوى الحقيقي؟",
+        "En": "For f(x,y)=x²+2xy+3y²−4x−8y, find its global minimum value over all real x and y."
+      },
+      "originalStems": {
+        "Ar": "إذا كان f(x,y)=x²+2xy+3y²−4x−8y، فما قيمتها الصغرى على المستوى الحقيقي؟",
+        "En": "For f(x,y)=x²+2xy+3y²−4x−8y, find its global minimum value over all real x and y."
+      },
+      "proposedChanges": {
+        "TitleAr": "القيمة الصغرى لدالة تربيعية بمتغيرين",
+        "TitleEn": "Find a bivariate quadratic's global minimum"
+      },
+      "reviewStatus": "TITLE_ONLY_DRAFT_STEM_AND_RENDER_REVIEW_PENDING",
+      "coordination": "NO_KNOWN_OVERLAP_IN_CURRENT_BATCH"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "status": "SOURCE_LOCKED_EXPORT_NOTATION_OVERLAY_NOT_RELEASE_AUTHORIZED",
+  "sourceHead": "5ea5556a28a14c897d5fa07737b79efbc013e6bf",
+  "key": "growth-v121-grade-11-bisector-projection",
+  "source": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_OFFLINE_BATCH_05_20261201.json",
+    "blob": "548d6434e196a829e6593ef815df05e3791371fc"
+  },
+  "consolidated": {
+    "path": "docs/bank-drafts/IMPORT_REHEARSAL_254_CONSOLIDATED_OVERLAY_V3_OFFLINE_20261201.json",
+    "blob": "7bdc3e66347bdb3ed6d5766a924d8944486c7294"
+  },
+  "changes": [
+    {
+      "path": [
+        "Content",
+        "Solution",
+        "Steps",
+        0
+      ],
+      "before": {
+        "Ar": "استخرج جيب التمام ثم استخدمه مع المتجه الثاني. $\\cos\\phi=4/6,\\quad9(4/6)=6$",
+        "En": "Recover cosine and use it with the second vector. $\\cos\\phi=4/6,\\quad9(4/6)=6$"
+      },
+      "after": {
+        "Ar": "استخرج جيب التمام ثم استخدمه مع المتجه الثاني. $\\cos(\\phi)=\\frac{4}{6}$؛ $9(4/6)=6$.",
+        "En": "Recover cosine and use it with the second vector. $\\cos(\\phi)=\\frac{4}{6}$; $9(4/6)=6$."
+      }
+    }
+  ],
+  "expectedCorrectOption": "6",
+  "expectedOptions": [
+    {
+      "LatexCode": "4",
+      "IsCorrect": false,
+      "ErrorType": "misconception",
+      "Reason": {
+        "Ar": "يفترض تساوي الطولين.",
+        "En": "Assumes equal lengths."
+      }
+    },
+    {
+      "LatexCode": "9",
+      "IsCorrect": false,
+      "ErrorType": "misconception",
+      "Reason": {
+        "Ar": "يهمل جيب التمام.",
+        "En": "Omits cosine."
+      }
+    },
+    {
+      "LatexCode": "2/3",
+      "IsCorrect": false,
+      "ErrorType": "misconception",
+      "Reason": {
+        "Ar": "يعطي جيب التمام فقط.",
+        "En": "Gives only cosine."
+      }
+    },
+    {
+      "LatexCode": "6",
+      "IsCorrect": true,
+      "ErrorType": "",
+      "Reason": {
+        "Ar": "",
+        "En": ""
+      }
+    }
+  ],
+  "formulaUnchanged": "u\\cdot e=\\lVert u\\rVert\\cos\\phi",
+  "evidence": {
+    "runId": 46637618692,
+    "jobId": 142608168357,
+    "selectedVariant": "parenthesized-frac",
+    "pdf": 120,
+    "docx": 120,
+    "failed": 0,
+    "candidatePassed": 4,
+    "visualInspectionCompleted": false
+  },
+  "executionAllowed": false,
+  "holds": [
+    "Apply only to offline candidate after exact old-value check; human review and full import tests pending.",
+    "No production change."
+  ]
+}

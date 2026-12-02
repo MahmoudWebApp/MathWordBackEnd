@@ -1,0 +1,1090 @@
+{
+  "status": "OFFLINE_PARTITION_ANGLE_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 5,
+    "optionsRead": 20,
+    "uniqueCorrectOptionVerified": 5,
+    "viewportBoundsStaticCheck": 5,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Existing polygon and segment primitives only; label positioning needs visual inspection. 60 uses an actual 117-degree angle and leaves the opposite angle unlabeled except for ?. Four-option arrangements retain textual A-D options. 3311 overlays two apex positions; verify legibility and ensure labels do not touch the drawing. No stem or option changes."
+  ],
+  "rows": [
+    {
+      "problemId": 60,
+      "sourceGuard": "7b26f7eb5c8819b5d0761f7d7a48b4b6",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 229,
+          "order": 1,
+          "value": "117"
+        },
+        {
+          "correct": false,
+          "id": 230,
+          "order": 2,
+          "value": "63"
+        },
+        {
+          "correct": false,
+          "id": 231,
+          "order": 3,
+          "value": "90"
+        },
+        {
+          "correct": false,
+          "id": 232,
+          "order": 4,
+          "value": "73"
+        }
+      ],
+      "correctOptionId": 229,
+      "correctValue": "117",
+      "originalStems": {
+        "Ar": "زاويتان متقابلتان بالرأس، قياس إحداهما 117°. ما قياس الأخرى؟",
+        "En": "Two vertically opposite angles are formed by intersecting lines. One is 117°. What is the other?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "horizontal",
+              "type": "segment",
+              "x1": 50,
+              "y1": 125,
+              "x2": 310,
+              "y2": 125
+            },
+            {
+              "id": "oblique",
+              "type": "segment",
+              "x1": 134.60095002604533,
+              "y1": 35.89934758116321,
+              "x2": 225.39904997395467,
+              "y2": 214.10065241883677
+            },
+            {
+              "id": "known",
+              "type": "segment",
+              "x1": 204,
+              "y1": 83,
+              "x2": 204.25,
+              "y2": 83,
+              "label": "117°"
+            },
+            {
+              "id": "unknown",
+              "type": "segment",
+              "x1": 116,
+              "y1": 168,
+              "x2": 116.25,
+              "y2": 168,
+              "label": "?"
+            }
+          ],
+          "altTextAr": "مستقيمان متقاطعان، الزاوية بين الشعاع الأفقي المتجه يميناً والشعاع المائل إلى أعلى اليسار معلّمة بـ117°، والزاوية المقابلة لها بعلامة استفهام.",
+          "altTextEn": "Two intersecting lines; the angle between the rightward horizontal ray and the upper-left oblique ray is labeled 117°, and its vertically opposite angle is marked with a question mark."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2104,
+      "sourceGuard": "57c38284cfcdfd840912b4ddcadd6795",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 8405,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 8406,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 8407,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 8408,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 8405,
+      "correctValue": "A",
+      "originalStems": {
+        "Ar": "تريد هند تقسيم مستطيل إلى أربعة أجزاء بحيث يكون كل جزء ربع المستطيل. أي تقسيم يحقق ذلك؟ A: أربعة أجزاء متساوية المساحة؛ B: ثلاثة أجزاء متساوية؛ C: أربعة أجزاء منها جزء أكبر من الباقي؛ D: نصفان متساويان.",
+        "En": "Hind wants to divide a rectangle into four pieces, each one quarter of the rectangle. Which partition works? A: four pieces with equal area; B: three equal pieces; C: four pieces with one larger than the others; D: two equal halves."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 420,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "label-A",
+              "type": "segment",
+              "x1": 30,
+              "y1": 30,
+              "x2": 30.25,
+              "y2": 30,
+              "label": "A"
+            },
+            {
+              "id": "outer-A",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 40
+                },
+                {
+                  "x": 170,
+                  "y": 40
+                },
+                {
+                  "x": 170,
+                  "y": 95
+                },
+                {
+                  "x": 30,
+                  "y": 95
+                }
+              ]
+            },
+            {
+              "id": "A-division-0",
+              "type": "segment",
+              "x1": 65,
+              "y1": 40,
+              "x2": 65,
+              "y2": 95
+            },
+            {
+              "id": "A-division-1",
+              "type": "segment",
+              "x1": 100,
+              "y1": 40,
+              "x2": 100,
+              "y2": 95
+            },
+            {
+              "id": "A-division-2",
+              "type": "segment",
+              "x1": 135,
+              "y1": 40,
+              "x2": 135,
+              "y2": 95
+            },
+            {
+              "id": "label-B",
+              "type": "segment",
+              "x1": 230,
+              "y1": 30,
+              "x2": 230.25,
+              "y2": 30,
+              "label": "B"
+            },
+            {
+              "id": "outer-B",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 40
+                },
+                {
+                  "x": 370,
+                  "y": 40
+                },
+                {
+                  "x": 370,
+                  "y": 95
+                },
+                {
+                  "x": 230,
+                  "y": 95
+                }
+              ]
+            },
+            {
+              "id": "B-division-0",
+              "type": "segment",
+              "x1": 276.6666666666667,
+              "y1": 40,
+              "x2": 276.6666666666667,
+              "y2": 95
+            },
+            {
+              "id": "B-division-1",
+              "type": "segment",
+              "x1": 323.3333333333333,
+              "y1": 40,
+              "x2": 323.3333333333333,
+              "y2": 95
+            },
+            {
+              "id": "label-C",
+              "type": "segment",
+              "x1": 30,
+              "y1": 145,
+              "x2": 30.25,
+              "y2": 145,
+              "label": "C"
+            },
+            {
+              "id": "outer-C",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 155
+                },
+                {
+                  "x": 170,
+                  "y": 155
+                },
+                {
+                  "x": 170,
+                  "y": 210
+                },
+                {
+                  "x": 30,
+                  "y": 210
+                }
+              ]
+            },
+            {
+              "id": "C-division-0",
+              "type": "segment",
+              "x1": 50,
+              "y1": 155,
+              "x2": 50,
+              "y2": 210
+            },
+            {
+              "id": "C-division-1",
+              "type": "segment",
+              "x1": 70,
+              "y1": 155,
+              "x2": 70,
+              "y2": 210
+            },
+            {
+              "id": "C-division-2",
+              "type": "segment",
+              "x1": 90,
+              "y1": 155,
+              "x2": 90,
+              "y2": 210
+            },
+            {
+              "id": "label-D",
+              "type": "segment",
+              "x1": 230,
+              "y1": 145,
+              "x2": 230.25,
+              "y2": 145,
+              "label": "D"
+            },
+            {
+              "id": "outer-D",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 155
+                },
+                {
+                  "x": 370,
+                  "y": 155
+                },
+                {
+                  "x": 370,
+                  "y": 210
+                },
+                {
+                  "x": 230,
+                  "y": 210
+                }
+              ]
+            },
+            {
+              "id": "D-division-0",
+              "type": "segment",
+              "x1": 300,
+              "y1": 155,
+              "x2": 300,
+              "y2": 210
+            }
+          ],
+          "altTextAr": "أربعة مستطيلات متطابقة: A مقسّم إلى أربعة أجزاء متساوية، B إلى ثلاثة متساوية، C إلى أربعة أحدها أكبر، D إلى نصفين متساويين.",
+          "altTextEn": "Four identical rectangles: A divided into four equal parts, B three equal parts, C four parts with one larger, D two equal halves."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3157,
+      "sourceGuard": "ced52c2937b7b8ec4d8d0e21f4890ec3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12617,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": true,
+          "id": 12618,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 12619,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12620,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12618,
+      "correctValue": "B",
+      "originalStems": {
+        "Ar": "لدينا ثلاثة مربعات صغيرة متطابقة. نريد تركيب مستطيل دون تداخل أو فراغ. أي ترتيب يحقق ذلك؟ A: مربعان متجاوران في الأعلى وواحد تحت الأيسر؛ B: ثلاثة مربعات في صف مستقيم متجاور؛ C: ثلاثة مربعات لا تتلامس؛ D: ثلاثة مربعات تتلامس عند الزوايا فقط.",
+        "En": "Three identical small square tiles must form a rectangle with no overlap or gap. Which arrangement works? A: two adjacent tiles on top and one below the left tile; B: three in one straight adjacent row; C: three separate tiles; D: three tiles touching only at corners."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 420,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "label-A",
+              "type": "segment",
+              "x1": 30,
+              "y1": 30,
+              "x2": 30.25,
+              "y2": 30,
+              "label": "A"
+            },
+            {
+              "id": "A-tile-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 40
+                },
+                {
+                  "x": 54,
+                  "y": 40
+                },
+                {
+                  "x": 54,
+                  "y": 64
+                },
+                {
+                  "x": 30,
+                  "y": 64
+                }
+              ]
+            },
+            {
+              "id": "A-tile-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 54,
+                  "y": 40
+                },
+                {
+                  "x": 78,
+                  "y": 40
+                },
+                {
+                  "x": 78,
+                  "y": 64
+                },
+                {
+                  "x": 54,
+                  "y": 64
+                }
+              ]
+            },
+            {
+              "id": "A-tile-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 64
+                },
+                {
+                  "x": 54,
+                  "y": 64
+                },
+                {
+                  "x": 54,
+                  "y": 88
+                },
+                {
+                  "x": 30,
+                  "y": 88
+                }
+              ]
+            },
+            {
+              "id": "label-B",
+              "type": "segment",
+              "x1": 230,
+              "y1": 30,
+              "x2": 230.25,
+              "y2": 30,
+              "label": "B"
+            },
+            {
+              "id": "B-tile-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 40
+                },
+                {
+                  "x": 254,
+                  "y": 40
+                },
+                {
+                  "x": 254,
+                  "y": 64
+                },
+                {
+                  "x": 230,
+                  "y": 64
+                }
+              ]
+            },
+            {
+              "id": "B-tile-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 254,
+                  "y": 40
+                },
+                {
+                  "x": 278,
+                  "y": 40
+                },
+                {
+                  "x": 278,
+                  "y": 64
+                },
+                {
+                  "x": 254,
+                  "y": 64
+                }
+              ]
+            },
+            {
+              "id": "B-tile-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 278,
+                  "y": 40
+                },
+                {
+                  "x": 302,
+                  "y": 40
+                },
+                {
+                  "x": 302,
+                  "y": 64
+                },
+                {
+                  "x": 278,
+                  "y": 64
+                }
+              ]
+            },
+            {
+              "id": "label-C",
+              "type": "segment",
+              "x1": 30,
+              "y1": 145,
+              "x2": 30.25,
+              "y2": 145,
+              "label": "C"
+            },
+            {
+              "id": "C-tile-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 155
+                },
+                {
+                  "x": 54,
+                  "y": 155
+                },
+                {
+                  "x": 54,
+                  "y": 179
+                },
+                {
+                  "x": 30,
+                  "y": 179
+                }
+              ]
+            },
+            {
+              "id": "C-tile-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 64,
+                  "y": 155
+                },
+                {
+                  "x": 88,
+                  "y": 155
+                },
+                {
+                  "x": 88,
+                  "y": 179
+                },
+                {
+                  "x": 64,
+                  "y": 179
+                }
+              ]
+            },
+            {
+              "id": "C-tile-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 98,
+                  "y": 155
+                },
+                {
+                  "x": 122,
+                  "y": 155
+                },
+                {
+                  "x": 122,
+                  "y": 179
+                },
+                {
+                  "x": 98,
+                  "y": 179
+                }
+              ]
+            },
+            {
+              "id": "label-D",
+              "type": "segment",
+              "x1": 230,
+              "y1": 145,
+              "x2": 230.25,
+              "y2": 145,
+              "label": "D"
+            },
+            {
+              "id": "D-tile-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 155
+                },
+                {
+                  "x": 254,
+                  "y": 155
+                },
+                {
+                  "x": 254,
+                  "y": 179
+                },
+                {
+                  "x": 230,
+                  "y": 179
+                }
+              ]
+            },
+            {
+              "id": "D-tile-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 254,
+                  "y": 179
+                },
+                {
+                  "x": 278,
+                  "y": 179
+                },
+                {
+                  "x": 278,
+                  "y": 203
+                },
+                {
+                  "x": 254,
+                  "y": 203
+                }
+              ]
+            },
+            {
+              "id": "D-tile-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 278,
+                  "y": 203
+                },
+                {
+                  "x": 302,
+                  "y": 203
+                },
+                {
+                  "x": 302,
+                  "y": 227
+                },
+                {
+                  "x": 278,
+                  "y": 227
+                }
+              ]
+            }
+          ],
+          "altTextAr": "أربع ترتيبات لثلاث بلاطات مربعة متطابقة: A شكل زاوية، B صف متصل، C بلاطات منفصلة، D تلامس عند الزوايا فقط.",
+          "altTextEn": "Four arrangements of three identical square tiles: A L-shaped, B one connected row, C separated, D corner contact only."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3174,
+      "sourceGuard": "26a14603986607f15c515fa8b3e117fb",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12685,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": true,
+          "id": 12686,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 12687,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12688,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12686,
+      "correctValue": "B",
+      "originalStems": {
+        "Ar": "لدينا مستطيلان ورقيان متطابقان، طول كل منهما ضعف عرضه. أي طريقة لوصلهما دون تداخل أو فراغ تكوّن مربعاً؟ A: وصل الضلعين القصيرين؛ B: وصل الضلعين الطويلين بالكامل؛ C: ملامسة زاوية فقط؛ D: ترك فراغ بينهما.",
+        "En": "Two identical paper rectangles each have a long side twice their short side. Which way of joining them without gaps or overlaps makes a square? A: join the short sides; B: join the entire long sides; C: touch at a corner only; D: leave a gap."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 420,
+            "height": 260
+          },
+          "objects": [
+            {
+              "id": "label-A",
+              "type": "segment",
+              "x1": 30,
+              "y1": 30,
+              "x2": 30.25,
+              "y2": 30,
+              "label": "A"
+            },
+            {
+              "id": "A-first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 40
+                },
+                {
+                  "x": 90,
+                  "y": 40
+                },
+                {
+                  "x": 90,
+                  "y": 70
+                },
+                {
+                  "x": 30,
+                  "y": 70
+                }
+              ]
+            },
+            {
+              "id": "A-second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 90,
+                  "y": 40
+                },
+                {
+                  "x": 150,
+                  "y": 40
+                },
+                {
+                  "x": 150,
+                  "y": 70
+                },
+                {
+                  "x": 90,
+                  "y": 70
+                }
+              ]
+            },
+            {
+              "id": "label-B",
+              "type": "segment",
+              "x1": 230,
+              "y1": 30,
+              "x2": 230.25,
+              "y2": 30,
+              "label": "B"
+            },
+            {
+              "id": "B-first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 40
+                },
+                {
+                  "x": 290,
+                  "y": 40
+                },
+                {
+                  "x": 290,
+                  "y": 70
+                },
+                {
+                  "x": 230,
+                  "y": 70
+                }
+              ]
+            },
+            {
+              "id": "B-second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 70
+                },
+                {
+                  "x": 290,
+                  "y": 70
+                },
+                {
+                  "x": 290,
+                  "y": 100
+                },
+                {
+                  "x": 230,
+                  "y": 100
+                }
+              ]
+            },
+            {
+              "id": "label-C",
+              "type": "segment",
+              "x1": 30,
+              "y1": 145,
+              "x2": 30.25,
+              "y2": 145,
+              "label": "C"
+            },
+            {
+              "id": "C-first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 30,
+                  "y": 155
+                },
+                {
+                  "x": 90,
+                  "y": 155
+                },
+                {
+                  "x": 90,
+                  "y": 185
+                },
+                {
+                  "x": 30,
+                  "y": 185
+                }
+              ]
+            },
+            {
+              "id": "C-second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 90,
+                  "y": 185
+                },
+                {
+                  "x": 150,
+                  "y": 185
+                },
+                {
+                  "x": 150,
+                  "y": 215
+                },
+                {
+                  "x": 90,
+                  "y": 215
+                }
+              ]
+            },
+            {
+              "id": "label-D",
+              "type": "segment",
+              "x1": 230,
+              "y1": 145,
+              "x2": 230.25,
+              "y2": 145,
+              "label": "D"
+            },
+            {
+              "id": "D-first",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 230,
+                  "y": 155
+                },
+                {
+                  "x": 290,
+                  "y": 155
+                },
+                {
+                  "x": 290,
+                  "y": 185
+                },
+                {
+                  "x": 230,
+                  "y": 185
+                }
+              ]
+            },
+            {
+              "id": "D-second",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 305,
+                  "y": 155
+                },
+                {
+                  "x": 365,
+                  "y": 155
+                },
+                {
+                  "x": 365,
+                  "y": 185
+                },
+                {
+                  "x": 305,
+                  "y": 185
+                }
+              ]
+            }
+          ],
+          "altTextAr": "أربعة ترتيبات لمستطيلين متطابقين طول كل منهما ضعف عرضه: A تلامس الضلعين القصيرين، B تلامس الضلعين الطويلين، C تلامس زاوية، D فراغ بينهما.",
+          "altTextEn": "Four arrangements of identical 2:1 rectangles: A short-side contact, B long-side contact, C corner contact, D a gap."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3311,
+      "sourceGuard": "d968c405a26e8205c6a15e20ddcbea4d",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 13233,
+          "order": 1,
+          "value": "15"
+        },
+        {
+          "correct": true,
+          "id": 13234,
+          "order": 2,
+          "value": "30"
+        },
+        {
+          "correct": false,
+          "id": 13235,
+          "order": 3,
+          "value": "60"
+        },
+        {
+          "correct": false,
+          "id": 13236,
+          "order": 4,
+          "value": "90"
+        }
+      ],
+      "correctOptionId": 13234,
+      "correctValue": "30",
+      "originalStems": {
+        "Ar": "مثلث قاعدته 10 cm وارتفاعه العمودي 6 cm. تحرك رأسه المقابل للقاعدة على خط موازٍ لها وعلى المسافة العمودية نفسها، دون تغيير القاعدة. ما مساحته الجديدة بالسنتيمتر المربع؟",
+        "En": "A triangle has base 10 cm and perpendicular height 6 cm. Its opposite vertex moves along a line parallel to the base at the same perpendicular distance, with the base unchanged. What is its new area in square centimetres?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 380,
+            "height": 250
+          },
+          "objects": [
+            {
+              "id": "base",
+              "type": "segment",
+              "x1": 75,
+              "y1": 200,
+              "x2": 325,
+              "y2": 200,
+              "label": "10 cm"
+            },
+            {
+              "id": "parallel",
+              "type": "segment",
+              "x1": 35,
+              "y1": 50,
+              "x2": 345,
+              "y2": 50
+            },
+            {
+              "id": "original",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 75,
+                  "y": 200
+                },
+                {
+                  "x": 125,
+                  "y": 50
+                },
+                {
+                  "x": 325,
+                  "y": 200
+                }
+              ]
+            },
+            {
+              "id": "moved",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 75,
+                  "y": 200
+                },
+                {
+                  "x": 275,
+                  "y": 50
+                },
+                {
+                  "x": 325,
+                  "y": 200
+                }
+              ]
+            },
+            {
+              "id": "height",
+              "type": "segment",
+              "x1": 50,
+              "y1": 50,
+              "x2": 50,
+              "y2": 200,
+              "label": "6 cm"
+            },
+            {
+              "id": "first-apex",
+              "type": "segment",
+              "x1": 110,
+              "y1": 43,
+              "x2": 110.25,
+              "y2": 43,
+              "label": "P"
+            },
+            {
+              "id": "second-apex",
+              "type": "segment",
+              "x1": 260,
+              "y1": 43,
+              "x2": 260.25,
+              "y2": 43,
+              "label": "Q"
+            }
+          ],
+          "altTextAr": "مثلثان يشتركان في قاعدة طولها 10 سم، ورأساهما P وQ على خط موازٍ للقاعدة يبعد عنها عمودياً 6 سم.",
+          "altTextEn": "Two triangles share a 10 cm base; their apex positions P and Q lie on a parallel line 6 cm above the base."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}

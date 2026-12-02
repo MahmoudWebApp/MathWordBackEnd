@@ -1,0 +1,919 @@
+{
+  "status": "OFFLINE_GEOMETRY_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "sourceAuditCommit": "ab451da9f417e0e0ad5b8ac92a6a5b572673383e",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 7,
+    "optionsRead": 28,
+    "uniqueCorrectOptionVerified": 7,
+    "viewportBoundsStaticCheck": 7,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Only existing primitives; original questions and answer options unchanged. 2098/2114/2459 store A–D letters; keep inline option descriptions. 2097 open shape has three straight segments with a gap; do not close it. 2591 intentionally shows five available sticks, not two completed triangles. Label placement requires actual client verification. 15 earlier pilot scenes passed CI, these seven new scenes have not yet been included in those tests."
+  ],
+  "rows": [
+    {
+      "problemId": 2097,
+      "sourceGuard": "3110b3e18f28570a949774957222e113",
+      "sourceOptions": [
+        {
+          "correct": true,
+          "id": 8377,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 8378,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 8379,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 8380,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 8377,
+      "correctValue": "A",
+      "originalStems": {
+        "Ar": "أمامك أربعة أشكال: A له ثلاثة أضلاع مستقيمة ويُغلق تماماً؛ B له ثلاثة أضلاع لكن فيه فتحة؛ C له أربعة أضلاع مستقيمة ومغلق؛ D مغلق وله حافة منحنية فقط. أي شكل مثلث؟",
+        "En": "Four shapes are described: A has three straight sides and is closed; B has three sides but a gap; C has four straight sides and is closed; D is closed with only a curved edge. Which is a triangle?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "A",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 50,
+                  "y": 42
+                },
+                {
+                  "x": 20,
+                  "y": 97
+                },
+                {
+                  "x": 80,
+                  "y": 97
+                }
+              ],
+              "label": "A"
+            },
+            {
+              "id": "B-left",
+              "type": "segment",
+              "x1": 130,
+              "y1": 42,
+              "x2": 100,
+              "y2": 97,
+              "label": "B"
+            },
+            {
+              "id": "B-bottom",
+              "type": "segment",
+              "x1": 100,
+              "y1": 97,
+              "x2": 160,
+              "y2": 97
+            },
+            {
+              "id": "B-right",
+              "type": "segment",
+              "x1": 160,
+              "y1": 97,
+              "x2": 137,
+              "y2": 55
+            },
+            {
+              "id": "C",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 186,
+                  "y": 42
+                },
+                {
+                  "x": 241,
+                  "y": 42
+                },
+                {
+                  "x": 241,
+                  "y": 97
+                },
+                {
+                  "x": 186,
+                  "y": 97
+                }
+              ],
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "type": "circle",
+              "cx": 298,
+              "cy": 70,
+              "r": 29,
+              "label": "D"
+            }
+          ],
+          "altTextAr": "أربعة أشكال: A مثلث مغلق، B ثلاثة أضلاع بينها فتحة، C شكل رباعي مغلق، D دائرة.",
+          "altTextEn": "Four shapes: A closed three-sided shape, B three straight sides with a gap, C closed four-sided shape, D circle."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2098,
+      "sourceGuard": "1c7931400f56e394b4e72ee92553294b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8381,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": true,
+          "id": 8382,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 8383,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 8384,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 8382,
+      "correctValue": "B",
+      "originalStems": {
+        "Ar": "نضع بلاطتين مربعتين متطابقتين جنباً إلى جنب، بحيث يتلامس ضلع كامل من كل منهما دون تداخل. ما شكل الحد الخارجي الناتج؟ A: مثلث. B: مستطيل غير مربع. C: دائرة. D: مربع.",
+        "En": "Place two identical square tiles side by side, sharing one entire edge without overlap. What is the resulting outer shape? A: triangle. B: non-square rectangle. C: circle. D: square."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "left-tile",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 88,
+                  "y": 42
+                },
+                {
+                  "x": 178,
+                  "y": 42
+                },
+                {
+                  "x": 178,
+                  "y": 132
+                },
+                {
+                  "x": 88,
+                  "y": 132
+                }
+              ]
+            },
+            {
+              "id": "right-tile",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 178,
+                  "y": 42
+                },
+                {
+                  "x": 268,
+                  "y": 42
+                },
+                {
+                  "x": 268,
+                  "y": 132
+                },
+                {
+                  "x": 178,
+                  "y": 132
+                }
+              ]
+            }
+          ],
+          "altTextAr": "بلاطتان مربعتان متطابقتان تتشاركان ضلعاً رأسياً كاملاً دون تداخل.",
+          "altTextEn": "Two identical square tiles sharing a full vertical edge without overlap."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2102,
+      "sourceGuard": "4f533a4dad0818b40f9f01ccfc42525e",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8397,
+          "order": 1,
+          "value": "8"
+        },
+        {
+          "correct": false,
+          "id": 8398,
+          "order": 2,
+          "value": "10"
+        },
+        {
+          "correct": true,
+          "id": 8399,
+          "order": 3,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 8400,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8399,
+      "correctValue": "11",
+      "originalStems": {
+        "Ar": "كان مستطيل مغطى بثلاثة صفوف من المربعات المتساوية، أربعة مربعات في كل صف دون فراغات. أزيل مربع واحد من الصف الثالث فقط. كم مربعاً بقي؟",
+        "En": "A rectangle was covered by three rows of equal squares, four per row with no gaps. One square is removed from the third row only. How many squares remain?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "tile-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 96,
+                  "y": 28
+                },
+                {
+                  "x": 136,
+                  "y": 28
+                },
+                {
+                  "x": 136,
+                  "y": 68
+                },
+                {
+                  "x": 96,
+                  "y": 68
+                }
+              ]
+            },
+            {
+              "id": "tile-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 136,
+                  "y": 28
+                },
+                {
+                  "x": 176,
+                  "y": 28
+                },
+                {
+                  "x": 176,
+                  "y": 68
+                },
+                {
+                  "x": 136,
+                  "y": 68
+                }
+              ]
+            },
+            {
+              "id": "tile-2",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 176,
+                  "y": 28
+                },
+                {
+                  "x": 216,
+                  "y": 28
+                },
+                {
+                  "x": 216,
+                  "y": 68
+                },
+                {
+                  "x": 176,
+                  "y": 68
+                }
+              ]
+            },
+            {
+              "id": "tile-3",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 216,
+                  "y": 28
+                },
+                {
+                  "x": 256,
+                  "y": 28
+                },
+                {
+                  "x": 256,
+                  "y": 68
+                },
+                {
+                  "x": 216,
+                  "y": 68
+                }
+              ]
+            },
+            {
+              "id": "tile-4",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 96,
+                  "y": 68
+                },
+                {
+                  "x": 136,
+                  "y": 68
+                },
+                {
+                  "x": 136,
+                  "y": 108
+                },
+                {
+                  "x": 96,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "tile-5",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 136,
+                  "y": 68
+                },
+                {
+                  "x": 176,
+                  "y": 68
+                },
+                {
+                  "x": 176,
+                  "y": 108
+                },
+                {
+                  "x": 136,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "tile-6",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 176,
+                  "y": 68
+                },
+                {
+                  "x": 216,
+                  "y": 68
+                },
+                {
+                  "x": 216,
+                  "y": 108
+                },
+                {
+                  "x": 176,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "tile-7",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 216,
+                  "y": 68
+                },
+                {
+                  "x": 256,
+                  "y": 68
+                },
+                {
+                  "x": 256,
+                  "y": 108
+                },
+                {
+                  "x": 216,
+                  "y": 108
+                }
+              ]
+            },
+            {
+              "id": "tile-8",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 96,
+                  "y": 108
+                },
+                {
+                  "x": 136,
+                  "y": 108
+                },
+                {
+                  "x": 136,
+                  "y": 148
+                },
+                {
+                  "x": 96,
+                  "y": 148
+                }
+              ]
+            },
+            {
+              "id": "tile-9",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 136,
+                  "y": 108
+                },
+                {
+                  "x": 176,
+                  "y": 108
+                },
+                {
+                  "x": 176,
+                  "y": 148
+                },
+                {
+                  "x": 136,
+                  "y": 148
+                }
+              ]
+            },
+            {
+              "id": "tile-10",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 176,
+                  "y": 108
+                },
+                {
+                  "x": 216,
+                  "y": 108
+                },
+                {
+                  "x": 216,
+                  "y": 148
+                },
+                {
+                  "x": 176,
+                  "y": 148
+                }
+              ]
+            }
+          ],
+          "altTextAr": "ثلاثة صفوف، في كل من الصفين الأول والثاني أربعة مربعات، وفي الصف الثالث أزيل مربع واحد من الطرف.",
+          "altTextEn": "Three rows, four squares in each of the first two rows, with one end square removed from the third row."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2114,
+      "sourceGuard": "e735e6efc22f9f916d888883c19ff025",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8445,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 8446,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 8447,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 8448,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 8447,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "أمامك مثلث ومربع. أي عبارة صحيحة عن كليهما؟ A: لكل منهما ثلاثة أضلاع. B: لكل منهما أربعة رؤوس. C: كلاهما مغلق وأضلاعه مستقيمة. D: كلاهما له حافة منحنية.",
+        "En": "Consider a triangle and a square. Which statement is true of both? A: Both have three sides. B: Both have four vertices. C: Both are closed with straight sides. D: Both have a curved edge."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 92,
+                  "y": 42
+                },
+                {
+                  "x": 46,
+                  "y": 127
+                },
+                {
+                  "x": 138,
+                  "y": 127
+                }
+              ]
+            },
+            {
+              "id": "square",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 214,
+                  "y": 42
+                },
+                {
+                  "x": 299,
+                  "y": 42
+                },
+                {
+                  "x": 299,
+                  "y": 127
+                },
+                {
+                  "x": 214,
+                  "y": 127
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مثلث ومربع منفصلان.",
+          "altTextEn": "A separate triangle and square."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2194,
+      "sourceGuard": "dcf4ca0ac4447e1a33beafe6310095f5",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8765,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 8766,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": true,
+          "id": 8767,
+          "order": 3,
+          "value": "4"
+        },
+        {
+          "correct": false,
+          "id": 8768,
+          "order": 4,
+          "value": "6"
+        }
+      ],
+      "correctOptionId": 8767,
+      "correctValue": "4",
+      "originalStems": {
+        "Ar": "وُضع مثلثان ورقيان بحيث يتطابق ضلع كامل من الأول مع ضلع كامل من الثاني، دون تداخل في المساحة. كم ضلعاً من المثلثين يبقى مكشوفاً على الحدود الخارجية؟ عدّ كل ضلع مكشوف منفرداً.",
+        "En": "Two paper triangles share one entire side without overlapping in area. How many of their original sides remain exposed on the outer boundary? Count each exposed original side separately."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "left-triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 180,
+                  "y": 36
+                },
+                {
+                  "x": 100,
+                  "y": 88
+                },
+                {
+                  "x": 180,
+                  "y": 140
+                }
+              ]
+            },
+            {
+              "id": "right-triangle",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 180,
+                  "y": 36
+                },
+                {
+                  "x": 180,
+                  "y": 140
+                },
+                {
+                  "x": 260,
+                  "y": 88
+                }
+              ]
+            }
+          ],
+          "altTextAr": "مثلثان على جانبي ضلع رأسي مشترك، دون تداخل المساحتين.",
+          "altTextEn": "Two triangles on opposite sides of a shared vertical edge, without overlapping interiors."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2459,
+      "sourceGuard": "3093e7b9ff4901d2ca7a2705d788b534",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9825,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 9826,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 9827,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 9828,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 9827,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "أي شكل من الآتي ليس له أضلاع مستقيمة؟ A: مربع؛ B: مثلث؛ C: دائرة؛ D: مستطيل.",
+        "En": "Which shape has no straight sides? A: square; B: triangle; C: circle; D: rectangle."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "A",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 24,
+                  "y": 45
+                },
+                {
+                  "x": 80,
+                  "y": 45
+                },
+                {
+                  "x": 80,
+                  "y": 101
+                },
+                {
+                  "x": 24,
+                  "y": 101
+                }
+              ],
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 137.5,
+                  "y": 45
+                },
+                {
+                  "x": 105,
+                  "y": 101
+                },
+                {
+                  "x": 170,
+                  "y": 101
+                }
+              ],
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "type": "circle",
+              "cx": 220,
+              "cy": 73,
+              "r": 28,
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 267,
+                  "y": 50
+                },
+                {
+                  "x": 340,
+                  "y": 50
+                },
+                {
+                  "x": 340,
+                  "y": 96
+                },
+                {
+                  "x": 267,
+                  "y": 96
+                }
+              ],
+              "label": "D"
+            }
+          ],
+          "altTextAr": "الأشكال A مربع، B مثلث، C دائرة، D مستطيل.",
+          "altTextEn": "Shapes A square, B triangle, C circle, D rectangle."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2591,
+      "sourceGuard": "0049e492448e290a1c4668dfd1d581bc",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 10353,
+          "order": 1,
+          "value": "2"
+        },
+        {
+          "correct": false,
+          "id": 10354,
+          "order": 2,
+          "value": "3"
+        },
+        {
+          "correct": false,
+          "id": 10355,
+          "order": 3,
+          "value": "6"
+        },
+        {
+          "correct": true,
+          "id": 10356,
+          "order": 4,
+          "value": "1"
+        }
+      ],
+      "correctOptionId": 10356,
+      "correctValue": "1",
+      "originalStems": {
+        "Ar": "نريد تكوين مثلثين مغلقين منفصلين، باستعمال عود واحد لكل ضلع. لدينا 5 عيدان. كم عوداً إضافياً نحتاج؟",
+        "En": "We want to make two separate closed triangles using one stick for each side. We have five sticks. How many extra sticks are needed?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 160
+          },
+          "objects": [
+            {
+              "id": "stick-1",
+              "type": "segment",
+              "x1": 24,
+              "y1": 65,
+              "x2": 76,
+              "y2": 65
+            },
+            {
+              "id": "stick-2",
+              "type": "segment",
+              "x1": 89,
+              "y1": 65,
+              "x2": 141,
+              "y2": 65
+            },
+            {
+              "id": "stick-3",
+              "type": "segment",
+              "x1": 154,
+              "y1": 65,
+              "x2": 206,
+              "y2": 65
+            },
+            {
+              "id": "stick-4",
+              "type": "segment",
+              "x1": 219,
+              "y1": 65,
+              "x2": 271,
+              "y2": 65
+            },
+            {
+              "id": "stick-5",
+              "type": "segment",
+              "x1": 284,
+              "y1": 65,
+              "x2": 336,
+              "y2": 65
+            }
+          ],
+          "altTextAr": "خمسة عيدان مستقيمة منفصلة ومتساوية الطول.",
+          "altTextEn": "Five separate straight sticks of equal length."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}

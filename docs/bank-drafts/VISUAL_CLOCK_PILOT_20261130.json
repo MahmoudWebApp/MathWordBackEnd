@@ -1,0 +1,888 @@
+{
+  "status": "OFFLINE_CLOCK_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 3,
+    "optionsRead": 12,
+    "uniqueCorrectOptionVerified": 3,
+    "handAnglesVerified": 3,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Uses existing circle/segment/point primitives. Hand lengths distinct, hour hand includes elapsed minutes. Numeric labels use tiny anchor segments positioned for current exporter's label offsets; actual client label positioning and legibility must be tested. No final time is shown for 2193. These three fixtures have not been added to CI yet. No source text or answer changes."
+  ],
+  "rows": [
+    {
+      "problemId": 2058,
+      "sourceGuard": "3ab77cafeba0edbe7ff4e64f0060b0c3",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8221,
+          "order": 1,
+          "value": "2{:}00"
+        },
+        {
+          "correct": true,
+          "id": 8222,
+          "order": 2,
+          "value": "2{:}30"
+        },
+        {
+          "correct": false,
+          "id": 8223,
+          "order": 3,
+          "value": "3{:}00"
+        },
+        {
+          "correct": false,
+          "id": 8224,
+          "order": 4,
+          "value": "6{:}02"
+        }
+      ],
+      "correctOptionId": 8222,
+      "correctValue": "2{:}30",
+      "originalStems": {
+        "Ar": "على ساعة ذات عقربين، يشير عقرب الدقائق إلى العدد 6 ويقع عقرب الساعات في منتصف المسافة بين 2 و3. ما الوقت؟",
+        "En": "On an analogue clock, the minute hand points to 6 and the hour hand is halfway between 2 and 3. What time is it?"
+      },
+      "semantic": {
+        "kind": "analog-clock",
+        "hours": 2,
+        "minutes": 30,
+        "hourAngle": 75,
+        "minuteAngle": 180
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "dial",
+              "type": "circle",
+              "cx": 180,
+              "cy": 115,
+              "r": 100
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 225,
+              "y1": 37.05771365940052,
+              "x2": 229,
+              "y2": 30.129510429125006
+            },
+            {
+              "id": "number-1",
+              "type": "segment",
+              "x1": 207,
+              "y1": 62.18206931238265,
+              "x2": 207.25,
+              "y2": 62.18206931238265,
+              "label": "1"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 70,
+              "x2": 264.87048957087495,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-2",
+              "type": "segment",
+              "x1": 234.81793068761732,
+              "y1": 90,
+              "x2": 235.06793068761732,
+              "y2": 90,
+              "label": "2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 270,
+              "y1": 115,
+              "x2": 278,
+              "y2": 115
+            },
+            {
+              "id": "number-3",
+              "type": "segment",
+              "x1": 245,
+              "y1": 128,
+              "x2": 245.25,
+              "y2": 128,
+              "label": "3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 159.99999999999997,
+              "x2": 264.870489570875,
+              "y2": 163.99999999999997
+            },
+            {
+              "id": "number-4",
+              "type": "segment",
+              "x1": 234.81793068761735,
+              "y1": 166,
+              "x2": 235.06793068761735,
+              "y2": 166,
+              "label": "4"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 225,
+              "y1": 192.94228634059948,
+              "x2": 229,
+              "y2": 199.870489570875
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 207,
+              "y1": 193.81793068761735,
+              "x2": 207.25,
+              "y2": 193.81793068761735,
+              "label": "5"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 180,
+              "y1": 205,
+              "x2": 180,
+              "y2": 213
+            },
+            {
+              "id": "number-6",
+              "type": "segment",
+              "x1": 169,
+              "y1": 204,
+              "x2": 169.25,
+              "y2": 204,
+              "label": "6"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 135,
+              "y1": 192.94228634059948,
+              "x2": 131,
+              "y2": 199.87048957087498
+            },
+            {
+              "id": "number-7",
+              "type": "segment",
+              "x1": 131,
+              "y1": 193.81793068761732,
+              "x2": 131.25,
+              "y2": 193.81793068761732,
+              "label": "7"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 102.05771365940055,
+              "y1": 160.00000000000006,
+              "x2": 95.12951042912503,
+              "y2": 164.00000000000006
+            },
+            {
+              "id": "number-8",
+              "type": "segment",
+              "x1": 103.18206931238268,
+              "y1": 166.00000000000003,
+              "x2": 103.43206931238268,
+              "y2": 166.00000000000003,
+              "label": "8"
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 90,
+              "y1": 115.00000000000001,
+              "x2": 82,
+              "y2": 115.00000000000001
+            },
+            {
+              "id": "number-9",
+              "type": "segment",
+              "x1": 93,
+              "y1": 128,
+              "x2": 93.25,
+              "y2": 128,
+              "label": "9"
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 102.05771365940052,
+              "y1": 70,
+              "x2": 95.12951042912502,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 99.18206931238267,
+              "y1": 90,
+              "x2": 99.43206931238267,
+              "y2": 90,
+              "label": "10"
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 134.99999999999994,
+              "y1": 37.05771365940055,
+              "x2": 130.99999999999994,
+              "y2": 30.129510429125034
+            },
+            {
+              "id": "number-11",
+              "type": "segment",
+              "x1": 126.99999999999997,
+              "y1": 62.18206931238268,
+              "x2": 127.24999999999997,
+              "y2": 62.18206931238268,
+              "label": "11"
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 179.99999999999997,
+              "y1": 25,
+              "x2": 179.99999999999997,
+              "y2": 17
+            },
+            {
+              "id": "number-12",
+              "type": "segment",
+              "x1": 164.99999999999997,
+              "y1": 52,
+              "x2": 165.24999999999997,
+              "y2": 52,
+              "label": "12"
+            },
+            {
+              "id": "hour-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 227.33036548816435,
+              "y2": 102.31786678997648
+            },
+            {
+              "id": "minute-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 180,
+              "y2": 200
+            },
+            {
+              "id": "pivot",
+              "type": "point",
+              "x": 180,
+              "y": 115
+            }
+          ],
+          "altTextAr": "ساعة عقارب؛ العقرب الطويل عند الرقم 6 والقصير في منتصف المسافة بين 2 و3.",
+          "altTextEn": "Analog clock with the long hand at 6 and the short hand halfway between 2 and 3."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 2193,
+      "sourceGuard": "252e8df1951e59d6d74a81f5543f7316",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 8761,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": false,
+          "id": 8762,
+          "order": 2,
+          "value": "10"
+        },
+        {
+          "correct": true,
+          "id": 8763,
+          "order": 3,
+          "value": "11"
+        },
+        {
+          "correct": false,
+          "id": 8764,
+          "order": 4,
+          "value": "12"
+        }
+      ],
+      "correctOptionId": 8763,
+      "correctValue": "11",
+      "originalStems": {
+        "Ar": "عند الساعة 10:00 صباحاً يشير عقرب الساعات إلى 10. بعد مرور ساعة كاملة، إلى أي عدد يشير عقرب الساعات؟",
+        "En": "At 10:00 a.m. the hour hand points to 10. After one full hour, which number does the hour hand point to?"
+      },
+      "semantic": {
+        "kind": "analog-clock",
+        "hours": 10,
+        "minutes": 0,
+        "hourAngle": 300,
+        "minuteAngle": 0
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "dial",
+              "type": "circle",
+              "cx": 180,
+              "cy": 115,
+              "r": 100
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 225,
+              "y1": 37.05771365940052,
+              "x2": 229,
+              "y2": 30.129510429125006
+            },
+            {
+              "id": "number-1",
+              "type": "segment",
+              "x1": 207,
+              "y1": 62.18206931238265,
+              "x2": 207.25,
+              "y2": 62.18206931238265,
+              "label": "1"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 70,
+              "x2": 264.87048957087495,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-2",
+              "type": "segment",
+              "x1": 234.81793068761732,
+              "y1": 90,
+              "x2": 235.06793068761732,
+              "y2": 90,
+              "label": "2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 270,
+              "y1": 115,
+              "x2": 278,
+              "y2": 115
+            },
+            {
+              "id": "number-3",
+              "type": "segment",
+              "x1": 245,
+              "y1": 128,
+              "x2": 245.25,
+              "y2": 128,
+              "label": "3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 159.99999999999997,
+              "x2": 264.870489570875,
+              "y2": 163.99999999999997
+            },
+            {
+              "id": "number-4",
+              "type": "segment",
+              "x1": 234.81793068761735,
+              "y1": 166,
+              "x2": 235.06793068761735,
+              "y2": 166,
+              "label": "4"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 225,
+              "y1": 192.94228634059948,
+              "x2": 229,
+              "y2": 199.870489570875
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 207,
+              "y1": 193.81793068761735,
+              "x2": 207.25,
+              "y2": 193.81793068761735,
+              "label": "5"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 180,
+              "y1": 205,
+              "x2": 180,
+              "y2": 213
+            },
+            {
+              "id": "number-6",
+              "type": "segment",
+              "x1": 169,
+              "y1": 204,
+              "x2": 169.25,
+              "y2": 204,
+              "label": "6"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 135,
+              "y1": 192.94228634059948,
+              "x2": 131,
+              "y2": 199.87048957087498
+            },
+            {
+              "id": "number-7",
+              "type": "segment",
+              "x1": 131,
+              "y1": 193.81793068761732,
+              "x2": 131.25,
+              "y2": 193.81793068761732,
+              "label": "7"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 102.05771365940055,
+              "y1": 160.00000000000006,
+              "x2": 95.12951042912503,
+              "y2": 164.00000000000006
+            },
+            {
+              "id": "number-8",
+              "type": "segment",
+              "x1": 103.18206931238268,
+              "y1": 166.00000000000003,
+              "x2": 103.43206931238268,
+              "y2": 166.00000000000003,
+              "label": "8"
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 90,
+              "y1": 115.00000000000001,
+              "x2": 82,
+              "y2": 115.00000000000001
+            },
+            {
+              "id": "number-9",
+              "type": "segment",
+              "x1": 93,
+              "y1": 128,
+              "x2": 93.25,
+              "y2": 128,
+              "label": "9"
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 102.05771365940052,
+              "y1": 70,
+              "x2": 95.12951042912502,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 99.18206931238267,
+              "y1": 90,
+              "x2": 99.43206931238267,
+              "y2": 90,
+              "label": "10"
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 134.99999999999994,
+              "y1": 37.05771365940055,
+              "x2": 130.99999999999994,
+              "y2": 30.129510429125034
+            },
+            {
+              "id": "number-11",
+              "type": "segment",
+              "x1": 126.99999999999997,
+              "y1": 62.18206931238268,
+              "x2": 127.24999999999997,
+              "y2": 62.18206931238268,
+              "label": "11"
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 179.99999999999997,
+              "y1": 25,
+              "x2": 179.99999999999997,
+              "y2": 17
+            },
+            {
+              "id": "number-12",
+              "type": "segment",
+              "x1": 164.99999999999997,
+              "y1": 52,
+              "x2": 165.24999999999997,
+              "y2": 52,
+              "label": "12"
+            },
+            {
+              "id": "hour-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 137.56475521456252,
+              "y2": 90.5
+            },
+            {
+              "id": "minute-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 180,
+              "y2": 30
+            },
+            {
+              "id": "pivot",
+              "type": "point",
+              "x": 180,
+              "y": 115
+            }
+          ],
+          "altTextAr": "ساعة عند بداية الفترة؛ العقرب القصير عند 10 والطويل عند 12.",
+          "altTextEn": "Clock at the start of the interval; short hand at 10 and long hand at 12."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3097,
+      "sourceGuard": "ac4998b259197edec04f60d978ae13de",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12377,
+          "order": 1,
+          "value": "9"
+        },
+        {
+          "correct": true,
+          "id": 12378,
+          "order": 2,
+          "value": "15"
+        },
+        {
+          "correct": false,
+          "id": 12379,
+          "order": 3,
+          "value": "45"
+        },
+        {
+          "correct": false,
+          "id": 12380,
+          "order": 4,
+          "value": "51"
+        }
+      ],
+      "correctOptionId": 12378,
+      "correctValue": "15",
+      "originalStems": {
+        "Ar": "عقرب الدقائق عند الرقم 9، وعقرب الساعات بين 4 و5 على ساعة عادية. كم دقيقة بقيت حتى الساعة الخامسة؟",
+        "En": "On an ordinary clock the minute hand points to 9 and the hour hand is between 4 and 5. How many minutes remain until five o’clock?"
+      },
+      "semantic": {
+        "kind": "analog-clock",
+        "hours": 4,
+        "minutes": 45,
+        "hourAngle": 142.5,
+        "minuteAngle": 270
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 230
+          },
+          "objects": [
+            {
+              "id": "dial",
+              "type": "circle",
+              "cx": 180,
+              "cy": 115,
+              "r": 100
+            },
+            {
+              "id": "tick-1",
+              "type": "segment",
+              "x1": 225,
+              "y1": 37.05771365940052,
+              "x2": 229,
+              "y2": 30.129510429125006
+            },
+            {
+              "id": "number-1",
+              "type": "segment",
+              "x1": 207,
+              "y1": 62.18206931238265,
+              "x2": 207.25,
+              "y2": 62.18206931238265,
+              "label": "1"
+            },
+            {
+              "id": "tick-2",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 70,
+              "x2": 264.87048957087495,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-2",
+              "type": "segment",
+              "x1": 234.81793068761732,
+              "y1": 90,
+              "x2": 235.06793068761732,
+              "y2": 90,
+              "label": "2"
+            },
+            {
+              "id": "tick-3",
+              "type": "segment",
+              "x1": 270,
+              "y1": 115,
+              "x2": 278,
+              "y2": 115
+            },
+            {
+              "id": "number-3",
+              "type": "segment",
+              "x1": 245,
+              "y1": 128,
+              "x2": 245.25,
+              "y2": 128,
+              "label": "3"
+            },
+            {
+              "id": "tick-4",
+              "type": "segment",
+              "x1": 257.9422863405995,
+              "y1": 159.99999999999997,
+              "x2": 264.870489570875,
+              "y2": 163.99999999999997
+            },
+            {
+              "id": "number-4",
+              "type": "segment",
+              "x1": 234.81793068761735,
+              "y1": 166,
+              "x2": 235.06793068761735,
+              "y2": 166,
+              "label": "4"
+            },
+            {
+              "id": "tick-5",
+              "type": "segment",
+              "x1": 225,
+              "y1": 192.94228634059948,
+              "x2": 229,
+              "y2": 199.870489570875
+            },
+            {
+              "id": "number-5",
+              "type": "segment",
+              "x1": 207,
+              "y1": 193.81793068761735,
+              "x2": 207.25,
+              "y2": 193.81793068761735,
+              "label": "5"
+            },
+            {
+              "id": "tick-6",
+              "type": "segment",
+              "x1": 180,
+              "y1": 205,
+              "x2": 180,
+              "y2": 213
+            },
+            {
+              "id": "number-6",
+              "type": "segment",
+              "x1": 169,
+              "y1": 204,
+              "x2": 169.25,
+              "y2": 204,
+              "label": "6"
+            },
+            {
+              "id": "tick-7",
+              "type": "segment",
+              "x1": 135,
+              "y1": 192.94228634059948,
+              "x2": 131,
+              "y2": 199.87048957087498
+            },
+            {
+              "id": "number-7",
+              "type": "segment",
+              "x1": 131,
+              "y1": 193.81793068761732,
+              "x2": 131.25,
+              "y2": 193.81793068761732,
+              "label": "7"
+            },
+            {
+              "id": "tick-8",
+              "type": "segment",
+              "x1": 102.05771365940055,
+              "y1": 160.00000000000006,
+              "x2": 95.12951042912503,
+              "y2": 164.00000000000006
+            },
+            {
+              "id": "number-8",
+              "type": "segment",
+              "x1": 103.18206931238268,
+              "y1": 166.00000000000003,
+              "x2": 103.43206931238268,
+              "y2": 166.00000000000003,
+              "label": "8"
+            },
+            {
+              "id": "tick-9",
+              "type": "segment",
+              "x1": 90,
+              "y1": 115.00000000000001,
+              "x2": 82,
+              "y2": 115.00000000000001
+            },
+            {
+              "id": "number-9",
+              "type": "segment",
+              "x1": 93,
+              "y1": 128,
+              "x2": 93.25,
+              "y2": 128,
+              "label": "9"
+            },
+            {
+              "id": "tick-10",
+              "type": "segment",
+              "x1": 102.05771365940052,
+              "y1": 70,
+              "x2": 95.12951042912502,
+              "y2": 65.99999999999999
+            },
+            {
+              "id": "number-10",
+              "type": "segment",
+              "x1": 99.18206931238267,
+              "y1": 90,
+              "x2": 99.43206931238267,
+              "y2": 90,
+              "label": "10"
+            },
+            {
+              "id": "tick-11",
+              "type": "segment",
+              "x1": 134.99999999999994,
+              "y1": 37.05771365940055,
+              "x2": 130.99999999999994,
+              "y2": 30.129510429125034
+            },
+            {
+              "id": "number-11",
+              "type": "segment",
+              "x1": 126.99999999999997,
+              "y1": 62.18206931238268,
+              "x2": 127.24999999999997,
+              "y2": 62.18206931238268,
+              "label": "11"
+            },
+            {
+              "id": "tick-12",
+              "type": "segment",
+              "x1": 179.99999999999997,
+              "y1": 25,
+              "x2": 179.99999999999997,
+              "y2": 17
+            },
+            {
+              "id": "number-12",
+              "type": "segment",
+              "x1": 164.99999999999997,
+              "y1": 52,
+              "x2": 165.24999999999997,
+              "y2": 52,
+              "label": "12"
+            },
+            {
+              "id": "hour-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 209.8293100214273,
+              "y2": 153.87431367427052
+            },
+            {
+              "id": "minute-hand",
+              "type": "segment",
+              "x1": 180,
+              "y1": 115,
+              "x2": 95,
+              "y2": 115.00000000000001
+            },
+            {
+              "id": "pivot",
+              "type": "point",
+              "x": 180,
+              "y": 115
+            }
+          ],
+          "altTextAr": "ساعة عقارب؛ العقرب الطويل عند 9 والقصير بين 4 و5، أقرب إلى 5.",
+          "altTextEn": "Analog clock with the long hand at 9 and the short hand between 4 and 5, closer to 5."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}

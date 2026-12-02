@@ -1,0 +1,1300 @@
+{
+  "status": "OFFLINE_BALANCE_MEASUREMENT_PILOT_NOT_AUTHORIZED_FOR_IMPORT",
+  "baseMain": "17544c8f67c2798dc750cea76298ee15d8a96cb2",
+  "storageFixPR": 249,
+  "checks": {
+    "scenes": 4,
+    "optionsRead": 16,
+    "uniqueCorrectOptionVerified": 4,
+    "viewportBoundsStaticCheck": 4,
+    "visualClientTestsExecuted": false,
+    "productionWrites": false
+  },
+  "notes": [
+    "Existing primitives only. Balance is schematic; validate pan ropes and label clarity in actual renderer. Rulers share a scale; small-screen tick legibility is not yet verified. Curved line depicts only the object being measured. No answer edits. No production import."
+  ],
+  "rows": [
+    {
+      "problemId": 2495,
+      "sourceGuard": "d83301e283068c69bc36ab2a02ffe79b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 9969,
+          "order": 1,
+          "value": "400"
+        },
+        {
+          "correct": true,
+          "id": 9970,
+          "order": 2,
+          "value": "600"
+        },
+        {
+          "correct": false,
+          "id": 9971,
+          "order": 3,
+          "value": "850"
+        },
+        {
+          "correct": false,
+          "id": 9972,
+          "order": 4,
+          "value": "1800"
+        }
+      ],
+      "correctOptionId": 9970,
+      "correctValue": "600",
+      "originalStems": {
+        "Ar": "على كفة ميزان كتلة 2.4 كغ، وعلى الكفة الأخرى كتلتان 850 غ و950 غ. كم غراماً نضيف إلى الكفة الثانية لتتساويا؟",
+        "En": "One side of a balance holds 2.4 kg. The other holds masses of 850 g and 950 g. How many grams must be added to the second side to balance it?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 420,
+            "height": 255
+          },
+          "objects": [
+            {
+              "id": "stand",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 210,
+                  "y": 90
+                },
+                {
+                  "x": 185,
+                  "y": 230
+                },
+                {
+                  "x": 235,
+                  "y": 230
+                }
+              ]
+            },
+            {
+              "id": "beam",
+              "type": "segment",
+              "x1": 85,
+              "y1": 108,
+              "x2": 335,
+              "y2": 72
+            },
+            {
+              "id": "base",
+              "type": "segment",
+              "x1": 175,
+              "y1": 235,
+              "x2": 245,
+              "y2": 235
+            },
+            {
+              "id": "left-string1",
+              "type": "segment",
+              "x1": 85,
+              "y1": 108,
+              "x2": 10,
+              "y2": 198
+            },
+            {
+              "id": "left-string2",
+              "type": "segment",
+              "x1": 85,
+              "y1": 108,
+              "x2": 160,
+              "y2": 198
+            },
+            {
+              "id": "left-pan",
+              "type": "segment",
+              "x1": 5,
+              "y1": 198,
+              "x2": 165,
+              "y2": 198
+            },
+            {
+              "id": "left-mass-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 51,
+                  "y": 170
+                },
+                {
+                  "x": 113,
+                  "y": 170
+                },
+                {
+                  "x": 113,
+                  "y": 198
+                },
+                {
+                  "x": 51,
+                  "y": 198
+                }
+              ]
+            },
+            {
+              "id": "left-mass-label-0",
+              "type": "segment",
+              "x1": 52,
+              "y1": 194,
+              "x2": 52.25,
+              "y2": 194,
+              "label": "2.4 kg"
+            },
+            {
+              "id": "right-string1",
+              "type": "segment",
+              "x1": 335,
+              "y1": 72,
+              "x2": 260,
+              "y2": 162
+            },
+            {
+              "id": "right-string2",
+              "type": "segment",
+              "x1": 335,
+              "y1": 72,
+              "x2": 410,
+              "y2": 162
+            },
+            {
+              "id": "right-pan",
+              "type": "segment",
+              "x1": 255,
+              "y1": 162,
+              "x2": 415,
+              "y2": 162
+            },
+            {
+              "id": "right-mass-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 267,
+                  "y": 134
+                },
+                {
+                  "x": 329,
+                  "y": 134
+                },
+                {
+                  "x": 329,
+                  "y": 162
+                },
+                {
+                  "x": 267,
+                  "y": 162
+                }
+              ]
+            },
+            {
+              "id": "right-mass-label-0",
+              "type": "segment",
+              "x1": 268,
+              "y1": 158,
+              "x2": 268.25,
+              "y2": 158,
+              "label": "850 g"
+            },
+            {
+              "id": "right-mass-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 335,
+                  "y": 134
+                },
+                {
+                  "x": 397,
+                  "y": 134
+                },
+                {
+                  "x": 397,
+                  "y": 162
+                },
+                {
+                  "x": 335,
+                  "y": 162
+                }
+              ]
+            },
+            {
+              "id": "right-mass-label-1",
+              "type": "segment",
+              "x1": 336,
+              "y1": 158,
+              "x2": 336.25,
+              "y2": 158,
+              "label": "950 g"
+            }
+          ],
+          "altTextAr": "ميزان ذو كفتين؛ الكفة التي تحمل 2.4 كغ أخفض من الكفة التي تحمل ثقلين 850 غ و950 غ.",
+          "altTextEn": "Two-pan balance; the pan holding 2.4 kg is lower than the pan holding 850 g and 950 g."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3036,
+      "sourceGuard": "3bfacaad068f7c82e7769c156a0b426a",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12133,
+          "order": 1,
+          "value": "x-4=13"
+        },
+        {
+          "correct": false,
+          "id": 12134,
+          "order": 2,
+          "value": "4x=13"
+        },
+        {
+          "correct": true,
+          "id": 12135,
+          "order": 3,
+          "value": "x+4=13"
+        },
+        {
+          "correct": false,
+          "id": 12136,
+          "order": 4,
+          "value": "x+13=4"
+        }
+      ],
+      "correctOptionId": 12135,
+      "correctValue": "x+4=13",
+      "originalStems": {
+        "Ar": "على كفة ميزان صندوق كتلته $x$ كغ وثقل كتلته 4 كغ. وعلى الكفة الأخرى ثقل كتلته 13 كغ. الميزان متعادل. أي معادلة تمثل ذلك؟",
+        "En": "One pan of a balanced scale holds a box of mass $x$ kg and a 4 kg weight. The other holds a 13 kg weight. Which equation represents the balance?"
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 420,
+            "height": 255
+          },
+          "objects": [
+            {
+              "id": "stand",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 210,
+                  "y": 90
+                },
+                {
+                  "x": 185,
+                  "y": 230
+                },
+                {
+                  "x": 235,
+                  "y": 230
+                }
+              ]
+            },
+            {
+              "id": "beam",
+              "type": "segment",
+              "x1": 85,
+              "y1": 90,
+              "x2": 335,
+              "y2": 90
+            },
+            {
+              "id": "base",
+              "type": "segment",
+              "x1": 175,
+              "y1": 235,
+              "x2": 245,
+              "y2": 235
+            },
+            {
+              "id": "left-string1",
+              "type": "segment",
+              "x1": 85,
+              "y1": 90,
+              "x2": 10,
+              "y2": 180
+            },
+            {
+              "id": "left-string2",
+              "type": "segment",
+              "x1": 85,
+              "y1": 90,
+              "x2": 160,
+              "y2": 180
+            },
+            {
+              "id": "left-pan",
+              "type": "segment",
+              "x1": 5,
+              "y1": 180,
+              "x2": 165,
+              "y2": 180
+            },
+            {
+              "id": "left-mass-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 17,
+                  "y": 152
+                },
+                {
+                  "x": 79,
+                  "y": 152
+                },
+                {
+                  "x": 79,
+                  "y": 180
+                },
+                {
+                  "x": 17,
+                  "y": 180
+                }
+              ]
+            },
+            {
+              "id": "left-mass-label-0",
+              "type": "segment",
+              "x1": 18,
+              "y1": 176,
+              "x2": 18.25,
+              "y2": 176,
+              "label": "x kg"
+            },
+            {
+              "id": "left-mass-1",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 85,
+                  "y": 152
+                },
+                {
+                  "x": 147,
+                  "y": 152
+                },
+                {
+                  "x": 147,
+                  "y": 180
+                },
+                {
+                  "x": 85,
+                  "y": 180
+                }
+              ]
+            },
+            {
+              "id": "left-mass-label-1",
+              "type": "segment",
+              "x1": 86,
+              "y1": 176,
+              "x2": 86.25,
+              "y2": 176,
+              "label": "4 kg"
+            },
+            {
+              "id": "right-string1",
+              "type": "segment",
+              "x1": 335,
+              "y1": 90,
+              "x2": 260,
+              "y2": 180
+            },
+            {
+              "id": "right-string2",
+              "type": "segment",
+              "x1": 335,
+              "y1": 90,
+              "x2": 410,
+              "y2": 180
+            },
+            {
+              "id": "right-pan",
+              "type": "segment",
+              "x1": 255,
+              "y1": 180,
+              "x2": 415,
+              "y2": 180
+            },
+            {
+              "id": "right-mass-0",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 301,
+                  "y": 152
+                },
+                {
+                  "x": 363,
+                  "y": 152
+                },
+                {
+                  "x": 363,
+                  "y": 180
+                },
+                {
+                  "x": 301,
+                  "y": 180
+                }
+              ]
+            },
+            {
+              "id": "right-mass-label-0",
+              "type": "segment",
+              "x1": 302,
+              "y1": 176,
+              "x2": 302.25,
+              "y2": 176,
+              "label": "13 kg"
+            }
+          ],
+          "altTextAr": "ميزان متعادل؛ على كفة صندوق كتلته x كغ وثقل 4 كغ، وعلى الأخرى ثقل 13 كغ.",
+          "altTextEn": "Level balance with a box of mass x kg and a 4 kg weight on one pan, and a 13 kg weight on the other."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3065,
+      "sourceGuard": "a1aba913f63736a5cb1c67e61e31b86b",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12249,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": false,
+          "id": 12250,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": true,
+          "id": 12251,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12252,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12251,
+      "correctValue": "C",
+      "originalStems": {
+        "Ar": "تريد نور قياس شريط طوله بين 10 و20 سم، وطوله عدد صحيح من السنتيمترات. تريد قراءة طوله من علامة موجودة مباشرة، من دون تقدير أو تحريك المسطرة. أي مسطرة تصلح لكل طول ممكن لهذا الشريط؟ A طولها 30 سم وعليها علامة كل 5 سم فقط. B طولها 8 سم وعليها علامة كل سم. C طولها 30 سم وعليها علامة كل سم. D طولها 10 سم وعليها علامة عند الطرفين فقط.",
+        "En": "Nour wants to measure a strip between 10 and 20 cm long whose length is a whole number of centimeters. She wants to read it at a marked tick without estimating or moving the ruler. Which ruler works for every possible length of this strip? A: 30 cm long, marked only every 5 cm. B: 8 cm long, marked every cm. C: 30 cm long, marked every cm. D: 10 cm long, marked only at its ends."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 540,
+            "height": 300
+          },
+          "objects": [
+            {
+              "id": "label-A",
+              "type": "segment",
+              "x1": 15,
+              "y1": 60,
+              "x2": 15.25,
+              "y2": 60,
+              "label": "A"
+            },
+            {
+              "id": "ruler-A",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 35
+                },
+                {
+                  "x": 485,
+                  "y": 35
+                },
+                {
+                  "x": 485,
+                  "y": 80
+                },
+                {
+                  "x": 55,
+                  "y": 80
+                }
+              ]
+            },
+            {
+              "id": "A-tick-0",
+              "type": "segment",
+              "x1": 60,
+              "y1": 35,
+              "x2": 60,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-1",
+              "type": "segment",
+              "x1": 130,
+              "y1": 35,
+              "x2": 130,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-2",
+              "type": "segment",
+              "x1": 200,
+              "y1": 35,
+              "x2": 200,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-3",
+              "type": "segment",
+              "x1": 270,
+              "y1": 35,
+              "x2": 270,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-4",
+              "type": "segment",
+              "x1": 340,
+              "y1": 35,
+              "x2": 340,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-5",
+              "type": "segment",
+              "x1": 410,
+              "y1": 35,
+              "x2": 410,
+              "y2": 53
+            },
+            {
+              "id": "A-tick-6",
+              "type": "segment",
+              "x1": 480,
+              "y1": 35,
+              "x2": 480,
+              "y2": 53
+            },
+            {
+              "id": "A-number-0",
+              "type": "segment",
+              "x1": 50,
+              "y1": 73,
+              "x2": 50.25,
+              "y2": 73,
+              "label": "0"
+            },
+            {
+              "id": "A-number-5",
+              "type": "segment",
+              "x1": 120,
+              "y1": 73,
+              "x2": 120.25,
+              "y2": 73,
+              "label": "5"
+            },
+            {
+              "id": "A-number-10",
+              "type": "segment",
+              "x1": 190,
+              "y1": 73,
+              "x2": 190.25,
+              "y2": 73,
+              "label": "10"
+            },
+            {
+              "id": "A-number-15",
+              "type": "segment",
+              "x1": 260,
+              "y1": 73,
+              "x2": 260.25,
+              "y2": 73,
+              "label": "15"
+            },
+            {
+              "id": "A-number-20",
+              "type": "segment",
+              "x1": 330,
+              "y1": 73,
+              "x2": 330.25,
+              "y2": 73,
+              "label": "20"
+            },
+            {
+              "id": "A-number-25",
+              "type": "segment",
+              "x1": 400,
+              "y1": 73,
+              "x2": 400.25,
+              "y2": 73,
+              "label": "25"
+            },
+            {
+              "id": "A-number-30",
+              "type": "segment",
+              "x1": 470,
+              "y1": 73,
+              "x2": 470.25,
+              "y2": 73,
+              "label": "30"
+            },
+            {
+              "id": "A-unit",
+              "type": "segment",
+              "x1": 488,
+              "y1": 73,
+              "x2": 488.25,
+              "y2": 73,
+              "label": "cm"
+            },
+            {
+              "id": "label-B",
+              "type": "segment",
+              "x1": 15,
+              "y1": 125,
+              "x2": 15.25,
+              "y2": 125,
+              "label": "B"
+            },
+            {
+              "id": "ruler-B",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 100
+                },
+                {
+                  "x": 177,
+                  "y": 100
+                },
+                {
+                  "x": 177,
+                  "y": 145
+                },
+                {
+                  "x": 55,
+                  "y": 145
+                }
+              ]
+            },
+            {
+              "id": "B-tick-0",
+              "type": "segment",
+              "x1": 60,
+              "y1": 100,
+              "x2": 60,
+              "y2": 118
+            },
+            {
+              "id": "B-tick-1",
+              "type": "segment",
+              "x1": 74,
+              "y1": 100,
+              "x2": 74,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-2",
+              "type": "segment",
+              "x1": 88,
+              "y1": 100,
+              "x2": 88,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-3",
+              "type": "segment",
+              "x1": 102,
+              "y1": 100,
+              "x2": 102,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-4",
+              "type": "segment",
+              "x1": 116,
+              "y1": 100,
+              "x2": 116,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-5",
+              "type": "segment",
+              "x1": 130,
+              "y1": 100,
+              "x2": 130,
+              "y2": 118
+            },
+            {
+              "id": "B-tick-6",
+              "type": "segment",
+              "x1": 144,
+              "y1": 100,
+              "x2": 144,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-7",
+              "type": "segment",
+              "x1": 158,
+              "y1": 100,
+              "x2": 158,
+              "y2": 110
+            },
+            {
+              "id": "B-tick-8",
+              "type": "segment",
+              "x1": 172,
+              "y1": 100,
+              "x2": 172,
+              "y2": 110
+            },
+            {
+              "id": "B-number-0",
+              "type": "segment",
+              "x1": 50,
+              "y1": 138,
+              "x2": 50.25,
+              "y2": 138,
+              "label": "0"
+            },
+            {
+              "id": "B-number-5",
+              "type": "segment",
+              "x1": 120,
+              "y1": 138,
+              "x2": 120.25,
+              "y2": 138,
+              "label": "5"
+            },
+            {
+              "id": "B-number-8",
+              "type": "segment",
+              "x1": 162,
+              "y1": 138,
+              "x2": 162.25,
+              "y2": 138,
+              "label": "8"
+            },
+            {
+              "id": "B-unit",
+              "type": "segment",
+              "x1": 180,
+              "y1": 138,
+              "x2": 180.25,
+              "y2": 138,
+              "label": "cm"
+            },
+            {
+              "id": "label-C",
+              "type": "segment",
+              "x1": 15,
+              "y1": 190,
+              "x2": 15.25,
+              "y2": 190,
+              "label": "C"
+            },
+            {
+              "id": "ruler-C",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 165
+                },
+                {
+                  "x": 485,
+                  "y": 165
+                },
+                {
+                  "x": 485,
+                  "y": 210
+                },
+                {
+                  "x": 55,
+                  "y": 210
+                }
+              ]
+            },
+            {
+              "id": "C-tick-0",
+              "type": "segment",
+              "x1": 60,
+              "y1": 165,
+              "x2": 60,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-1",
+              "type": "segment",
+              "x1": 74,
+              "y1": 165,
+              "x2": 74,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-2",
+              "type": "segment",
+              "x1": 88,
+              "y1": 165,
+              "x2": 88,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-3",
+              "type": "segment",
+              "x1": 102,
+              "y1": 165,
+              "x2": 102,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-4",
+              "type": "segment",
+              "x1": 116,
+              "y1": 165,
+              "x2": 116,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-5",
+              "type": "segment",
+              "x1": 130,
+              "y1": 165,
+              "x2": 130,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-6",
+              "type": "segment",
+              "x1": 144,
+              "y1": 165,
+              "x2": 144,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-7",
+              "type": "segment",
+              "x1": 158,
+              "y1": 165,
+              "x2": 158,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-8",
+              "type": "segment",
+              "x1": 172,
+              "y1": 165,
+              "x2": 172,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-9",
+              "type": "segment",
+              "x1": 186,
+              "y1": 165,
+              "x2": 186,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-10",
+              "type": "segment",
+              "x1": 200,
+              "y1": 165,
+              "x2": 200,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-11",
+              "type": "segment",
+              "x1": 214,
+              "y1": 165,
+              "x2": 214,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-12",
+              "type": "segment",
+              "x1": 228,
+              "y1": 165,
+              "x2": 228,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-13",
+              "type": "segment",
+              "x1": 242,
+              "y1": 165,
+              "x2": 242,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-14",
+              "type": "segment",
+              "x1": 256,
+              "y1": 165,
+              "x2": 256,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-15",
+              "type": "segment",
+              "x1": 270,
+              "y1": 165,
+              "x2": 270,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-16",
+              "type": "segment",
+              "x1": 284,
+              "y1": 165,
+              "x2": 284,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-17",
+              "type": "segment",
+              "x1": 298,
+              "y1": 165,
+              "x2": 298,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-18",
+              "type": "segment",
+              "x1": 312,
+              "y1": 165,
+              "x2": 312,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-19",
+              "type": "segment",
+              "x1": 326,
+              "y1": 165,
+              "x2": 326,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-20",
+              "type": "segment",
+              "x1": 340,
+              "y1": 165,
+              "x2": 340,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-21",
+              "type": "segment",
+              "x1": 354,
+              "y1": 165,
+              "x2": 354,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-22",
+              "type": "segment",
+              "x1": 368,
+              "y1": 165,
+              "x2": 368,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-23",
+              "type": "segment",
+              "x1": 382,
+              "y1": 165,
+              "x2": 382,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-24",
+              "type": "segment",
+              "x1": 396,
+              "y1": 165,
+              "x2": 396,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-25",
+              "type": "segment",
+              "x1": 410,
+              "y1": 165,
+              "x2": 410,
+              "y2": 183
+            },
+            {
+              "id": "C-tick-26",
+              "type": "segment",
+              "x1": 424,
+              "y1": 165,
+              "x2": 424,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-27",
+              "type": "segment",
+              "x1": 438,
+              "y1": 165,
+              "x2": 438,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-28",
+              "type": "segment",
+              "x1": 452,
+              "y1": 165,
+              "x2": 452,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-29",
+              "type": "segment",
+              "x1": 466,
+              "y1": 165,
+              "x2": 466,
+              "y2": 175
+            },
+            {
+              "id": "C-tick-30",
+              "type": "segment",
+              "x1": 480,
+              "y1": 165,
+              "x2": 480,
+              "y2": 183
+            },
+            {
+              "id": "C-number-0",
+              "type": "segment",
+              "x1": 50,
+              "y1": 203,
+              "x2": 50.25,
+              "y2": 203,
+              "label": "0"
+            },
+            {
+              "id": "C-number-5",
+              "type": "segment",
+              "x1": 120,
+              "y1": 203,
+              "x2": 120.25,
+              "y2": 203,
+              "label": "5"
+            },
+            {
+              "id": "C-number-10",
+              "type": "segment",
+              "x1": 190,
+              "y1": 203,
+              "x2": 190.25,
+              "y2": 203,
+              "label": "10"
+            },
+            {
+              "id": "C-number-15",
+              "type": "segment",
+              "x1": 260,
+              "y1": 203,
+              "x2": 260.25,
+              "y2": 203,
+              "label": "15"
+            },
+            {
+              "id": "C-number-20",
+              "type": "segment",
+              "x1": 330,
+              "y1": 203,
+              "x2": 330.25,
+              "y2": 203,
+              "label": "20"
+            },
+            {
+              "id": "C-number-25",
+              "type": "segment",
+              "x1": 400,
+              "y1": 203,
+              "x2": 400.25,
+              "y2": 203,
+              "label": "25"
+            },
+            {
+              "id": "C-number-30",
+              "type": "segment",
+              "x1": 470,
+              "y1": 203,
+              "x2": 470.25,
+              "y2": 203,
+              "label": "30"
+            },
+            {
+              "id": "C-unit",
+              "type": "segment",
+              "x1": 488,
+              "y1": 203,
+              "x2": 488.25,
+              "y2": 203,
+              "label": "cm"
+            },
+            {
+              "id": "label-D",
+              "type": "segment",
+              "x1": 15,
+              "y1": 255,
+              "x2": 15.25,
+              "y2": 255,
+              "label": "D"
+            },
+            {
+              "id": "ruler-D",
+              "type": "polygon",
+              "points": [
+                {
+                  "x": 55,
+                  "y": 230
+                },
+                {
+                  "x": 205,
+                  "y": 230
+                },
+                {
+                  "x": 205,
+                  "y": 275
+                },
+                {
+                  "x": 55,
+                  "y": 275
+                }
+              ]
+            },
+            {
+              "id": "D-tick-0",
+              "type": "segment",
+              "x1": 60,
+              "y1": 230,
+              "x2": 60,
+              "y2": 248
+            },
+            {
+              "id": "D-tick-1",
+              "type": "segment",
+              "x1": 200,
+              "y1": 230,
+              "x2": 200,
+              "y2": 248
+            },
+            {
+              "id": "D-number-0",
+              "type": "segment",
+              "x1": 50,
+              "y1": 268,
+              "x2": 50.25,
+              "y2": 268,
+              "label": "0"
+            },
+            {
+              "id": "D-number-10",
+              "type": "segment",
+              "x1": 190,
+              "y1": 268,
+              "x2": 190.25,
+              "y2": 268,
+              "label": "10"
+            },
+            {
+              "id": "D-unit",
+              "type": "segment",
+              "x1": 208,
+              "y1": 268,
+              "x2": 208.25,
+              "y2": 268,
+              "label": "cm"
+            }
+          ],
+          "altTextAr": "أربع مساطر مرسومة بالمقياس نفسه: A طولها 30 سم وعلاماتها كل 5 سم؛ B طولها 8 سم وعلاماتها كل سم؛ C طولها 30 سم وعلاماتها كل سم؛ D طولها 10 سم وعلاماتها عند الطرفين فقط.",
+          "altTextEn": "Four rulers at the same scale: A 30 cm marked every 5 cm; B 8 cm marked every centimetre; C 30 cm marked every centimetre; D 10 cm with endpoint marks only."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    },
+    {
+      "problemId": 3086,
+      "sourceGuard": "45ef0b0173367d70bfd03eb75ee41900",
+      "sourceOptions": [
+        {
+          "correct": false,
+          "id": 12333,
+          "order": 1,
+          "value": "A"
+        },
+        {
+          "correct": true,
+          "id": 12334,
+          "order": 2,
+          "value": "B"
+        },
+        {
+          "correct": false,
+          "id": 12335,
+          "order": 3,
+          "value": "C"
+        },
+        {
+          "correct": false,
+          "id": 12336,
+          "order": 4,
+          "value": "D"
+        }
+      ],
+      "correctOptionId": 12334,
+      "correctValue": "B",
+      "originalStems": {
+        "Ar": "تريد سلمى قياس طول خط منحنٍ مرسوم. أي طريقة تستخدم؟ A تقيس المسافة المستقيمة بين طرفيه. B تضع خيطاً على الخط كله ثم تفرده على مسطرة دون شده. C تقيس عرض الخط. D تقيس طول الورقة.",
+        "En": "Salma wants the length of a curved line on paper. Which method should she use? A measure straight between its ends, B follow the whole line with string and straighten it along a ruler without stretching, C measure the line’s width, D measure the length of the paper."
+      },
+      "request": {
+        "scene": {
+          "schemaVersion": 1,
+          "viewport": {
+            "width": 360,
+            "height": 190
+          },
+          "objects": [
+            {
+              "id": "curved-line",
+              "type": "angle",
+              "cx": 180,
+              "cy": 150,
+              "radius": 115,
+              "startDegrees": 20,
+              "endDegrees": 160
+            }
+          ],
+          "altTextAr": "خط منحنٍ مفتوح، دون رسم أي طريقة قياس أو طول معلوم.",
+          "altTextEn": "An open curved line, with no measurement method or length shown."
+        }
+      },
+      "reviewStatus": "STATIC_CHECKED_RENDER_TEST_PENDING"
+    }
+  ]
+}
