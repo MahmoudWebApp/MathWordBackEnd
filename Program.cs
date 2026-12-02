@@ -95,6 +95,19 @@ if (pooledConnection.Host?.EndsWith(".pooler.supabase.com", StringComparison.Ord
     pooledConnection.ConnectionPruningInterval = 10;
 }
 
+// Aiven's 1 GB PostgreSQL tier shares RAM across PostgreSQL sessions and
+// background processes. Limit each API instance to a small client-side pool,
+// and release unused sessions quickly. Keep the existing provider, port,
+// TLS settings, credentials and any stricter configured maximum intact.
+if (pooledConnection.Host?.EndsWith(".aivencloud.com", StringComparison.OrdinalIgnoreCase) == true)
+{
+    var budget = Math.Clamp(builder.Configuration.GetValue("Database:AivenMaxPoolSize", 5), 1, 15);
+    pooledConnection.MaxPoolSize = Math.Min(pooledConnection.MaxPoolSize, budget);
+    pooledConnection.MinPoolSize = 0;
+    pooledConnection.ConnectionIdleLifetime = 30;
+    pooledConnection.ConnectionPruningInterval = 10;
+}
+
 // Render is a persistent ASP.NET Core host. Supabase recommends its session
 // pooler (port 5432) rather than the transaction pooler (6543) for long-lived
 // Npgsql clients. Keep the configured host, user, password, SSL and pool limits.
