@@ -18,9 +18,11 @@ public static class PremiumAnalyticsReportContext
             (ar?"الفترة (UTC): ":"Period (UTC): ")+(report.WindowStartUtc.HasValue?
                 Day(report.WindowStartUtc.Value)+" — "+Day(report.GeneratedAtUtc):
                 (ar?"كل السجل حتى ":"All records through ")+Day(report.GeneratedAtUtc))};
+        if(report.SharedPractice)lines.Add(ar?"التدريب العادي مشترك ضمن المرحلة، مفلتر على مسائل الصف المختار، وليس منسوباً حصراً إليه.":"Ordinary practice is shared within the stage and filtered to the selected grade’s problems; it is not exclusively attributed to that grade.");
         if(report.ScoreBasis=="PermanentAchievements")
         {
-            lines.Add(ar?"المحلولة والنقاط: إنجازات فريدة دائمة وفق الفترة؛ تُنسب للمساق الذي حصل فيه الإنجاز الأول عند التصفية.":"Solved and points: unique permanent credits within the period; a track filter attributes the credit to its original earning track.");
+            if(report.SharedPractice)lines.Add(ar?"المحلولة والنقاط: إنجازات دائمة فريدة ضمن نطاق التدريب المشترك والجلسات المسجلة للصف.":"Solved and points: unique permanent credits within the shared practice scope and recorded grade sessions.");
+            else lines.Add(ar?"المحلولة والنقاط: إنجازات فريدة دائمة وفق الفترة؛ تُنسب للمساق الذي حصل فيه الإنجاز الأول عند التصفية.":"Solved and points: unique permanent credits within the period; a track filter attributes the credit to its original earning track.");
             lines.Add(ar?"دفتر الأخطاء: الحالة الحالية، وليس سجلاً تاريخياً للفترة.":"Review errors: current state, not historical errors within the period.");
             lines.Add((ar?"المحاولات في الجلسات الموجهة: ":"Guided-session attempts: ")+report.GuidedAttempts.ToString(CultureInfo.InvariantCulture)+
                 (ar?"؛ الوقت المسجل للتدريب العادي فقط.":"; measured time covers ordinary practice only."));

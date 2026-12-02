@@ -72,15 +72,22 @@ public static class PremiumAnalyticsXlsxExporter
         using var logo=new MemoryStream();resource.CopyTo(logo);
         using var workbook=new XLWorkbook();
         string T(string a,string e)=>ar?a:e;
-        workbook.Properties.Title=T("MathSuper | تقرير الصف الحالي","MathSuper | Current grade report");
+        workbook.Properties.Title=T("MathSuper | تقدم رحلتك الرياضية","MathSuper | Your math journey progress");
         workbook.Properties.Author="MathSuper";
         var sheet=workbook.Worksheets.Add(T("تقرير الصف","Grade report"));
         Setup(sheet,ar);
         for(var i=1;i<=11;i++)sheet.Column(i).Width=19;
         sheet.Column(1).Width=25;sheet.Column(2).Width=37;
         Header(sheet,workbook.Properties.Title,T(report.Track.NameAr,report.Track.NameEn),logo.ToArray(),ar);
+        var journeyPurple=XLColor.FromHtml("#5C24FF");
+        var journeyInk=XLColor.FromHtml("#251747");
+        var journeyTint=XLColor.FromHtml("#F5F0FF");
+        sheet.Range("B1:K2").Style.Fill.BackgroundColor=journeyInk;
+        sheet.Range("B3:K3").Style.Fill.BackgroundColor=journeyTint;
+        sheet.Range("B3:K3").Style.Font.FontColor=journeyInk;
+        sheet.Range("A4:K4").Style.Fill.BackgroundColor=journeyPurple;
         Metric(sheet,5,1,T("المحلولة","Solved"),report.Solved,Green,GreenTint);
-        Metric(sheet,5,3,T("إجمالي المسائل","Total problems"),report.ProblemsCount,Blue,SlateTint);
+        Metric(sheet,5,3,T("إجمالي المسائل","Total problems"),report.ProblemsCount,journeyPurple,journeyTint);
         Metric(sheet,5,5,T("المحاولات","Attempts"),report.Attempts,Blue,SlateTint);
         Metric(sheet,5,7,T("النقاط","Points"),report.Points,Amber,AmberTint);
         void PercentCell(IXLCell cell,double? p){
@@ -92,7 +99,7 @@ public static class PremiumAnalyticsXlsxExporter
         var labels=ar?new[]{"الفئة","إجمالي المسائل","المحلولة","المتقنة","الإتقان","المحاولات","الصحيحة","الدقة","النقاط"}:
             new[]{"Topic","Total problems","Solved","Mastered","Mastery","Attempts","Correct","Accuracy","Points"};
         for(var i=0;i<labels.Length;i++)sheet.Cell(12,i+1).Value=labels[i];
-        var heading=sheet.Range(12,1,12,9);heading.Style.Fill.BackgroundColor=Navy;heading.Style.Font.FontColor=XLColor.White;
+        var heading=sheet.Range(12,1,12,9);heading.Style.Fill.BackgroundColor=journeyInk;heading.Style.Font.FontColor=XLColor.White;
         heading.Style.Font.Bold=true;heading.Style.Alignment.WrapText=true;sheet.Row(12).Height=38;
         var row=13;
         foreach(var c in report.Categories){
@@ -102,7 +109,7 @@ public static class PremiumAnalyticsXlsxExporter
             FormatBodyRow(sheet,row,row%2==1?Light:XLColor.White);row++;
         }
         sheet.Range(12,1,Math.Max(12,row-1),9).SetAutoFilter();
-        if(row>13)sheet.Range(13,3,row-1,3).AddConditionalFormat().DataBar(Green);
+        if(row>13)sheet.Range(13,3,row-1,3).AddConditionalFormat().DataBar(journeyPurple);
         sheet.Cell(row,1).Value=T("الإجمالي","TOTAL");sheet.Cell(row,2).Value=report.ProblemsCount;sheet.Cell(row,3).Value=report.Solved;
         sheet.Cell(row,4).Value=report.Categories.Sum(c=>c.Mastered);sheet.Cell(row,6).Value=report.Attempts;
         sheet.Cell(row,7).Value=report.Categories.Sum(c=>c.Correct);PercentCell(sheet.Cell(row,8),report.AccuracyPercent);sheet.Cell(row,9).Value=report.Points;
@@ -116,7 +123,7 @@ public static class PremiumAnalyticsXlsxExporter
         recent.Column(1).Width=60;recent.Column(2).Width=18;recent.Column(3).Width=18;recent.Column(4).Width=28;
         var headers=ar?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}:new[]{"Problem","Result","Points","Date (UTC)"};
         for(var i=0;i<headers.Length;i++)recent.Cell(1,i+1).Value=headers[i];
-        recent.Range(1,1,1,4).Style.Fill.BackgroundColor=Navy;recent.Range(1,1,1,4).Style.Font.FontColor=XLColor.White;
+        recent.Range(1,1,1,4).Style.Fill.BackgroundColor=journeyInk;recent.Range(1,1,1,4).Style.Font.FontColor=XLColor.White;
         row=2;
         foreach(var a in report.RecentAttempts){
             recent.Cell(row,1).Value=T(a.TitleAr,a.TitleEn);recent.Cell(row,1).Style.Alignment.WrapText=true;

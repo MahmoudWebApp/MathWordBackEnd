@@ -43,6 +43,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         public IReadOnlyList<RecentAttempt> RecentAttempts { get; init; } = Array.Empty<RecentAttempt>();
         public string ScoreBasis { get; init; } = "ActiveProgress";
         public bool GuidedTimeMeasured { get; init; }
+        public bool SharedPractice { get; init; }
         public int GuidedAttempts { get; init; }
         public int? FilterStageId { get; init; }
         public int? FilterCategoryId { get; init; }
@@ -234,6 +235,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     {
         if(HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("LearningSessions:Enabled"))
             return await BuildLifetimeReport(userId,filter,ct);
+        var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),filter.TrackId);
         var scope=_db.Problems.AsNoTracking().Where(p=>p.StageId==filter.StageId&&
             (!filter.CategoryId.HasValue||p.CategoryId==filter.CategoryId));
         if(filter.TrackId.HasValue)
@@ -245,7 +247,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         // Group on PostgreSQL to avoid returning a student's entire attempt log.
         var attempts = await _db.ProblemAttempts.AsNoTracking()
             .Where(x => x.UserId == userId && scope.Any(p=>p.Id==x.ProblemId) &&
-                (!filter.TrackId.HasValue||x.PracticeScopeId==filter.TrackId.Value))
+                (!filter.TrackId.HasValue||x.PracticeScopeId==practiceScope))
             .GroupBy(x => new { x.Problem.StageId, x.Problem.CategoryId })
             .Select(g => new
             {
@@ -258,9 +260,9 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
                 Seconds = g.Sum(x => (long)x.TimeSpentSeconds)
             }).ToListAsync(ct);
 
-        var progress = await _db.UserProgresses.AsNoTracking()
+        var progress = await TrackPractice.For(_db,practiceScope).AsNoTracking()
             .Where(x => x.UserId == userId && x.Attempts > 0 && scope.Any(p=>p.Id==x.ProblemId) &&
-                (!filter.TrackId.HasValue||x.PracticeScopeId==filter.TrackId.Value))
+                (!filter.TrackId.HasValue||x.PracticeScopeId==practiceScope))
             .GroupBy(x => new { x.Problem.StageId, x.Problem.CategoryId })
             .Select(g => new
             {
@@ -307,7 +309,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
             rows.Sum(x => x.AwardedPoints),
             rows.Sum(x => x.TimeSpentSeconds),
             rows){TotalProblems=rows.Sum(x=>x.TotalProblems),FilterStageId=filter.StageId,FilterCategoryId=filter.CategoryId,
-                FilterTrackId=filter.TrackId,RecentAttempts=await Recent(userId,filter,scope,null,false,ct)};
+                FilterTrackId=filter.TrackId,SharedPractice=filter.TrackId.HasValue&&practiceScope==0,RecentAttempts=await Recent(userId,filter,scope,null,false,ct)};
     }
 
     // Single report builder for the JSON, CSV, XLSX and PDF endpoints.
@@ -315,6 +317,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     // Guided attempts have no measured duration; do not invent one.
     private async Task<StudentAnalyticsReport> BuildLifetimeReport(int userId,ReportFilter filter,CancellationToken ct)
     {
+        var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),filter.TrackId);
         var generated=DateTime.UtcNow;
         var cutoff=filter.Days.HasValue?generated.Date.AddDays(1-filter.Days.Value):(DateTime?)null;
         var scope=_db.Problems.AsNoTracking().Where(p=>(!filter.StageId.HasValue||p.StageId==filter.StageId)&&
@@ -328,7 +331,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         // Actual track activity must be attributed to the stored scope,
         // not inferred from shared membership of a question in several tracks.
         var ordinary=_db.ProblemAttempts.AsNoTracking().Where(a=>a.UserId==userId&&
-            (!filter.TrackId.HasValue||a.PracticeScopeId==filter.TrackId.Value)&&
+            (!filter.TrackId.HasValue||a.PracticeScopeId==practiceScope)&&
             (!cutoff.HasValue||a.SubmittedAt>=cutoff)&&scope.Any(p=>p.Id==a.ProblemId))
             .Select(a=>new{a.ProblemId,a.Problem.StageId,a.Problem.CategoryId,a.IsCorrect,Seconds=(long)a.TimeSpentSeconds,Guided=false});
         var guided=from a in _db.LearningSessionAttempts.AsNoTracking()
@@ -345,7 +348,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         var credits=_db.PermanentProblemAchievements.AsNoTracking().Where(a=>a.UserId==userId&&
             (!cutoff.HasValue||a.EarnedAtUtc>=cutoff)&&scope.Any(p=>p.Id==a.ProblemId)&&(!filter.StageId.HasValue||a.StageId==filter.StageId)&&
             (!filter.CategoryId.HasValue||a.CategoryId==filter.CategoryId)&&(!filter.TrackId.HasValue||
-                (_db.ProblemAttempts.Any(p=>p.UserId==a.UserId&&p.ProblemId==a.ProblemId&&p.PracticeScopeId==filter.TrackId.Value&&
+                (_db.ProblemAttempts.Any(p=>p.UserId==a.UserId&&p.ProblemId==a.ProblemId&&p.PracticeScopeId==practiceScope&&
                      p.IsCorrect&&p.SubmittedAt==a.EarnedAtUtc)||
                   (from sa in _db.LearningSessionAttempts
                    join session in _db.LearningSessions on sa.SessionId equals session.Id
@@ -361,7 +364,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
                      !sa.UsedHint&&sa.SubmittedAtUtc==a.EarnedAtUtc select sa).Any())
         }).ToListAsync(ct);
         var legacy=_db.UserProgresses.IgnoreQueryFilters().AsNoTracking().Where(p=>p.UserId==userId&&p.Attempts>0&&!cutoff.HasValue&&
-            (!filter.TrackId.HasValue||p.PracticeScopeId==filter.TrackId.Value)&&scope.Any(q=>q.Id==p.ProblemId))
+            (!filter.TrackId.HasValue||p.PracticeScopeId==practiceScope)&&scope.Any(q=>q.Id==p.ProblemId))
             .Select(p=>new{p.ProblemId,p.Problem.StageId,p.Problem.CategoryId});
         var attempted=await answers.Select(a=>new{a.ProblemId,a.StageId,a.CategoryId})
             .Union(credits.Select(a=>new{a.ProblemId,a.StageId,a.CategoryId})).Union(legacy)
@@ -372,7 +375,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         // with an outstanding error in any cycle, never duplicate a question.
         var errors=await _db.UserProgresses.IgnoreQueryFilters().AsNoTracking()
             .Where(p=>p.UserId==userId&&p.IsInErrorNotebook&&!p.IsErrorNotebookArchived&&
-                (!filter.TrackId.HasValue||p.PracticeScopeId==filter.TrackId)&&scope.Any(q=>q.Id==p.ProblemId))
+                (!filter.TrackId.HasValue||p.PracticeScopeId==practiceScope)&&scope.Any(q=>q.Id==p.ProblemId))
             .Select(p=>new{p.ProblemId,p.Problem.StageId,p.Problem.CategoryId}).Distinct()
             .GroupBy(p=>new{p.StageId,p.CategoryId})
             .Select(g=>new{g.Key.StageId,g.Key.CategoryId,Count=g.Count()}).ToListAsync(ct);
@@ -405,7 +408,7 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
             rows.Sum(x=>x.Attempts),rows.Sum(x=>x.CorrectAttempts),rows.Sum(x=>x.IncorrectAttempts),rows.Sum(x=>x.FirstTryCorrect),
             rows.Sum(x=>x.AwardedPoints),rows.Sum(x=>x.TimeSpentSeconds),rows)
         {TotalProblems=rows.Sum(x=>x.TotalProblems),RecentAttempts=await Recent(userId,filter,scope,cutoff,true,ct),
-            ScoreBasis="PermanentAchievements",GuidedAttempts=attempts.Sum(a=>a.Guided),GuidedTimeMeasured=false,
+            ScoreBasis="PermanentAchievements",GuidedAttempts=attempts.Sum(a=>a.Guided),GuidedTimeMeasured=false,SharedPractice=filter.TrackId.HasValue&&practiceScope==0,
             FilterStageId=filter.StageId,FilterCategoryId=filter.CategoryId,FilterTrackId=filter.TrackId,WindowDays=filter.Days,WindowStartUtc=cutoff,
             FilterStageNameAr=stageName?.NameAr,FilterStageNameEn=stageName?.NameEn,
             FilterCategoryNameAr=categoryName?.NameAr,FilterCategoryNameEn=categoryName?.NameEn,
@@ -415,9 +418,10 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     private async Task<IReadOnlyList<RecentAttempt>> Recent(int userId,ReportFilter filter,
         IQueryable<MathWorldAPI.Models.MathProblem> scope,DateTime? cutoff,bool includeGuided,CancellationToken ct)
     {
+        var practiceScope=TrackPractice.Scope(HttpContext.RequestServices.GetRequiredService<IConfiguration>(),filter.TrackId);
         var ordinary=await _db.ProblemAttempts.AsNoTracking()
             .Where(a=>a.UserId==userId&&scope.Any(p=>p.Id==a.ProblemId)&&
-                (!filter.TrackId.HasValue||a.PracticeScopeId==filter.TrackId.Value)&&
+                (!filter.TrackId.HasValue||a.PracticeScopeId==practiceScope)&&
                 (!cutoff.HasValue||a.SubmittedAt>=cutoff))
             .OrderByDescending(a=>a.SubmittedAt).ThenByDescending(a=>a.Id).Take(10)
             .Select(a=>new RecentAttempt(a.ProblemId,a.Problem.TitleAr,a.Problem.TitleEn,a.IsCorrect,a.SubmittedAt)).ToListAsync(ct);

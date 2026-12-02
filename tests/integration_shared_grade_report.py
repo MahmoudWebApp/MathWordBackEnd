@@ -33,6 +33,7 @@ def main():
     sql(f"""UPDATE "Users" SET "SubscriptionType"='Premium',"PremiumExpiresAtUtc"=NULL WHERE "Id"={uid}""")
     expect("GET",route,409,token=token)
     before=expect("GET",opt,200,token=token)
+    advanced_before=expect("GET","/api/users/premium-analytics",200,token=token)
     assert before["TrackId"]==tid and before["MetricsScope"]=="CurrentTrack"
     assert before["TrackPracticeIsolationEnabled"] is False
     assert before["ProgressScope"]=="SharedStagePracticeCycle"
@@ -45,7 +46,26 @@ def main():
     after=expect("GET",opt,200,token=token)
     assert after["Solved"]==before["Solved"]+1,after
     assert after["Attempts"]==before["Attempts"]+1,after
+    advanced_after=expect("GET","/api/users/premium-analytics",200,token=token)
+    assert advanced_after["Attempts"]==advanced_before["Attempts"]+1,(advanced_before,advanced_after)
+    assert advanced_after["CorrectAttempts"]==advanced_before["CorrectAttempts"]+1,(advanced_before,advanced_after)
     assert any(a["ProblemId"]==pid and a["Source"]=="shared-practice" for a in after["RecentAttempts"]),after
+    # A lightweight read must keep every numerical result identical while
+    # omitting history. Exercise the real HTTP controller against CI PostgreSQL.
+    import json
+    started=time.perf_counter()
+    summary=expect("GET",opt+"&includeRecent=false",200,token=token)
+    summary_ms=(time.perf_counter()-started)*1000
+    started=time.perf_counter()
+    full=expect("GET",opt,200,token=token)
+    full_ms=(time.perf_counter()-started)*1000
+    assert summary["RecentAttempts"]==[],summary
+    assert full["RecentAttempts"],full
+    assert {k:v for k,v in summary.items() if k!="RecentAttempts"}=={k:v for k,v in full.items() if k!="RecentAttempts"},(summary,full)
+    size=lambda obj:len(json.dumps(obj,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
+    assert size(summary)<size(full)
+    print(f"PASS: lightweight grade summary preserves all aggregates; local CI sample {size(full)} -> {size(summary)} bytes, full {full_ms:.1f} ms / summary {summary_ms:.1f} ms (single sample, not a production benchmark)")
+
     # In shared practice the favorite row itself holds the current flags.
     # Isolated practice remains covered by integration_learning_tracks.py.
     expect("POST","/api/users/favorite/toggle",200,{"ProblemId":pid,"IsFavorite":True},token)
