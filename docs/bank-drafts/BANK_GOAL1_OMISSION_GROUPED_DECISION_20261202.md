@@ -206,3 +206,31 @@
 > أوافق على سياسة الاستثناءات التعليمية الموثقة للـ156 مسألة، واستكمال تجهيزها Offline دون الاستيراد أو النشر، مع الحفاظ على الاعتماد الفردي والبصمات وبقية شروط الجودة.
 
 المصدر: موافقة المالك الصريحة في محادثة MathSuper على حزمة القرار عند commit `047dc92bde36fcf3274543f3162ffdac224a511f`. نطاق القرار: سياسة المجموعات A/B/C للمفاتيح المذكورة حصراً وتجهيزها Offline. لا يعتبر هذا اعتماداً فردياً لكل مسألة أو بصمتها أو قبولاً بصرياً أو إذناً للاستيراد/النشر أو لتعديل عقد الإنتاج. تبقى خانات قرارات المراجع الفردية معلقة. لا استثناءات حية مسجلة.
+
+## مراجعة المحتوى بعد موافقة السياسة — كل الـ156 من المصادر النهائية
+
+القرار التالي يتعلق بكل مسألة بذاتها، وليس إعادة الموافقة على السياسة. راجع السؤال والخيارات والحل في ملفات المصدر أدناه؛ المفتاح وقناع الحقول وبصمة الدفعة مثبتة في [سجل المفاتيح الـ254](BANK_GOAL1_PER_KEY_OFFLINE_REVIEW_MANIFEST_20261202.json) blob `dea3e38c2a01f6475c937eb4e23231c201810f9d`. لا حاجة لنسخ المحتوى مرة أخرى أو إعادة حساب الإجابات التي سبق تدقيقها. اختر لكل مفتاح: قبول / رفض / تعديل مطلوب، مع اسم المراجع وتاريخ القرار. لا يكفي اعتماد مجموعة دون مراجعة مفاتيحها.
+
+| المجموعة | عدد المفاتيح | المصدر النهائي المثبت | Git blob |
+|---|---:|---|---|
+| P4-01 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_01_CHECKPOINT_20261201.json) | `2164812f14ebd29edb079d2dd7230d0b439cf244` |
+| P4-02 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_02_CHECKPOINT_20261201.json) | `9ab2a3b0da9af6a83d242f0df099826c528dfc2d` |
+| P4-03 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_03_CHECKPOINT_20261201.json) | `b84b91c5b99eccdeb26ec30fd00ebbd0bb88c85e` |
+| P4-04 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_04_CHECKPOINT_20261201.json) | `020fa5e23effe003d23edfb3a09bb2ec5d630bbc` |
+| P4-05 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_05_CHECKPOINT_20261201.json) | `29331a9bb0619b9629ca90008bdfc7029df64798` |
+| P4-06 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_06_CHECKPOINT_20261201.json) | `f7076dfbe1e14564443cda2ba67bb5a28cc00807` |
+| P4-07 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_07_CHECKPOINT_20261201.json) | `924aa539128451e1d253bde20570f306740d063b` |
+| P4-08 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_08_CHECKPOINT_20261201.json) | `6cf809f54e89c2c7c35405226ebcefa87105ade0` |
+| P4-09 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_09_CHECKPOINT_20261201.json) | `13204545256030de65b1613e54840d7a062b671c` |
+| P4-10 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_10_CHECKPOINT_20261201.json) | `381b07103f3e7efa62eacd82408adaa3186a6dcd` |
+| P4-11 | 1 | [المحتوى](BANK_GOAL1_CLOSEOUT_P4_11_CHECKPOINT_20261201.json) | `f51ca3b0c9d0f896fa24c8ce3b61e0ccf9ca6baa` |
+| P5-01 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P5_01_CHECKPOINT_20261201.json) | `3ee2058d633fd97b8e054bd0a095ba3095200329` |
+| P5-02 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P5_02_CHECKPOINT_20261202.json) | `bbf7dde7dcb911d53c2807eb14e7e35ded790bac` |
+| P5-03 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P5_03_CHECKPOINT_20261202.json) | `86ea08a96810b9ec0414944099029ef43651cd50` |
+| P5-04 | 6 | [المحتوى](BANK_GOAL1_CLOSEOUT_P5_04_CHECKPOINT_20261202.json) | `abde38e73192ebded532c1daa5e5b7f16671b149` |
+| P6-01 | 10 | [المحتوى](BANK_GOAL1_CLOSEOUT_P6_01_CHECKPOINT_20261202.json) | `692ec407f4243a8de9e5c2f60c4d2ff88fcfa970` |
+| P6-02 | 9 | [المحتوى](BANK_GOAL1_CLOSEOUT_P6_02_CHECKPOINT_20261202.json) | `02d07a8f96dce5d7072c7a7926f84e91720f77bd` |
+
+**تصحيح رمزي مثبت:** في P4-09 للمفتاح `growth-v123-university-level-2-difference-expectation` يجب استخدام `Content.Question.Ar/En` بعد تعديل المسافة في `\\mu = 10` كما في [P1-01 notationCandidateReplacements](BANK_GOAL1_CLOSEOUT_P1_01_CHECKPOINT_20261201.json) blob `4e71345bc008955c4ca8534389d4cf3f2e1e3c8e`. أداة التجميع الحالية تطبق هذا التعديل؛ لا تعتمد نسخة ما قبل التصحيح.
+
+**الدليل البنيوي الموجود:** [اختبار .NET المعزول](https://github.com/MahmoudWebApp/MathWordBackEnd/actions/runs/46858505004/job/143381235070)، تم التحقق من سجل التنفيذ: strictPassed=98، optionalStructuralPassed=254، mandatoryPairsPassed=254، expectedOmissionsMatched=254، emptyRegistryMatchesStrict=254، reservedKeyRejected=254، roundTrips=254، syntheticPassed=true، realApprovedRows=0. لا إعادة تشغيل على البصمات ذاتها؛ اختبار النمط الاختياري ليس اختباراً لاستيراد 156 مسألة بسجل استثناءات حقيقي. بقي اعتماد المحتوى الفردي، القبول البصري المطلوب، والتصنيف وبصمة الخادم الرسمية بعد الإذن. لا تغيير لحالة التنفيذ أو الإنتاج.
