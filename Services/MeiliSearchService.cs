@@ -18,7 +18,6 @@ namespace MathWorldAPI.Services
         private readonly MeilisearchClient? _client;
         private readonly AppDbContext _context;
         private readonly ILogger<MeiliSearchService> _logger;
-        private readonly IConfiguration _configuration;
 
         private readonly string _indexName;
         private readonly string _meiliUrl;
@@ -51,7 +50,6 @@ namespace MathWorldAPI.Services
             ILogger<MeiliSearchService> logger)
         {
             _context = context;
-            _configuration = configuration;
             _logger = logger;
 
             _enabled =
