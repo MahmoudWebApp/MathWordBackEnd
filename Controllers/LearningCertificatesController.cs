@@ -92,9 +92,9 @@ public sealed class LearningCertificatesController(AppDbContext db,IConfiguratio
     public async Task<IActionResult> List(CancellationToken ct,[FromQuery]int page=1,[FromQuery]int? pageSize=null)
     {
         if(!Enabled)return NotFound();
-        if(await Owner(ct)==null)return Unauthorized();
+        var owner=await Owner(ct);if(owner==null)return Unauthorized();
         if(page<1||page>10000||pageSize is <1 or >50)return BadRequest();
-        var query=db.LearningCertificates.AsNoTracking().Where(c=>c.UserId==UserId);
+        var query=db.LearningCertificates.AsNoTracking().Where(c=>c.UserId==UserId&&c.StageId==owner.CurrentStageId&&c.TrackId==owner.CurrentTrackId);
         var ordered=query.OrderByDescending(c=>c.IssuedAtUtc).ThenBy(c=>c.Id);
         if(!pageSize.HasValue)
         {

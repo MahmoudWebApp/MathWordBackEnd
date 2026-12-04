@@ -148,9 +148,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # 50 baseline migrations plus the mobile release policy ledger.
+          # 51 baseline migrations plus the grade-scoped custom exam index.
           actual_migrations="$(psql -X -v ON_ERROR_STOP=1 -Atc 'SELECT COUNT(*) FROM public."__EFMigrationsHistory"')"
-          if test "$actual_migrations" != "51"; then echo "Expected 51 EF migrations, found $actual_migrations"; exit 1; fi
+          if test "$actual_migrations" != "52"; then echo "Expected 52 EF migrations, found $actual_migrations"; exit 1; fi
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM public.\"__EFMigrationsHistory\" WHERE \"MigrationId\"='20261201120000_AddMobileReleasePolicies'" | grep -qx 1
           psql -X -v ON_ERROR_STOP=1 -Atc 'SELECT COUNT(*) FROM public."MobileReleasePolicies" WHERE "Revision"=0' | grep -qx 2
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='MobileReleasePolicies' AND c.relrowsecurity AND NOT has_table_privilege('anon',c.oid,'SELECT,INSERT,UPDATE,DELETE') AND NOT has_table_privilege('authenticated',c.oid,'SELECT,INSERT,UPDATE,DELETE')" | grep -qx 1
@@ -161,6 +161,9 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -Atc 'SELECT COUNT(*) FROM public."PracticeCycleGenerations"' | grep -qx 0
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='PracticeCycleGenerations' AND c.relrowsecurity AND NOT has_table_privilege('anon',c.oid,'SELECT,INSERT,UPDATE,DELETE') AND NOT has_table_privilege('authenticated',c.oid,'SELECT,INSERT,UPDATE,DELETE')" | grep -qx 1
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM public.\"__EFMigrationsHistory\" WHERE \"MigrationId\"='20261129231000_AddCustomExamRemoval'" | grep -qx 1
+          psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM public.\"__EFMigrationsHistory\" WHERE \"MigrationId\"='20261204100000_ScopeActiveCustomExamsByGrade'" | grep -qx 1
+          psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM pg_indexes WHERE schemaname='public' AND indexname='IX_CustomExams_UserId_StageId_TrackId' AND indexdef LIKE 'CREATE UNIQUE INDEX%'" | grep -qx 1
+          psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM pg_indexes WHERE schemaname='public' AND indexname='IX_CustomExams_UserId'" | grep -qx 0
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT COUNT(*) FROM public.\"__EFMigrationsHistory\" WHERE \"MigrationId\"='20261126190000_AddCustomExams'" | grep -qx 1
           psql -X -v ON_ERROR_STOP=1 -Atc 'SELECT COUNT(*) FROM public."CustomExams"' | grep -qx 0
           psql -X -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='CustomExams' AND c.relrowsecurity AND NOT has_table_privilege('anon',c.oid,'SELECT,INSERT,UPDATE,DELETE') AND NOT has_table_privilege('authenticated',c.oid,'SELECT,INSERT,UPDATE,DELETE')" | grep -qx 1

@@ -53,6 +53,41 @@ def verify_custom_exams(admin, learner, other, stage):
     expect("POST",ROOT+"/start",409,dict(start,DifficultyLevel=None),other)
     expect("POST",ROOT+"/start",409,dict(start,RequestId=str(uuid4())),other)
     expect("GET",path,404,token=learner)
+    # An unfinished exam must disappear from history when the selected scope changes,
+    # without abandoning or deleting the saved snapshot.
+    assert expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)["HasUnfinished"]
+    sql(f'UPDATE "Users" SET "CurrentTrackId"=NULL WHERE "Id"={uid}')
+    try:
+        off=expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)
+        assert off["Items"]==[] and off["Total"]==0 and not off["HasUnfinished"]
+        expect("GET",path,409,token=other)
+    finally:
+        sql(f'UPDATE "Users" SET "CurrentTrackId"={tid} WHERE "Id"={uid}')
+    assert expect("GET",path,200,token=other)["Answered"]==0
+    # A second valid track in the same stage is a different grade scope.
+    # Use the already reviewed fixture mappings, not production content.
+    second_tid=int(sql(f"""INSERT INTO "LearningTracks" ("StageId","Code","Kind","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished","Revision") VALUES ({stage},'ci-exam-second-grade','grade','صف تجريبي ثان','CI second grade','','',999,true,1) RETURNING "Id" """).splitlines()[0])
+    for table,column in (("LearningTrackCategories","CategoryId"),("LearningTrackSkills","SkillId"),("LearningTrackProblems","ProblemId")):
+        sql(f'INSERT INTO "{table}" ("TrackId","{column}") SELECT {second_tid},"{column}" FROM "{table}" WHERE "TrackId"={tid}')
+    expect("PUT","/api/users/learning-track",200,{"TrackId":second_tid},other)
+    try:
+        off=expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)
+        assert off["Items"]==[] and not off["HasUnfinished"]
+        second=expect("POST",ROOT+"/start",200,dict(start,RequestId=str(uuid4())),other)
+        assert second["TrackId"]==second_tid and second["Id"]!=eid
+        assert [x["Id"] for x in expect("GET",ROOT,200,token=other)["Items"]]==[second["Id"]]
+        expect("GET",path,409,token=other)
+        expect("POST",ROOT+"/"+second["Id"]+"/abandon",200,token=other)
+    finally:
+        expect("PUT","/api/users/learning-track",200,{"TrackId":tid},other)
+        # Remove only our disposable second-track fixture so later shared-grade
+        # report tests still see the original exclusive problem mapping.
+        sql(f'DELETE FROM "CustomExams" WHERE "TrackId"={second_tid}')
+        for table in ("LearningTrackProblems","LearningTrackSkills","LearningTrackCategories"):
+            sql(f'DELETE FROM "{table}" WHERE "TrackId"={second_tid}')
+        sql(f'DELETE FROM "LearningTracks" WHERE "Id"={second_tid}')
+    assert [x["Id"] for x in expect("GET",ROOT,200,token=other)["Items"]]==[eid]
+    assert expect("GET",path,200,token=other)["Answered"]==0
     expect("POST",path+"/finish",409,token=other)
     expect("DELETE",path,409,token=other)
     expect("DELETE",path,404,token=learner)
