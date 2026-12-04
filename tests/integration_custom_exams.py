@@ -53,6 +53,17 @@ def verify_custom_exams(admin, learner, other, stage):
     expect("POST",ROOT+"/start",409,dict(start,DifficultyLevel=None),other)
     expect("POST",ROOT+"/start",409,dict(start,RequestId=str(uuid4())),other)
     expect("GET",path,404,token=learner)
+    # An unfinished exam must disappear from history when the selected scope changes,
+    # without abandoning or deleting the saved snapshot.
+    assert expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)["HasUnfinished"]
+    sql(f'UPDATE "Users" SET "CurrentTrackId"=NULL WHERE "Id"={uid}')
+    try:
+        off=expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)
+        assert off["Items"]==[] and off["Total"]==0 and not off["HasUnfinished"]
+        expect("GET",path,409,token=other)
+    finally:
+        sql(f'UPDATE "Users" SET "CurrentTrackId"={tid} WHERE "Id"={uid}')
+    assert expect("GET",path,200,token=other)["Answered"]==0
     expect("POST",path+"/finish",409,token=other)
     expect("DELETE",path,409,token=other)
     expect("DELETE",path,404,token=learner)
