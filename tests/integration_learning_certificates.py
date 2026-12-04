@@ -46,6 +46,10 @@ def verify_certificates(admin,learner,other,stage):
             assert response.read(5)==b"%PDF-"
     expect("POST","/api/users/practice/reset",200,scope,other)
     expect("PUT","/api/users/learning-stage",200,{"StageId":1},other)
+    assert expect("GET",ROOT,200,token=other)["Items"]==[]
+    assert expect("GET",ROOT+"?page=1&pageSize=5",200,token=other)["Total"]==0
+    expect("PUT","/api/users/learning-stage",200,{"StageId":stage},other)
     assert expect("GET",ROOT,200,token=other)["Items"]==[issued]
+    expect("PUT","/api/users/learning-stage",200,{"StageId":1},other)
     assert expect("GET",verify,200)==public
     print("PASS: certificate eligibility, duplicate protection, owner-only bilingual PDF and minimal public verification; reset/stage persistence")
