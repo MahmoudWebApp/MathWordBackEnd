@@ -55,7 +55,7 @@ namespace MathWorldAPI.Migrations
                     b.Property<string>("CertificateStudentName").HasMaxLength(300).HasColumnType("character varying(300)");
                     b.Property<string>("VerificationCode").HasMaxLength(32).HasColumnType("character varying(32)");
                     b.HasKey("Id");
-                    b.HasIndex("UserId").IsUnique().HasFilter("\"FinishedAtUtc\" IS NULL AND \"AbandonedAtUtc\" IS NULL");
+                    b.HasIndex("UserId", "StageId", "TrackId").IsUnique().HasFilter("\"FinishedAtUtc\" IS NULL AND \"AbandonedAtUtc\" IS NULL");
                     b.HasIndex("UserId", "StartRequestId").IsUnique();
                     b.HasIndex("UserId", "CreatedAtUtc");
                     b.HasIndex("VerificationCode").IsUnique();
