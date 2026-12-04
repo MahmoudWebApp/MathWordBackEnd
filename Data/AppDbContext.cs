@@ -135,7 +135,7 @@ namespace MathWorldAPI.Data
                 e.HasKey(x=>x.Id);
                 e.HasOne<AppUser>().WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Cascade);
                 e.HasIndex(x=>new{x.UserId,x.StartRequestId}).IsUnique();
-                e.HasIndex(x=>x.UserId).IsUnique().HasFilter("\"FinishedAtUtc\" IS NULL AND \"AbandonedAtUtc\" IS NULL");
+                e.HasIndex(x=>new{x.UserId,x.StageId,x.TrackId}).IsUnique().HasFilter("\"FinishedAtUtc\" IS NULL AND \"AbandonedAtUtc\" IS NULL");
                 e.HasIndex(x=>x.VerificationCode).IsUnique();
                 e.HasIndex(x=>new{x.UserId,x.CreatedAtUtc});
                 e.Property(x=>x.VerificationCode).HasMaxLength(32);
