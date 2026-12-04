@@ -101,7 +101,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         var t=await tracks.ActiveAsync(owner.CurrentStageId,owner.CurrentTrackId,ct);if(t==null)return Conflict(new{Message="LearningTrackRequired"});
         var replay=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.StartRequestId==input.RequestId,ct);
         if(replay!=null){if(replay.DeletedAtUtc!=null)return Conflict(new{Message="ExamDeleted"});if(replay.TrackId!=t.Id||replay.CategoryId!=input.CategoryId||replay.Total!=input.Count||Snapshot(replay).DifficultyLevel!=input.DifficultyLevel)return Conflict(new{Message="ExamRequestConflict"});return Ok(View(replay));}
-        var active=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.FinishedAtUtc==null&&e.AbandonedAtUtc==null,ct);
+        var active=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.StageId==t.StageId&&e.TrackId==t.Id&&e.DeletedAtUtc==null&&e.FinishedAtUtc==null&&e.AbandonedAtUtc==null,ct);
         if(active!=null)return Conflict(new{Message="ActiveExamExists",ExamId=active.Id});
         var allowed=await access.GetAllowedCategoryIdsAsync(User,ct)??new List<int>();
         if(input.CategoryId.HasValue&&!allowed.Contains(input.CategoryId.Value))return StatusCode(403,new{Message="CategoryLocked"});
@@ -121,13 +121,13 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     [HttpGet]
     public async Task<IActionResult> List(CancellationToken ct,[FromQuery]int page=1,[FromQuery]int? pageSize=null,[FromQuery]bool certificatesOnly=false)
     {
-        if(!Enabled)return NotFound();if(await Owner(ct)==null)return Unauthorized();
+        if(!Enabled)return NotFound();var owner=await Owner(ct);if(owner==null)return Unauthorized();
         if(page<1||page>10000||pageSize is <1 or >50)return BadRequest();
-        var mine=db.Set<CustomExam>().AsNoTracking().Where(e=>e.UserId==Uid&&e.DeletedAtUtc==null);
+        var mine=db.Set<CustomExam>().AsNoTracking().Where(e=>e.UserId==Uid&&e.DeletedAtUtc==null&&e.StageId==owner.CurrentStageId&&e.TrackId==owner.CurrentTrackId);
         var query=certificatesOnly?mine.Where(e=>e.VerificationCode!=null):mine;
         var ordered=query.OrderByDescending(e=>e.CreatedAtUtc).ThenBy(e=>e.Id);
         var selection=pageSize.HasValue?ordered.Skip((page-1)*pageSize.Value).Take(pageSize.Value):ordered.Take(100);
-        var items=await selection.Select(e=>new{e.Id,e.TitleAr,e.TitleEn,e.Total,e.Score,e.PassPercent,e.FinishedAtUtc,e.AbandonedAtUtc,e.CreatedAtUtc,CertificateIssued=e.VerificationCode!=null}).ToListAsync(ct);
+        var items=await selection.Select(e=>new{e.Id,e.StageId,e.TrackId,e.TitleAr,e.TitleEn,e.Total,e.Score,e.PassPercent,e.FinishedAtUtc,e.AbandonedAtUtc,e.CreatedAtUtc,CertificateIssued=e.VerificationCode!=null}).ToListAsync(ct);
         if(!pageSize.HasValue)return Ok(new{Items=items});
         var total=await query.CountAsync(ct);
         var hasUnfinished=await mine.AnyAsync(e=>e.FinishedAtUtc==null&&e.AbandonedAtUtc==null,ct);
