@@ -80,6 +80,12 @@ def verify_custom_exams(admin, learner, other, stage):
         expect("POST",ROOT+"/"+second["Id"]+"/abandon",200,token=other)
     finally:
         expect("PUT","/api/users/learning-track",200,{"TrackId":tid},other)
+        # Remove only our disposable second-track fixture so later shared-grade
+        # report tests still see the original exclusive problem mapping.
+        sql(f'DELETE FROM "CustomExams" WHERE "TrackId"={second_tid}')
+        for table in ("LearningTrackProblems","LearningTrackSkills","LearningTrackCategories"):
+            sql(f'DELETE FROM "{table}" WHERE "TrackId"={second_tid}')
+        sql(f'DELETE FROM "LearningTracks" WHERE "Id"={second_tid}')
     assert [x["Id"] for x in expect("GET",ROOT,200,token=other)["Items"]]==[eid]
     assert expect("GET",path,200,token=other)["Answered"]==0
     expect("POST",path+"/finish",409,token=other)
