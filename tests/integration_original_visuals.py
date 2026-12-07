@@ -130,6 +130,19 @@ def main():
     assert_visual(get("/api/problems/7212",free,"ar").get("QuestionVisual"),7212,"question","ar",q["ar"])
     sql('''UPDATE "Problems" SET "QuestionTextAr"="QuestionTextAr"||' test mutation' WHERE "Id"=7212''')
     assert get("/api/problems/7212",free,"ar").get("QuestionVisual") is None
+    # Reset is only allowed after the entire category has been completed.
+    rejected=expect("POST","/api/users/practice/reset",409,{"StageId":1,"CategoryId":1},premium)
+    assert rejected["Message"]=="PracticeScopeIncomplete"
+    assert_visual(get("/api/problems/7238",premium).get("SolutionVisual"),7238,"solution","en",s["en"])
+    # The disposable category may contain baseline seed questions as well.
+    remaining=sql('''SELECT p."Id"||':'||o."Id" FROM "Problems" p
+        JOIN "QuestionOptions" o ON o."ProblemId"=p."Id" AND o."IsCorrect"
+        WHERE p."StageId"=1 AND p."CategoryId"=1 ORDER BY p."Id"''').splitlines()
+    for row in remaining:
+        pid,oid=map(int,row.split(":"))
+        if not get(f"/api/problems/{pid}",premium).get("IsSolved"):
+            code,body=submit(premium,pid,oid)
+            assert code==200 and body["Data"]["IsCorrect"],(pid,code,body)
     expect("POST","/api/users/practice/reset",200,{"StageId":1,"CategoryId":1},premium)
     assert get("/api/problems/7238",premium).get("SolutionVisual") is None
     print("PASS enabled visual API: locale, guest/locked, wrong/correct, exports, tamper, reset")
