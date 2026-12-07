@@ -52,6 +52,9 @@ jobs:
           BootstrapAdmin__FullName: CI Administrator
           Database__ApplyMigrationsOnStartup: 'true'
           ContentVisuals__Enabled: 'true'
+          LearningTracks__Enabled: 'true'
+          LearningSessions__Enabled: 'true'
+          CustomExams__Enabled: 'true'
         run: |
           set -euo pipefail
           dotnet run --no-build --no-launch-profile -c Release --project MathWorldAPI.csproj > /tmp/mathworld-stage-quota.log 2>&1 &

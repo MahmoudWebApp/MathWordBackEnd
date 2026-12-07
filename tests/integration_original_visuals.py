@@ -75,6 +75,102 @@ def seed(admin,pid,category,scope):
         'Synthetic visual {lang}',1,1,{FINGERPRINT} FROM "Problems" p WHERE p."Id"={pid}''')
     return correct,wrong,images
 
+
+def verify_sessions_and_exams(admin,free,premium,solution):
+    from uuid import uuid4
+    # Exactly five synthetic questions in a newly published test grade.
+    # Four have question visuals; one has a solution visual.
+    images={}
+    for pid in (7214,7216,7223,7226):
+        _,_,images[pid]=seed(admin,pid,1,"question")
+    ids=list(images)+[7238]
+    ids_sql=",".join(map(str,ids))
+    domain=int(sql("""INSERT INTO "CurriculumDomains" ("StableKey","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished")
+        VALUES ('ci-visual-domain','اختبار','CI visual','','',0,true) RETURNING "Id" """).splitlines()[0])
+    skill=int(sql(f"""INSERT INTO "CurriculumSkills" ("StableKey","DomainId","StageId","CategoryId","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished")
+        VALUES ('ci-visual-skill',{domain},1,1,'اختبار','CI visual','','',0,true) RETURNING "Id" """).splitlines()[0])
+    sql(f'''INSERT INTO "CurriculumProblemSkills" ("ProblemId","SkillId","IsPrimary")
+        SELECT "Id",{skill},true FROM "Problems" WHERE "Id" IN ({ids_sql})''')
+    root="/api/admin/learning-tracks"
+    track=next(x["Track"] for x in expect("GET",root,200,token=admin)["Items"] if x["Track"]["StageId"]==1)
+    tid=track["Id"]
+    mapped=expect("PUT",f"{root}/{tid}/mapping",200,{"Revision":track["Revision"],"CategoryIds":[1],"SkillIds":[skill],"ProblemIds":ids},admin)
+    expect("PUT",f"{root}/{tid}/publication",200,{"Revision":mapped["Revision"],"Publish":True},admin)
+    for token in (free,premium):
+        expect("PUT","/api/users/learning-track",200,{"TrackId":tid},token)
+    answers={int(p):int(o) for p,o in (x.split(":") for x in sql(f'''SELECT "ProblemId"||':'||"Id" FROM "QuestionOptions"
+        WHERE "ProblemId" IN ({ids_sql}) AND "IsCorrect"''').splitlines())}
+    assert set(answers)==set(ids)
+    def question(q):
+        pid=q["Id"]
+        assert pid in ids and q.get("SolutionVisual") is None
+        assert all("IsCorrect" not in o for o in q["Options"])
+        if pid in images:
+            assert_visual(q.get("QuestionVisual"),pid,"question","en",images[pid]["en"])
+            ordered=[int(x) for x in sql(f'''SELECT "Id" FROM "QuestionOptions" WHERE "ProblemId"={pid} ORDER BY "Order","Id"''').splitlines()]
+            assert [o["Id"] for o in q["Options"]]==ordered
+        else:
+            assert q.get("QuestionVisual") is None
+    sessions="/api/users/learning-sessions"
+    expect("POST",sessions+"/start",403,{"RequestId":str(uuid4()),"Kind":"daily","Count":5},free)
+    for kind in ("practice","daily"):
+        token=free if kind=="practice" else premium
+        other=premium if kind=="practice" else free
+        args={"RequestId":str(uuid4()),"Kind":kind,"Count":5}
+        if kind=="practice": args["CategoryId"]=1
+        session=expect("POST",sessions+"/start",200,args,token)
+        route=sessions+"/"+session["Id"]
+        get(route,other,status=404)
+        visited=set()
+        for pos in range(5):
+            q=get(route,token)["CurrentQuestion"]
+            question(q)
+            pid=q["Id"]; visited.add(pid)
+            wrong=next(o["Id"] for o in q["Options"] if o["Id"]!=answers[pid])
+            data={"RequestId":str(uuid4()),"Position":pos,"ProblemId":pid,"SelectedOptionId":wrong}
+            w=expect("POST",route+"/answer",200,data,token)
+            assert not w["IsCorrect"] and w.get("SolutionVisual") is None
+            data.update(RequestId=str(uuid4()),SelectedOptionId=answers[pid])
+            result=expect("POST",route+"/answer",200,data,token)
+            assert result["IsCorrect"] and result["Completed"]==pos+1
+            if pid==7238:
+                v=result.get("SolutionVisual")
+                assert v is not None and v["Locale"] in ("ar","en")
+                assert_visual(v,pid,"solution",v["Locale"],solution[v["Locale"]])
+            else: assert result.get("SolutionVisual") is None
+        assert visited==set(ids)
+        assert get(route,token)["IsComplete"]
+        print("PASS visual session",kind,flush=True)
+    exams="/api/users/custom-exams"
+    args={"RequestId":str(uuid4()),"CategoryId":1,"Count":5}
+    expect("POST",exams+"/start",403,args,free)
+    e=expect("POST",exams+"/start",200,args,premium)
+    route=exams+"/"+e["Id"]
+    get(route,free,status=404)
+    for pos in range(5):
+        q=get(route,premium)["CurrentQuestion"]
+        question(q)
+        expect("POST",route+"/answer",200,{"Position":pos,"OptionId":answers[q["Id"]]},premium)
+    expect("POST",route+"/finish",200,token=premium)
+    final=get(route,premium)
+    assert final["Score"]==5 and len(final["Review"])==5
+    for row in final["Review"]: question(row["Question"])
+    # Simulate only a legacy fixture snapshot with reordered options.
+    # The answers are IDs, so the already-computed score must stay intact.
+    ix=next(i for i,row in enumerate(final["Review"]) if row["Question"]["Id"] in images)
+    exam_id=str(uuid4()) if not e["Id"] else str(e["Id"])
+    from uuid import UUID
+    exam_id=str(UUID(exam_id))
+    sql(f'''UPDATE "CustomExams" SET "QuestionsJson"=jsonb_set("QuestionsJson"::jsonb,
+        '{{Questions,{ix},Options}}', (SELECT jsonb_agg(opt ORDER BY ord DESC)
+        FROM jsonb_array_elements("QuestionsJson"::jsonb #> '{{Questions,{ix},Options}}') WITH ORDINALITY AS a(opt,ord)))::text
+        WHERE "Id"='{exam_id}' ''')
+    old=get(route,premium)
+    assert old["Score"]==5 and old["Review"][ix]["Question"].get("QuestionVisual") is None
+    assert old["Review"][ix]["Question"]["Options"]==list(reversed(final["Review"][ix]["Question"]["Options"]))
+    print("PASS visual exam, review, legacy order rejection and ownership",flush=True)
+
+
 def main():
     assert BASE=="http://127.0.0.1:5063"
     assert os.getenv("PGHOST")=="127.0.0.1" and os.getenv("PGDATABASE")=="mathworld_ci"
@@ -145,7 +241,8 @@ def main():
             assert code==200 and body["Data"]["IsCorrect"],(pid,code,body)
     expect("POST","/api/users/practice/reset",200,{"StageId":1,"CategoryId":1},premium)
     assert get("/api/problems/7238",premium).get("SolutionVisual") is None
-    print("PASS enabled visual API: locale, guest/locked, wrong/correct, exports, tamper, reset")
+    print("PASS enabled visual API: locale, guest/locked, wrong/correct, exports, tamper, reset",flush=True)
+    verify_sessions_and_exams(admin,free,premium,s)
 
 if __name__=="__main__":
     main()
