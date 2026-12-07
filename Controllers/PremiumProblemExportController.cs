@@ -71,9 +71,9 @@ public sealed class PremiumProblemExportController(
                 Solution = ar ? p.DetailedSolutionAr : p.DetailedSolutionEn,
                 Stage = ar ? p.Stage.NameAr : p.Stage.NameEn,
                 Category = ar ? p.Category.NameAr : p.Category.NameEn,
-                p.Points,
+                p.Points,p.TitleAr,p.TitleEn,p.QuestionTextAr,p.QuestionTextEn,p.DetailedSolutionAr,p.DetailedSolutionEn,
                 Options = p.Options.OrderBy(o => o.Order).ThenBy(o => o.Id)
-                    .Select(o => new { o.LatexCode, o.IsCorrect }).ToList()
+                    .Select(o => new { o.Id,o.Order,o.LatexCode, o.IsCorrect }).ToList()
             }).SingleOrDefaultAsync(ct);
         if (source is null)
             return StatusCode(403, new { Message = "SolveBeforeSolution" });
@@ -101,6 +101,14 @@ public sealed class PremiumProblemExportController(
                 altTextAr = diagram.AltTextAr, altTextEn = diagram.AltTextEn
             };
         }
+        var fingerprint=ProblemVisualReader.ContentFingerprint(source.TitleAr,source.TitleEn,source.QuestionTextAr,source.QuestionTextEn,source.DetailedSolutionAr,source.DetailedSolutionEn,
+            source.Options.Select(o=>(o.Id,o.Order,(string?)o.LatexCode,o.IsCorrect)));
+        var questionVisual=await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"question",language,ct,expectedContentFingerprint:fingerprint);
+        var solutionVisual=await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"solution",language,ct,expectedContentFingerprint:fingerprint);
+        // A document must not silently omit an essential known figure.
+        if(configuration.GetValue<bool>("ContentVisuals:Enabled")&&
+            ((ProblemVisualCatalog.Contains(problemId,"question")&&questionVisual is null)||(ProblemVisualCatalog.Contains(problemId,"solution")&&solutionVisual is null)))
+            return Conflict(new { Message = "ExportDiagramUnavailable" });
         if (format is not null)
         {
             if (!await RenderSlot.WaitAsync(0, ct))
@@ -109,7 +117,7 @@ public sealed class PremiumProblemExportController(
             {
                 var data = new ProblemDocument(source.Title,source.Question,source.Solution,
                     source.Stage,source.Category,source.Points,
-                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn);
+                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn,questionVisual,solutionVisual);
                 var bytes = ProblemDocumentExporter.Create(data,format,ct);
                 return File(bytes,format=="pdf" ? "application/pdf" :
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -126,6 +134,6 @@ public sealed class PremiumProblemExportController(
             finally { RenderSlot.Release(); }
         }
         return Ok(new { Language = language, source.Title, source.Question, source.Solution,
-            source.Stage, source.Category, source.Points, source.Options, Diagram = scene });
+            source.Stage, source.Category, source.Points, Options=source.Options.Select(o=>new{o.LatexCode,o.IsCorrect}), Diagram = scene, QuestionVisual=questionVisual, SolutionVisual=solutionVisual });
     }
 }

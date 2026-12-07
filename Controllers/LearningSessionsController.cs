@@ -89,7 +89,8 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
         catch(JsonException) { }
         return null;
     }
-    private static object PublicQuestion(MathProblem p)=>new{
+    private async Task<object> PublicQuestion(MathProblem p,CancellationToken ct)=>new{
+        QuestionVisual=await ProblemVisualReader.ReadAsync(db,config,HttpContext.RequestServices.GetRequiredService<ILogger<LearningSessionsController>>(),p.Id,"question",LanguageHelper.GetLanguageFromRequest(Request),ct,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(p)),
         p.Id,p.CategoryId,p.TitleAr,p.TitleEn,p.QuestionTextAr,p.QuestionTextEn,
         DifficultyLevel=ReviewedDifficulty(p.EditorialDetailsJson),
         Options=p.Options.OrderBy(o=>o.Order).ThenBy(o=>o.Id).Select(o=>new{o.Id,o.LatexCode,o.Order}).ToArray()
@@ -108,7 +109,7 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
         {
             var p=await LoadQuestion(scope,session,questions[session.Completed],ct);
             if(p is null)return Conflict(new{Message="SessionContentUnavailable"});
-            current=PublicQuestion(p);
+            current=await PublicQuestion(p,ct);
         }
         return Ok(new{session.Id,session.Kind,session.StageId,session.TrackId,session.CategoryId,
             session.Total,session.Completed,session.CreatedAtUtc,session.CompletedAtUtc,
@@ -241,7 +242,7 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
         if(p is null)return Conflict(new{Message="SessionContentUnavailable"});
         var option=p.Options.SingleOrDefault(o=>o.Id==input.SelectedOptionId);
         if(option is null)return BadRequest(new{Message="OptionNotFound"});
-        if(previous is not null)return AnswerView(session,previous,p);
+        if(previous is not null)return await AnswerView(session,previous,p,ct);
         var number=await db.LearningSessionAttempts.Where(a=>a.SessionId==id&&a.Position==input.Position)
             .MaxAsync(a=>(int?)a.AttemptNumber,ct)??0;
         if(number==int.MaxValue)return Conflict(new{Message="SessionAttemptLimit"});
@@ -259,7 +260,7 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
             if(session.Completed==session.Total)session.CompletedAtUtc=now;
         }
         await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);
-        return AnswerView(session,attempt,p);
+        return await AnswerView(session,attempt,p,ct);
     }
 
     // PostgreSQL stores timestamps at microsecond precision. Return the same
@@ -453,7 +454,8 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
             IndependentFirstCorrect=independent,AssistedCorrect=assisted,Badges=badges});
     }
 
-    private IActionResult AnswerView(LearningSession s,LearningSessionAttempt a,MathProblem p)=>Ok(new{
+    private async Task<IActionResult> AnswerView(LearningSession s,LearningSessionAttempt a,MathProblem p,CancellationToken ct)=>Ok(new{
+        SolutionVisual=a.IsCorrect ? await ProblemVisualReader.ReadAsync(db,config,HttpContext.RequestServices.GetRequiredService<ILogger<LearningSessionsController>>(),p.Id,"solution",LanguageHelper.GetLanguageFromRequest(Request),ct,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(p)) : null,
         SessionId=s.Id,a.Position,a.ProblemId,a.RequestId,a.IsCorrect,a.AttemptNumber,
         FirstAttemptCorrect=a.IsCorrect&&a.AttemptNumber==1,a.UsedHint,a.PointsEarned,
         IndependentFirstCorrect=a.IsCorrect&&a.AttemptNumber==1&&!a.UsedHint,s.Completed,s.Total,
