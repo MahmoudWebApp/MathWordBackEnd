@@ -17,7 +17,7 @@ from integration_problem_history import (
 )
 
 def sql(s):
-    return subprocess.run(["psql","-X","-v","ON_ERROR_STOP=1","-At","-c",s],
+    return subprocess.run(["psql","-h","127.0.0.1","-p","5432","-U","postgres","-d","mathworld_ci","-X","-v","ON_ERROR_STOP=1","-At","-c",s],
                           check=True,timeout=20,capture_output=True,text=True).stdout.strip()
 
 def png(rgb):
@@ -79,7 +79,7 @@ def main():
     assert BASE=="http://127.0.0.1:5063"
     assert os.getenv("PGHOST")=="127.0.0.1" and os.getenv("PGDATABASE")=="mathworld_ci"
     assert os.getenv("GITHUB_ACTIONS")=="true"
-    assert sql("SELECT current_database()||':'||host(inet_server_addr())")=="mathworld_ci:127.0.0.1"
+    assert sql("SELECT current_database()||':'||current_user||':'||inet_server_port()")=="mathworld_ci:postgres:5432"
     wait_ready()
     admin=token_of(expect("POST","/api/auth/login",200,{"Email":ADMIN_EMAIL,"Password":ADMIN_PASSWORD}))
     free=student(801); premium=student(802)
