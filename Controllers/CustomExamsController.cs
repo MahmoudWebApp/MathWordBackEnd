@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text.Json;
 using MathWorldAPI.Data;
+using MathWorldAPI.Helpers;
 using MathWorldAPI.Models;
 using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -55,15 +56,23 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         return null;
     }
     private static List<Answer> Answers(CustomExam e)=>JsonSerializer.Deserialize<List<Answer>>(e.AnswersJson)??throw new InvalidOperationException("Invalid exam answers");
-    private static object Public(Question q)=>new{q.Id,q.CategoryId,q.TitleAr,q.TitleEn,q.QuestionTextAr,q.QuestionTextEn,Options=q.Options.Select(o=>new{o.Id,o.LatexCode})};
-    private static object View(CustomExam e)
+    private async Task<object> Public(Question q,CancellationToken ct)=>new{q.Id,q.CategoryId,q.TitleAr,q.TitleEn,q.QuestionTextAr,q.QuestionTextEn,
+        QuestionVisual=await ProblemVisualReader.ReadAsync(db,config,HttpContext.RequestServices.GetRequiredService<ILogger<CustomExamsController>>(),q.Id,"question",LanguageHelper.GetLanguageFromRequest(Request),ct,
+            expectedQuestionFingerprint:ProblemVisualReader.QuestionFingerprint(q.TitleAr,q.TitleEn,q.QuestionTextAr,q.QuestionTextEn,q.Options.Select(o=>(o.Id,(string?)o.LatexCode,o.IsCorrect)))),
+        Options=q.Options.Select(o=>new{o.Id,o.LatexCode})};
+    private async Task<object> View(CustomExam e,CancellationToken ct)
     {
         var snapshot=Snapshot(e);var q=snapshot.Questions;var a=Answers(e);var finished=e.FinishedAtUtc.HasValue;
+        // Bound all optional visual reads together; no extra requests from the clients.
+        using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
+        deadline.CancelAfter(TimeSpan.FromSeconds(4));
+        List<object>? review=null;
+        if(finished){review=new List<object>(q.Length);for(var i=0;i<q.Length;i++)review.Add(new{Question=await Public(q[i],deadline.Token),SelectedOptionId=a[i].OptionId,CorrectOptionId=q[i].Options.Single(o=>o.IsCorrect).Id});}
         return new{e.Id,e.StageId,e.TrackId,e.CategoryId,snapshot.DifficultyLevel,e.TitleAr,e.TitleEn,e.Total,e.PassPercent,e.CreatedAtUtc,e.FinishedAtUtc,e.AbandonedAtUtc,
             Answered=a.Count,Score=finished?e.Score:null,Passed=finished?(bool?)(e.Score!.Value*100>=e.PassPercent*e.Total):null,
-            CurrentQuestion=!finished&&!e.AbandonedAtUtc.HasValue&&a.Count<q.Length?Public(q[a.Count]):null,
+            CurrentQuestion=!finished&&!e.AbandonedAtUtc.HasValue&&a.Count<q.Length?await Public(q[a.Count],deadline.Token):null,
             CertificateIssued=finished&&e.VerificationCode!=null,
-            Review=finished?q.Select((x,i)=>new{Question=Public(x),SelectedOptionId=a[i].OptionId,CorrectOptionId=x.Options.Single(o=>o.IsCorrect).Id}).ToArray():null};
+            Review=review};
     }
     private async Task<IActionResult?> Active(CustomExam e,AppUser owner,CancellationToken ct)
     {
@@ -100,7 +109,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         var owner=await Owner(ct);if(owner==null)return Unauthorized();if(!PremiumEntitlement.IsActive(owner))return StatusCode(403,new{Message="PremiumRequired"});
         var t=await tracks.ActiveAsync(owner.CurrentStageId,owner.CurrentTrackId,ct);if(t==null)return Conflict(new{Message="LearningTrackRequired"});
         var replay=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.StartRequestId==input.RequestId,ct);
-        if(replay!=null){if(replay.DeletedAtUtc!=null)return Conflict(new{Message="ExamDeleted"});if(replay.TrackId!=t.Id||replay.CategoryId!=input.CategoryId||replay.Total!=input.Count||Snapshot(replay).DifficultyLevel!=input.DifficultyLevel)return Conflict(new{Message="ExamRequestConflict"});return Ok(View(replay));}
+        if(replay!=null){if(replay.DeletedAtUtc!=null)return Conflict(new{Message="ExamDeleted"});if(replay.TrackId!=t.Id||replay.CategoryId!=input.CategoryId||replay.Total!=input.Count||Snapshot(replay).DifficultyLevel!=input.DifficultyLevel)return Conflict(new{Message="ExamRequestConflict"});return Ok(await View(replay,ct));}
         var active=await db.Set<CustomExam>().SingleOrDefaultAsync(e=>e.UserId==Uid&&e.StageId==t.StageId&&e.TrackId==t.Id&&e.DeletedAtUtc==null&&e.FinishedAtUtc==null&&e.AbandonedAtUtc==null,ct);
         if(active!=null)return Conflict(new{Message="ActiveExamExists",ExamId=active.Id});
         var allowed=await access.GetAllowedCategoryIdsAsync(User,ct)??new List<int>();
@@ -112,11 +121,12 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         if(ids.Length!=input.Count)return Conflict(new{Message="InsufficientExamProblems"});
         var rows=await valid.Where(p=>ids.Contains(p.Id)).Include(p=>p.Options).AsNoTracking().ToListAsync(ct);
         if(rows.Count!=ids.Length)return Conflict(new{Message="ExamContentChanged"});
-        var byId=rows.ToDictionary(p=>p.Id);var snapshot=ids.Select(id=>{var p=byId[id];return new Question(p.Id,p.CategoryId,p.TitleAr,p.TitleEn,p.QuestionTextAr,p.QuestionTextEn,p.Options.OrderBy(_=>RandomNumberGenerator.GetInt32(int.MaxValue)).Select(o=>new Option(o.Id,o.LatexCode,o.IsCorrect)).ToArray());}).ToArray();
+        var byId=rows.ToDictionary(p=>p.Id);var snapshot=ids.Select(id=>{var p=byId[id];return new Question(p.Id,p.CategoryId,p.TitleAr,p.TitleEn,p.QuestionTextAr,p.QuestionTextEn,(config.GetValue<bool>("ContentVisuals:Enabled")&&ProblemVisualCatalog.Contains(p.Id,"question")
+            ?p.Options.OrderBy(o=>o.Order).ThenBy(o=>o.Id):p.Options.OrderBy(_=>RandomNumberGenerator.GetInt32(int.MaxValue))).Select(o=>new Option(o.Id,o.LatexCode,o.IsCorrect)).ToArray());}).ToArray();
         var category=input.CategoryId.HasValue?await db.Categories.AsNoTracking().SingleOrDefaultAsync(c=>c.Id==input.CategoryId.Value&&c.StageId==t.StageId,ct):null;
         if(input.CategoryId.HasValue&&category==null)return NotFound();
         var e=new CustomExam{Id=Guid.NewGuid(),StartRequestId=input.RequestId,UserId=Uid,StageId=t.StageId,TrackId=t.Id,CategoryId=input.CategoryId,TitleAr=category==null?t.NameAr:t.NameAr+" — "+category.NameAr,TitleEn=category==null?t.NameEn:t.NameEn+" — "+category.NameEn,QuestionsJson=JsonSerializer.Serialize(new ExamSnapshot(input.DifficultyLevel,snapshot)),Total=input.Count,PassPercent=70,CreatedAtUtc=Now()};
-        db.Set<CustomExam>().Add(e);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(View(e));
+        db.Set<CustomExam>().Add(e);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(await View(e,ct));
     }
     [HttpGet]
     public async Task<IActionResult> List(CancellationToken ct,[FromQuery]int page=1,[FromQuery]int? pageSize=null,[FromQuery]bool certificatesOnly=false)
@@ -138,7 +148,7 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     {
         if(!Enabled)return NotFound();var owner=await Owner(ct);if(owner==null)return Unauthorized();var e=await Find(id,ct);if(e==null)return NotFound();
         if(!e.FinishedAtUtc.HasValue&&!e.AbandonedAtUtc.HasValue){var error=await Active(e,owner,ct);if(error!=null)return error;}
-        return Ok(View(e));
+        return Ok(await View(e,ct));
     }
     [HttpPost("{id:guid}/answer")]
     public async Task<IActionResult> Submit(Guid id,AnswerInput input,CancellationToken ct)
@@ -148,23 +158,23 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
         if(e.FinishedAtUtc.HasValue||e.AbandonedAtUtc.HasValue)return Conflict(new{Message="ExamClosed"});
         var answers=Answers(e);var questions=Questions(e);
         if(input.Position<0||input.Position>=questions.Length)return BadRequest(new{Message="InvalidExamPosition"});
-        if(input.Position<answers.Count)return answers[input.Position].OptionId==input.OptionId?Ok(View(e)):Conflict(new{Message="ExamAnswerAlreadySubmitted"});
+        if(input.Position<answers.Count)return answers[input.Position].OptionId==input.OptionId?Ok(await View(e,ct)):Conflict(new{Message="ExamAnswerAlreadySubmitted"});
         if(input.Position!=answers.Count||!questions[input.Position].Options.Any(o=>o.Id==input.OptionId))return BadRequest(new{Message="InvalidExamAnswer"});
         answers.Add(new Answer(input.Position,input.OptionId));e.AnswersJson=JsonSerializer.Serialize(answers);
-        await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(View(e));
+        await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(await View(e,ct));
     }
     [HttpPost("{id:guid}/finish")]
     public async Task<IActionResult> Finish(Guid id,CancellationToken ct)
     {
         if(!Enabled)return NotFound();await using var tx=await db.Database.BeginTransactionAsync(ct);await Lock(ct);
         var owner=await Owner(ct);if(owner==null)return Unauthorized();var e=await Find(id,ct);if(e==null)return NotFound();
-        if(e.FinishedAtUtc.HasValue)return Ok(View(e));var error=await Active(e,owner,ct);if(error!=null)return error;
+        if(e.FinishedAtUtc.HasValue)return Ok(await View(e,ct));var error=await Active(e,owner,ct);if(error!=null)return error;
         if(e.AbandonedAtUtc.HasValue)return Conflict(new{Message="ExamClosed"});var q=Questions(e);var a=Answers(e);
         if(a.Count!=e.Total||q.Length!=e.Total)return Conflict(new{Message="ExamIncomplete"});
         e.Score=a.Count(x=>q[x.Position].Options.Any(o=>o.Id==x.OptionId&&o.IsCorrect));
         e.FinishedAtUtc=Now();
         if(e.Score.Value*100>=e.PassPercent*e.Total){if(string.IsNullOrWhiteSpace(owner.FullName)||owner.FullName.Length>300)return Conflict(new{Message="CertificateIdentityUnavailable"});e.CertificateStudentName=owner.FullName;e.VerificationCode=Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();}
-        await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(View(e));
+        await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(await View(e,ct));
     }
     [HttpPost("{id:guid}/abandon")]
     public async Task<IActionResult> Abandon(Guid id,CancellationToken ct)

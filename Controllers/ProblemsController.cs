@@ -733,6 +733,7 @@ namespace MathWorldAPI.Controllers
         /// Students receive localized safe options without correctness data.
         /// Public users receive problem information without answer options.
         /// </summary>
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         [HttpGet("{id:int}")]
         [ProducesResponseType(
             typeof(ApiResponse<object>),
@@ -894,6 +895,10 @@ namespace MathWorldAPI.Controllers
                         new ProblemForStudentDto
                         {
                             HasDiagram = detail!.HasDiagram,
+                             QuestionVisual = string.Equals(userRole, "Student", StringComparison.OrdinalIgnoreCase)
+                                 ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"question",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
+                             SolutionVisual = canRevealAnswer && string.Equals(userRole, "Student", StringComparison.OrdinalIgnoreCase)
+                                 ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
                             PracticeScopeId=TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())?practiceScope:null,
                             PracticeCycleVersion=cycleVersion,
                             Id =
@@ -1154,6 +1159,7 @@ namespace MathWorldAPI.Controllers
         /// </summary>
         [Authorize(Roles = "Student")]
         [EnableRateLimiting("answers")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         [HttpPost("submit")]
         [ProducesResponseType(
             typeof(ApiResponse<AnswerResultDto>),
@@ -1578,6 +1584,7 @@ namespace MathWorldAPI.Controllers
                             attempt.AttemptNumber,
 
                         SolutionStructure = isCorrect ? WizardProblemContract.LocalizedSolution(problem.EditorialDetailsJson,language) : null,
+                         SolutionVisual = isCorrect ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
                         UsedHint = attempt.UsedHint,
                         IsOfficialAttempt =
                             attempt.IsOfficial,

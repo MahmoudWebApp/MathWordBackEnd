@@ -136,6 +136,8 @@ namespace MathWorldAPI.DTOs
     public class ProblemForStudentDto
     {
         public bool HasDiagram { get; set; }
+        public ProblemVisualDto? QuestionVisual { get; set; }
+        public ProblemVisualDto? SolutionVisual { get; set; }
         public int? PracticeScopeId { get; set; }
         public string? PracticeCycleVersion { get; set; }
         public object? SolutionStructure { get; set; }
@@ -402,6 +404,7 @@ namespace MathWorldAPI.DTOs
     /// </summary>
     public class AnswerResultDto
     {
+        public ProblemVisualDto? SolutionVisual { get; set; }
         public object? SolutionStructure { get; set; }
         public bool UsedHint { get; set; }
         /// <summary>

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using CSharpMath.SkiaSharp;
+using MathWorldAPI.DTOs;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -13,7 +14,7 @@ namespace MathWorldAPI.Services;
 
 public sealed record ProblemDocumentOption(string Latex, bool Correct);
 public sealed record ProblemDocument(string Title,string Question,string Solution,string Stage,string Category,
-    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null);
+    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null,ProblemVisualDto? QuestionVisual=null,ProblemVisualDto? SolutionVisual=null);
 
 /// <summary>On-demand, bounded document output; text stays selectable/editable and equations are rendered.</summary>
 public static class ProblemDocumentExporter
@@ -267,6 +268,7 @@ public static class ProblemDocumentExporter
         // The title is a list preview; the question is the authoritative
         // full prompt. Do not print the preview a second time.
         Rich(string.IsNullOrWhiteSpace(data.Question)?data.Title:data.Question);
+        if(data.QuestionVisual is { } qv){items.Add(Picture(Convert.FromBase64String(qv.PngBase64),qv.AltText,420,220,1f));items.Add(new Part(qv.AltText));}
         if(data.Geometry is JsonElement scene)
         {
             var alt=data.GeometryAltText??(scene.TryGetProperty(ar?"altTextAr":"altTextEn",out var label)?label.GetString():null)??"";
@@ -280,6 +282,7 @@ public static class ProblemDocumentExporter
             items.Add(Equation(Unwrap(option.Latex.Trim())) with { OptionLabel=(i+1).ToString(CultureInfo.InvariantCulture)+".", Correct=option.Correct, Color=option.Correct?"15803D":"273345" });
         }
         items.Add(new(T("طريقة الحل","Solution"),Purple,true));Rich(data.Solution);
+        if(data.SolutionVisual is { } sv){items.Add(Picture(Convert.FromBase64String(sv.PngBase64),sv.AltText,420,220,1f));items.Add(new Part(sv.AltText));}
         return items;
     }
     // Render exactly the same validated primitives as the learner diagram.
