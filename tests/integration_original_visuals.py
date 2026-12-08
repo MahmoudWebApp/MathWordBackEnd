@@ -68,22 +68,28 @@ def seed(admin,pid,category,scope):
     detail=expect("GET",f"/api/problems/{pid}",200,token=admin)
     correct=next(o["Id"] for o in detail["Options"] if o["IsCorrect"])
     wrong=next(o["Id"] for o in detail["Options"] if not o["IsCorrect"])
-    images={"ar":png((220,20,30)),"en":png((20,100,220))}
+    return correct,wrong,seed_visual(pid,scope)
+
+
+def seed_visual(pid,scope):
+    # Distinct colors ensure that a question cannot be mistaken for a solution.
+    images=({"ar":png((220,20,30)),"en":png((20,100,220))} if scope=="question"
+            else {"ar":png((30,180,60)),"en":png((160,40,180))})
     for lang,raw in images.items():
         sql(f'''INSERT INTO "ProblemVisualAssets" SELECT p."Id",'{scope}','{lang}',
         decode('{base64.b64encode(raw).decode()}','base64'),'{hashlib.sha256(raw).hexdigest()}',
         'Synthetic visual {lang}',1,1,{FINGERPRINT} FROM "Problems" p WHERE p."Id"={pid}''')
-    return correct,wrong,images
+    return images
 
 
-def verify_sessions_and_exams(admin,free,premium,solution):
+def verify_sessions_and_exams(admin,free,premium,solution,dual_question):
     from uuid import uuid4
     # Exactly five synthetic questions in a newly published test grade.
-    # Four have question visuals; one has a solution visual.
-    images={}
+    # All five have question visuals; 7238 also has a solution visual.
+    images={7238:dual_question}
     for pid in (7214,7216,7223,7226):
         _,_,images[pid]=seed(admin,pid,1,"question")
-    ids=list(images)+[7238]
+    ids=list(images)
     ids_sql=",".join(map(str,ids))
     domain=int(sql("""INSERT INTO "CurriculumDomains" ("StableKey","NameAr","NameEn","DescriptionAr","DescriptionEn","SortOrder","IsPublished")
         VALUES ('ci-visual-domain','اختبار','CI visual','','',0,true) RETURNING "Id" """).splitlines()[0])
@@ -211,14 +217,22 @@ def main():
     get("/api/problems/7238/export-content?language=en",premium,status=403)
     code,body=submit(premium,7238,correct)
     assert code==200 and body["Data"]["IsCorrect"] and body["Data"].get("SolutionVisual"),(code,body)
+    # v040 catalog expects both scopes. A missing question asset must fail closed.
+    missing=get("/api/problems/7238/export-content?language=en",premium,status=409)
+    assert missing["Message"]=="ExportDiagramUnavailable",missing
+    dual_question=seed_visual(7238,"question")
     for lang in ("ar","en"):
-        assert_visual(get("/api/problems/7238",premium,lang).get("SolutionVisual"),7238,"solution",lang,s[lang])
+        detail=get("/api/problems/7238",premium,lang)
+        assert_visual(detail.get("QuestionVisual"),7238,"question",lang,dual_question[lang])
+        assert_visual(detail.get("SolutionVisual"),7238,"solution",lang,s[lang])
         export=get(f"/api/problems/7238/export-content?language={lang}",premium,lang)
+        assert_visual(export.get("QuestionVisual"),7238,"question",lang,dual_question[lang])
         assert_visual(export.get("SolutionVisual"),7238,"solution",lang,s[lang])
         code,docx,_=request(f"/api/problems/7238/export?language={lang}&format=docx",premium,lang)
         assert code==200,(code,docx[:200])
         with zipfile.ZipFile(io.BytesIO(docx)) as z:
-            assert any(z.read(n)==s[lang] for n in z.namelist() if n.startswith("word/media/"))
+            media=[z.read(n) for n in z.namelist() if n.startswith("word/media/")]
+            assert s[lang] in media and dual_question[lang] in media
         code,pdf,_=request(f"/api/problems/7238/export?language={lang}&format=pdf",premium,lang)
         assert code==200 and pdf.startswith(b"%PDF-"),(code,pdf[:200])
     sql('''UPDATE "ProblemVisualAssets" SET "Sha256"=repeat('0',64) WHERE "ProblemId"=7212 AND "Locale"='en' ''')
@@ -242,7 +256,7 @@ def main():
     expect("POST","/api/users/practice/reset",200,{"StageId":1,"CategoryId":1},premium)
     assert get("/api/problems/7238",premium).get("SolutionVisual") is None
     print("PASS enabled visual API: locale, guest/locked, wrong/correct, exports, tamper, reset",flush=True)
-    verify_sessions_and_exams(admin,free,premium,s)
+    verify_sessions_and_exams(admin,free,premium,s,dual_question)
 
 if __name__=="__main__":
     main()
