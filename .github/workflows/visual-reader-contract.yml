@@ -1,0 +1,38 @@
+name: Visual reader isolated PostgreSQL contract
+on:
+  pull_request:
+    paths:
+      - 'tests/VisualReaderContract/**'
+      - 'Services/ProblemVisualReader.cs'
+      - 'Services/ProblemVisualCatalog.cs'
+      - '.github/workflows/visual-reader-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-visual-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: visual_contract_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: visual-contract-ci-only
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d visual_contract_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify real reader against synthetic fixture only
+        run: dotnet run --project tests/VisualReaderContract/VisualReaderContract.csproj --configuration Release
