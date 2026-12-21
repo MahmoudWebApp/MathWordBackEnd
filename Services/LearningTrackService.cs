@@ -64,8 +64,18 @@ public sealed class LearningTrackService(AppDbContext db, IConfiguration config,
     // Keep public catalog and practice validation on the same relational rule.
     public IQueryable<ValidTrackLink> ValidLinks() => ValidLinksFor(db);
 
+    // University core partitions U01 v025 / U02 v022. Keep supplemental problems
+    // and their history in the bank and preserve access through other tracks.
+    private static readonly int[] LevelOneExtras = { 1649, 10101, 10151, 10215, 10223, 10246, 10358, 10367 };
+    private static readonly int[] LevelTwoExtras = {
+        28, 777, 10077, 10114, 10153, 10179, 10184, 10222,
+        10258, 10266, 10317, 10321, 10348, 10359, 10385, 10386
+    };
+
     public static IQueryable<ValidTrackLink> ValidLinksFor(AppDbContext db) =>
         from link in db.LearningTrackProblems.AsNoTracking()
+        where (link.TrackId != 20 || !LevelOneExtras.Contains(link.ProblemId))
+           && (link.TrackId != 21 || !LevelTwoExtras.Contains(link.ProblemId))
         join track in db.LearningTracks on link.TrackId equals track.Id
         join problem in db.Problems on link.ProblemId equals problem.Id
         join ps in db.CurriculumProblemSkills on problem.Id equals ps.ProblemId
