@@ -1,50 +1,57 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<UserSecretsId>fb673b4c-77e1-4491-af51-642c080c4411</UserSecretsId>
-		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-		<DockerfileContext>.</DockerfileContext>
-	</PropertyGroup>
+        <PropertyGroup>
+                <TargetFramework>net10.0</TargetFramework>
+                <Nullable>enable</Nullable>
+                <ImplicitUsings>enable</ImplicitUsings>
+                <UserSecretsId>fb673b4c-77e1-4491-af51-642c080c4411</UserSecretsId>
+                <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+                <DockerfileContext>.</DockerfileContext>
+        </PropertyGroup>
 
-	<ItemGroup>
-		<Compile Remove="tests/**/*.cs" />
-	</ItemGroup>
+        <ItemGroup>
+                <Compile Remove="tests/**/*.cs" />
+        </ItemGroup>
 
-	<ItemGroup>
-		<EmbeddedResource Include="content/editorial/g1-structured-amendments-wave*-20261124.json;content/editorial/g1-existing-hint-candidates-20261124.json;content/editorial/g1-hint-held-review-20261124.json;content/editorial/g1-taxonomy-clearances-20261125.json;content/editorial/g1-model-assumption-holds-20261125.json;content/editorial/g1-original-holds-structured-review-20261125.json;content/editorial/g1-gap-wave-0*-20261124.json;content/editorial/g1-primary-early-and-final-grade-gap-20261124.json;content/editorial/g1-grade-depth-wave04-20261125.json;content/editorial/g1-university-depth-wave05-20261125.json" LogicalName="MathWorld.ReviewedBank.%(Filename)%(Extension)" />
-		<EmbeddedResource Include="content/editorial/g1-track-draft-batch-20261124.json" LogicalName="MathWorld.G1.TrackDraftBatch" />
-		<EmbeddedResource Include="assets/branding/mathworld-report-mark.png" LogicalName="MathWorld.Brand.Logo.png" />
-		<EmbeddedResource Include="assets/fonts/IBMPlexSansArabic-Regular.ttf" LogicalName="MathWorld.Brand.PdfArabicRegular.ttf" />
-		<EmbeddedResource Include="assets/fonts/IBMPlexSansArabic-SemiBold.ttf" LogicalName="MathWorld.Brand.PdfArabicSemiBold.ttf" />
-	</ItemGroup>
+        <!-- v004: lets the MathWorld.AuthPolicySmoke contract suite drive the
+             internal window-flush seam of ClientIpAttributionSampler directly
+             (no sleeping in tests); production surface stays public-free. -->
+        <ItemGroup>
+                <InternalsVisibleTo Include="MathWorld.AuthPolicySmoke" />
+        </ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Google.Apis.Auth" Version="1.74.0" />
-		<!-- CVE-2026-128145: pin the vulnerable transitive dependency to the fixed .NET 10 patch. -->
-		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+        <ItemGroup>
+                <EmbeddedResource Include="content/editorial/g1-structured-amendments-wave*-20261124.json;content/editorial/g1-existing-hint-candidates-20261124.json;content/editorial/g1-hint-held-review-20261124.json;content/editorial/g1-taxonomy-clearances-20261125.json;content/editorial/g1-model-assumption-holds-20261125.json;content/editorial/g1-original-holds-structured-review-20261125.json;content/editorial/g1-gap-wave-0*-20261124.json;content/editorial/g1-primary-early-and-final-grade-gap-20261124.json;content/editorial/g1-grade-depth-wave04-20261125.json;content/editorial/g1-university-depth-wave05-20261125.json" LogicalName="MathWorld.ReviewedBank.%(Filename)%(Extension)" />
+                <EmbeddedResource Include="content/editorial/g1-track-draft-batch-20261124.json" LogicalName="MathWorld.G1.TrackDraftBatch" />
+                <EmbeddedResource Include="assets/branding/mathworld-report-mark.png" LogicalName="MathWorld.Brand.Logo.png" />
+                <EmbeddedResource Include="assets/fonts/IBMPlexSansArabic-Regular.ttf" LogicalName="MathWorld.Brand.PdfArabicRegular.ttf" />
+                <EmbeddedResource Include="assets/fonts/IBMPlexSansArabic-SemiBold.ttf" LogicalName="MathWorld.Brand.PdfArabicSemiBold.ttf" />
+        </ItemGroup>
 
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
-		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
-		<PackageReference Include="QuestPDF" Version="2026.9.2" />
-		<PackageReference Include="QRCoder" Version="1.9.0" />
-		<PackageReference Include="CSharpMath.SkiaSharp" Version="0.5.1" />
-		<PackageReference Include="SkiaSharp" Version="2.88.9" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="2.88.9" />
-		<PackageReference Include="ClosedXML" Version="0.105.1" />
-		<PackageReference Include="MeiliSearch" Version="0.15.0" />
-		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
-		<PackageReference Include="Polly" Version="8.6.6" />
-		<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />
-		<PackageReference Include="Swashbuckle.AspNetCore" Version="7.0.0" />
-	</ItemGroup>
+        <ItemGroup>
+                <PackageReference Include="Google.Apis.Auth" Version="1.74.0" />
+                <!-- CVE-2026-128145: pin the vulnerable transitive dependency to the fixed .NET 10 patch. -->
+                <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+                <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+
+                <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+                <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+                        <PrivateAssets>all</PrivateAssets>
+                        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+                </PackageReference>
+                <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+                <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+                <PackageReference Include="QuestPDF" Version="2026.9.2" />
+                <PackageReference Include="QRCoder" Version="1.9.0" />
+                <PackageReference Include="CSharpMath.SkiaSharp" Version="0.5.1" />
+                <PackageReference Include="SkiaSharp" Version="2.88.9" />
+                <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="2.88.9" />
+                <PackageReference Include="ClosedXML" Version="0.105.1" />
+                <PackageReference Include="MeiliSearch" Version="0.15.0" />
+                <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+                <PackageReference Include="Polly" Version="8.6.6" />
+                <PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />
+                <PackageReference Include="Swashbuckle.AspNetCore" Version="7.0.0" />
+        </ItemGroup>
 
 </Project>

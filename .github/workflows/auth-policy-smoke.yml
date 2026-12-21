@@ -1,0 +1,33 @@
+name: Adaptive auth policy smoke
+on:
+  pull_request:
+    paths:
+      - 'Services/LoginAttemptPolicy.cs'
+      - 'Services/AuthCaptchaService.cs'
+      - 'Services/CaptchaChallengePage.cs'
+      - 'Controllers/AuthController.cs'
+      - 'Controllers/PasswordRecoveryController.cs'
+      - 'Program.cs'
+      - 'tests/MathWorld.AuthPolicySmoke/**'
+      - '.github/workflows/auth-policy-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore dependencies
+        run: dotnet restore tests/MathWorld.AuthPolicySmoke/MathWorld.AuthPolicySmoke.csproj
+      - name: Compile (the smoke project builds the API transitively)
+        run: dotnet build tests/MathWorld.AuthPolicySmoke/MathWorld.AuthPolicySmoke.csproj -c Release --no-restore
+      - name: Run adaptive-auth policy contract checks
+        run: dotnet run --project tests/MathWorld.AuthPolicySmoke -c Release --no-build

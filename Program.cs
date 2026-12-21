@@ -16,6 +16,7 @@ using MathWorldAPI.Middleware;
 using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -133,6 +134,25 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddSingleton<AuthCaptchaService>();
 builder.Services.AddHttpClient("AuthCaptcha", client => { client.Timeout = TimeSpan.FromSeconds(5); })
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+// v004: privacy-safe verification that per-IP attribution works on the real
+// deployment (aggregate cardinality counts only; no values are ever logged).
+builder.Services.AddSingleton<ClientIpAttributionSampler>();
+// Adaptive login risk policy: bounded, expiring, in-memory counters owned by
+// the server. Thresholds stay configurable without code changes.
+builder.Services.AddSingleton(new LoginAttemptPolicy(new LoginAttemptPolicyOptions
+{
+    AccountChallengeThreshold = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:AccountChallengeThreshold", 3), 2, 20),
+    AccountChallengeWindowMinutes = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:AccountChallengeWindowMinutes", 10), 1, 60),
+    AccountThrottleThreshold = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:AccountThrottleThreshold", 5), 3, 50),
+    AccountThrottleWindowMinutes = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:AccountThrottleWindowMinutes", 15), 2, 120),
+    BaseThrottleSeconds = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:BaseThrottleSeconds", 30), 10, 300),
+    MaxThrottleSeconds = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:MaxThrottleSeconds", 900), 60, 3600),
+    IpChallengeDistinctAccounts = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:IpChallengeDistinctAccounts", 8), 3, 200),
+    IpThrottleThreshold = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:IpThrottleThreshold", 40), 10, 1000),
+    IpThrottleWindowMinutes = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:IpThrottleWindowMinutes", 15), 2, 120),
+    MaxAccountEntries = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:MaxAccountEntries", 20000), 1000, 100000),
+    MaxIpEntries = Math.Clamp(builder.Configuration.GetValue("MathWorldAuthPolicy:MaxIpEntries", 20000), 1000, 100000),
+}));
 builder.Services.AddScoped<AccountPasswordService>();
 builder.Services.AddScoped<PasswordRecoveryService>();
 builder.Services.AddScoped<EmailVerificationService>();
@@ -274,7 +294,29 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode =
         StatusCodes.Status429TooManyRequests;
 
-    // Limits registration and login attempts by IP address.
+    // Limits login/registration attempts by IP address (the "auth" policy).
+    // With ForwardedHeaders enabled below, RemoteIpAddress is the REAL client
+    // IP on Render; without it, every student shares the proxy IP and this
+    // limiter would collectively throttle the whole platform.
+    //
+    // v003 school-network balance. The old default (10 requests/minute per
+    // IP) throttled real classrooms: a 30-student class logging in through
+    // one school NAT crosses 10 requests within seconds, and the whole
+    // classroom gets 429s at the bell. Credential-stuffing defense does NOT
+    // depend on this limiter: LoginAttemptPolicy enforces per-ACCOUNT
+    // challenge/throttle deadlines (3 failures/10min -> CAPTCHA, 5/15min ->
+    // progressive throttle), so a high per-IP allowance does not weaken
+    // account protection — the abuser's targets stay protected regardless of
+    // how many requests the NAT emits. This limiter is purely the volumetric
+    // backstop against script floods from one address.
+    //  - Default 30/min fits a full classroom's burst at the bell.
+    //  - Configurable via RateLimits:AuthPerMinute (clamped 5..120) so a
+    //    large school or a stricter operator can tune it per deployment.
+    //  - Bounded resources: FixedWindow partitions hold only counters
+    //    (QueueLimit=0 — nothing queues or buffers), one small limiter
+    //    object per distinct IP; the adaptive policy caps its own ledgers at
+    //    MaxAccountEntries/MaxIpEntries. Rejected requests are answered
+    //    immediately with 429 + AUTH_RATE_LIMITED + Retry-After.
     options.AddPolicy("auth", httpContext =>
     {
         var partitionKey =
@@ -285,7 +327,7 @@ builder.Services.AddRateLimiter(options =>
             partitionKey,
             _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 5,
+                PermitLimit = Math.Clamp(builder.Configuration.GetValue("RateLimits:AuthPerMinute", 30), 5, 120),
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0,
                 AutoReplenishment = true
@@ -447,8 +489,33 @@ builder.Services.AddRateLimiter(options =>
                 language,
                 StatusCodes.Status429TooManyRequests);
 
+        // v004: AUTH_RATE_LIMITED is the ADAPTIVE-AUTH contract code and is
+        // stamped ONLY for the "auth" policy (login/registration), which is
+        // the policy the adaptive clients branch on. v003 stamped it on every
+        // 429 across all 11 policies, mislabelling unrelated throttles (e.g.
+        // answer-submission) as an auth throttle. Every other policy keeps
+        // the pristine-main legacy body: localized RateLimitExceeded message,
+        // correlation id and NO errorCode field (omitted when null), so older
+        // clients see byte-identical behaviour. The localized message,
+        // correlation id and Retry-After below are preserved for ALL
+        // policies.
+        if (RateLimitAuthScope.IsAuthPolicy(
+                context.HttpContext.GetEndpoint()))
+        {
+            response.ErrorCode = AuthErrorCodes.AuthRateLimited;
+        }
         response.CorrelationId =
             context.HttpContext.TraceIdentifier;
+
+        // Fixed-window limiters expose when the window resets, so clients and
+        // the adaptive-auth UI can show a real wait instead of guessing.
+        if (context.Lease.TryGetMetadata(
+                System.Threading.RateLimiting.MetadataName.RetryAfter,
+                out var retryAfter) && retryAfter is TimeSpan span && span > TimeSpan.Zero)
+        {
+            context.HttpContext.Response.Headers.RetryAfter =
+                ((int)Math.Ceiling(span.TotalSeconds)).ToString();
+        }
 
         context.HttpContext.Response.ContentType =
             "application/json";
@@ -601,7 +668,9 @@ builder.Services.AddCors(options =>
             .WithOrigins(allowedOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod()
-            .WithExposedHeaders("X-Total-Count", "X-Due-Count")
+            // Retry-After accompanies adaptive-auth throttling so the web
+            // client can surface a real wait; CORS would otherwise hide it.
+            .WithExposedHeaders("X-Total-Count", "X-Due-Count", "Retry-After")
             .AllowCredentials();
     });
 });
@@ -662,8 +731,169 @@ using (var bootstrapScope = app.Services.CreateScope())
 // 14. Configure middleware pipeline
 // ============================================================================
 
+// Render terminates TLS at its edge proxy. Without this, RemoteIpAddress is
+// the Render proxy for EVERY client: per-IP rate limits collapse into one
+// shared bucket and the adaptive login policy cannot see real client IPs.
+//
+// v003 trust model (verified empirically against the real .NET 10 middleware
+// with a boot harness replaying the exact header chains Render produces):
+//
+// 1. ForwardLimit is pinned to 1. The middleware processes chain entries
+//    right-to-left, so only the entry APPENDED by the nearest hop (Render's
+//    edge, which appends the connecting client per the X-Forwarded-For
+//    convention) can set RemoteIpAddress. Entries the client injected to the
+//    left of that are consumed and discarded, never trusted. Measured: a
+//    spoofed "X-Forwarded-For: 203.0.113.50, 198.51.100.7" resolves to
+//    198.51.100.7 — the spoofed entry is never applied.
+// 2. RequireHeaderSymmetry is FALSE on Render (explicitly assigned now; the
+//    shipped constructor default is also false, so v002's log line claiming
+//    "true" described a value that never existed). Why false is the correct
+//    Render value, measured: with symmetry ON, a client that injects its own
+//    X-Forwarded-For entry makes the For/Proto counts asymmetric and the
+//    middleware REFUSES to apply any forwarded header, so RemoteIpAddress
+//    falls back to the socket address — on Render, the shared edge IP. That
+//    collapses every such client into ONE rate-limit bucket (the exact
+//    shared-bucket failure mode this design avoids) and lets any miscreant
+//    degrade per-IP attribution from a single request. Symmetry OFF + the
+//    ForwardLimit=1 boundary above keeps attribution correct and prevents
+//    spoofing without refusing valid traffic. Set
+//    TrustedProxy:RequireHeaderSymmetry=true ONLY for self-managed proxies
+//    that always write BOTH headers and strip client-supplied ones (nginx
+//    with proxy_set_header) — asymmetry there then falls back safely to the
+//    proxy socket.
+// 3. KnownProxies / KnownIPNetworks stay EMPTY by default because Render's
+//    edge IPs are not statically enumerable; strict attestation would refuse
+//    every forwarded header and collapse per-IP rate limiting again. When the
+//    deployment's proxy range IS known (self-hosted nginx, internal LB), set
+//    TrustedProxy:KnownIPNetworks (CIDR) or TrustedProxy:KnownProxies (IPs)
+//    and unknown peers are refused outright instead.
+// 4. TrustForwardedHeaders=false disables the middleware entirely for
+//    deployments that terminate proxying themselves.
+// The effective policy is logged once at startup FROM THE BOUND OPTION
+// VALUES (no secrets, no hardcoded claims).
+if (app.Configuration.GetValue("TrustedProxy:TrustForwardedHeaders", true))
+{
+    var forwardedOptions = new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+        ForwardLimit = Math.Clamp(
+            app.Configuration.GetValue("TrustedProxy:ForwardLimit", 1), 1, 5),
+        // v003: explicitly assigned so the implementation, the log and any
+        // future framework default change can never drift apart again.
+        RequireHeaderSymmetry = app.Configuration.GetValue(
+            "TrustedProxy:RequireHeaderSymmetry", false)
+    };
+    // The shipped constructor pre-seeds both sets with loopback. Left in
+    // place, that silently enables strict attestation: on Render the edge is
+    // NOT loopback, so every forwarded header would be refused and per-IP
+    // rate limiting would collapse back to one shared bucket (caught by the
+    // v002 boot test, which logged the attested policy instead of the
+    // immediate-hop policy). Empty by default = trust the immediate hop; the
+    // config entries below re-enable attestation when the proxy IS enumerable.
+    forwardedOptions.KnownProxies.Clear();
+    forwardedOptions.KnownIPNetworks.Clear();
+    foreach (var proxy in ParseIpList(
+        app.Configuration["TrustedProxy:KnownProxies"]))
+    {
+        forwardedOptions.KnownProxies.Add(proxy);
+    }
+    foreach (var network in ParseCidrList(
+        app.Configuration["TrustedProxy:KnownIPNetworks"]))
+    {
+        forwardedOptions.KnownIPNetworks.Add(network);
+    }
+    app.UseForwardedHeaders(forwardedOptions);
+    // v003: the log is DERIVED from the bound option values, so the message
+    // can no longer claim a policy the runtime is not actually using.
+    var attestation = forwardedOptions.KnownProxies.Count == 0 &&
+        forwardedOptions.KnownIPNetworks.Count == 0
+        ? "accepted from the immediate hop only (no known-proxy attestation; " +
+          "set TrustedProxy:KnownIPNetworks to enable strict attestation)"
+        : $"attested against {forwardedOptions.KnownProxies.Count} explicit " +
+          $"proxies and {forwardedOptions.KnownIPNetworks.Count} known networks";
+    Console.WriteLine(
+        $"Trusted proxy policy: forwarded headers {attestation}, " +
+        $"ForwardLimit={forwardedOptions.ForwardLimit} " +
+        $"(only the nearest hop's appended entry is applied), " +
+        $"RequireHeaderSymmetry={forwardedOptions.RequireHeaderSymmetry}" +
+        (forwardedOptions.RequireHeaderSymmetry
+            ? " (asymmetric forwarded header sets fall back to the connection address)"
+            : " (asymmetric sets still apply the bounded entries; Render edge)") +
+        ".");
+}
+else
+{
+    Console.WriteLine(
+        "Trusted proxy policy: forwarded headers IGNORED " +
+        "(TrustedProxy:TrustForwardedHeaders=false).");
+}
+
+// v004: CAPTCHA configuration-readiness diagnostic. States what verification
+// will enforce using the same code path as the service itself (counts and
+// SET/MISSING verdicts only — the secret key, the site key and hostname
+// values are NEVER printed), so an operator sees the silent failure modes
+// (missing SiteKey -> hosted challenge page unavailable for Flutter; missing
+// frontend-origin Hostnames entry -> web widget tokens rejected) at startup
+// instead of as student-visible CAPTCHA errors. Read-only: mandatory
+// challenges keep failing closed exactly as before.
+Console.WriteLine(CaptchaReadiness.Describe(CaptchaReadiness.Inspect(
+    app.Services.GetRequiredService<AuthCaptchaService>(),
+    app.Configuration)));
+
+// Parses "1.2.3.4, 5.6.7.8" into concrete proxy addresses; invalid entries
+// fail startup so a typo can never silently weaken proxy attestation.
+static System.Collections.Generic.List<System.Net.IPAddress> ParseIpList(
+    string? raw)
+{
+    var result = new System.Collections.Generic.List<System.Net.IPAddress>();
+    if (string.IsNullOrWhiteSpace(raw)) return result;
+    foreach (var token in raw.Split(',', StringSplitOptions.RemoveEmptyEntries |
+        StringSplitOptions.TrimEntries))
+    {
+        if (!System.Net.IPAddress.TryParse(token, out var address))
+        {
+            throw new InvalidOperationException(
+                $"TrustedProxy:KnownProxies contains an invalid IP address: '{token}'.");
+        }
+        result.Add(address);
+    }
+    return result;
+}
+
+// Parses "10.0.0.0/8, 192.168.0.0/16" into proxy networks; invalid CIDR
+// entries fail startup for the same reason as invalid proxy IPs.
+static System.Collections.Generic.List<System.Net.IPNetwork> ParseCidrList(
+    string? raw)
+{
+    var result = new System.Collections.Generic.List<System.Net.IPNetwork>();
+    if (string.IsNullOrWhiteSpace(raw)) return result;
+    foreach (var token in raw.Split(',', StringSplitOptions.RemoveEmptyEntries |
+        StringSplitOptions.TrimEntries))
+    {
+        if (!System.Net.IPNetwork.TryParse(token, out var network))
+        {
+            throw new InvalidOperationException(
+                $"TrustedProxy:KnownIPNetworks contains an invalid CIDR network: '{token}'.");
+        }
+        result.Add(network);
+    }
+    return result;
+}
+
 // Add a unique identifier to each request.
 app.UseMiddleware<CorrelationIdMiddleware>();
+
+// v004: privacy-safe per-IP attribution sampling on the login paths. Runs
+// after UseForwardedHeaders above, so it counts what the limiters will
+// actually key on. Aggregate cardinality only — see
+// Services/ClientIpAttributionSampler.cs; no endpoint, no values, no storage.
+var clientIpAttributionSampler =
+    app.Services.GetRequiredService<ClientIpAttributionSampler>();
+app.Use(async (context, next) =>
+{
+    clientIpAttributionSampler.Record(context);
+    await next(context);
+});
 
 // Catch unhandled exceptions from the remaining pipeline.
 app.UseMiddleware<GlobalExceptionMiddleware>();
@@ -860,6 +1090,66 @@ app.MapGet(
                     database = "unavailable"
                 },
                 statusCode: StatusCodes.Status503ServiceUnavailable);
+        })
+    .AllowAnonymous();
+
+// ============================================================================
+// 15b. Hosted CAPTCHA challenge page for the native student app
+// ============================================================================
+
+// The Flutter WebView loads this page directly from the API origin, so the
+// challenge never depends on frontend hosting (Vercel Deployment Protection
+// redirected the old frontend-hosted page to a Vercel SSO login, which the
+// app correctly refused to follow). The page contains no secrets: the site
+// key is public, no cookies are read or set, and no redirect targets exist.
+//
+// v002: the widget logic lives in Services/CaptchaChallengePage.cs as a
+// static, human-readable template; the smoke test renders it and verifies
+// the JavaScript with `node --check` (v001 interpolated values into a
+// hand-minified script and left the try block unclosed, which shipped
+// "SyntaxError: Unexpected token ')'" to every WebView load).
+app.MapGet("/captcha-challenge",
+        (HttpContext context, IConfiguration configuration) =>
+        {
+            var action = context.Request.Query["action"].ToString();
+            var lang = context.Request.Query["lang"].ToString();
+            var ar = lang != "en";
+            var siteKey = configuration["MathWorldCaptcha:SiteKey"]?.Trim() ?? string.Empty;
+            var captchaEnabled = configuration.GetValue<bool>("MathWorldCaptcha:Enabled");
+            var validAction = action is "login" or "register" or "forgot-password" or "reset-password";
+            var validKey = System.Text.RegularExpressions.Regex.IsMatch(
+                siteKey, @"^[A-Za-z0-9_-]{1,128}$");
+            var label = ar ? "التحقق الأمني" : "Security verification";
+            var unavailable = ar ? "التحقق غير متاح حالياً." : "Verification is currently unavailable.";
+            var expired = ar ? "انتهت صلاحية التحقق، جارٍ التحديث." : "Verification expired; reloading.";
+            // The page is served only when verification is actually enabled and
+            // both the action and the public site key are valid; otherwise the
+            // student sees the unavailable notice instead of a widget whose
+            // token could never be verified.
+            var inlineScript = captchaEnabled && validAction && validKey
+                ? CaptchaChallengePage.Script.Replace("__CONFIG__", JsonSerializer.Serialize(new
+                    {
+                        siteKey,
+                        action,
+                        language = ar ? "ar" : "en",
+                        unavailable,
+                        expired
+                    }))
+                : string.Empty;
+            var script = inlineScript.Length == 0
+                ? string.Empty
+                : CaptchaChallengePage.LoaderTag + "\n" +
+                  "<script nonce=\"{NONCE}\">\n" + inlineScript + "</script>";
+            var nonce = Guid.NewGuid().ToString("N");
+            var html = $@"<!doctype html><html lang=""{(ar ? "ar" : "en")}"" dir=""{(ar ? "rtl" : "ltr")}""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1""><title>{label}</title></head><body><main><h1>{label}</h1><div id=""challenge""></div><p id=""status"" role=""status"">{(script.Length == 0 ? unavailable : string.Empty)}</p></main>{script.Replace("{NONCE}", nonce)}</body></html>";
+            context.Response.Headers["Cache-Control"] = "no-store";
+            context.Response.Headers["Referrer-Policy"] = "no-referrer";
+            context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            context.Response.Headers["Content-Security-Policy"] =
+                $"default-src 'none'; script-src 'nonce-{nonce}' https://challenges.cloudflare.com; " +
+                "frame-src https://challenges.cloudflare.com; connect-src https://challenges.cloudflare.com; " +
+                "style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+            return Results.Content(html, "text/html; charset=utf-8");
         })
     .AllowAnonymous();
 

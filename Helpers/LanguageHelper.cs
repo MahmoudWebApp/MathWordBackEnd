@@ -97,6 +97,10 @@ namespace MathWorldAPI.Helpers
             },
 
             { "CaptchaVerificationFailed", ("تعذر التحقق من أنك مستخدم حقيقي. أعد المحاولة.", "Human verification failed. Please try again.") },
+            { "CaptchaRequired", ("مطلوب إكمال التحقق الأمني قبل المحاولة مرة أخرى.", "Security verification is required before trying again.") },
+            { "CaptchaInvalid", ("انتهت صلاحية التحقق الأمني أو أنه غير صالح. أعد المحاولة.", "Security verification expired or invalid. Please try again.") },
+            { "CaptchaUnavailable", ("التحقق الأمني غير متاح حالياً. حاول بعد دقيقة.", "Security verification is temporarily unavailable. Try again in a minute.") },
+            { "AuthRateLimited", ("تم إيقاف المحاولات مؤقتاً بسبب تكرار المحاولة. انتظر قليلاً ثم أعد المحاولة.", "Sign-in attempts are temporarily paused. Wait a moment and try again.") },
             { "PasswordChanged", ("تم تغيير كلمة المرور. سجّل الدخول مجدداً.", "Password changed. Please sign in again.") },
             { "InvalidCurrentPassword", ("كلمة المرور الحالية غير صحيحة", "Current password is incorrect") },
             { "InvalidNewPassword", ("اختر كلمة مرور جديدة من 12 حرفاً على الأقل وبحد أقصى 72 بايت", "Choose a new password with at least 12 characters and no more than 72 UTF-8 bytes") },
