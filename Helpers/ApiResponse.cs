@@ -53,6 +53,16 @@ namespace MathWorldAPI.Helpers
         public string? CorrelationId { get; set; }
 
         /// <summary>
+        /// Stable machine-readable error identifier for client logic
+        /// (for example CAPTCHA_REQUIRED, AUTH_RATE_LIMITED). Null on
+        /// success and on legacy responses that never set it, so older
+        /// clients that ignore the field are unaffected.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("errorCode")]
+        public string? ErrorCode { get; set; }
+
+        /// <summary>
         /// UTC timestamp indicating when the response was generated.
         /// </summary>
         public DateTime Timestamp { get; set; } =

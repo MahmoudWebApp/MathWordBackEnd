@@ -44,12 +44,17 @@ def main():
     old_token = token_of(result["Data"])
     route = "/api/auth/forgot-password"
     status, absent = api("POST", route, {"Email":"absent@mathworld.test"})
-    assert status == 404 and "RecoveryEmailNotRegistered" in absent["Errors"]["Email"], absent
+    # The public response must not reveal whether the account exists.
+    assert status == 202 and absent["Data"] == {"Accepted": True}, absent
+    assert not absent.get("Errors") and not absent.get("ErrorCode"), absent
     # No reset grant or queued message may be created for an unknown address.
     assert sql("""SELECT COUNT(*) FROM "PasswordResetGrants" WHERE lower("Email")='absent@mathworld.test'""") == "0"
     assert sql("""SELECT COUNT(*) FROM "EmailOutbox" WHERE lower("Recipient")='absent@mathworld.test' AND "TemplateKey"='password-reset'""") == "0"
-    b = expect("POST", route, 202, {"Email":EMAIL})
-    assert b == {"Accepted":True}
+    status, known = api("POST", route, {"Email":EMAIL})
+    assert status == 202 and known["Data"] == {"Accepted": True}, known
+    def public_envelope(result):
+        return {k: v for k, v in result.items() if k not in ("Timestamp", "CorrelationId")}
+    assert public_envelope(known) == public_envelope(absent)
     expect("POST", route, 202, {"Email":EMAIL})
     assert sql("""SELECT COUNT(*) FROM "PasswordResetGrants" WHERE "Email"='recovery-ci@mathworld.test'""") == "1"
     token = grant_token(EMAIL)
@@ -167,6 +172,6 @@ def main():
     before=sql("""SELECT COUNT(*) FROM "PasswordResetGrants" WHERE "Email"='recovery-ci@mathworld.test'""")
     expect("POST",route,202,{"Email":EMAIL})
     assert sql("""SELECT COUNT(*) FROM "PasswordResetGrants" WHERE "Email"='recovery-ci@mathworld.test'""")==before
-    print("PASS: explicit unknown email, cooldown, hash-only grant, queue, single-use reset, admin recovery, expiration, disabled account, and protected outbox status")
+    print("PASS: uniform recovery response, cooldown, hash-only grant, queue, single-use reset, admin recovery, expiration, disabled account, and protected outbox status")
 if __name__=="__main__":
     main()
