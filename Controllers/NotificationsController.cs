@@ -264,6 +264,8 @@ public sealed class NotificationsController : ControllerBase
         if (snapshotId is < 0 || beforeId is <= 0 || beforeId.HasValue != beforeCreatedAt.HasValue ||
             (beforeId.HasValue && (!snapshotId.HasValue || beforeId.Value > snapshotId.Value)))
             return BadRequest(new { Message = "InvalidInboxCursor" });
+        // Only the initial page may add a reminder before freezing the snapshot.
+        if (!snapshotId.HasValue) await EnsureDailyChallengeReminder(uid.Value, ct);
         var cutoff = DateTime.UtcNow.AddDays(-30);
         var mine = _db.UserNotifications.AsNoTracking().Where(x => x.UserId == uid.Value && x.CreatedAtUtc >= cutoff);
         var snapshot = snapshotId ?? (await mine.MaxAsync(x => (long?)x.Id, ct) ?? 0);
