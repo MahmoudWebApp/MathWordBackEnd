@@ -324,6 +324,9 @@ def main():
     remaining = expect("GET", managed, 200, token=learner1)
     assert remaining["TotalCount"] == 1 and remaining["Items"][0]["Id"] == newer["Id"]
     expect("PUT", f"/api/notifications/v2/{newer['Id']}/read", 204, token=learner1)
+    refreshed = expect("GET", "/api/notifications/v2", 200, token=learner1)
+    assert refreshed["TotalCount"] == 1 and refreshed["UnreadCount"] == 0
+    assert refreshed["Items"][0]["Id"] == newer["Id"]
     print("PASS: five-item managed inbox, owner-bound deletion, snapshot preserves new notices")
 
     # Launch gift access: a one-use code grants 365 days without checkout.
