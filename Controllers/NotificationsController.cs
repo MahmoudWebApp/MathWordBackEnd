@@ -16,6 +16,7 @@ namespace MathWorldAPI.Controllers;
 [Route("api/notifications/v2")]
 public sealed class NotificationsController : ControllerBase
 {
+    private const string DismissedDaily = "daily-dismissed";
     private readonly AppDbContext _db;
     private readonly NotificationStreamBroker _stream;
     public NotificationsController(AppDbContext db, NotificationStreamBroker stream)
@@ -133,7 +134,7 @@ public sealed class NotificationsController : ControllerBase
         var day=now.Date;
         var next=day.AddDays(1);
         const string type="daily-challenge";
-        var today=_db.UserNotifications.Where(n=>n.UserId==userId&&n.Type==type&&n.CreatedAtUtc>=day&&n.CreatedAtUtc<next);
+        var today=_db.UserNotifications.Where(n=>n.UserId==userId&&(n.Type==type||n.Type==DismissedDaily)&&n.CreatedAtUtc>=day&&n.CreatedAtUtc<next);
         if(await today.AnyAsync(ct))return;
         var student=await _db.Users.AsNoTracking().SingleOrDefaultAsync(u=>u.Id==userId&&u.IsActive&&u.Role=="Student",ct);
         if(student is null||!PremiumEntitlement.IsActive(student)||student.CurrentStageId is null)return;
@@ -185,7 +186,7 @@ public sealed class NotificationsController : ControllerBase
         var cutoff = DateTime.UtcNow.AddDays(-30);
         var count = await _db.UserNotifications.AsNoTracking()
             .CountAsync(x => x.UserId == userId.Value &&
-                             x.ReadAtUtc == null && x.CreatedAtUtc >= cutoff, ct);
+                             x.ReadAtUtc == null && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff, ct);
         return Ok(LanguageHelper.SuccessResponse(
             new { UnreadCount = count }, "Success",
             LanguageHelper.GetLanguageFromRequest(Request)));
@@ -205,7 +206,7 @@ public sealed class NotificationsController : ControllerBase
 
         var cutoff = DateTime.UtcNow.AddDays(-30);
         var mine = _db.UserNotifications.AsNoTracking()
-            .Where(x => x.UserId == userId.Value && x.CreatedAtUtc >= cutoff);
+            .Where(x => x.UserId == userId.Value && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff);
         var totalCount = await mine.CountAsync(ct);
         var items = await mine.OrderByDescending(x => x.CreatedAtUtc)
             .ThenByDescending(x => x.Id).Skip(skip).Take(take)
@@ -228,7 +229,7 @@ public sealed class NotificationsController : ControllerBase
         var userId = await ActiveUserId(ct);
         if (userId is null) return Unauthorized();
         var notice = await _db.UserNotifications.FirstOrDefaultAsync(
-            x => x.Id == id && x.UserId == userId.Value, ct);
+            x => x.Id == id && x.UserId == userId.Value && x.Type != DismissedDaily, ct);
         if (notice is null) return NotFound(new { Message = "NotificationNotFound" });
         if (notice.ReadAtUtc is null)
         {
@@ -246,7 +247,7 @@ public sealed class NotificationsController : ControllerBase
         if (userId is null) return Unauthorized();
         var cutoff = DateTime.UtcNow.AddDays(-30);
         var changed = await _db.UserNotifications
-            .Where(x => x.UserId == userId.Value && x.ReadAtUtc == null && x.CreatedAtUtc >= cutoff)
+            .Where(x => x.UserId == userId.Value && x.ReadAtUtc == null && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff)
             .ExecuteUpdateAsync(setters => setters.SetProperty(
                 x => x.ReadAtUtc, DateTime.UtcNow), ct);
         if (changed > 0) _stream.Notify(userId.Value);
@@ -267,7 +268,7 @@ public sealed class NotificationsController : ControllerBase
         // Only the initial page may add a reminder before freezing the snapshot.
         if (!snapshotId.HasValue) await EnsureDailyChallengeReminder(uid.Value, ct);
         var cutoff = DateTime.UtcNow.AddDays(-30);
-        var mine = _db.UserNotifications.AsNoTracking().Where(x => x.UserId == uid.Value && x.CreatedAtUtc >= cutoff);
+        var mine = _db.UserNotifications.AsNoTracking().Where(x => x.UserId == uid.Value && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff);
         var snapshot = snapshotId ?? (await mine.MaxAsync(x => (long?)x.Id, ct) ?? 0);
         var bounded = mine.Where(x => x.Id <= snapshot);
         var total = await bounded.CountAsync(ct);
@@ -302,7 +303,20 @@ public sealed class NotificationsController : ControllerBase
         var mine = _db.UserNotifications.Where(x => x.UserId == uid.Value &&
             x.CreatedAtUtc >= cutoff && x.Id <= input.SnapshotId);
         if (!input.All) mine = mine.Where(x => ids.Contains(x.Id));
-        var deleted = await mine.ExecuteDeleteAsync(ct);
+        // Retain only a day marker so a refresh cannot recreate a dismissed reminder.
+        var now = DateTime.UtcNow;
+        await using var tx = await _db.Database.BeginTransactionAsync(ct);
+        var dismissed = await mine.Where(x => x.Type == "daily-challenge" && x.CreatedAtUtc >= now.Date)
+            .ExecuteUpdateAsync(set => set
+                .SetProperty(x => x.Type, DismissedDaily)
+                .SetProperty(x => x.ReadAtUtc, now)
+                .SetProperty(x => x.TitleAr, string.Empty)
+                .SetProperty(x => x.TitleEn, string.Empty)
+                .SetProperty(x => x.BodyAr, string.Empty)
+                .SetProperty(x => x.BodyEn, string.Empty)
+                .SetProperty(x => x.TargetPath, (string?)null), ct);
+        var deleted = dismissed + await mine.Where(x => x.Type != DismissedDaily).ExecuteDeleteAsync(ct);
+        await tx.CommitAsync(ct);
         if (deleted > 0) _stream.Notify(uid.Value);
         return Ok(LanguageHelper.SuccessResponse(new { DeletedCount = deleted },
             "Success", LanguageHelper.GetLanguageFromRequest(Request)));
