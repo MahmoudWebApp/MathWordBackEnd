@@ -51,7 +51,7 @@ public sealed class StudentAchievementsController : ControllerBase
         var activeStages=_db.UserProgresses.AsNoTracking().Where(p=>p.UserId==userId&&p.IsSolved)
             .Select(p=>new{StageId=p.Problem.StageId, p.ProblemId}).Distinct().Select(p=>p.StageId);
         var permanentStages=_db.PermanentProblemAchievements.AsNoTracking().Where(p=>p.UserId==userId)
-            .Select(p=>p.StageId);
+            .Select(p=>new{p.StageId,p.ProblemId}).Distinct().Select(p=>p.StageId);
         var solvedByStage = await (permanentEnabled?permanentStages:activeStages)
             .GroupBy(p => p)
             .Select(g => new { StageId = g.Key, Solved = g.Count() })
@@ -63,8 +63,8 @@ public sealed class StudentAchievementsController : ControllerBase
         // First two stage milestones are Free; advanced ones are Premium.
         var badges = Milestones.Select((m, index) => StudentBadgeRules.Create(
             $"stage_{stageId}_{m.Key}",m.TitleAr,m.TitleEn,m.Count,solved,index < 2 || allBadgesEnabled,
-            "solved","medal",$"حل {m.Count} مسألة مختلفة في المرحلة الحالية.",
-            $"Solve {m.Count} distinct problems in the current stage.")).ToList();
+            "solved","medal",$"حل {m.Count} مسألة مختلفة ضمن المرحلة الحالية بكل مساراتها، بما فيها الحلول السابقة.",
+            $"Solve {m.Count} distinct problems across all tracks in this stage, including prior solves.")).ToList();
 
         // Record the threshold crossing from the same history used for the badge.
         // This is not a Premium activation or historical badge-unlock timestamp.
@@ -75,8 +75,8 @@ public sealed class StudentAchievementsController : ControllerBase
             var dates=permanentEnabled
                 ? await _db.PermanentProblemAchievements.AsNoTracking()
                     .Where(p=>p.UserId==userId&&p.StageId==stageId)
-                    .OrderBy(p=>p.EarnedAtUtc).ThenBy(p=>p.ProblemId)
-                    .Take(Milestones.Max(m=>m.Count)).Select(p=>(DateTime?)p.EarnedAtUtc).ToListAsync(ct)
+                    .GroupBy(p=>p.ProblemId).Select(g=>g.Min(p=>(DateTime?)p.EarnedAtUtc)).OrderBy(d=>d)
+                    .Take(Milestones.Max(m=>m.Count)).ToListAsync(ct)
                 : await _db.UserProgresses.AsNoTracking()
                     .Where(p=>p.UserId==userId&&p.IsSolved&&p.Problem.StageId==stageId)
                     .GroupBy(p=>p.ProblemId)
