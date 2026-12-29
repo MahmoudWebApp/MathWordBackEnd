@@ -10,11 +10,22 @@ internal static class DutchSystemCopy
 {
     internal const string AnonymousLearner = "Leerling";
 
+    internal static string NormalizeLocale(string? locale) =>
+        locale switch
+        {
+            _ when locale is not null && (string.Equals(locale, "nl", StringComparison.OrdinalIgnoreCase) || string.Equals(locale, "nl-NL", StringComparison.OrdinalIgnoreCase)) => "nl",
+            _ when locale is not null && (string.Equals(locale, "en", StringComparison.OrdinalIgnoreCase) || locale.StartsWith("en-", StringComparison.OrdinalIgnoreCase) || locale.StartsWith("en_", StringComparison.OrdinalIgnoreCase)) => "en",
+            _ => "ar"
+        };
+
     internal sealed record NotificationText(string Title, string Body);
 
     private static readonly Dictionary<string, NotificationText> NotificationsByEnglishTitle =
         new(StringComparer.Ordinal)
         {
+            ["Daily challenge"] = new(
+                "Dagelijkse uitdaging",
+                "Oefen vandaag met de opgaven van je leerjaar of niveau en zet je voortgang voort."),
             ["Premium expired"] = new(
                 "Premium verlopen",
                 "Je prestaties blijven bewaard. Bekijk je abonnement in je account."),

@@ -187,9 +187,11 @@ public sealed class NotificationsController : ControllerBase
         var count = await _db.UserNotifications.AsNoTracking()
             .CountAsync(x => x.UserId == userId.Value &&
                              x.ReadAtUtc == null && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff, ct);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         return Ok(LanguageHelper.SuccessResponse(
-            new { UnreadCount = count }, "Success",
-            LanguageHelper.GetLanguageFromRequest(Request)));
+            new { UnreadCount = count }, "Success", responseLanguage));
     }
 
     // The inbox shows the latest 30 days. A read event never deletes a notice.
@@ -208,19 +210,34 @@ public sealed class NotificationsController : ControllerBase
         var mine = _db.UserNotifications.AsNoTracking()
             .Where(x => x.UserId == userId.Value && x.Type != DismissedDaily && x.CreatedAtUtc >= cutoff);
         var totalCount = await mine.CountAsync(ct);
-        var items = await mine.OrderByDescending(x => x.CreatedAtUtc)
+        var rawItems = await mine.OrderByDescending(x => x.CreatedAtUtc)
             .ThenByDescending(x => x.Id).Skip(skip).Take(take)
             .Select(x => new {
                 x.Id, x.Type, x.TitleAr, x.TitleEn, x.BodyAr, x.BodyEn,
                 x.TargetPath, x.CreatedAtUtc, x.ReadAtUtc
             }).ToListAsync(ct);
         var unread = await mine.CountAsync(x => x.ReadAtUtc == null, ct);
+        var dutchRequested = DutchContent.Requested(HttpContext);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (dutchRequested)
+            Response.Headers.ContentLanguage = "nl-NL";
+        object items = dutchRequested
+            ? rawItems.Select(x =>
+            {
+                var nl = DutchSystemCopy.LocalizeNotification(x.TitleEn);
+                return new {
+                    x.Id, x.Type, x.TitleAr, x.TitleEn, x.BodyAr, x.BodyEn,
+                    TitleNl = nl?.Title, BodyNl = nl?.Body,
+                    x.TargetPath, x.CreatedAtUtc, x.ReadAtUtc
+                };
+            }).ToArray()
+            : rawItems;
 
         return Ok(LanguageHelper.SuccessResponse(
             new { Items = items, UnreadCount = unread,
-                TotalCount = totalCount, HasMore = skip + items.Count < totalCount,
+                TotalCount = totalCount, HasMore = skip + rawItems.Count < totalCount,
                 Skip = skip, Take = take },
-            "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+            "Success", responseLanguage));
     }
 
     [HttpPut("{id:long}/read")]
@@ -283,9 +300,22 @@ public sealed class NotificationsController : ControllerBase
             .Take(6).Select(x => new { x.Id, x.Type, x.TitleAr, x.TitleEn, x.BodyAr, x.BodyEn,
                 x.TargetPath, x.CreatedAtUtc, x.ReadAtUtc }).ToListAsync(ct);
         var unread = await mine.CountAsync(x => x.ReadAtUtc == null, ct);
-        return Ok(LanguageHelper.SuccessResponse(new { Items = rows.Take(5).ToArray(),
+        var dutchRequested = DutchContent.Requested(HttpContext);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (dutchRequested)
+            Response.Headers.ContentLanguage = "nl-NL";
+        object items = dutchRequested
+            ? rows.Take(5).Select(x =>
+            {
+                var nl = DutchSystemCopy.LocalizeNotification(x.TitleEn);
+                return new { x.Id, x.Type, x.TitleAr, x.TitleEn, x.BodyAr, x.BodyEn,
+                    TitleNl = nl?.Title, BodyNl = nl?.Body,
+                    x.TargetPath, x.CreatedAtUtc, x.ReadAtUtc };
+            }).ToArray()
+            : rows.Take(5).ToArray();
+        return Ok(LanguageHelper.SuccessResponse(new { Items = items,
             SnapshotId = snapshot, TotalCount = total, HasMore = rows.Count > 5, UnreadCount = unread },
-            "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+            "Success", responseLanguage));
     }
 
     public sealed record DeleteNoticesInput(bool All, long SnapshotId, long[]? Ids);
@@ -318,7 +348,10 @@ public sealed class NotificationsController : ControllerBase
         var deleted = dismissed + await mine.Where(x => x.Type != DismissedDaily).ExecuteDeleteAsync(ct);
         await tx.CommitAsync(ct);
         if (deleted > 0) _stream.Notify(uid.Value);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         return Ok(LanguageHelper.SuccessResponse(new { DeletedCount = deleted },
-            "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+            "Success", responseLanguage));
     }
 }

@@ -98,6 +98,8 @@ public sealed class StudentAchievementsController : ControllerBase
         // stage-only activity as belonging to a particular grade.
         var tracks=HttpContext.RequestServices.GetRequiredService<LearningTrackService>();
         var track=await tracks.ActiveAsync(student.CurrentStageId,student.CurrentTrackId,ct);
+        int? trackIdForNl = null;
+        string? trackNameEnForNl = null;
         if(student.CurrentStageId.HasValue&&(!tracks.Enabled||track is not null))
         {
             // Resolve the exact published track membership once per request.
@@ -111,6 +113,8 @@ public sealed class StudentAchievementsController : ControllerBase
                 scope=scope.Where(p=>validIds.Contains(p.Id));
             }
             var trackId=track?.Id;
+            trackIdForNl = trackId;
+            trackNameEnForNl = track?.NameEn;
             var practiceScope=trackId??0;
             var ordinary=_db.ProblemAttempts.AsNoTracking().Where(a=>a.UserId==userId&&a.PracticeScopeId==practiceScope&&
                 scope.Any(p=>p.Id==a.ProblemId));
@@ -152,6 +156,28 @@ public sealed class StudentAchievementsController : ControllerBase
         }
 
         var next = badges.FirstOrDefault(m => m.Unit=="solved"&&m.IsAvailable && !m.Earned);
+        if (DutchContent.Requested(HttpContext))
+        {
+            var trackNl = trackIdForNl.HasValue
+                ? (await DutchContent.Labels(HttpContext, _db, "LearningTracks", [trackIdForNl.Value])).GetValueOrDefault(trackIdForNl.Value)?.Name
+                : null;
+            var scopeLabelNl = trackNl ?? trackNameEnForNl ?? "huidige niveau";
+            badges = badges.Select(b =>
+            {
+                var suffix = b.Key.StartsWith($"stage_{stageId}_", StringComparison.Ordinal)
+                    ? b.Key[$"stage_{stageId}_".Length..]
+                    : b.Key.StartsWith("track_", StringComparison.Ordinal)
+                        ? string.Join('_', b.Key.Split('_').Skip(2))
+                        : b.Key;
+                var descKey = Milestones.Any(m => m.Key == suffix) ? "milestone" : suffix;
+                return b with
+                {
+                    TitleNl = DutchSystemCopy.BadgeTitle(suffix, b.TitleEn),
+                    DescriptionNl = DutchSystemCopy.BadgeDescription(descKey, b.RequiredSolved, b.DescriptionEn, scopeLabelNl)
+                };
+            }).ToList();
+            Response.Headers.ContentLanguage = "nl-NL";
+        }
         return Ok(new
         {
             StageId = stageId,

@@ -784,6 +784,160 @@ Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl(verificationCode,f
 Assert(PremiumAnalyticsPdfExporter.CertificateVerificationUrl("invalid",true)==null,"Invalid verification code must not produce a QR.");
 Console.WriteLine("PASS: certificate QR route and invalid code handling.");
 
+// Phase 3: StudentBadge optional Dutch JSON compatibility & 3-locale exports/certificates.
+{
+    var badgeBase = StudentBadgeRules.Create("stage_1_first_step", "الخطوة الأولى", "First Step", 1, 1, true, "solved", "medal", "حل مسألة.", "Solve 1 problem.");
+    var baseJson = JsonSerializer.Serialize(badgeBase);
+    Assert(!baseJson.Contains("TitleNl", StringComparison.Ordinal) &&
+           !baseJson.Contains("DescriptionNl", StringComparison.Ordinal) &&
+           baseJson.Contains("\"TitleAr\"", StringComparison.Ordinal) &&
+           baseJson.Contains("\"TitleEn\"", StringComparison.Ordinal),
+        "StudentBadge must omit TitleNl/DescriptionNl when null to preserve AR/EN JSON contracts.");
+    var badgeNl = badgeBase with { TitleNl = "Eerste stap", DescriptionNl = "Los 1 opgave op." };
+    var nlJson = JsonSerializer.Serialize(badgeNl);
+    Assert(nlJson.Contains("\"TitleNl\":\"Eerste stap\"", StringComparison.Ordinal) &&
+           nlJson.Contains("\"DescriptionNl\":\"Los 1 opgave op.\"", StringComparison.Ordinal) &&
+           nlJson.Contains("\"TitleAr\"", StringComparison.Ordinal) &&
+           nlJson.Contains("\"TitleEn\"", StringComparison.Ordinal),
+        "StudentBadge must emit TitleNl/DescriptionNl when populated without removing AR/EN keys.");
+
+    var nlLines = PremiumAnalyticsReportContext.Lines(workbookReport, "nl");
+    Assert(nlLines.Any(l => l.StartsWith("Onderwijsniveau:", StringComparison.Ordinal)) &&
+           nlLines.Any(l => l.StartsWith("Periode (UTC):", StringComparison.Ordinal)) &&
+           nlLines.Any(l => l.Contains("Opgelost", StringComparison.Ordinal)),
+        "Report context lines must render Dutch chrome for locale 'nl'.");
+    Assert(PremiumAnalyticsReportContext.Lines(workbookReport, true)[0].StartsWith("المرحلة:", StringComparison.Ordinal) &&
+           PremiumAnalyticsReportContext.Lines(workbookReport, false)[0].StartsWith("Stage:", StringComparison.Ordinal),
+        "Report context bool overloads must preserve AR/EN output.");
+
+    var nlSampleDir = Environment.GetEnvironmentVariable("MATHWORLD_NL_SAMPLE_DIR");
+    void SaveNlSample(string fileName, byte[] data)
+    {
+        if (string.IsNullOrWhiteSpace(nlSampleDir)) return;
+        Directory.CreateDirectory(nlSampleDir);
+        File.WriteAllBytes(Path.Combine(nlSampleDir, fileName), data);
+    }
+
+    var nlAnalyticsXlsx = PremiumAnalyticsXlsxExporter.Create(workbookReport, "nl");
+    using (var wb = new ClosedXML.Excel.XLWorkbook(new MemoryStream(nlAnalyticsXlsx)))
+    {
+        Assert(wb.Worksheets.Count == 2, "Dutch analytics workbook must have 2 sheets.");
+        var s = wb.Worksheet(1);
+        Assert(!s.RightToLeft && !wb.Worksheet(2).RightToLeft, "Dutch analytics sheets must be LTR.");
+        Assert(s.Cell("A12").GetString() == "Onderwijsniveau" &&
+               s.Cell("B12").GetString() == "Categorie" &&
+               s.Cell("K12").GetString() == "Tijd (seconden)",
+            "Dutch analytics headers must use native Dutch labels.");
+        Assert(s.Cell("A13").GetString() == "Stage one" &&
+               s.Cell("B13").GetString() == "Arithmetic",
+            "Dutch analytics falls back to English stage/category names when no Dutch DB columns exist.");
+        Assert(s.Cell("D14").GetDouble() == 1 && s.Cell("K14").GetDouble() == 42,
+            "Dutch analytics numeric totals must match report data.");
+    }
+    SaveNlSample("analytics-nl.xlsx", nlAnalyticsXlsx);
+
+    var nlAnalyticsPdf = PremiumAnalyticsPdfExporter.Create(workbookReport, "nl");
+    Assert(nlAnalyticsPdf.Length > 1500 && Encoding.ASCII.GetString(nlAnalyticsPdf, 0, 5) == "%PDF-",
+        "Dutch analytics PDF must be valid PDF bytes.");
+    SaveNlSample("analytics-nl.pdf", nlAnalyticsPdf);
+
+    var nlGradeCategories = new[]
+    {
+        new CurrentGradeReportsController.GradeCategory(1, "نظرية الأعداد والأسس", "Number theory and powers", 20, 8, 8, 40.0, 13, 69.2, 9, 80),
+        new CurrentGradeReportsController.GradeCategory(2, "الجبر والدوال", "Algebra and functions", 11, 1, 1, 9.1, 1, 100.0, 1, 10)
+    };
+    var nlGradeRecent = new[]
+    {
+        new CurrentGradeReportsController.Recent(101, 1, "مسألة تجريبية", "Sample problem: breuken & machten", true, 10, new DateTime(2026, 12, 2, 9, 0, 0, DateTimeKind.Utc), "shared-practice")
+    };
+    var nlGradeReport = new CurrentGradeReportsController.GradeReport(
+        7, 2, new CurrentGradeReportsController.GradeTrack(7, "الصف السابع", "Grade seven"),
+        31, 9, 29.0, 14, 71.4, 90,
+        nlGradeCategories, nlGradeRecent, "CurrentTrack", "SharedPracticeAndRecordedTrackAttempts", "SharedStagePracticeCycle", false);
+    var nlGradePdf = PremiumAnalyticsPdfExporter.CreateGrade(nlGradeReport, "nl");
+    Assert(nlGradePdf.Length > 1500 && Encoding.ASCII.GetString(nlGradePdf, 0, 5) == "%PDF-",
+        "Dutch grade report PDF must be valid PDF bytes.");
+    SaveNlSample("grade-nl.pdf", nlGradePdf);
+
+    var nlGradeXlsx = PremiumAnalyticsXlsxExporter.CreateGrade(nlGradeReport, "nl");
+    using (var wb = new ClosedXML.Excel.XLWorkbook(new MemoryStream(nlGradeXlsx)))
+    {
+        Assert(wb.Worksheets.Count == 2, "Dutch grade workbook must have 2 sheets.");
+        var s = wb.Worksheet(1);
+        Assert(!s.RightToLeft && s.Name == "Leerjaarrapport", "Dutch grade workbook must be LTR with Dutch tab name.");
+        Assert(s.Cell("A6").GetDouble() == 9 && s.Cell("C6").GetDouble() == 31 && s.Cell("G6").GetDouble() == 90,
+            "Dutch grade workbook metrics must match DTO.");
+        Assert(wb.Worksheet(2).Cell("B2").GetString() == "Juist",
+            "Dutch grade recent attempts must render 'Juist' for correct answers.");
+    }
+    SaveNlSample("grade-nl.xlsx", nlGradeXlsx);
+
+    var nlExam = new CustomExam
+    {
+        StageId = 1, TitleAr = "الصف الأول — الأعداد", TitleEn = "Grade one — Numbers & Operations",
+        CertificateStudentName = "Sanne de Vries — België & één", Score = 4, Total = 5, PassPercent = 70,
+        FinishedAtUtc = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc), VerificationCode = new string('c', 32)
+    };
+    var nlCompletion = new LearningCertificate
+    {
+        StageId = 2, StudentName = "Sanne de Vries — België & één",
+        TitleAr = "الأعداد والجبر", TitleEn = "Numbers and algebra", TotalProblems = 20, RequiredSkills = 4,
+        IssuedAtUtc = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc), VerificationCode = new string('d', 32)
+    };
+    var nlExamCertPdf = PremiumAnalyticsPdfExporter.CreateExamCertificate(nlExam, "nl");
+    var nlCompletionCertPdf = PremiumAnalyticsPdfExporter.CreateCertificate(nlCompletion, "nl");
+    Assert(nlExamCertPdf.Length > 1500 && Encoding.ASCII.GetString(nlExamCertPdf, 0, 5) == "%PDF-" &&
+           nlCompletionCertPdf.Length > 1500 && Encoding.ASCII.GetString(nlCompletionCertPdf, 0, 5) == "%PDF-",
+        "Dutch exam and completion certificates must be valid PDF bytes.");
+    SaveNlSample("certificate-exam-nl.pdf", nlExamCertPdf);
+    SaveNlSample("certificate-completion-nl.pdf", nlCompletionCertPdf);
+
+    var problemDocArDefault = new ProblemDocument("عنوان", "سؤال", "حل", "مرحلة", "فئة", 10,
+        [new("1", true), new("2", false), new("3", false), new("4", false)], null, true);
+    var problemDocEnDefault = problemDocArDefault with { Arabic = false };
+    Assert(problemDocArDefault.EffectiveLocale == "ar" && problemDocEnDefault.EffectiveLocale == "en",
+        "ProblemDocument.EffectiveLocale must preserve Arabic bool when Locale is null.");
+
+    var problemDocNl = new ProblemDocument(
+        "Vergelijkingen & breuken — één",
+        "Los de vergelijking op: $2x + 3 = 11$. Wat is de waarde van $x$? Let op: reële getallen en België-notatie test (ë, é, ï, ü).",
+        "Trek eerst $3$ af aan beide kanten: $2x = 8$. Deel daarna door $2$: $x = 4$. Controle: $2(4) + 3 = 11$.",
+        "Onderbouw",
+        "Algebra (EN fallback)",
+        15,
+        [new("$x = 4$", true), new("$x = 5$", false), new("$x = 7$", false), new("$x = 14$", false)],
+        null,
+        false,
+        Locale: "nl");
+    Assert(problemDocNl.EffectiveLocale == "nl", "ProblemDocument.EffectiveLocale must resolve 'nl'.");
+    var nlProblemPdf = ProblemDocumentExporter.Create(problemDocNl, "pdf", CancellationToken.None);
+    var nlProblemDocx = ProblemDocumentExporter.Create(problemDocNl, "docx", CancellationToken.None);
+    Assert(nlProblemPdf.Length > 1500 && Encoding.ASCII.GetString(nlProblemPdf, 0, 5) == "%PDF-",
+        "Dutch problem PDF must be valid PDF bytes.");
+    using (var zip = new ZipArchive(new MemoryStream(nlProblemDocx), ZipArchiveMode.Read))
+    {
+        var docEntry = zip.GetEntry("word/document.xml");
+        Assert(docEntry is not null, "Dutch DOCX must contain word/document.xml.");
+        using var reader = new StreamReader(docEntry!.Open(), Encoding.UTF8);
+        var xmlText = reader.ReadToEnd();
+        Assert(xmlText.Contains("w:val=\"nl-NL\"", StringComparison.Ordinal) &&
+               xmlText.Contains("w:bidi=\"nl-NL\"", StringComparison.Ordinal) &&
+               !xmlText.Contains("<w:bidi/>", StringComparison.Ordinal) &&
+               xmlText.Contains("MathSuper — Vraag en oplossing", StringComparison.Ordinal) &&
+               xmlText.Contains("Vraag", StringComparison.Ordinal) &&
+               xmlText.Contains("Opties", StringComparison.Ordinal) &&
+               xmlText.Contains("Oplossing", StringComparison.Ordinal) &&
+               xmlText.Contains("Juist", StringComparison.Ordinal) &&
+               xmlText.Contains("ë, é, ï, ü", StringComparison.Ordinal),
+            "Dutch DOCX must use nl-NL LTR OOXML metadata, Dutch headings, 'Juist', and intact diacritics.");
+        foreach (var entry in zip.Entries.Where(e => e.FullName.EndsWith(".xml") || e.FullName.EndsWith(".rels")))
+            using (var xml = entry.Open()) XDocument.Load(xml);
+    }
+    SaveNlSample("problem-nl.pdf", nlProblemPdf);
+    SaveNlSample("problem-nl.docx", nlProblemDocx);
+}
+Console.WriteLine("PASS: Phase 3 Dutch StudentBadge JSON compatibility, report context, and 3-locale PDF/XLSX/DOCX/certificate exports.");
+
 
 foreach (var (method, route, action) in new[]
 {

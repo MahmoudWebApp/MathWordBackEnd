@@ -26,7 +26,8 @@ public sealed class PremiumProblemExportController(
     [EnableRateLimiting("solution-preview")]
     public async Task<IActionResult> Get(int problemId, [FromQuery] string? language, [FromQuery] string? format, CancellationToken ct)
     {
-        if (problemId <= 0 || language is not ("ar" or "en") ||
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(configuration);
+        if (problemId <= 0 || (language is not ("ar" or "en") && !(language == "nl" && dutchEnabled)) ||
             (format is not null && format is not ("pdf" or "docx")) ||
             (Request.Path.Value?.EndsWith("/export", StringComparison.OrdinalIgnoreCase) == true && format is null))
             return BadRequest(new { Message = "InvalidExportRequest" });
@@ -101,10 +102,27 @@ public sealed class PremiumProblemExportController(
                 altTextAr = diagram.AltTextAr, altTextEn = diagram.AltTextEn
             };
         }
+        var nl = language == "nl";
+        var visualLocale = nl ? "en" : language!;
+        var dutchProblem = nl ? await DutchContent.Problem(HttpContext, db, problemId) : null;
+        var dutchStages = nl ? await DutchContent.Labels(HttpContext, db, "EducationalStages", [problem.StageId]) : null;
+        var dutchCategories = nl ? await DutchContent.Labels(HttpContext, db, "Categories", [problem.CategoryId]) : null;
+        var title = !string.IsNullOrWhiteSpace(dutchProblem?.Title) ? dutchProblem.Title : source.Title;
+        var question = !string.IsNullOrWhiteSpace(dutchProblem?.Question) ? dutchProblem.Question : source.Question;
+        var solution = !string.IsNullOrWhiteSpace(dutchProblem?.Solution) ? dutchProblem.Solution : source.Solution;
+        var stage = dutchStages?.GetValueOrDefault(problem.StageId)?.Name is { Length: > 0 } stageNl ? stageNl : source.Stage;
+        var category = dutchCategories?.GetValueOrDefault(problem.CategoryId)?.Name is { Length: > 0 } categoryNl ? categoryNl : source.Category;
+        var options = source.Options.Select(o => new
+        {
+            LatexCode = dutchProblem?.Options.TryGetValue(o.Id, out var optNl) == true && !string.IsNullOrWhiteSpace(optNl)
+                ? optNl : o.LatexCode,
+            o.IsCorrect
+        }).ToList();
+
         var fingerprint=ProblemVisualReader.ContentFingerprint(source.TitleAr,source.TitleEn,source.QuestionTextAr,source.QuestionTextEn,source.DetailedSolutionAr,source.DetailedSolutionEn,
             source.Options.Select(o=>(o.Id,o.Order,(string?)o.LatexCode,o.IsCorrect)));
-        var questionVisual=await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"question",language,ct,expectedContentFingerprint:fingerprint);
-        var solutionVisual=await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"solution",language,ct,expectedContentFingerprint:fingerprint);
+        var questionVisual=DutchContent.Visual(dutchProblem, await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"question",visualLocale,ct,expectedContentFingerprint:fingerprint));
+        var solutionVisual=DutchContent.Visual(dutchProblem, await ProblemVisualReader.ReadAsync(db,configuration,logger,problemId,"solution",visualLocale,ct,expectedContentFingerprint:fingerprint));
         // A document must not silently omit an essential known figure.
         if(configuration.GetValue<bool>("ContentVisuals:Enabled")&&
             ((ProblemVisualCatalog.Contains(problemId,"question")&&questionVisual is null)||(ProblemVisualCatalog.Contains(problemId,"solution")&&solutionVisual is null)))
@@ -115,10 +133,11 @@ public sealed class PremiumProblemExportController(
                 return StatusCode(429, new { Message = "ExportBusy" });
             try
             {
-                var data = new ProblemDocument(source.Title,source.Question,source.Solution,
-                    source.Stage,source.Category,source.Points,
-                    source.Options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn,questionVisual,solutionVisual);
+                var data = new ProblemDocument(title,question,solution,
+                    stage,category,source.Points,
+                    options.Select(o=>new ProblemDocumentOption(o.LatexCode,o.IsCorrect)).ToArray(),geometry,ar,diagram is null?null:ar?diagram.AltTextAr:diagram.AltTextEn,questionVisual,solutionVisual,language);
                 var bytes = ProblemDocumentExporter.Create(data,format,ct);
+                if (nl) Response.Headers.ContentLanguage = "nl-NL";
                 return File(bytes,format=="pdf" ? "application/pdf" :
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                     $"MathSuper-question-{problemId}-{language}.{format}");
@@ -133,7 +152,8 @@ public sealed class PremiumProblemExportController(
             }
             finally { RenderSlot.Release(); }
         }
-        return Ok(new { Language = language, source.Title, source.Question, source.Solution,
-            source.Stage, source.Category, source.Points, Options=source.Options.Select(o=>new{o.LatexCode,o.IsCorrect}), Diagram = scene, QuestionVisual=questionVisual, SolutionVisual=solutionVisual });
+        if (nl) Response.Headers.ContentLanguage = "nl-NL";
+        return Ok(new { Language = language, Title = title, Question = question, Solution = solution,
+            Stage = stage, Category = category, source.Points, Options=options, Diagram = scene, QuestionVisual=questionVisual, SolutionVisual=solutionVisual });
     }
 }

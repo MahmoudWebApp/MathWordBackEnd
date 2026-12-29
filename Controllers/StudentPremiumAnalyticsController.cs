@@ -134,7 +134,8 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     public async Task<IActionResult> ExportXlsx([FromQuery] ReportFilter filter,[FromQuery] string lang = "ar",
         CancellationToken ct = default)
     {
-        if (lang != "ar" && lang != "en")
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>());
+        if (lang != "ar" && lang != "en" && !(lang == "nl" && dutchEnabled))
             return BadRequest(new { Message = "InvalidReportLanguage" });
         var userId = await PremiumStudentId(ct);
         if (userId.Status is not null) return userId.Status;
@@ -145,9 +146,10 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         var invalid=await ValidateFilter(filter,ct);
         if(invalid!=null)return invalid;
         var report = await BuildReport(userId.Id!.Value, filter, ct);
-        var bytes = PremiumAnalyticsXlsxExporter.Create(report, lang == "ar");
+        var bytes = PremiumAnalyticsXlsxExporter.Create(report, lang);
         Response.Headers.CacheControl = "no-store";
         Response.Headers["X-Content-Type-Options"] = "nosniff";
+        if (lang == "nl") Response.Headers.ContentLanguage = "nl-NL";
         return File(bytes,
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "mathworld-premium-analytics.xlsx");
@@ -162,7 +164,8 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
     public async Task<IActionResult> ExportPdf([FromQuery] ReportFilter filter,[FromQuery] string lang = "ar",
         CancellationToken ct = default)
     {
-        if (lang != "ar" && lang != "en")
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>());
+        if (lang != "ar" && lang != "en" && !(lang == "nl" && dutchEnabled))
             return BadRequest(new { Message = "InvalidReportLanguage" });
         var userId = await PremiumStudentId(ct);
         if (userId.Status is not null) return userId.Status;
@@ -173,9 +176,10 @@ public sealed class StudentPremiumAnalyticsController : ControllerBase
         var invalid=await ValidateFilter(filter,ct);
         if(invalid!=null)return invalid;
         var report = await BuildReport(userId.Id!.Value, filter, ct);
-        var bytes = PremiumAnalyticsPdfExporter.Create(report, lang == "ar");
+        var bytes = PremiumAnalyticsPdfExporter.Create(report, lang);
         Response.Headers.CacheControl = "no-store";
         Response.Headers["X-Content-Type-Options"] = "nosniff";
+        if (lang == "nl") Response.Headers.ContentLanguage = "nl-NL";
         return File(bytes, "application/pdf", "mathworld-premium-analytics-" + lang + ".pdf");
     }
 

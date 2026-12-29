@@ -343,6 +343,39 @@ Assert(!errNl.Success && errNl.StatusCode == 400 && errNl.Message == "Ongeldig v
         DutchSystemCopy.ExportLabel("correct", "Correct") == "Juist" &&
         DutchSystemCopy.ExportLabel("incorrect", "Incorrect") == "Onjuist",
         "Dutch certificate and export label catalogs complete");
+
+    Assert(DutchSystemCopy.LocalizeNotification("Daily challenge")?.Title == "Dagelijkse uitdaging" &&
+        !string.IsNullOrWhiteSpace(DutchSystemCopy.LocalizeNotification("Daily challenge")?.Body),
+        "Dutch daily-challenge notification localized");
+
+    Assert(DutchSystemCopy.NormalizeLocale("nl") == "nl" &&
+        DutchSystemCopy.NormalizeLocale("nl-NL") == "nl" &&
+        DutchSystemCopy.NormalizeLocale("NL-nl") == "nl" &&
+        DutchSystemCopy.NormalizeLocale("en") == "en" &&
+        DutchSystemCopy.NormalizeLocale("en-GB") == "en" &&
+        DutchSystemCopy.NormalizeLocale("en_US") == "en" &&
+        DutchSystemCopy.NormalizeLocale("ar") == "ar" &&
+        DutchSystemCopy.NormalizeLocale("fr") == "ar" &&
+        DutchSystemCopy.NormalizeLocale("nl-BE") == "ar" &&
+        DutchSystemCopy.NormalizeLocale("nlx") == "ar" &&
+        DutchSystemCopy.NormalizeLocale(null) == "ar",
+        "DutchSystemCopy.NormalizeLocale matches nl/nl-NL and en/en-* strictly");
+
+    var expectedBadgeKeys = new[]
+    {
+        "first_step", "getting_started", "steady_solver", "problem_explorer",
+        "century_club", "number_master", "math_champion", "legend",
+        "all_stages_explorer", "grade_scholar", "stage_scholar",
+        "grade_champion", "stage_champion", "grade_master", "stage_master",
+        "category_expert", "multi_skilled", "perfect_solver",
+        "week_streak", "month_streak",
+        "first-practice", "first-daily", "seven-daily-days", "persistence"
+    };
+    Assert(expectedBadgeKeys.All(k => DutchSystemCopy.BadgeTitleCatalog.ContainsKey(k)),
+        "Dutch badge catalog covers all StudentAchievements and LearningSessions badge keys");
+
+    Assert(!LaunchFeatureFlags.IsDutchContentEnabled(new ConfigurationBuilder().Build()),
+        "Dutch content preview stays disabled by default when unconfigured");
 }
 
 

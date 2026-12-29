@@ -14,7 +14,13 @@ namespace MathWorldAPI.Services;
 
 public sealed record ProblemDocumentOption(string Latex, bool Correct);
 public sealed record ProblemDocument(string Title,string Question,string Solution,string Stage,string Category,
-    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null,ProblemVisualDto? QuestionVisual=null,ProblemVisualDto? SolutionVisual=null);
+    int Points,ProblemDocumentOption[] Options,JsonElement? Geometry,bool Arabic,string? GeometryAltText=null,ProblemVisualDto? QuestionVisual=null,ProblemVisualDto? SolutionVisual=null,
+    string? Locale=null)
+{
+    public string EffectiveLocale => string.IsNullOrWhiteSpace(Locale)
+        ? (Arabic ? "ar" : "en")
+        : DutchSystemCopy.NormalizeLocale(Locale);
+}
 
 /// <summary>On-demand, bounded document output; text stays selectable/editable and equations are rendered.</summary>
 public static class ProblemDocumentExporter
@@ -221,12 +227,14 @@ public static class ProblemDocumentExporter
     {
         if(data.Question.Length>5000||data.Solution.Length>12000||data.Options.Length!=4)
             throw new InvalidDataException("Export exceeds document limits");
-        var ar=data.Arabic;
-        string T(string a,string e)=>ar?a:e;
+        var locale=data.EffectiveLocale;
+        var ar=locale=="ar";
+        var nl=locale=="nl";
+        string T(string a,string e,string n)=>ar?a:nl?n:e;
         var items=new List<Part>{Picture(Resource("MathWorld.Brand.Logo.png"),"MathSuper",34,34,1),
-            new(T("MathSuper — السؤال والحل","MathSuper — Question and solution"),Purple,true),
-            new(data.Stage+"  •  "+data.Category+"  •  "+T("النقاط: ","Points: ")+data.Points.ToString(CultureInfo.InvariantCulture)),
-            new(T("السؤال","Question"),Purple,true)};
+            new(T("MathSuper — السؤال والحل","MathSuper — Question and solution","MathSuper — Vraag en oplossing"),Purple,true),
+            new(data.Stage+"  •  "+data.Category+"  •  "+T("النقاط: ","Points: ",DutchSystemCopy.ExportLabel("points","Points")+": ")+data.Points.ToString(CultureInfo.InvariantCulture)),
+            new(T("السؤال","Question","Vraag"),Purple,true)};
         void Rich(string value)
         {
             var line=new System.Text.StringBuilder();
@@ -275,13 +283,13 @@ public static class ProblemDocumentExporter
             items.Add(Diagram(scene,alt));
             if(!string.IsNullOrWhiteSpace(alt))items.Add(new Part(alt));
         }
-        items.Add(new(T("الخيارات","Options"),Purple,true));
+        items.Add(new(T("الخيارات","Options","Opties"),Purple,true));
         for(var i=0;i<data.Options.Length;i++)
         {
             var option=data.Options[i];
             items.Add(Equation(Unwrap(option.Latex.Trim())) with { OptionLabel=(i+1).ToString(CultureInfo.InvariantCulture)+".", Correct=option.Correct, Color=option.Correct?"15803D":"273345" });
         }
-        items.Add(new(T("طريقة الحل","Solution"),Purple,true));Rich(data.Solution);
+        items.Add(new(T("طريقة الحل","Solution","Oplossing"),Purple,true));Rich(data.Solution);
         if(data.SolutionVisual is { } sv){items.Add(Picture(Convert.FromBase64String(sv.PngBase64),sv.AltText,420,220,1f));items.Add(new Part(sv.AltText));}
         return items;
     }
@@ -342,11 +350,15 @@ public static class ProblemDocumentExporter
     public static byte[] Create(ProblemDocument data,string format,CancellationToken ct)
     {
         var parts=Compose(data,ct);
+        var locale=data.EffectiveLocale;
         ct.ThrowIfCancellationRequested();
-        return format=="pdf"?Pdf(parts,data.Arabic):format=="docx"?Word(parts,data.Arabic):throw new InvalidDataException("Unsupported format");
+        return format=="pdf"?Pdf(parts,locale):format=="docx"?Word(parts,locale):throw new InvalidDataException("Unsupported format");
     }
-    private static byte[] Pdf(List<Part> parts,bool ar)
+    private static byte[] Pdf(List<Part> parts,string locale)
     {
+        var ar=locale=="ar";
+        var nl=locale=="nl";
+        var correctLabel=ar?"صحيحة":nl?DutchSystemCopy.ExportLabel("correct","Correct"):"Correct";
         PremiumAnalyticsPdfExporter.EnsureFontsInitialized();
         return Document.Create(doc=>doc.Page(page=>{
             page.Size(PageSizes.A4);page.Margin(32);
@@ -363,7 +375,7 @@ public static class ProblemDocumentExporter
                             row.ConstantItem(24).AlignMiddle().Text(p.OptionLabel).Bold().FontColor("#"+p.Color);
                             if(p.Png is not null)row.RelativeItem().AlignMiddle().Width(Math.Min(p.Width,300)).Height(p.Height).Image(p.Png).FitArea();
                             else row.RelativeItem().AlignMiddle().Text(p.Text).FontColor("#"+p.Color);
-                            if(p.Correct)row.AutoItem().AlignMiddle().Text(ar?"صحيحة":"Correct").FontSize(10).Bold().FontColor("#15803D");
+                            if(p.Correct)row.AutoItem().AlignMiddle().Text(correctLabel).FontSize(10).Bold().FontColor("#15803D");
                         });
                     }
                     else if(p.Png is not null)col.Item().AlignCenter().Width(p.Width).Height(p.Height).Image(p.Png).FitArea();
@@ -378,8 +390,12 @@ public static class ProblemDocumentExporter
         })).GeneratePdf();
     }
     // A real OOXML package with image relationships, bidi paragraphs and editable text.
-    private static byte[] Word(List<Part> parts,bool ar)
+    private static byte[] Word(List<Part> parts,string locale)
     {
+        var ar=locale=="ar";
+        var nl=locale=="nl";
+        var langTag=ar?"ar":nl?"nl-NL":"en-US";
+        var correctLabel=ar?"  صحيحة":nl?"  "+DutchSystemCopy.ExportLabel("correct","Correct"):"  Correct";
         XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main",
             r="http://schemas.openxmlformats.org/officeDocument/2006/relationships",
             rel="http://schemas.openxmlformats.org/package/2006/relationships",
@@ -412,7 +428,7 @@ public static class ProblemDocumentExporter
                         new XElement(w+"color",new XAttribute(w+"val",p.Color)),
                         new XElement(w+"sz",new XAttribute(w+"val",sz)),new XElement(w+"szCs",new XAttribute(w+"val",sz)),
                         ar&&Regex.IsMatch(p.Text,@"[\u0600-\u06FF]")?new XElement(w+"rtl"):null,
-                        new XElement(w+"lang",new XAttribute(w+"val",ar?"ar":"en-US"),new XAttribute(w+"bidi",ar?"ar":"en-US"))),
+                        new XElement(w+"lang",new XAttribute(w+"val",langTag),new XAttribute(w+"bidi",langTag))),
                         new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),p.Text)));
                 }
                 else
@@ -432,7 +448,7 @@ public static class ProblemDocumentExporter
                         Extent(wp,"extent"),new XElement(wp+"docPr",new XAttribute("id",n),new XAttribute("name",name),new XAttribute("descr",p.Text)),
                         new XElement(a+"graphic",new XElement(a+"graphicData",new XAttribute("uri",pic.NamespaceName),picture))))));
                 }
-                if(p.Correct)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val","15803D"))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),ar?"  صحيحة":"  Correct")));
+                if(p.Correct)paragraph.Add(new XElement(w+"r",new XElement(w+"rPr",new XElement(w+"b"),new XElement(w+"color",new XAttribute(w+"val","15803D"))),new XElement(w+"t",new XAttribute(XNamespace.Xml+"space","preserve"),correctLabel)));
                 body.Add(paragraph);
             }
             body.Add(new XElement(w+"sectPr",new XElement(w+"pgSz",new XAttribute(w+"w",11906),new XAttribute(w+"h",16838)),
