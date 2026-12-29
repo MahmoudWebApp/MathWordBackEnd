@@ -9,3 +9,34 @@ Default off. Use a disposable PostgreSQL QA database with the matching v004 bank
 5. Check AR and EN, locked categories, incorrect and correct attempts, preview without solve, and held IDs against the same snapshot. Disable the flag to revert. No automatic migration or startup import.
 
 This preview does not translate search indexing, notifications, certificates, account messages, public images, or every application endpoint. Domains are staged for the curriculum consumer. Do not use against a changed bank without a new source comparison. No external publication is authorized.
+
+
+## Final v037 QA preview (supersedes the v018 preview for fresh databases)
+
+Use the original pinned v004/v018/v019 archives, the final v037 archive and the
+v034 source visual export. Do not run the generic SQL bundled in v037: it
+targets a different schema than the actual API.
+
+```sh
+python tools/nl022/build_v037.py <v004.zip> <v018.zip> <v019.zip> <v037.zip> <v034.zip> <new-private-file.sql>
+```
+
+The generated SQL stages 7,080 rows in the existing private schema. It validates
+6,654 problem fingerprints and option identities against the live target plus
+836 source visual references. It rejects a conflicting old preview (use a new
+disposable database). Staging does not approve any record. Previous 1,698
+staging blocks remain; all ten unresolved source review IDs are blocked
+(1,707 total including nine newly blocked). No source hold or eligibility
+metadata is changed. The 217 Dutch PNGs live in the approved problem payload,
+with 201 neutral visual scopes referencing exactly matching source bytes.
+They are delivered only through the existing reveal-authorized visual reader,
+after matching the authorized source binary. Missing/mismatched replacements
+fail closed. The separate localization fingerprint never replaces the AR/EN
+content fingerprint.
+
+Run the generated SQL twice on a disposable v004-matching PostgreSQL database;
+then run `psql -X -v ON_ERROR_STOP=1 -f tools/nl022/check_v037.sql`. Do not
+grant runtime access to the staging table. Test feature flag off, explicit
+individual QA approvals, AR/EN regression, solution reveal and stale source
+rejection. The v018-only check.sql is not appropriate for v037. Do not use any
+production connection or commit generated SQL / bank data.

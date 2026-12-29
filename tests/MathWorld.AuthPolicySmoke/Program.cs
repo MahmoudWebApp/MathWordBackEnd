@@ -405,6 +405,36 @@ Assert(!errNl.Success && errNl.StatusCode == 400 && errNl.Message == "Ongeldig v
     Assert(DutchContent.Visual(translationWithAlt, null) is null,
         "DutchContent.Visual preserves null image");
 
+    // Tiny generated fixture PNGs; no bank data in the repository.
+    const string sourcePng = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC";
+    const string dutchPng = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYGAAAAAEAAH2FzhVAAAAAElFTkSuQmCC";
+    const string sourceHash = "e878950f8091ec010cf5cc723bdea027a8539cf7147cfea199c2f666232dcd4e";
+    const string dutchHash = "c47dd9465c00e9a0c8b85e9ea58d3034a0d23b9cf926113602f3460752a4eb96";
+    var sourceVisual = visual with { PngBase64 = sourcePng, Width = 1, Height = 1 };
+    var replacement = new DutchContent.VisualAsset(sourceHash, sourceHash, dutchHash, 1, 1, dutchPng);
+    DutchContent.Translation WithVisual(DutchContent.VisualAsset asset) => translationWithAlt with
+    {
+        Visuals = new Dictionary<string, DutchContent.VisualAsset> { ["question"] = asset }
+    };
+    var localized = DutchContent.Visual(WithVisual(replacement), sourceVisual);
+    Assert(localized?.Locale == "nl" && localized.PngBase64 == dutchPng &&
+        localized.AltText == "Rechthoekige driehoek ABC", "Dutch visual replaces only authorized matching source");
+    var neutral = DutchContent.Visual(WithVisual(replacement with { Sha256 = sourceHash, PngBase64 = null }), sourceVisual);
+    Assert(neutral?.Locale == "nl" && neutral.PngBase64 == sourcePng,
+        "Dutch neutral visual reuses exact source binary");
+    Assert(DutchContent.Visual(WithVisual(replacement), null) is null,
+        "Dutch visual cannot manufacture an unrevealed source");
+    Assert(DutchContent.Visual(WithVisual(replacement), sourceVisual with { PngBase64 = dutchPng }) is null,
+        "Dutch visual rejects changed source hash");
+    Assert(DutchContent.Visual(WithVisual(replacement), sourceVisual with { AltText = "Other" }) is null,
+        "Dutch visual rejects changed source alt text");
+    Assert(DutchContent.Visual(WithVisual(replacement with { PngBase64 = "invalid!" }), sourceVisual) is null &&
+        DutchContent.Visual(WithVisual(replacement with { Width = 2 }), sourceVisual) is null &&
+        DutchContent.Visual(WithVisual(replacement with { Sha256 = sourceHash }), sourceVisual) is null,
+        "Dutch visual rejects malformed, wrong-dimension and wrong-hash bytes");
+    Assert(DutchContent.Visual(null, sourceVisual) == sourceVisual,
+        "Dutch visual leaves AR/EN source response untouched without approved Dutch translation");
+
     var translationNullAlt = new DutchContent.Translation(
         "Titel", "Vraag", "Oplossing",
         null!, null!, null!);
@@ -987,3 +1017,4 @@ sealed class StubFactory : IHttpClientFactory
     public StubFactory(StubHandler handler) => _handler = handler;
     public HttpClient CreateClient(string name) => new(_handler, disposeHandler: false);
 }
+
