@@ -61,8 +61,11 @@ public sealed class PasswordRecoveryController(PasswordRecoveryService recovery,
     public async Task<IActionResult> Forgot(ForgotRequest request, CancellationToken ct)
     {
         var language = LanguageHelper.GetLanguageFromRequest(Request);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, language);
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         var challenge = await ChallengeOrErrorAsync(
-            "forgot-password", Request.Headers[AuthCaptchaService.Header].FirstOrDefault(), language);
+            "forgot-password", Request.Headers[AuthCaptchaService.Header].FirstOrDefault(), responseLanguage);
         if (challenge != null) return challenge;
 
         var start = System.Diagnostics.Stopwatch.StartNew();
@@ -71,14 +74,14 @@ public sealed class PasswordRecoveryController(PasswordRecoveryService recovery,
         var remaining = TimeSpan.FromMilliseconds(250) - start.Elapsed;
         if (remaining > TimeSpan.Zero) await Task.Delay(remaining, ct);
         if (outcome == RecoveryRequestResult.InvalidEmail)
-            return BadRequest(LanguageHelper.ErrorResponse<object>("RecoveryInvalidEmail", language, 400, new Dictionary<string, List<string>> { ["Email"] = ["RecoveryInvalidEmail"] }));
+            return BadRequest(LanguageHelper.ErrorResponse<object>("RecoveryInvalidEmail", responseLanguage, 400, new Dictionary<string, List<string>> { ["Email"] = ["RecoveryInvalidEmail"] }));
         if (outcome == RecoveryRequestResult.Unavailable)
-            return StatusCode(503, LanguageHelper.ErrorResponse<object>("RecoveryTemporarilyUnavailable", language, 503));
+            return StatusCode(503, LanguageHelper.ErrorResponse<object>("RecoveryTemporarilyUnavailable", responseLanguage, 503));
 
         // Unknown addresses answer with the same accepted envelope as known
         // ones: an unregistered email is never confirmed to the caller, which
         // removes the account-existence oracle. Delivery rules stay unchanged.
-        return Accepted(LanguageHelper.SuccessResponse(new { Accepted = true }, "PasswordRecoveryRequested", language, 202));
+        return Accepted(LanguageHelper.SuccessResponse(new { Accepted = true }, "PasswordRecoveryRequested", responseLanguage, 202));
     }
 
     [HttpPost("reset-password")]
@@ -86,14 +89,17 @@ public sealed class PasswordRecoveryController(PasswordRecoveryService recovery,
     public async Task<IActionResult> Reset(ResetRequest request, CancellationToken ct)
     {
         var language = LanguageHelper.GetLanguageFromRequest(Request);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, language);
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         var challenge = await ChallengeOrErrorAsync(
-            "reset-password", Request.Headers[AuthCaptchaService.Header].FirstOrDefault(), language);
+            "reset-password", Request.Headers[AuthCaptchaService.Header].FirstOrDefault(), responseLanguage);
         if (challenge != null) return challenge;
         if (!AccountPasswordService.IsValidNewPassword(request.NewPassword) ||
             !string.Equals(request.NewPassword, request.ConfirmPassword, StringComparison.Ordinal))
-            return BadRequest(LanguageHelper.ErrorResponse<object>("InvalidNewPassword", language));
+            return BadRequest(LanguageHelper.ErrorResponse<object>("InvalidNewPassword", responseLanguage));
         if (!await recovery.ResetAsync(request.Token, request.NewPassword, language, ct))
-            return BadRequest(LanguageHelper.ErrorResponse<object>("InvalidResetToken", language));
-        return Ok(LanguageHelper.SuccessResponse(new { RequiresSignIn = true }, "PasswordResetSuccess", language));
+            return BadRequest(LanguageHelper.ErrorResponse<object>("InvalidResetToken", responseLanguage));
+        return Ok(LanguageHelper.SuccessResponse(new { RequiresSignIn = true }, "PasswordResetSuccess", responseLanguage));
     }
 }

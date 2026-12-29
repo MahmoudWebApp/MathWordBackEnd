@@ -33,12 +33,15 @@ public sealed class AccountPasswordController(AccountPasswordService passwords) 
                 User.FindAll(SessionVersionPolicy.ClaimName).Select(x => x.Value), out var version))
             return Unauthorized();
         var language = LanguageHelper.GetLanguageFromRequest(Request);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, language);
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         var result = await passwords.ChangeAsync(userId, role!, version,
             request.CurrentPassword, request.NewPassword, request.ConfirmPassword, language, ct);
         if (result == AccountPasswordService.ChangeResult.Changed)
             return Ok(LanguageHelper.SuccessResponse(
-                new { RequiresSignIn = true }, "PasswordChanged", language));
+                new { RequiresSignIn = true }, "PasswordChanged", responseLanguage));
         var code = result == AccountPasswordService.ChangeResult.SessionChanged ? 409 : 400;
-        return StatusCode(code, LanguageHelper.ErrorResponse<object>(result.ToString(), language, code));
+        return StatusCode(code, LanguageHelper.ErrorResponse<object>(result.ToString(), responseLanguage, code));
     }
 }

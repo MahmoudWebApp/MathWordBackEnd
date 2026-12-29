@@ -1,4 +1,4 @@
-﻿// File: MathWorldAPI/Controllers/CategoriesController.cs
+// File: MathWorldAPI/Controllers/CategoriesController.cs
 
 using System.Security.Claims;
 using MathWorldAPI.Data;
@@ -107,11 +107,14 @@ namespace MathWorldAPI.Controllers
                         ?? string.Empty;
                 }
 
+                if (labels.Count > 0)
+                    Response.Headers.ContentLanguage = "nl-NL";
+
                 return Ok(
                     LanguageHelper.SuccessResponse(
                         categories,
                         "Success",
-                        language));
+                        labels.Count > 0 ? "nl" : language));
             }
             catch (Exception exception)
             {

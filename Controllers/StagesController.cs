@@ -1,4 +1,4 @@
-﻿// File: Controllers/StagesController.cs
+// File: Controllers/StagesController.cs
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -55,7 +55,10 @@ namespace MathWorldAPI.Controllers
                 stage.DescriptionNl = label.Description;
             }
 
-            return Ok(LanguageHelper.SuccessResponse(stages, "Success", language));
+            if (labels.Count > 0)
+                Response.Headers.ContentLanguage = "nl-NL";
+
+            return Ok(LanguageHelper.SuccessResponse(stages, "Success", labels.Count > 0 ? "nl" : language));
         }
     }
 }

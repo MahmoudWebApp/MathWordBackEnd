@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using MathWorldAPI.Data;
 using MathWorldAPI.Helpers;
+using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -141,14 +142,16 @@ public sealed class StudentLeaderboardController : ControllerBase
             .Where(u => ids.Contains(u.Id))
             .Select(u => new { u.Id, u.FullName, u.ShareLeaderboardFullName, u.DisplayName, u.AvatarKey })
             .ToDictionaryAsync(x => x.Id, ct);
-        var arabic = LanguageHelper.GetLanguageFromRequest(Request) != "en";
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         var entries = pageScores
             .Select((x, offset) => new
             {
                 Rank = (page - 1) * pageSize + offset + 1,
                 // Full names are opt-in; abbreviated names remain the default.
                 AvatarKey = names.GetValueOrDefault(x.UserId)?.AvatarKey,
-                DisplayName = names.GetValueOrDefault(x.UserId) is { DisplayName: { Length: > 0 } } custom ? custom.DisplayName : names.GetValueOrDefault(x.UserId) is { ShareLeaderboardFullName: true } profile && !string.IsNullOrWhiteSpace(profile.FullName) ? profile.FullName.Trim() : AbbreviatedName(names.GetValueOrDefault(x.UserId)?.FullName, arabic),
+                DisplayName = names.GetValueOrDefault(x.UserId) is { DisplayName: { Length: > 0 } } custom ? custom.DisplayName : names.GetValueOrDefault(x.UserId) is { ShareLeaderboardFullName: true } profile && !string.IsNullOrWhiteSpace(profile.FullName) ? profile.FullName.Trim() : AbbreviatedName(names.GetValueOrDefault(x.UserId)?.FullName, responseLanguage),
                 x.SolvedProblems,
                 x.Points,
                 x.FirstTryCorrect,
@@ -171,11 +174,17 @@ public sealed class StudentLeaderboardController : ControllerBase
         });
     }
 
-    private static string AbbreviatedName(string? fullName, bool arabic)
+    private static string AbbreviatedName(string? fullName, string language)
     {
         var parts = (fullName ?? "").Trim().Split(
             (char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 0) return arabic ? "مشارك" : "Learner";
+        if (parts.Length == 0)
+            return language switch
+            {
+                "nl" => DutchSystemCopy.AnonymousLearner,
+                "en" => "Learner",
+                _ => "مشارك"
+            };
         return parts.Length == 1 ? parts[0] : $"{parts[0]} {parts[1][0]}.";
     }
 }

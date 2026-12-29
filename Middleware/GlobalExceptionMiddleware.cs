@@ -1,4 +1,4 @@
-﻿// File: MathWorldAPI/Middleware/GlobalExceptionMiddleware.cs
+// File: MathWorldAPI/Middleware/GlobalExceptionMiddleware.cs
 
 using MathWorldAPI.Helpers;
 using Microsoft.EntityFrameworkCore;
@@ -86,8 +86,9 @@ namespace MathWorldAPI.Middleware
             Exception exception)
         {
             var language =
-                context.Items["Language"]?.ToString()
-                ?? "ar";
+                MathWorldAPI.Services.DutchContent.EffectiveLanguage(
+                    context,
+                    context.Items["Language"]?.ToString() ?? "ar");
 
             var statusCode = exception switch
             {
@@ -136,6 +137,8 @@ namespace MathWorldAPI.Middleware
             context.Response.Clear();
             context.Response.StatusCode = statusCode;
             context.Response.ContentType = "application/json";
+            if (language == "nl")
+                context.Response.Headers.ContentLanguage = "nl-NL";
             if (statusCode == StatusCodes.Status503ServiceUnavailable)
                 context.Response.Headers["Retry-After"] = "15";
 

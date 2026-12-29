@@ -12,6 +12,9 @@ internal static class DutchContent
     internal static bool Requested(HttpContext context) =>
         context.Items.TryGetValue(typeof(DutchContent), out var value) && value is true;
 
+    internal static string EffectiveLanguage(HttpContext context, string fallbackLanguage) =>
+        Requested(context) ? "nl" : fallbackLanguage;
+
     internal static ProblemVisualDto? Visual(Translation? content, ProblemVisualDto? image) =>
         content?.Describe(image) ?? image;
 

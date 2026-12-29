@@ -1,4 +1,4 @@
-﻿// File: MathWorldAPI/Controllers/SocialAuthController.cs
+// File: MathWorldAPI/Controllers/SocialAuthController.cs
 // Description: Google authentication and linked Google accounts only.
 
 using System.Security.Claims;
@@ -57,6 +57,10 @@ namespace MathWorldAPI.Controllers
         {
             var language =
                 LanguageHelper.GetLanguageFromRequest(Request);
+            var responseLanguage =
+                DutchContent.EffectiveLanguage(HttpContext, language);
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
 
             AuthResponseDto? result;
             try
@@ -66,13 +70,13 @@ namespace MathWorldAPI.Controllers
             catch (SocialAccountLinkRequiredException)
             {
                 return Conflict(LanguageHelper.ErrorResponse<AuthResponseDto>(
-                    "SocialAccountLinkRequired", language,
+                    "SocialAccountLinkRequired", responseLanguage,
                     StatusCodes.Status409Conflict));
             }
             catch (SocialAccountConflictException)
             {
                 return Conflict(LanguageHelper.ErrorResponse<AuthResponseDto>(
-                    "SocialAccountAlreadyLinked", language,
+                    "SocialAccountAlreadyLinked", responseLanguage,
                     StatusCodes.Status409Conflict));
             }
 
@@ -84,7 +88,7 @@ namespace MathWorldAPI.Controllers
                 return Unauthorized(
                     LanguageHelper.ErrorResponse<AuthResponseDto>(
                         "InvalidGoogleToken",
-                        language,
+                        responseLanguage,
                         StatusCodes.Status401Unauthorized));
             }
 
@@ -97,7 +101,7 @@ namespace MathWorldAPI.Controllers
                 LanguageHelper.SuccessResponse(
                     result,
                     "LoginSuccess",
-                    language));
+                    responseLanguage));
         }
 
         /// <summary>
@@ -116,9 +120,12 @@ namespace MathWorldAPI.Controllers
 
             var googleLinked = await _db.SocialLogins.AsNoTracking().AnyAsync(
                 x => x.UserId == userId && x.Provider == "Google", ct);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(
                 new { GoogleLinked = googleLinked }, "Success",
-                LanguageHelper.GetLanguageFromRequest(Request)));
+                responseLanguage));
         }
 
         /// <summary>
@@ -130,7 +137,9 @@ namespace MathWorldAPI.Controllers
         public async Task<ActionResult<ApiResponse<object>>> LinkGoogle(
             [FromBody] SocialLoginDto dto)
         {
-            var language = LanguageHelper.GetLanguageFromRequest(Request);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             if (!int.TryParse(
                 User.FindFirstValue(ClaimTypes.NameIdentifier),
                 out var userId))
@@ -141,17 +150,17 @@ namespace MathWorldAPI.Controllers
                 var result = await _socialAuthService.LinkGoogleAsync(userId, dto);
                 if (!result)
                     return Unauthorized(LanguageHelper.ErrorResponse<object>(
-                        "InvalidGoogleToken", language,
+                        "InvalidGoogleToken", responseLanguage,
                         StatusCodes.Status401Unauthorized));
 
                 return Ok(LanguageHelper.SuccessResponse(
                     new { Linked = true, Provider = "Google" },
-                    "SocialAccountLinked", language));
+                    "SocialAccountLinked", responseLanguage));
             }
             catch (SocialAccountConflictException)
             {
                 return Conflict(LanguageHelper.ErrorResponse<object>(
-                    "SocialAccountAlreadyLinked", language,
+                    "SocialAccountAlreadyLinked", responseLanguage,
                     StatusCodes.Status409Conflict));
             }
         }

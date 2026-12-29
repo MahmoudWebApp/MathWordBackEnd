@@ -216,19 +216,38 @@ Assert(LanguageHelper.GetMessage("Success", "en") == "Operation completed succes
 Assert(LanguageHelper.GetMessage("Success", "EN") == "Operation completed successfully", "English Success case-insensitive");
 Assert(LanguageHelper.GetMessage("Success", "en-US") == "Operation completed successfully", "English Success regional tag");
 
-foreach (var fallbackKey in new[]
+// Complete 86/86 Dutch API message key parity & placeholder consistency checks.
+var baseKeys = LanguageHelper.MessageKeys;
+var dutchCatalog = LanguageHelper.DutchMessageCatalog;
+Assert(baseKeys.Count == 86 && dutchCatalog.Count == baseKeys.Count &&
+    baseKeys.All(k => dutchCatalog.TryGetValue(k, out var nlText) && !string.IsNullOrWhiteSpace(nlText)) &&
+    dutchCatalog.Keys.All(k => baseKeys.Contains(k)),
+    $"Dutch API message catalog has exact 1:1 parity with base Messages ({dutchCatalog.Count}/{baseKeys.Count})");
+
+foreach (var key in baseKeys)
 {
-    "InvalidCredentials",
-    "Unauthorized",
-    "BadRequest",
-    "RateLimitExceeded",
-    "CategoryLocked",
-    "DailyQuotaExceeded"
-})
-{
-    Assert(LanguageHelper.GetMessage(fallbackKey, "nl") == LanguageHelper.GetMessage(fallbackKey, "en"),
-        $"Dutch fallback to English for untranslated key '{fallbackKey}'");
+    var arText = LanguageHelper.GetMessage(key, "ar");
+    var enText = LanguageHelper.GetMessage(key, "en");
+    var nlText = LanguageHelper.GetMessage(key, "nl");
+    Assert(!string.IsNullOrWhiteSpace(arText) && !string.IsNullOrWhiteSpace(enText) && !string.IsNullOrWhiteSpace(nlText),
+        $"Message key '{key}' has non-empty ar/en/nl text");
 }
+
+// Native Dutch spot-checks across authentication, validation, problems, categories, stages, users, search, and general messages.
+Assert(LanguageHelper.GetMessage("InvalidCredentials", "nl") == "Ongeldig e-mailadres of wachtwoord.", "Dutch InvalidCredentials");
+Assert(LanguageHelper.GetMessage("RegistrationSuccess", "nl") == "Registratie geslaagd.", "Dutch RegistrationSuccess");
+Assert(LanguageHelper.GetMessage("PasswordChanged", "nl") == "Wachtwoord gewijzigd. Log opnieuw in.", "Dutch PasswordChanged");
+Assert(LanguageHelper.GetMessage("InvalidNewPassword", "nl").Contains("12") &&
+    LanguageHelper.GetMessage("InvalidNewPassword", "nl").Contains("72"), "Dutch InvalidNewPassword keeps byte/length bounds");
+Assert(LanguageHelper.GetMessage("Unauthorized", "nl") == "Geen toegang.", "Dutch Unauthorized");
+Assert(LanguageHelper.GetMessage("BadRequest", "nl") == "Ongeldig verzoek.", "Dutch BadRequest");
+Assert(LanguageHelper.GetMessage("RateLimitExceeded", "nl") == "Te veel verzoeken. Probeer het later opnieuw.", "Dutch RateLimitExceeded");
+Assert(LanguageHelper.GetMessage("CategoryLocked", "nl").Contains("Premium"), "Dutch CategoryLocked");
+Assert(LanguageHelper.GetMessage("DailyQuotaExceeded", "nl").Contains("10") &&
+    LanguageHelper.GetMessage("DailyQuotaExceeded", "nl").Contains("UTC") &&
+    LanguageHelper.GetMessage("DailyQuotaExceeded", "nl").Contains("Premium"), "Dutch DailyQuotaExceeded keeps bounds");
+Assert(LanguageHelper.GetMessage("SearchQueryEmpty", "nl") == "Voer een zoekterm in.", "Dutch SearchQueryEmpty");
+Assert(LanguageHelper.GetMessage("NoResultsFound", "nl") == "Geen resultaten gevonden voor je zoekopdracht.", "Dutch NoResultsFound");
 
 Assert(LanguageHelper.GetMessage("UnknownContractCode", "ar") == "UnknownContractCode" &&
     LanguageHelper.GetMessage("UnknownContractCode", "en") == "UnknownContractCode" &&
@@ -239,8 +258,93 @@ var okNl = LanguageHelper.SuccessResponse(new { Value = 1 }, "Success", "nl-NL")
 Assert(okNl.Success && okNl.StatusCode == 200 && okNl.Message == "Gelukt",
     "SuccessResponse preserves contract and Dutch message");
 var errNl = LanguageHelper.ErrorResponse<object>("BadRequest", "nl", 400);
-Assert(!errNl.Success && errNl.StatusCode == 400 && errNl.Message == LanguageHelper.GetMessage("BadRequest", "en"),
-    "ErrorResponse falls back to English for untranslated Dutch key");
+Assert(!errNl.Success && errNl.StatusCode == 400 && errNl.Message == "Ongeldig verzoek.",
+    "ErrorResponse returns native Dutch message for BadRequest");
+
+// DutchContent.EffectiveLanguage keeps ar/en untouched when Dutch preview is not requested.
+{
+    var ctxOff = new DefaultHttpContext();
+    Assert(DutchContent.EffectiveLanguage(ctxOff, "ar") == "ar" &&
+        DutchContent.EffectiveLanguage(ctxOff, "en") == "en",
+        "DutchContent.EffectiveLanguage preserves ar/en when disabled/unrequested");
+    var ctxOn = new DefaultHttpContext();
+    ctxOn.Items[typeof(DutchContent)] = true;
+    Assert(DutchContent.EffectiveLanguage(ctxOn, "en") == "nl",
+        "DutchContent.EffectiveLanguage returns nl when Dutch preview is requested");
+}
+
+// Phase 2 email layout & template localization checks (ar / en regression + nl).
+{
+    var brandOriginNl = PlatformBrandService.DefaultOrigin;
+    var brandNl = new PlatformBrandView(0, brandOriginNl, new PlatformBrandProfile
+    {
+        LogoUrl = brandOriginNl + "/mathworld-mark-transparent-v3.png",
+        HelpUrl = brandOriginNl + "/en/contact",
+        PrivacyUrl = brandOriginNl + "/en/privacy",
+        TermsUrl = brandOriginNl + "/en/terms",
+        SocialLinks = new[]
+        {
+            new PlatformSocialLink { Platform = "github", LabelAr = "جيت هب", LabelEn = "GitHub", Url = "https://github.com/MahmoudWebApp", IsEnabled = true }
+        }
+    });
+    var arMail = MathWorldEmailLayout.Render(brandNl, "ar", "عنوان", "محتوى");
+    var enMail = MathWorldEmailLayout.Render(brandNl, "en", "Title", "Body");
+    var nlMail = MathWorldEmailLayout.Render(brandNl, "nl", "Titel", "Inhoud");
+    Assert(arMail.Html.Contains("lang=\"ar\" dir=\"rtl\"") && arMail.Html.Contains("جميع الحقوق محفوظة"),
+        "Email layout preserves Arabic RTL regression");
+    Assert(enMail.Html.Contains("lang=\"en\" dir=\"ltr\"") && enMail.Html.Contains("All rights reserved"),
+        "Email layout preserves English LTR regression");
+    Assert(nlMail.Html.Contains("lang=\"nl\" dir=\"ltr\"") &&
+        nlMail.Html.Contains("Dit is een bericht van MathSuper.") &&
+        nlMail.Html.Contains("Alle rechten voorbehouden.") &&
+        nlMail.Html.Contains("Voorwaarden") &&
+        nlMail.Html.Contains("Hulp"),
+        "Email layout renders native Dutch LTR chrome");
+
+    foreach (var sampleKey in EmailTemplateSamples.Keys)
+    {
+        var sampleAr = EmailTemplateSamples.Render(brandNl, "ar", sampleKey, false);
+        var sampleEn = EmailTemplateSamples.Render(brandNl, "en", sampleKey, false);
+        var sampleNl = EmailTemplateSamples.Render(brandNl, "nl", sampleKey, false);
+        Assert(sampleAr.Subject.Contains("[معاينة]") && sampleEn.Subject.Contains("[PREVIEW]") &&
+            sampleNl.Subject.Contains("[VOORBEELD]") && sampleNl.Html.Contains("lang=\"nl\"") &&
+            !sampleNl.Html.Contains("/nl/"),
+            $"EmailTemplateSamples renders ar/en/nl for '{sampleKey}' with safe /en fallback URL");
+    }
+
+    foreach (var optKey in new[] { "certificate-issued", "premium-granted", "premium-renewed", "premium-expired", "announcement" })
+    {
+        var optNl = OptionalEmailPolicy.Render(brandNl, "nl", optKey);
+        var optEn = OptionalEmailPolicy.Render(brandNl, "en", optKey);
+        Assert(optNl.Html.Contains("lang=\"nl\"") && optNl.Subject != optEn.Subject && !optNl.Html.Contains("/nl/"),
+            $"OptionalEmailPolicy renders native Dutch template for '{optKey}'");
+    }
+}
+
+// Phase 2 DutchSystemCopy checks (notifications, badges, certificates, exports, anonymous learner).
+{
+    Assert(DutchSystemCopy.AnonymousLearner == "Leerling", "Dutch anonymous learner fallback");
+    Assert(DutchSystemCopy.LocalizeNotification("Premium expired")?.Title == "Premium verlopen", "Dutch premium-expired notification");
+    Assert(DutchSystemCopy.LocalizeNotification("Your learning certificate is ready")?.Title == "Je leercertificaat staat klaar", "Dutch certificate notification");
+    Assert(DutchSystemCopy.LocalizeNotification("Password changed")?.Title == "Wachtwoord gewijzigd", "Dutch password-changed notification");
+    Assert(DutchSystemCopy.LocalizeNotification("Password reset")?.Title == "Wachtwoord opnieuw ingesteld", "Dutch password-reset notification");
+    Assert(DutchSystemCopy.LocalizeNotification("Custom admin message") is null, "Custom notifications fall back safely");
+
+    Assert(DutchSystemCopy.BadgeTitleCatalog.Count >= 24 &&
+        DutchSystemCopy.BadgeTitleCatalog.Values.All(v => !string.IsNullOrWhiteSpace(v)) &&
+        DutchSystemCopy.BadgeDescription("milestone", 25, "fallback").Contains("25") &&
+        DutchSystemCopy.BadgeDescription("grade_scholar", 10, "fallback", "Groep 5").Contains("Groep 5"),
+        "Dutch badge catalog covers all milestones, grade, and session badges");
+
+    Assert(DutchSystemCopy.CertificateLabelCatalog.Count >= 14 &&
+        DutchSystemCopy.CertificateLabelCatalog.Values.All(v => !string.IsNullOrWhiteSpace(v)) &&
+        DutchSystemCopy.ExportLabelCatalog.Count >= 19 &&
+        DutchSystemCopy.ExportLabelCatalog.Values.All(v => !string.IsNullOrWhiteSpace(v)) &&
+        DutchSystemCopy.ExportLabel("correct", "Correct") == "Juist" &&
+        DutchSystemCopy.ExportLabel("incorrect", "Incorrect") == "Onjuist",
+        "Dutch certificate and export label catalogs complete");
+}
+
 
 // DutchContent helpers: Requested, Visual null-safety, and ParseEntries null/blank filtering.
 {

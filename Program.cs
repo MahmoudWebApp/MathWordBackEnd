@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // File: Program.cs
 // Description: Main application entry point for MathWorld API.
 // Configures services, middleware, Swagger, authentication, authorization,
@@ -480,8 +480,14 @@ builder.Services.AddRateLimiter(options =>
         cancellationToken) =>
     {
         var language =
-            context.HttpContext.Items["Language"]?.ToString()
-            ?? "ar";
+            DutchContent.EffectiveLanguage(
+                context.HttpContext,
+                context.HttpContext.Items["Language"]?.ToString() ?? "ar");
+
+        if (language == "nl")
+        {
+            context.HttpContext.Response.Headers.ContentLanguage = "nl-NL";
+        }
 
         var response =
             LanguageHelper.ErrorResponse<object>(

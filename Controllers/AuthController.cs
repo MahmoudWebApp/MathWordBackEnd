@@ -108,6 +108,10 @@ namespace MathWorldAPI.Controllers
         {
             var language =
                 LanguageHelper.GetLanguageFromRequest(Request);
+            var responseLanguage =
+                DutchContent.EffectiveLanguage(HttpContext, language);
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
 
             // Registration stays challenge-protected: it is the primary spam
             // and email-generation surface. The challenge is only demanded
@@ -125,11 +129,11 @@ namespace MathWorldAPI.Controllers
                         StatusCodes.Status400BadRequest,
                         string.IsNullOrWhiteSpace(token) ? "CaptchaRequired" : "CaptchaInvalid",
                         string.IsNullOrWhiteSpace(token) ? CodeCaptchaRequired : CodeCaptchaInvalid,
-                        language);
+                        responseLanguage);
                 case CaptchaResult.Unavailable:
                     return Error<ApiResponse<AuthResponseDto>>(this,
                         StatusCodes.Status503ServiceUnavailable,
-                        "CaptchaUnavailable", CodeCaptchaUnavailable, language, 60);
+                        "CaptchaUnavailable", CodeCaptchaUnavailable, responseLanguage, 60);
             }
 
             // New accounts can select their stage after registration.
@@ -139,7 +143,7 @@ namespace MathWorldAPI.Controllers
             {
                 return BadRequest(
                     LanguageHelper.ErrorResponse<AuthResponseDto>(
-                        "StageNotFound", language,
+                        "StageNotFound", responseLanguage,
                         StatusCodes.Status400BadRequest));
             }
 
@@ -156,7 +160,7 @@ namespace MathWorldAPI.Controllers
                 return BadRequest(
                     LanguageHelper.ErrorResponse<AuthResponseDto>(
                         "EmailAlreadyExists",
-                        language,
+                        responseLanguage,
                         StatusCodes.Status400BadRequest));
             }
 
@@ -171,7 +175,7 @@ namespace MathWorldAPI.Controllers
                 LanguageHelper.SuccessResponse(
                     result,
                     "RegistrationSuccess",
-                    language,
+                    responseLanguage,
                     StatusCodes.Status201Created));
         }
 
@@ -199,6 +203,10 @@ namespace MathWorldAPI.Controllers
         {
             var language =
                 LanguageHelper.GetLanguageFromRequest(Request);
+            var responseLanguage =
+                DutchContent.EffectiveLanguage(HttpContext, language);
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
 
             var account = NormalizedAccount(dto);
             var clientIp = ClientIp;
@@ -213,7 +221,7 @@ namespace MathWorldAPI.Controllers
                     risk.Reason);
                 return Error<ApiResponse<AuthResponseDto>>(this,
                     StatusCodes.Status429TooManyRequests,
-                    "AuthRateLimited", CodeAuthRateLimited, language,
+                    "AuthRateLimited", CodeAuthRateLimited, responseLanguage,
                     risk.RetryAfterSeconds);
             }
 
@@ -245,7 +253,7 @@ namespace MathWorldAPI.Controllers
                             StatusCodes.Status401Unauthorized,
                             missing ? "CaptchaRequired" : "CaptchaInvalid",
                             missing ? CodeCaptchaRequired : CodeCaptchaInvalid,
-                            language);
+                            responseLanguage);
                     case CaptchaResult.Unavailable:
                     case CaptchaResult.Disabled:
                         // v002: Disabled is a distinct outcome from the service
@@ -264,7 +272,7 @@ namespace MathWorldAPI.Controllers
                                 outage, risk.Reason);
                             return Error<ApiResponse<AuthResponseDto>>(this,
                                 StatusCodes.Status503ServiceUnavailable,
-                                "CaptchaUnavailable", CodeCaptchaUnavailable, language, 60);
+                                "CaptchaUnavailable", CodeCaptchaUnavailable, responseLanguage, 60);
                         }
                         _logger.LogWarning(
                             "Optional login challenge not verifiable ({State}); continuing without it.",
@@ -285,7 +293,7 @@ namespace MathWorldAPI.Controllers
 
                 var unauthorized = LanguageHelper.ErrorResponse<AuthResponseDto>(
                     errorCode ?? "InvalidCredentials",
-                    language,
+                    responseLanguage,
                     StatusCodes.Status401Unauthorized);
                 // A generic code keeps unknown-email and wrong-password
                 // responses identical: no account enumeration.
@@ -306,7 +314,7 @@ namespace MathWorldAPI.Controllers
                 LanguageHelper.SuccessResponse(
                     result,
                     "LoginSuccess",
-                    language));
+                    responseLanguage));
         }
     }
 }

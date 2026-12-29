@@ -41,6 +41,9 @@ namespace MathWorldAPI.Controllers
                 return NotFound(new { Message = "UserNotFound" });
 
             var isPremium = PremiumEntitlement.IsActive(user);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(new
             {
                 SubscriptionType = isPremium ? "Premium" : "Free",
@@ -52,7 +55,7 @@ namespace MathWorldAPI.Controllers
                 CanUseProgressiveHints = isPremium,
                 CanExportAnalytics = isPremium,
                 AdsEligible = !isPremium && _features.AdsEnabled
-            }, "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+            }, "Success", responseLanguage));
         }
     }
 }

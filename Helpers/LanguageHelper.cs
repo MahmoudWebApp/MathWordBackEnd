@@ -549,6 +549,118 @@ namespace MathWorldAPI.Helpers
         };
 
         /// <summary>
+        /// Native Dutch system API messages matching Messages keys.
+        /// Keeps the 5 approved NL-022 strings verbatim; falls back to English if a key is absent.
+        /// </summary>
+        private static readonly Dictionary<string, string> DutchMessages = new(StringComparer.Ordinal)
+        {
+            // ==================== Authentication Messages ====================
+            ["EmailAlreadyExists"] = "Dit e-mailadres is al in gebruik.",
+            ["InvalidCredentials"] = "Ongeldig e-mailadres of wachtwoord.",
+            ["RegistrationSuccess"] = "Registratie geslaagd.",
+            ["LoginSuccess"] = "Inloggen geslaagd.",
+            ["AccountDeactivated"] = "Account is gedeactiveerd. Neem contact op met ondersteuning.",
+            ["SocialAccountLinkRequired"] = "Er bestaat al een account met dit e-mailadres. Log eerst in met je bestaande methode en koppel daarna de sociale aanbieder via de accountinstellingen.",
+            ["SocialAccountAlreadyLinked"] = "Deze identiteit is al gekoppeld aan een ander account, of er is een andere identiteit gekoppeld voor deze aanbieder.",
+            ["SocialAccountLinked"] = "Sociale aanbieder succesvol gekoppeld.",
+            ["InvalidGoogleToken"] = "Ongeldig Google-token.",
+            ["InvalidFacebookToken"] = "Ongeldig Facebook-token.",
+            ["Unauthorized"] = "Geen toegang.",
+            ["CaptchaVerificationFailed"] = "Menselijke verificatie mislukt. Probeer het opnieuw.",
+            ["CaptchaRequired"] = "Beveiligingsverificatie is vereist voordat je het opnieuw probeert.",
+            ["CaptchaInvalid"] = "Beveiligingsverificatie is verlopen of ongeldig. Probeer het opnieuw.",
+            ["CaptchaUnavailable"] = "Beveiligingsverificatie is tijdelijk niet beschikbaar. Probeer het over een minuut opnieuw.",
+            ["AuthRateLimited"] = "Inlogpogingen zijn tijdelijk gepauzeerd. Wacht even en probeer het opnieuw.",
+            ["PasswordChanged"] = "Wachtwoord gewijzigd. Log opnieuw in.",
+            ["InvalidCurrentPassword"] = "Het huidige wachtwoord is onjuist.",
+            ["InvalidNewPassword"] = "Kies een nieuw wachtwoord van minimaal 12 tekens en maximaal 72 UTF-8-bytes.",
+            ["PasswordMustDiffer"] = "Het nieuwe wachtwoord moet verschillen van het huidige wachtwoord.",
+            ["SessionChanged"] = "De accountsessie is gewijzigd. Log opnieuw in.",
+            ["RecoveryEmailNotRegistered"] = "Dit e-mailadres is niet geregistreerd op het platform.",
+            ["RecoveryInvalidEmail"] = "Voer een geldig e-mailadres in.",
+            ["RecoveryTemporarilyUnavailable"] = "Wachtwoordherstel is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+            ["PasswordRecoveryRequested"] = "Als het account in aanmerking komt voor herstel, ontvang je een e-mail.",
+            ["InvalidResetToken"] = "De herstellink is ongeldig of verlopen. Vraag een nieuwe link aan.",
+            ["PasswordResetSuccess"] = "Wachtwoord opnieuw ingesteld. Log opnieuw in.",
+
+            // ==================== Problem Messages ====================
+            ["LearningStageRequired"] = "Kies je onderwijsniveau om je leertraject te bekijken.",
+            ["ProblemNotFound"] = "Opgave niet gevonden.",
+            ["DuplicateProblemQuestion"] = "Er bestaat al een identieke vraag in dit onderwijsniveau. Voeg een andere oefenopgave toe.",
+            ["ProblemCreated"] = "Opgave succesvol toegevoegd.",
+            ["ProblemUpdated"] = "Opgave succesvol bijgewerkt.",
+            ["ProblemDeleted"] = "Opgave succesvol verwijderd.",
+            ["ProblemHasStudentAttempts"] = "Deze opgave heeft pogingen van leerlingen. Maak een nieuwe opgave om hun geschiedenis te behouden.",
+            ["ProblemHasStudentHistory"] = "Een opgave die gekoppeld is aan antwoorden, voortgang of favorieten van leerlingen kan niet worden verwijderd.",
+            ["OptionsCountError"] = "Je moet precies 4 opties invoeren.",
+            ["CorrectOptionError"] = "Er moet precies één juist antwoord zijn.",
+            ["AnswerCorrect"] = "Goed gedaan! Je antwoord is juist.",
+            ["AnswerWrong"] = "Je antwoord is onjuist. Probeer het opnieuw.",
+            ["CategoryLocked"] = "Deze categorie vereist Premium. De eerste twee categorieën van elk niveau zijn gratis.",
+            ["DailyQuotaExceeded"] = "Je hebt vandaag 10 nieuwe opgaven in dit niveau gebruikt. Je kunt eerdere opgaven opnieuw oefenen, wachten tot middernacht UTC of upgraden naar Premium.",
+            ["TrainingAnswerCorrect"] = "Juist! Je voortgang is opgeslagen.",
+            ["TrainingAnswerWrong"] = "Onjuist. Probeer het opnieuw.",
+            ["AttemptHistoryRetrieved"] = "Pogingengeschiedenis succesvol opgehaald.",
+            ["ErrorNotebookRetrieved"] = "Foutenschrift succesvol opgehaald.",
+            ["ProblemArchivedFromErrorNotebook"] = "Opgave gearchiveerd uit het foutenschrift.",
+            ["ProblemRestoredToErrorNotebook"] = "Opgave hersteld in het foutenschrift.",
+            ["ProblemNotInErrorNotebook"] = "De opgave staat niet in het foutenschrift.",
+            ["AlreadySolved"] = "Je hebt deze opgave al opgelost.",
+            ["OnlyOneAttemptAllowed"] = "Je hebt je poging gebruikt. Er is slechts één poging per opgave toegestaan.",
+            ["ProblemAlreadyAttempted"] = "Er is al een antwoord ingediend voor deze opgave.",
+            ["RequiresLogin"] = "Log in of maak een gratis account aan om deze opgave op te lossen.",
+            ["OptionNotFound"] = "De geselecteerde optie is niet gevonden.",
+
+            // ==================== Category Messages ====================
+            ["CategoryNotFound"] = "Categorie niet gevonden.",
+            ["CategoryCreated"] = "Categorie succesvol aangemaakt.",
+            ["CategoryUpdated"] = "Categorie succesvol bijgewerkt.",
+            ["CategoryDeleted"] = "Categorie succesvol verwijderd.",
+            ["CategoryHasProblems"] = "De categorie kan niet worden verwijderd omdat er gekoppelde opgaven zijn.",
+
+            // ==================== Educational Stage Messages ====================
+            ["InvalidAnalyticsWindow"] = "Ongeldige analyseperiode. Kies tussen 1 en 365 dagen.",
+            ["StageNotFound"] = "Onderwijsniveau niet gevonden.",
+            ["StageCreated"] = "Onderwijsniveau succesvol aangemaakt.",
+            ["StageUpdated"] = "Onderwijsniveau succesvol bijgewerkt.",
+            ["StageDeleted"] = "Onderwijsniveau succesvol verwijderd.",
+            ["StageHasProblems"] = "Het onderwijsniveau kan niet worden verwijderd omdat er gekoppelde categorieën of opgaven zijn.",
+
+            // ==================== User Messages ====================
+            ["PremiumRequiredForSolution"] = "De oplossing bekijken vóór het antwoorden vereist Premium.",
+            ["InvalidSubscriptionType"] = "Het abonnementstype moet Free of Premium zijn.",
+            ["InvalidLearnerFilters"] = "Ongeldige zoekopdracht, filters of paginering voor leerlingen.",
+            ["UserNotFound"] = "Gebruiker niet gevonden.",
+            ["UserUpdated"] = "Gebruiker succesvol bijgewerkt.",
+            ["UserDeleted"] = "Gebruiker succesvol verwijderd.",
+            ["UserActivated"] = "Gebruiker succesvol geactiveerd.",
+            ["UserDeactivated"] = "Gebruiker succesvol gedeactiveerd.",
+            ["CannotDeleteAdmin"] = "De hoofdbeheerder kan niet worden verwijderd.",
+
+            // ==================== Favorite Messages ====================
+            ["AddedToFavorites"] = "Toegevoegd aan favorieten.",
+            ["RemovedFromFavorites"] = "Verwijderd uit favorieten.",
+
+            // ==================== Search Messages ====================
+            ["SearchQueryEmpty"] = "Voer een zoekterm in.",
+            ["NoResultsFound"] = "Geen resultaten gevonden voor je zoekopdracht.",
+
+            // ==================== General Messages ====================
+            ["Success"] = "Gelukt",
+            ["UnexpectedError"] = "Er is een onverwachte fout opgetreden.",
+            ["ServerError"] = "Interne serverfout.",
+            ["BadRequest"] = "Ongeldig verzoek.",
+            ["NotFound"] = "Bron niet gevonden.",
+            ["ValidationError"] = "Validatiefout.",
+            ["Conflict"] = "Er is een conflict opgetreden bij het opslaan van de gegevens.",
+            ["RateLimitExceeded"] = "Te veel verzoeken. Probeer het later opnieuw.",
+            ["InvalidImage"] = "Het afbeeldingsbestand is ongeldig."
+        };
+
+        internal static IReadOnlyCollection<string> MessageKeys => Messages.Keys;
+        internal static IReadOnlyDictionary<string, string> DutchMessageCatalog => DutchMessages;
+
+        /// <summary>
         /// Retrieves a localized message by key.
         /// </summary>
         public static string GetMessage(
@@ -565,15 +677,9 @@ namespace MathWorldAPI.Helpers
 
             var text = NormalizeMessageLanguage(language) switch
             {
-                "nl" => key switch
-                {
-                    "Success" => "Gelukt",
-                    "AnswerCorrect" => "Goed gedaan! Je antwoord is juist.",
-                    "AnswerWrong" => "Je antwoord is onjuist. Probeer het opnieuw.",
-                    "TrainingAnswerCorrect" => "Juist! Je voortgang is opgeslagen.",
-                    "TrainingAnswerWrong" => "Onjuist. Probeer het opnieuw.",
-                    _ => message.En
-                },
+                "nl" => DutchMessages.TryGetValue(key, out var dutch)
+                    ? dutch
+                    : message.En,
                 "en" => message.En,
                 _ => message.Ar
             };
