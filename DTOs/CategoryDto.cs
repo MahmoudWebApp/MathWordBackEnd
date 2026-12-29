@@ -5,6 +5,9 @@ namespace MathWorldAPI.DTOs
 {
     public class CategoryDto
     {
+        public string? NameNl { get; set; }
+        public string? DescriptionNl { get; set; }
+
         public int Id { get; set; }
         public string NameAr { get; set; } = string.Empty;
         public string NameEn { get; set; } = string.Empty;

@@ -3,6 +3,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MathWorldAPI.Data;
+using MathWorldAPI.Services;
 using MathWorldAPI.DTOs;
 using MathWorldAPI.Helpers;
 
@@ -45,6 +46,14 @@ namespace MathWorldAPI.Controllers
                     Order = s.Order
                 })
                 .ToListAsync();
+
+            var labels = await DutchContent.Labels(HttpContext, _context, "EducationalStages", stages.Select(s => s.Id));
+            foreach (var stage in stages)
+            {
+                if (!labels.TryGetValue(stage.Id, out var label)) continue;
+                stage.NameNl = label.Name;
+                stage.DescriptionNl = label.Description;
+            }
 
             return Ok(LanguageHelper.SuccessResponse(stages, "Success", language));
         }

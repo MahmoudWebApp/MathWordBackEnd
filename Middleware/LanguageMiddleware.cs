@@ -3,7 +3,7 @@
 namespace MathWorldAPI.Middleware
 {
     /// <summary>
-    /// Detects the requested Arabic or English language.
+    /// Detects the request language and optional Dutch content preview.
     /// Supports both X-Language and Accept-Language headers.
     /// </summary>
     public sealed class LanguageMiddleware
@@ -40,6 +40,18 @@ namespace MathWorldAPI.Middleware
 
             var language =
                 NormalizeLanguage(requestedLanguage);
+
+            var primary = requestedLanguage?.Split(',', 2)[0].Split(';', 2)[0].Trim();
+            if ((string.Equals(primary, "nl", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(primary, "nl-NL", StringComparison.OrdinalIgnoreCase)) &&
+                context.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("DutchContent:Enabled"))
+            {
+                // Older handlers expect exactly ar/en. Keep English as the fallback.
+                language = "en";
+                context.Items[typeof(MathWorldAPI.Services.DutchContent)] = true;
+                context.Response.Headers.CacheControl = "private, no-store";
+                context.Response.Headers.Append("Vary", "X-Language, Accept-Language");
+            }
 
             context.Items["Language"] = language;
             context.Response.Headers.ContentLanguage = language;

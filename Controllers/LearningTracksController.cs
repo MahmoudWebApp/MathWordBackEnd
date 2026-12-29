@@ -39,11 +39,13 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             select new{Key=new{t.Id,t.StageId,t.Code,t.Kind,t.NameAr,t.NameEn,t.DescriptionAr,t.DescriptionEn,t.SortOrder,
                 CategoryId=category.Id,category.Order},c.Problems,c.Skills}).ToListAsync(ct);
         if(rows.Count==0&&!await db.EducationalStages.AnyAsync(s=>s.Id==stageId,ct))return NotFound();
+        var labels = await DutchContent.Labels(HttpContext, db, "LearningTracks", rows.Select(r => r.Key.Id));
         foreach(var group in rows.GroupBy(row=>row.Key.Id)
             .OrderBy(g=>g.First().Key.SortOrder).ThenBy(g=>g.Key))
         {
             var t=group.First().Key;
-            result.Add(new{t.Id,t.StageId,t.Code,t.Kind,t.NameAr,t.NameEn,t.DescriptionAr,t.DescriptionEn,t.SortOrder,
+            var nl = labels.GetValueOrDefault(t.Id);
+            result.Add(new{t.Id,NameNl=nl?.Name,DescriptionNl=nl?.Description,t.StageId,t.Code,t.Kind,t.NameAr,t.NameEn,t.DescriptionAr,t.DescriptionEn,t.SortOrder,
                 ProblemsCount=group.Sum(x=>x.Problems),CategoriesCount=group.Count(),SkillsCount=group.Sum(x=>x.Skills),
                 FreeProblemsCount=group.OrderBy(x=>x.Key.Order).ThenBy(x=>x.Key.CategoryId)
                     .Take(CategoryAccessPolicy.DefaultFreeCategoriesPerStage).Sum(x=>x.Problems)});
@@ -70,7 +72,12 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             select new {g.Key,ProblemsCount=g.Count()}).ToListAsync(ct);
         if(rows.Count==0)return NotFound();
         var trackMetadata=rows[0].Key;
+        var trackNames = await DutchContent.Labels(HttpContext, db, "LearningTracks", [id]);
+        var trackNl = trackNames.GetValueOrDefault(id);
+        var categoryNames = await DutchContent.Labels(HttpContext, db, "Categories", rows.Select(r => r.Key.Id));
         var categories=rows.Select((r,index)=>new {r.Key.Id,r.Key.NameAr,r.Key.NameEn,
+            NameNl=categoryNames.GetValueOrDefault(r.Key.Id)?.Name,
+            DescriptionNl=categoryNames.GetValueOrDefault(r.Key.Id)?.Description,
             r.Key.DescriptionAr,r.Key.DescriptionEn,r.Key.Icon,
             IsFree=index<CategoryAccessPolicy.DefaultFreeCategoriesPerStage,r.ProblemsCount}).ToList();
 
@@ -88,9 +95,14 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             .Select(s=>new{s.Id,s.CategoryId,s.NameAr,s.NameEn,s.DescriptionAr,s.DescriptionEn}).ToListAsync(ct);
         var examples=await tracks.ValidProblems(id).OrderBy(p=>p.Id).Take(6)
             .Select(p=>new{p.Id,p.CategoryId,p.TitleAr,p.TitleEn}).ToListAsync(ct);
-        return Ok(new{Track=new{Id=trackMetadata.TrackId,trackMetadata.StageId,trackMetadata.Code,trackMetadata.Kind,NameAr=trackMetadata.TrackNameAr,NameEn=trackMetadata.TrackNameEn,
+        var skillNames = await DutchContent.Labels(HttpContext, db, "CurriculumSkills", skills.Select(s => s.Id));
+        var exampleNames = await DutchContent.Titles(HttpContext, db, examples.Select(p => p.Id));
+        return Ok(new{Track=new{Id=trackMetadata.TrackId,NameNl=trackNl?.Name,DescriptionNl=trackNl?.Description,trackMetadata.StageId,trackMetadata.Code,trackMetadata.Kind,NameAr=trackMetadata.TrackNameAr,NameEn=trackMetadata.TrackNameEn,
             DescriptionAr=trackMetadata.TrackDescriptionAr,DescriptionEn=trackMetadata.TrackDescriptionEn},
-            Categories=categories,Skills=skills,Examples=examples});
+            Categories=categories,
+            Skills=skills.Select(s => new { s.Id,s.CategoryId,s.NameAr,s.NameEn,s.DescriptionAr,s.DescriptionEn,
+                NameNl=skillNames.GetValueOrDefault(s.Id)?.Name, DescriptionNl=skillNames.GetValueOrDefault(s.Id)?.Description }),
+            Examples=examples.Select(p => new { p.Id,p.CategoryId,p.TitleAr,p.TitleEn,TitleNl=exampleNames.GetValueOrDefault(p.Id) })});
     }
     [Authorize(Roles="Student")]
     [HttpGet("api/users/learning-track")]
@@ -174,7 +186,11 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
                 x.IsSolved,x.HasAttempted,
                 IsFavorite=db.UserProgresses.AsNoTracking().Any(f=>f.UserId==uid&&f.ProblemId==x.Problem.Id&&f.IsFavorite)})
             .ToListAsync(ct);
-        return Ok(new{TrackId=id,CategoryId=categoryId,Total=total,Page=page,PageSize=pageSize,Items=items});
+        var titles = await DutchContent.Titles(HttpContext, db, items.Select(p => p.Id));
+        return Ok(new{TrackId=id,CategoryId=categoryId,Total=total,Page=page,PageSize=pageSize,
+            Items=items.Select(p => new { p.Id,p.CategoryId,p.TitleAr,p.TitleEn,TitleNl=titles.GetValueOrDefault(p.Id),
+                p.Points,p.StageId,p.CategoryNameAr,p.CategoryNameEn,p.StageNameAr,p.StageNameEn,
+                p.IsSolved,p.HasAttempted,p.IsFavorite })});
     }
 
     // Stable continuation independent of mutable unsolved-first pagination.
@@ -201,7 +217,9 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             .Select(p=>new{p.Id,p.CategoryId,p.TitleAr,p.TitleEn,
                 RequiresRetry=progress.Any(x=>x.UserId==uid&&x.ProblemId==p.Id&&x.Attempts>0&&x.IsInErrorNotebook)})
             .FirstOrDefaultAsync(ct);
-        return Ok(new{TrackId=id,CategoryId=categoryId,HasNext=next!=null,Problem=next});
+        var titles = await DutchContent.Titles(HttpContext, db, next == null ? Array.Empty<int>() : new[] { next.Id });
+        return Ok(new{TrackId=id,CategoryId=categoryId,HasNext=next!=null,Problem=next == null ? null :
+            new { next.Id,next.CategoryId,next.TitleAr,next.TitleEn,TitleNl=titles.GetValueOrDefault(next.Id),next.RequiresRetry }});
     }
 
     [Authorize(Roles="Student")]
@@ -221,7 +239,9 @@ public sealed class LearningTracksController(AppDbContext db,LearningTrackServic
             !scopedProgress.Any(up=>up.UserId==uid&&up.ProblemId==p.Id&&(up.IsSolved||up.Attempts>0)))
             .OrderBy(p=>p.Category.Order).ThenBy(p=>p.Id)
             .Select(p=>new{p.Id,p.CategoryId,p.TitleAr,p.TitleEn}).FirstOrDefaultAsync(ct);
-        return Ok(new{TrackId=track.Id,Problem=next});
+        var titles = await DutchContent.Titles(HttpContext, db, next == null ? Array.Empty<int>() : new[] { next.Id });
+        return Ok(new{TrackId=track.Id,Problem=next == null ? null :
+            new { next.Id,next.CategoryId,next.TitleAr,next.TitleEn,TitleNl=titles.GetValueOrDefault(next.Id) }});
     }
 
     [Authorize(Roles="Student")]

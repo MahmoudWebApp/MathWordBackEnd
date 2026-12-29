@@ -14,6 +14,7 @@ using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 // ---------------------------------------------------------------- helpers
 static void Assert(bool condition, string message)
@@ -33,6 +34,33 @@ static IConfiguration Config(bool enabled, params (string Key, string Value)[] o
     foreach (var (key, value) in overrides) values[key] = value;
     return new ConfigurationBuilder().AddInMemoryCollection(values).Build();
 }
+
+// NL-022: content negotiation must not change the language used by legacy auth handlers.
+foreach (var (custom, accept, enabled, expected, dutch) in new[]
+{
+    ("ar", "nl", true, "ar", false),
+    ("en", "nl", true, "en", false),
+    ("nl-NL", "ar", false, "ar", false),
+    ("NL-nl", "ar", true, "en", true),
+    ("", "nl,en;q=0.8", true, "en", true),
+    ("nlx", "ar", true, "ar", false)
+})
+{
+    using var servicesNl = new ServiceCollection()
+        .AddSingleton(Config(false, ("DutchContent:Enabled", enabled.ToString())))
+        .BuildServiceProvider();
+    var requestNl = new DefaultHttpContext { RequestServices = servicesNl };
+    requestNl.Request.Headers["X-Language"] = custom;
+    requestNl.Request.Headers["Accept-Language"] = accept;
+    var middlewareNl = new MathWorldAPI.Middleware.LanguageMiddleware(
+        _ => Task.CompletedTask,
+        Microsoft.Extensions.Logging.Abstractions.NullLogger<MathWorldAPI.Middleware.LanguageMiddleware>.Instance);
+    await middlewareNl.InvokeAsync(requestNl);
+    Assert(DutchContent.Requested(requestNl) == dutch &&
+        LanguageHelper.GetLanguageFromRequest(requestNl.Request) == expected,
+        $"NL content flag {enabled} / {custom} / {accept}");
+}
+Assert(LanguageHelper.GetMessage("AnswerCorrect", "nl").Contains("juist"), "Dutch grading feedback");
 
 static LoginAttemptPolicyOptions TightOptions() => new()
 {

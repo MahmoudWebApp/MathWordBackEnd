@@ -890,15 +890,20 @@ namespace MathWorldAPI.Controllers
                             ?.Id
                         : null;
 
+                var nl = await DutchContent.Problem(HttpContext, _context, problem.Id);
+                var categories = await DutchContent.Labels(HttpContext, _context, "Categories", [problem.CategoryId]);
+                var stages = await DutchContent.Labels(HttpContext, _context, "EducationalStages", [problem.StageId]);
+                if (nl is not null) Response.Headers.ContentLanguage = "nl-NL";
+
                 return Ok(
                     LanguageHelper.SuccessResponse(
                         new ProblemForStudentDto
                         {
                             HasDiagram = detail!.HasDiagram,
                              QuestionVisual = string.Equals(userRole, "Student", StringComparison.OrdinalIgnoreCase)
-                                 ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"question",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
+                                 ? DutchContent.Visual(nl, await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"question",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem))) : null,
                              SolutionVisual = canRevealAnswer && string.Equals(userRole, "Student", StringComparison.OrdinalIgnoreCase)
-                                 ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
+                                 ? DutchContent.Visual(nl, await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem))) : null,
                             PracticeScopeId=TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())?practiceScope:null,
                             PracticeCycleVersion=cycleVersion,
                             Id =
@@ -906,12 +911,12 @@ namespace MathWorldAPI.Controllers
 
                             Title =
                                 language == "en"
-                                    ? problem.TitleEn
+                                    ? nl?.Title ?? problem.TitleEn
                                     : problem.TitleAr,
 
                             QuestionText =
                                 language == "en"
-                                    ? problem.QuestionTextEn
+                                    ? nl?.Question ?? problem.QuestionTextEn
                                     : problem.QuestionTextAr,
 
                             StageId =
@@ -919,7 +924,7 @@ namespace MathWorldAPI.Controllers
 
                             StageName =
                                 language == "en"
-                                    ? problem.Stage.NameEn
+                                    ? stages.GetValueOrDefault(problem.StageId)?.Name ?? problem.Stage.NameEn
                                     : problem.Stage.NameAr,
 
                             CategoryId =
@@ -927,7 +932,7 @@ namespace MathWorldAPI.Controllers
 
                             CategoryName =
                                 language == "en"
-                                    ? problem.Category.NameEn
+                                    ? categories.GetValueOrDefault(problem.CategoryId)?.Name ?? problem.Category.NameEn
                                     : problem.Category.NameAr,
 
                             CategoryIcon =
@@ -994,7 +999,7 @@ namespace MathWorldAPI.Controllers
                             DetailedSolution =
                                 canRevealAnswer
                                     ? language == "en"
-                                        ? problem.DetailedSolutionEn
+                                        ? nl?.Solution ?? problem.DetailedSolutionEn
                                         : problem.DetailedSolutionAr
                                     : null,
 
@@ -1003,7 +1008,7 @@ namespace MathWorldAPI.Controllers
                                     ? problem.YoutubeSolutionUrl
                                     : null,
 
-                            SolutionStructure = canRevealAnswer ? WizardProblemContract.LocalizedSolution(problem.EditorialDetailsJson,language) : null,
+                            SolutionStructure = canRevealAnswer && nl is null ? WizardProblemContract.LocalizedSolution(problem.EditorialDetailsJson,language) : null,
 
                             // Never expose option correctness to students.
                             Options =
@@ -1017,7 +1022,7 @@ namespace MathWorldAPI.Controllers
                                                 option.Id,
 
                                             LatexCode =
-                                                option.LatexCode,
+                                                nl?.Options.GetValueOrDefault(option.Id) ?? option.LatexCode,
 
                                             Order =
                                                 option.Order,
@@ -1028,7 +1033,7 @@ namespace MathWorldAPI.Controllers
                                     .ToList()
                         },
                         "Success",
-                        language));
+                        nl is null ? language : "nl"));
             }
 
             var publicResponse =
@@ -1140,14 +1145,16 @@ namespace MathWorldAPI.Controllers
             var practiceScope=await TrackPractice.CurrentAsync(_context,HttpContext,cancellationToken);
             if (!await TrackPractice.For(_context,practiceScope).AsNoTracking().AnyAsync(p=>p.UserId==userId.Value&&p.ProblemId==id&&p.IsSolved&&p.IsCorrect&&p.Attempts>0,cancellationToken))
                 return StatusCode(403,new{Message="SolveBeforeSolution"});
+            var nl = await DutchContent.Problem(HttpContext, _context, problem.Id);
+            if (nl is not null) Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(new
             {
                 ProblemId = problem.Id,
                 problem.CorrectOptionId,
                 DetailedSolution = language == "en"
-                    ? problem.DetailedSolutionEn : problem.DetailedSolutionAr,
+                    ? nl?.Solution ?? problem.DetailedSolutionEn : problem.DetailedSolutionAr,
                 problem.YoutubeSolutionUrl
-            }, "Success", language));
+            }, "Success", nl is null ? language : "nl"));
         }
 
         /// <summary>
@@ -1269,6 +1276,8 @@ namespace MathWorldAPI.Controllers
                         StatusCodes.Status500InternalServerError));
             }
 
+            // Resolve optional copy before the attempt writes. Never change grading inputs.
+            var nl = await DutchContent.Problem(HttpContext, _context, problem.Id);
             var practiceScope=await TrackPractice.CurrentAsync(_context,HttpContext,HttpContext.RequestAborted);
             if(TrackPractice.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())&&
                 (dto.PracticeScopeId.HasValue?dto.PracticeScopeId.Value!=practiceScope:practiceScope!=0))
@@ -1536,6 +1545,7 @@ namespace MathWorldAPI.Controllers
                         ? "TrainingAnswerCorrect"
                         : "TrainingAnswerWrong";
 
+            if (nl is not null) Response.Headers.ContentLanguage = "nl-NL";
             var messageArgs =
                 Array.Empty<object>();
 
@@ -1563,13 +1573,13 @@ namespace MathWorldAPI.Controllers
                         DetailedSolution =
                             isCorrect
                                 ? language == "en"
-                                    ? problem.DetailedSolutionEn
+                                    ? nl?.Solution ?? problem.DetailedSolutionEn
                                     : problem.DetailedSolutionAr
                                 : null,
 
                         CorrectOptionText =
                             isCorrect
-                                ? correctOption.LatexCode
+                                ? nl?.Options.GetValueOrDefault(correctOption.Id) ?? correctOption.LatexCode
                                 : null,
 
                         YoutubeSolutionUrl =
@@ -1583,8 +1593,8 @@ namespace MathWorldAPI.Controllers
                         AttemptNumber =
                             attempt.AttemptNumber,
 
-                        SolutionStructure = isCorrect ? WizardProblemContract.LocalizedSolution(problem.EditorialDetailsJson,language) : null,
-                         SolutionVisual = isCorrect ? await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem)) : null,
+                        SolutionStructure = isCorrect && nl is null ? WizardProblemContract.LocalizedSolution(problem.EditorialDetailsJson,language) : null,
+                         SolutionVisual = isCorrect ? DutchContent.Visual(nl, await ProblemVisualReader.ReadAsync(_context,HttpContext.RequestServices.GetRequiredService<IConfiguration>(),_logger,problem.Id,"solution",language,HttpContext.RequestAborted,expectedContentFingerprint:ProblemVisualReader.ContentFingerprint(problem))) : null,
                         UsedHint = attempt.UsedHint,
                         IsOfficialAttempt =
                             attempt.IsOfficial,
@@ -1615,7 +1625,7 @@ namespace MathWorldAPI.Controllers
                             progress.NextReviewAt
                     },
                     messageKey,
-                    language,
+                    nl is null ? language : "nl",
                     args: messageArgs));
         }
 

@@ -563,10 +563,20 @@ namespace MathWorldAPI.Helpers
                 return key;
             }
 
-            var text =
-                language == "en"
-                    ? message.En
-                    : message.Ar;
+            var text = language switch
+            {
+                "nl" => key switch
+                {
+                    "Success" => "Gelukt",
+                    "AnswerCorrect" => "Goed gedaan! Je antwoord is juist.",
+                    "AnswerWrong" => "Je antwoord is onjuist. Probeer het opnieuw.",
+                    "TrainingAnswerCorrect" => "Juist! Je voortgang is opgeslagen.",
+                    "TrainingAnswerWrong" => "Onjuist. Probeer het opnieuw.",
+                    _ => message.En
+                },
+                "en" => message.En,
+                _ => message.Ar
+            };
 
             return args.Length > 0
                 ? string.Format(
