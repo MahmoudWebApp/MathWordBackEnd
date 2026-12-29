@@ -34,6 +34,14 @@ def catalog_rows(source, catalog):
             yield table, key, False, dict(Name=row['NameNl'], Description=row['DescriptionNl'] or None)
 
 
+def is_blocked(row):
+    return bool(row['hold_register_ids_v007']
+                or row['publication_eligibility_v007'] != 'ACTIVATION_PENDING_SIGNOFF'
+                or row['problem_id'] == 11671
+                or {'ASSET_PLACEHOLDER_BINARY_PENDING', 'TEXT_IN_IMAGE_LOCALIZATION_REQUIRED'}
+                .intersection(row['image_localization_flags']))
+
+
 def problem_rows(source, bank):
     problems = index(source, 'public__Problems.jsonl', 'Id', 6654)
     options = index(source, 'public__QuestionOptions.jsonl', 'Id', 26616)
@@ -54,7 +62,7 @@ def problem_rows(source, bank):
             raise ValueError(f'Option count {key}')
         state = row['publication_eligibility_v007']
         holds = row['hold_register_ids_v007']
-        blocked = bool(holds) or state != 'ACTIVATION_PENDING_SIGNOFF'
+        blocked = is_blocked(row)
         yield 'Problems', key, blocked, dict(
             Title=row['title_nl'], Question=row['question_text_nl'],
             Solution=row['detailed_solution_nl'], Options=values,
@@ -68,7 +76,7 @@ def build(source, bank, catalog, output):
             raise ValueError(f'Unexpected {name} archive')
     with ZipFile(source) as src, ZipFile(bank) as data, ZipFile(catalog) as labels:
         rows = list(catalog_rows(src, labels)) + list(problem_rows(src, data))
-    if sum(row[2] for row in rows) != 1660:
+    if sum(row[2] for row in rows) != 1698:
         raise ValueError('Unexpected hold coverage')
     with output.open('x', encoding='utf-8', newline='\n') as out:
         out.write(Path(__file__).with_name('staging.sql').read_text(encoding='utf-8'))

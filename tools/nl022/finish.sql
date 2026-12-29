@@ -6,7 +6,7 @@ SELECT kind,id,blocked,payload FROM incoming_rows ON CONFLICT DO NOTHING;
 DO $$
 BEGIN
  IF (SELECT count(*) FROM incoming) <> 7080 OR
-    (SELECT count(*) FROM incoming WHERE blocked) <> 1660 OR
+    (SELECT count(*) FROM incoming WHERE blocked) <> 1698 OR
     (SELECT count(*) FROM mathsuper_nl.content) <> 7080 OR
     EXISTS (SELECT kind,id,blocked,payload FROM mathsuper_nl.content EXCEPT SELECT * FROM incoming_rows)
  THEN RAISE EXCEPTION 'NL-022 incomplete import or conflicting snapshot'; END IF;

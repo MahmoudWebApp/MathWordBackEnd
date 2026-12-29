@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS mathsuper_nl.content (
     payload jsonb NOT NULL,
     approved boolean NOT NULL DEFAULT false,
     PRIMARY KEY (kind,id),
+    CHECK (kind <> 'Problems' OR blocked OR (id <> 11671 AND NOT (payload->'ImageFlags' ?| ARRAY['ASSET_PLACEHOLDER_BINARY_PENDING','TEXT_IN_IMAGE_LOCALIZATION_REQUIRED']))),
     CHECK (NOT (blocked AND approved))
 );
 REVOKE ALL ON mathsuper_nl.content FROM PUBLIC;

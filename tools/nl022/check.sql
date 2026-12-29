@@ -4,7 +4,7 @@ BEGIN;
 DO $$
 BEGIN
  IF (SELECT count(*) FROM mathsuper_nl.content) <> 7080 OR
-    (SELECT count(*) FROM mathsuper_nl.content WHERE blocked) <> 1660 OR
+    (SELECT count(*) FROM mathsuper_nl.content WHERE blocked) <> 1698 OR
     (SELECT count(*) FROM mathsuper_nl.content WHERE kind='Problems') <> 6654 OR
     EXISTS (SELECT FROM mathsuper_nl.approved_content) OR
     EXISTS (SELECT FROM mathsuper_nl.content WHERE kind='Problems' AND
