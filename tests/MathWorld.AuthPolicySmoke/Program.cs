@@ -35,14 +35,60 @@ static IConfiguration Config(bool enabled, params (string Key, string Value)[] o
     return new ConfigurationBuilder().AddInMemoryCollection(values).Build();
 }
 
-// NL-022: content negotiation must not change the language used by legacy auth handlers.
+// NL-022 / NL-029-B: Dutch feature flag must stay OFF by default and fail closed.
+var emptyConfig = new ConfigurationBuilder().AddInMemoryCollection().Build();
+var defaultFlags = new LaunchFeatureFlags(emptyConfig);
+Assert(!defaultFlags.DutchContentEnabled &&
+    !defaultFlags.PaidCheckoutEnabled &&
+    !defaultFlags.CouponRedemptionEnabled &&
+    !defaultFlags.TutorMarketplaceEnabled &&
+    !defaultFlags.AdsEnabled &&
+    !defaultFlags.GeometryInteractiveEnabled &&
+    !defaultFlags.NotificationsEnabled,
+    "LaunchFeatureFlags default all switches OFF including DutchContentEnabled");
+
+foreach (var (rawValue, expectedEnabled) in new[]
+{
+    ("", false),
+    ("false", false),
+    ("False", false),
+    ("1", false),
+    ("yes", false),
+    ("invalid", false),
+    ("true", true),
+    ("True", true)
+})
+{
+    var flagConfig = Config(false, ("DutchContent:Enabled", rawValue));
+    Assert(new LaunchFeatureFlags(flagConfig).DutchContentEnabled == expectedEnabled,
+        $"DutchContentEnabled parses '{rawValue}' => {expectedEnabled}");
+}
+
+// NL-022 / NL-029-B: content negotiation must not change the language used by legacy auth handlers.
 foreach (var (custom, accept, enabled, expected, dutch) in new[]
 {
+    ("", "", false, "ar", false),
+    ("", "", true, "ar", false),
     ("ar", "nl", true, "ar", false),
+    ("ar-EG", "nl", true, "ar", false),
     ("en", "nl", true, "en", false),
+    ("en-US", "ar", true, "en", false),
+    ("enx", "ar", true, "ar", false),
     ("nl-NL", "ar", false, "ar", false),
+    ("nl", "ar", false, "ar", false),
     ("NL-nl", "ar", true, "en", true),
+    ("nl", "ar", true, "en", true),
+    ("nl-BE", "ar", true, "ar", false),
     ("", "nl,en;q=0.8", true, "en", true),
+    ("", "nl;q=0.5,en;q=0.9", true, "en", false),
+    ("", "nl;q=0,en;q=0.8", true, "en", false),
+    ("", "nl;q=0", true, "ar", false),
+    ("", "nl;q=abc,en;q=0.5", true, "en", false),
+    ("", "nl;q=1.5,en;q=0.5", true, "en", false),
+    ("", " , nl-NL", true, "en", true),
+    ("", "fr,en;q=0.8", true, "ar", false),
+    ("", "en-GB;q=0.8,ar;q=0.9", true, "ar", false),
+    ("", "en-GB;q=0.9,ar;q=0.8", true, "en", false),
     ("nlx", "ar", true, "ar", false)
 })
 {
@@ -57,10 +103,205 @@ foreach (var (custom, accept, enabled, expected, dutch) in new[]
         Microsoft.Extensions.Logging.Abstractions.NullLogger<MathWorldAPI.Middleware.LanguageMiddleware>.Instance);
     await middlewareNl.InvokeAsync(requestNl);
     Assert(DutchContent.Requested(requestNl) == dutch &&
-        LanguageHelper.GetLanguageFromRequest(requestNl.Request) == expected,
+        LanguageHelper.GetLanguageFromRequest(requestNl.Request) == expected &&
+        requestNl.Response.Headers.ContentLanguage.ToString() == expected,
         $"NL content flag {enabled} / {custom} / {accept}");
+
+    var vary = requestNl.Response.Headers.Vary.ToString();
+    var cacheControl = requestNl.Response.Headers.CacheControl.ToString();
+    if (dutch)
+    {
+        Assert(cacheControl == "private, no-store", $"Dutch response sets private, no-store ({custom}/{accept})");
+    }
+    else
+    {
+        Assert(string.IsNullOrEmpty(cacheControl), $"Non-Dutch response keeps Cache-Control unset ({enabled}/{custom}/{accept})");
+    }
+
+    if (enabled)
+    {
+        Assert(vary.Contains("X-Language", StringComparison.OrdinalIgnoreCase) &&
+            vary.Contains("Accept-Language", StringComparison.OrdinalIgnoreCase),
+            $"Enabled Dutch preview adds Vary header ({custom}/{accept})");
+    }
+    else
+    {
+        Assert(string.IsNullOrEmpty(vary), $"Disabled Dutch preview leaves Vary untouched ({custom}/{accept})");
+    }
 }
+
+// Missing DutchContent:Enabled key with LaunchFeatureFlags in DI stays OFF.
+{
+    using var servicesDefault = new ServiceCollection()
+        .AddSingleton<IConfiguration>(emptyConfig)
+        .AddSingleton<LaunchFeatureFlags>()
+        .BuildServiceProvider();
+    var ctxDefault = new DefaultHttpContext { RequestServices = servicesDefault };
+    ctxDefault.Request.Headers["X-Language"] = "nl-NL";
+    ctxDefault.Request.Headers["Accept-Language"] = "ar";
+    var mwDefault = new MathWorldAPI.Middleware.LanguageMiddleware(
+        _ => Task.CompletedTask,
+        Microsoft.Extensions.Logging.Abstractions.NullLogger<MathWorldAPI.Middleware.LanguageMiddleware>.Instance);
+    await mwDefault.InvokeAsync(ctxDefault);
+    Assert(!DutchContent.Requested(ctxDefault) &&
+        LanguageHelper.GetLanguageFromRequest(ctxDefault.Request) == "ar" &&
+        ctxDefault.Response.Headers.ContentLanguage.ToString() == "ar",
+        "Missing DutchContent:Enabled with LaunchFeatureFlags DI stays OFF and falls back to ar");
+}
+
+// LaunchFeatureFlags registered in DI enables Dutch preview and deduplicates Vary header.
+{
+    var diConfig = Config(false, ("DutchContent:Enabled", "true"));
+    using var servicesFlags = new ServiceCollection()
+        .AddSingleton<IConfiguration>(diConfig)
+        .AddSingleton<LaunchFeatureFlags>()
+        .BuildServiceProvider();
+    var ctxFlags = new DefaultHttpContext { RequestServices = servicesFlags };
+    ctxFlags.Request.Headers["X-Language"] = "nl-NL";
+    ctxFlags.Response.Headers.Append("Vary", "Origin, X-Language");
+    var mwFlags = new MathWorldAPI.Middleware.LanguageMiddleware(
+        _ => Task.CompletedTask,
+        Microsoft.Extensions.Logging.Abstractions.NullLogger<MathWorldAPI.Middleware.LanguageMiddleware>.Instance);
+    await mwFlags.InvokeAsync(ctxFlags);
+    var varyTokens = ctxFlags.Response.Headers.Vary
+        .SelectMany(v => (v ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        .ToList();
+    Assert(DutchContent.Requested(ctxFlags) &&
+        varyTokens.Count(t => string.Equals(t, "X-Language", StringComparison.OrdinalIgnoreCase)) == 1 &&
+        varyTokens.Count(t => string.Equals(t, "Accept-Language", StringComparison.OrdinalIgnoreCase)) == 1 &&
+        varyTokens.Any(t => string.Equals(t, "Origin", StringComparison.OrdinalIgnoreCase)),
+        "LaunchFeatureFlags DI enables Dutch preview and deduplicates Vary tokens");
+}
+
+// Direct GetLanguageFromRequest checks without middleware (including repeated Accept-Language headers).
+{
+    var ctxMulti = new DefaultHttpContext();
+    ctxMulti.Request.Headers["Accept-Language"] = new Microsoft.Extensions.Primitives.StringValues(
+        new[] { "nl;q=0.4", "en-US;q=0.9" });
+    Assert(LanguageHelper.GetLanguageFromRequest(ctxMulti.Request) == "en",
+        "Direct GetLanguageFromRequest merges multiple Accept-Language headers by quality");
+
+    var ctxEnx = new DefaultHttpContext();
+    ctxEnx.Request.Headers["Accept-Language"] = "enx,ar;q=0.8";
+    Assert(LanguageHelper.GetLanguageFromRequest(ctxEnx.Request) == "ar",
+        "Direct GetLanguageFromRequest rejects enx false prefix match");
+
+    var ctxInvalidItem = new DefaultHttpContext();
+    ctxInvalidItem.Items["Language"] = "nl";
+    ctxInvalidItem.Request.Headers["X-Language"] = "en-GB";
+    Assert(LanguageHelper.GetLanguageFromRequest(ctxInvalidItem.Request) == "en",
+        "Direct GetLanguageFromRequest ignores non-ar/en Items[Language] and parses headers");
+}
+
+// LanguageHelper AR / EN / NL messages and consistent fallback checks.
 Assert(LanguageHelper.GetMessage("AnswerCorrect", "nl").Contains("juist"), "Dutch grading feedback");
+Assert(LanguageHelper.GetMessage("Success", "nl") == "Gelukt", "Dutch Success message");
+Assert(LanguageHelper.GetMessage("Success", "NL") == "Gelukt", "Dutch Success case-insensitive");
+Assert(LanguageHelper.GetMessage("Success", "nl-NL") == "Gelukt", "Dutch Success nl-NL tag");
+Assert(LanguageHelper.GetMessage("AnswerCorrect", "nl-NL") == "Goed gedaan! Je antwoord is juist.", "Dutch AnswerCorrect");
+Assert(LanguageHelper.GetMessage("AnswerWrong", "nl") == "Je antwoord is onjuist. Probeer het opnieuw.", "Dutch AnswerWrong");
+Assert(LanguageHelper.GetMessage("TrainingAnswerCorrect", "nl") == "Juist! Je voortgang is opgeslagen.", "Dutch TrainingAnswerCorrect");
+Assert(LanguageHelper.GetMessage("TrainingAnswerWrong", "nl") == "Onjuist. Probeer het opnieuw.", "Dutch TrainingAnswerWrong");
+
+Assert(LanguageHelper.GetMessage("Success", "ar") == "تمت العملية بنجاح", "Arabic Success message");
+Assert(LanguageHelper.GetMessage("Success", "AR") == "تمت العملية بنجاح", "Arabic Success case-insensitive");
+Assert(LanguageHelper.GetMessage("Success", "ar-EG") == "تمت العملية بنجاح", "Arabic Success regional tag");
+Assert(LanguageHelper.GetMessage("Success", "") == "تمت العملية بنجاح", "Empty language falls back to Arabic");
+Assert(LanguageHelper.GetMessage("Success", null!) == "تمت العملية بنجاح", "Null language falls back to Arabic");
+Assert(LanguageHelper.GetMessage("Success", "fr") == "تمت العملية بنجاح", "Unsupported language falls back to Arabic");
+Assert(LanguageHelper.GetMessage("Success", "nlx") == "تمت العملية بنجاح", "Invalid nlx tag falls back to Arabic");
+Assert(LanguageHelper.GetMessage("Success", "enx") == "تمت العملية بنجاح", "Invalid enx tag falls back to Arabic");
+
+Assert(LanguageHelper.GetMessage("Success", "en") == "Operation completed successfully", "English Success message");
+Assert(LanguageHelper.GetMessage("Success", "EN") == "Operation completed successfully", "English Success case-insensitive");
+Assert(LanguageHelper.GetMessage("Success", "en-US") == "Operation completed successfully", "English Success regional tag");
+
+foreach (var fallbackKey in new[]
+{
+    "InvalidCredentials",
+    "Unauthorized",
+    "BadRequest",
+    "RateLimitExceeded",
+    "CategoryLocked",
+    "DailyQuotaExceeded"
+})
+{
+    Assert(LanguageHelper.GetMessage(fallbackKey, "nl") == LanguageHelper.GetMessage(fallbackKey, "en"),
+        $"Dutch fallback to English for untranslated key '{fallbackKey}'");
+}
+
+Assert(LanguageHelper.GetMessage("UnknownContractCode", "ar") == "UnknownContractCode" &&
+    LanguageHelper.GetMessage("UnknownContractCode", "en") == "UnknownContractCode" &&
+    LanguageHelper.GetMessage("UnknownContractCode", "nl") == "UnknownContractCode",
+    "Unknown message key echoed unchanged across ar/en/nl");
+
+var okNl = LanguageHelper.SuccessResponse(new { Value = 1 }, "Success", "nl-NL");
+Assert(okNl.Success && okNl.StatusCode == 200 && okNl.Message == "Gelukt",
+    "SuccessResponse preserves contract and Dutch message");
+var errNl = LanguageHelper.ErrorResponse<object>("BadRequest", "nl", 400);
+Assert(!errNl.Success && errNl.StatusCode == 400 && errNl.Message == LanguageHelper.GetMessage("BadRequest", "en"),
+    "ErrorResponse falls back to English for untranslated Dutch key");
+
+// DutchContent helpers: Requested, Visual null-safety, and ParseEntries null/blank filtering.
+{
+    var ctxFalse = new DefaultHttpContext();
+    ctxFalse.Items[typeof(DutchContent)] = false;
+    Assert(!DutchContent.Requested(ctxFalse), "DutchContent.Requested returns false when item value is false");
+
+    var visual = new MathWorldAPI.DTOs.ProblemVisualDto(
+        ProblemId: 101,
+        Scope: "question",
+        Locale: "en",
+        PngBase64: "AA==",
+        AltText: "Right triangle ABC",
+        Width: 320,
+        Height: 200);
+    var translationWithAlt = new DutchContent.Translation(
+        "Titel", "Vraag", "Oplossing",
+        new Dictionary<int, string> { [1] = "10" },
+        new[] { new DutchContent.Alt("question", "en", "Right triangle ABC", "  Rechthoekige driehoek ABC  ") },
+        Array.Empty<string>());
+    Assert(DutchContent.Visual(translationWithAlt, visual)?.AltText == "Rechthoekige driehoek ABC",
+        "DutchContent.Visual replaces matching alt text and trims whitespace");
+    Assert(DutchContent.Visual(translationWithAlt, visual with { AltText = "Other" })?.AltText == "Other",
+        "DutchContent.Visual keeps source alt text when source does not match");
+    Assert(DutchContent.Visual(translationWithAlt, null) is null,
+        "DutchContent.Visual preserves null image");
+
+    var translationNullAlt = new DutchContent.Translation(
+        "Titel", "Vraag", "Oplossing",
+        null!, null!, null!);
+    Assert(DutchContent.Visual(translationNullAlt, visual)?.AltText == "Right triangle ABC",
+        "DutchContent.Visual guards against null Alt array");
+
+    var titles = DutchContent.ParseEntries<string>(new[]
+    {
+        "null",
+        """{"Id":1,"Value":null}""",
+        """{"Id":2,"Value":"   "}""",
+        """{"Id":3,"Value":"Breuken"}"""
+    });
+    Assert(titles.Count == 1 && titles[3] == "Breuken",
+        "DutchContent.ParseEntries skips null and blank titles");
+
+    var labels = DutchContent.ParseEntries<DutchContent.Label>(new[]
+    {
+        """{"Id":1,"Value":{"Name":"   ","Description":"desc"}}""",
+        """{"Id":2,"Value":{"Name":"Meetkunde","Description":null}}"""
+    });
+    Assert(labels.Count == 1 && labels[2].Name == "Meetkunde",
+        "DutchContent.ParseEntries skips blank label names");
+
+    var problems = DutchContent.ParseEntries<DutchContent.Translation>(new[]
+    {
+        """{"Id":42,"Value":{"Title":"T","Question":"Q","Solution":"S","Options":null,"Alt":null,"ImageFlags":null}}"""
+    });
+    Assert(problems.Count == 1 &&
+        problems[42].Options is not null &&
+        problems[42].Alt is not null &&
+        problems[42].ImageFlags is not null,
+        "DutchContent.ParseEntries normalizes null Translation collections");
+}
 
 static LoginAttemptPolicyOptions TightOptions() => new()
 {

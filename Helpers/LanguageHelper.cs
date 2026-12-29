@@ -563,7 +563,7 @@ namespace MathWorldAPI.Helpers
                 return key;
             }
 
-            var text = language switch
+            var text = NormalizeMessageLanguage(language) switch
             {
                 "nl" => key switch
                 {
@@ -634,6 +634,7 @@ namespace MathWorldAPI.Helpers
 
         /// <summary>
         /// Extracts the requested language from middleware or HTTP headers.
+        /// Always returns the legacy API language contract: "ar" or "en".
         /// </summary>
         public static string GetLanguageFromRequest(
             HttpRequest request)
@@ -647,40 +648,125 @@ namespace MathWorldAPI.Helpers
                 return middlewareLanguage;
             }
 
-            var customLanguage =
-                request.Headers["X-Language"]
-                    .FirstOrDefault();
-
-            var acceptLanguage =
-                request.Headers["Accept-Language"]
-                    .FirstOrDefault();
-
-            var requestedLanguage =
-                !string.IsNullOrWhiteSpace(customLanguage)
-                    ? customLanguage
-                    : acceptLanguage;
-
-            if (string.IsNullOrWhiteSpace(requestedLanguage))
-            {
-                return "ar";
-            }
-
-            var primaryLanguage = requestedLanguage
-                .Split(
-                    ',',
-                    StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault()?
-                .Split(
-                    ';',
-                    StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault()?
-                .Trim();
-
-            return primaryLanguage?.StartsWith(
-                       "en",
-                       StringComparison.OrdinalIgnoreCase) == true
+            return IsEnglishTag(GetRequestedLanguageTag(request))
                 ? "en"
                 : "ar";
+        }
+
+        /// <summary>
+        /// Extracts the primary requested language tag from X-Language (preferred) or Accept-Language.
+        /// </summary>
+        internal static string? GetRequestedLanguageTag(HttpRequest request)
+        {
+            var customLanguage = request.Headers["X-Language"]
+                .FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));
+
+            if (!string.IsNullOrWhiteSpace(customLanguage))
+            {
+                return SelectPreferredLanguageTag(customLanguage);
+            }
+
+            var acceptValues = request.Headers["Accept-Language"];
+            if (acceptValues.Count == 0)
+            {
+                return null;
+            }
+
+            var acceptLanguage = string.Join(",", acceptValues
+                .Where(value => !string.IsNullOrWhiteSpace(value)));
+
+            return string.IsNullOrWhiteSpace(acceptLanguage)
+                ? null
+                : SelectPreferredLanguageTag(acceptLanguage);
+        }
+
+        internal static bool IsEnglishTag(string? tag) =>
+            !string.IsNullOrWhiteSpace(tag) &&
+            (string.Equals(tag, "en", StringComparison.OrdinalIgnoreCase) ||
+             tag.StartsWith("en-", StringComparison.OrdinalIgnoreCase) ||
+             tag.StartsWith("en_", StringComparison.OrdinalIgnoreCase));
+
+        internal static bool IsDutchTag(string? tag) =>
+            !string.IsNullOrWhiteSpace(tag) &&
+            (string.Equals(tag, "nl", StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(tag, "nl-NL", StringComparison.OrdinalIgnoreCase));
+
+        private static string NormalizeMessageLanguage(string? language)
+        {
+            var tag = SelectPreferredLanguageTag(language);
+            if (IsDutchTag(tag))
+            {
+                return "nl";
+            }
+
+            return IsEnglishTag(tag) ? "en" : "ar";
+        }
+
+        private static string? SelectPreferredLanguageTag(string? headerValue)
+        {
+            if (string.IsNullOrWhiteSpace(headerValue))
+            {
+                return null;
+            }
+
+            string? bestTag = null;
+            double bestQuality = 0;
+
+            foreach (var rawEntry in headerValue.Split(
+                         ',',
+                         StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                var segments = rawEntry.Split(
+                    ';',
+                    StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+                if (segments.Length == 0 || string.IsNullOrWhiteSpace(segments[0]))
+                {
+                    continue;
+                }
+
+                var tag = segments[0];
+                var quality = ParseQuality(segments);
+                if (quality <= 0)
+                {
+                    continue;
+                }
+
+                if (quality > bestQuality)
+                {
+                    bestQuality = quality;
+                    bestTag = tag;
+                }
+            }
+
+            return bestTag;
+        }
+
+        private static double ParseQuality(string[] segments)
+        {
+            for (var i = 1; i < segments.Length; i++)
+            {
+                var segment = segments[i];
+                if (!segment.StartsWith("q=", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var value = segment[2..].Trim();
+                if (double.TryParse(
+                        value,
+                        NumberStyles.AllowDecimalPoint,
+                        CultureInfo.InvariantCulture,
+                        out var quality) &&
+                    quality is >= 0 and <= 1)
+                {
+                    return quality;
+                }
+
+                return 0;
+            }
+
+            return 1.0;
         }
     }
 }

@@ -9,7 +9,9 @@ namespace MathWorldAPI.Services;
 // None of the storage records are response DTOs.
 internal static class DutchContent
 {
-    internal static bool Requested(HttpContext context) => context.Items.ContainsKey(typeof(DutchContent));
+    internal static bool Requested(HttpContext context) =>
+        context.Items.TryGetValue(typeof(DutchContent), out var value) && value is true;
+
     internal static ProblemVisualDto? Visual(Translation? content, ProblemVisualDto? image) =>
         content?.Describe(image) ?? image;
 
@@ -20,15 +22,41 @@ internal static class DutchContent
     {
         internal ProblemVisualDto? Describe(ProblemVisualDto? image)
         {
-            if (image is null) return null;
+            if (image is null || Alt is null || Alt.Length == 0) return image;
             var text = Alt.FirstOrDefault(a => a.scope == image.Scope &&
                 a.locale_ref == image.Locale && a.alt_text_source == image.AltText);
             return string.IsNullOrWhiteSpace(text?.alt_text_nl)
-                ? image : image with { AltText = text.alt_text_nl };
+                ? image : image with { AltText = text.alt_text_nl.Trim() };
         }
     }
 
-    private sealed record Entry<T>(int Id, T Value);
+    private sealed record Entry<T>(int Id, T? Value);
+
+    internal static Dictionary<int, T> ParseEntries<T>(IEnumerable<string> rows)
+    {
+        var result = new Dictionary<int, T>();
+        foreach (var row in rows)
+        {
+            var item = JsonSerializer.Deserialize<Entry<T>>(row);
+            if (item is null || item.Value is null) continue;
+
+            if (item.Value is string text && string.IsNullOrWhiteSpace(text)) continue;
+            if (item.Value is Label label && string.IsNullOrWhiteSpace(label.Name)) continue;
+
+            var value = item.Value is Translation translation
+                ? (T)(object)(translation with
+                {
+                    Options = translation.Options ?? new(),
+                    Alt = translation.Alt ?? Array.Empty<Alt>(),
+                    ImageFlags = translation.ImageFlags ?? Array.Empty<string>()
+                })
+                : item.Value;
+
+            result.Add(item.Id, value);
+        }
+
+        return result;
+    }
 
     private static async Task<Dictionary<int,T>> Read<T>(HttpContext context, AppDbContext db,
         string kind, int[] ids, bool titlesOnly = false)
@@ -40,8 +68,7 @@ internal static class DutchContent
             FROM mathsuper_nl.approved_content
             WHERE kind = {kind} AND id = ANY({ids})
             """).ToListAsync(context.RequestAborted);
-        return rows.Select(row => JsonSerializer.Deserialize<Entry<T>>(row)!)
-            .ToDictionary(item => item.Id, item => item.Value);
+        return ParseEntries<T>(rows);
     }
 
     internal static Task<Dictionary<int,Label>> Labels(HttpContext context, AppDbContext db,

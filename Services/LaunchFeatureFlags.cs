@@ -31,5 +31,15 @@ namespace MathWorldAPI.Services
 
         public bool NotificationsEnabled =>
             _configuration.GetValue<bool>("Features:NotificationsEnabled", false);
+
+        /// <summary>
+        /// Gates optional Dutch (nl-NL) student content preview. Missing or non-true values stay OFF.
+        /// Not exposed on public config endpoints until owner approves launch.
+        /// </summary>
+        public bool DutchContentEnabled =>
+            IsDutchContentEnabled(_configuration);
+
+        internal static bool IsDutchContentEnabled(IConfiguration? configuration) =>
+            bool.TryParse(configuration?["DutchContent:Enabled"], out var enabled) && enabled;
     }
 }
