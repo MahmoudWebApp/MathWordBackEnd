@@ -95,6 +95,9 @@ public sealed class PremiumPaymentSettlementService
                  x.ProviderPaymentId == receipt.ProviderPaymentId, ct))
             return new Result(Outcome.InvalidPayment, order.Id);
 
+        if (order.SubtotalUsd != 5.00m && order.SubtotalUsd != PremiumDiscountCalculator.AnnualPriceUsd)
+            return new Result(Outcome.InvalidPayment, order.Id);
+
         PremiumDiscountCode? discount = null;
         if (order.DiscountCodeId is long codeId)
         {
