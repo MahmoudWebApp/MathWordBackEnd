@@ -1,9 +1,13 @@
+using System.Text.Json.Serialization;
+
 namespace MathWorldAPI.Services;
 
 // Read-only, deterministic achievement rules. A badge never grants points,
 // unlocks Premium, or writes a separate claim record.
 public sealed record StudentBadge(string Key,string TitleAr,string TitleEn,int RequiredSolved,
-    bool IsAvailable,bool Earned,int CurrentProgress,string Unit,string Icon,string DescriptionAr,string DescriptionEn,DateTime? MilestoneReachedAtUtc=null);
+    bool IsAvailable,bool Earned,int CurrentProgress,string Unit,string Icon,string DescriptionAr,string DescriptionEn,DateTime? MilestoneReachedAtUtc=null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? TitleNl = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DescriptionNl = null);
 
 public static class StudentBadgeRules
 {

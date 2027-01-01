@@ -1,4 +1,4 @@
-﻿// File: MathWorldAPI/Controllers/CategoriesController.cs
+// File: MathWorldAPI/Controllers/CategoriesController.cs
 
 using System.Security.Claims;
 using MathWorldAPI.Data;
@@ -92,19 +92,29 @@ namespace MathWorldAPI.Controllers
                             })
                         .ToListAsync();
 
+                var labels = await DutchContent.Labels(HttpContext, _context, "Categories", categories.Select(c => c.Id));
                 foreach (var category in categories)
                 {
+                    if (labels.TryGetValue(category.Id, out var label))
+                    {
+                        category.Name = label.Name;
+                        category.NameNl = label.Name;
+                        category.DescriptionNl = label.Description;
+                    }
                     category.Icon =
                         _imgBbStorage.GetFullUrl(
                             category.Icon)
                         ?? string.Empty;
                 }
 
+                if (labels.Count > 0)
+                    Response.Headers.ContentLanguage = "nl-NL";
+
                 return Ok(
                     LanguageHelper.SuccessResponse(
                         categories,
                         "Success",
-                        language));
+                        labels.Count > 0 ? "nl" : language));
             }
             catch (Exception exception)
             {
@@ -270,12 +280,22 @@ namespace MathWorldAPI.Controllers
                     TotalPages = totalPages
                 };
 
+            var titles = await DutchContent.Titles(HttpContext, _context, problems.Select(p => p.Id));
+            var names = await DutchContent.Labels(HttpContext, _context, "Categories", [id]);
+            var stages = await DutchContent.Labels(HttpContext, _context, "EducationalStages", problems.Select(p => p.StageId));
+            foreach (var item in problems)
+            {
+                if (titles.TryGetValue(item.Id, out var title)) item.Title = title;
+                if (names.TryGetValue(item.CategoryId, out var name)) item.CategoryName = name.Name;
+                if (stages.TryGetValue(item.StageId, out var stage)) item.StageName = stage.Name;
+            }
+
             var result =
                 new PagedResult<ProblemPreviewDto>
                 {
                     CategoryName =
                         language == "en"
-                            ? category.NameEn
+                            ? names.GetValueOrDefault(id)?.Name ?? category.NameEn
                             : category.NameAr,
 
                     CategoryIcon =

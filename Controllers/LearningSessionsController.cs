@@ -440,11 +440,18 @@ public sealed class LearningSessionsController(AppDbContext db, IConfiguration c
         var persistence=await correct.Where(a=>a.AttemptNumber>1).OrderBy(a=>a.SubmittedAtUtc)
             .Select(a=>(DateTime?)a.SubmittedAtUtc).FirstOrDefaultAsync(ct);
         var badges=new List<object>();
-        if(practice.HasValue)badges.Add(new{Key="first-practice",TitleAr="بداية التدريب",TitleEn="First practice",EarnedAtUtc=practice.Value});
-        if(days.Length>0)badges.Add(new{Key="first-daily",TitleAr="أول تحدٍ",TitleEn="First daily challenge",EarnedAtUtc=dailyDates[0]});
-        if(days.Length>=7)badges.Add(new{Key="seven-daily-days",TitleAr="سبعة أيام من التحدي",TitleEn="Seven challenge days",
-            EarnedAtUtc=dailyDates.First(x=>x.Date==days[6])});
-        if(persistence.HasValue)badges.Add(new{Key="persistence",TitleAr="المثابرة",TitleEn="Persistence",EarnedAtUtc=persistence.Value});
+        var dutchRequested = DutchContent.Requested(HttpContext);
+        object Badge(string key, string titleAr, string titleEn, DateTime earnedAtUtc) =>
+            dutchRequested
+                ? new { Key = key, TitleAr = titleAr, TitleEn = titleEn, TitleNl = DutchSystemCopy.BadgeTitle(key, titleEn), EarnedAtUtc = earnedAtUtc }
+                : new { Key = key, TitleAr = titleAr, TitleEn = titleEn, EarnedAtUtc = earnedAtUtc };
+        if(practice.HasValue)badges.Add(Badge("first-practice","بداية التدريب","First practice",practice.Value));
+        if(days.Length>0)badges.Add(Badge("first-daily","أول تحدٍ","First daily challenge",dailyDates[0]));
+        if(days.Length>=7)badges.Add(Badge("seven-daily-days","سبعة أيام من التحدي","Seven challenge days",
+            dailyDates.First(x=>x.Date==days[6])));
+        if(persistence.HasValue)badges.Add(Badge("persistence","المثابرة","Persistence",persistence.Value));
+        if (dutchRequested)
+            Response.Headers.ContentLanguage = "nl-NL";
         var permanent=db.PermanentProblemAchievements.AsNoTracking().Where(x=>x.UserId==UserId);
         return Ok(new{PermanentSolvedProblems=await permanent.CountAsync(ct),
             PermanentPoints=await permanent.SumAsync(x=>(long)x.Points,ct),

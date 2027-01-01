@@ -59,12 +59,18 @@ namespace MathWorldAPI.Controllers
                 DayUtc = date,
                 ResetsAtUtc = date.AddDays(1)
             };
-            return Ok(LanguageHelper.SuccessResponse(result, "Success",
-                LanguageHelper.GetLanguageFromRequest(Request)));
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return Ok(LanguageHelper.SuccessResponse(result, "Success", responseLanguage));
         }
 
-        private ApiResponse<StageDailyQuotaDto> Error(string key, int status) =>
-            LanguageHelper.ErrorResponse<StageDailyQuotaDto>(key,
-                LanguageHelper.GetLanguageFromRequest(Request), status);
+        private ApiResponse<StageDailyQuotaDto> Error(string key, int status)
+        {
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return LanguageHelper.ErrorResponse<StageDailyQuotaDto>(key, responseLanguage, status);
+        }
     }
 }

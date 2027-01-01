@@ -287,12 +287,15 @@ public sealed class PremiumAccessCodesController : ControllerBase
         await _db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
         _stream.Notify(user.Id);
+        var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+        if (responseLanguage == "nl")
+            Response.Headers.ContentLanguage = "nl-NL";
         return Ok(LanguageHelper.SuccessResponse(new
         {
             SubscriptionType = "Premium",
             PremiumExpiresAtUtc = newExpiry,
             GrantedDays = code.PremiumDays
-        }, "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+        }, "Success", responseLanguage));
     }
 
     private static string Digest(string normalized) =>

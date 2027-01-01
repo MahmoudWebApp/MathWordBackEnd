@@ -202,9 +202,13 @@ public sealed class CustomExamsController(AppDbContext db, IConfiguration config
     [HttpGet("{id:guid}/certificate")]
     public async Task<IActionResult> Certificate(Guid id,[FromQuery]string lang="ar",CancellationToken ct=default)
     {
-        if(!Enabled)return NotFound();if(lang is not ("ar" or "en"))return BadRequest();if(await Owner(ct)==null)return Unauthorized();var e=await Find(id,ct);if(e?.VerificationCode==null||!e.FinishedAtUtc.HasValue)return NotFound();
+        if(!Enabled)return NotFound();
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(config);
+        if(lang is not ("ar" or "en") && !(lang == "nl" && dutchEnabled))return BadRequest();
+        if(await Owner(ct)==null)return Unauthorized();var e=await Find(id,ct);if(e?.VerificationCode==null||!e.FinishedAtUtc.HasValue)return NotFound();
         Response.Headers["X-Content-Type-Options"]="nosniff";
-        return File(PremiumAnalyticsPdfExporter.CreateExamCertificate(e,lang=="ar",config["Certificates:VerificationOrigin"]),"application/pdf",$"mathsuper-exam-{e.Id:D}-{lang}.pdf");
+        if(lang=="nl")Response.Headers.ContentLanguage="nl-NL";
+        return File(PremiumAnalyticsPdfExporter.CreateExamCertificate(e,lang,config["Certificates:VerificationOrigin"]),"application/pdf",$"mathsuper-exam-{e.Id:D}-{lang}.pdf");
     }
     [AllowAnonymous]
     [HttpGet("/api/exam-certificates/verify/{code}")]

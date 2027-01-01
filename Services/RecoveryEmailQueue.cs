@@ -209,6 +209,8 @@ public sealed class RecoveryEmailWorker(IServiceScopeFactory scopes, IConfigurat
             return new("Cancelled", ErrorCode: "AccountOrRecipientChanged");
         var brand = await sp.GetRequiredService<PlatformBrandService>().ReadAsync(false, ct);
         var ar = item.Locale == "ar";
+        var nl = item.Locale == "nl";
+        var urlLocale = nl ? "en" : item.Locale;
         TransactionalEmail email;
         if (item.TemplateKey is "password-reset" or "supervisor-invite")
         {
@@ -225,16 +227,18 @@ public sealed class RecoveryEmailWorker(IServiceScopeFactory scopes, IConfigurat
             if (RecoveryTokenCodec.Hash(secret) != grant.TokenHash) return new("Cancelled", ErrorCode: "RecoveryKeyRotated");
             // Fragment does not travel in the HTTP request, server access logs
             // or Referer. The reset page removes it from browser history.
-            var url = brand.WebsiteUrl + "/" + item.Locale + "/reset-password#token=" + secret;
+            var url = brand.WebsiteUrl + "/" + urlLocale + "/reset-password#token=" + secret;
             email = MathWorldEmailLayout.Render(brand, item.Locale,
-                grant.IsInvitation ? (ar ? "دعوة للانضمام كمشرف" : "Supervisor invitation") :
-                    (ar ? "استعادة كلمة المرور" : "Reset your password"),
+                grant.IsInvitation ? (ar ? "دعوة للانضمام كمشرف" : nl ? "Uitnodiging als begeleider" : "Supervisor invitation") :
+                    (ar ? "استعادة كلمة المرور" : nl ? "Wachtwoord opnieuw instellen" : "Reset your password"),
                 grant.IsInvitation ?
                     (ar ? "دعاك مسؤول المنصة لتعيين كلمة مرور حساب المشرف. استخدم الرابط خلال 20 دقيقة." :
+                        nl ? "De platformbeheerder heeft je uitgenodigd om je wachtwoord in te stellen. Gebruik de link binnen 20 minuten." :
                         "The platform administrator invited you to set your supervisor password. Use the link within 20 minutes.") :
                     (ar ? "استخدم الرابط قبل انتهاء صلاحيته خلال 20 دقيقة. إذا لم تطلب الاستعادة فتجاهل الرسالة." :
+                        nl ? "Gebruik deze link binnen 20 minuten. Negeer deze e-mail als je dit niet hebt aangevraagd." :
                         "Use this link before it expires within 20 minutes. Ignore this email if you did not request it."),
-                ar ? "تعيين كلمة المرور" : "Reset password", url);
+                ar ? "تعيين كلمة المرور" : nl ? "Wachtwoord instellen" : "Reset password", url);
         }
         else if(item.TemplateKey=="welcome")
         {
@@ -246,18 +250,21 @@ public sealed class RecoveryEmailWorker(IServiceScopeFactory scopes, IConfigurat
                 return new("Cancelled",ErrorCode:"VerificationGrantInvalid");
             var secret=codec.DeriveEmailVerification(grant.Id);
             if(RecoveryTokenCodec.Hash(secret)!=grant.TokenHash)return new("Cancelled",ErrorCode:"RecoveryKeyRotated");
-            var url=brand.WebsiteUrl+"/"+item.Locale+"/verify-email#token="+secret;
+            var url=brand.WebsiteUrl+"/"+urlLocale+"/verify-email#token="+secret;
             var code=codec.DeriveEmailVerificationCode(grant.Id);
-            email=MathWorldEmailLayout.Render(brand,item.Locale,ar?"أهلاً بك في MathSuper — تأكيد البريد":"Welcome to MathSuper — verify your email",
+            email=MathWorldEmailLayout.Render(brand,item.Locale,
+                ar?"أهلاً بك في MathSuper — تأكيد البريد":nl?"Welkom bij MathSuper — bevestig je e-mail":"Welcome to MathSuper — verify your email",
                 ar?$"رمز تأكيد بريدك: {code}. أدخله في التطبيق خلال 20 دقيقة أو استخدم الرابط أدناه. لا تشارك الرمز مع أي شخص. تجاهل الرسالة إن لم تطلبها."
+                :nl?$"Je verificatiecode voor e-mail: {code}. Voer deze binnen 20 minuten in de app in of gebruik de link hieronder. Deel deze code met niemand. Negeer deze e-mail als je dit niet hebt aangevraagd."
                 :$"Your email verification code: {code}. Enter it in the app within 20 minutes or use the link below. Never share the code. Ignore this email if you did not request it.",
-                ar?"تأكيد البريد":"Verify email",url);
+                ar?"تأكيد البريد":nl?"E-mail bevestigen":"Verify email",url);
         }
         else if (item.TemplateKey == "password-changed")
         {
             email = MathWorldEmailLayout.Render(brand, item.Locale,
-                ar ? "تم تغيير كلمة المرور" : "Password changed",
+                ar ? "تم تغيير كلمة المرور" : nl ? "Wachtwoord gewijzigd" : "Password changed",
                 ar ? "تم تغيير كلمة مرور حسابك. إذا لم تكن أنت، تواصل مع الدعم." :
+                    nl ? "Het wachtwoord van je account is gewijzigd. Was jij dit niet? Neem contact op met ondersteuning." :
                     "Your account password changed. If this was not you, contact support.");
         }
         else if (item.TemplateKey == "test"||item.TemplateKey.StartsWith("test:",StringComparison.Ordinal))

@@ -177,6 +177,91 @@ def verify_sessions_and_exams(admin,free,premium,solution,dual_question):
     print("PASS visual exam, review, legacy order rejection and ownership",flush=True)
 
 
+
+def verify_dutch_preview(admin, question, solution):
+    """Actual HTTP learner journey using only CI-created records and the v037 view."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "tools" / "nl022"
+    staging = (root / "staging.sql").read_text(encoding="utf-8")
+    # Use the same table constraints and source-bound view as the real importer,
+    # not a permissive mock. Only the 7,080-row production-sized import is omitted.
+    ddl = staging.split("CREATE TEMP TABLE incoming", 1)[0].replace("\\set ON_ERROR_STOP on\n", "")
+    finish = (root / "finish_v037.sql").read_text(encoding="utf-8")
+    start = finish.index("CREATE OR REPLACE VIEW mathsuper_nl.approved_content AS")
+    end = finish.index("-- Validate the actual target snapshot", start)
+    sql(ddl + finish[start:end] + "COMMIT;")
+    learner = student(803)
+    expect("PUT", "/api/users/learning-stage", 200, {"StageId": 1}, learner)
+    for pid, scope, images, blocked in ((7212, "question", question, True), (7238, "solution", solution, False)):
+        replacement = png((245, 180, 15))
+        payload = {
+            "Title": f"NL QA opgave {pid}", "Question": "Kies het juiste getal.",
+            "Solution": "Het juiste getal is één.", "ImageFlags": [],
+            "Alt": [{"scope": scope, "locale_ref": lang,
+                     "alt_text_source": f"Synthetic visual {lang}",
+                     "alt_text_nl": "Nederlandse testafbeelding"} for lang in ("ar", "en")],
+            "Visuals": {scope: {"SourceArSha256": hashlib.sha256(images["ar"]).hexdigest(),
+                                "SourceEnSha256": hashlib.sha256(images["en"]).hexdigest(),
+                                "Sha256": hashlib.sha256(replacement).hexdigest(),
+                                "Width": 1, "Height": 1,
+                                "PngBase64": base64.b64encode(replacement).decode()}},
+        }
+        encoded = json.dumps(payload, ensure_ascii=True).encode().hex()
+        sql(f'''INSERT INTO mathsuper_nl.content(kind,id,blocked,payload)
+            SELECT 'Problems',p."Id",{str(blocked).lower()},
+              convert_from(decode('{encoded}','hex'),'UTF8')::jsonb ||
+                jsonb_build_object('StageId',p."StageId",'CategoryId',p."CategoryId",
+                  'SourceFingerprint',{FINGERPRINT},
+                  'Options',(SELECT jsonb_object_agg(o."Id"::text,o."LatexCode")
+                    FROM "QuestionOptions" o WHERE o."ProblemId"=p."Id"))
+            FROM "Problems" p WHERE p."Id"={pid}''')
+    for kind in ("EducationalStages", "Categories"):
+        sql(f"""INSERT INTO mathsuper_nl.content(kind,id,blocked,payload,approved)
+            VALUES ('{kind}',1,false,jsonb_build_object('Name','NL QA {kind}','Description','Test'),true)""")
+    route = "/api/problems/7238"
+    en = get(route, learner, "en")
+    pending = get(route, learner, "nl")
+    assert pending["Title"] == en["Title"] and pending["QuestionText"] == en["QuestionText"]
+    sql("UPDATE mathsuper_nl.content SET approved=true WHERE kind='Problems' AND id=7238")
+    data = get(route, learner, "nl")
+    assert data["Title"] == "NL QA opgave 7238" and data["QuestionText"] == "Kies het juiste getal."
+    assert data["StageName"] == "NL QA EducationalStages" and data["CategoryName"] == "NL QA Categories"
+    assert data.get("SolutionVisual") is None and data.get("DetailedSolution") is None
+    assert data.get("CorrectOptionId") is None and all(o.get("IsCorrect") is None for o in data["Options"])
+    assert [o["Id"] for o in data["Options"]] == [o["Id"] for o in en["Options"]]
+    for lang in ("ar", "en"):
+        assert not get(route, learner, lang)["Title"].startswith("NL QA")
+    blocked = get("/api/problems/7212", learner, "nl")
+    assert not blocked["Title"].startswith("NL QA")
+    assert_visual(blocked["QuestionVisual"],7212,"question","en",question["en"])
+    get("/api/problems/7290",learner,"nl",status=403)
+    correct = int(sql('''SELECT "Id" FROM "QuestionOptions" WHERE "ProblemId"=7238 AND "IsCorrect"'''))
+    wrong = next(o["Id"] for o in data["Options"] if o["Id"] != correct)
+    def answer(option):
+        req = urllib.request.Request(BASE + "/api/problems/submit", method="POST",
+            headers={"Authorization":"Bearer " + learner,"Content-Type":"application/json",
+                     "Accept-Language":"nl-NL","X-Language":"nl-NL"},
+            data=json.dumps({"ProblemId":7238,"SelectedOptionId":option,"TimeSpentSeconds":5}).encode())
+        with urllib.request.urlopen(req,timeout=25) as response:
+            assert response.status == 200
+            return json.load(response)["Data"]
+    failed = answer(wrong)
+    assert not failed["IsCorrect"] and failed.get("DetailedSolution") is None and failed.get("SolutionVisual") is None
+    assert failed.get("CorrectOptionId") is None
+    passed = answer(correct)
+    assert passed["IsCorrect"] and passed["CorrectOptionId"] == correct
+    assert passed["DetailedSolution"] == "Het juiste getal is één."
+    assert_visual(passed["SolutionVisual"],7238,"solution","nl",png((245,180,15)))
+    assert passed["SolutionVisual"]["AltText"] == "Nederlandse testafbeelding"
+    assert_visual(get(route,learner,"nl")["SolutionVisual"],7238,"solution","nl",png((245,180,15)))
+    sql('''UPDATE "Problems" SET "QuestionTextEn"="QuestionTextEn"||' stale test' WHERE "Id"=7238''')
+    stale = get(route,learner,"nl")
+    assert not stale["Title"].startswith("NL QA") and stale.get("SolutionVisual") is None
+    sql('''UPDATE "Problems" SET "QuestionTextEn"=left("QuestionTextEn", length("QuestionTextEn")-length(' stale test')) WHERE "Id"=7238''')
+    assert get(route,learner,"nl")["Title"] == "NL QA opgave 7238"
+    print("PASS Dutch API: approval, AR/EN/blocked fallback, lock, option identity, wrong/correct reveal, localized binary and stale fingerprint",flush=True)
+
+
 def main():
     assert BASE=="http://127.0.0.1:5063"
     assert os.getenv("PGHOST")=="127.0.0.1" and os.getenv("PGDATABASE")=="mathworld_ci"
@@ -202,6 +287,7 @@ def main():
     _,_,q=seed(admin,7212,1,"question")
     correct,wrong,s=seed(admin,7238,1,"solution")
     _,_,locked=seed(admin,7290,3,"question")
+    verify_dutch_preview(admin,q,s)
     for lang in ("ar","en"):
         d=get("/api/problems/7212",free,lang)
         assert_visual(d.get("QuestionVisual"),7212,"question",lang,q[lang])

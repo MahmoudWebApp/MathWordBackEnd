@@ -231,12 +231,20 @@ namespace MathWorldAPI.Controllers
             return id;
         }
 
-        private ApiResponse<T> Success<T>(T data) =>
-            LanguageHelper.SuccessResponse(
-                data, "Success", LanguageHelper.GetLanguageFromRequest(Request));
+        private ApiResponse<T> Success<T>(T data)
+        {
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return LanguageHelper.SuccessResponse(data, "Success", responseLanguage);
+        }
 
-        private ApiResponse<T> Error<T>(string key, int status) =>
-            LanguageHelper.ErrorResponse<T>(
-                key, LanguageHelper.GetLanguageFromRequest(Request), status);
+        private ApiResponse<T> Error<T>(string key, int status)
+        {
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return LanguageHelper.ErrorResponse<T>(key, responseLanguage, status);
+        }
     }
 }

@@ -25,6 +25,7 @@ public static class MathWorldEmailLayout
             string.IsNullOrWhiteSpace(actionLabel)))
             throw new ArgumentException("Email actions must target the official platform.");
         var ar = locale == "ar";
+        var nl = locale == "nl";
         var p = brand.Profile;
         var name = ar ? p.NameAr : p.NameEn;
         var wordmark = string.Equals(name,PlatformBrandService.BrandName,StringComparison.OrdinalIgnoreCase)
@@ -34,9 +35,10 @@ public static class MathWorldEmailLayout
         var address = ar ? p.ContactAddressAr : p.ContactAddressEn;
         var direction = ar ? "rtl" : "ltr";
         var alignment = ar ? "right" : "left";
+        var htmlLang = ar ? "ar" : nl ? "nl" : "en";
         var plain = new StringBuilder().AppendLine(name).AppendLine().AppendLine(title).AppendLine(body);
         var html = new StringBuilder()
-            .Append($"<!doctype html><html lang=\"{(ar ? "ar" : "en")}\" dir=\"{direction}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body style=\"margin:0;background:#f5f3ff;font-family:Arial,sans-serif;color:#1f2937\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f5f3ff\"><tr><td align=\"center\" style=\"padding:16px 8px\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;background:#fff;border:1px solid #e5e7eb;border-radius:0;overflow:hidden\"><tr><td style=\"height:5px;line-height:5px;font-size:0;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399)\">&nbsp;</td></tr><tr><td style=\"padding:24px;background:#fff;color:#4c1d95;text-align:center;border-bottom:1px solid #e5e7eb\">");
+            .Append($"<!doctype html><html lang=\"{htmlLang}\" dir=\"{direction}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body style=\"margin:0;background:#f5f3ff;font-family:Arial,sans-serif;color:#1f2937\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f5f3ff\"><tr><td align=\"center\" style=\"padding:16px 8px\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;background:#fff;border:1px solid #e5e7eb;border-radius:0;overflow:hidden\"><tr><td style=\"height:5px;line-height:5px;font-size:0;background:#5c24ff;background-image:linear-gradient(90deg,#5c24ff,#ff2399)\">&nbsp;</td></tr><tr><td style=\"padding:24px;background:#fff;color:#4c1d95;text-align:center;border-bottom:1px solid #e5e7eb\">");
         if (PlatformBrandService.IsSameOrigin(p.LogoUrl, brand.WebsiteUrl))
             html.Append($"<img src=\"{E(p.LogoUrl)}\" alt=\"{E(name)}\" width=\"64\" height=\"64\" style=\"display:block;margin:auto\">");
         html.Append($"<strong style=\"display:block;font-size:22px;line-height:1.4;margin-top:8px\">{wordmark}</strong></td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"padding:24px;direction:{direction};text-align:{alignment}\"><h1 style=\"margin:0 0 16px;color:#5c24ff;font-size:22px;line-height:1.5\">{E(title)}</h1><p style=\"font-size:16px;line-height:1.8;margin:0 0 16px\">{TextBlock(body)}</p>");
@@ -45,7 +47,8 @@ public static class MathWorldEmailLayout
             html.Append($"<p><a style=\"display:inline-block;background:#5c24ff;color:#fff;padding:14px 24px;border-radius:0;text-decoration:none;font-weight:bold\" href=\"{E(actionUrl)}\">{E(actionLabel)}</a></p><p dir=\"ltr\" style=\"font-size:12px;overflow-wrap:anywhere;direction:ltr;text-align:{alignment}\">{E(actionUrl)}</p>");
             plain.AppendLine().AppendLine(actionLabel).AppendLine(actionUrl);
         }
-        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:24px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.8\"><strong>{wordmark}</strong><p>{(ar ? "هذه رسالة من منصة MathSuper." : "This is a message from MathSuper.")}</p>");
+        var footerNote = ar ? "هذه رسالة من منصة MathSuper." : nl ? "Dit is een bericht van MathSuper." : "This is a message from MathSuper.";
+        html.Append($"</td></tr><tr><td dir=\"{direction}\" align=\"{alignment}\" style=\"direction:{direction};text-align:{alignment};padding:24px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.8\"><strong>{wordmark}</strong><p>{footerNote}</p>");
         plain.AppendLine().AppendLine(name);
         foreach (var value in new[] { description, address, p.Phone, p.SupportEmail })
             if (!string.IsNullOrWhiteSpace(value)) { html.Append($"<div>{E(value)}</div>"); plain.AppendLine(value); }
@@ -53,10 +56,10 @@ public static class MathWorldEmailLayout
             !ar && value == brand.WebsiteUrl + "/ar/" + page ? brand.WebsiteUrl + "/en/" + page : value;
         var links = new List<(string Label, string? Url)>
         {
-            (ar ? "الموقع الرسمي" : "Website", brand.WebsiteUrl),
-            (ar ? "المساعدة" : "Help", Localize(p.HelpUrl, "contact")),
-            (ar ? "الخصوصية" : "Privacy", Localize(p.PrivacyUrl, "privacy")),
-            (ar ? "الشروط" : "Terms", p.TermsUrl)
+            (ar ? "الموقع الرسمي" : nl ? "Website" : "Website", brand.WebsiteUrl),
+            (ar ? "المساعدة" : nl ? "Hulp" : "Help", Localize(p.HelpUrl, "contact")),
+            (ar ? "الخصوصية" : nl ? "Privacy" : "Privacy", Localize(p.PrivacyUrl, "privacy")),
+            (ar ? "الشروط" : nl ? "Voorwaarden" : "Terms", p.TermsUrl)
         };
         foreach (var link in links)
             if (PlatformBrandService.IsSafeHttpsUrl(link.Url))
@@ -68,7 +71,7 @@ public static class MathWorldEmailLayout
             .OrderBy(x => x.DisplayOrder).ThenBy(x => x.Platform).ToArray();
         if (social.Length > 0)
         {
-            var heading = ar ? "تابعونا على مواقع التواصل الاجتماعي" : "Follow us on social media";
+            var heading = ar ? "تابعونا على مواقع التواصل الاجتماعي" : nl ? "Volg ons op sociale media" : "Follow us on social media";
             html.Append($"<p style=\"margin:18px 0 8px;font-weight:bold;text-align:center\">{E(heading)}</p><div style=\"text-align:center\">");
             plain.AppendLine().AppendLine(heading);
             foreach (var link in social)
@@ -89,7 +92,7 @@ public static class MathWorldEmailLayout
             }
             html.Append("</div>");
         }
-        var copyright = ar ? $"© {DateTime.UtcNow.Year} {name}. جميع الحقوق محفوظة." : $"© {DateTime.UtcNow.Year} {name}. All rights reserved.";
+        var copyright = ar ? $"© {DateTime.UtcNow.Year} {name}. جميع الحقوق محفوظة." : nl ? $"© {DateTime.UtcNow.Year} {name}. Alle rechten voorbehouden." : $"© {DateTime.UtcNow.Year} {name}. All rights reserved.";
         html.Append($"<p style=\"margin-top:16px;color:#6b7280;font-size:12px\">{E(copyright)}</p>");
         plain.AppendLine().AppendLine(copyright);
         html.Append("</td></tr></table></td></tr></table></body></html>");

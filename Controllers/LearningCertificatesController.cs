@@ -164,12 +164,14 @@ public sealed class LearningCertificatesController(AppDbContext db,IConfiguratio
     public async Task<IActionResult> Pdf(Guid id,[FromQuery]string lang="ar",CancellationToken ct=default)
     {
         if(!Enabled)return NotFound();
-        if(lang is not ("ar" or "en"))return BadRequest(new{Message="InvalidCertificateLanguage"});
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(config);
+        if(lang is not ("ar" or "en") && !(lang == "nl" && dutchEnabled))return BadRequest(new{Message="InvalidCertificateLanguage"});
         if(await Owner(ct)==null)return Unauthorized();
         var c=await db.LearningCertificates.AsNoTracking().SingleOrDefaultAsync(x=>x.Id==id&&x.UserId==UserId,ct);
         if(c==null)return NotFound();
         Response.Headers["X-Content-Type-Options"]="nosniff";
-        return File(PremiumAnalyticsPdfExporter.CreateCertificate(c,lang=="ar",config["Certificates:VerificationOrigin"]),"application/pdf",$"mathworld-certificate-{c.Id:D}-{lang}.pdf");
+        if(lang=="nl")Response.Headers.ContentLanguage="nl-NL";
+        return File(PremiumAnalyticsPdfExporter.CreateCertificate(c,lang,config["Certificates:VerificationOrigin"]),"application/pdf",$"mathworld-certificate-{c.Id:D}-{lang}.pdf");
     }
 
     // High-entropy verification capability, no public names or student IDs.

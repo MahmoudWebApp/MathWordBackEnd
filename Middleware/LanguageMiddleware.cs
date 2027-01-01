@@ -1,9 +1,12 @@
-﻿// File: MathWorldAPI/Middleware/LanguageMiddleware.cs
+// File: MathWorldAPI/Middleware/LanguageMiddleware.cs
+
+using MathWorldAPI.Helpers;
+using MathWorldAPI.Services;
 
 namespace MathWorldAPI.Middleware
 {
     /// <summary>
-    /// Detects the requested Arabic or English language.
+    /// Detects the request language and optional Dutch content preview.
     /// Supports both X-Language and Accept-Language headers.
     /// </summary>
     public sealed class LanguageMiddleware
@@ -27,19 +30,23 @@ namespace MathWorldAPI.Middleware
         /// </summary>
         public async Task InvokeAsync(HttpContext context)
         {
-            var requestedLanguage =
-                context.Request.Headers["X-Language"]
-                    .FirstOrDefault();
+            var requestedTag = LanguageHelper.GetRequestedLanguageTag(context.Request);
+            var language = LanguageHelper.IsEnglishTag(requestedTag) ? "en" : "ar";
 
-            if (string.IsNullOrWhiteSpace(requestedLanguage))
+            var dutchEnabled = IsDutchContentEnabled(context);
+            if (dutchEnabled)
             {
-                requestedLanguage =
-                    context.Request.Headers["Accept-Language"]
-                        .FirstOrDefault();
-            }
+                AppendVaryToken(context.Response.Headers, "X-Language");
+                AppendVaryToken(context.Response.Headers, "Accept-Language");
 
-            var language =
-                NormalizeLanguage(requestedLanguage);
+                if (LanguageHelper.IsDutchTag(requestedTag))
+                {
+                    // Older handlers expect exactly ar/en. Keep English as the fallback.
+                    language = "en";
+                    context.Items[typeof(DutchContent)] = true;
+                    context.Response.Headers.CacheControl = "private, no-store";
+                }
+            }
 
             context.Items["Language"] = language;
             context.Response.Headers.ContentLanguage = language;
@@ -51,33 +58,39 @@ namespace MathWorldAPI.Middleware
             await _next(context);
         }
 
-        /// <summary>
-        /// Converts the supplied language header to ar or en.
-        /// </summary>
-        private static string NormalizeLanguage(
-            string? language)
+        private static bool IsDutchContentEnabled(HttpContext context)
         {
-            if (string.IsNullOrWhiteSpace(language))
+            var flags = context.RequestServices?.GetService<LaunchFeatureFlags>();
+            if (flags is not null)
             {
-                return "ar";
+                return flags.DutchContentEnabled;
             }
 
-            var primaryLanguage = language
-                .Split(
-                    ',',
-                    StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault()?
-                .Split(
-                    ';',
-                    StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault()?
-                .Trim();
+            return LaunchFeatureFlags.IsDutchContentEnabled(
+                context.RequestServices?.GetService<IConfiguration>());
+        }
 
-            return primaryLanguage?.StartsWith(
-                       "en",
-                       StringComparison.OrdinalIgnoreCase) == true
-                ? "en"
-                : "ar";
+        private static void AppendVaryToken(IHeaderDictionary headers, string token)
+        {
+            var existing = headers.Vary;
+            foreach (var value in existing)
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    continue;
+                }
+
+                var tokens = value.Split(
+                    ',',
+                    StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+                if (tokens.Any(t => string.Equals(t, token, StringComparison.OrdinalIgnoreCase)))
+                {
+                    return;
+                }
+            }
+
+            headers.Append("Vary", token);
         }
     }
 }

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using MathWorldAPI.Data;
 using MathWorldAPI.DTOs;
 using MathWorldAPI.Helpers;
+using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -149,7 +150,7 @@ namespace MathWorldAPI.Controllers
                 }
             }
 
-            var arabic = LanguageHelper.GetLanguageFromRequest(Request) != "en";
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
             var result = new LeaderboardDto
             {
                 StageId = stage.Id,
@@ -171,7 +172,7 @@ namespace MathWorldAPI.Controllers
                         UserId = admin ? row.UserId : null,
                         DisplayName = admin ? row.FullName :
                             row.ShareLeaderboardFullName && !string.IsNullOrWhiteSpace(row.FullName) ? row.FullName.Trim() :
-                            AbbreviatedName(row.FullName, arabic),
+                            AbbreviatedName(row.FullName, responseLanguage),
                         SolvedProblems = row.SolvedProblems,
                         Points = row.Points,
                         FirstTryCorrect = row.FirstTryCorrect,
@@ -179,25 +180,35 @@ namespace MathWorldAPI.Controllers
                     };
                 }).ToList()
             };
-            return Ok(LanguageHelper.SuccessResponse(result, "Success",
-                LanguageHelper.GetLanguageFromRequest(Request)));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return Ok(LanguageHelper.SuccessResponse(result, "Success", responseLanguage));
         }
 
         // Real registered names are represented without exposing the full
         // legal name of another learner (many learners may be minors).
-        private static string AbbreviatedName(string? fullName, bool arabic)
+        private static string AbbreviatedName(string? fullName, string language)
         {
             var parts = (fullName ?? string.Empty).Trim().Split(
                 (char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length == 0)
-                return arabic ? "مشارك" : "Learner";
+                return language switch
+                {
+                    "nl" => DutchSystemCopy.AnonymousLearner,
+                    "en" => "Learner",
+                    _ => "مشارك"
+                };
             if (parts.Length == 1)
                 return parts[0];
             return $"{parts[0]} {parts[1][0]}.";
         }
 
-        private ApiResponse<object> Error(string key, int status) =>
-            LanguageHelper.ErrorResponse<object>(key,
-                LanguageHelper.GetLanguageFromRequest(Request), status);
+        private ApiResponse<object> Error(string key, int status)
+        {
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
+            return LanguageHelper.ErrorResponse<object>(key, responseLanguage, status);
+        }
     }
 }

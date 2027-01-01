@@ -2,6 +2,7 @@ using System.Security.Claims;
 using MathWorldAPI.Data;
 using MathWorldAPI.DTOs;
 using MathWorldAPI.Helpers;
+using MathWorldAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -38,23 +39,45 @@ namespace MathWorldAPI.Controllers
             var unread = await query.CountAsync(notification =>
                 notification.ReadAt == null, cancellationToken);
             var language = LanguageHelper.GetLanguageFromRequest(Request);
-            var entries = await query
+            var dutchRequested = DutchContent.Requested(HttpContext);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, language);
+            var rawEntries = await query
                 .OrderByDescending(notification => notification.CreatedAt)
                 .ThenByDescending(notification => notification.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(notification => new StudentNotificationDto
+                .Select(notification => new
+                {
+                    notification.Id,
+                    notification.Type,
+                    notification.TitleAr,
+                    notification.TitleEn,
+                    notification.BodyAr,
+                    notification.BodyEn,
+                    notification.ActionPath,
+                    notification.CreatedAt,
+                    notification.ReadAt
+                }).ToArrayAsync(cancellationToken);
+
+            var entries = rawEntries.Select(notification =>
+            {
+                var localizedNl = dutchRequested
+                    ? DutchSystemCopy.LocalizeNotification(notification.TitleEn)
+                    : null;
+                return new StudentNotificationDto
                 {
                     Id = notification.Id,
                     Type = notification.Type,
-                    Title = language == "en" ? notification.TitleEn
-                        : notification.TitleAr,
-                    Body = language == "en" ? notification.BodyEn
-                        : notification.BodyAr,
+                    Title = localizedNl?.Title ?? (language == "en" ? notification.TitleEn : notification.TitleAr),
+                    Body = localizedNl?.Body ?? (language == "en" ? notification.BodyEn : notification.BodyAr),
                     ActionPath = notification.ActionPath,
                     CreatedAt = notification.CreatedAt,
                     IsRead = notification.ReadAt != null
-                }).ToArrayAsync(cancellationToken);
+                };
+            }).ToArray();
+
+            if (dutchRequested)
+                Response.Headers.ContentLanguage = "nl-NL";
 
             return Ok(LanguageHelper.SuccessResponse(
                 new StudentNotificationPageDto
@@ -65,7 +88,7 @@ namespace MathWorldAPI.Controllers
                     Total = total,
                     UnreadCount = unread,
                     HasMore = (long)page * pageSize < total
-                }, "Success", language));
+                }, "Success", responseLanguage));
         }
 
         [HttpGet("unread-count")]
@@ -77,8 +100,11 @@ namespace MathWorldAPI.Controllers
             var unread = await _db.StudentNotifications.AsNoTracking()
                 .CountAsync(notification => notification.UserId == userId.Value
                     && notification.ReadAt == null, cancellationToken);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(new { UnreadCount = unread },
-                "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+                "Success", responseLanguage));
         }
 
         [HttpPut("{notificationId:long}/read")]
@@ -96,8 +122,11 @@ namespace MathWorldAPI.Controllers
                         notification => notification.ReadAt ?? DateTime.UtcNow),
                     cancellationToken);
             if (updated == 0) return NotFound();
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(new { IsRead = true },
-                "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+                "Success", responseLanguage));
         }
 
         [HttpPut("read-all")]
@@ -112,8 +141,11 @@ namespace MathWorldAPI.Controllers
                 .ExecuteUpdateAsync(setter => setter
                     .SetProperty(notification => notification.ReadAt,
                         DateTime.UtcNow), cancellationToken);
+            var responseLanguage = DutchContent.EffectiveLanguage(HttpContext, LanguageHelper.GetLanguageFromRequest(Request));
+            if (responseLanguage == "nl")
+                Response.Headers.ContentLanguage = "nl-NL";
             return Ok(LanguageHelper.SuccessResponse(new { Updated = changed },
-                "Success", LanguageHelper.GetLanguageFromRequest(Request)));
+                "Success", responseLanguage));
         }
     }
 }

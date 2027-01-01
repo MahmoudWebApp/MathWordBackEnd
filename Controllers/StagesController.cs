@@ -1,8 +1,9 @@
-﻿// File: Controllers/StagesController.cs
+// File: Controllers/StagesController.cs
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MathWorldAPI.Data;
+using MathWorldAPI.Services;
 using MathWorldAPI.DTOs;
 using MathWorldAPI.Helpers;
 
@@ -46,7 +47,18 @@ namespace MathWorldAPI.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(LanguageHelper.SuccessResponse(stages, "Success", language));
+            var labels = await DutchContent.Labels(HttpContext, _context, "EducationalStages", stages.Select(s => s.Id));
+            foreach (var stage in stages)
+            {
+                if (!labels.TryGetValue(stage.Id, out var label)) continue;
+                stage.NameNl = label.Name;
+                stage.DescriptionNl = label.Description;
+            }
+
+            if (labels.Count > 0)
+                Response.Headers.ContentLanguage = "nl-NL";
+
+            return Ok(LanguageHelper.SuccessResponse(stages, "Success", labels.Count > 0 ? "nl" : language));
         }
     }
 }

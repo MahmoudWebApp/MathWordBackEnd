@@ -767,6 +767,9 @@ namespace MathWorldAPI.DTOs
     /// </summary>
     public class StageDto
     {
+        public string? NameNl { get; set; }
+        public string? DescriptionNl { get; set; }
+
         /// <summary>
         /// Gets or sets the educational stage ID.
         /// </summary>

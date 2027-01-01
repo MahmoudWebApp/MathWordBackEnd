@@ -41,9 +41,17 @@ public static class PremiumAnalyticsPdfExporter
 
     public static byte[] Create(
         StudentPremiumAnalyticsController.StudentAnalyticsReport report, bool ar)
+        => Create(report, ar ? "ar" : "en");
+
+    public static byte[] Create(
+        StudentPremiumAnalyticsController.StudentAnalyticsReport report, string locale)
     {
         ArgumentNullException.ThrowIfNull(report);
         _ = Initialized.Value;
+        var norm = DutchSystemCopy.NormalizeLocale(locale);
+        var ar = norm == "ar";
+        var nl = norm == "nl";
+        string T(string a, string e, string n) => ar ? a : nl ? n : e;
         using var imageStream = typeof(PremiumAnalyticsPdfExporter).Assembly
             .GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
@@ -74,14 +82,16 @@ public static class PremiumAnalyticsPdfExporter
                     row.RelativeItem().PaddingLeft(14).Column(column =>
                     {
                         column.Item().Text("MathSuper").FontSize(20).Bold().FontColor(Navy);
-                        column.Item().Text(ar ? "منصة الرياضيات التفاعلية" :
-                            "Interactive mathematics learning").FontSize(9).FontColor(Teal);
-                        column.Item().Text(ar ? "تقرير التقدم في الرياضيات" :
-                            "Mathematics progress report").FontSize(14).SemiBold().FontColor(Navy);
+                        column.Item().Text(T("منصة الرياضيات التفاعلية",
+                            "Interactive mathematics learning",
+                            "Interactief wiskundeplatform")).FontSize(9).FontColor(Teal);
+                        column.Item().Text(T("تقرير التقدم في الرياضيات",
+                            "Mathematics progress report",
+                            "Voortgangsrapport wiskunde")).FontSize(14).SemiBold().FontColor(Navy);
                     });
                     row.ConstantItem(138).AlignRight().Column(column =>
                     {
-                        column.Item().Text(ar ? "تاريخ التقرير" : "Report date")
+                        column.Item().Text(T("تاريخ التقرير", "Report date", "Rapportdatum"))
                             .FontColor("#6B6078");
                         column.Item().Text(report.GeneratedAtUtc.ToString(
                             "yyyy-MM-dd", CultureInfo.InvariantCulture)).SemiBold();
@@ -96,7 +106,7 @@ public static class PremiumAnalyticsPdfExporter
                     column.Spacing(13);
                     column.Item().Border(1).BorderColor(Border).Padding(9).Column(context=>{
                         context.Spacing(2);
-                        foreach(var line in PremiumAnalyticsReportContext.Lines(report,ar))
+                        foreach(var line in PremiumAnalyticsReportContext.Lines(report,norm))
                             context.Item().Text(line).FontSize(9);
                     });
                     column.Item().Background(Light).Border(1).BorderColor(Border)
@@ -104,31 +114,33 @@ public static class PremiumAnalyticsPdfExporter
                         {
                             row.Spacing(8);
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "المحلولة / الإجمالي" : "Solved / total", $"{report.SolvedProblems}/{report.TotalProblems}", Green));
+                                T("المحلولة / الإجمالي", "Solved / total", DutchSystemCopy.ExportLabel("solved_of_total", "Solved / total")), $"{report.SolvedProblems}/{report.TotalProblems}", Green));
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "المحاولات" : "Attempts", report.Attempts, Blue));
+                                T("المحاولات", "Attempts", DutchSystemCopy.ExportLabel("attempts", "Attempts")), report.Attempts, Blue));
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "الصحيحة" : "Correct", report.CorrectAttempts, Green));
+                                T("الصحيحة", "Correct", DutchSystemCopy.ExportLabel("correct_count", "Correct")), report.CorrectAttempts, Green));
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "النقاط" : "Points", report.AwardedPoints, Amber));
+                                T("النقاط", "Points", DutchSystemCopy.ExportLabel("points", "Points")), report.AwardedPoints, Amber));
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "الدقة" : "Accuracy", accuracy.ToString() + "%", Teal));
+                                T("الدقة", "Accuracy", DutchSystemCopy.ExportLabel("accuracy", "Accuracy")), accuracy.ToString() + "%", Teal));
                             row.RelativeItem().Element(c => Metric(c,
-                                ar ? "دفتر الأخطاء" : "Review errors", review, Red));
+                                T("دفتر الأخطاء", "Review errors", "Foutenschrift"), review, Red));
                         });
 
-                    column.Item().Text(ar ? "ملخص إحصائي حسب الفئة" :
-                        "Category performance charts").Bold().FontSize(14).FontColor(Navy);
+                    column.Item().Text(T("ملخص إحصائي حسب الفئة",
+                        "Category performance charts",
+                        "Prestatie-overzicht per categorie")).Bold().FontSize(14).FontColor(Navy);
 
                     if (top.Length == 0)
-                        column.Item().Text(ar ? "لا توجد محاولات حتى الآن." :
-                            "No attempts have been recorded yet.");
+                        column.Item().Text(T("لا توجد محاولات حتى الآن.",
+                            "No attempts have been recorded yet.",
+                            "Er zijn nog geen pogingen geregistreerd."));
                     else
                     {
                         column.Item().Border(1).BorderColor(Border).Padding(12).Column(chart =>
                         {
                             chart.Spacing(7);
-                            chart.Item().Text(ar ? "المسائل المحلولة" : "Solved problems")
+                            chart.Item().Text(T("المسائل المحلولة", "Solved problems", "Opgeloste opgaven"))
                                 .SemiBold().FontColor(Green);
                             foreach (var item in top)
                                 chart.Item().Element(c => MetricBar(c,
@@ -139,7 +151,7 @@ public static class PremiumAnalyticsPdfExporter
                         column.Item().Border(1).BorderColor(Border).Padding(12).Column(chart =>
                         {
                             chart.Spacing(7);
-                            chart.Item().Text(ar ? "إجمالي المحاولات" : "Total attempts")
+                            chart.Item().Text(T("إجمالي المحاولات", "Total attempts", "Totaal aantal pogingen"))
                                 .SemiBold().FontColor(Teal);
                             foreach (var item in top)
                                 chart.Item().Element(c => MetricBar(c,
@@ -148,8 +160,9 @@ public static class PremiumAnalyticsPdfExporter
                         });
                     }
 
-                    column.Item().PaddingTop(6).Text(ar ? "التفاصيل حسب المرحلة والفئة" :
-                        "Detailed results by stage and category").Bold().FontSize(14).FontColor(Navy);
+                    column.Item().PaddingTop(6).Text(T("التفاصيل حسب المرحلة والفئة",
+                        "Detailed results by stage and category",
+                        "Gedetailleerde resultaten per niveau en categorie")).Bold().FontSize(14).FontColor(Navy);
                     column.Item().Table(table =>
                     {
                         table.ColumnsDefinition(cols =>
@@ -161,7 +174,9 @@ public static class PremiumAnalyticsPdfExporter
 
                         var titles = ar
                             ? new[] { "المرحلة", "الفئة", "محلولة / الإجمالي", "محاولات", "صحيحة", "أخطاء للمراجعة", "النقاط" }
-                            : new[] { "Stage", "Category", "Solved / total", "Attempts", "Correct", "Review", "Points" };
+                            : nl
+                                ? new[] { "Onderwijsniveau", DutchSystemCopy.ExportLabel("category", "Category"), DutchSystemCopy.ExportLabel("solved_of_total", "Solved / total"), DutchSystemCopy.ExportLabel("attempts", "Attempts"), DutchSystemCopy.ExportLabel("correct_count", "Correct"), "Herhalen", DutchSystemCopy.ExportLabel("points", "Points") }
+                                : new[] { "Stage", "Category", "Solved / total", "Attempts", "Correct", "Review", "Points" };
                         table.Header(header =>
                         {
                             foreach (var title in titles)
@@ -180,25 +195,31 @@ public static class PremiumAnalyticsPdfExporter
                             AddCell(table, item.AwardedPoints.ToString(CultureInfo.InvariantCulture));
                         }
                     });
-                    column.Item().Text(ar ? "آخر المحاولات" : "Recent attempts").Bold().FontSize(14).FontColor(Navy);
+                    column.Item().Text(T("آخر المحاولات", "Recent attempts", DutchSystemCopy.ExportLabel("recent_attempts", "Recent attempts"))).Bold().FontSize(14).FontColor(Navy);
                     if(report.RecentAttempts.Count==0)
-                        column.Item().Text(ar?"لا توجد محاولات":"No attempts");
+                        column.Item().Text(T("لا توجد محاولات","No attempts",DutchSystemCopy.ExportLabel("no_attempts", "No attempts")));
                     else column.Item().Table(table=>{
                         table.ColumnsDefinition(cols=>{cols.RelativeColumn(3);cols.RelativeColumn();cols.RelativeColumn(1.4f);});
                         table.Header(header=>{
-                            foreach(var title in ar?new[]{"المسألة","النتيجة","التاريخ (UTC)"}:new[]{"Problem","Result","Date (UTC)"})
+                            var attemptHeaders = ar
+                                ? new[]{"المسألة","النتيجة","التاريخ (UTC)"}
+                                : nl
+                                    ? new[]{DutchSystemCopy.ExportLabel("problem", "Problem"),DutchSystemCopy.ExportLabel("result", "Result"),DutchSystemCopy.ExportLabel("date_utc", "Date (UTC)")}
+                                    : new[]{"Problem","Result","Date (UTC)"};
+                            foreach(var title in attemptHeaders)
                                 header.Cell().Background(Navy).Padding(6).Text(title).FontColor(Colors.White);
                         });
                         foreach(var attempt in report.RecentAttempts)
                         {
                             AddCell(table,ar?attempt.TitleAr:attempt.TitleEn);
-                            AddCell(table,attempt.IsCorrect?(ar?"صحيحة":"Correct"):(ar?"خاطئة":"Incorrect"));
+                            AddCell(table,attempt.IsCorrect?T("صحيحة","Correct",DutchSystemCopy.ExportLabel("correct","Correct")):T("خاطئة","Incorrect",DutchSystemCopy.ExportLabel("incorrect","Incorrect")));
                             AddCell(table,attempt.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture));
                         }
                     });
-                    column.Item().Text(ar
-                        ? "جميع الأرقام مأخوذة من تقدّم الطالب الفعلي. ولا تُعرض معرّفات داخلية."
-                        : "All figures come from your actual recorded progress. Internal IDs are omitted.")
+                    column.Item().Text(T(
+                        "جميع الأرقام مأخوذة من تقدّم الطالب الفعلي. ولا تُعرض معرّفات داخلية.",
+                        "All figures come from your actual recorded progress. Internal IDs are omitted.",
+                        "Alle cijfers zijn afkomstig van je werkelijke voortgang. Interne ID's worden niet weergegeven."))
                         .FontSize(8).FontColor("#746783");
                 });
 
@@ -208,7 +229,7 @@ public static class PremiumAnalyticsPdfExporter
                     row.RelativeItem().AlignRight().ContentFromLeftToRight().Row(footer =>
                     {
                         footer.Spacing(3);
-                        if (!ar) footer.AutoItem().Text("Page");
+                        if (!ar) footer.AutoItem().Text(nl ? "Pagina" : "Page");
                         footer.AutoItem().ContentFromLeftToRight().Text(text =>
                         {
                             text.CurrentPageNumber();
@@ -228,14 +249,21 @@ public static class PremiumAnalyticsPdfExporter
     // Retain the report palette, logo and Arabic typography without inventing
     // lifetime metrics that are not present in the grade report.
     public static byte[] CreateGrade(CurrentGradeReportsController.GradeReport report,bool ar)
+        => CreateGrade(report, ar ? "ar" : "en");
+
+    public static byte[] CreateGrade(CurrentGradeReportsController.GradeReport report,string locale)
     {
         _ = Initialized.Value;
+        var norm=DutchSystemCopy.NormalizeLocale(locale);
+        var ar=norm=="ar";
+        var nl=norm=="nl";
         using var resource=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();
         resource.CopyTo(buffer);
         var logo=buffer.ToArray();
-        string T(string a,string e)=>ar?a:e;
+        string T(string a,string e,string n)=>ar?a:nl?n:e;
+        string B(string a,string e)=>ar?a:e;
         string N(long n)=>n.ToString(CultureInfo.InvariantCulture);
         string P(double? n)=>n.HasValue?n.Value.ToString("0.0",CultureInfo.InvariantCulture)+"%":"—";
         var document=Document.Create(doc=>doc.Page(page=>{
@@ -248,8 +276,8 @@ public static class PremiumAnalyticsPdfExporter
                 row.ConstantItem(56).Height(56).Image(logo);
                 row.RelativeItem().PaddingLeft(14).Column(c=>{
                     c.Item().Text("MathSuper").FontSize(20).Bold().FontColor(journeyPurple);
-                    c.Item().Text(T("تقدم رحلتك الرياضية","Your math journey progress")).FontSize(14).SemiBold().FontColor(journeyInk);
-                    c.Item().Text(T(report.Track.NameAr,report.Track.NameEn)).FontColor(journeyInk);
+                    c.Item().Text(T("تقدم رحلتك الرياضية","Your math journey progress","Voortgang van je wiskundeleertraject")).FontSize(14).SemiBold().FontColor(journeyInk);
+                    c.Item().Text(B(report.Track.NameAr,report.Track.NameEn)).FontColor(journeyInk);
                 });
                 row.ConstantItem(138).AlignRight().Text(DateTime.UtcNow.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture));
             });
@@ -258,46 +286,55 @@ public static class PremiumAnalyticsPdfExporter
             root.Column(col=>{
                 col.Spacing(13);
                 col.Item().Border(1).BorderColor(Border).Padding(9).Text(report.TrackPracticeIsolationEnabled
-                    ?T("التقدم الحالي للصف، والمحاولات المسجلة فيه.","Current grade progress and recorded attempts.")
-                    :T("التقدم من التدريب المشترك للمرحلة ضمن مسائل الصف؛ المحاولات من التدريب المشترك والجلسات المسجلة للصف.","Shared-stage practice for grade problems; attempts include shared practice and recorded grade sessions."));
+                    ?T("التقدم الحالي للصف، والمحاولات المسجلة فيه.","Current grade progress and recorded attempts.","Huidige leerjaarvoortgang en geregistreerde pogingen.")
+                    :T("التقدم من التدريب المشترك للمرحلة ضمن مسائل الصف؛ المحاولات من التدريب المشترك والجلسات المسجلة للصف.","Shared-stage practice for grade problems; attempts include shared practice and recorded grade sessions.","Gedeelde niveau-oefening voor leerjaaropgaven; pogingen omvatten gedeelde oefening en geregistreerde leerjaarsessies."));
                 col.Item().Background(journeyTint).Border(1).BorderColor("#E2D9FF").Padding(10).Row(row=>{
                     row.Spacing(8);
-                    row.RelativeItem().Element(c=>Metric(c,T("المحلولة / الإجمالي","Solved / total"),$"{report.Solved}/{report.ProblemsCount}",Green));
-                    row.RelativeItem().Element(c=>Metric(c,T("الإنجاز","Completion"),P(report.CompletionPercent),journeyPurple));
-                    row.RelativeItem().Element(c=>Metric(c,T("المحاولات","Attempts"),report.Attempts,Blue));
-                    row.RelativeItem().Element(c=>Metric(c,T("الدقة","Accuracy"),P(report.AccuracyPercent),journeyPurple));
-                    row.RelativeItem().Element(c=>Metric(c,T("النقاط","Points"),report.Points,Amber));
+                    row.RelativeItem().Element(c=>Metric(c,T("المحلولة / الإجمالي","Solved / total",DutchSystemCopy.ExportLabel("solved_of_total","Solved / total")),$"{report.Solved}/{report.ProblemsCount}",Green));
+                    row.RelativeItem().Element(c=>Metric(c,T("الإنجاز","Completion","Voltooiing"),P(report.CompletionPercent),journeyPurple));
+                    row.RelativeItem().Element(c=>Metric(c,T("المحاولات","Attempts",DutchSystemCopy.ExportLabel("attempts","Attempts")),report.Attempts,Blue));
+                    row.RelativeItem().Element(c=>Metric(c,T("الدقة","Accuracy",DutchSystemCopy.ExportLabel("accuracy","Accuracy")),P(report.AccuracyPercent),journeyPurple));
+                    row.RelativeItem().Element(c=>Metric(c,T("النقاط","Points",DutchSystemCopy.ExportLabel("points","Points")),report.Points,Amber));
                 });
                 if(report.Categories.Count>0)
                 {
                     var top=report.Categories.OrderByDescending(c=>c.Solved).ThenBy(c=>c.CategoryId).Take(9).ToArray();
                     col.Item().Border(1).BorderColor(Border).Padding(12).Column(chart=>{
                         chart.Spacing(7);
-                        chart.Item().Text(T("محطات رحلتك — نسبة إنجاز الفئات","Your journey stations — topic completion")).SemiBold().FontColor(journeyPurple);
+                        chart.Item().Text(T("محطات رحلتك — نسبة إنجاز الفئات","Your journey stations — topic completion","Je leerstations — voltooiing per onderwerp")).SemiBold().FontColor(journeyPurple);
                         if(report.Categories.Count>top.Length)
-                            chart.Item().Text(T("عرض أبرز تسع فئات؛ جميع الفئات في الجدول أدناه.","Top nine topics shown; all topics are listed below.")).FontSize(8).FontColor(Ink);
-                        foreach(var c in top)chart.Item().Element(b=>JourneyCompletionBar(b,T(c.NameAr,c.NameEn),c.Solved,c.ProblemsCount,journeyPurple));
+                            chart.Item().Text(T("عرض أبرز تسع فئات؛ جميع الفئات في الجدول أدناه.","Top nine topics shown; all topics are listed below.","Top negen onderwerpen getoond; alle onderwerpen staan hieronder.")).FontSize(8).FontColor(Ink);
+                        foreach(var c in top)chart.Item().Element(b=>JourneyCompletionBar(b,B(c.NameAr,c.NameEn),c.Solved,c.ProblemsCount,journeyPurple));
                     });
                 }
-                col.Item().Text(T("تفاصيل الفئات","Topic details")).Bold().FontSize(14).FontColor(journeyInk);
+                col.Item().Text(T("تفاصيل الفئات","Topic details","Details per onderwerp")).Bold().FontSize(14).FontColor(journeyInk);
                 col.Item().Table(table=>{
                     table.ColumnsDefinition(c=>{c.RelativeColumn(2.5f);for(var i=0;i<7;i++)c.RelativeColumn();});
-                    table.Header(h=>{foreach(var label in ar?new[]{"الفئة","المحلولة / الإجمالي","الإتقان","الإتقان %","المحاولات","الصحيحة","الدقة","النقاط"}:
-                        new[]{"Topic","Solved / total","Mastered","Mastery %","Attempts","Correct","Accuracy","Points"})
+                    var headers=ar
+                        ?new[]{"الفئة","المحلولة / الإجمالي","الإتقان","الإتقان %","المحاولات","الصحيحة","الدقة","النقاط"}
+                        :nl
+                            ?new[]{"Onderwerp",DutchSystemCopy.ExportLabel("solved_of_total","Solved / total"),DutchSystemCopy.ExportLabel("mastered","Mastered"),DutchSystemCopy.ExportLabel("mastery_percent","Mastery %"),DutchSystemCopy.ExportLabel("attempts","Attempts"),DutchSystemCopy.ExportLabel("correct_count","Correct"),DutchSystemCopy.ExportLabel("accuracy","Accuracy"),DutchSystemCopy.ExportLabel("points","Points")}
+                            :new[]{"Topic","Solved / total","Mastered","Mastery %","Attempts","Correct","Accuracy","Points"};
+                    table.Header(h=>{foreach(var label in headers)
                         h.Cell().Background(journeyInk).Padding(6).Text(label).FontColor(Colors.White).SemiBold().FontSize(8);});
                     foreach(var c in report.Categories){
-                        AddCell(table,T(c.NameAr,c.NameEn));AddCell(table,$"{c.Solved}/{c.ProblemsCount}");AddCell(table,N(c.Mastered));
+                        AddCell(table,B(c.NameAr,c.NameEn));AddCell(table,$"{c.Solved}/{c.ProblemsCount}");AddCell(table,N(c.Mastered));
                         AddCell(table,P(c.MasteryPercent));AddCell(table,N(c.Attempts));AddCell(table,N(c.Correct));AddCell(table,P(c.AccuracyPercent));AddCell(table,N(c.Points));
                     }
                 });
-                col.Item().Text(T("آخر المحاولات","Recent attempts")).Bold().FontSize(14).FontColor(journeyInk);
-                if(report.RecentAttempts.Count==0)col.Item().Text(T("لا توجد محاولات مسجلة","No recorded attempts"));
+                col.Item().Text(T("آخر المحاولات","Recent attempts",DutchSystemCopy.ExportLabel("recent_attempts","Recent attempts"))).Bold().FontSize(14).FontColor(journeyInk);
+                if(report.RecentAttempts.Count==0)col.Item().Text(T("لا توجد محاولات مسجلة","No recorded attempts","Geen geregistreerde pogingen"));
                 else col.Item().Table(table=>{
                     table.ColumnsDefinition(c=>{c.RelativeColumn(3);c.RelativeColumn();c.RelativeColumn();c.RelativeColumn(1.4f);});
-                    table.Header(h=>{foreach(var label in ar?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}:new[]{"Problem","Result","Points","Date (UTC)"})
+                    var attemptHeaders=ar
+                        ?new[]{"المسألة","النتيجة","النقاط","التاريخ (UTC)"}
+                        :nl
+                            ?new[]{DutchSystemCopy.ExportLabel("problem","Problem"),DutchSystemCopy.ExportLabel("result","Result"),DutchSystemCopy.ExportLabel("points","Points"),DutchSystemCopy.ExportLabel("date_utc","Date (UTC)")}
+                            :new[]{"Problem","Result","Points","Date (UTC)"};
+                    table.Header(h=>{foreach(var label in attemptHeaders)
                         h.Cell().Background(journeyInk).Padding(6).Text(label).FontColor(Colors.White);});
                     foreach(var a in report.RecentAttempts){
-                        AddCell(table,T(a.TitleAr,a.TitleEn));AddCell(table,a.IsCorrect?T("صحيحة","Correct"):T("خاطئة","Incorrect"));
+                        AddCell(table,B(a.TitleAr,a.TitleEn));AddCell(table,a.IsCorrect?T("صحيحة","Correct",DutchSystemCopy.ExportLabel("correct","Correct")):T("خاطئة","Incorrect",DutchSystemCopy.ExportLabel("incorrect","Incorrect")));
                         AddCell(table,N(a.PointsEarned));AddCell(table,a.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture));
                     }
                 });
@@ -368,25 +405,39 @@ public static class PremiumAnalyticsPdfExporter
     }
 
     public static byte[] CreateExamCertificate(MathWorldAPI.Models.CustomExam exam,bool ar,string? publicOrigin=null)
+        => CreateExamCertificate(exam, ar ? "ar" : "en", publicOrigin);
+
+    public static byte[] CreateExamCertificate(MathWorldAPI.Models.CustomExam exam,string locale,string? publicOrigin=null)
     {
+        var norm=DutchSystemCopy.NormalizeLocale(locale);
+        var ar=norm=="ar";
+        var nl=norm=="nl";
         var metrics=new (string Label,string Value)[]{
-            (ar?"النتيجة":"Score",$"{exam.Score} / {exam.Total}"),
-            (ar?"حد النجاح":"Pass threshold",$"{exam.PassPercent}%"),
-            (ar?"تاريخ الإصدار":"Issued",exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
+            (ar?"النتيجة":nl?DutchSystemCopy.CertificateLabel("score","Score"):"Score",$"{exam.Score} / {exam.Total}"),
+            (ar?"حد النجاح":nl?DutchSystemCopy.CertificateLabel("pass_threshold","Pass threshold"):"Pass threshold",$"{exam.PassPercent}%"),
+            (ar?"تاريخ الإصدار":nl?DutchSystemCopy.CertificateLabel("issued","Issued"):"Issued",exam.FinishedAtUtc!.Value.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
         };
-        return CertificateDocument(ar,ar?"شهادة اجتياز امتحان":"Exam achievement certificate",
+        var title=ar?"شهادة اجتياز امتحان":nl?DutchSystemCopy.CertificateLabel("exam_certificate_title","Exam achievement certificate"):"Exam achievement certificate";
+        return CertificateDocument(norm,title,
             exam.CertificateStudentName??"",ar?exam.TitleAr:exam.TitleEn,exam.StageId,
             metrics,exam.VerificationCode??"",true,publicOrigin);
     }
 
     public static byte[] CreateCertificate(MathWorldAPI.Models.LearningCertificate certificate,bool ar,string? publicOrigin=null)
+        => CreateCertificate(certificate, ar ? "ar" : "en", publicOrigin);
+
+    public static byte[] CreateCertificate(MathWorldAPI.Models.LearningCertificate certificate,string locale,string? publicOrigin=null)
     {
+        var norm=DutchSystemCopy.NormalizeLocale(locale);
+        var ar=norm=="ar";
+        var nl=norm=="nl";
         var metrics=new (string Label,string Value)[]{
-            (ar?"المسائل المكتملة":"Completed problems",certificate.TotalProblems.ToString(CultureInfo.InvariantCulture)),
-            (ar?"مهارات الحل المستقل":"Independent skills",certificate.RequiredSkills.ToString(CultureInfo.InvariantCulture)),
-            (ar?"تاريخ الإصدار":"Issued",certificate.IssuedAtUtc.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
+            (ar?"المسائل المكتملة":nl?DutchSystemCopy.CertificateLabel("completed_problems","Completed problems"):"Completed problems",certificate.TotalProblems.ToString(CultureInfo.InvariantCulture)),
+            (ar?"مهارات الحل المستقل":nl?DutchSystemCopy.CertificateLabel("independent_skills","Independent skills"):"Independent skills",certificate.RequiredSkills.ToString(CultureInfo.InvariantCulture)),
+            (ar?"تاريخ الإصدار":nl?DutchSystemCopy.CertificateLabel("issued","Issued"):"Issued",certificate.IssuedAtUtc.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture))
         };
-        return CertificateDocument(ar,ar?"شهادة إكمال وإتقان":"Certificate of completion and mastery",
+        var title=ar?"شهادة إكمال وإتقان":nl?DutchSystemCopy.CertificateLabel("completion_certificate_title","Certificate of completion and mastery"):"Certificate of completion and mastery";
+        return CertificateDocument(norm,title,
             certificate.StudentName,ar?certificate.TitleAr:certificate.TitleEn,certificate.StageId,
             metrics,certificate.VerificationCode,false,publicOrigin);
     }
@@ -460,10 +511,14 @@ public static class PremiumAnalyticsPdfExporter
             (exam?"/api/exam-certificates/verify/":"/api/certificates/verify/")+code.ToLowerInvariant();
     }
 
-    private static byte[] CertificateDocument(bool ar,string title,string student,string scope,int stageId,
+    private static byte[] CertificateDocument(string locale,string title,string student,string scope,int stageId,
         (string Label,string Value)[] metrics,string code,bool exam,string? publicOrigin)
     {
         _=Initialized.Value;
+        var norm=DutchSystemCopy.NormalizeLocale(locale);
+        var ar=norm=="ar";
+        var nl=norm=="nl";
+        string T(string a,string e,string key)=>ar?a:nl?DutchSystemCopy.CertificateLabel(key,e):e;
         using var stream=typeof(PremiumAnalyticsPdfExporter).Assembly.GetManifestResourceStream("MathWorld.Brand.Logo.png")
             ?? throw new InvalidOperationException("MathSuper approved report logo missing");
         using var buffer=new MemoryStream();stream.CopyTo(buffer);var logo=buffer.ToArray();
@@ -485,13 +540,13 @@ public static class PremiumAnalyticsPdfExporter
                 col.Spacing(8);
                 col.Item().AlignCenter().Width(40).Height(40).Image(logo).FitArea();
                 col.Item().AlignCenter().Text("MathSuper").FontSize(20).Bold().FontColor(royal);
-                col.Item().AlignCenter().Text(ar?"منصة الرياضيات التفاعلية":"Interactive mathematics platform").FontSize(10).FontColor(royal);
+                col.Item().AlignCenter().Text(T("منصة الرياضيات التفاعلية","Interactive mathematics platform","platform_subtitle")).FontSize(10).FontColor(royal);
                 col.Item().AlignCenter().Text(title).FontSize(31).Bold().FontColor(royal);
                 col.Item().AlignCenter().Width(200).Height(1).Background(gold);
-                col.Item().AlignCenter().Text(ar?"تُمنح هذه الشهادة بكل فخر إلى":"Proudly awarded to").FontSize(13).FontColor("#536377");
+                col.Item().AlignCenter().Text(T("تُمنح هذه الشهادة بكل فخر إلى","Proudly awarded to","awarded_to")).FontSize(13).FontColor("#536377");
                 col.Item().PaddingHorizontal(12).PaddingVertical(3).AlignCenter()
                     .Text(student).FontSize(student.Length>100?20:34).Bold().FontColor(royal);
-                col.Item().AlignCenter().Text(ar?"تقديراً لإنجازه التعليمي":"In recognition of this learning achievement").FontSize(12).FontColor(royal);
+                col.Item().AlignCenter().Text(T("تقديراً لإنجازه التعليمي","In recognition of this learning achievement","recognition")).FontSize(12).FontColor(royal);
                 col.Item().Padding(4).AlignCenter()
                     .Text(scope).FontSize(scope.Length>150?13:19).SemiBold().FontColor(accent);
                 col.Item().Row(row=>{
@@ -509,20 +564,20 @@ public static class PremiumAnalyticsPdfExporter
                     row.Spacing(10);
                     row.RelativeItem().AlignMiddle().Column(c=>{
                         if(qr!=null)c.Item().AlignCenter().Width(74).Height(74).Image(qr).FitArea();
-                        c.Item().AlignCenter().Text(ar?"رمز التحقق":"Verification code").FontSize(10).SemiBold().FontColor(royal);
+                        c.Item().AlignCenter().Text(T("رمز التحقق","Verification code","verification_code")).FontSize(10).SemiBold().FontColor(royal);
                         c.Item().ContentFromLeftToRight().AlignCenter().Text(code).FontSize(9);
                     });
                     row.ConstantItem(92).AlignMiddle().Column(c=>{
                         c.Item().AlignCenter().Width(78).Height(78).Image(seal).FitArea();
-                        c.Item().AlignCenter().Text(ar?"ختم المنصة":"Platform seal").FontSize(9).FontColor(royal);
+                        c.Item().AlignCenter().Text(T("ختم المنصة","Platform seal","platform_seal")).FontSize(9).FontColor(royal);
                     });
                     row.RelativeItem().AlignMiddle().Column(c=>{
                         c.Item().AlignCenter().Text("MathSuper").FontSize(13).Bold().FontColor(royal);
                         c.Item().PaddingTop(3).AlignCenter().Width(132).Height(1).Background(gold);
-                        c.Item().AlignCenter().Text(ar?"صادرة عن إدارة المنصة":"Issued by platform administration").FontSize(10);
+                        c.Item().AlignCenter().Text(T("صادرة عن إدارة المنصة","Issued by platform administration","issued_by")).FontSize(10);
                     });
                 });
-                col.Item().AlignCenter().Text(ar?"شهادة إنجاز تعليمية، وليست اعتماداً أكاديمياً رسمياً.":"Learning achievement; not formal academic accreditation.").FontSize(9).FontColor("#536377");
+                col.Item().AlignCenter().Text(T("شهادة إنجاز تعليمية، وليست اعتماداً أكاديمياً رسمياً.","Learning achievement; not formal academic accreditation.","disclaimer")).FontSize(9).FontColor("#536377");
             });
         })).GeneratePdf();
     }

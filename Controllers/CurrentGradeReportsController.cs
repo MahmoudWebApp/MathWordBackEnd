@@ -40,13 +40,15 @@ public sealed class CurrentGradeReportsController(AppDbContext db, IConfiguratio
 
     private async Task<IActionResult> Export(CancellationToken ct,string lang,bool allowSharedPractice,int? trackId,int? stageId,bool pdf)
     {
-        if(lang!="ar"&&lang!="en")return BadRequest(new{Message="InvalidReportLanguage"});
+        var dutchEnabled = LaunchFeatureFlags.IsDutchContentEnabled(config);
+        if(lang!="ar"&&lang!="en"&&!(lang=="nl"&&dutchEnabled))return BadRequest(new{Message="InvalidReportLanguage"});
         var result=await Build(ct,allowSharedPractice,trackId,stageId);
         if(result is not OkObjectResult { Value: GradeReport report })return result;
         ct.ThrowIfCancellationRequested();
-        var bytes=pdf?PremiumAnalyticsPdfExporter.CreateGrade(report,lang=="ar"):PremiumAnalyticsXlsxExporter.CreateGrade(report,lang=="ar");
+        var bytes=pdf?PremiumAnalyticsPdfExporter.CreateGrade(report,lang):PremiumAnalyticsXlsxExporter.CreateGrade(report,lang);
         Response.Headers.CacheControl="no-store";
         Response.Headers["X-Content-Type-Options"]="nosniff";
+        if(lang=="nl")Response.Headers.ContentLanguage="nl-NL";
         return File(bytes,pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             $"MathSuper-grade-{report.TrackId}-{lang}.{(pdf?"pdf":"xlsx")}");
     }
