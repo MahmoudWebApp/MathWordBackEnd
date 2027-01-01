@@ -95,6 +95,9 @@ public sealed class PremiumPaymentSettlementService
                  x.ProviderPaymentId == receipt.ProviderPaymentId, ct))
             return new Result(Outcome.InvalidPayment, order.Id);
 
+        if (order.SubtotalUsd != 5.00m && order.SubtotalUsd != PremiumDiscountCalculator.AnnualPriceUsd)
+            return new Result(Outcome.InvalidPayment, order.Id);
+
         PremiumDiscountCode? discount = null;
         if (order.DiscountCodeId is long codeId)
         {
@@ -127,14 +130,14 @@ public sealed class PremiumPaymentSettlementService
             }
 
             var price = PremiumDiscountCalculator.Calculate(
-                PremiumDiscountCalculator.AnnualPriceUsd, kind, discount.Amount);
+                order.SubtotalUsd, kind, discount.Amount);
             if (price.SubtotalUsd != order.SubtotalUsd ||
                 price.DiscountUsd != order.DiscountUsd ||
                 price.TotalUsd != order.TotalUsd)
                 return new Result(Outcome.DiscountNoLongerEligible, order.Id);
         }
         else if (order.DiscountUsd != 0m ||
-                 order.TotalUsd != PremiumDiscountCalculator.AnnualPriceUsd)
+                 order.TotalUsd != order.SubtotalUsd)
         {
             return new Result(Outcome.InvalidPayment, order.Id);
         }

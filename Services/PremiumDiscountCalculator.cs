@@ -7,7 +7,7 @@ namespace MathWorldAPI.Services;
 /// </summary>
 public static class PremiumDiscountCalculator
 {
-    public const decimal AnnualPriceUsd = 5.00m;
+    public const decimal AnnualPriceUsd = 10.00m;
 
     public enum DiscountKind { Percentage, FixedUsd }
 
