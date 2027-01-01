@@ -518,7 +518,7 @@ namespace MathWorldAPI.Migrations
                         {
                             t.HasCheckConstraint("CK_PremiumDiscountCodes_Window", "\"EndsAtUtc\" > \"StartsAtUtc\"");
                             t.HasCheckConstraint("CK_PremiumDiscountCodes_Usage", "\"RedemptionCount\" >= 0 AND (\"MaxRedemptions\" IS NULL OR \"MaxRedemptions\" > 0) AND (\"MaxRedemptionsPerStudent\" IS NULL OR \"MaxRedemptionsPerStudent\" > 0)");
-                            t.HasCheckConstraint("CK_PremiumDiscountCodes_Amount", "\"Amount\" >= 0 AND ((\"DiscountKind\" = 'Percentage' AND \"Amount\" <= 100) OR (\"DiscountKind\" = 'FixedUsd' AND \"Amount\" <= 5.00))");
+                            t.HasCheckConstraint("CK_PremiumDiscountCodes_Amount", "\"Amount\" >= 0 AND ((\"DiscountKind\" = 'Percentage' AND \"Amount\" <= 100) OR (\"DiscountKind\" = 'FixedUsd' AND \"Amount\" <= 10.00))");
                         });
                 });
 

@@ -574,8 +574,12 @@ catch (ArgumentException) { }
 var percentageQuote = PremiumDiscountCalculator.Calculate(
     PremiumDiscountCalculator.AnnualPriceUsd,
     PremiumDiscountCalculator.DiscountKind.Percentage, 20m);
-Assert(percentageQuote.SubtotalUsd == 5m && percentageQuote.DiscountUsd == 1m &&
-       percentageQuote.TotalUsd == 4m, "20% discount must produce USD 4.00.");
+Assert(percentageQuote.SubtotalUsd == 10m && percentageQuote.DiscountUsd == 2m &&
+       percentageQuote.TotalUsd == 8m, "20% discount must produce USD 8.00.");
+var legacyQuote = PremiumDiscountCalculator.Calculate(5m, PremiumDiscountCalculator.DiscountKind.Percentage, 20m);
+Assert(legacyQuote.TotalUsd == 4m, "Legacy USD 5 orders retain their original price.");
+var newFixedQuote = PremiumDiscountCalculator.Calculate(10m, PremiumDiscountCalculator.DiscountKind.FixedUsd, 7m);
+Assert(newFixedQuote.TotalUsd == 3m, "USD 7 discount on the new annual price must leave USD 3.");
 var fixedQuote = PremiumDiscountCalculator.Calculate(
     5m, PremiumDiscountCalculator.DiscountKind.FixedUsd, 10m);
 Assert(fixedQuote.DiscountUsd == 5m && fixedQuote.TotalUsd == 0m,
